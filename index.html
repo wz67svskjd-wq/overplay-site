@@ -66,13 +66,11 @@ nav .links a.cta{background:var(--lav);color:var(--pd)}
 
 
 /* who */
-.who .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.who .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
 .who .lead{margin-top:18px;color:var(--mute)}
 .who .lead+.lead{margin-top:14px}
 .rules{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.rules li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--rule)}
-.rules li p{color:var(--mute)}
-@media(max-width:560px){.rules li{grid-template-columns:1fr}}
+.rules li{padding:18px 0;border-bottom:1px solid var(--rule);font-size:clamp(17px,1.5vw,19px);font-weight:600;line-height:1.45}
 
 /* posts */
 .what{background:var(--pd);color:var(--w)}
@@ -178,15 +176,12 @@ footer img{height:22px;width:auto}
   <div class="wrap">
     <div>
       <h2>Who we are</h2>
-      <p class="lead">We are building the football account we always wanted to follow. Overplay is where a fan comes to find out what actually happened: the score, who scored, where it leaves the table and what comes next.</p>
-      <p class="lead">We follow 13 competitions, post in English for fans everywhere, and support no club.</p>
+      <p class="lead">Five co-founders running one football account. Results, tables and data from 13 competitions, in English. We support no club.</p>
     </div>
     <ul class="rules">
-      <li><h3>Every number has a source</h3><p>Results, tables and stats come from public match data, and each post's caption says where.</p></li>
-      <li><h3>Rumours stay rumours</h3><p>A transfer is news when it is confirmed. Until then we say who reported it and call it a report.</p></li>
-      <li><h3>No side taken</h3><p>Refereeing calls are judged against the Laws of the Game, the same way whoever is playing.</p></li>
-      <li><h3>Clean, readable posts</h3><p>One idea per post, big numbers, no clutter, built to be read in a second on a phone.</p></li>
-      <li><h3>Photos with permission</h3><p>We only use images we have the right to use.</p></li>
+      <li>Every stat comes from match data. The caption names the source.</li>
+      <li>A transfer is news once it's confirmed. Before that, we name who reported it.</li>
+      <li>Refereeing calls are explained with the Laws of the Game.</li>
     </ul>
     <div class="team" id="team"></div>
   </div>
