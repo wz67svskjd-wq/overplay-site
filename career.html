@@ -106,6 +106,37 @@
 .tags i svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
 .endav{width:120px;height:120px;border-radius:50%;background:#fff6;float:right;margin:0 0 8px 12px;overflow:hidden}
 .endav svg{width:100%;height:100%}
+.sidecol{display:grid;gap:14px;align-content:start}
+.pcard{max-width:360px;width:100%;justify-self:center}
+.pcard{position:relative;border-radius:22px;padding:16px 16px 14px;color:var(--w);background:radial-gradient(120% 80% at 80% 0%,#5b3fa0 0%,#2f1857 45%,#160b33 100%);border:2px solid #c3b2ff66;overflow:hidden;box-shadow:0 18px 40px #0007,inset 0 1px 0 #ffffff22}
+.pcard::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;aspect-ratio:1;border-radius:50%;border:3px solid #c3b2ff33}
+.pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff14 50%,transparent 60%);pointer-events:none}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+.pc-ovr b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:52px;line-height:.9;color:var(--lav)}
+.pc-ovr span{font:800 13px Inter,sans-serif;letter-spacing:.12em}
+.pc-ids{display:grid;gap:8px;justify-items:end}
+.pc-ids .flag{width:34px;height:24px}.pc-ids .crest{width:34px;height:34px}
+.pc-face{margin:-34px auto 0;width:82%;position:relative}
+.pc-face svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 12px #0006)}
+.pc-name{font-family:Anton,Impact,sans-serif;font-size:28px;text-transform:uppercase;text-align:center;line-height:1;margin-top:-6px;padding:8px 0;border-top:1px solid #c3b2ff44;border-bottom:1px solid #c3b2ff44;position:relative;background:#0c062066;border-radius:8px}
+.pc-attr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.pc-attr div{text-align:center;background:#ffffff0d;border-radius:8px;padding:6px 2px}
+.pc-attr b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;line-height:1}
+.pc-attr span{font:700 10px Inter,sans-serif;letter-spacing:.04em;color:#cfc4ec;text-transform:uppercase}
+.preview{background:none;padding:0;display:block}
+.pcard .pc-attr b,.pcard .pc-ovr span,.pcard .pc-name{color:var(--w)}
+.pcard .pc-attr span{color:#cfc4ec}
+.pcard .pc-ovr b{color:var(--lav)}
+.preview .pcard{max-width:320px;margin:0 auto}
+.av{background:#2f1857}
+.ptr{width:100%;height:100%;object-fit:cover;display:block}
+.pc-face{margin:6px auto 0;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 10px 24px #0008}
+.pc-face::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#160b33cc 100%)}
+.pc-name{margin-top:-30px;z-index:2}
+.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;max-height:330px;overflow:auto;padding:2px}
+.faces button{padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:#0c0620}
+.faces button[aria-pressed=true]{border-color:var(--lav);box-shadow:0 0 0 3px #c3b2ff55}
+.cc .endav{display:none}
 </style>
 </head>
 <body class="g">
@@ -134,6 +165,7 @@
 </footer>
 <script src="games.js"></script>
 <script>
+const FACES = [{"f":"p01","skin":1,"hair":"Fade","beard":"Stubble","age":20},{"f":"p02","skin":5,"hair":"Curls","beard":"Full","age":26},{"f":"p03","skin":2,"hair":"Man bun","beard":"Short","age":29},{"f":"p04","skin":1,"hair":"Quiff","beard":"None","age":23},{"f":"p05","skin":0,"hair":"Quiff","beard":"None","age":19},{"f":"p06","skin":0,"hair":"Fade","beard":"Stubble","age":24},{"f":"p07","skin":0,"hair":"Buzz","beard":"Short","age":30},{"f":"p08","skin":0,"hair":"Long","beard":"Full","age":32},{"f":"p09","skin":0,"hair":"Slick back","beard":"Stubble","age":27},{"f":"p10","skin":1,"hair":"Fade","beard":"None","age":21},{"f":"p11","skin":1,"hair":"Quiff","beard":"Short","age":26},{"f":"p12","skin":1,"hair":"Man bun","beard":"Full","age":29},{"f":"p13","skin":1,"hair":"Slick back","beard":"Goatee","age":33},{"f":"p14","skin":1,"hair":"Curls","beard":"Stubble","age":23},{"f":"p15","skin":2,"hair":"Long","beard":"Short","age":28},{"f":"p16","skin":2,"hair":"Fade","beard":"Moustache","age":25},{"f":"p17","skin":2,"hair":"Buzz","beard":"Full","age":31},{"f":"p18","skin":2,"hair":"Curls","beard":"None","age":18},{"f":"p19","skin":2,"hair":"Bald","beard":"Full","age":34},{"f":"p20","skin":2,"hair":"Curls","beard":"Stubble","age":22},{"f":"p21","skin":2,"hair":"Mohawk","beard":"None","age":20},{"f":"p22","skin":2,"hair":"Slick back","beard":"Short","age":29},{"f":"p23","skin":2,"hair":"Long","beard":"Goatee","age":27},{"f":"p24","skin":3,"hair":"Fade","beard":"Short","age":26},{"f":"p25","skin":3,"hair":"Buzz","beard":"Stubble","age":24},{"f":"p26","skin":3,"hair":"Curls","beard":"Full","age":30},{"f":"p27","skin":3,"hair":"Bald","beard":"Goatee","age":33},{"f":"p28","skin":3,"hair":"Quiff","beard":"None","age":21},{"f":"p29","skin":3,"hair":"Slick back","beard":"Full","age":28},{"f":"p30","skin":3,"hair":"Fade","beard":"Stubble","age":25},{"f":"p31","skin":4,"hair":"Afro","beard":"None","age":20},{"f":"p32","skin":4,"hair":"Braids","beard":"Short","age":25},{"f":"p33","skin":4,"hair":"Fade","beard":"Moustache","age":27},{"f":"p34","skin":4,"hair":"Bald","beard":"Full","age":32},{"f":"p35","skin":4,"hair":"Curls","beard":"Stubble","age":23},{"f":"p36","skin":4,"hair":"Mohawk","beard":"Goatee","age":26},{"f":"p37","skin":5,"hair":"Afro","beard":"Short","age":24},{"f":"p38","skin":5,"hair":"Buzz","beard":"None","age":19},{"f":"p39","skin":5,"hair":"Braids","beard":"Full","age":29},{"f":"p40","skin":5,"hair":"Bald","beard":"Stubble","age":31},{"f":"p41","skin":5,"hair":"Fade","beard":"Goatee","age":27},{"f":"p42","skin":1,"hair":"Quiff","beard":"None","age":22},{"f":"p43","skin":1,"hair":"Fade","beard":"None","age":26},{"f":"p44","skin":1,"hair":"Long","beard":"Stubble","age":28},{"f":"p45","skin":4,"hair":"Curls","beard":"None","age":21},{"f":"p46","skin":4,"hair":"Afro","beard":"Stubble","age":24},{"f":"p47","skin":4,"hair":"Braids","beard":"None","age":20},{"f":"p48","skin":4,"hair":"Fade","beard":"Short","age":29},{"f":"p49","skin":0,"hair":"Fade","beard":"Stubble","age":25},{"f":"p50","skin":1,"hair":"Buzz","beard":"Full","age":35}];
 
 const { esc, crest, flag, store, toast } = OP;
 const LG = { "eng.1": ["Premier League", 92], "esp.1": ["LaLiga", 90], "ger.1": ["Bundesliga", 87], "ita.1": ["Serie A", 87], "fra.1": ["Ligue 1", 83], "por.1": ["Liga Portugal", 74], "ned.1": ["Eredivisie", 73], "esp.2": ["LaLiga Hypermotion", 62] };
@@ -149,43 +181,6 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const $ = id => document.getElementById(id), app = $("app");
 let CLUBS = [], S;
 
-/* ---------- face ---------- */
-const SKIN = ["#f6d7c3", "#eac096", "#d4a373", "#b07a4f", "#8a5a3b", "#5e3b26"];
-const HAIRC = ["#1b1310", "#4a2f1f", "#8a5a2b", "#d9b46a", "#b5482a", "#d9d4cc"];
-const HAIR = ["Short", "Buzz", "Curly", "Afro", "Long", "Mohawk", "Bun", "Bald"];
-const BEARD = ["None", "Stubble", "Full", "Goatee", "Moustache"];
-const EYES = ["Normal", "Narrow", "Wide"];
-function face(L, shirt = "#2f1857") {
-  const sk = SKIN[L.skin], hc = HAIRC[L.hc];
-  const dark = "#00000022";
-  let back = "", top = "", beard = "";
-  switch (HAIR[L.hair]) {
-    case "Short": top = `<path d="M30 50 Q30 18 60 17 Q90 18 90 50 Q86 34 74 30 Q60 36 44 30 Q33 36 30 50Z" fill="${hc}"/>`; break;
-    case "Buzz": top = `<path d="M30 50 Q30 19 60 18 Q90 19 90 50 Q88 32 60 29 Q32 32 30 50Z" fill="${hc}" opacity=".75"/>`; break;
-    case "Curly": top = [36, 46, 56, 66, 76, 84, 31, 89].map((x, i) => `<circle cx="${x}" cy="${i > 5 ? 40 : 24 + (i % 2) * 4}" r="${i > 5 ? 8 : 10}" fill="${hc}"/>`).join(""); break;
-    case "Afro": back = `<circle cx="60" cy="40" r="40" fill="${hc}"/>`; top = `<path d="M30 46 Q32 24 60 22 Q88 24 90 46 Q80 32 60 32 Q40 32 30 46Z" fill="${hc}"/>`; break;
-    case "Long": back = `<path d="M24 52 Q22 14 60 14 Q98 14 96 52 L98 96 L80 96 L82 54 L38 54 L40 96 L22 96Z" fill="${hc}"/>`; top = `<path d="M29 52 Q30 18 60 17 Q90 18 91 52 Q84 30 60 28 Q42 30 29 52Z" fill="${hc}"/>`; break;
-    case "Mohawk": top = `<path d="M52 36 Q52 8 60 6 Q68 8 68 36 Q60 32 52 36Z" fill="${hc}"/><path d="M31 48 Q31 26 60 22 Q89 26 89 48 Q86 36 60 33 Q34 36 31 48Z" fill="${hc}" opacity=".35"/>`; break;
-    case "Bun": top = `<circle cx="60" cy="12" r="11" fill="${hc}"/><path d="M30 50 Q30 18 60 17 Q90 18 90 50 Q84 30 60 28 Q36 30 30 50Z" fill="${hc}"/>`; break;
-  }
-  switch (BEARD[L.beard]) {
-    case "Stubble": beard = `<path d="M33 60 Q34 92 60 94 Q86 92 87 60 Q84 80 60 82 Q36 80 33 60Z" fill="${hc}" opacity=".35"/>`; break;
-    case "Full": beard = `<path d="M32 58 Q32 96 60 98 Q88 96 88 58 Q84 74 74 78 Q60 72 46 78 Q36 74 32 58Z" fill="${hc}"/>`; break;
-    case "Goatee": beard = `<path d="M50 80 Q60 76 70 80 Q68 94 60 95 Q52 94 50 80Z" fill="${hc}"/>`; break;
-    case "Moustache": beard = `<path d="M46 74 Q60 68 74 74 Q66 77 60 75 Q54 77 46 74Z" fill="${hc}"/>`; break;
-  }
-  const ey = [3.2, 1.8, 4.2][L.eyes];
-  return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${back}
-    <path d="M14 120 Q16 98 42 92 L78 92 Q104 98 106 120Z" fill="${shirt}"/><path d="M48 92 L60 104 L72 92" fill="none" stroke="#c3b2ff" stroke-width="3"/>
-    <rect x="50" y="78" width="20" height="18" rx="6" fill="${sk}"/><rect x="50" y="84" width="20" height="6" fill="${dark}"/>
-    <circle cx="29" cy="58" r="7" fill="${sk}"/><circle cx="91" cy="58" r="7" fill="${sk}"/>
-    <ellipse cx="60" cy="56" rx="30" ry="36" fill="${sk}"/>
-    <rect x="42" y="45" width="13" height="3.4" rx="1.7" fill="${hc}"/><rect x="65" y="45" width="13" height="3.4" rx="1.7" fill="${hc}"/>
-    <ellipse cx="48.5" cy="55" rx="3.6" ry="${ey}" fill="#1b1310"/><ellipse cx="71.5" cy="55" rx="3.6" ry="${ey}" fill="#1b1310"/>
-    <path d="M60 58 L56 68 Q60 70 63 68" fill="none" stroke="${dark}" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M51 77 Q60 83 69 77" fill="none" stroke="#7a3b2e" stroke-width="2.6" stroke-linecap="round"/>
-    ${beard}${top}</svg>`;
-}
 
 /* ---------- trophies ---------- */
 const GOLD = "#e8b931", GD = "#b8891a";
@@ -212,48 +207,73 @@ fetch("data/tables.json").then(r => r.json()).then(d => {
 function clubNear(target, not) { const p = CLUBS.filter(c => c.name !== not && Math.abs(c.str - target) <= 5); return pick(p.length ? p : CLUBS); }
 
 /* ---------- creator ---------- */
+const SKINS = ["#f7dcc8", "#eec39b", "#d8a678", "#b47c51", "#8d5b3a", "#5f3b25"];
+const portrait = f => `<img class="ptr" src="faces/${esc(f)}.jpg" alt="">`;
 function creator() {
-  const L = store.get("career.look", { skin: RI(0, 5), hair: RI(0, 6), hc: RI(0, 4), beard: 0, eyes: 0 });
-  let pos = "F", nat = store.get("career.nat", 0);
+  let pos = "F", nat = store.get("career.nat", 0), pick = store.get("career.face", FACES[RI(0, FACES.length - 1)].f), fs = { skin: -1, hair: "", beard: "" };
+  if (!FACES.some(x => x.f === pick)) pick = FACES[0].f;
   const best = store.get("career.best", null);
-  const row = (key, arr, colors) => `<div class="opt"><label>${key === "hc" ? "Hair colour" : key[0].toUpperCase() + key.slice(1)}</label><div class="sw" data-k="${key}">${arr.map((v, i) => colors ? `<button class="c" style="background:${v}" data-i="${i}" aria-label="${key} ${i + 1}" aria-pressed="${L[key] === i}"></button>` : `<button data-i="${i}" aria-pressed="${L[key] === i}">${v}</button>`).join("")}</div></div>`;
-  app.innerHTML = `<div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Overplay <em>Career</em></h1><p class="gsub">You're 16 and just signed your first deal. Build your player, then live the whole career. ${best ? `Best so far: <b style="color:var(--w)">${esc(best.name)}, ${esc(best.verdict)}</b>` : ""}</p></div></div>
+  const hairs = [...new Set(FACES.map(x => x.hair))], beards = [...new Set(FACES.map(x => x.beard))];
+  app.innerHTML = `<div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Overplay <em>Career</em></h1><p class="gsub">You're 16 and just signed your first deal. Pick your face, then live the whole career. ${best ? `Best so far: <b style="color:var(--w)">${esc(best.name)}, ${esc(best.verdict)}</b>` : ""}</p></div></div>
   <div class="maker">
-    <div class="preview"><div id="pv"></div><b id="pvn">Alex Moreno</b><span id="pvs"></span></div>
+    <div class="preview" id="pv"></div>
     <div class="panel opts">
       <label>Name<input id="nm" maxlength="22" placeholder="Alex Moreno"></label>
       <label>Country<select id="nat">${NATIONS.map((n, i) => `<option value="${i}"${i == nat ? " selected" : ""}>${esc(n[0])}</option>`).join("")}</select></label>
       <div class="opt"><label>Position</label><div class="sw" id="pos">${["G", "D", "M", "F"].map(p => `<button data-p="${p}" aria-pressed="${p === pos}">${POSN[p]}</button>`).join("")}</div></div>
-      ${row("skin", SKIN, true)}${row("hair", HAIR)}${row("hc", HAIRC, true)}${row("beard", BEARD)}${row("eyes", EYES)}
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="gbtn" id="go">Start career →</button><button class="gbtn ghost" id="rand">Random look</button></div>
+      <div class="opt"><label>Skin tone</label><div class="sw" id="fsk"><button data-v="-1" aria-pressed="true">All</button>${SKINS.map((c, i) => `<button class="c" style="background:${c}" data-v="${i}" aria-label="Skin tone ${i + 1}" aria-pressed="false"></button>`).join("")}</div></div>
+      <div class="opt"><label>Hair</label><div class="sw" id="fha"><button data-v="" aria-pressed="true">All</button>${hairs.map(h => `<button data-v="${esc(h)}" aria-pressed="false">${esc(h)}</button>`).join("")}</div></div>
+      <div class="opt"><label>Beard</label><div class="sw" id="fbe"><button data-v="" aria-pressed="true">All</button>${beards.map(h => `<button data-v="${esc(h)}" aria-pressed="false">${esc(h === "None" ? "No beard" : h)}</button>`).join("")}</div></div>
+      <div class="opt"><label>Your face <span id="fcount" style="text-transform:none;letter-spacing:0;font-weight:600"></span></label><div class="faces" id="faces"></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="gbtn" id="go">Start career →</button><button class="gbtn ghost" id="rand">Random face</button></div>
     </div>
   </div>`;
+  const list = () => FACES.filter(x => (fs.skin < 0 || x.skin === fs.skin) && (!fs.hair || x.hair === fs.hair) && (!fs.beard || x.beard === fs.beard));
   const upd = () => {
-    $("pv").innerHTML = face(L);
-    $("pvn").textContent = $("nm").value.trim() || "Alex Moreno";
-    $("pvs").innerHTML = `${flag(NATIONS[nat][1])} ${esc(NATIONS[nat][0])} · ${POSN[pos]}`;
-    app.querySelectorAll(".sw[data-k]").forEach(sw => sw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === L[sw.dataset.k])));
+    const L = list();
+    $("faces").innerHTML = L.map(x => `<button data-f="${x.f}" aria-pressed="${x.f === pick}" aria-label="Face ${x.f}">${portrait(x.f)}</button>`).join("") || `<p style="color:#9d90c6;margin:0">No face with all three. Loosen a filter.</p>`;
+    $("fcount").textContent = `(${L.length})`;
+    $("pv").innerHTML = card({ name: $("nm").value.trim() || "Alex Moreno", face: pick, nat: NATIONS[nat], pos, ovr: 55, club: null, seed: 7, num: pos === "G" ? 1 : 9 });
   };
-  app.querySelectorAll(".sw[data-k]").forEach(sw => sw.onclick = e => { const b = e.target.closest("button"); if (b) { L[sw.dataset.k] = +b.dataset.i; upd(); } });
+  const seg = (id, key, num) => $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; fs[key] = num ? +b.dataset.v : b.dataset.v; $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); const L = list(); if (L.length && !L.some(x => x.f === pick)) pick = L[0].f; upd(); };
+  seg("fsk", "skin", true); seg("fha", "hair"); seg("fbe", "beard");
+  $("faces").onclick = e => { const b = e.target.closest("button[data-f]"); if (b) { pick = b.dataset.f; upd(); } };
   $("pos").onclick = e => { const b = e.target.closest("button"); if (!b) return; pos = b.dataset.p; $("pos").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); };
   $("nat").onchange = e => { nat = +e.target.value; upd(); };
   $("nm").oninput = upd;
-  $("rand").onclick = () => { L.skin = RI(0, 5); L.hair = RI(0, 7); L.hc = RI(0, 5); L.beard = RI(0, 4); L.eyes = RI(0, 2); upd(); };
+  $("rand").onclick = () => { const L = list().length ? list() : FACES; pick = L[RI(0, L.length - 1)].f; upd(); };
   upd();
   $("go").onclick = () => {
-    store.set("career.look", L); store.set("career.nat", nat);
+    store.set("career.face", pick); store.set("career.nat", nat);
     const start = clubNear(RI(56, 66));
-    S = { name: $("nm").value.trim() || "Alex Moreno", look: { ...L }, nat: NATIONS[nat], pos, age: 16, year: 2027, ovr: RI(52, 58), pot: RI(74, 95), club: start, clubs: [start],
+    S = { name: $("nm").value.trim() || "Alex Moreno", face: pick, seed: RI(1, 9999), num: pos === "G" ? 1 : pos === "D" ? pick2([2, 4, 5, 3]) : pos === "M" ? pick2([6, 8, 10]) : pick2([9, 7, 11]),
+      nat: NATIONS[nat], pos, age: 16, year: 2027, ovr: RI(52, 58), pot: RI(74, 95), club: start, clubs: [start],
       apps: 0, g: 0, a: 0, cs: 0, trophies: [], caps: 0, intlG: 0, seasons: [], gym: 1, mor: 0, fame: 0, peak: 0, captain: false, done: false, queue: [], notes: [] };
     season();
   };
+}
+const pick2 = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- player card ---------- */
+const ATTR = { G: [["Diving", 6], ["Handling", 4], ["Kicking", -4], ["Reflexes", 7], ["Positioning", 2], ["Speed", -12]],
+  D: [["Pace", -2], ["Shooting", -18], ["Passing", -6], ["Skill", -9], ["Defending", 6], ["Strength", 4]],
+  M: [["Pace", -2], ["Shooting", -4], ["Passing", 6], ["Skill", 4], ["Defending", -8], ["Strength", -4]],
+  F: [["Pace", 4], ["Shooting", 6], ["Passing", -6], ["Skill", 3], ["Defending", -26], ["Strength", -3]] };
+function attrs(p) { let s = p.seed || 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280; return ATTR[p.pos].map(([n, d]) => [n, C(Math.round(p.ovr + d + (r() - .5) * 10), 20, 99)]); }
+function card(p) {
+  return `<div class="pcard">
+    <div class="pc-top"><div class="pc-ovr"><b>${p.ovr}</b><span>${OP.SHORT[p.pos]}</span></div><div class="pc-ids">${flag(p.nat[1])}${p.club ? crest(p.club.id) : ""}</div></div>
+    <div class="pc-face">${portrait(p.face)}</div>
+    <div class="pc-name">${esc(p.name)}</div>
+    <div class="pc-attr">${attrs(p).map(([n, v]) => `<div><b>${v}</b><span>${n}</span></div>`).join("")}</div>
+  </div>`;
 }
 
 /* ---------- screens ---------- */
 const capsNeed = () => S.nat[2] === 1 ? 82 : S.nat[2] === 2 ? 76 : 71;
 function hud() {
   return `<div class="panel hud">
-    <div class="hudl"><div class="av">${face(S.look)}</div><div class="ovr2">${S.ovr}<small>OVR</small></div></div>
+    <div class="hudl"><div class="av">${portrait(S.face)}</div><div class="ovr2">${S.ovr}<small>OVR</small></div></div>
     <div class="club">${crest(S.club.id).replace('class="crest"', "")}<div style="min-width:0"><b>${esc(S.club.name)}</b><span>${esc(LG[S.club.lg][0])} · ${esc(S.name)} ${flag(S.nat[1])}${S.captain ? " · Captain" : ""}</span></div></div>
     <div class="stat"><div><b>${S.age}</b><span>Age</span></div><div><b>${S.apps}</b><span>Apps</span></div><div><b>${S.pos === "G" ? S.cs : S.g}</b><span>${S.pos === "G" ? "Clean sheets" : "Goals"}</span></div><div><b>${S.trophies.length}</b><span>Trophies</span></div></div>
   </div>`;
@@ -261,7 +281,7 @@ function hud() {
 function logPanel() {
   return `<aside class="panel log"><h3>Career so far</h3>${S.seasons.length ? `<ol>${S.seasons.slice().reverse().map(s => `<li><span class="y">${s.yr}</span>${crest(s.club.id)}<span class="n">${esc(s.club.name)}<small>${s.apps} apps · ${S.pos === "G" ? s.cs + " clean sheets" : s.g + " goals, " + s.a + " assists"}${s.tr.length ? " · " + s.tr.map(t => t.name).join(", ") : ""}</small></span><span class="rt${s.r >= 8 ? " t" : ""}">${s.apps ? s.r.toFixed(1) : "–"}</span></li>`).join("")}</ol>` : `<p class="empty">Your seasons will show up here.</p>`}</aside>`;
 }
-function screen(card) { app.innerHTML = hud() + `<div class="stage">${card}${logPanel()}</div>`; window.scrollTo({ top: 0 }); }
+function screen(html) { app.innerHTML = hud() + `<div class="stage">${html}<div class="sidecol">${card(S)}${logPanel()}</div></div>`; window.scrollTo({ top: 0 }); }
 function choiceCard(when, title, text, club, choices, onPick) {
   screen(`<section class="card pop"><span class="when">${S.year}/${String(S.year + 1).slice(2)} · ${esc(when)}</span><h2>${esc(title)}</h2><p>${esc(text)}</p>
     ${club ? `<div class="who">${crest(club.id).replace('class="crest"', "")}<span>${esc(club.name)} · ${esc(LG[club.lg][0])}</span></div>` : ""}
@@ -416,13 +436,13 @@ function finish(abroad) {
   const tl = list.map(t => `${t.n}× ${t.name}`).join(", ") || "No trophies";
   const text = `${S.name} (${S.nat[0]}) · ${POSN[S.pos]} · ${verdict}\n${S.apps} apps · ${S.pos === "G" ? S.cs + " clean sheets" : S.g + " goals · " + S.a + " assists"} · peak ${S.peak} OVR\n${tl}\nClubs: ${S.clubs.map(c => c.name).join(" → ")}\nPlay Overplay Career: overplay.info/career.html`;
   app.innerHTML = `<div class="end">
-    <section class="cc pop"><div class="endav">${face(S.look)}</div><span class="lbl">Career over${abroad ? " · moved abroad" : ""} · retired at ${S.age}</span><h2>${esc(S.name)}</h2>
+    <section class="cc pop"><span class="lbl">Career over${abroad ? " · moved abroad" : ""} · retired at ${S.age}</span><h2>${esc(S.name)}</h2>
       <span style="font-weight:700;display:inline-flex;gap:8px;align-items:center">${flag(S.nat[1])} ${esc(S.nat[0])} · ${POSN[S.pos]} · peak ${S.peak} OVR${S.caps ? ` · ${S.caps} caps` : ""}</span><br><span class="verdict">${verdict}</span>
       <div class="big" style="clear:both"><div><b>${S.apps}</b><span>Apps</span></div><div><b>${S.pos === "G" ? S.cs : S.g}</b><span>${S.pos === "G" ? "Clean sheets" : "Goals"}</span></div><div><b>${S.trophies.length}</b><span>Trophies</span></div></div>
       ${list.length ? `<div class="cab">${list.map(t => `<div>${tIcon(t.kind)}<b>${t.n}×</b>${esc(t.name)}</div>`).join("")}</div>` : `<p style="margin:16px 0 0;font-weight:700">No trophies. Football can be cruel.</p>`}
       <div class="clubs">${S.clubs.map(c => `<span>${crest(c.id).replace('class="crest"', "")}${esc(c.name)}</span>`).join("")}</div>
       <div class="acts"><button class="gbtn" style="background:var(--pd);color:var(--w)" id="again">Play again</button><button class="gbtn ghost" style="color:var(--pd);box-shadow:inset 0 0 0 2px var(--pd)" id="cp">Copy result</button></div>
-    </section>${logPanel()}</div>`;
+    </section><div class="sidecol">${card({ ...S, ovr: S.peak })}${logPanel()}</div></div>`;
   window.scrollTo({ top: 0 });
   $("again").onclick = creator;
   $("cp").onclick = () => navigator.clipboard?.writeText(text).then(() => toast("Copied. Paste it anywhere."), () => toast("Couldn't copy"));
