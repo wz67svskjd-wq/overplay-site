@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797631174">
+<link rel="stylesheet" href="site.css?v=1797632155">
 <style>
 .top{padding:clamp(28px,4vw,48px) max(5vw,16px) 0}
 .top .wrap{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:0}
@@ -85,6 +85,7 @@ table.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;f
 .sq th{font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a82a3;text-align:right;padding:10px;cursor:pointer;user-select:none;background:#faf8ff}
 .sq th.l,.sq td.l{text-align:left}.sq td{padding:9px 10px;border-top:1px solid #f0ecf7;text-align:right}
 .sq td.l b{display:block}.sq td.l small{color:#8a82a3}
+a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;text-underline-offset:3px}
 .tsec{font:800 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b6480;margin:6px 0 10px}
 </style>
 </head>
@@ -180,7 +181,8 @@ const STATS = [
   ["Yellow cards", p => p.x && p.x.yc, v => v, 0]];
 let CUR = null;
 const POSN = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
-const card = (t, top, fmt, logos = true) => `<div class="pc${logos ? "" : " nl"}"><h3>${esc(t)}</h3><ol>${top.map((o, i) => `<li><span class="n">${i + 1}</span>${logos ? (o.p.teamId ? `<img src="crests/${Number(o.p.teamId)}.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : "<span></span>") : ""}<span class="who"><b>${esc(o.p.name)}</b><small>${esc(logos ? o.p.team : (POSN[o.p.pos] || ""))}</small></span><span class="v">${fmt(o.v)}</span></li>`).join("")}</ol></div>`;
+const PL = p => p.id ? `<a class="plk" href="player.html?id=${Number(p.id)}">${esc(p.name)}</a>` : esc(p.name);
+const card = (t, top, fmt, logos = true) => `<div class="pc${logos ? "" : " nl"}"><h3>${esc(t)}</h3><ol>${top.map((o, i) => `<li><span class="n">${i + 1}</span>${logos ? (o.p.teamId ? `<img src="crests/${Number(o.p.teamId)}.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : "<span></span>") : ""}<span class="who"><b>${PL(o.p)}</b><small>${esc(logos ? o.p.team : (POSN[o.p.pos] || ""))}</small></span><span class="v">${fmt(o.v)}</span></li>`).join("")}</ol></div>`;
 const topN = (ps, f, n) => ps.map(p => ({ p, v: f(p) })).filter(o => o.v != null && o.v > 0).sort((a, b) => b.v - a.v).slice(0, n);
 function stats(code) {
   const box = $("pst"); CUR = code;
@@ -204,7 +206,7 @@ async function teamSheet(tid) {
   const ps = GP.filter(p => String(p.teamId) === String(tid));
   const sum = k => ps.reduce((a, p) => a + (p[k] || 0), 0);
   const el = document.createElement("div"); el.className = "tsheet";
-  const rowsHtml = list => list.map(p => `<tr><td class="l"><b>${esc(p.name)}</b><small>${esc(({ G: "GK", D: "DEF", M: "MID", F: "FWD" })[p.pos] || p.pos || "")}${p.no ? " · #" + p.no : ""}</small></td><td>${p.apps}</td><td>${(p.min || 0).toLocaleString("en")}</td><td>${p.g}</td><td>${p.a}</td><td>${p.r ? p.r.toFixed(1) : "–"}</td></tr>`).join("");
+  const rowsHtml = list => list.map(p => `<tr><td class="l"><b>${PL(p)}</b><small>${esc(({ G: "GK", D: "DEF", M: "MID", F: "FWD" })[p.pos] || p.pos || "")}${p.no ? " · #" + p.no : ""}</small></td><td>${p.apps}</td><td>${(p.min || 0).toLocaleString("en")}</td><td>${p.g}</td><td>${p.a}</td><td>${p.r ? p.r.toFixed(1) : "–"}</td></tr>`).join("");
   let sortK = "min";
   el.innerHTML = `<div class="in" role="dialog" aria-label="${esc(r.team)} stats"><div class="th"><img src="crests/${Number(tid)}.png" alt="" onerror="this.src='${esc(r.logo)}'"><div><h2>${esc(r.team)}</h2><p>${esc(c.name)} · ${r.rank}${["th","st","nd","rd"][(r.rank % 100 > 10 && r.rank % 100 < 14) ? 0 : (r.rank % 10 < 4 ? r.rank % 10 : 0)]} · ${r.pts} pts</p></div><button type="button" id="tsx">Close</button></div>
     <div class="tb"><div class="tnums"><div><b>${r.w}-${r.d}-${r.l}</b><span>Won-drawn-lost</span></div><div><b>${r.gf}</b><span>Goals for</span></div><div><b>${r.ga}</b><span>Goals against</span></div><div><b><span class="fm" style="display:inline-flex">${[...(r.form || "")].map(f => `<i class="${esc(f)}"></i>`).join("")}</span></b><span>Last 5</span></div></div>
@@ -230,6 +232,6 @@ fetch("data/tables.json").then(r => r.json()).then(d => {
 }).catch(() => { $("title").textContent = "Tables could not load. Try again later."; });
 }
 </script>
-<script src="acct.js?v=1797631174"></script>
+<script src="acct.js?v=1797632155"></script>
 </body>
 </html>

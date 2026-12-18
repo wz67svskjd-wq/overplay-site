@@ -10,9 +10,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797631174">
-<link rel="stylesheet" href="games.css?v=1797631174">
+<link rel="stylesheet" href="site.css?v=1797632155">
+<link rel="stylesheet" href="games.css?v=1797632155">
 <style>
+a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;text-underline-offset:3px}
 .pimg{margin:12px 0 4px}.pimg img{display:block;width:100%;max-height:560px;object-fit:cover;border-radius:12px;background:#eee}
 .pimg figcaption{font:600 12px Inter,sans-serif;color:var(--mu);margin-top:6px}
 .imgup{border:1.5px dashed #cfc5e8;border-radius:12px;padding:14px;display:grid;gap:10px;background:#faf8ff}
@@ -351,8 +352,8 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797631174"></script>
-<script src="acct.js?v=1797631174"></script>
+<script src="games.js?v=1797632155"></script>
+<script src="acct.js?v=1797632155"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -408,6 +409,20 @@ function fillCrests(root) {
     const id = TEAM.get(norm(el.dataset.t)) || PLAYER.get(norm(el.dataset.p));
     if (id) { el.innerHTML = crestImg(id); el.dataset.done = 1; }
     else if (GL) { el.innerHTML = `<em>${esc((el.dataset.t || el.dataset.p || "?").replace(/^(FC|AC|AS|SC|1\.)\s+/i, "").slice(0, 1))}</em>`; el.dataset.done = 1; }
+  });
+  linkPlayers(root);
+}
+// player names in charts and tables link to their player page
+const PID = new Map(), PIDN = new Map();
+function linkPlayers(root) {
+  if (!PID.size && !PIDN.size) return;
+  root.querySelectorAll("span.cr[data-p]:not([data-pl])").forEach(el => {
+    const nm = el.dataset.p; if (!nm || el.closest("a")) return;
+    el.dataset.pl = 1;
+    const tid = TEAM.get(norm(el.dataset.t || ""));
+    const id = (tid && PID.get(norm(nm) + "|" + tid)) || PIDN.get(norm(nm));
+    const b = el.parentNode && el.parentNode.querySelector("b");
+    if (id && b && !b.querySelector("a")) b.innerHTML = `<a class="plk" href="player.html?id=${Number(id)}">${b.innerHTML}</a>`;
   });
 }
 
@@ -686,6 +701,7 @@ Promise.all([fetch("data/blog.json").then(r => r.json()), fetch("data/tables.jso
   if (t) t.comps.forEach(c => c.rows.forEach(r => { const m = /teams\/(\d+)/.exec(r.logo || ""); if (m && !TEAM.has(norm(r.team))) TEAM.set(norm(r.team), +m[1]); }));
   route(); addEventListener("hashchange", route);
   fetch("data/games.json").then(r => r.json()).then(g => { g.players.forEach(p => { if (!p.teamId) return; if (!TEAM.has(norm(p.team))) TEAM.set(norm(p.team), p.teamId); PLAYER.set(norm(p.full), p.teamId); if (!PLAYER.has(norm(p.name))) PLAYER.set(norm(p.name), p.teamId); }); }).catch(() => {}).finally(() => { GL = true; fillCrests(app); });
+  fetch("data/pidx.json").then(r => r.json()).then(d => { const cnt = new Map(); Object.entries(d.names).forEach(([k, id]) => { const i = k.lastIndexOf("|"), n = norm(k.slice(0, i)); PID.set(n + "|" + k.slice(i + 1), id); cnt.set(n, (cnt.get(n) || 0) + 1); PIDN.set(n, id); }); cnt.forEach((c, n) => { if (c > 1) PIDN.delete(n); }); linkPlayers(app); }).catch(() => {});
   ACCT.ready.then(async s => {
     S = s;
     if (s.sb) { const { data, error } = await s.sb.from("feed").select("*").order("featured", { ascending: false }).order("created_at", { ascending: false }).limit(60); community = !error; COM = data || []; const r = await s.sb.rpc("founding_left"); FL = r.error ? 0 : r.data; }

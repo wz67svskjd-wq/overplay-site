@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Player · Overplay</title>
+<meta name="description" content="Player profile on Overplay: Overplay Rating, season stats with percentiles, match-by-match form and transfer career.">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1797632155">
+<link rel="stylesheet" href="games.css?v=1797632155">
+<style>
+body.g{background:var(--paper);color:var(--ink)}
+.g main.pm{padding:0 max(4vw,16px) 64px}
+a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;text-underline-offset:3px}
+/* hero */
+.ph{background:radial-gradient(120% 140% at 85% 0%,#3b2178 0%,#2f1857 38%,#1d0f38 100%);color:#fff;padding:18px max(4vw,16px) 34px}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.pback{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px 0 12px;border-radius:999px;border:1.5px solid #c3b2ff66;color:#fff;font:700 14px Inter,sans-serif;text-decoration:none;background:#ffffff0d}
+.pback:hover{background:#c3b2ff;color:#1d0f38;border-color:#c3b2ff}
+.pback svg{width:16px;height:16px}
+.psrch{flex:1 1 260px;max-width:380px}
+.psrch input{padding:11px 16px;font-size:15px;border-radius:999px;background:#ffffff12;border-color:#ffffff26}
+.psrch input::placeholder{color:#b9aed6}
+.phero{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:28px;align-items:center}
+.shirt svg{width:150px;height:150px;display:block;filter:drop-shadow(0 14px 24px #0006)}
+.pkick{display:flex;align-items:center;gap:10px;font:700 14px Inter,sans-serif;color:#d8cdfa;flex-wrap:wrap}
+.pkick img{width:30px;height:30px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
+.pkick a{color:#fff;text-decoration:none}.pkick a:hover{text-decoration:underline}
+.pname{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,6.4vw,80px);line-height:.95;margin:10px 0 6px;overflow-wrap:anywhere;color:#fff}
+.pfull{color:#b9aed6;margin:0 0 14px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#ffffff14;font:600 13px Inter,sans-serif;color:#fff}
+.chips .flag{width:20px;height:14px}
+.pnums{display:flex;gap:12px}
+.ptile{min-width:150px;padding:16px 18px;border-radius:18px;background:#ffffff0f;border:1px solid #ffffff1f;text-align:left}
+.ptile.ring{box-shadow:0 0 0 2px #c3b2ff;background:#c3b2ff1a}
+.ptile small{display:block;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c3b2ff}
+.ptile b{display:block;font:400 58px/1 Anton,Impact,sans-serif;margin:8px 0 6px;color:#fff;font-variant-numeric:tabular-nums}
+.ptile span{display:block;font-size:12px;color:#cfc4ec;line-height:1.35}
+.ptile.val b{font-size:42px;margin:14px 0 8px}
+@media(max-width:900px){.phero{grid-template-columns:96px minmax(0,1fr);gap:16px 18px}.shirt svg{width:96px;height:96px}.pnums{grid-column:1/-1}.ptile{flex:1;min-width:0}}
+@media(max-width:900px){.ptile{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}.ptile b,.ptile.val b{grid-row:1/3;grid-column:1;margin:0;font-size:46px}.ptile small,.ptile span{grid-column:2}.ptile span{margin-top:4px}}
+@media(max-width:520px){.ph{padding-top:12px}.phero{grid-template-columns:72px minmax(0,1fr)}.shirt svg{width:72px;height:72px}.pname{font-size:38px}.ptile{padding:12px 14px}.ptile b{font-size:40px}.ptile.val b{font-size:28px}.pnums{flex-wrap:wrap}.psrch{max-width:none}}
+/* sections */
+.psec{margin-top:28px}
+.psec>h2{font:400 26px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 6px;color:var(--ink)}
+.psec>.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.box{background:var(--card);border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px #1d0f3812}
+.glance{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:-22px;position:relative}
+.glance div{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:0 6px 20px #1d0f3818}
+.glance b{display:block;font:400 34px/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.glance span{display:block;margin-top:6px;font:800 11px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:900px){.glance{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.glance b{font-size:28px}.glance div{padding:12px}}
+.rank{margin:14px 0 0;font-size:16px;color:var(--ink)}
+.rank mark{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--lav) 70%,transparent) 55%);color:inherit;padding:0 2px;font-weight:800}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:980px){.cols{grid-template-columns:1fr}}
+/* stats */
+.sgrp+.sgrp{margin-top:18px}
+.sgrp h3{margin:0 0 6px;font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 54px 58px minmax(70px,140px) 30px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:14px;font-variant-numeric:tabular-nums}
+.srow .lb{font-weight:600;min-width:0}
+.srow .tt,.srow .p9{text-align:right;color:var(--mute)}.srow .p9{color:var(--ink);font-weight:700}
+.srow .bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--mute) 14%,transparent);overflow:hidden}
+.srow .bar i{display:block;height:100%;border-radius:99px;background:light-dark(#2f1857,#c3b2ff)}
+.srow .bar i.m{background:#8b78d9}.srow .bar i.l{background:light-dark(#cfc4ec,#4a3a78)}
+.srow .pc{text-align:right;font-weight:800;font-size:13px}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) 54px 58px minmax(70px,140px) 30px;gap:10px;font:700 10px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);padding-bottom:6px}
+.shead span{text-align:right}.shead span:first-child{text-align:left}
+@media(max-width:520px){.srow,.shead{grid-template-columns:minmax(0,1fr) 40px 46px 60px 26px;gap:7px}.srow{font-size:13px}}
+/* form */
+.fchart{position:relative;height:170px;display:flex;align-items:flex-end;gap:3px;padding:0 0 0 26px;margin-top:6px}
+.fchart .ax{position:absolute;left:0;right:0;border-top:1px dashed var(--rule);font:700 10px Inter,sans-serif;color:var(--mute)}
+.fchart .ax span{position:absolute;left:0;top:-7px;background:var(--card);padding-right:4px}
+.fchart .ax.avg{border-top:1.5px solid light-dark(#2f1857,#c3b2ff)}
+.fchart .ax.avg span{left:auto;right:0;padding:0 0 0 4px;color:var(--ink)}
+.fchart a{flex:1 1 0;min-width:3px;max-width:26px;border-radius:4px 4px 0 0;position:relative;z-index:1;display:block}
+.fchart a.t{background:light-dark(#2f1857,#c3b2ff)}.fchart a.g{background:#2fbf71}.fchart a.m{background:#9b8fc4}.fchart a.lo{background:#ff5c6c}
+.fchart a:hover{outline:2px solid var(--ink);outline-offset:1px}
+.fchart a.cup{background-image:repeating-linear-gradient(135deg,#ffffff40 0 3px,transparent 3px 7px)}
+.fkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mute);margin-top:10px}
+.fkey i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.best{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:16px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--lav) 20%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lav) 80%,transparent)}
+.best small{display:block;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.best b{display:block;font-size:15px}.best p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.r{display:inline-block;min-width:42px;text-align:center;line-height:1.4;padding:3px 0;border-radius:6px;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.r.t{background:var(--p);color:#fff}.r.g{background:#2fbf7124;color:light-dark(#1a7f4b,#5fd69a)}.r.m{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--ink)}.r.lo{background:#ff5c6c1f;color:light-dark(#b3303e,#ff8f9a)}
+.r.big{font-size:22px;min-width:64px;padding:8px 0;border-radius:10px}
+.mlist{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin-top:16px}
+.mlist td{padding:9px 6px;border-top:1px solid var(--rule);vertical-align:middle}
+.mlist td.d{color:var(--mute);font-size:12px;white-space:nowrap;line-height:1.25}.mlist td.d small{display:block;font-size:11px}
+.mlist td.o{min-width:0}.mlist td.o span{display:flex;align-items:center;gap:8px}.mlist td.o img{width:20px;height:20px;object-fit:contain;flex:none}
+.mlist td.o em{font-style:normal;color:var(--mute);font-size:12px;flex:none}
+.mlist td.o .on{display:block;min-width:0;line-height:1.25}.mlist td.o b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mlist td.o .on small{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mlist td.o .on small.hit{color:var(--ink);font-weight:700}
+.mlist td.s{white-space:nowrap;font-weight:700;text-align:center}.mlist td.s i{display:inline-block;width:18px;height:18px;line-height:18px;border-radius:4px;font:800 10px/18px Inter,sans-serif;font-style:normal;color:#fff;margin-right:6px;text-align:center}
+.mlist i.W{background:#2fbf71}.mlist i.D{background:#9b8fc4}.mlist i.L{background:#ff5c6c}
+.mlist td.ga{color:var(--mute);font-size:12px;white-space:nowrap;text-align:right}.mlist td.ga b{color:var(--ink)}
+.mlist td.rt{text-align:right;width:48px}
+.mlist{table-layout:fixed}.mlist col.c1{width:62px}.mlist col.c3{width:76px}.mlist col.c4{width:84px}.mlist col.c5{width:52px}
+@media(max-width:520px){.mlist col.c1{width:48px}.mlist col.c3{width:66px}.mlist td{padding:8px 3px}.mlist td.o span{gap:6px}}
+.more{margin-top:12px;background:none;border:1.5px solid var(--rule);color:var(--ink);border-radius:999px;padding:9px 16px;font:700 13px Inter,sans-serif;cursor:pointer}
+.more:hover{border-color:var(--ink)}
+.comps{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.comps th{font:700 10px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);text-align:right;padding:0 6px 8px}
+.comps td{padding:9px 6px;border-top:1px solid var(--rule);text-align:right}.comps .l{text-align:left}
+/* transfers */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.tl li:first-child{border-top:0}
+.tl .dt{font:800 13px Inter,sans-serif;color:var(--ink);line-height:1.2}.tl .dt small{display:block;font-weight:600;color:var(--mute);font-size:12px}
+.tl .mv{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;font-size:14px}
+.tl .cl{max-width:100%}.tl .cl:not(.to){color:var(--mute);font-size:13px}.tl .cl:not(.to) img{width:18px;height:18px;opacity:.85}
+.tl .cl{display:inline-flex;align-items:center;gap:7px;min-width:0;font-weight:600}
+.tl .cl img{width:22px;height:22px;object-fit:contain;flex:none}
+.tl .cl.to{font-weight:800}.tl .cl.to::before{content:"→";color:var(--mute);font-weight:600;margin-right:2px}
+.tl .ar{color:var(--mute);flex:none}
+.tl .ty{font:800 12px Inter,sans-serif;padding:5px 10px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--mute) 12%,transparent);color:var(--ink)}
+.tl .ty.fee{background:var(--p);color:#fff}.tl .ty.loan{background:color-mix(in srgb,var(--lav) 35%,transparent)}.tl .ty.free{background:#2fbf7124;color:light-dark(#1a7f4b,#5fd69a)}
+@media(max-width:520px){.tl li{grid-template-columns:58px minmax(0,1fr);gap:4px 10px}.tl .ty{grid-column:2;justify-self:start}}
+/* similar */
+.sim{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.sim a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px #1d0f3812;transition:transform .1s}
+.sim a:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--lav)}
+.sim img{width:34px;height:34px;object-fit:contain}
+.sim b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sim small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* share */
+.share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:30px;padding-top:20px;border-top:1px solid var(--rule)}
+.share b{font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);font:700 13px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{border-color:var(--ink)}
+.src{font-size:12px;color:var(--mute);margin:14px 0 0}
+.nf{max-width:560px;margin:40px auto;text-align:center}
+.nf h1{font:400 44px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 10px;color:#fff}
+.nf p{color:#cfc4ec}.nf .find{margin-top:18px;text-align:left}
+.load{padding:80px 0;text-align:center;color:#cfc4ec}
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <div class="links">
+      <a href="matches.html">Matches</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html">Games</a>
+      <a href="blog.html">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+    </div>
+  </div>
+</nav>
+<i class="gback" style="display:none"></i><header class="ph"><div class="wrap">
+  <div class="ptop"><a class="pback" id="back" href="tables.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg><span>Back</span></a><div class="find psrch"><input id="q" type="search" placeholder="Find another player" aria-label="Find another player"></div></div>
+  <div id="hero"><p class="load">Loading player…</p></div>
+</div></header>
+<main class="pm"><div class="wrap" id="main"></div></main>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js?v=1797632155"></script>
+<script src="acct.js?v=1797632155"></script>
+<script>
+const KITS = {"Arsenal":["#d81f26","#ffffff"],"Manchester City":["#6cabdd","#ffffff"],"Brighton":["#0057b8","#ffffff"],"Liverpool":["#c8102e","#ffffff"],"Brentford":["#e30613","#ffffff"],"Hull City":["#f5a12d","#111111"],"Leeds":["#ffffff","#1d428a"],"Chelsea":["#034694","#ffffff"],"Aston Villa":["#670e36","#95bfe5"],"Newcastle":["#111111","#ffffff"],"Bournemouth":["#b50e12","#111111"],"Tottenham":["#ffffff","#132257"],"Everton":["#003399","#ffffff"],"Nottingham Forest":["#dd0000","#ffffff"],"Coventry":["#59cbe8","#ffffff"],"Fulham":["#ffffff","#111111"],"Sunderland":["#eb172b","#ffffff"],"Ipswich":["#0033a0","#ffffff"],"Manchester United":["#da291c","#ffffff"],"Crystal Palace":["#1b458f","#c4122e"],"Barcelona":["#a50044","#004d98"],"Real Madrid":["#ffffff","#febe10"],"Atletico Madrid":["#cb3524","#ffffff"],"Real Betis":["#00954c","#ffffff"],"Sevilla":["#ffffff","#d81920"],"Real Sociedad":["#0067b1","#ffffff"],"Athletic Club":["#ee2523","#ffffff"],"Villarreal":["#ffe667","#005187"],"Alaves":["#0761af","#ffffff"],"Racing Santander":["#ffffff","#00a14b"],"Deportivo La Coruna":["#0057a0","#ffffff"],"Osasuna":["#d91a21","#0a346f"],"Espanyol":["#007fc8","#ffffff"],"Rayo Vallecano":["#ffffff","#e53027"],"Valencia":["#ffffff","#111111"],"Celta Vigo":["#8ac3ee","#ffffff"],"Levante":["#004d98","#b4053f"],"Getafe":["#005999","#ffffff"],"Elche":["#ffffff","#05642c"],"Malaga":["#87ceeb","#ffffff"],"Lazio":["#87d8f7","#ffffff"],"Inter":["#0068a8","#111111"],"AC Milan":["#fb090b","#111111"],"AS Roma":["#8e1f2f","#f0bc42"],"Como":["#003da5","#ffffff"],"Frosinone":["#ffd700","#0047ab"],"Juventus":["#ffffff","#111111"],"Bologna":["#1a2f48","#a21c26"],"Atalanta":["#1e71b8","#111111"],"Napoli":["#12a0d7","#ffffff"],"Genoa":["#a81c2a","#002f6c"],"Cagliari":["#a01f2d","#002350"],"Torino":["#8b1e2f","#ffffff"],"Monza":["#e41b23","#ffffff"],"Lecce":["#ffd700","#e30613"],"Fiorentina":["#482e92","#ffffff"],"Sassuolo":["#00a752","#111111"],"Parma":["#ffffff","#ffd200"],"Venezia":["#111111","#f68b1f"],"Udinese":["#ffffff","#111111"],"Borussia Dortmund":["#fde100","#111111"],"Bayer Leverkusen":["#e32221","#111111"],"SC Freiburg":["#e2001a","#111111"],"Bayern München":["#dc052d","#ffffff"],"RB Leipzig":["#ffffff","#dd0741"],"Eintracht Frankfurt":["#111111","#e1000f"],"Werder Bremen":["#1d9053","#ffffff"],"SV Elversberg":["#111111","#ffffff"],"FC Augsburg":["#ba3733","#46714d"],"VfB Stuttgart":["#ffffff","#e32219"],"1. FC Köln":["#ffffff","#ed1c24"],"FSV Mainz 05":["#c3141e","#ffffff"],"1899 Hoffenheim":["#1961b5","#ffffff"],"Hamburger SV":["#ffffff","#0a3c8c"],"SC Paderborn 07":["#005ca9","#111111"],"FC Schalke 04":["#004d9d","#ffffff"],"Union Berlin":["#eb1923","#ffffff"],"Borussia Mönchengladbach":["#ffffff","#111111"],"Paris Saint Germain":["#004170","#da291c"],"Marseille":["#ffffff","#2faee0"],"Paris FC":["#1b2a4a","#ffffff"],"Lyon":["#ffffff","#da0812"],"Monaco":["#e51b22","#ffffff"],"Rennes":["#e13327","#111111"],"Lille":["#e01e13","#20325f"],"Lorient":["#f58113","#111111"],"Stade Brestois 29":["#e30613","#ffffff"],"Lens":["#ffe500","#e30613"],"Nice":["#c8102e","#111111"],"Toulouse":["#6a2c91","#ffffff"],"Le Mans":["#e30613","#f7d117"],"Estac Troyes":["#0057b8","#ffffff"],"Strasbourg":["#009fe3","#ffffff"],"Auxerre":["#ffffff","#0055a4"],"Angers":["#111111","#ffffff"],"Le Havre":["#7ab8e0","#002f6c"],"PSV Eindhoven":["#ed1c24","#ffffff"],"Ajax":["#ffffff","#d2122e"],"Heerenveen":["#0054a6","#ffffff"],"Twente":["#e2001a","#ffffff"],"AZ Alkmaar":["#e30613","#ffffff"],"Feyenoord":["#e30613","#ffffff"],"Fortuna Sittard":["#ffe500","#00873f"],"Excelsior":["#e30613","#111111"],"Groningen":["#00a650","#ffffff"],"NEC Nijmegen":["#e30613","#00843d"],"GO Ahead Eagles":["#e30613","#ffd700"],"Cambuur":["#ffd700","#0057b8"],"Utrecht":["#e30613","#ffffff"],"PEC Zwolle":["#0054a6","#ffffff"],"Sparta Rotterdam":["#e30613","#ffffff"],"Telstar":["#ffffff","#e30613"],"ADO Den Haag":["#ffd700","#00843d"],"Willem II":["#e30613","#ffffff"],"FC Porto":["#003893","#ffffff"],"Benfica":["#e20e17","#ffffff"],"Sporting CP":["#00843d","#ffffff"],"Santa Clara":["#e30613","#ffffff"],"Arouca":["#ffd700","#0057b8"],"SC Braga":["#e30613","#ffffff"],"GIL Vicente":["#e30613","#0057b8"],"Academico Viseu":["#111111","#ffffff"],"Alverca":["#e30613","#ffffff"],"Famalicao":["#ffffff","#0057b8"],"Nacional":["#111111","#ffffff"],"Moreirense":["#00843d","#ffffff"],"Vitória SC":["#ffffff","#111111"],"Estrela":["#e30613","#00843d"],"Rio Ave":["#00843d","#ffffff"],"Casa Pia":["#111111","#ffffff"],"Maritimo":["#e30613","#00843d"],"Estoril":["#ffd700","#0057b8"],"Castellón":["#111111","#ffffff"],"Almeria":["#e30613","#ffffff"],"Granada CF":["#e30613","#ffffff"],"Girona":["#e30613","#ffffff"],"Mallorca":["#e30613","#111111"],"Burgos":["#ffffff","#111111"],"Eibar":["#7f1734","#0057b8"],"Cordoba":["#ffffff","#00843d"],"Las Palmas":["#ffd700","#0057b8"],"Valladolid":["#6a2c91","#ffffff"],"Oviedo":["#0057b8","#ffffff"],"Sporting Gijon":["#e30613","#ffffff"],"Tenerife":["#ffffff","#0057b8"],"Sabadell":["#0057b8","#ffffff"],"Eldense":["#e30613","#0057b8"],"FC Andorra":["#003b7a","#ffd700"],"Leganes":["#ffffff","#0057b8"],"Albacete":["#ffffff","#111111"],"Celta de Vigo II":["#8ac3ee","#ffffff"],"Real Sociedad II":["#0067b1","#ffffff"],"Cadiz":["#ffd700","#0057b8"],"AD Ceuta FC":["#ffffff","#111111"]};
+
+const { esc } = OP;
+const $ = id => document.getElementById(id);
+const PID = +new URLSearchParams(location.search).get("id");
+const COMP = { "eng.1": "Premier League", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
+const CSH = { "eng.1": "PL", "esp.1": "LL", "ita.1": "SA", "ger.1": "BL", "fra.1": "L1", "ned.1": "ED", "por.1": "LP", "esp.2": "LL2", "uefa.champions": "UCL", "uefa.europa": "UEL", "uefa.europa.conf": "UECL" };
+const POSL = { G: "Goalkeeper", D: "Defender", M: "Midfielder", F: "Forward" };
+const POSP = { G: "goalkeeper", D: "defender", M: "midfielder", F: "forward" };
+const LOCAL = new Set();  // clubs whose crest we host (our leagues); others load from the data provider's CDN
+const CR = (id, cls = "") => id ? `<img${cls ? ` class="${cls}"` : ""} src="${LOCAL.has(Number(id)) ? `crests/${Number(id)}.png` : `https://media.api-sports.io/football/teams/${Number(id)}.png`}" alt="" loading="lazy">` : "";
+const rc = r => r >= 8 ? "t" : r >= 7 ? "g" : r >= 6 ? "m" : "lo";
+const R = (r, big) => `<span class="r ${rc(r)}${big ? " big" : ""}">${Number(r).toFixed(1)}</span>`;
+const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+const fmtD = (s, o = { day: "numeric", month: "short" }) => new Date(s + "T12:00:00").toLocaleDateString("en-GB", o);
+const money = v => { if (v == null) return ""; if (v < 1000) v *= 1e6; return v >= 1e6 ? "€" + (v >= 1e8 ? Math.round(v / 1e6) : (Math.round(v / 1e5) / 10)).toString().replace(/\.0$/, "") + "M" : "€" + Math.round(v / 1e3) + "K"; };
+const X = (p, k) => (p.x && p.x[k]) || 0;
+const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+
+// back: go back when we came from this site, otherwise to the tables
+$("back").onclick = e => { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (er) {} };
+
+const opt = f => get("data/files.json").then(l => l && l.includes(f) ? get("data/" + f) : null);  // optional files: only fetch when built
+// match log: players in the bank always have one; others only when the name index lists them (avoids 404s for bad ids)
+const pmFor = players => !PID ? null : players.some(p => p.id === PID) ? get(`data/pm/${PID}.json`) : get("data/pidx.json").then(x => x && Object.values(x.names).includes(PID) ? get(`data/pm/${PID}.json`) : null);
+Promise.all([OP.load(), OP.load().then(pmFor), opt("transfers.json"), opt("values.json"), get("data/tables.json")]).then(([players, pm, TR, VAL, TAB]) => {
+  OP.search($("q"), () => players, p => location.href = "player.html?id=" + p.id);
+  const g = players.find(p => p.id === PID);
+  if (!g && !pm) return notFound(players);
+  players.forEach(p => LOCAL.add(p.teamId));
+  render(g, pm, players, (TR || {})[PID] || [], VAL && VAL[PID], TAB);
+}).catch(err => { console.warn(err); $("hero").innerHTML = `<p class="load">This page could not load. Try again later.</p>`; });
+
+function notFound(players) {
+  document.title = "Player not found · Overplay";
+  document.querySelector(".psrch").style.visibility = "hidden"; document.querySelector("main.pm").hidden = true;
+  $("hero").innerHTML = `<div class="nf"><h1>Player not found</h1><p>We could not find that player. Search for anyone in our eight leagues.</p><div class="find"><input id="q2" type="search" placeholder="Type a player's name" aria-label="Search players"></div></div>`;
+  OP.search($("q2"), () => players, p => location.href = "player.html?id=" + p.id);
+  $("q2").focus();
+}
+
+function shirt(team, no) {
+  const [c1, c2] = KITS[team] || ["#3b2178", "#ffffff"];
+  const light = /^#(f|e)[0-9a-f](f|e)[0-9a-f](f|e)/i.test(c1);
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M40 10 L20 17 L3 38 L18 52 L29 44 L29 112 L91 112 L91 44 L102 52 L117 38 L100 17 L80 10 Q60 24 40 10 Z" fill="${esc(c1)}" stroke="${light ? "#00000033" : "#ffffff26"}" stroke-width="1.5"/><path d="M40 10 Q60 24 80 10" fill="none" stroke="${esc(c2)}" stroke-width="3"/>${no ? `<text x="60" y="88" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="${String(no).length > 1 ? 44 : 50}" fill="${esc(c2)}">${Number(no)}</text>` : ""}</svg>`;
+}
+
+// ---- stat definitions: [label, total(p), ratio?, lowerIsBetter, minDenominator(p)]
+const per = (p, v) => v / p.min * 90;
+const GROUPS_OUT = [
+  ["Attacking", [
+    ["Goals", p => p.g], ["Shots", p => X(p, "sh")], ["Shots on target", p => X(p, "sot")],
+    ["Shot accuracy", p => X(p, "sh") >= 5 ? X(p, "sot") / X(p, "sh") * 100 : null, 1],
+    ["Dribbles completed", p => X(p, "drs")], ["Dribble success", p => X(p, "dra") >= 5 ? X(p, "drs") / X(p, "dra") * 100 : null, 1],
+    ["Fouls won", p => X(p, "fd")]]],
+  ["Passing and creating", [
+    ["Assists", p => p.a], ["Goal contributions", p => p.g + p.a], ["Key passes", p => X(p, "kp")], ["Passes", p => X(p, "pas")],
+    ["Pass accuracy", p => X(p, "pas") >= 50 ? X(p, "pacc") / X(p, "pas") * 100 : null, 1]]],
+  ["Defending", [
+    ["Tackles", p => X(p, "tk")], ["Interceptions", p => X(p, "int")], ["Blocks", p => X(p, "blk")],
+    ["Duels won", p => X(p, "duw")], ["Duel success", p => X(p, "du") >= 10 ? X(p, "duw") / X(p, "du") * 100 : null, 1]]],
+  ["Discipline", [["Fouls committed", p => X(p, "fc"), 0, 1], ["Yellow cards", p => X(p, "yc"), 0, 1], ["Red cards", p => X(p, "rc"), 0, 1]]]];
+const GROUPS_GK = [
+  ["Goalkeeping", [
+    ["Saves", p => X(p, "sv")], ["Save rate", p => X(p, "sv") + X(p, "gc") >= 10 ? X(p, "sv") / (X(p, "sv") + X(p, "gc")) * 100 : null, 1],
+    ["Goals conceded", p => X(p, "gc"), 0, 1], ["Clean sheets", p => X(p, "cs")], ["Clean sheet rate", p => p.apps ? X(p, "cs") / p.apps * 100 : null, 1]]],
+  ["Distribution", [["Passes", p => X(p, "pas")], ["Pass accuracy", p => X(p, "pas") >= 50 ? X(p, "pacc") / X(p, "pas") * 100 : null, 1]]],
+  ["Discipline", [["Fouls committed", p => X(p, "fc"), 0, 1], ["Yellow cards", p => X(p, "yc"), 0, 1], ["Red cards", p => X(p, "rc"), 0, 1]]]];
+function pctile(pool, f, v, lower) {
+  const vals = pool.map(f).filter(x => x != null); if (!vals.length || v == null) return null;
+  let below = 0, eq = 0; vals.forEach(x => { if (x < v) below++; else if (x === v) eq++; });
+  const pc = (below + eq / 2) / vals.length * 100;
+  return Math.round(lower ? 100 - pc : pc);
+}
+function statsHtml(g, pool) {
+  const groups = g.pos === "G" ? GROUPS_GK : GROUPS_OUT;
+  return groups.map(([gt, rows]) => `<div class="sgrp"><h3>${gt}</h3>${rows.map(([lb, f, ratio, lower]) => {
+    const tot = f(g); if (tot == null && !ratio) return "";
+    const val = ratio ? tot : per(g, tot);
+    const pc = pctile(pool, ratio ? f : (p => { const t = f(p); return t == null ? null : per(p, t); }), val, lower);
+    const tier = pc == null ? "l" : pc >= 75 ? "" : pc >= 40 ? "m" : "l";
+    return `<div class="srow"><span class="lb">${lb}</span><span class="tt">${tot == null ? "–" : ratio ? Math.round(tot) + "%" : tot}</span><span class="p9">${ratio ? "" : val.toFixed(2)}</span><span class="bar" title="${pc == null ? "" : `Better than ${pc}% of ${POSP[g.pos]}s`}"><i class="${tier}" style="width:${pc == null ? 0 : Math.max(pc, 3)}%"></i></span><span class="pc">${pc == null ? "" : pc}</span></div>`;
+  }).join("")}</div>`).join("");
+}
+
+function similar(g, pool) {
+  const feats = g.pos === "G" ? ["sv", "gc", "cs", "pas", "pacc", "duw"] : ["g", "a", "sh", "sot", "kp", "pas", "tk", "int", "blk", "duw", "drs", "fd", "fc"];
+  const val = (p, k) => (k === "g" ? p.g : k === "a" ? p.a : X(p, k)) / p.min * 90;
+  const cand = pool.filter(p => p.id !== g.id);
+  const all = pool.concat(pool.includes(g) ? [] : [g]);
+  const st = feats.map(k => { const xs = all.map(p => val(p, k)); const m = xs.reduce((a, b) => a + b, 0) / xs.length; const sd = Math.sqrt(xs.reduce((a, b) => a + (b - m) ** 2, 0) / xs.length) || 1; return [m, sd]; });
+  const rs = all.filter(p => p.r).map(p => p.r), rm = rs.reduce((a, b) => a + b, 0) / (rs.length || 1), rsd = Math.sqrt(rs.reduce((a, b) => a + (b - rm) ** 2, 0) / (rs.length || 1)) || 1;
+  const vec = p => feats.map((k, i) => (val(p, k) - st[i][0]) / st[i][1]).concat([((p.r || rm) - rm) / rsd * 1.5]);
+  const v0 = vec(g);
+  return cand.map(p => ({ p, d: vec(p).reduce((a, x, i) => a + (x - v0[i]) ** 2, 0) })).sort((a, b) => a.d - b.d).slice(0, 6).map(o => o.p);
+}
+
+function render(g, pm, players, TR, VAL, TAB) {
+  const info = pm ? pm.p : {};
+  const name = info.name || (g && g.full) || "Player";
+  const team = g ? g.team : info.team, teamId = g ? g.teamId : info.teamId, pos = g ? g.pos : info.pos;
+  const lgCount = {}; (pm ? pm.m : []).forEach(m => lgCount[m[1]] = (lgCount[m[1]] || 0) + 1);
+  const lg = g ? g.lg : ((pm.s.find(s => !s[0].startsWith("uefa")) || pm.s[0] || [])[0] || Object.keys(lgCount).sort((a, b) => lgCount[b] - lgCount[a])[0]);
+  const seasonR = g ? g.r : ((pm.s.find(s => s[0] === lg) || [])[3]);
+  document.title = `${name} · ${team} · Overplay`;
+  const md = document.querySelector('meta[name="description"]'); if (md) md.content = `${name} (${team}): Overplay Rating, season stats, match-by-match form and transfer history.`;
+
+  // club position
+  let posTxt = "";
+  const tc = TAB && TAB.comps.find(c => c.code === lg);
+  const trow = tc && tc.rows.find(r => (/teams\/(\d+)/.exec(r.logo || "") || [])[1] === String(teamId));
+  if (trow) posTxt = ` · ${ord(trow.rank)}`;
+
+  // ranking in league + position
+  let rankHtml = "", RK = 0;
+  if (g && g.r) {
+    const peers = players.filter(p => p.lg === g.lg && p.pos === g.pos && p.r).sort((a, b) => b.r - a.r || b.min - a.min);
+    const rk = peers.findIndex(p => p.id === g.id) + 1;
+    const allL = players.filter(p => p.lg === g.lg && p.r).sort((a, b) => b.r - a.r || b.min - a.min);
+    const rk2 = allL.findIndex(p => p.id === g.id) + 1;
+    RK = rk;
+    if (rk) rankHtml = `<p class="rank">The <mark>${rk === 1 ? "" : ord(rk) + " "}best-rated ${POSP[g.pos]}</mark> ${/Premier|Bundesliga|Eredivisie/.test(g.league) ? "in the" : "in"} ${esc(g.league)} this season, and ${ord(rk2)} of ${allL.length} players overall.</p>`;
+  }
+
+  const age = g && g.age ? `<span>${g.age} years</span>` : "";
+  const nat = g && g.nat ? `<span>${OP.flag(g.flag)}${esc(g.nat)}</span>` : "";
+  $("hero").innerHTML = `<div class="phero">
+    <div class="shirt">${shirt(team, g && g.no)}</div>
+    <div><div class="pkick">${CR(teamId)}<a href="tables.html#${esc((lg || "").replace(/\./g, "-"))}">${esc(team)}</a><span>·</span><span>${esc(COMP[lg] || "")}${posTxt}</span></div>
+      <h1 class="pname">${esc(name)}</h1>${g && g.full && g.full !== name ? `<p class="pfull">${esc(g.full)}</p>` : `<p class="pfull"></p>`}
+      <div class="chips"><span>${POSL[pos] || ""}</span>${g && g.no ? `<span>No. ${Number(g.no)}</span>` : ""}${age}${nat}</div></div>
+    <div class="pnums">${seasonR ? `<div class="ptile ring"><small>Overplay Rating</small><b>${Number(seasonR).toFixed(1)}</b><span>Season, ${esc(COMP[lg] || "")}</span></div>` : ""}${VAL && VAL.v ? `<div class="ptile val"><small>Overplay Value</small><b>${money(VAL.v)}</b><span>Overplay estimate${VAL.lo && VAL.hi ? `<br>${money(VAL.lo)}–${money(VAL.hi)}` : ""}</span></div>` : ""}</div>
+  </div>`;
+
+  const H = [];
+  // 2. glance
+  if (g) {
+    const ga90 = ((g.g + g.a) / g.min * 90).toFixed(2);
+    const tiles = [[g.apps, "Apps"], [g.min.toLocaleString("en"), "Minutes"], [g.g, "Goals"], [g.a, "Assists"], [ga90, "G+A per 90"], [RK ? "#" + RK : "–", "Rank, " + ({ G: "GKs", D: "defenders", M: "midfielders", F: "forwards" })[g.pos]]];
+    if (g.pos === "G") { tiles[2] = [X(g, "cs"), "Clean sheets"]; tiles[3] = [X(g, "sv"), "Saves"]; tiles[4] = [X(g, "sv") + X(g, "gc") ? Math.round(X(g, "sv") / (X(g, "sv") + X(g, "gc")) * 100) + "%" : "–", "Save rate"]; }
+    H.push(`<div class="glance">${tiles.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>${rankHtml}`);
+  } else if (pm.m.length) {
+    const sm = k => pm.m.reduce((a, m) => a + m[k], 0);
+    H.push(`<div class="glance">${[[pm.m.length, "Rated games"], [sm(7).toLocaleString("en"), "Minutes"], [sm(9), "Goals"], [sm(10), "Assists"], [Object.keys(lgCount).length, Object.keys(lgCount).length > 1 ? "Competitions" : "Competition"], [(sm(8) / pm.m.length).toFixed(1), "Avg match rating"]].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div><p class="rank">Full season stats appear once a player reaches 450 league minutes in one of our eight leagues.</p>`);
+  }
+
+  // 3 + 4 in two columns
+  const left = [], right = [];
+  const ms = pm ? pm.m : [];
+  if (ms.length) {
+    const chron = ms.slice(0, 30).reverse();
+    const avg = ms.reduce((a, m) => a + m[8], 0) / ms.length;
+    const y = r => Math.max(4, (Math.min(r, 10) - 3) / 7 * 100);
+    const best = ms.reduce((b, m) => m[8] > b[8] ? m : b, ms[0]);
+    const res = m => m[5] > m[6] ? "W" : m[5] < m[6] ? "L" : "D";
+    const ga = m => [m[9] ? m[9] + (m[9] > 1 ? " goals" : " goal") : "", m[10] ? m[10] + (m[10] > 1 ? " assists" : " assist") : "", m[7] + " min"].filter(Boolean).join(" · ");
+    const row = m => `<tr><td class="d">${fmtD(m[0])}<small>${CSH[m[1]] || ""}</small></td><td class="o"><span><em>${m[4] === "H" ? "vs" : "at"}</em>${CR(m[2])}<span class="on"><b>${esc(m[3])}</b><small class="${m[9] || m[10] ? "hit" : ""}">${ga(m)}</small></span></span></td><td class="s"><i class="${res(m)}">${res(m)}</i>${m[5]}–${m[6]}</td><td class="rt">${R(m[8])}</td></tr>`;
+    left.push(`<section class="psec"><h2>Rating form</h2><p class="sub">Overplay match ratings, ${chron.length > 1 ? `last ${chron.length} games` : "one game so far"}. 6.0 is an average game.</p><div class="box">
+      <div class="fchart" role="img" aria-label="Match ratings chart">${[4, 6, 8, 10].map(v => `<div class="ax" style="bottom:${y(v)}%"><span>${v}</span></div>`).join("")}<div class="ax avg" style="bottom:${y(avg)}%"></div>${chron.map(m => `<a class="${rc(m[8])}${m[1].startsWith("uefa") ? " cup" : ""}" style="height:${y(m[8])}%" title="${esc(fmtD(m[0]))} ${m[4] === "H" ? "vs" : "at"} ${esc(m[3])} (${esc(COMP[m[1]] || "")}): ${m[8].toFixed(1)}"></a>`).join("")}</div>
+      <div class="fkey"><span><i style="height:2px;width:14px;border-radius:0;vertical-align:3px;background:light-dark(#2f1857,#c3b2ff)"></i>Average ${avg.toFixed(1)}</span><span><i style="background:light-dark(#2f1857,#c3b2ff)"></i>8.0+</span><span><i style="background:#2fbf71"></i>7.0–7.9</span><span><i style="background:#9b8fc4"></i>6.0–6.9</span><span><i style="background:#ff5c6c"></i>Below 6.0</span><span><i style="background:#9b8fc4;background-image:repeating-linear-gradient(135deg,#ffffff70 0 2px,transparent 2px 5px)"></i>European cup</span></div>
+      <div class="best">${R(best[8], 1)}<div><small>Best game</small><b>${best[4] === "H" ? "vs" : "at"} ${esc(best[3])}, ${best[5]}–${best[6]}</b><p>${esc(fmtD(best[0], { day: "numeric", month: "long", year: "numeric" }))} · ${esc(COMP[best[1]] || "")}${best[11] ? " · " + esc(best[11]) : ""}</p></div></div>
+      <table class="mlist"><colgroup><col class="c1"><col><col class="c3"><col class="c5"></colgroup><tbody id="mrows">${ms.slice(0, 8).map(row).join("")}</tbody></table>${ms.length > 8 ? `<button class="more" id="mmore" type="button">Show all ${ms.length} matches</button>` : ""}
+    </div></section>`);
+    setTimeout(() => { const b = $("mmore"); if (b) b.onclick = () => { $("mrows").innerHTML = ms.map(row).join(""); b.remove(); }; });
+  }
+  if (pm && pm.s.length > 1 || (pm && pm.s.length && !g)) {
+    left.push(`<section class="psec"><h2>By competition</h2><div class="box"><table class="comps"><thead><tr><th class="l">Competition</th><th>Apps</th><th>Mins</th><th>Rating</th></tr></thead><tbody>${pm.s.map(s => `<tr><td class="l">${esc(COMP[s[0]] || s[0])}</td><td>${s[1]}</td><td>${s[2].toLocaleString("en")}</td><td>${R(s[3])}</td></tr>`).join("")}</tbody></table></div></section>`);
+  }
+  let pool = [];
+  if (g) {
+    pool = players.filter(p => p.pos === g.pos && p.min >= 450);
+    right.push(`<section class="psec"><h2>Season stats</h2><p class="sub">League matches. Per 90 minutes, with percentile against ${pool.length} ${POSP[g.pos]}s across our eight leagues (450+ minutes).</p><div class="box"><div class="shead"><span>Stat</span><span>Total</span><span>Per 90</span><span>Percentile</span><span></span></div>${statsHtml(g, pool)}</div></section>`);
+  }
+  // 5. transfers
+  if (TR.length) {
+    const tcls = t => /\d/.test(t) ? "fee" : /loan/i.test(t) ? "loan" : /free/i.test(t) ? "free" : "";
+    const tlab = t => !t || /^(raise|transfer)$/i.test(t) ? "Transfer" : /back from loan|return from loan/i.test(t) ? "Loan return" : /free/i.test(t) ? "Free" : t;
+    right.push(`<section class="psec"><h2>Transfer career</h2><p class="sub">Most recent first. Fees as reported.</p><div class="box"><ol class="tl">${TR.map(t => `<li><span class="dt">${t.date ? esc(fmtD(t.date, { month: "short" })) : ""}<small>${t.date ? t.date.slice(0, 4) : ""}</small></span><span class="mv"><span class="cl">${CR(t.fromId)}${esc(t.from || "Unknown")}</span><span class="cl to">${CR(t.toId)}${esc(t.to || "Unknown")}</span></span><span class="ty ${tcls(t.type)}">${esc(tlab(t.type))}</span></li>`).join("")}</ol></div></section>`);
+  }
+  H.push(`<div class="cols"><div>${left.join("")}</div><div>${right.join("")}</div></div>`);
+
+  // 6. similar
+  if (g && pool.length > 6) {
+    const sim = similar(g, pool);
+    H.push(`<section class="psec"><h2>Similar players</h2><p class="sub">Closest per-90 profiles among ${POSP[g.pos]}s in our eight leagues.</p><div class="sim">${sim.map(p => `<a href="player.html?id=${p.id}">${CR(p.teamId)}<span><b>${esc(p.full && p.full.length < 24 ? p.full : p.name)}</b><small>${esc(p.team)} · ${esc(CSH[p.lg] ? COMP[p.lg] : "")}</small></span>${p.r ? R(p.r) : ""}</a>`).join("")}</div></section>`);
+  }
+  // 7. share
+  const url = location.origin + location.pathname + "?id=" + PID;
+  const txt = `${name} on Overplay: rating, stats and transfer career`;
+  H.push(`<div class="share"><b>Share</b><button type="button" id="copy">Copy link</button><a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(url)}" target="_blank" rel="noopener">Post on X</a><a href="https://wa.me/?text=${encodeURIComponent(txt + " " + url)}" target="_blank" rel="noopener">WhatsApp</a></div>
+  <p class="src">Data: Overplay, licensed match data. Season Overplay Rating grades a player's season against his league; match ratings use the 0–10 game scale.${VAL && VAL.v ? " Overplay Value is Overplay's own estimate, not an official market value." : ""}</p>`);
+  $("main").innerHTML = H.join("");
+  $("copy").onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => OP.toast("Link copied")).catch(() => OP.toast(url)); };
+}
+
+</script>
+</body>
+</html>
