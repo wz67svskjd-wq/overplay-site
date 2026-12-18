@@ -13,7 +13,12 @@
 .steps div{background:var(--card);border-radius:16px;padding:20px;box-shadow:inset 0 0 0 1.5px var(--rule)}
 .steps b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;display:block;line-height:1.05;margin-bottom:6px}
 .steps p{color:var(--mute);font-size:15px}
-.scale{background:var(--pd);color:var(--w)}
+.pts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:6px;color:#ddd5f2;font-size:clamp(16px,1.5vw,18px);font-weight:600}
+.pts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lav);margin-right:12px;vertical-align:middle}
+.nums{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.nums div{background:#ffffff12;border-radius:14px;padding:12px 18px;min-width:120px}
+.nums b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1}
+.nums span{font-size:13px;color:#cfc4ec;font-weight:600}
 .bars{display:grid;gap:12px;margin-top:28px;max-width:900px}
 .bar{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:14px;align-items:center}
 .bar .lab{font-family:Anton,Impact,sans-serif;font-size:26px}
@@ -54,30 +59,14 @@ td .meta{display:block;color:var(--mute);font-weight:500;font-size:13px}
   <div class="wrap">
     <p class="kick">Our own player rating</p>
     <h1>Overplay <em>Rating</em></h1>
-    <p class="lead">Every player, every match, on a strict 0–10 scale. A typical game is a 6.0. An 8 means something. A 10 has not happened yet.</p>
+    <ul class="pts">
+      <li>Every action is valued in goals, fitted on thousands of real matches.</li>
+      <li>Mistakes cost in full. Players are compared with their own position.</li>
+      <li>Strict on purpose: an 8 is rare, a 10 hasn't happened.</li>
+    </ul>
+    <div class="nums" id="bars"></div>
   </div>
 </header>
-
-<section class="band">
-  <div class="wrap">
-    <h2>How it works</h2>
-    <div class="steps">
-      <div><b>Every action counts in goals</b><p>Each action is worth what it is worth in goals, fitted on thousands of real matches: a goal is 1.0, a shot on target, a key pass or an interception much less.</p></div>
-      <div><b>Mistakes cost in full</b><p>Cards, penalties conceded, own goals and goals conceded while you are on the pitch all count against you. A red card costs more when it is early or the score is level.</p></div>
-      <div><b>Compared with your position</b><p>Each player is measured against the typical game in his position, so defenders are not punished for not scoring.</p></div>
-      <div><b>A fixed, strict scale</b><p>Scores become grades on a published scale. Under 10 minutes: no rating. Under 30 minutes: at most 7.0. A 9 needs excellence in two areas.</p></div>
-      <div><b>Season ratings</b><p>All matches combined, weighted by minutes; players need 40% of their team's minutes, and the season scale is even stricter.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="scale band">
-  <div class="wrap">
-    <h2>The scale</h2>
-    <div class="bars" id="bars"></div>
-    <p class="note" id="scalenote">Share of all performances of 60+ minutes this season reaching each grade.</p>
-  </div>
-</section>
 
 <section class="band">
   <div class="wrap">
@@ -143,10 +132,9 @@ function draw() {
 fetch("data/ratings.json").then(r => r.json()).then(d => {
   data = d;
   $("lg").insertAdjacentHTML("beforeend", Object.entries(d.comps).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join(""));
-  const D = d.dist;
-  $("bars").innerHTML = [["6.0", "Typical", 50, "#6b6585", "half of all games"], ["7+", "Very good", D.p7, "#2a9d63"], ["8+", "Elite", D.p8, "#c3b2ff"], ["9+", "Historic", D.p9, "#ffffff"]]
-    .map(([lab, name, pct, c, txt]) => `<div class="bar"><span class="lab">${lab}</span><div class="track" title="${name}"><div class="fill" style="width:${Math.max(0.6, Math.min(100, pct))}%;background:${c}"></div></div><span class="pct">${txt ? "median" : pct.toFixed(pct < 1 ? 2 : 1) + "%"}</span></div>`).join("");
-  $("scalenote").textContent = `Share of ${D.n.toLocaleString("en")} performances of 60+ minutes this season reaching each grade. No player has reached a 10.`;
+  const D = d.dist, f = x => x.toFixed(x < 1 ? 2 : 1) + "%";
+  $("bars").innerHTML = [["6.0", "typical game"], ["7+", f(D.p7) + " of games"], ["8+", f(D.p8) + " of games"], ["9+", f(D.p9) + " of games"]]
+    .map(([n, t], i) => `<div><b style="color:${["#fff", "#5fd69a", "#c3b2ff", "#fff"][i]}">${n}</b><span>${t}</span></div>`).join("");
   $("tops").innerHTML = d.top.map(t => `<div>${badge(t[0])}<b>${esc(t[1])}</b><span>${esc(t[2])} vs ${esc(t[3])} · ${esc(d.comps[t[5]] || t[5])} · ${esc(t[4])}${t[6] ? " · " + esc(t[6]) : ""}</span></div>`).join("");
   $("updated").textContent = `Ratings updated ${d.updated} · model v${d.version} · © 2026 Overplay`;
   $("lg").value = filt.lg;
