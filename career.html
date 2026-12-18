@@ -137,6 +137,97 @@
 .faces button{padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:#0c0620}
 .faces button[aria-pressed=true]{border-color:var(--lav);box-shadow:0 0 0 3px #c3b2ff55}
 .cc .endav{display:none}
+.ctab{display:grid;gap:8px;max-width:980px;margin:0 auto;max-height:470px;overflow:auto;padding-right:4px}
+.crow{display:grid;grid-template-columns:54px minmax(0,1.6fr) repeat(3,64px) minmax(0,1.6fr);gap:12px;align-items:center;background:#ffffff0d;border:1px solid #c3b2ff22;border-radius:14px;padding:8px 14px;text-align:left;animation:pop .4s both}
+@media(max-width:760px){.crow{grid-template-columns:44px minmax(0,1fr) repeat(3,48px)}.crow .ctr{grid-column:1/-1}}
+.crow .shirt{width:54px;max-width:none;margin:0;filter:none}
+.crow .cn{display:flex;align-items:center;gap:10px;min-width:0}
+.crow .cn img{width:34px;height:34px;object-fit:contain;flex:none}
+.crow .cn b{display:block;font-weight:800;font-size:15px}.crow .cn b i{font-style:normal;font-size:11px;background:#e8b931;color:#241500;padding:2px 6px;border-radius:6px;margin-left:4px}
+.crow .cn small{color:#b9aed6;font-weight:600}
+.crow .cs{text-align:center}.crow .cs b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;line-height:1}.crow .cs small{font:800 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9d90c6}
+.crow .ctr{display:flex;flex-wrap:wrap;gap:6px}.crow .ctr span{display:inline-flex;align-items:center;gap:4px;font:800 12px Inter,sans-serif;background:#e8b9311f;border:1px solid #e8b93155;border-radius:999px;padding:3px 8px 3px 4px}
+.crow .ctr svg{width:18px;height:18px}.crow .ctr small{color:#7d6db3;font-weight:700}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps i{font-style:normal;font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px;border:1.5px solid #3a2766;color:#7d6db3}
+.steps i.on{background:var(--lav);color:var(--pd);border-color:var(--lav)}
+.idgrid{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:22px;padding:22px}
+@media(max-width:980px){.idgrid{grid-template-columns:1fr}}
+.idgrid h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;margin:0 0 12px;text-align:center}
+.shirt{width:100%;max-width:240px;display:block;margin:0 auto 10px;filter:drop-shadow(0 12px 20px #0008)}
+.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
+.idgrid label,.idgrid .lb{display:block;font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6;margin:10px 0 6px}
+.idgrid input{width:100%;font:800 18px Inter,sans-serif;text-align:center;padding:12px;border-radius:12px;border:2px solid #3a2766;background:#0c0620;color:var(--w);outline:none;margin-top:6px;text-transform:uppercase}
+.idgrid input:focus{border-color:var(--lav)}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0c0620;border:2px solid #3a2766;border-radius:12px;padding:4px}
+.seg2 button{min-height:42px;border:0;border-radius:9px;background:none;color:#9d90c6;font:800 15px Inter,sans-serif;cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--lav);color:var(--pd)}
+.srch{text-transform:none!important;text-align:left!important;font-weight:600!important;font-size:15px!important;margin:0 0 10px!important}
+.nats{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:430px;overflow:auto;padding-right:4px}
+.nats button{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid transparent;background:#160d33;color:var(--w);font:700 14px Inter,sans-serif;cursor:pointer;text-align:left}
+.nats button .flag{width:28px;height:20px}
+.nats button[aria-pressed=true]{border-color:var(--lav);background:#2a1a5a}
+.ppitch{position:relative;aspect-ratio:3/4;border-radius:16px;background:repeating-linear-gradient(0deg,#1b1040 0 10%,#1f1349 10% 20%);border:2px solid #3a2766;max-width:340px;margin:0 auto}
+.ppitch::before{content:"";position:absolute;inset:5%;border:2px solid #c3b2ff33;border-radius:6px}
+.ppitch::after{content:"";position:absolute;left:50%;top:50%;width:28%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #c3b2ff33;border-radius:50%}
+.ppitch button{position:absolute;transform:translate(-50%,-50%);z-index:1;min-width:52px;min-height:40px;border-radius:999px;border:2px solid #4a3590;background:#0c0620;color:#cfc4ec;font:800 13px Inter,sans-serif;cursor:pointer}
+.ppitch button[aria-pressed=true]{background:var(--lav);color:var(--pd);border-color:var(--lav);box-shadow:0 0 0 5px #c3b2ff33}
+.nextbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.nextbar span{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:#cfc4ec}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.offers{grid-template-columns:1fr}}
+.offers button{position:relative;display:grid;justify-items:center;gap:4px;padding:22px 16px;border-radius:20px;border:2px solid #2c1d57;background:linear-gradient(180deg,color-mix(in srgb,var(--k1) 30%,#120a2b),#120a2b 70%);color:var(--w);cursor:pointer;transition:transform .15s,border-color .15s}
+.offers button:hover{transform:translateY(-4px);border-color:var(--lav)}
+.offers .shirt{max-width:170px;margin:0}
+.offers .oc{width:48px;height:48px;object-fit:contain;margin-top:-6px}
+.offers b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;line-height:1;text-align:center}
+.offers span{color:#b9aed6;font-weight:700;font-size:14px}
+.offers em{font-style:normal;color:#e8b931;font-size:18px;letter-spacing:2px}
+.offers small{color:#cfc4ec;font-weight:600}
+.kitwrap{position:relative;width:100%;height:100%;overflow:hidden}
+.kitwrap .ptr{position:relative;z-index:0}
+.kitwrap .chest{position:absolute;left:60%;top:80%;width:13%!important;height:auto!important;object-fit:contain;z-index:3;filter:drop-shadow(0 1px 2px #0008)}
+.story{position:relative;background:radial-gradient(120% 90% at 80% 0%,#3b2178,#160b33 55%,#07051a);border:1px solid #2c1d57;border-radius:22px;min-height:640px;padding:22px clamp(16px,3vw,36px) 76px;overflow:hidden}
+.story::after{content:"";position:absolute;right:-140px;top:-140px;width:460px;aspect-ratio:1;border-radius:50%;border:3px solid #c3b2ff22;pointer-events:none}
+.bars{display:flex;gap:6px}
+.bars i{flex:1;height:4px;border-radius:2px;background:#ffffff22;overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:var(--lav)}
+.bars i.done b{width:100%}
+.bars i.on b{animation:bar 4.2s linear forwards}
+@keyframes bar{to{width:100%}}
+.stage2{min-height:540px;display:grid;place-items:center;cursor:pointer}
+.sl{width:100%;text-align:center;animation:pop .45s both}
+.sl .lbl{display:block;font:800 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lav);margin-bottom:12px}
+.sl h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(52px,9vw,120px);line-height:.88;margin:10px 0}
+.sl h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,6vw,76px);line-height:.9;margin:0 0 18px}
+.sl p{color:#cfc4ec;font-weight:600;font-size:17px;display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.bigface{width:min(300px,62vw);aspect-ratio:1;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px #000a;border:3px solid #c3b2ff66}
+.road{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+.stop{background:#ffffff0d;border:1px solid #c3b2ff33;border-radius:16px;padding:16px 14px;min-width:150px;display:grid;justify-items:center;gap:4px;animation:pop .4s both}
+.stop img{width:64px;height:64px;object-fit:contain}
+.stop b{font-weight:800;font-size:15px}.stop small{color:#b9aed6;font-weight:600}
+.arr{font-style:normal;font-size:28px;color:var(--lav)}
+.nums3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:860px;margin:0 auto}
+@media(max-width:700px){.nums3{grid-template-columns:repeat(2,1fr)}}
+.nums3 div{background:#ffffff0d;border-radius:18px;padding:22px 10px}
+.nums3 b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(48px,7vw,84px);line-height:1;color:var(--lav)}
+.nums3 span{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#cfc4ec}
+.cab2{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:880px;margin:0 auto}
+.cab2 div{width:150px;background:#ffffff0d;border:1px solid #e8b93155;border-radius:18px;padding:16px 10px;display:grid;justify-items:center;gap:4px;animation:pop .5s both}
+.cab2 svg{width:76px;height:76px;filter:drop-shadow(0 6px 14px #e8b93155)}
+.cab2 b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px}
+.cab2 span{font-weight:700;font-size:14px;color:#e6dcff}
+.bs{display:flex;align-items:center;gap:18px;justify-content:center;background:#ffffff0d;border-radius:20px;padding:20px 26px;max-width:560px;margin:0 auto;text-align:left}
+.bs img{width:76px;height:76px;object-fit:contain}
+.bs b{display:block;font-size:22px;font-weight:800}.bs span{color:#cfc4ec;font-weight:600}
+.bs em{font-style:normal;font-family:Anton,Impact,sans-serif;font-size:58px;color:var(--pd);background:var(--lav);border-radius:14px;padding:4px 14px;margin-left:auto}
+.s-final .vd{color:var(--lav)}
+.fin{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.fin .pcard{max-width:300px}
+.finr{max-width:380px;text-align:left}
+.finr .acts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.nav{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:10px}
+.nav button{min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1.5px solid #4a3590;background:#0c0620aa;color:var(--w);font:700 14px Inter,sans-serif;cursor:pointer}
 </style>
 </head>
 <body class="g">
@@ -166,6 +257,8 @@
 <script src="games.js"></script>
 <script>
 const FACES = [{"f":"p01","skin":1,"hair":"Fade","beard":"Stubble","age":20},{"f":"p02","skin":5,"hair":"Curls","beard":"Full","age":26},{"f":"p03","skin":2,"hair":"Man bun","beard":"Short","age":29},{"f":"p04","skin":1,"hair":"Quiff","beard":"None","age":23},{"f":"p05","skin":0,"hair":"Quiff","beard":"None","age":19},{"f":"p06","skin":0,"hair":"Fade","beard":"Stubble","age":24},{"f":"p07","skin":0,"hair":"Buzz","beard":"Short","age":30},{"f":"p08","skin":0,"hair":"Long","beard":"Full","age":32},{"f":"p09","skin":0,"hair":"Slick back","beard":"Stubble","age":27},{"f":"p10","skin":1,"hair":"Fade","beard":"None","age":21},{"f":"p11","skin":1,"hair":"Quiff","beard":"Short","age":26},{"f":"p12","skin":1,"hair":"Man bun","beard":"Full","age":29},{"f":"p13","skin":1,"hair":"Slick back","beard":"Goatee","age":33},{"f":"p14","skin":1,"hair":"Curls","beard":"Stubble","age":23},{"f":"p15","skin":2,"hair":"Long","beard":"Short","age":28},{"f":"p16","skin":2,"hair":"Fade","beard":"Moustache","age":25},{"f":"p17","skin":2,"hair":"Buzz","beard":"Full","age":31},{"f":"p18","skin":2,"hair":"Curls","beard":"None","age":18},{"f":"p19","skin":2,"hair":"Bald","beard":"Full","age":34},{"f":"p20","skin":2,"hair":"Curls","beard":"Stubble","age":22},{"f":"p21","skin":2,"hair":"Mohawk","beard":"None","age":20},{"f":"p22","skin":2,"hair":"Slick back","beard":"Short","age":29},{"f":"p23","skin":2,"hair":"Long","beard":"Goatee","age":27},{"f":"p24","skin":3,"hair":"Fade","beard":"Short","age":26},{"f":"p25","skin":3,"hair":"Buzz","beard":"Stubble","age":24},{"f":"p26","skin":3,"hair":"Curls","beard":"Full","age":30},{"f":"p27","skin":3,"hair":"Bald","beard":"Goatee","age":33},{"f":"p28","skin":3,"hair":"Quiff","beard":"None","age":21},{"f":"p29","skin":3,"hair":"Slick back","beard":"Full","age":28},{"f":"p30","skin":3,"hair":"Fade","beard":"Stubble","age":25},{"f":"p31","skin":4,"hair":"Afro","beard":"None","age":20},{"f":"p32","skin":4,"hair":"Braids","beard":"Short","age":25},{"f":"p33","skin":4,"hair":"Fade","beard":"Moustache","age":27},{"f":"p34","skin":4,"hair":"Bald","beard":"Full","age":32},{"f":"p35","skin":4,"hair":"Curls","beard":"Stubble","age":23},{"f":"p36","skin":4,"hair":"Mohawk","beard":"Goatee","age":26},{"f":"p37","skin":5,"hair":"Afro","beard":"Short","age":24},{"f":"p38","skin":5,"hair":"Buzz","beard":"None","age":19},{"f":"p39","skin":5,"hair":"Braids","beard":"Full","age":29},{"f":"p40","skin":5,"hair":"Bald","beard":"Stubble","age":31},{"f":"p41","skin":5,"hair":"Fade","beard":"Goatee","age":27},{"f":"p42","skin":1,"hair":"Quiff","beard":"None","age":22},{"f":"p43","skin":1,"hair":"Fade","beard":"None","age":26},{"f":"p44","skin":1,"hair":"Long","beard":"Stubble","age":28},{"f":"p45","skin":4,"hair":"Curls","beard":"None","age":21},{"f":"p46","skin":4,"hair":"Afro","beard":"Stubble","age":24},{"f":"p47","skin":4,"hair":"Braids","beard":"None","age":20},{"f":"p48","skin":4,"hair":"Fade","beard":"Short","age":29},{"f":"p49","skin":0,"hair":"Fade","beard":"Stubble","age":25},{"f":"p50","skin":1,"hair":"Buzz","beard":"Full","age":35}];
+const KITS = {"Arsenal":["#d81f26","#ffffff"],"Manchester City":["#6cabdd","#ffffff"],"Brighton":["#0057b8","#ffffff"],"Liverpool":["#c8102e","#ffffff"],"Brentford":["#e30613","#ffffff"],"Hull City":["#f5a12d","#111111"],"Leeds":["#ffffff","#1d428a"],"Chelsea":["#034694","#ffffff"],"Aston Villa":["#670e36","#95bfe5"],"Newcastle":["#111111","#ffffff"],"Bournemouth":["#b50e12","#111111"],"Tottenham":["#ffffff","#132257"],"Everton":["#003399","#ffffff"],"Nottingham Forest":["#dd0000","#ffffff"],"Coventry":["#59cbe8","#ffffff"],"Fulham":["#ffffff","#111111"],"Sunderland":["#eb172b","#ffffff"],"Ipswich":["#0033a0","#ffffff"],"Manchester United":["#da291c","#ffffff"],"Crystal Palace":["#1b458f","#c4122e"],"Barcelona":["#a50044","#004d98"],"Real Madrid":["#ffffff","#febe10"],"Atletico Madrid":["#cb3524","#ffffff"],"Real Betis":["#00954c","#ffffff"],"Sevilla":["#ffffff","#d81920"],"Real Sociedad":["#0067b1","#ffffff"],"Athletic Club":["#ee2523","#ffffff"],"Villarreal":["#ffe667","#005187"],"Alaves":["#0761af","#ffffff"],"Racing Santander":["#ffffff","#00a14b"],"Deportivo La Coruna":["#0057a0","#ffffff"],"Osasuna":["#d91a21","#0a346f"],"Espanyol":["#007fc8","#ffffff"],"Rayo Vallecano":["#ffffff","#e53027"],"Valencia":["#ffffff","#111111"],"Celta Vigo":["#8ac3ee","#ffffff"],"Levante":["#004d98","#b4053f"],"Getafe":["#005999","#ffffff"],"Elche":["#ffffff","#05642c"],"Malaga":["#87ceeb","#ffffff"],"Lazio":["#87d8f7","#ffffff"],"Inter":["#0068a8","#111111"],"AC Milan":["#fb090b","#111111"],"AS Roma":["#8e1f2f","#f0bc42"],"Como":["#003da5","#ffffff"],"Frosinone":["#ffd700","#0047ab"],"Juventus":["#ffffff","#111111"],"Bologna":["#1a2f48","#a21c26"],"Atalanta":["#1e71b8","#111111"],"Napoli":["#12a0d7","#ffffff"],"Genoa":["#a81c2a","#002f6c"],"Cagliari":["#a01f2d","#002350"],"Torino":["#8b1e2f","#ffffff"],"Monza":["#e41b23","#ffffff"],"Lecce":["#ffd700","#e30613"],"Fiorentina":["#482e92","#ffffff"],"Sassuolo":["#00a752","#111111"],"Parma":["#ffffff","#ffd200"],"Venezia":["#111111","#f68b1f"],"Udinese":["#ffffff","#111111"],"Borussia Dortmund":["#fde100","#111111"],"Bayer Leverkusen":["#e32221","#111111"],"SC Freiburg":["#e2001a","#111111"],"Bayern München":["#dc052d","#ffffff"],"RB Leipzig":["#ffffff","#dd0741"],"Eintracht Frankfurt":["#111111","#e1000f"],"Werder Bremen":["#1d9053","#ffffff"],"SV Elversberg":["#111111","#ffffff"],"FC Augsburg":["#ba3733","#46714d"],"VfB Stuttgart":["#ffffff","#e32219"],"1. FC Köln":["#ffffff","#ed1c24"],"FSV Mainz 05":["#c3141e","#ffffff"],"1899 Hoffenheim":["#1961b5","#ffffff"],"Hamburger SV":["#ffffff","#0a3c8c"],"SC Paderborn 07":["#005ca9","#111111"],"FC Schalke 04":["#004d9d","#ffffff"],"Union Berlin":["#eb1923","#ffffff"],"Borussia Mönchengladbach":["#ffffff","#111111"],"Paris Saint Germain":["#004170","#da291c"],"Marseille":["#ffffff","#2faee0"],"Paris FC":["#1b2a4a","#ffffff"],"Lyon":["#ffffff","#da0812"],"Monaco":["#e51b22","#ffffff"],"Rennes":["#e13327","#111111"],"Lille":["#e01e13","#20325f"],"Lorient":["#f58113","#111111"],"Stade Brestois 29":["#e30613","#ffffff"],"Lens":["#ffe500","#e30613"],"Nice":["#c8102e","#111111"],"Toulouse":["#6a2c91","#ffffff"],"Le Mans":["#e30613","#f7d117"],"Estac Troyes":["#0057b8","#ffffff"],"Strasbourg":["#009fe3","#ffffff"],"Auxerre":["#ffffff","#0055a4"],"Angers":["#111111","#ffffff"],"Le Havre":["#7ab8e0","#002f6c"],"PSV Eindhoven":["#ed1c24","#ffffff"],"Ajax":["#ffffff","#d2122e"],"Heerenveen":["#0054a6","#ffffff"],"Twente":["#e2001a","#ffffff"],"AZ Alkmaar":["#e30613","#ffffff"],"Feyenoord":["#e30613","#ffffff"],"Fortuna Sittard":["#ffe500","#00873f"],"Excelsior":["#e30613","#111111"],"Groningen":["#00a650","#ffffff"],"NEC Nijmegen":["#e30613","#00843d"],"GO Ahead Eagles":["#e30613","#ffd700"],"Cambuur":["#ffd700","#0057b8"],"Utrecht":["#e30613","#ffffff"],"PEC Zwolle":["#0054a6","#ffffff"],"Sparta Rotterdam":["#e30613","#ffffff"],"Telstar":["#ffffff","#e30613"],"ADO Den Haag":["#ffd700","#00843d"],"Willem II":["#e30613","#ffffff"],"FC Porto":["#003893","#ffffff"],"Benfica":["#e20e17","#ffffff"],"Sporting CP":["#00843d","#ffffff"],"Santa Clara":["#e30613","#ffffff"],"Arouca":["#ffd700","#0057b8"],"SC Braga":["#e30613","#ffffff"],"GIL Vicente":["#e30613","#0057b8"],"Academico Viseu":["#111111","#ffffff"],"Alverca":["#e30613","#ffffff"],"Famalicao":["#ffffff","#0057b8"],"Nacional":["#111111","#ffffff"],"Moreirense":["#00843d","#ffffff"],"Vitória SC":["#ffffff","#111111"],"Estrela":["#e30613","#00843d"],"Rio Ave":["#00843d","#ffffff"],"Casa Pia":["#111111","#ffffff"],"Maritimo":["#e30613","#00843d"],"Estoril":["#ffd700","#0057b8"],"Castellón":["#111111","#ffffff"],"Almeria":["#e30613","#ffffff"],"Granada CF":["#e30613","#ffffff"],"Girona":["#e30613","#ffffff"],"Mallorca":["#e30613","#111111"],"Burgos":["#ffffff","#111111"],"Eibar":["#7f1734","#0057b8"],"Cordoba":["#ffffff","#00843d"],"Las Palmas":["#ffd700","#0057b8"],"Valladolid":["#6a2c91","#ffffff"],"Oviedo":["#0057b8","#ffffff"],"Sporting Gijon":["#e30613","#ffffff"],"Tenerife":["#ffffff","#0057b8"],"Sabadell":["#0057b8","#ffffff"],"Eldense":["#e30613","#0057b8"],"FC Andorra":["#003b7a","#ffd700"],"Leganes":["#ffffff","#0057b8"],"Albacete":["#ffffff","#111111"],"Celta de Vigo II":["#8ac3ee","#ffffff"],"Real Sociedad II":["#0067b1","#ffffff"],"Cadiz":["#ffd700","#0057b8"],"AD Ceuta FC":["#ffffff","#111111"]};
+const COLORS = {"33":["#f01010","#f0f010"],"34":["#10b0f0","#301030"],"35":["#b01010","#b09070"],"36":["#f03050","#303030"],"40":["#f01030","#f5f5f5"],"42":["#909050","#d03050"],"45":["#105090","#90b0d0"],"47":["#103050","#9090b0"],"49":["#303090","#f0b010"],"50":["#103050","#70b0d0"],"51":["#1050b0","#b0d0f0"],"52":["#105090","#90b0d0"],"55":["#d01010","#303030"],"57":["#1070b0","#f01030"],"63":["#f0f010","#1070b0"],"64":["#f09010","#101030"],"65":["#d01030","#f5f5f5"],"66":["#90b0f0","#f0f010"],"77":["#303030","#b09050"],"79":["#303070","#d01010"],"80":["#103090","#d09050"],"81":["#1070b0","#70b0d0"],"84":["#d09050","#d01010"],"85":["#105090","#101050"],"91":["#d0b030","#d03030"],"94":["#f03030","#f0b010"],"95":["#1090f0","#d03030"],"96":["#303050","#705090"],"97":["#f07030","#303030"],"106":["#f01030","#301010"],"108":["#3090d0","#b0d0f0"],"110":["#1070b0","#103070"],"111":["#103070","#70b0f0"],"114":["#101030","#1090d0"],"116":["#d01030","#f0d010"],"157":["#d01030","#105090"],"160":["#303030","#f5f5f5"],"162":["#10b070","#b0f0d0"],"163":["#303030","#f5f5f5"],"164":["#d01010","#d05050"],"165":["#f0f010","#301030"],"167":["#1050b0","#90b0d0"],"168":["#f03030","#f0f010"],"169":["#d01010","#f0b0b0"],"170":["#b03030","#f0d010"],"172":["#d01030","#f0d010"],"173":["#2f1857","#c3b2ff"],"174":["#1050b0","#b0d0f0"],"175":["#1050b0","#5090b0"],"182":["#d03030","#f0f050"],"185":["#1070b0","#303030"],"192":["#f01030","#303030"],"193":["#1050b0","#50b0f0"],"194":["#303030","#d01030"],"195":["#f09010","#d01010"],"196":["#f01010","#303030"],"197":["#b09030","#f01010"],"198":["#107030","#f0f010"],"201":["#f01030","#303030"],"202":["#109070","#b0d0d0"],"205":["#107050","#f0d010"],"207":["#b09050","#f01030"],"209":["#b0b070","#d03030"],"210":["#105090","#5070b0"],"211":["#f0d030","#f03030"],"212":["#105090","#10b050"],"214":["#107030","#f01030"],"215":["#b09030","#107030"],"217":["#b09030","#d03030"],"224":["#303030","#f5f5f5"],"225":["#f0d010","#b05090"],"226":["#f09010","#109030"],"227":["#f05030","#f0d0d0"],"228":["#107050","#b0d0d0"],"230":["#f0f010","#1050b0"],"238":["#301010","#f5f5f5"],"240":["#f0f010","#1050b0"],"242":["#f0d010","#103050"],"247":["#109070","#50b090"],"254":["#903030","#f0b070"],"319":["#f01030","#f0d0d0"],"321":["#f0d010","#705010"],"327":["#f0d010","#303010"],"336":["#101010","#f01030"],"347":["#105090","#f09030"],"397":["#d03050","#303030"],"398":["#d03030","#f0f010"],"400":["#303090","#b01030"],"406":["#f03030","#1070b0"],"410":["#f0d030","#d03030"],"413":["#f01010","#107050"],"415":["#f01030","#f0d0d0"],"420":["#f0f030","#f03030"],"426":["#301030","#d0b030"],"427":["#f01030","#1070d0"],"487":["#10b0f0","#d0b010"],"488":["#10b050","#105030"],"489":["#f01030","#701010"],"490":["#b01030","#103050"],"492":["#103050","#707090"],"494":["#b09050","#303030"],"495":["#b01010","#103050"],"496":["#2f1857","#c3b2ff"],"497":["#b01030","#f09030"],"499":["#1070b0","#303030"],"500":["#105090","#f05050"],"502":["#503090","#f03010"],"503":["#701030","#f0b010"],"505":["#1010b0","#5050b0"],"512":["#3050b0","#f0d030"],"517":["#909050","#107030"],"523":["#f0d010","#105090"],"529":["#d0b010","#f03030"],"530":["#303070","#f01010"],"531":["#f01030","#303030"],"532":["#f0d010","#f03030"],"533":["#105090","#f0f070"],"534":["#105090","#f0f010"],"535":["#1070b0","#b09030"],"536":["#f03030","#b07030"],"537":["#d09010","#309030"],"538":["#d03030","#d0d0f0"],"539":["#d01050","#1070b0"],"540":["#f01030","#3070b0"],"541":["#f0b010","#105090"],"542":["#2f1857","#c3b2ff"],"543":["#109050","#d09010"],"544":["#501050","#b09050"],"545":["#3050b0","#b07030"],"546":["#1050b0","#f01030"],"547":["#d01030","#f0d010"],"548":["#1050b0","#d07030"],"549":["#f01010","#303030"],"550":["#f07010","#303030"],"553":["#f01030","#f0d0d0"],"554":["#303090","#f0f010"],"560":["#b01030","#f0d0d0"],"563":["#d03030","#f0d0d0"],"567":["#f01030","#1070b0"],"569":["#1070b0","#303030"],"571":["#d01030","#f0d010"],"575":["#f0f010","#b09010"],"598":["#f01030","#d0b070"],"606":["#301030","#505050"],"608":["#105090","#f01030"],"611":["#f0f010","#103070"],"617":["#107030","#70b090"],"620":["#1050b0","#f03030"],"628":["#d0b050","#3050b0"],"631":["#105090","#90b0d0"],"632":["#1070b0","#5090d0"],"637":["#301030","#505050"],"645":["#f0b010","#b01030"],"646":["#303070","#1070b0"],"651":["#b09030","#309030"],"656":["#107090","#f03030"],"664":["#f0d030","#303010"],"667":["#b01010","#303030"],"713":["#d0b010","#107030"],"715":["#d01030","#f0d0d0"],"718":["#d0b050","#305090"],"719":["#303070","#d09050"],"720":["#f03030","#109050"],"722":["#301010","#b03030"],"723":["#f0b030","#f03030"],"724":["#1070b0","#f0f010"],"727":["#b09030","#303070"],"728":["#909030","#d03030"],"731":["#f01030","#d0b010"],"735":["#f0f050","#305090"],"746":["#f01030","#301010"],"759":["#701010","#d0d070"],"762":["#f03030","#3070d0"],"797":["#f0d070","#d01030"],"798":["#f01030","#f0f010"],"853":["#b01030","#d0b050"],"867":["#107090","#d0b090"],"895":["#105070","#507090"],"998":["#b01030","#10b0f0"],"1012":["#f03030","#f0d0d0"],"1026":["#303030","#f5f5f5"],"1122":["#109050","#303030"],"1124":["#303030","#f5f5f5"],"1165":["#f0d030","#303030"],"1298":["#b01010","#d09010"],"1346":["#303030","#d01010"],"1393":["#107090","#f0d010"],"1579":["#f01030","#f0d0d0"],"1660":["#303030","#f0d0b0"],"2240":["#f0d010","#303010"],"3327":["#103010","#309050"],"3342":["#3050d0","#303030"],"3364":["#105090","#d0b070"],"3402":["#107030","#509070"],"3403":["#105070","#f0d010"],"3502":["#d01030","#f5f5f5"],"3683":["#301030","#505050"],"3872":["#109030","#f09030"],"4360":["#1090d0","#f0d010"],"4665":["#309030","#d0b030"],"4716":["#f03030","#303030"],"4724":["#f0f050","#3070b0"],"4799":["#701030","#105070"],"5254":["#f0b030","#f01010"],"8157":["#101090","#f0b010"],"9571":["#f01050","#90d0f0"],"9580":["#109050","#f0d010"],"9585":["#1050b0","#d07030"],"9593":["#d01010","#105090"],"9692":["#d03030","#3010f0"],"10124":["#103050","#507090"],"10139":["#f01010","#d0b010"],"13976":["#d07090","#301030"],"15130":["#f0d030","#d03030"]};
 
 const { esc, crest, flag, store, toast } = OP;
 const LG = { "eng.1": ["Premier League", 92], "esp.1": ["LaLiga", 90], "ger.1": ["Bundesliga", 87], "ita.1": ["Serie A", 87], "fra.1": ["Ligue 1", 83], "por.1": ["Liga Portugal", 74], "ned.1": ["Eredivisie", 73], "esp.2": ["LaLiga Hypermotion", 62] };
@@ -209,43 +302,99 @@ function clubNear(target, not) { const p = CLUBS.filter(c => c.name !== not && M
 /* ---------- creator ---------- */
 const SKINS = ["#f7dcc8", "#eec39b", "#d8a678", "#b47c51", "#8d5b3a", "#5f3b25"];
 const portrait = f => `<img class="ptr" src="faces/${esc(f)}.jpg" alt="">`;
+const kitOf = club => club ? (KITS[club.name] || COLORS[club.id] || ["#2f1857", "#c3b2ff"]) : ["#2f1857", "#c3b2ff"];
+/* recolour only the purple shirt pixels of a portrait to the club kit (portraits are same-origin) */
+const kitCache = new Map();
+const hex2rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
+function rgb2hsl(r, g, b) { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, s = 0; if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h /= 6; } return [h, s, l]; }
+function hsl2rgb(h, s, l) { if (!s) return [l * 255, l * 255, l * 255]; const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q; const f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; }; return [f(h + 1 / 3) * 255, f(h) * 255, f(h - 1 / 3) * 255]; }
+function paintKit(img) {
+  const key = img.dataset.f + img.dataset.kit;
+  if (kitCache.has(key)) { img.src = kitCache.get(key); return; }
+  const src = new Image();
+  src.onload = () => {
+    const W = src.naturalWidth, H = src.naturalHeight, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d"); x.drawImage(src, 0, 0);
+    const im = x.getImageData(0, 0, W, H), d = im.data;
+    const [th, ts, tl] = rgb2hsl(...hex2rgb(img.dataset.kit));
+    for (let y = Math.floor(H * .55); y < H; y++) for (let i = y * W * 4, e = i + W * 4; i < e; i += 4) {
+      const [h, s2, l] = rgb2hsl(d[i], d[i + 1], d[i + 2]);
+      const deg = h * 360;
+      if (deg < 228 || deg > 318 || s2 < .07) continue;
+      const nl = Math.max(0, Math.min(1, tl > .85 ? .5 + l * 1.1 : tl < .14 ? l * .5 : l * .9 + (tl - .25) * .85));
+      const [r, g, b] = hsl2rgb(th, tl > .85 || tl < .14 ? ts * .2 : Math.min(1, ts * .95), nl);
+      d[i] = r; d[i + 1] = g; d[i + 2] = b;
+    }
+    x.putImageData(im, 0, 0);
+    const url = c.toDataURL("image/jpeg", .9); kitCache.set(key, url); img.src = url;
+  };
+  src.src = `faces/${img.dataset.f}.jpg`;
+}
+new MutationObserver(() => app.querySelectorAll("img[data-kit]:not([data-done])").forEach(i => { i.dataset.done = 1; paintKit(i); })).observe(document.getElementById("app"), { childList: true, subtree: true });
+const kitted = (f, club, crestOn = true) => { const [a] = kitOf(club); return `<div class="kitwrap"><img class="ptr" src="faces/${esc(f)}.jpg" data-f="${esc(f)}" data-kit="${a}" alt="">${club && crestOn ? `<img class="chest" src="https://media.api-sports.io/football/teams/${Number(club.id)}.png" alt="">` : ""}</div>`; };
+const POSD = [["GK", "G", 50, 90], ["LB", "D", 16, 70], ["CB", "D", 50, 74], ["RB", "D", 84, 70], ["DM", "M", 50, 58], ["LM", "M", 16, 46], ["CM", "M", 50, 46], ["RM", "M", 84, 46], ["AM", "M", 50, 34], ["LW", "F", 18, 20], ["ST", "F", 50, 14], ["RW", "F", 82, 20]];
+const LGNAT = { "eng.1": "gb-eng", "esp.1": "es", "esp.2": "es", "ita.1": "it", "ger.1": "de", "fra.1": "fr", "ned.1": "nl", "por.1": "pt" };
+const value = (ovr, age) => { const v = .1 * 1.19 ** (ovr - 50) * (age < 21 ? 1.35 : age < 29 ? 1 : age < 32 ? .65 : .35); return v >= 1 ? "€" + (v >= 10 ? Math.round(v) : v.toFixed(1)) + "M" : "€" + Math.max(50, Math.round(v * 1000 / 50) * 50) + "K"; };
+function shirt(name, num, club) {
+  const [k1, k2] = kitOf(club), dark = k1 => { const n = parseInt(k1.slice(1), 16); return (.299 * (n >> 16) + .587 * (n >> 8 & 255) + .114 * (n & 255)) < 150; };
+  const ink = dark(k1) ? "#ffffff" : "#1d0f38";
+  return `<svg viewBox="0 0 240 230" class="shirt" aria-label="Your shirt"><path d="M78 14 L40 30 L6 74 L36 104 L56 88 L56 222 L184 222 L184 88 L204 104 L234 74 L200 30 L162 14 Q120 44 78 14Z" fill="${k1}" stroke="#00000033" stroke-width="2"/><path d="M78 14 Q120 44 162 14" fill="none" stroke="${k2}" stroke-width="6"/><path d="M6 74 L36 104 M234 74 L204 104" stroke="${k2}" stroke-width="7"/><text x="120" y="84" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="22" letter-spacing="2" fill="${ink}">${esc((name || "").toUpperCase().slice(0, 12))}</text><text x="120" y="182" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="92" fill="${ink}">${esc(String(num || ""))}</text></svg>`;
+}
+let NEW = null;
 function creator() {
-  let pos = "F", nat = store.get("career.nat", 0), pick = store.get("career.face", FACES[RI(0, FACES.length - 1)].f), fs = { skin: -1, hair: "", beard: "" };
-  if (!FACES.some(x => x.f === pick)) pick = FACES[0].f;
+  NEW = NEW || { name: "", num: 10, foot: "R", nat: store.get("career.nat", 0), pd: "ST", face: store.get("career.face", FACES[RI(0, FACES.length - 1)].f) };
+  if (!FACES.some(x => x.f === NEW.face)) NEW.face = FACES[0].f;
   const best = store.get("career.best", null);
-  const hairs = [...new Set(FACES.map(x => x.hair))], beards = [...new Set(FACES.map(x => x.beard))];
-  app.innerHTML = `<div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Overplay <em>Career</em></h1><p class="gsub">You're 16 and just signed your first deal. Choose your face, then live the whole career. ${best ? `Best so far: <b style="color:var(--w)">${esc(best.name)}, ${esc(best.verdict)}</b>` : ""}</p></div></div>
-  <div class="maker">
-    <div class="preview" id="pv"></div>
-    <div class="panel opts">
-      <label>Name<input id="nm" maxlength="22" placeholder="Alex Moreno"></label>
-      <label>Country<select id="nat">${NATIONS.map((n, i) => `<option value="${i}"${i == nat ? " selected" : ""}>${esc(n[0])}</option>`).join("")}</select></label>
-      <div class="opt"><label>Position</label><div class="sw" id="pos">${["G", "D", "M", "F"].map(p => `<button data-p="${p}" aria-pressed="${p === pos}">${POSN[p]}</button>`).join("")}</div></div>
-      <div class="opt"><label>Choose your face</label><div class="faces" id="faces"></div></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="gbtn" id="go">Start career →</button><button class="gbtn ghost" id="rand">Random face</button></div>
-    </div>
-  </div>`;
-  const list = () => FACES;
-  const upd = () => {
-    const L = list();
-    $("faces").innerHTML = L.map(x => `<button data-f="${x.f}" aria-pressed="${x.f === pick}" aria-label="Face ${x.f}">${portrait(x.f)}</button>`).join("") || `<p style="color:#9d90c6;margin:0">No face with all three. Loosen a filter.</p>`;
-    $("pv").innerHTML = card({ name: $("nm").value.trim() || "Alex Moreno", face: pick, nat: NATIONS[nat], pos, ovr: 55, club: null, seed: 7, num: pos === "G" ? 1 : 9 });
-  };
-  const seg = (id, key, num) => $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; fs[key] = num ? +b.dataset.v : b.dataset.v; $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); const L = list(); if (L.length && !L.some(x => x.f === pick)) pick = L[0].f; upd(); };
-  $("faces").onclick = e => { const b = e.target.closest("button[data-f]"); if (b) { pick = b.dataset.f; upd(); } };
-  $("pos").onclick = e => { const b = e.target.closest("button"); if (!b) return; pos = b.dataset.p; $("pos").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); };
-  $("nat").onchange = e => { nat = +e.target.value; upd(); };
-  $("nm").oninput = upd;
-  $("rand").onclick = () => { const L = list().length ? list() : FACES; pick = L[RI(0, L.length - 1)].f; upd(); };
+  app.innerHTML = `<div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Overplay <em>Career</em></h1><p class="gsub">You're 16. Build your player, pick your academy, then live the whole career. ${best ? `Best so far: <b style="color:var(--w)">${esc(best.name)}, ${esc(best.verdict)}</b>` : ""}</p></div><div class="steps"><i class="on">1 Identity</i><i>2 Face</i><i>3 Academy</i></div></div>
+  <div class="idgrid panel">
+    <div class="col"><h3>Identity</h3><div id="shirt"></div>
+      <div class="row2"><label>Name on shirt<input id="nm" maxlength="12" placeholder="MORENO" value="${esc(NEW.name)}"></label><label>Number<input id="no" type="number" min="1" max="99" value="${NEW.num}"></label></div>
+      <label class="lb">Preferred foot</label><div class="seg2" id="foot"><button data-v="L" aria-pressed="${NEW.foot === "L"}">Left</button><button data-v="R" aria-pressed="${NEW.foot === "R"}">Right</button></div></div>
+    <div class="col"><h3>Nationality</h3><input id="ns" class="srch" placeholder="Search country"><div class="nats" id="nats"></div></div>
+    <div class="col"><h3>Position</h3><div class="ppitch" id="pp">${POSD.map(([k, , x, y]) => `<button data-p="${k}" style="left:${x}%;top:${y}%" aria-pressed="${NEW.pd === k}">${k}</button>`).join("")}</div></div>
+  </div>
+  <div class="nextbar"><span id="sum"></span><button class="gbtn" id="go">Next: your face →</button></div>`;
+  const drawNats = q => { $("nats").innerHTML = NATIONS.map((n, i) => [n, i]).filter(([n]) => !q || OP.norm(n[0]).includes(OP.norm(q))).map(([n, i]) => `<button data-i="${i}" aria-pressed="${i === NEW.nat}">${flag(n[1])}<span>${esc(n[0])}</span></button>`).join(""); };
+  const upd = () => { $("shirt").innerHTML = shirt(NEW.name || "MORENO", NEW.num, null); $("sum").innerHTML = `${flag(NATIONS[NEW.nat][1])} ${esc(NATIONS[NEW.nat][0])} · ${NEW.pd} · ${NEW.foot === "L" ? "Left" : "Right"} foot`; };
+  drawNats(""); upd();
+  $("ns").oninput = e => drawNats(e.target.value);
+  $("nats").onclick = e => { const b = e.target.closest("button"); if (!b) return; NEW.nat = +b.dataset.i; $("nats").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); };
+  $("pp").onclick = e => { const b = e.target.closest("button"); if (!b) return; NEW.pd = b.dataset.p; $("pp").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); };
+  $("foot").onclick = e => { const b = e.target.closest("button"); if (!b) return; NEW.foot = b.dataset.v; $("foot").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); };
+  $("nm").oninput = e => { NEW.name = e.target.value.trim(); upd(); };
+  $("no").oninput = e => { NEW.num = Math.max(1, Math.min(99, +e.target.value || 1)); upd(); };
+  $("go").onclick = facePick;
+}
+function facePick() {
+  const pos = POSD.find(p => p[0] === NEW.pd)[1];
+  app.innerHTML = `<div class="ghead"><div><a class="back" href="#" id="bk">← Back to identity</a><h1 class="gtitle">Choose your <em>face</em></h1></div><div class="steps"><i>1 Identity</i><i class="on">2 Face</i><i>3 Academy</i></div></div>
+  <div class="maker"><div class="preview" id="pv"></div><div class="panel opts"><div class="faces" id="faces"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="gbtn" id="go">Next: academy offers →</button><button class="gbtn ghost" id="rand">Random face</button></div></div></div>`;
+  const upd = () => { $("faces").innerHTML = FACES.map(x => `<button data-f="${x.f}" aria-pressed="${x.f === NEW.face}" aria-label="Face ${x.f}">${portrait(x.f)}</button>`).join(""); $("pv").innerHTML = card({ name: NEW.name || "Moreno", face: NEW.face, nat: NATIONS[NEW.nat], pos, pd: NEW.pd, ovr: 55, club: null, seed: 7, num: NEW.num }); };
   upd();
-  $("go").onclick = () => {
-    store.set("career.face", pick); store.set("career.nat", nat);
-    const start = clubNear(RI(56, 66));
-    S = { name: $("nm").value.trim() || "Alex Moreno", face: pick, seed: RI(1, 9999), num: pos === "G" ? 1 : pos === "D" ? pick2([2, 4, 5, 3]) : pos === "M" ? pick2([6, 8, 10]) : pick2([9, 7, 11]),
-      nat: NATIONS[nat], pos, age: 16, year: 2027, ovr: RI(52, 58), pot: RI(74, 95), club: start, clubs: [start],
-      apps: 0, g: 0, a: 0, cs: 0, trophies: [], caps: 0, intlG: 0, seasons: [], gym: 1, mor: 0, fame: 0, peak: 0, captain: false, done: false, queue: [], notes: [] };
-    season();
-  };
+  $("faces").onclick = e => { const b = e.target.closest("button[data-f]"); if (b) { NEW.face = b.dataset.f; upd(); } };
+  $("rand").onclick = () => { NEW.face = FACES[RI(0, FACES.length - 1)].f; upd(); };
+  $("bk").onclick = e => { e.preventDefault(); creator(); };
+  $("go").onclick = academy;
+}
+function academy() {
+  const f = NATIONS[NEW.nat][1];
+  const home = CLUBS.filter(c => LGNAT[c.lg] === f);
+  let pool = (home.length ? home : CLUBS).slice().sort((a, b) => a.str - b.str);
+  const pickFrom = (lo, hi) => { const p = pool.slice(Math.floor(pool.length * lo), Math.max(Math.floor(pool.length * lo) + 1, Math.floor(pool.length * hi))); return p[RI(0, p.length - 1)]; };
+  const offers = [...new Set([pickFrom(0, .35), pickFrom(.35, .7), pickFrom(.7, 1)])];
+  const stars = c => "★★★★★".slice(0, Math.max(1, Math.min(5, Math.round((c.str - 50) / 10)))).padEnd(5, "☆");
+  app.innerHTML = `<div class="ghead"><div><a class="back" href="#" id="bk">← Back to face</a><h1 class="gtitle">Academy <em>offers</em></h1><p class="gsub">${home.length ? `${offers.length} clubs from ${esc(NATIONS[NEW.nat][0])} want you in their academy.` : `No league from ${esc(NATIONS[NEW.nat][0])} in our data yet, so clubs from across Europe want you.`} A bigger club means more prestige, but fewer minutes early on.</p></div><div class="steps"><i>1 Identity</i><i>2 Face</i><i class="on">3 Academy</i></div></div>
+  <div class="offers">${offers.map((c, i) => `<button data-i="${i}" style="--k1:${kitOf(c)[0]}">${shirt(NEW.name || "MORENO", NEW.num, c)}<img class="oc" src="https://media.api-sports.io/football/teams/${Number(c.id)}.png" alt=""><b>${esc(c.name)}</b><span>${esc(LG[c.lg][0])}</span><em>${stars(c)}</em><small>${c.str >= 85 ? "Elite academy · hard to break through" : c.str >= 70 ? "Solid club · fair chance" : "Smaller club · you'll play early"}</small></button>`).join("")}</div>`;
+  $("bk").onclick = e => { e.preventDefault(); facePick(); };
+  app.querySelector(".offers").onclick = e => { const b = e.target.closest("button[data-i]"); if (b) begin(offers[+b.dataset.i]); };
+}
+function begin(start) {
+  store.set("career.face", NEW.face); store.set("career.nat", NEW.nat);
+  const pos = POSD.find(p => p[0] === NEW.pd)[1];
+  S = { name: NEW.name || "Moreno", face: NEW.face, seed: RI(1, 9999), num: NEW.num, foot: NEW.foot, pd: NEW.pd,
+    nat: NATIONS[NEW.nat], pos, age: 16, year: 2027, ovr: RI(50, 56) + (start.str >= 85 ? 2 : 0), pot: RI(74, 95), club: start, clubs: [start],
+    apps: 0, g: 0, a: 0, cs: 0, trophies: [], caps: 0, intlG: 0, seasons: [], gym: 1, mor: 0, fame: 0, peak: 0, captain: false, done: false, queue: [], notes: [] };
+  season();
 }
 const pick2 = a => a[Math.floor(Math.random() * a.length)];
 
@@ -257,8 +406,8 @@ const ATTR = { G: [["Diving", 6], ["Handling", 4], ["Kicking", -4], ["Reflexes",
 function attrs(p) { let s = p.seed || 7; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280; return ATTR[p.pos].map(([n, d]) => [n, C(Math.round(p.ovr + d + (r() - .5) * 10), 20, 99)]); }
 function card(p) {
   return `<div class="pcard">
-    <div class="pc-top"><div class="pc-ovr"><b>${p.ovr}</b><span>${OP.SHORT[p.pos]}</span></div><div class="pc-ids">${flag(p.nat[1])}${p.club ? crest(p.club.id) : ""}</div></div>
-    <div class="pc-face">${portrait(p.face)}</div>
+    <div class="pc-top"><div class="pc-ovr"><b>${p.ovr}</b><span>${p.pd || OP.SHORT[p.pos]}</span></div><div class="pc-ids">${flag(p.nat[1])}${p.club ? crest(p.club.id) : ""}</div></div>
+    <div class="pc-face">${kitted(p.face, p.club)}</div>
     <div class="pc-name">${esc(p.name)}</div>
     <div class="pc-attr">${attrs(p).map(([n, v]) => `<div><b>${v}</b><span>${n}</span></div>`).join("")}</div>
   </div>`;
@@ -268,13 +417,13 @@ function card(p) {
 const capsNeed = () => S.nat[2] === 1 ? 82 : S.nat[2] === 2 ? 76 : 71;
 function hud() {
   return `<div class="panel hud">
-    <div class="hudl"><div class="av">${portrait(S.face)}</div><div class="ovr2">${S.ovr}<small>OVR</small></div></div>
+    <div class="hudl"><div class="av">${kitted(S.face, S.loan || S.club, false)}</div><div class="ovr2">${S.ovr}<small>OVR</small></div></div>
     <div class="club">${crest(S.club.id).replace('class="crest"', "")}<div style="min-width:0"><b>${esc(S.club.name)}</b><span>${esc(LG[S.club.lg][0])} · ${esc(S.name)} ${flag(S.nat[1])}${S.captain ? " · Captain" : ""}</span></div></div>
-    <div class="stat"><div><b>${S.age}</b><span>Age</span></div><div><b>${S.apps}</b><span>Apps</span></div><div><b>${S.pos === "G" ? S.cs : S.g}</b><span>${S.pos === "G" ? "Clean sheets" : "Goals"}</span></div><div><b>${S.trophies.length}</b><span>Trophies</span></div></div>
+    <div class="stat"><div><b>${value(S.ovr, S.age)}</b><span>Value</span></div><div><b>${S.age}</b><span>Age</span></div><div><b>${S.apps}</b><span>Apps</span></div><div><b>${S.pos === "G" ? S.cs : S.g}</b><span>${S.pos === "G" ? "Clean sheets" : "Goals"}</span></div><div><b>${S.trophies.length}</b><span>Trophies</span></div></div>
   </div>`;
 }
 function logPanel() {
-  return `<aside class="panel log"><h3>Career so far</h3>${S.seasons.length ? `<ol>${S.seasons.slice().reverse().map(s => `<li><span class="y">${s.yr}</span>${crest(s.club.id)}<span class="n">${esc(s.club.name)}<small>${s.apps} apps · ${S.pos === "G" ? s.cs + " clean sheets" : s.g + " goals, " + s.a + " assists"}${s.tr.length ? " · " + s.tr.map(t => t.name).join(", ") : ""}</small></span><span class="rt${s.r >= 8 ? " t" : ""}">${s.apps ? s.r.toFixed(1) : "–"}</span></li>`).join("")}</ol>` : `<p class="empty">Your seasons will show up here.</p>`}</aside>`;
+  return `<aside class="panel log"><h3>Career so far</h3>${S.seasons.length ? `<ol>${S.seasons.slice().reverse().map(s => `<li><span class="y">${s.yr}</span>${crest(s.club.id)}<span class="n">${esc(s.club.name)}${s.loan ? " (loan)" : ""}<small>${s.apps} apps · ${S.pos === "G" ? s.cs + " clean sheets" : s.g + " goals, " + s.a + " assists"}${s.tr.length ? " · " + s.tr.map(t => t.name).join(", ") : ""}</small></span><span class="rt${s.r >= 8 ? " t" : ""}">${s.apps ? s.r.toFixed(1) : "–"}</span></li>`).join("")}</ol>` : `<p class="empty">Your seasons will show up here.</p>`}</aside>`;
 }
 function screen(html) { app.innerHTML = hud() + `<div class="stage">${html}<div class="sidecol">${card(S)}${logPanel()}</div></div>`; window.scrollTo({ top: 0 }); }
 function choiceCard(when, title, text, club, choices, onPick) {
@@ -405,7 +554,7 @@ function play() {
   S.ovr = C(S.ovr + d, 40, 99); S.peak = Math.max(S.peak, S.ovr);
   S.apps += apps; S.g += g; S.a += a; S.cs += cs; S.trophies.push(...tr);
   const yr = `${String(S.year).slice(2)}/${String(S.year + 1).slice(2)}`;
-  S.seasons.push({ yr, club, apps, g, a, cs, r, tr });
+  S.seasons.push({ yr, club, apps, g, a, cs, r, tr, loan: club !== S.club });
   const sAge = S.age;
   S.age++; S.year++; S.gym = 1; S.mor = C(Math.round(S.mor * .5), -2, 2); S.loan = null;
   if (S.age >= 39 || (S.age >= 34 && S.ovr < 70)) S.done = true;
@@ -430,17 +579,40 @@ function finish(abroad) {
   const list = Object.values(cab);
   const tl = list.map(t => `${t.n}× ${t.name}`).join(", ") || "No trophies";
   const text = `${S.name} (${S.nat[0]}) · ${POSN[S.pos]} · ${verdict}\n${S.apps} apps · ${S.pos === "G" ? S.cs + " clean sheets" : S.g + " goals · " + S.a + " assists"} · peak ${S.peak} OVR\n${tl}\nClubs: ${S.clubs.map(c => c.name).join(" → ")}\nPlay Overplay Career: overplay.info/career.html`;
-  app.innerHTML = `<div class="end">
-    <section class="cc pop"><span class="lbl">Career over${abroad ? " · moved abroad" : ""} · retired at ${S.age}</span><h2>${esc(S.name)}</h2>
-      <span style="font-weight:700;display:inline-flex;gap:8px;align-items:center">${flag(S.nat[1])} ${esc(S.nat[0])} · ${POSN[S.pos]} · peak ${S.peak} OVR${S.caps ? ` · ${S.caps} caps` : ""}</span><br><span class="verdict">${verdict}</span>
-      <div class="big" style="clear:both"><div><b>${S.apps}</b><span>Apps</span></div><div><b>${S.pos === "G" ? S.cs : S.g}</b><span>${S.pos === "G" ? "Clean sheets" : "Goals"}</span></div><div><b>${S.trophies.length}</b><span>Trophies</span></div></div>
-      ${list.length ? `<div class="cab">${list.map(t => `<div>${tIcon(t.kind)}<b>${t.n}×</b>${esc(t.name)}</div>`).join("")}</div>` : `<p style="margin:16px 0 0;font-weight:700">No trophies. Football can be cruel.</p>`}
-      <div class="clubs">${S.clubs.map(c => `<span>${crest(c.id).replace('class="crest"', "")}${esc(c.name)}</span>`).join("")}</div>
-      <div class="acts"><button class="gbtn" style="background:var(--pd);color:var(--w)" id="again">Play again</button><button class="gbtn ghost" style="color:var(--pd);box-shadow:inset 0 0 0 2px var(--pd)" id="cp">Copy result</button></div>
-    </section><div class="sidecol">${card({ ...S, ovr: S.peak })}${logPanel()}</div></div>`;
+  // spells per club (for the journey)
+  const spells = []; S.seasons.forEach(s => { const l = spells.at(-1); if (l && l.club.name === s.club.name) { l.to = s.yr; l.apps += s.apps; l.g += s.g; l.a += s.a; l.cs += s.cs; l.tr += s.tr.length; l.trn.push(...s.tr); } else spells.push({ club: s.club, from: s.yr, to: s.yr, apps: s.apps, g: s.g, a: s.a, cs: s.cs, tr: s.tr.length, trn: [...s.tr], loan: s.loan }); });
+  const bestS = S.seasons.filter(s => s.apps).sort((a, b) => b.r - a.r)[0];
+  const y0 = 2027, y1 = 2027 + S.seasons.length;
+  const last = S.clubs.at(-1);
+  const goalsLbl = S.pos === "G" ? "Clean sheets" : "Goals", goalsN = S.pos === "G" ? S.cs : S.g;
+  const slides = [
+    `<div class="sl s-intro"><span class="lbl">The career of</span><div class="bigface">${kitted(S.face, last)}</div><h2>${esc(S.name)}</h2><p>${flag(S.nat[1])} ${esc(S.nat[0])} · ${POSN[S.pos]} · ${y0}–${y1}${abroad ? " · finished abroad" : ""}</p></div>`,
+    `<div class="sl s-road"><span class="lbl">The journey</span><h3>${spells.filter(p => !p.loan).length} ${spells.filter(p => !p.loan).length === 1 ? "club" : "clubs"}${spells.some(p => p.loan) ? ` + ${spells.filter(p => p.loan).length} loan${spells.filter(p => p.loan).length > 1 ? "s" : ""}` : ""}</h3><div class="road">${spells.map((p, i) => `<div class="stop" style="animation-delay:${i * .25}s">${crest(p.club.id).replace('class="crest"', "")}<b>${esc(p.club.name)}</b><small>20${p.from.slice(0, 2)}–20${p.to.slice(3)}${p.loan ? " · loan" : ""}</small><small>${p.apps} apps${S.pos === "G" ? "" : ` · ${p.g} goals`}</small></div>`).join('<i class="arr">→</i>')}</div></div>`,
+    `<div class="sl s-nums"><span class="lbl">The numbers</span><div class="nums3"><div><b data-n="${S.apps}">0</b><span>Appearances</span></div><div><b data-n="${goalsN}">0</b><span>${goalsLbl}</span></div><div><b data-n="${S.pos === "G" ? S.caps : S.a}">0</b><span>${S.pos === "G" ? "Caps" : "Assists"}</span></div><div><b data-n="${S.peak}">0</b><span>Peak OVR</span></div></div>${S.caps && S.pos !== "G" ? `<p>${S.caps} caps for ${esc(S.nat[0])}</p>` : ""}</div>`,
+    `<div class="sl s-cab"><span class="lbl">The trophy cabinet</span>${list.length ? `<div class="cab2">${list.map((t, i) => `<div style="animation-delay:${.3 + i * .35}s">${tIcon(t.kind)}<b>${t.n}×</b><span>${esc(t.name)}</span></div>`).join("")}</div>` : `<h3>Empty</h3><p>No trophies. Football can be cruel.</p>`}</div>`,
+    bestS ? `<div class="sl s-best"><span class="lbl">Best season</span><h3>20${bestS.yr.slice(0, 2)}/${bestS.yr.slice(3)}</h3><div class="bs">${crest(bestS.club.id).replace('class="crest"', "")}<div><b>${esc(bestS.club.name)}</b><span>${bestS.apps} apps · ${S.pos === "G" ? bestS.cs + " clean sheets" : bestS.g + " goals · " + bestS.a + " assists"}</span></div><em>${bestS.r.toFixed(1)}</em></div>${bestS.tr.length ? `<p>Won: ${bestS.tr.map(t => esc(t.name)).join(", ")}</p>` : ""}</div>` : "",
+    `<div class="sl s-clubs"><span class="lbl">Club by club</span><div class="ctab">${spells.map(p => `<div class="crow">${shirt(S.name, S.num, p.club)}<div class="cn">${crest(p.club.id).replace('class="crest"', '')}<span><b>${esc(p.club.name)}${p.loan ? ' <i>loan</i>' : ''}</b><small>20${p.from.slice(0, 2)}–20${p.to.slice(3)}</small></span></div><div class="cs"><b>${p.apps}</b><small>Apps</small></div><div class="cs"><b>${S.pos === 'G' ? p.cs : p.g}</b><small>${S.pos === 'G' ? 'Clean sh.' : 'Goals'}</small></div><div class="cs"><b>${S.pos === 'G' ? '–' : p.a}</b><small>Assists</small></div><div class="ctr">${p.trn.length ? [...new Set(p.trn.map(t => t.name))].map(n => `<span>${tIcon(p.trn.find(t => t.name === n).kind)}${p.trn.filter(t => t.name === n).length}× ${esc(n)}</span>`).join('') : '<small>No trophies</small>'}</div></div>`).join('')}</div></div>`,
+    `<div class="sl s-final"><span class="lbl">Verdict</span><h2 class="vd">${verdict}</h2><div class="fin">${card({ ...S, ovr: S.peak, club: last })}<div class="finr"><p>${S.apps} apps · ${goalsN} ${goalsLbl.toLowerCase()} · ${S.trophies.length} trophies · ${spells.filter(p => !p.loan).length} clubs${spells.some(p => p.loan) ? ` + ${spells.filter(p => p.loan).length} loans` : ""}</p><div class="acts"><button class="gbtn" id="again">Play again</button><button class="gbtn ghost" id="cp">Copy result</button><button class="gbtn ghost" id="rw">Watch again</button></div></div></div></div>`
+  ].filter(Boolean);
+  let i = 0, timer;
+  app.innerHTML = `<div class="story"><div class="bars">${slides.map(() => `<i><b></b></i>`).join("")}</div><div class="stage2" id="st"></div><div class="nav"><button id="prv" aria-label="Previous">‹</button><button id="skp">Skip to verdict</button><button id="nxt" aria-label="Next">›</button></div></div>`;
+  const show = n => {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    $("st").innerHTML = slides[i];
+    app.querySelectorAll(".bars i").forEach((b, k) => b.className = k < i ? "done" : k === i ? "on" : "");
+    app.querySelectorAll("[data-n]").forEach(el => { const n = +el.dataset.n, t0 = performance.now(); const f = t => { const q = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(n * (1 - (1 - q) ** 3)); if (q < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+    clearTimeout(timer);
+    if (i < slides.length - 1) timer = setTimeout(() => show(i + 1), i === 1 ? 5200 : 4200);
+    else {
+      $("again").onclick = () => { clearTimeout(timer); creator(); };
+      $("cp").onclick = () => navigator.clipboard?.writeText(text).then(() => toast("Copied. Paste it anywhere."), () => toast("Couldn't copy"));
+      $("rw").onclick = () => show(0);
+    }
+  };
+  $("prv").onclick = () => show(i - 1); $("nxt").onclick = () => show(i + 1); $("skp").onclick = () => show(slides.length - 1);
+  $("st").onclick = e => { if (!e.target.closest("button") && i < slides.length - 1) show(i + 1); };
   window.scrollTo({ top: 0 });
-  $("again").onclick = creator;
-  $("cp").onclick = () => navigator.clipboard?.writeText(text).then(() => toast("Copied. Paste it anywhere."), () => toast("Couldn't copy"));
+  show(0);
 }
 
 </script>

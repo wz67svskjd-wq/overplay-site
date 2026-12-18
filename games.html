@@ -22,6 +22,29 @@
 .tile{position:relative;display:flex;flex-direction:column;gap:8px;min-height:200px;padding:20px;border-radius:16px;background:#120a2b;border:1px solid #2c1d57;color:var(--w);text-decoration:none;overflow:hidden;transition:transform .15s,border-color .15s}
 a.tile:hover{transform:translateY(-3px);border-color:var(--lav)}
 .art{position:relative;height:118px;margin:12px 0 4px}
+.a-hl2{display:flex;align-items:center;gap:0}
+.a-hl2>div:not(.vs){flex:1;height:118px;border-radius:12px;background:#1c1240;display:grid;justify-items:center;align-content:center;gap:2px}
+.a-hl2>div:first-child{border-radius:12px 0 0 12px;background:#2a1a5a}.a-hl2 .q{border-radius:0 12px 12px 0;background:var(--lav);color:var(--pd)}
+.a-hl2 img{width:34px;height:34px;object-fit:contain}
+.a-hl2 b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1}
+.a-hl2 span{font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.a-hl2 .vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:var(--pd);color:var(--lav);display:grid;place-items:center;font:900 11px/1 Inter,sans-serif;text-align:center;box-shadow:0 0 0 3px #120a2b;z-index:1}
+.a-who2{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;height:118px;position:relative}
+.a-who2 i{font-style:normal;border-radius:8px;display:grid;place-items:center;font:800 13px Inter,sans-serif}
+.a-who2 i.g{background:#2fbf71;color:#04200f}.a-who2 i.y{background:#e8b931;color:#241500}.a-who2 i.r{background:#c2414f;color:#fff}
+.a-who2 img{width:26px;height:20px;object-fit:contain}
+.a-who2 em{position:absolute;right:-6px;top:-14px;font-style:normal;font-family:Anton,Impact,sans-serif;font-size:46px;color:var(--lav);text-shadow:0 3px 10px #000}
+.a-blind i{display:flex;align-items:center;gap:8px}
+.a-blind img{width:16px;height:16px;object-fit:contain}
+.a-blind span{margin-left:auto;font:800 12px Inter,sans-serif;color:var(--w)}
+.a-bud2{display:flex;align-items:center;gap:12px}
+.a-bud2 .lot{width:110px;height:118px;border-radius:12px;background:var(--lav);color:var(--pd);display:grid;justify-items:center;align-content:center;gap:2px}
+.a-bud2 .lot img{width:40px;height:40px;object-fit:contain}
+.a-bud2 .lot b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:38px;line-height:1}
+.a-bud2 .lot span{font:800 9px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.a-bud2 .bids{display:flex;flex-direction:column;gap:6px}
+.a-bud2 .bids i{font-style:normal;font:800 12px Inter,sans-serif;padding:6px 10px;border-radius:999px;background:var(--pd);color:var(--w);border:1.5px solid #4a3590;width:max-content}
+.a-bud2 .bids i.o{background:var(--w);color:var(--pd);border-color:var(--w)}
 .fc{display:block;object-fit:cover;border-radius:12px}
 .a-soon{height:0;margin:0}
 .a-hl{display:flex;align-items:center;gap:0}
@@ -96,11 +119,11 @@ a.tile:hover{transform:translateY(-3px);border-color:var(--lav)}
     <div class="top"><h1>Games</h1><p>Free to play, on any phone. Built on this season's real stats from 8 leagues.</p></div>
     <div class="tiles">
       <a class="tile hero" href="career.html"><span class="no">01</span><div class="art a-career"><div class="mini"><img class="fc " src="faces/p31.jpg" alt=""><b>93</b><span>FWD</span></div><div class="mini m2"><img class="fc " src="faces/p09.jpg" alt=""><b>87</b><span>MID</span></div><div class="mini m3"><img class="fc " src="faces/p44.jpg" alt=""><b>81</b><span>DEF</span></div></div><h2>Overplay Career</h2><p>Live a whole career in five minutes. Every choice changes it.</p><span class="go">Play</span></a>
-      <a class="tile" href="higher-lower.html"><span class="no">02</span><div class="art a-hl"><img class="fc " src="faces/p17.jpg" alt=""><div class="vs">▲<br>▼</div><img class="fc " src="faces/p36.jpg" alt=""></div><h2>Higher or Lower</h2><p>Goals, assists, minutes, ratings. Keep the streak going.</p><span class="go">Play</span></a>
-      <a class="tile" href="whoami.html"><span class="no">03</span><div class="art a-who"><img class="fc sil" src="faces/p12.jpg" alt=""><span>?</span></div><h2>Who Am I?</h2><p>A mystery player. Six guesses. Seven clues.</p><span class="go">Play</span></a>
+      <a class="tile" href="higher-lower.html"><span class="no">02</span><div class="art a-hl2"><div><img src="https://media.api-sports.io/football/teams/50.png" alt=""><b>13</b><span>goals</span></div><div class="vs">▲<br>▼</div><div class="q"><img src="https://media.api-sports.io/football/teams/529.png" alt=""><b>?</b><span>goals</span></div></div><h2>Higher or Lower</h2><p>Goals, assists, minutes, ratings. Keep the streak going.</p><span class="go">Play</span></a>
+      <a class="tile" href="whoami.html"><span class="no">03</span><div class="art a-who2"><i class="g"><img src="https://flagcdn.com/es.svg" alt=""></i><i class="r"><img src="https://media.api-sports.io/football/teams/541.png" alt=""></i><i class="y">MID</i><i class="g">24</i><i class="r">#9 ↓</i><i class="y">7.4 ↑</i><em>?</em></div><h2>Who Am I?</h2><p>A mystery player. Six guesses. Seven clues.</p><span class="go">Play</span></a>
       <a class="tile" href="grid.html"><span class="no">04</span><div class="art a-grid"><i><img src="https://media.api-sports.io/football/teams/529.png" alt=""></i><i></i><i></i><i><img src="https://media.api-sports.io/football/teams/50.png" alt=""></i><i></i><i><img src="https://media.api-sports.io/football/teams/541.png" alt=""></i><i></i><i><img src="https://media.api-sports.io/football/teams/40.png" alt=""></i><i></i></div><h2>Football Grid</h2><p>Fill nine squares. Club meets country, position or stat.</p><span class="go">Play</span></a>
-      <a class="tile" href="blind.html"><span class="no">05</span><div class="art a-blind"><i><b>1</b><img class="fc " src="faces/p05.jpg" alt=""></i><i><b>2</b><img class="fc " src="faces/p27.jpg" alt=""></i><i><b>3</b><img class="fc " src="faces/p40.jpg" alt=""></i><i><b>4</b><img class="fc " src="faces/p22.jpg" alt=""></i><i><b>5</b><img class="fc " src="faces/p46.jpg" alt=""></i></div><h2>Blind Rankings</h2><p>Five players, one at a time. Rank them before you see the next.</p><span class="go">Play</span></a>
-      <a class="tile" href="budget.html"><span class="no">06</span><div class="art a-bud"><img class="fc " src="faces/p20.jpg" alt=""><div class="bids"><i>€1</i><i class="o">€2</i><i>€3</i><i class="o">€5</i></div></div><h2>Budget XI</h2><p>A live auction: €1, €2, €3… outbid your rival, then your teams play.</p><span class="go">Play</span></a>
+      <a class="tile" href="blind.html"><span class="no">05</span><div class="art a-blind"><i><b>1</b><img src="https://media.api-sports.io/football/teams/157.png" alt=""><span>18</span></i><i><b>2</b><img src="https://media.api-sports.io/football/teams/40.png" alt=""><span>14</span></i><i><b>3</b><img src="https://media.api-sports.io/football/teams/85.png" alt=""><span>12</span></i><i><b>4</b><img src="https://media.api-sports.io/football/teams/505.png" alt=""><span>9</span></i><i><b>5</b><img src="https://media.api-sports.io/football/teams/165.png" alt=""><span>7</span></i></div><h2>Blind Rankings</h2><p>Five players, one at a time. Rank them before you see the next.</p><span class="go">Play</span></a>
+      <a class="tile" href="budget.html"><span class="no">06</span><div class="art a-bud2"><div class="lot"><img src="https://media.api-sports.io/football/teams/165.png" alt=""><b>€7</b><span>Highest bid</span></div><div class="bids"><i>You €3</i><i class="o">Rival €5</i><i>You €7</i></div></div><h2>Budget XI</h2><p>A live auction: €1, €2, €3… outbid your rival, then your teams play.</p><span class="go">Play</span></a>
       <div class="tile soon"><span class="no">07</span><div class="art a-soon"></div><h2>Long Shots</h2><p>Shots from distance. Aim, power, score.</p><span class="go">Soon</span></div>
       <div class="tile soon"><span class="no">08</span><div class="art a-soon"></div><h2>Career Path</h2><p>Name the player from the clubs he played for.</p><span class="go">Soon</span></div>
       <div class="tile soon"><span class="no">09</span><div class="art a-soon"></div><h2>Missing XI</h2><p>One line-up, gaps in it. Fill them.</p><span class="go">Soon</span></div>

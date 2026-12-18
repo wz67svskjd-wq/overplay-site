@@ -86,8 +86,8 @@ let all = [], pool = [], answer, guesses = [], mode = "daily", over = false;
 const $ = id => document.getElementById(id);
 const HDR = `<div class="hdr"><span>Player</span><span>Nation</span><span>League</span><span>Club</span><span>Pos</span><span>Age</span><span>Shirt</span><span>Rating</span></div>`;
 load().then(ps => {
-  all = ps.filter(p => TOP.includes(p.lg) && p.min >= 900);
-  pool = all.filter(p => (p.g + p.a >= 4 || (p.r || 0) >= 7.2) && p.no != null).sort((a, b) => a.id - b.id);
+  all = ps.filter(p => TOP.includes(p.lg));
+  pool = all.filter(p => p.min >= 900 && p.r && (p.g + p.a >= 4 || p.r >= 7.2) && p.no != null).sort((a, b) => a.id - b.id);
   OP.search($("in"), () => all, guess);
   start();
 });

@@ -84,6 +84,16 @@
 .pitches p{margin:0 0 6px;text-align:center;font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9d90c6}
 .pitches .spot .dot{width:36px;height:36px}.pitches .spot.on .dot img{width:26px;height:26px}.pitches .spot b{font-size:11px}
 @media(max-width:900px){.pitches{grid-template-columns:1fr 1fr}}
+.ev{display:inline-grid;place-items:center;vertical-align:-3px;margin-right:6px;font-style:normal;font:900 9px Inter,sans-serif}
+.ev.ball{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 40%,#bbb)}
+.ev.yc{width:10px;height:14px;border-radius:2px;background:#ffd400}.ev.rc{width:10px;height:14px;border-radius:2px;background:#ff3b4a}
+.ev.inj{width:16px;height:16px;border-radius:4px;background:#fff;color:#e11;font-size:14px}
+.ev.post{width:14px;height:14px;border:3px solid #fff;border-bottom:0;border-radius:2px 2px 0 0}
+.ev.var{padding:2px 4px;border-radius:4px;background:#5b8cff;color:#fff}.ev.pen{width:16px;height:16px;border-radius:50%;background:var(--lav);color:var(--pd)}
+.ev.save{width:14px;height:14px;border-radius:3px;background:#2fbf71}
+.feed li.nt{background:#160d33}
+@keyframes flash{0%{transform:scale(1.25);background:#fff}100%{transform:none}}
+.score.flash{animation:flash .6s ease-out}
 .modes2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .modes2 span{font:700 12px Inter,sans-serif;color:#9d90c6;border:1.5px dashed #3a2766;border-radius:999px;padding:8px 12px}
 .modes2 span.on{color:var(--pd);background:var(--lav);border:1.5px solid var(--lav)}
@@ -123,8 +133,8 @@
 
 const { esc, crest, flag, store, load, toast, shuffle } = OP;
 const MODES = {
-  five: { name: "5-a-side", budget: 20, cards: 14, base: 1, top: 9, shape: [["G", 50, 88], ["D", 28, 66], ["D", 72, 66], ["M", 50, 46], ["F", 50, 22]] },
-  xi: { name: "Full XI · 4-3-3", budget: 100, cards: 26, base: 1, top: 30, shape: [["G", 50, 90], ["D", 14, 70], ["D", 38, 74], ["D", 62, 74], ["D", 86, 70], ["M", 26, 50], ["M", 50, 54], ["M", 74, 50], ["F", 18, 26], ["F", 50, 20], ["F", 82, 26]] }
+  five: { name: "5-a-side", budget: 20, cards: 14, base: 1, top: 9, shape: [["G", 50, 88, "GK"], ["D", 30, 66, "CB"], ["D", 70, 66, "CB"], ["M", 50, 46, "CM"], ["F", 50, 22, "ST"]] },
+  xi: { name: "Full XI · 4-3-3", budget: 100, cards: 26, base: 1, top: 30, shape: [["G", 50, 90, "GK"], ["D", 38, 74, "CB"], ["D", 62, 74, "CB"], ["D", 14, 70, "LB"], ["D", 86, 70, "RB"], ["M", 50, 54, "CM"], ["M", 26, 50, "CM"], ["M", 74, 50, "CM"], ["F", 50, 20, "ST"], ["F", 18, 26, "LW"], ["F", 82, 26, "RW"]] }
 };
 let MODE = MODES.five, SHAPE = MODE.shape, BUDGET = MODE.budget, CARDS = MODE.cards;
 let pool = [], qv = {}, price = {}, deck = [], k = 0, team, money, wins = store.get("bxi.wins", 0);
@@ -146,24 +156,25 @@ function menu() {
   app.querySelector(".pick2").onclick = e => { const b = e.target.closest("button"); if (!b) return; setMode(b.dataset.m); start(); };
 }
 function pitchHtml(t) {
-  return `<div class="pitch">${t.map(s => `<div class="spot ${s.p ? (s.p.youth ? "on yth" : "on") : ""}" style="left:${s.x}%;top:${s.y}%"><div class="dot">${s.p ? (s.p.youth ? "U19" : crest(s.p.teamId)) : OP.SHORT[s.pos]}</div>${s.p ? `<b>${esc(s.p.full.split(" ").slice(-1)[0])}</b><small>${s.p.youth ? "5.8" : s.p.r.toFixed(1)}</small>` : ""}</div>`).join("")}</div>`;
+  return `<div class="pitch">${t.map(s => `<div class="spot ${s.p ? (s.p.youth ? "on yth" : "on") : ""}" style="left:${s.x}%;top:${s.y}%"><div class="dot">${s.p ? (s.p.youth ? "U19" : crest(s.p.teamId)) : s.lb}</div>${s.p ? `<b>${esc(s.p.full.split(" ").slice(-1)[0])}</b><small>${s.lb} · ${s.p.youth ? "5.8" : s.p.r.toFixed(1)}</small>` : ""}</div>`).join("")}</div>`;
 }
 const slotsLeft = t => t.filter(s => !s.p).length;
 const reserve = side => Math.max(0, slotsLeft(side.team) - 1) * MODE.base;
 const maxBid = side => side.money - reserve(side);
 const hasSlot = (side, pos) => side.team.some(s => s.pos === pos && !s.p);
 let me, bot, card, bid, leader, turn, log, opener = "me", seen = [];
+const OPP = () => window.MP ? "Rival" : "Bot";
 function dealCard() {
   const need = [...new Set([...me.team, ...bot.team].filter(s => !s.p).map(s => s.pos))];
-  const want = need[Math.floor(Math.random() * need.length)];
-  const tier = Math.random();
+  const want = need[Math.floor(R() * need.length)];
+  const tier = R();
   const used = id => seen.includes(id);
   const cand = pool.filter(p => p.pos === want && !used(p.id) && (tier < .4 ? qv[p.id] >= .8 : tier < .75 ? qv[p.id] >= .45 && qv[p.id] < .8 : qv[p.id] < .5));
-  return cand[Math.floor(Math.random() * cand.length)] || pool.find(p => p.pos === want && !used(p.id));
+  return cand[Math.floor(R() * cand.length)] || pool.find(p => p.pos === want && !used(p.id));
 }
 function start() {
-  me = { money: BUDGET, team: SHAPE.map(([pos, x, y]) => ({ pos, x, y, p: null })) };
-  bot = { money: BUDGET, team: SHAPE.map(([pos, x, y]) => ({ pos, x, y, p: null })) };
+  me = { money: BUDGET, team: SHAPE.map(([pos, x, y, lb]) => ({ pos, x, y, lb, p: null })) };
+  bot = { money: BUDGET, team: SHAPE.map(([pos, x, y, lb]) => ({ pos, x, y, lb, p: null })) };
   k = 0; seen = []; opener = "me";
   nextCard();
 }
@@ -246,32 +257,53 @@ function strength(t) {
   const avg = pos => { const s = t.filter(x => x.pos === pos); return s.reduce((a, x) => a + x.p.r, 0) / s.length; };
   return { att: avg("F") * .55 + avg("M") * .45, def: avg("D") * .6 + avg("G") * .4, mid: avg("M") };
 }
+let R = Math.random;
+function pickW(t, wf) { const w = t.map(wf); let r = R() * w.reduce((x, y) => x + y, 0), i = 0; while ((r -= w[i]) > 0 && i < w.length - 1) i++; return t[i]; }
+const goalW = s => s.p.youth ? .2 : s.pos === "F" ? 3 + s.p.g * .4 : s.pos === "M" ? 1 + s.p.g * .3 : s.pos === "D" ? .4 + s.p.g * .2 : 0;
+const ICON = { goal: '<i class="ev ball"></i>', yel: '<i class="ev yc"></i>', red: '<i class="ev rc"></i>', inj: '<i class="ev inj">+</i>', post: '<i class="ev post"></i>', var: '<i class="ev var">VAR</i>', pen: '<i class="ev pen">P</i>', save: '<i class="ev save"></i>' };
 function play(me, bot) {
   const A = strength(me), B = strength(bot);
   const lam = (x, y, m1, m2) => 1.35 * Math.exp((x - y) * 1.1 + (m1 - m2) * .35);
-  const la = lam(A.att, B.def, A.mid, B.mid), lb = lam(B.att, A.def, B.mid, A.mid);
+  // canonical order (host first) so both players see the same match in multiplayer
+  const hostFirst = !window.MP || MP.host;
+  const T = hostFirst ? [{ t: me, me: true, l: lam(A.att, B.def, A.mid, B.mid), gk: B }, { t: bot, me: false, l: lam(B.att, A.def, B.mid, A.mid) }] : [{ t: bot, me: false, l: lam(B.att, A.def, B.mid, A.mid) }, { t: me, me: true, l: lam(A.att, B.def, A.mid, B.mid) }];
+  T.forEach(x => { x.mult = 1; x.yel = {}; x.off = new Set(); });
   const events = [];
-  for (let m = 1; m <= 90; m++) {
-    if (Math.random() < la / 90) events.push({ m, me: true, who: scorer(me) });
-    if (Math.random() < lb / 90) events.push({ m, me: false, who: scorer(bot) });
+  const onPitch = x => x.t.filter(s => !x.off.has(s));
+  for (let m = 1; m <= 90; m++) for (const x of T) {
+    const opp = T.find(y => y !== x), lamNow = x.l * x.mult;
+    if (R() < lamNow / 90) {
+      const who = pickW(onPitch(x), goalW);
+      if (R() < .07) events.push({ m, me: x.me, k: "var", txt: `${who.p.full} scores, but VAR rules it out for offside` });
+      else events.push({ m, me: x.me, k: "goal", txt: who.p.full, goal: true });
+    } else if (R() < lamNow / 90 * .35) events.push({ m, me: x.me, k: "post", txt: `${pickW(onPitch(x), goalW).p.full} hits the post` });
+    if (R() < .0075) {
+      const taker = pickW(onPitch(x), goalW);
+      if (R() < .77) events.push({ m, me: x.me, k: "pen", txt: `Penalty! ${taker.p.full} scores`, goal: true });
+      else events.push({ m, me: x.me, k: "save", txt: `Penalty saved! ${taker.p.full} is denied` });
+    }
+    if (R() < .022) {
+      const c = pickW(onPitch(x), s => s.pos === "D" ? 3 : s.pos === "M" ? 2 : s.pos === "F" ? 1 : .3);
+      if (x.yel[c.p.full]) { x.off.add(c); x.mult *= .8; opp.mult *= 1.12; events.push({ m, me: x.me, k: "red", txt: `Second yellow, ${c.p.full} is sent off` }); }
+      else { x.yel[c.p.full] = 1; events.push({ m, me: x.me, k: "yel", txt: `Yellow card for ${c.p.full}` }); }
+    }
+    if (R() < .0012) { const c = pickW(onPitch(x), () => 1); x.off.add(c); x.mult *= .78; opp.mult *= 1.12; events.push({ m, me: x.me, k: "red", txt: `Straight red! ${c.p.full} is off` }); }
+    if (R() < .0025) { const c = pickW(onPitch(x), s => s.p.youth ? 0 : 1); x.mult *= .94; events.push({ m, me: x.me, k: "inj", txt: `${c.p.full} goes off injured, an academy kid comes on` }); }
   }
   const sum = t => (t === me.team ? BUDGET - me.money : BUDGET - bot.money);
   app.innerHTML = `<div class="bx"><div>${pitchHtml(me)}<p style="text-align:center;color:#b9aed6;margin:8px 0 0">Your team · spent ${eur(sum(me))} · average ${(me.reduce((a, s) => a + s.p.r, 0) / me.length).toFixed(2)}</p></div>
-    <div>${pitchHtml(bot)}<p style="text-align:center;color:#b9aed6;margin:8px 0 0">Bot · spent ${eur(sum(bot))} · average ${(bot.reduce((a, s) => a + s.p.r, 0) / bot.length).toFixed(2)}</p></div></div>
-    <div class="panel match"><div class="sb"><div class="t">Your team<small>${MODE.name}</small></div><div class="score" id="sc">0 – 0</div><div class="t">Bot<small>${MODE.name}</small></div></div><div class="clock" id="clk">KICK-OFF</div><ul class="feed" id="feed"></ul><div id="end"></div></div>`;
+    <div>${pitchHtml(bot)}<p style="text-align:center;color:#b9aed6;margin:8px 0 0">${OPP()} · spent ${eur(sum(bot))} · average ${(bot.reduce((a, s) => a + s.p.r, 0) / bot.length).toFixed(2)}</p></div></div>
+    <div class="panel match"><div class="sb"><div class="t">Your team<small>${MODE.name}</small></div><div class="score" id="sc">0 – 0</div><div class="t">${OPP()}<small>${MODE.name}</small></div></div><div class="clock" id="clk">KICK-OFF</div><ul class="feed" id="feed"></ul><div id="end"></div></div>`;
   window.scrollTo({ top: document.querySelector(".match").offsetTop - 80, behavior: "smooth" });
   let a = 0, b = 0, m = 0;
   const tick = setInterval(() => {
-    m += 1; $("clk").textContent = m >= 90 ? "FULL TIME" : m + "'";
-    events.filter(e => e.m === m).forEach(e => { e.me ? a++ : b++; $("sc").textContent = `${a} – ${b}`; $("feed").insertAdjacentHTML("afterbegin", `<li class="${e.me ? "me" : "op"}"><span class="mn">${e.m}'</span><span>⚽ ${esc(e.who)} · ${e.me ? "You" : "Bot"}</span></li>`); });
+    m += 1; $("clk").textContent = m === 45 ? "HALF TIME" : m >= 90 ? "FULL TIME" : m + "'";
+    events.filter(e => e.m === m).forEach(e => {
+      if (e.goal) { e.me ? a++ : b++; $("sc").textContent = `${a} – ${b}`; $("sc").classList.remove("flash"); void $("sc").offsetWidth; $("sc").classList.add("flash"); }
+      $("feed").insertAdjacentHTML("afterbegin", `<li class="${e.goal ? (e.me ? "me" : "op") : "nt"}"><span class="mn">${e.m}'</span><span>${ICON[e.k]} ${esc(e.txt)} · ${e.me ? "You" : OPP()}</span></li>`);
+    });
     if (m >= 90) { clearInterval(tick); end(a, b); }
-  }, 70);
-}
-function scorer(t) {
-  const w = t.map(s => s.p.youth ? .2 : s.pos === "F" ? 3 + s.p.g * .4 : s.pos === "M" ? 1 + s.p.g * .3 : s.pos === "D" ? .4 + s.p.g * .2 : 0);
-  let r = Math.random() * w.reduce((x, y) => x + y, 0), i = 0;
-  while ((r -= w[i]) > 0) i++;
-  return t[i].p.full;
+  }, 90);
 }
 function end(a, b) {
   const res = a > b ? "You win" : a < b ? "You lose" : "Draw";
