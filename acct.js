@@ -16,14 +16,13 @@
       if (state.user) {
         // Make sure the account still exists on the server (e.g. after accounts were removed); otherwise sign out quietly.
         const chk = await state.sb.auth.getUser();
-        if (chk.error && [401, 403, 404].includes(chk.error.status)) { await state.sb.auth.signOut({ scope: "local" }); state.user = null; }
+        if (chk.error && [401, 403, 404].includes(chk.error.status)) { await state.sb.auth.signOut({ scope: "local" }); state.user = null; }  // runs before the listener below is attached, so no reload loop
       }
       if (state.user) {
         const { data: p, error } = await state.sb.from("profiles").select("*").eq("id", state.user.id).maybeSingle();
         state.tables = !error; state.profile = p || { username: state.user.user_metadata?.username || "player" };
       }
-      let booted = false; setTimeout(() => booted = true, 1500);
-      state.sb.auth.onAuthStateChange((_e, s) => { if (!booted) { state.user = s?.user || null; return; } const was = !!state.user; state.user = s?.user || null; if (was !== !!state.user) setTimeout(() => location.reload(), 50); });
+      state.sb.auth.onAuthStateChange((_e, s) => { const was = !!state.user; state.user = s?.user || null; if (was !== !!state.user) setTimeout(() => location.reload(), 50); });
     } catch (e) { console.warn("accounts unavailable", e.message); }
     nav(); resolveReady(state);
   }
