@@ -10,8 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797630228">
-<link rel="stylesheet" href="games.css?v=1797630228">
+<link rel="stylesheet" href="site.css?v=1797630245">
+<link rel="stylesheet" href="games.css?v=1797630245">
 <style>
 .pimg{margin:12px 0 4px}.pimg img{display:block;width:100%;max-height:560px;object-fit:cover;border-radius:12px;background:#eee}
 .pimg figcaption{font:600 12px Inter,sans-serif;color:var(--mu);margin-top:6px}
@@ -351,14 +351,14 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797630228"></script>
-<script src="acct.js?v=1797630228"></script>
+<script src="games.js?v=1797630245"></script>
+<script src="acct.js?v=1797630245"></script>
 <script>
 
 const { esc, toast } = OP;
 const $ = id => document.getElementById(id), app = $("app");
 const KINDS = { post: "Post", article: "Article", tactics: "Tactical analysis", poll: "Poll", scouting: "Scouting report", ranking: "Ranking" };
-const FILTERS = [["all", "Front page"], ["ratings", "Ratings"], ["stats", "Stats"], ["tables", "Tables"], ["community", "Community"], ["polls", "Polls"], ["articles", "Articles"], ["partners", "Partners"], ["overplay", "Overplay"]];
+const FILTERS = [["all", "Front page"], ["ratings", "Ratings"], ["stats", "Stats"], ["tables", "Tables"], ["community", "Community"], ["polls", "Polls"], ["articles", "Articles"], ["overplay", "Overplay"]];
 const DESC = { ratings: "Who the Overplay Rating rates highest, from single games to whole seasons.", stats: "The leaders in every category across Europe's leagues.", tables: "Where every league stands this morning.", community: "Posts, analysis, polls and scouting reports from Overplay creators.", polls: "Vote on the questions our creators are asking.", articles: "Long reads from Overplay and our creators.", partners: "Analysis and news from openly licensed publishers such as The Conversation and Agência Brasil, republished unedited with full credit.", overplay: "Every data story from Overplay, rebuilt from match data each morning." };
 const ICON = {
   heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.2 4 4 7.3 4c2 0 3.6 1.1 4.7 2.8C13.1 5.1 14.7 4 16.7 4 20 4 22.4 7.2 21.2 10.7 19.5 15.4 12 20 12 20z"/></svg>',
@@ -441,7 +441,7 @@ function partnerArticle(id) {
   const a = PART.find(x => x.id === id); if (!a) return feed();
   const rel = PART.filter(x => x.id !== id).slice(0, 3);
   const words = a.html.replace(/<[^>]+>/g, " ").split(/\s+/).length;
-  app.innerHTML = `<article class="art"><header class="ahd"><div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="partners">From ${esc(a.publisher)}</a></div>
+  app.innerHTML = `<article class="art"><header class="ahd"><div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="articles">From ${esc(a.publisher)}</a></div>
   <h1 class="hd">${esc(a.title)}</h1><p class="dek">${esc(a.dek)}</p>
   <div class="byl"><span class="who"><span class="mt">By <b>${esc(a.author)}</b>, ${esc(a.role)}</span><span class="mt">${fdate(a.date, true)} · ${Math.max(1, Math.round(words / 230))} min read</span></span></div></header>
   <p class="pnote">This article is republished from <a href="${esc(a.publisher_url || "https://theconversation.com")}" target="_blank" rel="noopener">${esc(a.publisher)}</a> ${/^CC /.test(a.licence) ? `under a <a href="${esc(a.licence_url)}" target="_blank" rel="noopener">Creative Commons licence (${esc(a.licence)})</a>` : `under its <a href="${esc(a.licence_url)}" target="_blank" rel="noopener">free reproduction policy</a>`}. <a href="${esc(a.url)}" target="_blank" rel="noopener">Read the original article</a>.</p>
@@ -508,15 +508,16 @@ function front() {
   let m = lead(L) + `<div class="g2 top2">${sec.map(card).join("")}</div>` + numbers(used);
   const rat = OFF.filter(a => a.tag === "Ratings" && !used.has(a.slug)).map(u);
   if (rat.length) m += sh("Ratings", "ratings") + `<div class="rows">${rat.map(row).join("")}</div>`;
+  if (PART.length) m += sh("Analysis", "articles") + `<div class="rows">${PART.slice(0, 2).map(prow).join("")}</div>`;  // approved partner pieces sit among our own stories
   const posts = COM.slice(0, 4);
   m += sh("Community", "community", posts.length ? "" : community === false ? "Community posts are opening very soon." : "No community posts yet. Creators, be the first.");
   if (posts.length) m += `<div class="g2">${posts.map(cmini).join("")}</div>` + spotlight();
   m += founding();
-  if (PART.length) m += sh("From our partners", "partners", "Expert analysis and news from openly licensed publishers, credited and unedited.") + `<div class="g2">${PART.slice(0, 2).map(pcard).join("")}</div><div class="rows top2">${PART.slice(2, 5).map(prow).join("")}</div>`;
   const st = OFF.filter(a => a.tag === "Stats" && !used.has(a.slug)).map(u);
   if (st.length) m += sh("Stats", "stats") + `<div class="g2">${st.slice(0, 2).map(card).join("")}</div><div class="rows top2">${st.slice(2, 8).map(row).join("")}</div>${st.length > 8 ? `<div class="g2 top2">${st.slice(8).map(card).join("")}</div>` : ""}`;
   const tb = OFF.filter(a => a.tag === "Tables" && !used.has(a.slug)).map(u);
   if (tb.length) m += sh("Tables", "tables") + `<div class="rows">${tb.map(row).join("")}</div>`;
+  if (PART.length > 2) m += `<div class="rows top2">${PART.slice(2, 6).map(prow).join("")}</div>`;
   const left = [widget("top-rated-players", "Overplay Rating leaders"), widget("goal-kings", "Goal kings", 6), widget("league-leaders", "League leaders", 8)].join("");
   const right = [topList(), widget("assist-leaders", "Assist leaders"), founding(true), aotm(), widget("best-teenagers", "Best aged 20 or under"), rules()].join("");
   return `<div class="fg"><aside class="lr">${left}</aside><div class="mn">${m}</div><aside class="rr">${right}</aside></div>`;
@@ -524,7 +525,7 @@ function front() {
 function section() {
   const [, label] = FILTERS.find(f => f[0] === filt) || FILTERS[0];
   const tagF = { ratings: "Ratings", stats: "Stats", tables: "Tables" }[filt];
-  const items = [...(filt === "partners" || filt === "articles" ? PART.map(a => ({ part: true, ...a, t: a.date })) : []), ...OFF.filter(a => filt === "overplay" || filt === "articles" || a.tag === tagF).map(a => ({ off: true, ...a, t: a.date })),
+  const items = [...(filt === "articles" ? PART.map(a => ({ part: true, ...a, t: a.date })) : []), ...OFF.filter(a => filt === "overplay" || filt === "articles" || a.tag === tagF).map(a => ({ off: true, ...a, t: a.date })),
     ...COM.filter(p => filt === "community" || (filt === "articles" && p.kind === "article") || (filt === "polls" && p.kind === "poll")).map(p => ({ off: false, ...p, t: p.created_at }))].sort((a, b) => b.t.localeCompare(a.t));
   const isCom = filt === "community" || filt === "polls";
   const empty = isCom && !COM.filter(p => filt === "community" || p.kind === "poll").length ? `<div class="empty">${community === false ? "Community posts are opening very soon." : READY ? "No community posts yet. Creators, be the first." : "Loading community posts"}</div>` : "";
