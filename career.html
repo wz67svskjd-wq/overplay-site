@@ -133,7 +133,7 @@
 .pc-face{margin:6px auto 0;width:100%;aspect-ratio:1;border-radius:14px;overflow:hidden;position:relative;box-shadow:0 10px 24px #0008}
 .pc-face::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#160b33cc 100%)}
 .pc-name{margin-top:-30px;z-index:2}
-.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;max-height:330px;overflow:auto;padding:2px}
+.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;max-height:520px;overflow:auto;padding:2px}
 .faces button{padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;aspect-ratio:1;cursor:pointer;background:#0c0620}
 .faces button[aria-pressed=true]{border-color:var(--lav);box-shadow:0 0 0 3px #c3b2ff55}
 .cc .endav{display:none}
@@ -214,29 +214,24 @@ function creator() {
   if (!FACES.some(x => x.f === pick)) pick = FACES[0].f;
   const best = store.get("career.best", null);
   const hairs = [...new Set(FACES.map(x => x.hair))], beards = [...new Set(FACES.map(x => x.beard))];
-  app.innerHTML = `<div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Overplay <em>Career</em></h1><p class="gsub">You're 16 and just signed your first deal. Pick your face, then live the whole career. ${best ? `Best so far: <b style="color:var(--w)">${esc(best.name)}, ${esc(best.verdict)}</b>` : ""}</p></div></div>
+  app.innerHTML = `<div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Overplay <em>Career</em></h1><p class="gsub">You're 16 and just signed your first deal. Choose your face, then live the whole career. ${best ? `Best so far: <b style="color:var(--w)">${esc(best.name)}, ${esc(best.verdict)}</b>` : ""}</p></div></div>
   <div class="maker">
     <div class="preview" id="pv"></div>
     <div class="panel opts">
       <label>Name<input id="nm" maxlength="22" placeholder="Alex Moreno"></label>
       <label>Country<select id="nat">${NATIONS.map((n, i) => `<option value="${i}"${i == nat ? " selected" : ""}>${esc(n[0])}</option>`).join("")}</select></label>
       <div class="opt"><label>Position</label><div class="sw" id="pos">${["G", "D", "M", "F"].map(p => `<button data-p="${p}" aria-pressed="${p === pos}">${POSN[p]}</button>`).join("")}</div></div>
-      <div class="opt"><label>Skin tone</label><div class="sw" id="fsk"><button data-v="-1" aria-pressed="true">All</button>${SKINS.map((c, i) => `<button class="c" style="background:${c}" data-v="${i}" aria-label="Skin tone ${i + 1}" aria-pressed="false"></button>`).join("")}</div></div>
-      <div class="opt"><label>Hair</label><div class="sw" id="fha"><button data-v="" aria-pressed="true">All</button>${hairs.map(h => `<button data-v="${esc(h)}" aria-pressed="false">${esc(h)}</button>`).join("")}</div></div>
-      <div class="opt"><label>Beard</label><div class="sw" id="fbe"><button data-v="" aria-pressed="true">All</button>${beards.map(h => `<button data-v="${esc(h)}" aria-pressed="false">${esc(h === "None" ? "No beard" : h)}</button>`).join("")}</div></div>
-      <div class="opt"><label>Your face <span id="fcount" style="text-transform:none;letter-spacing:0;font-weight:600"></span></label><div class="faces" id="faces"></div></div>
+      <div class="opt"><label>Choose your face</label><div class="faces" id="faces"></div></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="gbtn" id="go">Start career →</button><button class="gbtn ghost" id="rand">Random face</button></div>
     </div>
   </div>`;
-  const list = () => FACES.filter(x => (fs.skin < 0 || x.skin === fs.skin) && (!fs.hair || x.hair === fs.hair) && (!fs.beard || x.beard === fs.beard));
+  const list = () => FACES;
   const upd = () => {
     const L = list();
     $("faces").innerHTML = L.map(x => `<button data-f="${x.f}" aria-pressed="${x.f === pick}" aria-label="Face ${x.f}">${portrait(x.f)}</button>`).join("") || `<p style="color:#9d90c6;margin:0">No face with all three. Loosen a filter.</p>`;
-    $("fcount").textContent = `(${L.length})`;
     $("pv").innerHTML = card({ name: $("nm").value.trim() || "Alex Moreno", face: pick, nat: NATIONS[nat], pos, ovr: 55, club: null, seed: 7, num: pos === "G" ? 1 : 9 });
   };
   const seg = (id, key, num) => $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; fs[key] = num ? +b.dataset.v : b.dataset.v; $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); const L = list(); if (L.length && !L.some(x => x.f === pick)) pick = L[0].f; upd(); };
-  seg("fsk", "skin", true); seg("fha", "hair"); seg("fbe", "beard");
   $("faces").onclick = e => { const b = e.target.closest("button[data-f]"); if (b) { pick = b.dataset.f; upd(); } };
   $("pos").onclick = e => { const b = e.target.closest("button"); if (!b) return; pos = b.dataset.p; $("pos").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); };
   $("nat").onchange = e => { nat = +e.target.value; upd(); };
