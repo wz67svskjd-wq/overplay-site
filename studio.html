@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Creator studio · Overplay</title>
+<meta name="description" content="Overplay creator studio: make graphics from Overplay's licensed football stats.">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1797624552">
+<link rel="stylesheet" href="games.css?v=1797624552">
+<style>
+main{padding-top:18px}
+.sw{max-width:1720px}
+.lock{padding:30px;text-align:center;display:grid;gap:12px;justify-items:center;max-width:640px;margin:40px auto}
+.lock h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;margin:0;text-transform:uppercase}
+/* editor shell */
+.stu{display:grid;grid-template-columns:236px minmax(0,1fr) 344px;grid-template-areas:"top top top" "gal stage insp";gap:14px;align-items:start}
+.stu-top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding:4px 0 2px}
+.stu-top h1{font:400 34px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.01em}
+.stu-top h1 span{color:var(--lav)}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;background:#0a0620;border:1px solid #33235f;border-radius:10px;padding:3px;gap:2px}
+.seg button{min-height:34px;padding:0 12px;border:0;background:transparent;color:#b9aed6;font:700 12.5px Inter,sans-serif;border-radius:7px;cursor:pointer;white-space:nowrap}
+.seg button small{font-weight:600;color:#7f72a8;margin-left:5px}
+.seg button:hover{color:#fff}
+.seg button[aria-pressed=true]{background:#2c1c58;color:#fff}
+.seg button[aria-pressed=true] small{color:#c3b2ff}
+.seg.full{display:flex}.seg.full button{flex:1;padding:0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid #3a2766;background:#130b2c;color:var(--w);font:700 13.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#5a46a0}
+.btn.pri{background:var(--lav);border-color:var(--lav);color:var(--pd);font-weight:800}
+.btn.pri:hover{background:#d4c7ff}
+.btn.wide{width:100%}
+.btn svg{width:16px;height:16px}
+:where(.stu) :focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+.pane{background:#100926;border:1px solid #251a4b;border-radius:16px}
+/* gallery */
+.gal{grid-area:gal;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:12px;scrollbar-width:thin}
+.gal h2,.insp h2{font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9d90c6;margin:2px 4px 10px}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tc{display:grid;gap:7px;padding:6px 6px 9px;border:1px solid #251a4b;border-radius:12px;background:#0b0620;color:var(--w);text-align:left;cursor:pointer;font:inherit}
+.tc:hover{border-color:#4a3888}
+.tc[aria-pressed=true]{border-color:var(--lav);box-shadow:0 0 0 1px var(--lav)}
+.tc canvas{width:100%;aspect-ratio:4/5;border-radius:7px;background:#1d0f38;display:block}
+.tc b{font:700 12.5px/1.2 Inter,sans-serif;padding:0 2px}
+.tc small{font:500 11px/1.3 Inter,sans-serif;color:#8d80b8;padding:0 2px;margin-top:-4px}
+/* stage */
+.stage{grid-area:stage;position:sticky;top:12px;height:calc(100vh - 24px);min-height:560px;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;
+  background:#0a0620 radial-gradient(#ffffff0c 1px,transparent 1px) 0 0/18px 18px}
+.view{overflow:auto;display:grid;place-items:center;padding:24px;min-height:0}
+.view canvas{display:block;box-shadow:0 30px 60px #000a,0 0 0 1px #ffffff10;border-radius:4px;background:#1d0f38}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid #251a4b;font:600 12px Inter,sans-serif;color:#8d80b8;background:#0c0722}
+.sbar .seg button{min-height:28px;padding:0 10px;font-size:12px}
+.keys{display:flex;gap:12px;flex-wrap:wrap}
+kbd{font:700 11px Inter,sans-serif;background:#1c1240;border:1px solid #33235f;border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:#cfc4ec}
+/* inspector */
+.insp{grid-area:insp;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin}
+.sec{border-bottom:1px solid #221748}
+.sec:last-child{border-bottom:0}
+.sec summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:15px 16px;cursor:pointer;font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cfc4ec}
+.sec summary::-webkit-details-marker{display:none}
+.sec summary::after{content:"";width:7px;height:7px;border-right:2px solid #7f72a8;border-bottom:2px solid #7f72a8;transform:rotate(45deg);margin-top:-4px;transition:transform .15s}
+.sec[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.sec .bd{display:grid;gap:14px;padding:0 16px 18px}
+.fld{display:grid;gap:7px;min-width:0}
+.fld>span{font:600 12px Inter,sans-serif;color:#b9aed6;display:flex;justify-content:space-between;gap:8px}
+.fld>span em{font-style:normal;color:#7f72a8;font-weight:500}
+.fld select,.fld input[type=text],.fld input[type=number],.fld textarea,.find input{width:100%;font:600 14px Inter,sans-serif;padding:10px 11px;border-radius:9px;border:1px solid #33235f;background:#0a0620;color:var(--w);outline:none;min-width:0}
+.find input{font-size:14px;padding:10px 11px;border-width:1px;border-radius:9px}
+.fld textarea{font:500 13px/1.45 Inter,sans-serif;resize:vertical;min-height:84px}
+.fld select:focus,.fld input:focus,.fld textarea:focus{border-color:var(--lav)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:#1a1040;border:1px solid #33235f}
+.chip img{width:26px;height:26px;object-fit:contain}
+.chip b{font:700 13.5px Inter,sans-serif;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip small{font:500 11.5px Inter,sans-serif;color:#9d90c6}
+.chip div{min-width:0}
+.sws{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sws button{width:28px;height:28px;border-radius:50%;border:2px solid #0a0620;box-shadow:0 0 0 1px #3a2766;cursor:pointer;padding:0}
+.sws button[aria-pressed=true]{box-shadow:0 0 0 2px var(--w)}
+.sws input[type=color]{width:34px;height:30px;border:1px solid #3a2766;border-radius:8px;background:#0a0620;padding:2px;cursor:pointer}
+.tog{display:flex;align-items:center;justify-content:space-between;font:600 13px Inter,sans-serif;color:#cfc4ec;cursor:pointer}
+.tog input{appearance:none;width:38px;height:22px;border-radius:11px;background:#2a1d55;position:relative;cursor:pointer;transition:background .15s;margin:0}
+.tog input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#b9aed6;transition:transform .15s}
+.tog input:checked{background:var(--lav)}.tog input:checked::after{transform:translateX(16px);background:var(--pd)}
+.hint{font:500 11.5px/1.45 Inter,sans-serif;color:#7f72a8;margin:0}
+/* responsive */
+@media(max-width:1180px){
+  .stu{grid-template-columns:minmax(0,1fr) 330px;grid-template-areas:"top top" "gal gal" "stage insp"}
+  .gal{position:static;max-height:none;overflow:hidden}
+  .gg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:108px;overflow-x:auto;padding-bottom:6px}
+}
+@media(max-width:760px){
+  .stu{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "stage" "gal" "insp"}
+  .stage{position:static;height:auto;min-height:0}
+  .view{padding:14px}
+  .insp{position:static;max-height:none}
+  .stu-top .tools{width:100%}
+  .stu-top .seg{width:100%}.stu-top .seg button{flex:1;padding:0 4px}
+  .stu-top .seg button small{display:none}
+  .stu-top .acts{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .keys{display:none}
+}
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <div class="links">
+      <a href="matches.html">Matches</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html">Games</a>
+      <a href="blog.html">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+    </div>
+  </div>
+</nav>
+<main><div class="wrap sw"><div id="app"></div></div></main>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js?v=1797624552"></script>
+<script src="acct.js?v=1797624552"></script>
+<script>
+
+const { esc, toast, load } = OP;
+const $ = id => document.getElementById(id), app = $("app");
+const KIT = {"Arsenal":["#d81f26","#ffffff"],"Manchester City":["#6cabdd","#ffffff"],"Brighton":["#0057b8","#ffffff"],"Liverpool":["#c8102e","#ffffff"],"Brentford":["#e30613","#ffffff"],"Hull City":["#f5a12d","#111111"],"Leeds":["#ffffff","#1d428a"],"Chelsea":["#034694","#ffffff"],"Aston Villa":["#670e36","#95bfe5"],"Newcastle":["#111111","#ffffff"],"Bournemouth":["#b50e12","#111111"],"Tottenham":["#ffffff","#132257"],"Everton":["#003399","#ffffff"],"Nottingham Forest":["#dd0000","#ffffff"],"Coventry":["#59cbe8","#ffffff"],"Fulham":["#ffffff","#111111"],"Sunderland":["#eb172b","#ffffff"],"Ipswich":["#0033a0","#ffffff"],"Manchester United":["#da291c","#ffffff"],"Crystal Palace":["#1b458f","#c4122e"],"Barcelona":["#a50044","#004d98"],"Real Madrid":["#ffffff","#febe10"],"Atletico Madrid":["#cb3524","#ffffff"],"Real Betis":["#00954c","#ffffff"],"Sevilla":["#ffffff","#d81920"],"Real Sociedad":["#0067b1","#ffffff"],"Athletic Club":["#ee2523","#ffffff"],"Villarreal":["#ffe667","#005187"],"Alaves":["#0761af","#ffffff"],"Racing Santander":["#ffffff","#00a14b"],"Deportivo La Coruna":["#0057a0","#ffffff"],"Osasuna":["#d91a21","#0a346f"],"Espanyol":["#007fc8","#ffffff"],"Rayo Vallecano":["#ffffff","#e53027"],"Valencia":["#ffffff","#111111"],"Celta Vigo":["#8ac3ee","#ffffff"],"Levante":["#004d98","#b4053f"],"Getafe":["#005999","#ffffff"],"Elche":["#ffffff","#05642c"],"Malaga":["#87ceeb","#ffffff"],"Lazio":["#87d8f7","#ffffff"],"Inter":["#0068a8","#111111"],"AC Milan":["#fb090b","#111111"],"AS Roma":["#8e1f2f","#f0bc42"],"Como":["#003da5","#ffffff"],"Frosinone":["#ffd700","#0047ab"],"Juventus":["#ffffff","#111111"],"Bologna":["#1a2f48","#a21c26"],"Atalanta":["#1e71b8","#111111"],"Napoli":["#12a0d7","#ffffff"],"Genoa":["#a81c2a","#002f6c"],"Cagliari":["#a01f2d","#002350"],"Torino":["#8b1e2f","#ffffff"],"Monza":["#e41b23","#ffffff"],"Lecce":["#ffd700","#e30613"],"Fiorentina":["#482e92","#ffffff"],"Sassuolo":["#00a752","#111111"],"Parma":["#ffffff","#ffd200"],"Venezia":["#111111","#f68b1f"],"Udinese":["#ffffff","#111111"],"Borussia Dortmund":["#fde100","#111111"],"Bayer Leverkusen":["#e32221","#111111"],"SC Freiburg":["#e2001a","#111111"],"Bayern M\u00fcnchen":["#dc052d","#ffffff"],"RB Leipzig":["#ffffff","#dd0741"],"Eintracht Frankfurt":["#111111","#e1000f"],"Werder Bremen":["#1d9053","#ffffff"],"SV Elversberg":["#111111","#ffffff"],"FC Augsburg":["#ba3733","#46714d"],"VfB Stuttgart":["#ffffff","#e32219"],"1. FC K\u00f6ln":["#ffffff","#ed1c24"],"FSV Mainz 05":["#c3141e","#ffffff"],"1899 Hoffenheim":["#1961b5","#ffffff"],"Hamburger SV":["#ffffff","#0a3c8c"],"SC Paderborn 07":["#005ca9","#111111"],"FC Schalke 04":["#004d9d","#ffffff"],"Union Berlin":["#eb1923","#ffffff"],"Borussia M\u00f6nchengladbach":["#ffffff","#111111"],"Paris Saint Germain":["#004170","#da291c"],"Marseille":["#ffffff","#2faee0"],"Paris FC":["#1b2a4a","#ffffff"],"Lyon":["#ffffff","#da0812"],"Monaco":["#e51b22","#ffffff"],"Rennes":["#e13327","#111111"],"Lille":["#e01e13","#20325f"],"Lorient":["#f58113","#111111"],"Stade Brestois 29":["#e30613","#ffffff"],"Lens":["#ffe500","#e30613"],"Nice":["#c8102e","#111111"],"Toulouse":["#6a2c91","#ffffff"],"Le Mans":["#e30613","#f7d117"],"Estac Troyes":["#0057b8","#ffffff"],"Strasbourg":["#009fe3","#ffffff"],"Auxerre":["#ffffff","#0055a4"],"Angers":["#111111","#ffffff"],"Le Havre":["#7ab8e0","#002f6c"],"PSV Eindhoven":["#ed1c24","#ffffff"],"Ajax":["#ffffff","#d2122e"],"Heerenveen":["#0054a6","#ffffff"],"Twente":["#e2001a","#ffffff"],"AZ Alkmaar":["#e30613","#ffffff"],"Feyenoord":["#e30613","#ffffff"],"Fortuna Sittard":["#ffe500","#00873f"],"Excelsior":["#e30613","#111111"],"Groningen":["#00a650","#ffffff"],"NEC Nijmegen":["#e30613","#00843d"],"GO Ahead Eagles":["#e30613","#ffd700"],"Cambuur":["#ffd700","#0057b8"],"Utrecht":["#e30613","#ffffff"],"PEC Zwolle":["#0054a6","#ffffff"],"Sparta Rotterdam":["#e30613","#ffffff"],"Telstar":["#ffffff","#e30613"],"ADO Den Haag":["#ffd700","#00843d"],"Willem II":["#e30613","#ffffff"],"FC Porto":["#003893","#ffffff"],"Benfica":["#e20e17","#ffffff"],"Sporting CP":["#00843d","#ffffff"],"Santa Clara":["#e30613","#ffffff"],"Arouca":["#ffd700","#0057b8"],"SC Braga":["#e30613","#ffffff"],"GIL Vicente":["#e30613","#0057b8"],"Academico Viseu":["#111111","#ffffff"],"Alverca":["#e30613","#ffffff"],"Famalicao":["#ffffff","#0057b8"],"Nacional":["#111111","#ffffff"],"Moreirense":["#00843d","#ffffff"],"Vit\u00f3ria SC":["#ffffff","#111111"],"Estrela":["#e30613","#00843d"],"Rio Ave":["#00843d","#ffffff"],"Casa Pia":["#111111","#ffffff"],"Maritimo":["#e30613","#00843d"],"Estoril":["#ffd700","#0057b8"],"Castell\u00f3n":["#111111","#ffffff"],"Almeria":["#e30613","#ffffff"],"Granada CF":["#e30613","#ffffff"],"Girona":["#e30613","#ffffff"],"Mallorca":["#e30613","#111111"],"Burgos":["#ffffff","#111111"],"Eibar":["#7f1734","#0057b8"],"Cordoba":["#ffffff","#00843d"],"Las Palmas":["#ffd700","#0057b8"],"Valladolid":["#6a2c91","#ffffff"],"Oviedo":["#0057b8","#ffffff"],"Sporting Gijon":["#e30613","#ffffff"],"Tenerife":["#ffffff","#0057b8"],"Sabadell":["#0057b8","#ffffff"],"Eldense":["#e30613","#0057b8"],"FC Andorra":["#003b7a","#ffd700"],"Leganes":["#ffffff","#0057b8"],"Albacete":["#ffffff","#111111"],"Celta de Vigo II":["#8ac3ee","#ffffff"],"Real Sociedad II":["#0067b1","#ffffff"],"Cadiz":["#ffd700","#0057b8"],"AD Ceuta FC":["#ffffff","#111111"]};
+const LGS = { "eng.1": "Premier League", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "esp.2": "LaLiga Hypermotion" };
+const LGSHORT = { "eng.1": "PL", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "esp.2": "LaLiga 2" };
+const POSN = { G: "Goalkeeper", D: "Defender", M: "Midfielder", F: "Forward" }, POSP = { G: "goalkeepers", D: "defenders", M: "midfielders", F: "forwards" }, POSS = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
+const FMT = {
+  post:   { s: [1080, 1350], n: "Post", r: "4:5",  pad: 72, top: 70,  bot: 66,  logo: 34, ts: 100, tl: 2, eb: 23, sub: 28, ft: 24 },
+  square: { s: [1080, 1080], n: "Square", r: "1:1", pad: 64, top: 58, bot: 54, logo: 30, ts: 84, tl: 1, eb: 21, sub: 25, ft: 22 },
+  story:  { s: [1080, 1920], n: "Story", r: "9:16", pad: 72, top: 210, bot: 250, logo: 40, ts: 116, tl: 2, eb: 26, sub: 31, ft: 26 },
+  land:   { s: [1920, 1080], n: "Landscape", r: "16:9", pad: 88, top: 66, bot: 60, logo: 34, ts: 90, tl: 1, eb: 23, sub: 28, ft: 24 }
+};
+
+/* ---------- stats catalogue ---------- */
+const X = (p, k) => (p.x && p.x[k]) || 0;
+const p90 = (p, v) => p.min >= 90 ? v / p.min * 90 : null;
+const rate = (n, d, minD) => d >= minD ? n / d * 100 : null;
+// key: [label, group, fn, decimals, unit, flags]  unit: "" | "%" | "p90" | "min"
+const ST = {
+  r:     ["Overplay Rating", "General", p => p.r ?? null, 1, ""],
+  ga:    ["Goals + assists", "General", p => p.g + p.a, 0, ""],
+  ga90:  ["Goals + assists per 90", "General", p => p90(p, p.g + p.a), 2, "p90"],
+  min:   ["Minutes played", "General", p => p.min, 0, ""],
+  apps:  ["Appearances", "General", p => p.apps, 0, ""],
+  g:     ["Goals", "Shooting", p => p.g, 0, ""],
+  g90:   ["Goals per 90", "Shooting", p => p90(p, p.g), 2, "p90"],
+  mpg:   ["Minutes per goal", "Shooting", p => p.g >= 3 ? p.min / p.g : null, 0, "min", "lo"],
+  sh:    ["Shots", "Shooting", p => X(p, "sh"), 0, ""],
+  sh90:  ["Shots per 90", "Shooting", p => p90(p, X(p, "sh")), 2, "p90"],
+  sot:   ["Shots on target", "Shooting", p => X(p, "sot"), 0, ""],
+  sot90: ["Shots on target per 90", "Shooting", p => p90(p, X(p, "sot")), 2, "p90"],
+  sotp:  ["Shot accuracy", "Shooting", p => rate(X(p, "sot"), X(p, "sh"), 15), 1, "%"],
+  conv:  ["Goal conversion", "Shooting", p => rate(p.g, X(p, "sh"), 15), 1, "%"],
+  psc:   ["Penalties scored", "Shooting", p => X(p, "psc"), 0, ""],
+  a:     ["Assists", "Creating", p => p.a, 0, ""],
+  a90:   ["Assists per 90", "Creating", p => p90(p, p.a), 2, "p90"],
+  kp:    ["Key passes", "Creating", p => X(p, "kp"), 0, ""],
+  kp90:  ["Key passes per 90", "Creating", p => p90(p, X(p, "kp")), 2, "p90"],
+  pas90: ["Passes per 90", "Creating", p => p90(p, X(p, "pas")), 1, "p90"],
+  pacc:  ["Pass accuracy", "Creating", p => rate(X(p, "pacc"), X(p, "pas"), 300), 1, "%"],
+  drs:   ["Dribbles completed", "Creating", p => X(p, "drs"), 0, ""],
+  drs90: ["Dribbles completed per 90", "Creating", p => p90(p, X(p, "drs")), 2, "p90"],
+  drp:   ["Dribble success", "Creating", p => rate(X(p, "drs"), X(p, "dra"), 20), 1, "%"],
+  fd:    ["Fouls won", "Creating", p => X(p, "fd"), 0, ""],
+  fd90:  ["Fouls won per 90", "Creating", p => p90(p, X(p, "fd")), 2, "p90"],
+  tk:    ["Tackles", "Defending", p => X(p, "tk"), 0, ""],
+  tk90:  ["Tackles per 90", "Defending", p => p90(p, X(p, "tk")), 2, "p90"],
+  int:   ["Interceptions", "Defending", p => X(p, "int"), 0, ""],
+  int90: ["Interceptions per 90", "Defending", p => p90(p, X(p, "int")), 2, "p90"],
+  ti90:  ["Tackles + interceptions per 90", "Defending", p => p90(p, X(p, "tk") + X(p, "int")), 2, "p90"],
+  blk:   ["Blocks", "Defending", p => X(p, "blk"), 0, ""],
+  blk90: ["Blocks per 90", "Defending", p => p90(p, X(p, "blk")), 2, "p90"],
+  duw:   ["Duels won", "Defending", p => X(p, "duw"), 0, ""],
+  duw90: ["Duels won per 90", "Defending", p => p90(p, X(p, "duw")), 2, "p90"],
+  duwp:  ["Duel win rate", "Defending", p => rate(X(p, "duw"), X(p, "du"), 100), 1, "%"],
+  sv:    ["Saves", "Goalkeeping", p => p.pos === "G" ? X(p, "sv") : null, 0, "", "gk"],
+  sv90:  ["Saves per 90", "Goalkeeping", p => p.pos === "G" ? p90(p, X(p, "sv")) : null, 2, "p90", "gk"],
+  svp:   ["Save percentage", "Goalkeeping", p => p.pos === "G" ? rate(X(p, "sv"), X(p, "sv") + X(p, "gc"), 20) : null, 1, "%", "gk"],
+  cs:    ["Clean sheets", "Goalkeeping", p => p.pos === "G" ? X(p, "cs") : null, 0, "", "gk"],
+  csr:   ["Clean sheet rate", "Goalkeeping", p => p.pos === "G" && p.apps >= 5 ? X(p, "cs") / p.apps * 100 : null, 0, "%", "gk"],
+  gc90:  ["Goals conceded per 90", "Goalkeeping", p => p.pos === "G" ? p90(p, X(p, "gc")) : null, 2, "p90", "gk lo"],
+  yc:    ["Yellow cards", "Discipline", p => X(p, "yc"), 0, ""],
+  rc:    ["Red cards", "Discipline", p => X(p, "rc"), 0, ""],
+  fc:    ["Fouls committed", "Discipline", p => X(p, "fc"), 0, ""],
+  fc90:  ["Fouls committed per 90", "Discipline", p => p90(p, X(p, "fc")), 2, "p90"],
+  off:   ["Offsides", "Discipline", p => X(p, "off"), 0, ""]
+};
+const SV = (k, p) => { const v = ST[k][2](p); return v == null || !isFinite(v) ? null : v; };
+const LO = k => (ST[k][5] || "").includes("lo");
+const fmtV = (k, v) => v == null ? "–" : ST[k][4] === "%" ? v.toFixed(ST[k][3]) + "%" : ST[k][3] ? v.toFixed(ST[k][3]) : Math.round(v).toLocaleString("en");
+const lc = k => k === "r" ? "Overplay Rating" : ST[k][0].toLowerCase();
+const short = k => ST[k][0].replace(" per 90", "").replace("Overplay Rating", "Rating");
+const unitTxt = k => ({ p90: "per 90 minutes", "%": "", min: "minutes" })[ST[k][4]] || "";
+
+/* ---------- data ---------- */
+let PL = [], TB = null, user = "creator", CLUBS = [], PBY = new Map();
+const P = id => PBY.get(+id);
+const lgName = lg => lg ? LGS[lg] : "8 leagues";
+function pool(d, extra) {
+  return PL.filter(p => (!d.lg || p.lg === d.lg) && p.min >= (d.mm || 0) && (!d.pos || p.pos === d.pos) && (!extra || extra(p)));
+}
+function ranked(k, list) {
+  const lo = LO(k), out = [];
+  for (const p of list) { const v = SV(k, p); if (v == null) continue; if (!lo && v <= 0 && ST[k][4] !== "%") continue; out.push([p, v]); }
+  out.sort((a, b) => lo ? a[1] - b[1] : b[1] - a[1] || b[0].min - a[0].min);
+  return out;
+}
+function pctile(k, p, peers) {
+  const v = SV(k, p); if (v == null) return null;
+  let below = 0, eq = 0, n = 0;
+  for (const q of peers) { const w = SV(k, q); if (w == null) continue; n++; if (w < v) below++; else if (w === v) eq++; }
+  if (n < 5) return null;
+  let pc = (below + eq * .5) / n * 100; if (LO(k)) pc = 100 - pc;
+  return Math.max(0, Math.min(99, Math.round(pc)));
+}
+const peersOf = (p, sameLg) => PL.filter(q => q.pos === p.pos && q.min >= 450 && (!sameLg || q.lg === p.lg));
+const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+
+/* ---------- colour ---------- */
+const rgb = h => { h = h.replace("#", ""); if (h.length === 3) h = h.split("").map(c => c + c).join(""); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const hex = a => "#" + a.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+const mix = (a, b, t) => { const A = rgb(a), B = rgb(b); return hex(A.map((v, i) => v + (B[i] - v) * t)); };
+const al = (h, a) => { const [r, g, b] = rgb(h); return `rgba(${r},${g},${b},${a})`; };
+const lum = h => { const c = rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const con = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+
+/* ---------- state ---------- */
+const DEF = { tpl: "leaders", fmt: "post", theme: "purple", accent: "", bg: "rings", logo: true, handle: "", club: "", txt: {}, d: {}, zoom: "fit" };
+let S = Object.assign({}, DEF, OP.store.get("studio.v2", {}));
+S.txt = S.txt || {}; S.d = S.d || {};
+let saveT; const save = () => { clearTimeout(saveT); saveT = setTimeout(() => OP.store.set("studio.v2", S), 300); };
+
+/* ---------- theme ---------- */
+function theme(tp, d) {
+  let T;
+  if (S.theme === "light") T = { bg1: "#F4F2EE", bg2: "#E9E3F3", ink: "#1D0F38", mute: "#5a4a7a", acc: "#2F1857", acc2: "#B8860B", dark: false };
+  else if (S.theme === "night") T = { bg1: "#130b2e", bg2: "#07051a", ink: "#F4F2EE", mute: "#a99fcb", acc: "#C3B2FF", acc2: "#E8B931", dark: true };
+  else if (S.theme === "club") {
+    const team = S.club || (tp.team && tp.team(d)) || "";
+    const [p1, p2] = KIT[team] || ["#2F1857", "#C3B2FF"];
+    let base = lum(p1) > .45 && lum(p2) < lum(p1) ? p2 : p1;
+    if (lum(base) > .45) base = "#1d1a2e";
+    const bg1 = mix(base, "#0a0614", .42), bg2 = mix(base, "#05030c", .72);
+    const cands = [p2, p1, "#F4F2EE"].filter(c => con(c, bg1) >= 3.2);
+    T = { bg1, bg2, ink: "#F4F2EE", mute: "rgba(244,242,238,.68)", acc: cands[0] || "#F4F2EE", dark: true };
+    T.acc2 = con("#E8B931", bg1) > 3 && T.acc.toLowerCase() !== "#e8b931" ? "#E8B931" : "#F4F2EE";
+    if (T.acc2.toLowerCase() === T.acc.toLowerCase()) T.acc2 = "#C3B2FF";
+  } else T = { bg1: "#36206a", bg2: "#1D0F38", ink: "#F4F2EE", mute: "#b9aed6", acc: "#C3B2FF", acc2: "#E8B931", dark: true };
+  if (S.accent) T.acc = S.accent;
+  T.accInk = lum(T.acc) > .32 ? "#1D0F38" : "#F4F2EE";
+  const inkHex = T.dark ? "#F4F2EE" : "#1D0F38";
+  T.faint = al(inkHex, T.dark ? .065 : .055); T.faint2 = al(inkHex, T.dark ? .12 : .1); T.line = al(inkHex, T.dark ? .16 : .16);
+  if (T.mute.startsWith("rgba")) T.muteHex = "#cfc8dc"; else T.muteHex = T.mute;
+  T.good = T.dark ? "#2fbf71" : "#1f9a58"; T.bad = T.dark ? "#ff5c6c" : "#d93848"; T.gold = T.dark ? "#e8b931" : "#b8860b";
+  T.accHi = T.acc; T.accLo = al(T.acc, .2);
+  return T;
+}
+
+/* ---------- image cache (same-origin crests, CORS flags) ---------- */
+const imgs = {};
+function img(src) {
+  return imgs[src] || (imgs[src] = new Promise(r => {
+    const i = new Image(); if (/^https?:/.test(src)) i.crossOrigin = "anonymous";
+    i.onload = () => r(i); i.onerror = () => r(null); i.src = src;
+  }));
+}
+const crestSrc = id => `crests/${Number(id)}.png`;
+const tinted = {};
+async function logoImg(color) {
+  const key = "wm" + color; if (tinted[key]) return tinted[key];
+  const wm = await img("overplay-wordmark.png"); if (!wm) return null;
+  const c = document.createElement("canvas"); c.width = wm.width; c.height = wm.height; const x = c.getContext("2d");
+  x.drawImage(wm, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
+  return tinted[key] = c;
+}
+async function crest(c, id, x, y, s, T) {
+  const i = id ? await img(crestSrc(id)) : null;
+  if (!i) { c.fillStyle = T ? T.faint2 : "#ffffff22"; c.beginPath(); c.arc(x + s / 2, y + s / 2, s * .42, 0, 7); c.fill(); return; }
+  const r = Math.min(s / i.width, s / i.height), w = i.width * r, h = i.height * r;
+  c.drawImage(i, x + (s - w) / 2, y + (s - h) / 2, w, h);
+}
+async function flag(c, code, x, y, h, T) {
+  if (!code) return 0;
+  const i = await img(`https://flagcdn.com/w320/${code}.png`); if (!i) return 0;
+  const w = h * i.width / i.height; c.save(); rr(c, x, y, w, h, Math.min(4, h * .12)); c.clip(); c.drawImage(i, x, y, w, h); c.restore();
+  c.strokeStyle = T.line; c.lineWidth = 1; rr(c, x, y, w, h, Math.min(4, h * .12)); c.stroke();
+  return w;
+}
+
+/* ---------- drawing helpers ---------- */
+function rr(c, x, y, w, h, r) { r = Math.max(0, Math.min(r, w / 2, h / 2)); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+const F = (w, s, f = "Inter") => f === "Anton" ? `400 ${Math.round(s)}px Anton` : `${w} ${Math.round(s)}px Inter`;
+function ls(c, px) { if ("letterSpacing" in c) c.letterSpacing = px + "px"; }
+function T_(c, s, x, y, font, color, align = "left") { c.font = font; c.fillStyle = color; c.textAlign = align; c.fillText(s, x, y); c.textAlign = "left"; }
+function ell(c, s, max) { s = String(s); if (c.measureText(s).width <= max) return s; while (s.length > 1 && c.measureText(s + "…").width > max) s = s.slice(0, -1); return s.trimEnd() + "…"; }
+function nameFit(c, p, max) { if (c.measureText(p.full).width <= max) return p.full; if (c.measureText(p.name).width <= max) return p.name; return ell(c, p.name, max); }
+// tabular figures: every digit gets the width of "0"
+function num(c, s, x, y, font, color, align = "right") {
+  s = String(s); c.font = font; c.fillStyle = color; c.textAlign = "left";
+  const dw = c.measureText("0").width, ws = [...s].map(ch => /\d/.test(ch) ? dw : c.measureText(ch).width), tw = ws.reduce((a, b) => a + b, 0);
+  let cx = align === "right" ? x - tw : align === "center" ? x - tw / 2 : x;
+  [...s].forEach((ch, i) => { const w = ws[i]; const mw = c.measureText(ch).width; c.fillText(ch, cx + (w - mw) / 2, y); cx += w; });
+  return tw;
+}
+const numW = (c, s, font) => { c.font = font; const dw = c.measureText("0").width; return [...String(s)].reduce((a, ch) => a + (/\d/.test(ch) ? dw : c.measureText(ch).width), 0); };
+function wrapLines(c, text, max, maxLines) {
+  const words = String(text).split(/\s+/).filter(Boolean), lines = []; let line = "";
+  for (const w of words) { const t = line ? line + " " + w : w; if (c.measureText(t).width > max && line) { lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line);
+  if (lines.length > maxLines) { const keep = lines.slice(0, maxLines); keep[maxLines - 1] = ell(c, lines.slice(maxLines - 1).join(" "), max); return keep; }
+  return lines;
+}
+const capH = (c, font) => { c.font = font; return c.measureText("H").actualBoundingBoxAscent || parseInt(font.match(/(\d+)px/)[1]) * .72; };
+function ring(c, x, y, r, T, w = 3) { c.strokeStyle = T.acc; c.lineWidth = w; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke(); }
+function empty(c, b, T, msg) { T_(c, msg, b.x + b.w / 2, b.y + b.h / 2, F(600, 30), T.mute, "center"); }
+function eyebrowTxt(c, s, x, y, size, color) { c.font = F(800, size); ls(c, size * .14); c.fillStyle = color; c.fillText(s.toUpperCase(), x, y); const w = c.measureText(s.toUpperCase()).width; ls(c, 0); return w; }
+
+/* ---------- frame: background, header, footer ---------- */
+function background(c, W, H, T) {
+  const g = c.createLinearGradient(0, 0, W * .25, H); g.addColorStop(0, T.bg1); g.addColorStop(1, T.bg2);
+  c.fillStyle = S.bg === "plain" ? mix(T.bg1, T.bg2, .45) : g; c.fillRect(0, 0, W, H);
+  if (S.bg === "gradient") {
+    const r = c.createRadialGradient(W * .9, H * .06, 0, W * .9, H * .06, Math.max(W, H) * .75);
+    r.addColorStop(0, al(T.acc, T.dark ? .22 : .16)); r.addColorStop(1, al(T.acc, 0)); c.fillStyle = r; c.fillRect(0, 0, W, H);
+    const r2 = c.createRadialGradient(0, H, 0, 0, H, Math.max(W, H) * .6);
+    r2.addColorStop(0, al(T.acc, .07)); r2.addColorStop(1, al(T.acc, 0)); c.fillStyle = r2; c.fillRect(0, 0, W, H);
+  }
+  if (S.bg === "rings") {
+    const m = Math.max(W, H), cx = W * 1.02, cy = H * .99;
+    [[.34, .13], [.52, .095], [.7, .065], [.88, .04]].forEach(([k, a]) => { c.strokeStyle = al(T.acc, a); c.lineWidth = Math.round(m * .0022); c.beginPath(); c.arc(cx, cy, m * k, 0, 7); c.stroke(); });
+  }
+  if (S.bg === "pitch") {
+    const ink = T.dark ? "#F4F2EE" : "#1D0F38"; c.strokeStyle = al(ink, T.dark ? .06 : .07); c.lineWidth = Math.round(Math.max(W, H) * .0022);
+    const m = Math.min(W, H) * .035, horiz = W > H;
+    c.save(); if (horiz) { c.translate(W, 0); c.rotate(Math.PI / 2); } const w = horiz ? H : W, h = horiz ? W : H;
+    c.strokeRect(m, m, w - 2 * m, h - 2 * m); c.beginPath(); c.moveTo(m, h / 2); c.lineTo(w - m, h / 2); c.stroke();
+    c.beginPath(); c.arc(w / 2, h / 2, w * .16, 0, 7); c.stroke();
+    const bw = w * .6, bh = h * .16, sw = w * .28, sh = h * .06;
+    c.strokeRect((w - bw) / 2, m, bw, bh); c.strokeRect((w - bw) / 2, h - m - bh, bw, bh);
+    c.strokeRect((w - sw) / 2, m, sw, sh); c.strokeRect((w - sw) / 2, h - m - sh, sw, sh);
+    c.beginPath(); c.arc(w / 2, m + bh, w * .1, .15 * Math.PI, .85 * Math.PI); c.stroke();
+    c.beginPath(); c.arc(w / 2, h - m - bh, w * .1, 1.15 * Math.PI, 1.85 * Math.PI); c.stroke();
+    c.restore();
+  }
+}
+function titleTokens(t) {
+  const out = []; let hl = false;
+  for (const raw of String(t).toUpperCase().split(/\s+/).filter(Boolean)) {
+    let w = raw, on = hl; if (w.startsWith("*")) { on = true; w = w.slice(1); }
+    let close = false; if (w.endsWith("*")) { close = true; w = w.slice(0, -1); }
+    if (w) out.push({ w, hl: on }); hl = on && !close;
+  }
+  return out;
+}
+function layoutTitle(c, toks, max, size, lines) {
+  for (let s = size; s >= size * .5; s -= 2) {
+    c.font = F(0, s, "Anton"); const sp = c.measureText(" ").width; const L = [[]]; let lw = 0;
+    for (const t of toks) { const w = c.measureText(t.w).width; if (lw && lw + sp + w > max) { L.push([]); lw = 0; } L[L.length - 1].push(t); lw += (lw ? sp : 0) + w; }
+    const widest = Math.max(...L.map(l => l.reduce((a, t, i) => a + c.measureText(t.w).width + (i ? sp : 0), 0)));
+    if (L.length <= lines && widest <= max) return { s, L };
+  }
+  return null;
+}
+async function header(c, W, H, f, T, t) {
+  const x = f.pad, max = W - 2 * f.pad; let y = f.top;
+  if (S.logo) { const wm = await logoImg(T.ink); if (wm) c.drawImage(wm, x, y, f.logo * 1200 / 186, f.logo); y += f.logo + f.eb * 1.9; }
+  else y += f.eb * .4;
+  if (t.eyebrow) {
+    const r = f.eb * .26; c.fillStyle = T.acc; c.beginPath(); c.arc(x + r, y - f.eb * .36, r, 0, 7); c.fill();
+    c.font = F(800, f.eb); ls(c, f.eb * .14); c.fillStyle = T.acc; c.fillText(ell(c, t.eyebrow.toUpperCase(), max - r * 2 - 14), x + r * 2 + 14, y); ls(c, 0);
+    y += f.eb * .9;
+  }
+  const toks = titleTokens(t.title || " ");
+  let lay = layoutTitle(c, toks, max, f.ts, f.tl) || layoutTitle(c, toks, max, f.ts * .8, f.tl + 1) || { s: f.ts * .5, L: [toks] };
+  const ch = capH(c, F(0, lay.s, "Anton")); y += lay.s * .22;
+  c.font = F(0, lay.s, "Anton"); const sp = c.measureText(" ").width;
+  for (const line of lay.L) {
+    y += ch; let cx = x;
+    for (let i = 0; i < line.length; i++) {
+      const tk = line[i], w = c.measureText(tk.w).width;
+      if (tk.hl) { const nxt = line[i + 1] && line[i + 1].hl; c.fillStyle = T.acc; c.fillRect(cx - lay.s * .06, y - ch - lay.s * .1, w + lay.s * .12 + (nxt ? sp - lay.s * .12 : 0), ch + lay.s * .2); }
+      c.fillStyle = tk.hl ? T.accInk : T.ink; c.fillText(tk.w, cx, y); cx += w + sp;
+    }
+    y += lay.s * .2;
+  }
+  if (t.sub) {
+    c.font = F(500, f.sub); const lines = wrapLines(c, t.sub, max, f.tl === 1 ? 1 : 2);
+    y += f.sub * .5;
+    for (const l of lines) { y += f.sub; T_(c, l, x, y, F(500, f.sub), T.mute); y += f.sub * .32; }
+  }
+  return y;
+}
+function footer(c, W, H, f, T, foot) {
+  const y = H - f.bot, x = f.pad, max = W - 2 * f.pad;
+  const handle = (S.handle || ("@" + user)).trim();
+  T_(c, handle, x, y, F(700, f.ft), T.ink);
+  c.font = F(600, f.ft); const hw = c.measureText(handle).width;
+  T_(c, "Data: Overplay", W - f.pad, y, F(600, f.ft), T.mute, "right");
+  let top = y - f.ft * 1.1;
+  if (foot) {
+    c.font = F(500, f.ft * .86); const lines = wrapLines(c, foot, max, 2);
+    let ly = y - f.ft * 1.9 - (lines.length - 1) * f.ft * 1.15;
+    top = ly - f.ft * .9;
+    for (const l of lines) { T_(c, l, x, ly, F(500, f.ft * .86), T.mute); ly += f.ft * 1.15; }
+  }
+  return top;
+}
+
+/* ---------- shared renderers ---------- */
+// ranked list of players. items: {p, v (bar value), val (string), sub, glyph}
+async function rankList(c, b, items, T, o = {}) {
+  const n = items.length; if (!n) return empty(c, b, T, "No players match these filters");
+  const cols = b.w / b.h > 1.5 && n >= 8 ? 2 : 1, per = Math.ceil(n / cols), gx = b.w * .03;
+  const cw = (b.w - gx * (cols - 1)) / cols, rh = Math.min(b.h / per, cols === 2 ? 104 : 116), gap = Math.max(5, rh * .1), h = rh - gap;
+  const vals = items.map(i => i.v), lo = o.lo, mx = Math.max(...vals), mn = Math.min(...vals);
+  const vf = F(0, h * .5, "Anton"), vw = Math.max(...items.map(i => numW(c, i.val, vf)));
+  for (let i = 0; i < n; i++) {
+    const it = items[i], col = Math.floor(i / per), x = b.x + col * (cw + gx), y = b.y + (i % per) * rh, first = i === 0;
+    const frac = lo ? (mn / Math.max(it.v, 1e-9)) : (mx ? it.v / mx : 0);
+    c.fillStyle = T.faint; rr(c, x, y, cw, h, Math.min(12, h * .2)); c.fill();
+    c.save(); rr(c, x, y, cw, h, Math.min(12, h * .2)); c.clip();
+    c.fillStyle = first ? al(T.acc, T.dark ? .34 : .22) : al(T.acc, T.dark ? .15 : .11); c.fillRect(x, y, Math.max(h, cw * frac), h); c.restore();
+    const rk = String(o.rank ? o.rank[i] : i + 1), rx = x + h * .44;
+    num(c, rk, rx, y + h * .5 + capH(c, F(0, h * .42, "Anton")) / 2, F(0, h * .42, "Anton"), first ? T.acc : T.ink, "center");
+    if (first) ring(c, rx, y + h / 2, h * .34, T, Math.max(2, h * .035));
+    const cs = h * .56, cx = x + h * .86; await crest(c, it.p.teamId, cx, y + (h - cs) / 2, cs, T);
+    const nx = cx + cs + h * .24, vx = x + cw - h * .3, nmax = vx - vw - h * .3 - nx;
+    c.font = F(800, h * .34); T_(c, nameFit(c, it.p, nmax), nx, y + h * .49, F(800, h * .34), T.ink);
+    c.font = F(500, h * .23); T_(c, ell(c, it.sub, nmax), nx, y + h * .8, F(500, h * .23), T.mute);
+    num(c, it.val, vx, y + h * .5 + capH(c, vf) / 2, vf, first ? T.acc : T.ink);
+    if (it.glyph) { const gw = h * .2, gh = h * .28; c.fillStyle = it.glyph; rr(c, vx - vw - gw - h * .18, y + (h - gh) / 2, gw, gh, 3); c.fill(); }
+  }
+}
+const subLine = (p, extra) => [p.team, LGSHORT[p.lg], extra].filter(Boolean).join(" · ");
+function radar(c, cx, cy, R, axes, series, T) {
+  const N = axes.length, ang = i => -Math.PI / 2 + i * 2 * Math.PI / N;
+  c.lineWidth = 1.5; c.strokeStyle = T.line;
+  [.25, .5, .75, 1].forEach(k => { c.beginPath(); for (let i = 0; i <= N; i++) { const a = ang(i % N); c[i ? "lineTo" : "moveTo"](cx + Math.cos(a) * R * k, cy + Math.sin(a) * R * k); } c.stroke(); });
+  for (let i = 0; i < N; i++) { const a = ang(i); c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.stroke(); }
+  for (const s of series) {
+    c.beginPath(); s.vals.forEach((v, i) => { const a = ang(i), k = Math.max(.04, (v ?? 0) / 100); c[i ? "lineTo" : "moveTo"](cx + Math.cos(a) * R * k, cy + Math.sin(a) * R * k); }); c.closePath();
+    c.fillStyle = al(s.color, .22); c.fill(); c.strokeStyle = s.color; c.lineWidth = Math.max(2.5, R * .012); c.lineJoin = "round"; c.stroke();
+    s.vals.forEach((v, i) => { const a = ang(i), k = Math.max(.04, (v ?? 0) / 100); c.fillStyle = s.color; c.beginPath(); c.arc(cx + Math.cos(a) * R * k, cy + Math.sin(a) * R * k, Math.max(4, R * .018), 0, 7); c.fill(); });
+  }
+  const fs = Math.max(15, R * .075);
+  axes.forEach((l, i) => {
+    const a = ang(i), lx = cx + Math.cos(a) * (R + fs * 1.1), ly = cy + Math.sin(a) * (R + fs * 1.1) + fs * .35;
+    const al_ = Math.abs(Math.cos(a)) < .2 ? "center" : Math.cos(a) > 0 ? "left" : "right";
+    T_(c, l.toUpperCase(), lx, ly, F(700, fs), T.mute, al_);
+  });
+}
+
+/* ---------- percentile sets ---------- */
+const PSET = {
+  out: [["Attacking", [["g90", "Goals"], ["sh90", "Shots"], ["sot90", "Shots on target"], ["conv", "Conversion"]]],
+        ["Creating", [["a90", "Assists"], ["kp90", "Key passes"], ["drs90", "Dribbles completed"], ["drp", "Dribble success"], ["pacc", "Pass accuracy"]]],
+        ["Defending", [["tk90", "Tackles"], ["int90", "Interceptions"], ["duw90", "Duels won"], ["duwp", "Duel win rate"]]]],
+  gk:  [["Shot stopping", [["sv90", "Saves"], ["svp", "Save percentage"], ["gc90", "Goals conceded"], ["csr", "Clean sheet rate"]]],
+        ["Distribution", [["pas90", "Passes"], ["pacc", "Pass accuracy"]]],
+        ["Overall", [["r", "Overplay Rating"], ["duwp", "Duel win rate"]]]]
+};
+const RADAR = { out: [["g90", "Goals"], ["sh90", "Shots"], ["a90", "Assists"], ["kp90", "Key passes"], ["drs90", "Dribbles"], ["pacc", "Pass acc."], ["ti90", "Tkl + Int"], ["duwp", "Duel win %"]],
+  gk: [["sv90", "Saves"], ["svp", "Save %"], ["gc90", "Conceded"], ["csr", "Clean sheets"], ["pas90", "Passes"], ["pacc", "Pass acc."]] };
+const H2HROWS = { out: ["min", "g", "a", "r", "sh90", "kp90", "drs90", "ti90", "duwp", "pacc"], gk: ["min", "r", "sv90", "svp", "cs", "gc90", "pacc"] };
+const SHL = { min: "Minutes", ti90: "Tackles + int.", drs90: "Dribbles", duwp: "Duel win %", pacc: "Pass accuracy", sh90: "Shots", kp90: "Key passes", sv90: "Saves", svp: "Save %", gc90: "Conceded", csr: "Clean sheet %", ga90: "Goals + assists", r: "Rating" };
+const tierCol = (pc, T) => pc == null ? T.faint2 : pc >= 90 ? T.gold : pc >= 65 ? T.acc : pc >= 35 ? al(T.dark ? "#F4F2EE" : "#1D0F38", .45) : T.bad;
+
+/* ---------- templates ---------- */
+const plistAll = () => PL;
+const defP = (pred, k = "r") => { const l = PL.filter(p => p.min >= 600 && pred(p)).sort((a, b) => (b[k] || 0) - (a[k] || 0)); return (l[0] || PL[0]).id; };
+const byName = n => (PL.find(p => p.full === n) || {}).id;
+const POSOPT = [["", "All"], ["G", "GK"], ["D", "DEF"], ["M", "MID"], ["F", "FWD"]];
+const MMOPT = { k: "mm", t: "num", l: "Minimum minutes", min: 0, max: 1800, step: 90 };
+
+const TPL = {
+  leaders: {
+    n: "Stat leaders", s: "Ranked top 5 to 15, any stat",
+    def: () => ({ stat: "g90", lg: "", mm: 900, pos: "", n: 10 }),
+    ctl: [{ k: "stat", t: "stat", l: "Stat" }, { k: "lg", t: "lg", l: "League" }, { k: "pos", t: "seg", l: "Position", o: POSOPT }, { k: "n", t: "seg", l: "Players", o: [[5, "Top 5"], [10, "Top 10"], [15, "Top 15"]] }, MMOPT],
+    team: d => { const r = ranked(d.stat, pool(d))[0]; return r && r[0].team; },
+    auto: d => ({ eyebrow: `${lgName(d.lg)}${d.pos ? " · " + POSP[d.pos] : ""}`, title: ST[d.stat][0], sub: `Top ${d.n} this season${d.mm ? `, minimum ${d.mm} minutes` : ""}.`, foot: ST[d.stat][4] === "%" ? "Rates need a minimum number of attempts to qualify." : "",
+      cap: `${ST[d.stat][0]}, top ${d.n}, ${lgName(d.lg)}${d.pos ? ", " + POSP[d.pos] : ""}${d.mm ? ` (${d.mm}+ minutes)` : ""}.` }),
+    draw: (c, b, d, T) => rankList(c, b, ranked(d.stat, pool(d)).slice(0, d.n).map(([p, v]) => ({ p, v, val: fmtV(d.stat, v), sub: subLine(p, POSS[p.pos]) })), T, { lo: LO(d.stat) })
+  },
+  h2h: {
+    n: "Head to head", s: "Two players, bars and radar",
+    def: () => ({ p1: byName("Lamine Yamal") || defP(p => p.pos === "F"), p2: byName("Raphinha") || defP(p => p.pos === "F" && p.id !== defP(q => q.pos === "F")) }),
+    ctl: [{ k: "p1", t: "player", l: "Player one" }, { k: "p2", t: "player", l: "Player two" }],
+    team: d => P(d.p1)?.team,
+    auto: d => { const a = P(d.p1), b = P(d.p2); const ln = p => p ? p.name.split(" ").slice(-1)[0].replace(/^\w\.\s*/, "") : "";
+      return { eyebrow: "Head to head · this season", title: `${ln(a)} *vs* ${ln(b)}`, sub: a && b ? (a.teamId === b.teamId ? `Teammates at ${a.team}, ${LGS[a.lg]}.` : `${a.team} and ${b.team}, ${a.lg === b.lg ? LGS[a.lg] : LGS[a.lg] + " and " + LGS[b.lg]}.`) : "",
+        foot: "Radar: percentile against players in the same position across 8 leagues, 450+ minutes.", cap: a && b ? `${a.full} vs ${b.full}, this season.` : "" }; },
+    async draw(c, b, d, T) {
+      const A = P(d.p1), B = P(d.p2); if (!A || !B) return empty(c, b, T, "Pick two players");
+      const wide = b.w / b.h > 1.5, gk = A.pos === "G" && B.pos === "G", set = gk ? "gk" : "out";
+      const hh = Math.min(wide ? b.h * .2 : b.h * .17, 170), cs = hh * .66;
+      for (const [i, p] of [[0, A], [1, B]]) {
+        const col = i ? T.acc2 : T.acc, right = i === 1, x0 = right ? b.x + b.w - cs : b.x;
+        await crest(c, p.teamId, x0, b.y + (hh - cs) / 2, cs, T);
+        const tx = right ? x0 - hh * .2 : x0 + cs + hh * .2, al_ = right ? "right" : "left", mw = b.w / 2 - cs - hh * .4;
+        c.font = F(900, hh * .25); T_(c, nameFit(c, p, mw), tx, b.y + hh * .44, F(900, hh * .25), T.ink, al_);
+        c.font = F(500, hh * .155); T_(c, ell(c, `${p.team} · ${POSN[p.pos]}`, mw), tx, b.y + hh * .7, F(500, hh * .155), T.mute, al_);
+        c.fillStyle = col; c.fillRect(right ? tx - hh * .5 : tx, b.y + hh * .82, hh * .5, Math.max(4, hh * .035));
+      }
+      const top = b.y + hh + b.h * .04, rest = b.y + b.h - top;
+      const axes = RADAR[set], ser = [A, B].map((p, i) => ({ color: i ? T.acc2 : T.acc, vals: axes.map(([k]) => pctile(k, p, peersOf(p))) }));
+      const rows = H2HROWS[set];
+      let rbox, bbox;
+      if (wide) { const rw = Math.min(rest, b.w * .42); rbox = { x: b.x, y: top, w: rw, h: rest }; bbox = { x: b.x + rw + b.w * .05, y: top, w: b.w - rw - b.w * .05, h: rest }; }
+      else { const rh = Math.min(b.w * .64, rest * .5); rbox = { x: b.x, y: top, w: b.w, h: rh }; bbox = { x: b.x, y: top + rh + rest * .03, w: b.w, h: rest - rh - rest * .03 }; }
+      const R = Math.min(rbox.w, rbox.h) / 2 - Math.max(28, Math.min(rbox.w, rbox.h) * .14);
+      radar(c, rbox.x + rbox.w / 2, rbox.y + rbox.h / 2, R, axes.map(a => a[1]), ser, T);
+      const n = rows.length, rh = Math.min(bbox.h / n, 92), h = rh * .8, y0 = bbox.y + (bbox.h - rh * n) / 2;
+      const lw = Math.min(bbox.w * .34, 330), half = (bbox.w - lw) / 2, vw = h * 1.9, maxL = half - vw - 10;
+      rows.forEach((k, i) => {
+        const y = y0 + i * rh, va = SV(k, A), vb = SV(k, B), mx = Math.max(va || 0, vb || 0) || 1, lo = LO(k);
+        const aw = va != null && vb != null ? (lo ? va < vb : va > vb) : false, bw = va != null && vb != null ? (lo ? vb < va : vb > va) : false;
+        const bh = h * .34, by = y + (h - bh) / 2, cl = bbox.x + half, cr = bbox.x + half + lw;
+        c.fillStyle = T.faint; rr(c, cl - maxL, by, maxL, bh, bh / 2); c.fill(); rr(c, cr, by, maxL, bh, bh / 2); c.fill();
+        const la = lo ? (va ? Math.min(va, vb ?? va) / va : 0) : (va || 0) / mx, lb = lo ? (vb ? Math.min(vb, va ?? vb) / vb : 0) : (vb || 0) / mx;
+        c.fillStyle = aw ? T.acc : al(T.acc, .4); rr(c, cl - maxL * la, by, maxL * la, bh, bh / 2); c.fill();
+        c.fillStyle = bw ? T.acc2 : al(T.acc2, .4); rr(c, cr, by, maxL * lb, bh, bh / 2); c.fill();
+        c.font = F(700, h * .3); ls(c, h * .02); T_(c, ell(c, (SHL[k] || short(k)).toUpperCase() + (ST[k][4] === "p90" ? " /90" : ""), lw - 12), bbox.x + bbox.w / 2, y + h * .6, F(700, h * .3), T.mute, "center"); ls(c, 0);
+        const vf = F(0, h * .5, "Anton"), cy = y + h / 2 + capH(c, vf) / 2;
+        num(c, fmtV(k, va), bbox.x, cy, vf, aw ? T.acc : T.ink, "left"); num(c, fmtV(k, vb), bbox.x + bbox.w, cy, vf, bw ? T.acc2 : T.ink, "right");
+      });
+    }
+  },
+  pct: {
+    n: "Percentile profile", s: "One player against his position",
+    def: () => ({ p: defP(p => p.pos === "M"), same: false }),
+    ctl: [{ k: "p", t: "player", l: "Player" }, { k: "same", t: "seg", l: "Compare against", o: [[false, "All 8 leagues"], [true, "His league"]] }],
+    team: d => P(d.p)?.team,
+    auto: d => { const p = P(d.p); return p ? { eyebrow: `Percentile profile · ${POSN[p.pos]}`, title: p.full, sub: `${p.team}, ${LGS[p.lg]}. ${p.min.toLocaleString("en")} minutes, ${p.apps} appearances.`,
+      foot: `Percentile against ${POSP[p.pos]} in ${d.same ? LGS[p.lg] : "8 leagues"} with 450+ minutes. Per 90 unless shown as a rate.`, cap: `${p.full} percentile profile vs ${POSP[p.pos]}, ${d.same ? LGS[p.lg] : "8 leagues"}.` } : {}; },
+    async draw(c, b, d, T) {
+      const p = P(d.p); if (!p) return empty(c, b, T, "Pick a player");
+      const peers = peersOf(p, d.same), groups = PSET[p.pos === "G" ? "gk" : "out"];
+      // identity strip
+      const hs = Math.min(104, b.h * .13), cs = hs * .8;
+      await crest(c, p.teamId, b.x, b.y + (hs - cs) / 2, cs, T);
+      let ix = b.x + cs + hs * .25;
+      const items = [["Overplay Rating", p.r != null ? p.r.toFixed(1) : "–"], ["Position", POSS[p.pos]], ["Age", p.age ?? "–"], ["Minutes", p.min.toLocaleString("en")]];
+      const iw = (b.x + b.w - ix) / items.length;
+      items.forEach(([l, v], i) => { const x = ix + i * iw; eyebrowTxt(c, l, x, b.y + hs * .36, hs * .14, T.mute); num(c, String(v), x, b.y + hs * .88, F(0, hs * .42, "Anton"), i === 0 ? T.acc : T.ink, "left"); });
+      if (p.r != null) { /* ring signature around the rating */ }
+      const top = b.y + hs + b.h * .05, H = b.y + b.h - top;
+      const nrows = groups.reduce((a, g) => a + g[1].length, 0);
+      let cols = 1; for (const k of [1, 2, 3]) { cols = k; const cw = (b.w - (k - 1) * 40) / k; const rpc = Math.ceil(nrows / k) + Math.ceil(groups.length / k) * .9; if (H / rpc >= 74 && cw >= 300) break; if (cw / 2 < 300) break; }
+      // distribute groups into columns, balancing rows
+      const colsArr = Array.from({ length: cols }, () => ({ g: [], n: 0 }));
+      for (const g of groups) { const t = colsArr.reduce((m, x) => x.n < m.n ? x : m); t.g.push(g); t.n += g[1].length + .9; }
+      const maxUnits = Math.max(...colsArr.map(x => x.n)), uh = Math.min(H / maxUnits, 104), gx = 44, cw = (b.w - gx * (cols - 1)) / cols;
+      colsArr.forEach((col, ci) => {
+        let y = top; const x = b.x + ci * (cw + gx);
+        for (const [gname, rows] of col.g) {
+          eyebrowTxt(c, gname, x, y + uh * .5, Math.max(15, uh * .22), T.acc); c.fillStyle = T.line; c.fillRect(x, y + uh * .66, cw, 2); y += uh * .9;
+          for (const [k, l] of rows) {
+            const pc = pctile(k, p, peers), v = SV(k, p), fs = Math.max(16, uh * .29);
+            c.font = F(700, fs); T_(c, ell(c, l, cw * .62), x, y + uh * .34, F(700, fs), T.ink);
+            T_(c, v == null ? "too few attempts" : fmtV(k, v) + (ST[k][4] === "p90" ? " per 90" : ""), x + cw, y + uh * .34, F(500, fs * .88), T.mute, "right");
+            const bh = Math.max(10, uh * .17), by = y + uh * .5, br = Math.max(15, uh * .21), bw = cw - br * 2;
+            c.fillStyle = T.faint2; rr(c, x, by, cw, bh, bh / 2); c.fill();
+            if (pc != null) {
+              const col_ = tierCol(pc, T), fx = x + br + bw * pc / 100;
+              c.fillStyle = col_; rr(c, x, by, Math.max(bh, fx - x), bh, bh / 2); c.fill();
+              c.beginPath(); c.arc(fx, by + bh / 2, br, 0, 7); c.fillStyle = col_; c.fill();
+              const ink = lum(col_.startsWith("rgba") ? (T.dark ? "#8a84a0" : "#9a93ad") : col_) > .32 ? "#1D0F38" : "#F4F2EE";
+              num(c, String(pc), fx, by + bh / 2 + capH(c, F(0, br * 1.1, "Anton")) / 2, F(0, br * 1.1, "Anton"), ink, "center");
+            }
+            y += uh;
+          }
+        }
+      });
+    }
+  },
+  card: {
+    n: "Player card", s: "Rating, profile and key numbers",
+    def: () => ({ p: defP(p => p.pos === "F") }),
+    ctl: [{ k: "p", t: "player", l: "Player" }],
+    team: d => P(d.p)?.team,
+    auto: d => { const p = P(d.p); return p ? { eyebrow: `${p.team} · ${LGS[p.lg]}`, title: p.full, sub: "", foot: "", cap: `${p.full} this season: ${p.g} goals, ${p.a} assists${p.r != null ? `, Overplay Rating ${p.r.toFixed(1)}` : ""}.` } : {}; },
+    async draw(c, b, d, T) {
+      const p = P(d.p); if (!p) return empty(c, b, T, "Pick a player");
+      const peers = PL.filter(q => q.pos === p.pos && q.lg === p.lg && q.min >= 450 && q.r != null).sort((a, z) => z.r - a.r);
+      const rk = peers.findIndex(q => q.id === p.id) + 1;
+      const wide = b.w / b.h > 1.2;
+      const tiles = {
+        G: ["apps", "min", "sv", "svp", "cs", "gc90", "sv90", "pacc", "csr"],
+        D: ["apps", "min", "g", "a", "tk", "int", "duwp", "blk", "pacc"],
+        M: ["apps", "min", "g", "a", "kp", "pacc", "drs", "ti90", "duwp"],
+        F: ["apps", "min", "g", "a", "sh", "sot", "conv", "ga90", "drs"] }[p.pos];
+      const head = wide ? { x: b.x, y: b.y, w: b.w * .36, h: b.h } : { x: b.x, y: b.y, w: b.w, h: Math.min(b.h * .44, 430) };
+      // rating ring
+      const R = Math.min(wide ? head.w * .4 : head.h * .42, head.h * .42), cx = head.x + R + 4, cy = head.y + R + 4;
+      c.fillStyle = T.faint; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill(); ring(c, cx, cy, R, T, Math.max(3, R * .03));
+      if (p.r != null) {
+        const f = F(0, R * .82, "Anton"); num(c, p.r.toFixed(1), cx, cy + capH(c, f) * .36, f, T.acc, "center");
+        c.font = F(800, R * .1); ls(c, R * .015); T_(c, "OVERPLAY RATING", cx, cy + R * .58, F(800, R * .1), T.mute, "center"); ls(c, 0);
+      } else T_(c, "No rating yet", cx, cy + R * .08, F(700, R * .14), T.mute, "center");
+      // identity block
+      const ix = wide ? head.x : cx + R + head.w * .05, iy = wide ? cy + R + head.h * .07 : head.y + R * .12, iw = wide ? head.w : head.x + head.w - ix;
+      const fs = wide ? Math.min(30, head.w * .05) : Math.min(32, iw * .055);
+      const lines = [
+        [POSN[p.pos].toUpperCase() + (p.no ? `  ·  #${p.no}` : ""), "eb"],
+        [p.age ? `${p.age} years old` : "", "t"],
+        [p.nat || "", "flag"],
+        [p.team, "crest"],
+        [rk ? `${rk === 1 ? "Best" : ord(rk) + " best"} rated of ${peers.length} ${POSP[p.pos]} in ${LGS[p.lg]}` : "", "m"]
+      ].filter(l => l[0]);
+      let ly = iy + fs;
+      for (const [t, kind] of lines) {
+        if (kind === "eb") { eyebrowTxt(c, t, ix, ly, fs * .8, T.acc); ly += fs * 1.9; continue; }
+        let tx = ix;
+        if (kind === "flag") { const w = await flag(c, p.flag, ix, ly - fs * .82, fs * .95, T); if (w) tx += w + fs * .45; }
+        if (kind === "crest") { await crest(c, p.teamId, ix, ly - fs * .95, fs * 1.2, T); tx += fs * 1.6; }
+        c.font = F(kind === "m" ? 500 : 700, kind === "m" ? fs * .82 : fs);
+        const ls_ = kind === "m" ? wrapLines(c, t, iw, 2) : [ell(c, t, iw - (tx - ix))];
+        for (const l of ls_) { T_(c, l, tx, ly, c.font, kind === "m" ? T.mute : T.ink); ly += fs * (kind === "m" ? 1.25 : 1.6); }
+      }
+      // stat grid
+      const g = wide ? { x: b.x + b.w * .41, y: b.y, w: b.w * .59, h: b.h } : { x: b.x, y: head.y + head.h + b.h * .04, w: b.w, h: b.y + b.h - (head.y + head.h + b.h * .04) };
+      const cols = 3, rowsN = g.h / 3 >= 118 ? 3 : 2, gap = Math.min(18, g.w * .02);
+      const tw = (g.w - gap * (cols - 1)) / cols, th = (g.h - gap * (rowsN - 1)) / rowsN;
+      tiles.slice(0, cols * rowsN).forEach((k, i) => {
+        const x = g.x + (i % cols) * (tw + gap), y = g.y + Math.floor(i / cols) * (th + gap), v = SV(k, p);
+        c.fillStyle = T.faint; rr(c, x, y, tw, th, 14); c.fill();
+        const nf = F(0, Math.min(th * .44, tw * .3), "Anton");
+        num(c, fmtV(k, v), x + tw * .09, y + th * .58, nf, T.ink, "left");
+        c.font = F(700, Math.min(th * .12, tw * .075)); ls(c, 1); c.fillStyle = T.mute; c.fillText(ell(c, ST[k][0].toUpperCase(), tw * .84), x + tw * .09, y + th * .82); ls(c, 0);
+      });
+    }
+  },
+  table: {
+    n: "League table", s: "Standings with zones and form",
+    def: () => ({ comp: "eng.1", show: "full", form: true, hl: "" }),
+    ctl: [{ k: "comp", t: "comp", l: "Competition" }, { k: "show", t: "seg", l: "Rows", o: [["full", "Full"], ["top10", "Top 10"], ["top6", "Top 6"], ["bot6", "Bottom 6"]] },
+      { k: "hl", t: "sel", l: "Highlight club", o: d => [["", "None"], ...(TB.comps.find(x => x.code === d.comp)?.rows || []).map(r => [r.team, r.team])] }, { k: "form", t: "seg", l: "Form column", o: [[true, "Show"], [false, "Hide"]] }],
+    team: d => d.hl || TB.comps.find(x => x.code === d.comp)?.rows[0]?.team,
+    auto: d => { const comp = TB.comps.find(x => x.code === d.comp); return { eyebrow: "League table · today", title: comp?.name || "", sub: "", foot: "", cap: `${comp?.name} table${d.show === "full" ? "" : d.show === "bot6" ? ", bottom six" : `, ${d.show.replace("top", "top ")}`}.` }; },
+    async draw(c, b, d, T) {
+      const comp = TB.comps.find(x => x.code === d.comp); if (!comp) return empty(c, b, T, "Pick a competition");
+      let rows = comp.rows.slice();
+      if (d.show === "top10") rows = rows.slice(0, 10); if (d.show === "top6") rows = rows.slice(0, 6); if (d.show === "bot6") rows = rows.slice(-6);
+      const zc = z => { z = (z || "").toLowerCase(); if (!z.trim()) return null; if (z.includes("relegation playoff") || z.includes("play-off") || z === "play-offs") return ["Play-offs", T.gold];
+        if (z.includes("relegation")) return ["Relegation", T.bad]; if (z.includes("champions league")) return ["Champions League", "#5b8cff"]; if (z.includes("conference")) return ["Conference League", T.good];
+        if (z.includes("europa")) return ["Europa League", "#ff9f43"]; if (z.includes("promotion") || z.includes("qualifying")) return ["Qualifying", T.good]; return null; };
+      const legend = new Map(); rows.forEach(r => { const z = zc(r.zone); if (z) legend.set(z[0], z[1]); });
+      const lgH = legend.size ? Math.min(46, b.h * .06) : 0, H = b.h - lgH;
+      const cols = (b.w / H > 1.5 && rows.length > 12) ? 2 : 1, per = Math.ceil(rows.length / cols), gx = b.w * .035, cw = (b.w - gx * (cols - 1)) / cols;
+      const hdr = Math.min(40, H * .06), rh = Math.min((H - hdr) / per, 96), h = rh * .9;
+      const fsz = Math.min(h * .48, 36), heads = [["P", "p"], ["W", "w"], ["D", "d"], ["L", "l"], ["GD", "gd"], ["PTS", "pts"]];
+      const showForm = d.form && cw > 700;
+      for (let ci = 0; ci < cols; ci++) {
+        const x = b.x + ci * (cw + gx), part = rows.slice(ci * per, ci * per + per);
+        const colW = fsz * 2.5, ptsX = x + cw - h * .3, colX = heads.map((_, i) => ptsX - (heads.length - 1 - i) * colW), formW = showForm ? fsz * 5 * 1.05 + fsz : 0;
+        const formX = colX[0] - colW * .7 - formW;
+        heads.forEach(([l], i) => { c.font = F(800, hdr * .45); ls(c, 1); T_(c, l, colX[i], b.y + hdr * .62, F(800, hdr * .45), T.mute, "right"); ls(c, 0); });
+        if (showForm) { c.font = F(800, hdr * .45); ls(c, 1); T_(c, "FORM", formX, b.y + hdr * .62, F(800, hdr * .45), T.mute); ls(c, 0); }
+        for (let i = 0; i < part.length; i++) {
+          const r = part[i], y = b.y + hdr + i * rh, z = zc(r.zone), hl = d.hl && r.team === d.hl;
+          c.fillStyle = hl ? al(T.acc, T.dark ? .28 : .2) : i % 2 ? "transparent" : T.faint; rr(c, x, y, cw, h, Math.min(10, h * .18)); c.fill();
+          if (hl) { c.strokeStyle = T.acc; c.lineWidth = 3; rr(c, x, y, cw, h, Math.min(10, h * .18)); c.stroke(); }
+          if (z) { c.fillStyle = z[1]; rr(c, x, y + h * .14, Math.max(5, h * .08), h * .72, 3); c.fill(); }
+          num(c, String(r.rank), x + h * .72, y + h * .5 + capH(c, F(0, fsz * 1.05, "Anton")) / 2, F(0, fsz * 1.05, "Anton"), T.ink, "right");
+          const cs = h * .64; await crest(c, (r.logo.match(/(\d+)\.png/) || [])[1], x + h * .95, y + (h - cs) / 2, cs, T);
+          const nx = x + h * .95 + cs + h * .22; c.font = F(700, fsz * .92);
+          T_(c, ell(c, r.team, (showForm ? formX : colX[0] - colW * .9) - nx - 10), nx, y + h * .5 + fsz * .33, F(700, fsz * .92), T.ink);
+          heads.forEach(([, k], j) => { const v = k === "gd" ? (r.gd > 0 ? "+" : "") + r.gd : r[k]; num(c, String(v), colX[j], y + h * .5 + fsz * .34, k === "pts" ? F(0, fsz * 1.1, "Anton") : F(600, fsz * .86), k === "pts" ? T.acc : T.mute, "right"); });
+          if (showForm) { [...(r.form || "")].slice(-5).forEach((ch, j) => { const dc = ch === "W" ? T.good : ch === "L" ? T.bad : al(T.dark ? "#F4F2EE" : "#1D0F38", .55); c.fillStyle = dc; c.beginPath(); c.arc(formX + fsz * .42 + j * fsz * 1.05, y + h / 2, fsz * .34, 0, 7); c.fill(); }); }
+        }
+      }
+      if (legend.size) { let lx = b.x; const ly = b.y + b.h - lgH * .25, fs = Math.min(20, lgH * .46);
+        for (const [l, col] of legend) { c.fillStyle = col; rr(c, lx, ly - fs * .8, fs * .45, fs, 2); c.fill(); c.font = F(600, fs); T_(c, l, lx + fs * .8, ly, F(600, fs), T.mute); lx += fs * .8 + c.measureText(l).width + fs * 1.6; } }
+    }
+  },
+  scatter: {
+    n: "Scatter plot", s: "Any two stats, top players labelled",
+    def: () => ({ sx: "sh90", sy: "g90", lg: "", mm: 900, pos: "F", labels: 8, hl: 0 }),
+    ctl: [{ k: "sx", t: "stat", l: "Horizontal axis" }, { k: "sy", t: "stat", l: "Vertical axis" }, { k: "lg", t: "lg", l: "League" }, { k: "pos", t: "seg", l: "Position", o: POSOPT }, MMOPT,
+      { k: "labels", t: "seg", l: "Name labels", o: [[0, "None"], [5, "5"], [8, "8"], [12, "12"]] }, { k: "hl", t: "player", l: "Highlight a player", opt: true }],
+    team: d => P(d.hl)?.team,
+    auto: d => ({ eyebrow: `${lgName(d.lg)}${d.pos ? " · " + POSP[d.pos] : ""}`, title: `${short(d.sx)} *vs* ${short(d.sy)}`, sub: `${ST[d.sx][0]} against ${lc(d.sy)}${d.mm ? `, minimum ${d.mm} minutes` : ""}.`, foot: "Dashed lines mark the median.",
+      cap: `${ST[d.sx][0]} vs ${lc(d.sy)}, ${lgName(d.lg)}${d.pos ? ", " + POSP[d.pos] : ""}.` }),
+    draw(c, b, d, T) {
+      const pts = pool(d).map(p => [p, SV(d.sx, p), SV(d.sy, p)]).filter(q => q[1] != null && q[2] != null);
+      if (pts.length < 3) return empty(c, b, T, "Not enough players for these filters");
+      const fs = Math.min(22, b.w * .02), ml = fs * 3.4, mb = fs * 3.4, px = b.x + ml, py = b.y + fs * .5, pw = b.w - ml - fs, ph = b.h - mb - fs * .5;
+      const ext = i => { const v = pts.map(q => q[i]); let a = Math.min(...v), z = Math.max(...v); const pad = (z - a) * .06 || 1; return [Math.max(0, a - pad), z + pad]; };
+      const [x0, x1] = ext(1), [y0, y1] = ext(2), sx = v => px + (v - x0) / (x1 - x0) * pw, sy = v => py + ph - (v - y0) / (y1 - y0) * ph;
+      const ticks = (a, z) => { const st = Math.pow(10, Math.floor(Math.log10((z - a) / 4))), m = [1, 2, 2.5, 5, 10].find(k => (z - a) / (st * k) <= 6) * st; const o = []; for (let v = Math.ceil(a / m) * m; v <= z + 1e-9; v += m) o.push(+v.toFixed(6)); return o; };
+      c.lineWidth = 1.5;
+      ticks(x0, x1).forEach(v => { c.strokeStyle = T.faint2; c.beginPath(); c.moveTo(sx(v), py); c.lineTo(sx(v), py + ph); c.stroke(); num(c, String(+v.toFixed(2)), sx(v), py + ph + fs * 1.4, F(600, fs * .85), T.mute, "center"); });
+      ticks(y0, y1).forEach(v => { c.strokeStyle = T.faint2; c.beginPath(); c.moveTo(px, sy(v)); c.lineTo(px + pw, sy(v)); c.stroke(); num(c, String(+v.toFixed(2)), px - fs * .6, sy(v) + fs * .32, F(600, fs * .85), T.mute, "right"); });
+      const med = i => { const v = pts.map(q => q[i]).sort((a, z) => a - z); return v[Math.floor(v.length / 2)]; };
+      c.setLineDash([8, 8]); c.strokeStyle = al(T.acc, .55); c.lineWidth = 2;
+      c.beginPath(); c.moveTo(sx(med(1)), py); c.lineTo(sx(med(1)), py + ph); c.moveTo(px, sy(med(2))); c.lineTo(px + pw, sy(med(2))); c.stroke(); c.setLineDash([]);
+      c.font = F(700, fs); ls(c, 1); T_(c, (ST[d.sx][0] + (ST[d.sx][4] === "%" ? " (%)" : "")).toUpperCase(), px + pw, py + ph + fs * 3, F(700, fs), T.ink, "right");
+      c.save(); c.translate(px - fs * 2.9, py); c.rotate(-Math.PI / 2); T_(c, (ST[d.sy][0] + (ST[d.sy][4] === "%" ? " (%)" : "")).toUpperCase(), 0, 0, F(700, fs), T.ink, "right"); c.restore(); ls(c, 0);
+      // label choice: best combined percentile
+      const rankOf = (i, k) => { const s = pts.map(q => q[i]).sort((a, z) => a - z); return v => { let lo = 0; while (lo < s.length && s[lo] < v) lo++; const r = lo / s.length; return LO(k) ? 1 - r : r; }; };
+      const rx = rankOf(1, d.sx), ry = rankOf(2, d.sy);
+      const lab = pts.slice().sort((a, z) => (rx(z[1]) + ry(z[2])) - (rx(a[1]) + ry(a[2]))).slice(0, d.labels).map(q => q[0].id);
+      const hl = P(d.hl); const r = Math.max(6, b.w * .0062);
+      for (const q of pts) { const on = lab.includes(q[0].id); if (on || (hl && q[0].id === hl.id)) continue; c.fillStyle = al(T.dark ? "#F4F2EE" : "#1D0F38", .28); c.beginPath(); c.arc(sx(q[1]), sy(q[2]), r, 0, 7); c.fill(); }
+      const boxes = []; const fit = (x, y, w, h) => x >= px && x + w <= px + pw && y - h >= py && y <= py + ph && !boxes.some(B => x < B[0] + B[2] && x + w > B[0] && y - h < B[1] && y > B[1] - B[3]);
+      const drawLab = (q, strong) => {
+        const X_ = sx(q[1]), Y_ = sy(q[2]); c.fillStyle = strong ? T.acc2 : T.acc; c.beginPath(); c.arc(X_, Y_, r * (strong ? 1.5 : 1.2), 0, 7); c.fill();
+        if (strong) ring(c, X_, Y_, r * 3, { acc: T.acc2 }, 3);
+        boxes.push([X_ - r * 1.5, Y_ + r * 1.5, r * 3, r * 3]);
+        const f = F(700, fs * .95); c.font = f; const nm = q[0].name, w = c.measureText(nm).width, h = fs;
+        const opts = [[X_ + r * 2.2, Y_ + h * .35], [X_ - r * 2.2 - w, Y_ + h * .35], [X_ - w / 2, Y_ - r * 2], [X_ - w / 2, Y_ + r * 2 + h]];
+        for (const [lx, ly] of opts) if (fit(lx, ly, w, h)) { boxes.push([lx, ly, w, h]); T_(c, nm, lx, ly, f, strong ? T.acc2 : T.ink); return; }
+      };
+      pts.filter(q => lab.includes(q[0].id) && (!hl || q[0].id !== hl.id)).forEach(q => drawLab(q, false));
+      const hq = hl && pts.find(q => q[0].id === hl.id); if (hq) drawLab(hq, true);
+    }
+  },
+  podium: {
+    n: "Podium", s: "Top three for any stat",
+    def: () => ({ stat: "g", lg: "", mm: 0, pos: "" }),
+    ctl: [{ k: "stat", t: "stat", l: "Stat" }, { k: "lg", t: "lg", l: "League" }, { k: "pos", t: "seg", l: "Position", o: POSOPT }, MMOPT],
+    team: d => ranked(d.stat, pool(d))[0]?.[0].team,
+    auto: d => ({ eyebrow: `${lgName(d.lg)} · top three`, title: ST[d.stat][0], sub: d.mm ? `Minimum ${d.mm} minutes.` : "", foot: "", cap: `${ST[d.stat][0]}: the top three in ${lgName(d.lg)}.` }),
+    async draw(c, b, d, T) {
+      const top = ranked(d.stat, pool(d)).slice(0, 3); if (top.length < 3) return empty(c, b, T, "Not enough players for these filters");
+      const order = [1, 0, 2], hk = [.5, .66, .38], gap = b.w * .03, cw = (b.w - gap * 2) / 3;
+      const head = Math.min(b.h * .34, cw * 1.0);
+      for (let s = 0; s < 3; s++) {
+        const i = order[s], [p, v] = top[i], x = b.x + s * (cw + gap), ph = (b.h - head) * hk[i] / .66, py = b.y + b.h - ph, first = i === 0;
+        const cs = Math.min(cw * .42, head * .5); await crest(c, p.teamId, x + (cw - cs) / 2, py - head + head * .04, cs, T);
+        const nf = Math.min(cw * .085, head * .13); c.font = F(800, nf);
+        const nl = wrapLines(c, p.full, cw - 10, 2); const ny0 = py - head * .26 - (nl.length - 1) * nf * 1.15;
+        nl.forEach((l, j) => T_(c, l, x + cw / 2, ny0 + j * nf * 1.15, F(800, nf), T.ink, "center"));
+        c.font = F(500, nf * .72); T_(c, ell(c, p.team, cw - 10), x + cw / 2, py - head * .08, F(500, nf * .72), T.mute, "center");
+        c.fillStyle = first ? T.acc : T.faint2; rr(c, x, py, cw, ph, 14); c.fill();
+        const vf = F(0, Math.min(cw * .3, ph * .3), "Anton"); num(c, fmtV(d.stat, v), x + cw / 2, py + ph * .12 + capH(c, vf), vf, first ? T.accInk : T.ink, "center");
+        const rf = F(0, Math.min(cw * .5, ph * .42), "Anton"); num(c, String(i + 1), x + cw / 2, py + ph - ph * .07, rf, first ? al(T.accInk === "#1D0F38" ? "#1D0F38" : "#F4F2EE", .22) : T.faint2, "center");
+      }
+    }
+  },
+  club: {
+    n: "Club leaders", s: "Who leads a club in each stat",
+    def: () => ({ club: (PL.find(p => p.team === "Arsenal") || PL[0]).teamId }),
+    ctl: [{ k: "club", t: "club", l: "Club" }],
+    team: d => CLUBS.find(x => x.id == d.club)?.name,
+    auto: d => { const cl = CLUBS.find(x => x.id == d.club); return { eyebrow: cl ? `${LGS[cl.lg]} · club leaders` : "", title: cl?.name || "", sub: "", foot: "Best rated needs 450+ minutes.", cap: `${cl?.name}: who leads the squad this season.` }; },
+    async draw(c, b, d, T) {
+      const cl = CLUBS.find(x => x.id == d.club); if (!cl) return empty(c, b, T, "Pick a club");
+      const sq = PL.filter(p => p.teamId == cl.id);
+      const cats = [["Top scorer", "g", sq], ["Most assists", "a", sq], ["Best rated", "r", sq.filter(p => p.min >= 450)], ["Most minutes", "min", sq], ["Most key passes", "kp", sq], ["Most tackles", "tk", sq]];
+      // standing strip
+      const comp = TB.comps.find(x => x.code === cl.lg), row = comp?.rows.find(r => (r.logo.match(/(\d+)\.png/) || [])[1] == cl.id);
+      const sh = Math.min(140, b.h * .2), cs = sh * .86;
+      await crest(c, cl.id, b.x, b.y + (sh - cs) / 2, cs, T);
+      if (row) {
+        const x0 = b.x + cs + sh * .3, items = [["Position", ord(row.rank)], ["Points", row.pts], ["Record", `${row.w}-${row.d}-${row.l}`], ["Goal diff.", (row.gd > 0 ? "+" : "") + row.gd]];
+        const iw = (b.x + b.w - x0) / items.length;
+        items.forEach(([l, v], i) => { const x = x0 + i * iw; eyebrowTxt(c, l, x, b.y + sh * .36, sh * .13, T.mute); num(c, String(v), x, b.y + sh * .84, F(0, sh * .4, "Anton"), i === 0 ? T.acc : T.ink, "left"); });
+      }
+      const g = { x: b.x, y: b.y + sh + b.h * .05, w: b.w, h: b.h - sh - b.h * .05 };
+      const cols = g.w / g.h > 1.3 ? 3 : 2, rowsN = Math.ceil(cats.length / cols), gap = Math.min(18, g.w * .018);
+      const tw = (g.w - gap * (cols - 1)) / cols, th = (g.h - gap * (rowsN - 1)) / rowsN;
+      for (let i = 0; i < cats.length; i++) {
+        const [lab, k, list] = cats[i], x = g.x + (i % cols) * (tw + gap), y = g.y + Math.floor(i / cols) * (th + gap);
+        const best = ranked(k, list)[0];
+        c.fillStyle = i === 0 ? al(T.acc, T.dark ? .2 : .14) : T.faint; rr(c, x, y, tw, th, 14); c.fill();
+        const pad = Math.min(tw, th) * .1, fs = Math.min(th * .1, tw * .065);
+        eyebrowTxt(c, lab, x + pad, y + pad + fs, fs, T.acc);
+        if (!best) { T_(c, "No data", x + pad, y + th * .6, F(600, fs * 1.2), T.mute); continue; }
+        const vf = F(0, Math.min(th * .34, tw * .22), "Anton"); num(c, fmtV(k, best[1]), x + pad, y + th * .56, vf, T.ink, "left");
+        c.font = F(800, fs * 1.45); T_(c, nameFit(c, best[0], tw - pad * 2), x + pad, y + th - pad - fs * 1.4, F(800, fs * 1.45), T.ink);
+        c.font = F(500, fs * 1.05); T_(c, `${POSN[best[0].pos]} · ${best[0].apps} apps`, x + pad, y + th - pad, F(500, fs * 1.05), T.mute);
+      }
+    }
+  },
+  xi: {
+    n: "Best XI", s: "Highest rated eleven on a pitch",
+    def: () => ({ lg: "eng.1", mm: 600, f: "4-3-3" }),
+    ctl: [{ k: "lg", t: "lg", l: "League" }, { k: "f", t: "seg", l: "Formation", o: [["4-3-3", "4-3-3"], ["4-4-2", "4-4-2"], ["4-2-3-1", "4-2-3-1"], ["3-5-2", "3-5-2"], ["3-4-3", "3-4-3"]] }, MMOPT],
+    team: d => null,
+    auto: d => ({ eyebrow: `${lgName(d.lg)} · ${d.f}`, title: "Team of the *season*", sub: `Highest Overplay Rating per position, minimum ${d.mm} minutes.`, foot: "", cap: `${lgName(d.lg)} best XI so far by Overplay Rating (${d.f}, ${d.mm}+ minutes).` }),
+    async draw(c, b, d, T, f) {
+      const lines = d.f.split("-").map(Number), types = lines.map((_, i) => i === 0 ? "D" : i === lines.length - 1 ? "F" : "M");
+      const need = { G: 1, D: 0, M: 0, F: 0 }; lines.forEach((n, i) => need[types[i]] += n);
+      const pick = {}; for (const pos of "GDMF") pick[pos] = PL.filter(p => p.pos === pos && p.r != null && p.min >= d.mm && (!d.lg || p.lg === d.lg)).sort((a, z) => z.r - a.r || z.min - a.min).slice(0, need[pos]);
+      if (Object.keys(need).some(k => pick[k].length < need[k])) return empty(c, b, T, "Not enough rated players for these filters");
+      const horiz = f.s[0] > f.s[1];
+      // pitch
+      c.save(); c.strokeStyle = T.line; c.lineWidth = 3; c.fillStyle = T.faint; rr(c, b.x, b.y, b.w, b.h, 16); c.fill(); c.stroke();
+      if (horiz) { c.beginPath(); c.moveTo(b.x + b.w / 2, b.y); c.lineTo(b.x + b.w / 2, b.y + b.h); c.stroke(); c.beginPath(); c.arc(b.x + b.w / 2, b.y + b.h / 2, b.h * .16, 0, 7); c.stroke();
+        c.strokeRect(b.x, b.y + b.h * .22, b.w * .14, b.h * .56); c.strokeRect(b.x + b.w * .86, b.y + b.h * .22, b.w * .14, b.h * .56); }
+      else { c.beginPath(); c.moveTo(b.x, b.y + b.h / 2); c.lineTo(b.x + b.w, b.y + b.h / 2); c.stroke(); c.beginPath(); c.arc(b.x + b.w / 2, b.y + b.h / 2, b.w * .14, 0, 7); c.stroke();
+        c.strokeRect(b.x + b.w * .22, b.y + b.h * .86, b.w * .56, b.h * .14); c.strokeRect(b.x + b.w * .22, b.y, b.w * .56, b.h * .14); }
+      c.restore();
+      const rowsP = [[pick.G[0]]]; const used = { D: 0, M: 0, F: 0 };
+      lines.forEach((n, i) => { const t = types[i]; rowsP.push(pick[t].slice(used[t], used[t] + n)); used[t] += n; });
+      const NR = rowsP.length, mx = Math.max(...rowsP.map(r => r.length)), R = horiz ? Math.min(b.h / (mx + 1) * .3, b.w * .9 / NR / 3.2) : Math.min(b.w / (mx + 1) * .3, b.h * .92 / NR / 3.3);
+      for (let ri = 0; ri < NR; ri++) {
+        const row = rowsP[ri];
+        for (let j = 0; j < row.length; j++) {
+          const p = row[j], t = (ri + .5) / NR, s = (j + 1) / (row.length + 1);
+          const cx = horiz ? b.x + b.w * (.05 + t * .9) : b.x + b.w * s, cy = horiz ? b.y + b.h * s - R * .5 : b.y + b.h * (1 - (.04 + t * .92)) - R * .3;
+          c.fillStyle = T.dark ? mix(T.bg2, "#000000", .2) : "#ffffff"; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill(); ring(c, cx, cy, R, T, Math.max(2.5, R * .06));
+          await crest(c, p.teamId, cx - R * .62, cy - R * .62, R * 1.24, T);
+          const pf = F(0, R * .5, "Anton"), pv = p.r.toFixed(1), pw = numW(c, pv, pf) + R * .36, pxx = cx + R * .55, pyy = cy - R * 1.05;
+          c.fillStyle = T.acc; rr(c, pxx - pw / 2, pyy - R * .3, pw, R * .62, R * .18); c.fill(); num(c, pv, pxx, pyy + R * .2, pf, T.accInk, "center");
+          const nf = Math.max(15, R * .42); c.font = F(800, nf); const maxW = horiz ? b.w / NR * .95 : b.w / (row.length + 1) * .96;
+          T_(c, ell(c, p.name, maxW), cx, cy + R + nf * 1.15, F(800, nf), T.ink, "center");
+          c.font = F(500, nf * .78); T_(c, ell(c, p.team, maxW), cx, cy + R + nf * 2.15, F(500, nf * .78), T.mute, "center");
+        }
+      }
+    }
+  },
+  big: {
+    n: "Big number", s: "One stat, one player, huge",
+    def: () => ({ p: defP(p => p.pos === "F", "g"), stat: "g", line: "" }),
+    ctl: [{ k: "p", t: "player", l: "Player" }, { k: "stat", t: "stat", l: "Stat" }, { k: "line", t: "text", l: "Line of text", ph: "Leave empty for an automatic line" }],
+    team: d => P(d.p)?.team,
+    auto: d => { const p = P(d.p); return p ? { eyebrow: `${p.team} · ${LGS[p.lg]}`, title: p.full, sub: "", foot: "", cap: `${p.full}: ${fmtV(d.stat, SV(d.stat, p))} ${lc(d.stat)} this season.` } : {}; },
+    async draw(c, b, d, T) {
+      const p = P(d.p); if (!p) return empty(c, b, T, "Pick a player");
+      const k = d.stat, v = SV(k, p); if (v == null) return empty(c, b, T, "No value for this player");
+      const mm = ST[k][4] === "" ? 0 : 450;
+      const rL = ranked(k, PL.filter(q => q.lg === p.lg && q.min >= mm)).findIndex(q => q[0].id === p.id) + 1;
+      const rA = ranked(k, PL.filter(q => q.min >= mm)).findIndex(q => q[0].id === p.id) + 1;
+      const best = LO(k) ? "Lowest" : "Most", q = mm ? " (450+ minutes)" : "";
+      const auto = rA === 1 ? `${best} across all 8 leagues this season${q}.` : rL ? `${rL === 1 ? best : ord(rL)} in ${LGS[p.lg]}${rA ? `, ${ord(rA)} across all 8 leagues` : ""}${q}.` : "";
+      const line = d.line || auto, s = fmtV(k, v);
+      let size = Math.min(b.h * .5, 560); while (numW(c, s, F(0, size, "Anton")) > b.w * .92 && size > 60) size -= 8;
+      const nf = F(0, size, "Anton"), ch = capH(c, nf), ny = b.y + b.h * .06 + ch;
+      const nw = numW(c, s, nf);
+      num(c, s, b.x, ny, nf, T.acc, "left");
+      let y = ny + size * .18 + 36;
+      y += eyebrowTxt(c, ST[k][0] + (unitTxt(k) ? " · " + unitTxt(k) : ""), b.x, y, Math.min(34, b.w * .03), T.ink) * 0 + Math.min(34, b.w * .03) * 2;
+      c.font = F(600, Math.min(40, b.w * .036)); const ll = wrapLines(c, line, b.w * (b.w > b.h ? .6 : .92), 3);
+      ll.forEach(l => { T_(c, l, b.x, y, F(600, Math.min(40, b.w * .036)), T.mute); y += Math.min(40, b.w * .036) * 1.3; });
+      // player row anchored to bottom
+      const ph = Math.min(110, b.h * .16), by = b.y + b.h - ph;
+      if (by > y + 10) {
+        c.fillStyle = T.faint; rr(c, b.x, by, b.w, ph, 14); c.fill();
+        await crest(c, p.teamId, b.x + ph * .18, by + ph * .15, ph * .7, T);
+        const tx = b.x + ph * 1.1; c.font = F(800, ph * .26); T_(c, nameFit(c, p, b.w * .55), tx, by + ph * .46, F(800, ph * .26), T.ink);
+        T_(c, `${POSN[p.pos]} · ${p.apps} apps · ${p.min.toLocaleString("en")} min`, tx, by + ph * .76, F(500, ph * .18), T.mute);
+        const fw = await flag(c, p.flag, b.x + b.w - ph * .18 - ph * .6, by + ph * .3, ph * .4, T);
+      }
+    }
+  },
+  young: {
+    n: "Young talents", s: "Best under-21s (or any age cap)",
+    def: () => ({ stat: "r", lg: "", mm: 600, pos: "", n: 10, age: 21 }),
+    ctl: [{ k: "stat", t: "stat", l: "Rank by" }, { k: "age", t: "seg", l: "Age", o: [[19, "U19"], [21, "U21"], [23, "U23"]] }, { k: "lg", t: "lg", l: "League" }, { k: "pos", t: "seg", l: "Position", o: POSOPT }, { k: "n", t: "seg", l: "Players", o: [[5, "Top 5"], [10, "Top 10"], [15, "Top 15"]] }, MMOPT],
+    team: d => null,
+    auto: d => ({ eyebrow: `${lgName(d.lg)} · aged ${d.age} or under`, title: `Young *talents*`, sub: `Ranked by ${lc(d.stat)}${d.mm ? `, minimum ${d.mm} minutes` : ""}.`, foot: "",
+      cap: `The best players aged ${d.age} or under in ${lgName(d.lg)}, ranked by ${lc(d.stat)}.` }),
+    draw: (c, b, d, T) => rankList(c, b, ranked(d.stat, pool(d, p => p.age && p.age <= d.age)).slice(0, d.n).map(([p, v]) => ({ p, v, val: fmtV(d.stat, v), sub: subLine(p, `${p.age} yrs`) })), T, { lo: LO(d.stat) })
+  },
+  disc: {
+    n: "Discipline", s: "Most booked players",
+    def: () => ({ by: "yc", lg: "", mm: 0, n: 10 }),
+    ctl: [{ k: "by", t: "seg", l: "Rank by", o: [["yc", "Yellows"], ["rc", "Reds"], ["fc", "Fouls"], ["fc90", "Fouls/90"]] }, { k: "lg", t: "lg", l: "League" }, { k: "n", t: "seg", l: "Players", o: [[5, "Top 5"], [10, "Top 10"], [15, "Top 15"]] }, MMOPT],
+    team: d => null,
+    auto: d => ({ eyebrow: `${lgName(d.lg)} · discipline`, title: { yc: "Most yellow cards", rc: "Most red cards", fc: "Most fouls committed", fc90: "Fouls per 90" }[d.by], sub: "League matches this season.", foot: "", cap: `${ST[d.by][0]}, ${lgName(d.lg)}, this season.` }),
+    draw(c, b, d, T) {
+      const list = ranked(d.by, pool(d)).sort((a, z) => d.by === "yc" ? z[1] - a[1] || X(z[0], "rc") - X(a[0], "rc") : 0).slice(0, d.n);
+      return rankList(c, b, list.map(([p, v]) => ({ p, v, val: fmtV(d.by, v), sub: subLine(p, d.by === "yc" ? (X(p, "rc") ? `${X(p, "rc")} red` : "") : `${X(p, "yc")} yellow`), glyph: d.by === "yc" ? "#f2c230" : d.by === "rc" ? "#e0313f" : null })), T);
+    }
+  }
+};
+const ORDER = ["leaders", "h2h", "pct", "card", "table", "scatter", "podium", "club", "xi", "big", "young", "disc"];
+const D = k => { const d = S.d[k] = Object.assign(TPL[k].def(), S.d[k] || {}); return d; };
+
+/* ---------- render ---------- */
+async function render(cv, key, fk, thumb) {
+  const f = FMT[fk], [W, H] = f.s; if (cv.width !== W) cv.width = W; if (cv.height !== H) cv.height = H;
+  const c = cv.getContext("2d"), tp = TPL[key], d = D(key), T = theme(tp, d);
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.textBaseline = "alphabetic"; ls(c, 0);
+  const a = tp.auto(d), tx = thumb ? {} : (S.txt[key] || {});
+  background(c, W, H, T);
+  const y = await header(c, W, H, f, T, { eyebrow: tx.eyebrow ?? a.eyebrow, title: tx.title || a.title, sub: tx.sub ?? a.sub });
+  const bottom = footer(c, W, H, f, T, tx.foot ?? a.foot);
+  const g = Math.round(Math.min(W, H) * .045), box = { x: f.pad, y: y + g, w: W - 2 * f.pad, h: bottom - g * .8 - (y + g) };
+  if (box.h > 60) await tp.draw(c, box, d, T, f);
+}
+const buf = document.createElement("canvas"); let tok = 0;
+async function draw() {
+  const my = ++tok; await fontsReady;
+  try { await render(buf, S.tpl, S.fmt); } catch (e) { console.error(e); return; }
+  if (my !== tok) return;
+  const cv = $("cv"); cv.width = buf.width; cv.height = buf.height; cv.getContext("2d").drawImage(buf, 0, 0);
+  fit(); caption(); save(); thumbsSoon();
+}
+const fontsReady = Promise.all(["400 80px Anton", "500 20px Inter", "600 20px Inter", "700 20px Inter", "800 20px Inter", "900 20px Inter"].map(f => document.fonts.load(f))).then(() => document.fonts.ready).catch(() => {});
+let thT, thTok = 0; const tbuf = document.createElement("canvas");
+function thumbsSoon() { clearTimeout(thT); thT = setTimeout(thumbs, 450); }
+async function thumbs() {
+  const my = ++thTok;
+  for (const k of ORDER) {
+    if (my !== thTok) return; const el = document.querySelector(`canvas[data-th="${k}"]`); if (!el) continue;
+    try { await render(tbuf, k, "post", true); } catch (e) { continue; }
+    const x = el.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(tbuf, 0, 0, el.width, el.height);
+    await new Promise(r => setTimeout(r, 0));
+  }
+}
+
+/* ---------- UI ---------- */
+const ICON = { dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>',
+  cp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>' };
+const seg = (k, opts, v, cls = "") => `<div class="seg ${cls}" role="group" data-seg="${k}">${opts.map(([val, l, sm]) => `<button type="button" data-v='${JSON.stringify(val)}' aria-pressed="${JSON.stringify(val) === JSON.stringify(v)}">${l}${sm ? `<small>${sm}</small>` : ""}</button>`).join("")}</div>`;
+function statSelect(k, v) {
+  const groups = {}; for (const [key, s] of Object.entries(ST)) (groups[s[1]] = groups[s[1]] || []).push([key, s]);
+  return `<select data-k="${k}">${Object.entries(groups).map(([g, l]) => `<optgroup label="${g}">${l.map(([key, s]) => `<option value="${key}"${key === v ? " selected" : ""}>${esc(s[0])}${s[4] === "%" ? " (%)" : ""}</option>`).join("")}</optgroup>`).join("")}</select>`;
+}
+function ui() {
+  app.innerHTML = `<div class="stu">
+    <div class="stu-top"><h1>Creator <span>studio</span></h1>
+      <div class="tools">${seg("fmt", Object.entries(FMT).map(([k, f]) => [k, f.n, f.r]), S.fmt)}
+        <div class="tools acts"><button class="btn" id="cap1">${ICON.cp}Copy caption</button><button class="btn pri" id="dl1">${ICON.dl}Download PNG</button></div></div></div>
+    <nav class="gal pane" aria-label="Templates"><h2>Templates</h2><div class="gg">${ORDER.map(k => `<button type="button" class="tc" data-t="${k}" aria-pressed="${k === S.tpl}"><canvas data-th="${k}" width="216" height="270"></canvas><b>${TPL[k].n}</b><small>${TPL[k].s}</small></button>`).join("")}</div></nav>
+    <section class="stage pane" aria-label="Preview"><div class="view" id="view"><canvas id="cv" width="1080" height="1350" aria-label="Graphic preview"></canvas></div>
+      <div class="sbar"><span id="dims"></span><div class="keys"><span><kbd>[</kbd> <kbd>]</kbd> template</span><span><kbd>1</kbd>–<kbd>4</kbd> format</span><span><kbd>Ctrl</kbd> <kbd>S</kbd> download</span></div>${seg("zoom", [["fit", "Fit"], ["50", "50%"], ["100", "100%"]], S.zoom)}</div></section>
+    <aside class="insp pane" aria-label="Inspector">
+      <details class="sec" open><summary>Data</summary><div class="bd" id="dataBd"></div></details>
+      <details class="sec" open><summary>Text</summary><div class="bd" id="textBd"></div></details>
+      <details class="sec" open><summary>Design</summary><div class="bd" id="designBd"></div></details>
+      <details class="sec" open><summary>Export</summary><div class="bd" id="expBd"></div></details>
+    </aside></div>`;
+  $("dl1").onclick = download; $("cap1").onclick = copyCaption;
+  document.querySelector(".gal").onclick = e => { const b = e.target.closest(".tc"); if (b) setTpl(b.dataset.t); };
+  app.addEventListener("click", e => {
+    const b = e.target.closest(".seg button"); if (!b) return; const sg = b.parentNode.dataset.seg, v = JSON.parse(b.dataset.v);
+    [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (sg === "fmt") { S.fmt = v; draw(); exportPanel(); }
+    else if (sg === "zoom") { S.zoom = v; fit(); save(); }
+    else if (sg.startsWith("d:")) { D(S.tpl)[sg.slice(2)] = v; if (sg === "d:comp") dataPanel(); draw(); }
+    else if (sg.startsWith("s:")) { S[sg.slice(2)] = v; designPanel(); draw(); }
+  });
+  panels(); draw(); new ResizeObserver(fit).observe($("view"));
+}
+function setTpl(k) { S.tpl = k; document.querySelectorAll(".tc").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === k)); panels(); draw(); }
+function panels() { dataPanel(); textPanel(); designPanel(); exportPanel(); }
+function fld(label, inner, hint) { return `<label class="fld"><span>${label}${hint ? `<em>${hint}</em>` : ""}</span>${inner}</label>`; }
+function playerChip(p) { return p ? `<div class="chip"><img src="${crestSrc(p.teamId)}" alt=""><div><b>${esc(p.full)}</b><small>${esc(p.team)} · ${POSS[p.pos]} · ${p.min.toLocaleString("en")} min</small></div></div>` : `<div class="chip"><div><small>No player selected</small></div></div>`; }
+function dataPanel() {
+  const tp = TPL[S.tpl], d = D(S.tpl), bd = $("dataBd");
+  bd.innerHTML = tp.ctl.map(o => {
+    const v = d[o.k];
+    if (o.t === "stat") return fld(o.l, statSelect(o.k, v));
+    if (o.t === "lg") return fld(o.l, `<select data-k="${o.k}"><option value="">All 8 leagues</option>${Object.entries(LGS).map(([k, l]) => `<option value="${k}"${k === v ? " selected" : ""}>${l}</option>`).join("")}</select>`);
+    if (o.t === "num") return fld(o.l, `<input type="number" data-k="${o.k}" data-num="1" value="${v}" min="${o.min}" max="${o.max}" step="${o.step}" inputmode="numeric">`);
+    if (o.t === "seg") return `<div class="fld"><span>${o.l}</span>${seg("d:" + o.k, o.o, v, "full")}</div>`;
+    if (o.t === "sel") { const opts = typeof o.o === "function" ? o.o(d) : o.o; return fld(o.l, `<select data-k="${o.k}">${opts.map(([k, l]) => `<option value="${esc(k)}"${k == v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`); }
+    if (o.t === "text") return fld(o.l, `<input type="text" data-k="${o.k}" value="${esc(v || "")}" placeholder="${esc(o.ph || "")}" maxlength="140">`);
+    if (o.t === "comp") return fld(o.l, `<select data-k="${o.k}" data-re="1">${TB.comps.map(x => `<option value="${x.code}"${x.code === v ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>`);
+    if (o.t === "club") { const by = {}; CLUBS.forEach(cl => (by[cl.lg] = by[cl.lg] || []).push(cl));
+      return fld(o.l, `<select data-k="${o.k}" data-num="1">${Object.keys(LGS).filter(l => by[l]).map(l => `<optgroup label="${LGS[l]}">${by[l].map(cl => `<option value="${cl.id}"${cl.id == v ? " selected" : ""}>${esc(cl.name)}</option>`).join("")}</optgroup>`).join("")}</select>`); }
+    if (o.t === "player") return `<div class="fld"><span>${o.l}${o.opt && v ? `<em><a href="#" data-clear="${o.k}" style="color:#c3b2ff">Clear</a></em>` : ""}</span>${playerChip(P(v))}<div class="find"><input type="text" data-pick="${o.k}" placeholder="Search by name" aria-label="Search player for ${esc(o.l)}"></div></div>`;
+    return "";
+  }).join("");
+  bd.querySelectorAll("[data-pick]").forEach(inp => OP.search(inp, () => PL, p => { D(S.tpl)[inp.dataset.pick] = p.id; dataPanel(); draw(); }));
+  bd.querySelectorAll("[data-clear]").forEach(a => a.onclick = e => { e.preventDefault(); D(S.tpl)[a.dataset.clear] = 0; dataPanel(); draw(); });
+  bd.oninput = bd.onchange = e => {
+    const el = e.target; if (!el.dataset.k) return; let v = el.value; if (el.dataset.num) v = +v || 0;
+    D(S.tpl)[el.dataset.k] = v; if (el.dataset.re && e.type === "change") { D(S.tpl).hl = ""; dataPanel(); }
+    clearTimeout(dataPanel.t); dataPanel.t = setTimeout(draw, el.type === "text" || el.type === "number" ? 160 : 0);
+  };
+}
+function textPanel() {
+  const a = TPL[S.tpl].auto(D(S.tpl)), t = S.txt[S.tpl] || {}, bd = $("textBd");
+  const inp = (k, l, hint) => fld(l, `<input type="text" data-t="${k}" value="${esc(t[k] ?? "")}" placeholder="${esc(a[k] || "None")}" maxlength="120">`, hint);
+  bd.innerHTML = inp("title", "Title", "*word* highlights") + inp("eyebrow", "Label above title") + inp("sub", "Subtitle") + inp("foot", "Footnote") +
+    fld("Your handle", `<input type="text" id="handle" value="${esc(S.handle)}" placeholder="@${esc(user)}" maxlength="40">`) +
+    `<p class="hint">Empty fields use the automatic text shown in grey. The line "Data: Overplay" always stays on the graphic.</p><button class="btn" id="resetTxt" type="button">Reset text to automatic</button>`;
+  bd.oninput = e => {
+    const el = e.target;
+    if (el.id === "handle") S.handle = el.value; else if (el.dataset.t) { const o = S.txt[S.tpl] = S.txt[S.tpl] || {}; if (el.value === "") delete o[el.dataset.t]; else o[el.dataset.t] = el.value; }
+    clearTimeout(textPanel.t); textPanel.t = setTimeout(draw, 140);
+  };
+  $("resetTxt").onclick = () => { delete S.txt[S.tpl]; textPanel(); draw(); };
+}
+const SWATCH = [["", "Theme default"], ["#C3B2FF", "Lavender"], ["#E8B931", "Gold"], ["#2fbf71", "Green"], ["#ff5c6c", "Red"], ["#5b8cff", "Blue"], ["#F4F2EE", "White"]];
+function designPanel() {
+  const bd = $("designBd"), d = D(S.tpl), auto = TPL[S.tpl].team && TPL[S.tpl].team(d);
+  const teams = [...new Set(CLUBS.map(c => c.name))].filter(n => KIT[n]).sort();
+  bd.innerHTML = `<div class="fld"><span>Theme</span>${seg("s:theme", [["purple", "Overplay"], ["night", "Night"], ["light", "Light"], ["club", "Club"]], S.theme, "full")}</div>` +
+    (S.theme === "club" ? fld("Club colours", `<select id="clubTheme"><option value="">Automatic${auto ? " (" + esc(auto) + ")" : ""}</option>${teams.map(n => `<option${n === S.club ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`) : "") +
+    `<div class="fld"><span>Accent colour</span><div class="sws">${SWATCH.map(([c, l]) => `<button type="button" data-acc="${c}" title="${l}" aria-label="${l}" aria-pressed="${S.accent.toLowerCase() === c.toLowerCase()}" style="background:${c || "conic-gradient(#c3b2ff 0 50%,#2f1857 0)"}"></button>`).join("")}<input type="color" id="accPick" value="${S.accent || "#c3b2ff"}" aria-label="Custom accent colour"></div></div>` +
+    `<div class="fld"><span>Background</span>${seg("s:bg", [["rings", "Rings"], ["gradient", "Glow"], ["pitch", "Pitch"], ["plain", "Plain"]], S.bg, "full")}</div>` +
+    `<label class="tog">Overplay wordmark<input type="checkbox" id="logoT"${S.logo ? " checked" : ""}></label>`;
+  bd.onclick = e => { const b = e.target.closest("[data-acc]"); if (!b) return; S.accent = b.dataset.acc; designPanel(); draw(); };
+  $("accPick").oninput = e => { S.accent = e.target.value; bd.querySelectorAll("[data-acc]").forEach(x => x.setAttribute("aria-pressed", false)); clearTimeout(designPanel.t); designPanel.t = setTimeout(draw, 60); };
+  $("logoT").onchange = e => { S.logo = e.target.checked; draw(); };
+  const ct = $("clubTheme"); if (ct) ct.onchange = e => { S.club = e.target.value; draw(); };
+}
+function exportPanel() {
+  const [W, H] = FMT[S.fmt].s;
+  $("expBd").innerHTML = `<button class="btn pri wide" id="dl2" type="button">${ICON.dl}Download PNG · ${W} × ${H}</button>
+    <button class="btn wide" id="dlAll" type="button">Download all four formats</button>
+    ${fld("Suggested caption", `<textarea id="capTx" rows="4"></textarea>`)}
+    <button class="btn wide" id="cap2" type="button">${ICON.cp}Copy caption</button>
+    <p class="hint">Please keep the credit "Data: Overplay" on the graphic and in your caption.</p>`;
+  $("dl2").onclick = download; $("cap2").onclick = copyCaption; $("dlAll").onclick = downloadAll;
+  caption(true);
+}
+let capEdited = false;
+function caption(force) {
+  const el = $("capTx"); if (!el) return;
+  if (force) { capEdited = false; el.oninput = () => capEdited = true; }
+  if (capEdited) return;
+  const a = TPL[S.tpl].auto(D(S.tpl)); const h = (S.handle || "@" + user).trim();
+  el.value = `${a.cap || ""}\n\nData: Overplay (overplay.info)\nGraphic: ${h}`;
+}
+async function copyCaption() {
+  const t = ($("capTx") || {}).value || ""; let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { const ta = document.createElement("textarea"); ta.value = t; document.body.append(ta); ta.select(); try { ok = document.execCommand("copy"); } catch (_) {} ta.remove(); }
+  toast(ok ? "Caption copied" : "Could not copy, select the text instead");
+}
+function fname(fk) { return `overplay-${S.tpl}-${FMT[fk].n.toLowerCase()}-${FMT[fk].s.join("x")}.png`; }
+function saveCanvas(cv, name) {
+  return new Promise(res => {
+    try {
+      cv.toBlob(b => { if (!b) { toast("Export failed"); return res(false); } const u = URL.createObjectURL(b), a = document.createElement("a"); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); res(true); }, "image/png");
+    } catch (e) { console.error(e); toast("Export failed"); res(false); }
+  });
+}
+async function download() { await draw(); if (await saveCanvas($("cv"), fname(S.fmt))) toast("PNG downloaded"); }
+async function downloadAll() {
+  const cv = document.createElement("canvas");
+  for (const fk of Object.keys(FMT)) { await render(cv, S.tpl, fk); await saveCanvas(cv, fname(fk)); await new Promise(r => setTimeout(r, 250)); }
+  toast("Four PNGs downloaded");
+}
+function fit() {
+  const cv = $("cv"), v = $("view"); if (!cv || !v) return;
+  const W = cv.width, H = cv.height, mob = matchMedia("(max-width:760px)").matches;
+  let s;
+  if (S.zoom === "fit" || mob) { const aw = v.clientWidth - (mob ? 28 : 48), ah = mob ? Infinity : v.clientHeight - 48; s = Math.max(.05, Math.min(aw / W, ah / H)); }
+  else s = (+S.zoom / 100) / (window.devicePixelRatio || 1);
+  cv.style.width = Math.floor(W * s) + "px"; cv.style.height = Math.floor(H * s) + "px";
+  $("dims").textContent = `${FMT[S.fmt].n} · ${W} × ${H} · ${Math.round(s * (window.devicePixelRatio || 1) * 100)}%`;
+}
+document.addEventListener("keydown", e => {
+  if (!$("cv")) return;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") { e.preventDefault(); download(); return; }
+  if (e.target.closest("input,select,textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "[" || e.key === "]") { const i = ORDER.indexOf(S.tpl), n = ORDER[(i + (e.key === "]" ? 1 : ORDER.length - 1)) % ORDER.length]; setTpl(n); document.querySelector(`.tc[data-t="${n}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+  const fk = { 1: "post", 2: "square", 3: "story", 4: "land" }[e.key];
+  if (fk) { S.fmt = fk; document.querySelectorAll('[data-seg="fmt"] button').forEach(b => b.setAttribute("aria-pressed", JSON.parse(b.dataset.v) === fk)); draw(); exportPanel(); }
+});
+
+/* ---------- boot + creators-only gate ---------- */
+Promise.all([ACCT.ready, load(), fetch("data/tables.json").then(r => r.json())]).then(([s, ps, tb]) => {
+  const fix = t => { if (!/[ÃÂ]/.test(t || "")) return t; try { return decodeURIComponent(escape(t)); } catch (e) { return t; } };
+  PL = ps.filter(p => p.min > 0).map(p => Object.assign(p, { full: fix(p.full), name: fix(p.name), team: fix(p.team) })); TB = tb; PL.forEach(p => PBY.set(p.id, p));
+  const seen = new Map(); PL.forEach(p => { if (!seen.has(p.teamId)) seen.set(p.teamId, { id: p.teamId, name: p.team, lg: p.lg }); });
+  CLUBS = [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
+  if (!TPL[S.tpl]) S.tpl = "leaders"; if (!FMT[S.fmt]) S.fmt = "post";
+  if (!s.user || !s.profile?.is_creator) {
+    app.innerHTML = `<div class="panel lock"><h2>Creators only</h2><p style="color:#b9aed6;max-width:46ch;margin:0">The studio turns Overplay's licensed stats into graphics for your own channels: stat leaders, head to heads, percentile profiles, player cards, tables, scatter plots and more. ${s.user ? "Become a creator on your profile to unlock it." : "Create a free account, then become a creator."}</p><a class="gbtn" href="account.html">${s.user ? "Become a creator" : "Create account"}</a></div>`; return;
+  }
+  user = s.profile.username || "creator"; ui();
+});
+
+</script>
+</body>
+</html>

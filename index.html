@@ -11,12 +11,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797623175">
+<link rel="stylesheet" href="site.css?v=1797624552">
 <style>
 .hero{position:relative;overflow:hidden;display:flex;align-items:flex-start;height:calc(100svh - 68px);min-height:560px;max-height:1000px;padding-top:clamp(24px,6vh,72px);padding-bottom:0;background:var(--night);color:var(--w)}
 .earth{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;pointer-events:none}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#07051ab3 0%,#07051a59 38%,transparent 62%);pointer-events:none}
 .hero .wrap{position:relative;z-index:2;width:100%}
+.net{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.live{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:#cfc4ec;font-weight:600;font-size:15px}
+.live b{color:var(--w);font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;margin-right:4px}
+.live span{display:inline-flex;align-items:baseline;background:#07051a80;backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;border:1px solid #c3b2ff22}
 .lock{width:min(100%,1000px,108vh)}
 .big{width:100%;height:auto}
 .fb{font-weight:900;text-transform:uppercase;color:var(--lav);font-size:clamp(20px,4.4vw,58px);letter-spacing:.5em;line-height:1;text-align:right;margin:.35em -.5em 0 0;text-shadow:0 2px 20px #07051acc}
@@ -25,7 +29,9 @@
 /* what we do */
 .do .head{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:end}
 .do .head p{max-width:46ch}
-.pillars{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.pillars{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:960px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pillars{grid-template-columns:1fr}}
 .pillar{display:flex;flex-direction:column;gap:10px;background:var(--pd);color:var(--w);border-radius:18px;padding:26px 24px;text-decoration:none;min-height:240px;position:relative;overflow:hidden;transition:transform .15s}
 .pillar:hover{transform:translateY(-3px)}
 .pillar .n{font-family:Anton,Impact,sans-serif;font-size:56px;line-height:1;color:var(--lav)}
@@ -91,7 +97,7 @@
   <div class="wrap">
     <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
     <div class="links">
-      <a href="index.html#what" aria-current="page">What we do</a>
+      <a href="matches.html">Matches</a>
       <a href="tables.html">Tables</a>
       <a href="rating.html">Rating</a>
       <a href="games.html">Games</a>
@@ -106,6 +112,7 @@
 
 <header class="hero band" id="top">
   <img class="earth" src="earth.webp" alt="" width="1774" height="887">
+  <canvas class="net" id="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1 class="sr">Overplay Football</h1>
     <div class="lock">
@@ -113,8 +120,10 @@
       <p class="fb">Football</p>
     </div>
     <div class="chips">
-      <a class="hb hb1" href="#what">What we do <span aria-hidden="true">→</span></a>
-      <a class="hb hb2" href="#collaborate">Work with us <span aria-hidden="true">→</span></a>
+      <a class="hb hb1" href="games.html">Play the games <span aria-hidden="true">→</span></a>
+      <a class="hb hb2" href="account.html">Join the community <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="live" id="live"><span><b id="lv1">2,157</b> players rated</span><span><b>8</b> leagues every day</span><span><b>7</b> games</span><span><b id="lv2">20</b> data stories</span>
     </div>
   </div>
 </header>
@@ -123,11 +132,14 @@
   <div class="wrap">
     <div class="head">
       <h2>What we do</h2>
-      <p class="lead muted">We post about world football in English: results, tables, player ratings and refereeing. We don't support any club.</p>
+      <p class="lead muted">Football data, games and a community, in English. We follow eight leagues every day and don't support any club.</p>
     </div>
     <div class="pillars">
-      <a class="pillar" href="tables.html"><span class="n">11</span><h3>Results and tables</h3><p>The top five leagues, Portugal, the Netherlands, LaLiga 2 and the three European cups.</p><span class="go">League tables →</span></a>
+      <a class="pillar" href="tables.html"><span class="n">11</span><h3>Results and tables</h3><p>The top five leagues, Portugal, the Netherlands, LaLiga 2 and the three European cups, updated every morning.</p><span class="go">League tables →</span></a>
       <a class="pillar alt" href="rating.html"><span class="n">6.0</span><h3>Overplay Rating</h3><p>We rate every player from 0 to 10 after each match. An average game is a 6. About 3 in 100 get an 8.</p><span class="go">Player ratings →</span></a>
+      <a class="pillar" href="games.html"><span class="n">7</span><h3>Games</h3><p>Live a whole career, bid against friends in the Budget XI auction, solve Who Am I? and the Football Grid.</p><span class="go">Play now →</span></a>
+      <a class="pillar" href="blog.html"><span class="n">20+</span><h3>Blog and community</h3><p>Data stories from us every morning, plus posts, polls and scouting reports from creators.</p><span class="go">Read the blog →</span></a>
+      <a class="pillar" href="studio.html"><span class="n">10</span><h3>Creator studio</h3><p>Creators turn our stats into graphics for their own channels. The best work gets featured on Overplay.</p><span class="go">For creators →</span></a>
       <a class="pillar" href="engine.html"><span class="n">17</span><h3>Refereeing</h3><p>When there's a big call, we go through it with the Laws of the Game and give our view.</p><span class="go">Overplay Engine →</span></a>
     </div>
   </div>
@@ -215,6 +227,52 @@ if (ch.length && $("reach")) $("reach").innerHTML = "Or send us a DM on " + ch.j
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-<script src="acct.js?v=1797623175"></script>
+<script>
+(() => {
+  const cv = document.getElementById("net"); if (!cv) return;
+  const c = cv.getContext("2d"), hero = cv.parentElement, img = hero.querySelector(".earth");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // points of light on the earth photo (fractions of the image), Europe, Africa and the Americas
+  const SPOTS = [[.47,.68],[.44,.62],[.40,.66],[.36,.73],[.31,.80],[.27,.86],[.52,.58],[.56,.55],[.60,.52],[.66,.55],[.70,.58],[.74,.52],[.78,.56],[.81,.62],[.84,.52],[.88,.58],[.92,.66],[.76,.68],[.71,.74],[.82,.74],[.69,.83],[.86,.85],[.95,.80],[.63,.70],[.58,.78],[.50,.85],[.42,.80],[.22,.92],[.90,.46],[.97,.55]];
+  let W, H, nodes = [], links = [], mouse = null, t0 = performance.now();
+  function map() {
+    const r = hero.getBoundingClientRect(); W = cv.width = r.width * devicePixelRatio; H = cv.height = r.height * devicePixelRatio;
+    const iw = 1774, ih = 887, s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s, ox = (W - dw) * .6, oy = (H - dh) * .55;
+    nodes = SPOTS.map(([x, y], i) => ({ x: ox + x * dw, y: oy + y * dh, p: Math.random() * 6.3, i }));
+  }
+  function link(a, b) { if (a === b) return; links.push({ a, b, t: 0, life: 1, speed: .004 + Math.random() * .004, lift: .18 + Math.random() * .22 }); }
+  function spawn() { const a = nodes[Math.floor(Math.random() * nodes.length)], b = nodes[Math.floor(Math.random() * nodes.length)]; if (Math.hypot(a.x - b.x, a.y - b.y) > W * .08) link(a, b); }
+  function curve(a, b, k) { const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, d = Math.hypot(b.x - a.x, b.y - a.y); return [mx, my - d * k]; }
+  function pt(a, b, cx, cy, t) { const u = 1 - t; return [u * u * a.x + 2 * u * t * cx + t * t * b.x, u * u * a.y + 2 * u * t * cy + t * t * b.y]; }
+  function frame(now) {
+    c.clearRect(0, 0, W, H);
+    const dpr = devicePixelRatio;
+    for (const L of links) {
+      L.t = Math.min(1, L.t + L.speed); if (L.t >= 1) L.life -= .012;
+      const [cx, cy] = curve(L.a, L.b, L.lift);
+      c.beginPath(); c.moveTo(L.a.x, L.a.y);
+      const steps = 40, end = Math.floor(steps * L.t);
+      for (let s = 1; s <= end; s++) { const [x, y] = pt(L.a, L.b, cx, cy, s / steps); c.lineTo(x, y); }
+      c.shadowColor = "rgba(195,178,255,.9)"; c.shadowBlur = 10 * dpr; c.strokeStyle = `rgba(214,201,255,${.85 * L.life})`; c.lineWidth = 2 * dpr; c.stroke(); c.shadowBlur = 0;
+      if (L.t < 1) { const [hx, hy] = pt(L.a, L.b, cx, cy, L.t); const g = c.createRadialGradient(hx, hy, 0, hx, hy, 16 * dpr); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(195,178,255,0)"); c.fillStyle = g; c.beginPath(); c.arc(hx, hy, 16 * dpr, 0, 7); c.fill(); }
+    }
+    links = links.filter(L => L.life > 0);
+    for (const n of nodes) { const a = .45 + .35 * Math.sin(now / 700 + n.p); c.fillStyle = `rgba(232,224,255,${a})`; c.beginPath(); c.arc(n.x, n.y, 2.2 * dpr, 0, 7); c.fill(); c.strokeStyle = `rgba(195,178,255,${a * .5})`; c.beginPath(); c.arc(n.x, n.y, (5 + 3 * Math.sin(now / 700 + n.p)) * dpr, 0, 7); c.stroke(); }
+    if (mouse) { c.fillStyle = "rgba(255,255,255,.9)"; c.beginPath(); c.arc(mouse.x, mouse.y, 3 * dpr, 0, 7); c.fill(); }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  map(); addEventListener("resize", map);
+  hero.addEventListener("pointermove", e => {
+    const r = hero.getBoundingClientRect(); const m = { x: (e.clientX - r.left) * devicePixelRatio, y: (e.clientY - r.top) * devicePixelRatio };
+    if (!mouse || Math.hypot(m.x - mouse.x, m.y - mouse.y) > 60 * devicePixelRatio) { mouse = m; const near = nodes.slice().sort((a, b) => Math.hypot(a.x - m.x, a.y - m.y) - Math.hypot(b.x - m.x, b.y - m.y)).slice(0, 2); near.forEach(n => link({ x: m.x, y: m.y }, n)); }
+  });
+  hero.addEventListener("pointerleave", () => mouse = null);
+  for (let i = 0; i < 6; i++) spawn();
+  if (!reduce) { setInterval(() => { if (links.length < 22) spawn(); }, 350); requestAnimationFrame(frame); } else frame(0);
+  fetch("data/blog.json").then(r => r.json()).then(d => { const e = document.getElementById("lv2"); if (e) e.textContent = d.articles.length; }).catch(() => {});
+  fetch("data/games.json").then(r => r.json()).then(d => { const e = document.getElementById("lv1"); if (e) e.textContent = d.players.length.toLocaleString("en"); }).catch(() => {});
+})();
+</script>
+<script src="acct.js?v=1797624552"></script>
 </body>
 </html>

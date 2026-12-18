@@ -10,9 +10,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797623175">
-<link rel="stylesheet" href="games.css?v=1797623175">
+<link rel="stylesheet" href="site.css?v=1797624552">
+<link rel="stylesheet" href="games.css?v=1797624552">
 <style>
+.linkerr{background:#fff6dd;color:#4a3600;border-radius:14px;padding:18px 20px;margin:0 0 18px}.linkerr p{margin:6px 0}.linkerr .lr{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.linkerr input{flex:1;min-width:200px;padding:11px 12px;border:1px solid #e2cf8f;border-radius:10px;font:inherit}.linkerr button{background:#1d0f38;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}
 .acwrap{display:grid;grid-template-columns:1fr 1fr;min-height:640px;border-radius:24px;overflow:hidden;border:1px solid #2c1d57;margin-top:10px}
 @media(max-width:900px){.acwrap{grid-template-columns:1fr}}
 .acside{position:relative;padding:clamp(28px,4vw,52px);background:radial-gradient(120% 90% at 0% 0%,#5b3fa0,#2f1857 45%,#160b33);overflow:hidden}
@@ -63,7 +64,7 @@
   <div class="wrap">
     <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
     <div class="links">
-      <a href="index.html#what">What we do</a>
+      <a href="matches.html">Matches</a>
       <a href="tables.html">Tables</a>
       <a href="rating.html">Rating</a>
       <a href="games.html">Games</a>
@@ -83,14 +84,31 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797623175"></script>
-<script src="acct.js?v=1797623175"></script>
+<script src="games.js?v=1797624552"></script>
+<script src="acct.js?v=1797624552"></script>
 <script>
 
 const { esc, toast } = OP;
 const $ = id => document.getElementById(id), app = $("app");
 const GAMES = [["career", "Overplay Career", "Best career score"], ["higher-lower", "Higher or Lower", "Best streak"], ["whoami", "Who Am I?", "Best (6 = first guess)"], ["grid", "Football Grid", "Best grid"], ["blind", "Blind Rankings", "Best score"], ["budget", "Budget XI", null]];
-ACCT.ready.then(s => s.user ? profile(s) : authForm(s));
+const LINKERR = new URLSearchParams(location.hash.slice(1)).get("error_code");
+if (LINKERR) history.replaceState(null, "", location.pathname);
+ACCT.ready.then(s => {
+  if (s.user) return profile(s);
+  authForm(s);
+  if (!LINKERR) return;
+  const box = document.createElement("div");
+  box.className = "linkerr";
+  box.innerHTML = `<b>That link has expired or was already used.</b><p>Email links work once and for one hour. Type your email to get a new one.</p><div class="lr"><input id="rsEm" type="email" placeholder="you@example.com" autocomplete="email"><button id="rsBtn" type="button">Send new link</button></div><p id="rsMsg"></p>`;
+  const host = document.querySelector("#app") || document.querySelector("main .wrap") || document.body;
+  host.prepend(box);
+  document.getElementById("rsBtn").onclick = async () => {
+    const em = document.getElementById("rsEm").value.trim(), m = document.getElementById("rsMsg");
+    if (!/^\S+@\S+\.\S+$/.test(em)) { m.textContent = "Type the email you signed up with."; return; }
+    const { error } = await s.sb.auth.resend({ type: "signup", email: em, options: { emailRedirectTo: location.origin + "/account.html" } });
+    m.textContent = error ? error.message : "Sent. Check your inbox (and spam) and open the newest email.";
+  };
+});
 function authForm(s, tab = "up") {
   const off = !s.sb;
   app.innerHTML = `<div class="acwrap">
@@ -130,16 +148,18 @@ async function profile(s) {
   if (s.tables) { const { data } = await s.sb.from("scores").select("*").eq("user_id", u.id); (data || []).forEach(r => rows[r.game] = r); }
   const rec = g => { const a = rows[g] || {}, b = ACCT.local(g); return { best: Math.max(+a.best || 0, b.best || 0), wins_bot: Math.max(a.wins_bot || 0, b.wins_bot || 0), wins_players: Math.max(a.wins_players || 0, b.wins_players || 0), plays: Math.max(a.plays || 0, b.plays || 0) }; };
   const link = (window.OP_MP || {}).creatorLink;
+  let FL = 0; if (s.tables) { const r = await s.sb.rpc("founding_left"); FL = r.error ? 0 : r.data; }
   app.innerHTML = `<div class="ghead"><div><h1 class="gtitle">Your <em>profile</em></h1></div></div>
   <div class="prof"><aside class="panel pcol"><div class="ava">${esc((p.username || "?")[0].toUpperCase())}</div><h2>@${esc(p.username || "player")}</h2>
-    <div>${p.is_creator ? '<span class="badge cr">Creator</span>' : '<span class="badge">Member</span>'} ${p.is_moderator ? '<span class="badge">Moderator</span>' : ""}</div>
+    <div>${p.founding ? '<span class="badge cr">Founding Creator</span>' : p.is_creator ? '<span class="badge cr">Creator</span>' : '<span class="badge">Member</span>'} ${p.is_moderator ? '<span class="badge">Moderator</span>' : ""}</div>
     <p style="color:#9d90c6;margin:0">Member since ${new Date(p.created_at || u.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</p>
-    <a class="gbtn ghost" href="blog.html">Go to the blog</a><button class="gbtn ghost" id="out">Sign out</button></aside>
+    ${p.is_creator ? `<a class="gbtn" href="studio.html">Creator studio</a><a class="gbtn ghost" href="profile.html?u=${encodeURIComponent(p.username || "")}">Public profile</a>` : ""}<a class="gbtn ghost" href="blog.html">Go to the blog</a><button class="gbtn ghost" id="out">Sign out</button></aside>
   <section><div class="recs">${GAMES.map(([g, n, lbl]) => { const r = rec(g); return `<div class="rec"><b>${n}</b><dl>${lbl ? `<dt>${lbl}</dt><dd>${r.best || "–"}</dd>` : ""}${g === "budget" ? `<dt>Wins vs bot</dt><dd>${r.wins_bot}</dd><dt>Wins vs players</dt><dd>${r.wins_players}</dd>` : g === "whoami" ? `<dt>Players found</dt><dd>${r.wins_bot}</dd>` : ""}<dt>Games played</dt><dd>${r.plays}</dd></dl></div>`; }).join("")}</div>
-    ${p.is_creator ? `<div class="creator"><div><h3>You're a creator</h3><ul><li>Publish posts, articles, polls, rankings and scouting reports on the blog.</li><li>Follow the community guidelines: facts need a source, rumours stay rumours.</li></ul></div><a class="gbtn" href="blog.html#write">Write a post</a></div>`
-      : `<div class="creator"><div><h3>Become a creator</h3><ul><li>Publish posts, articles, tactical analysis, polls, rankings and scouting reports</li><li>Creator badge on your profile and posts</li><li>One-time payment, no subscription</li></ul></div><div style="text-align:center"><div class="price">€4.99</div>${link ? `<a class="gbtn" href="${esc(link)}?client_reference_id=${u.id}&prefilled_email=${encodeURIComponent(u.email || "")}">Become a creator</a><p style="color:#9d90c6;font-size:13px">Your badge is switched on after payment.</p>` : `<button class="gbtn" disabled>Opening soon</button>`}</div></div>`}
+    ${p.is_creator ? `<div class="creator"><div><h3>You're a creator</h3><ul><li>Publish posts, articles, polls, rankings and scouting reports on the blog.</li><li>Make graphics in the creator studio and tag @overplay: the best work is featured on our channels every week.</li><li>Follow the community guidelines: facts need a source, rumours stay rumours.</li></ul></div><div style="display:grid;gap:8px"><a class="gbtn" href="blog.html#write">Write a post</a><a class="gbtn ghost" href="studio.html">Open studio</a></div></div>`
+      : `<div class="creator"><div><h3>Become a creator</h3><ul><li><b>Get featured</b>: every week we post the best creator work on Overplay's Instagram and TikTok, credited to you</li><li><b>Creator studio</b>: make graphics from Overplay's licensed stats for your own channels</li><li><b>Your public profile</b> with followers, views and likes, a portfolio you can share</li><li><b>Article of the month</b> wins a prize</li><li><b>Revenue share</b> from sponsorship once sponsors fund the blog (planned)</li><li>Publish posts, articles, tactics, polls, rankings and scouting reports</li></ul></div><div style="text-align:center">${FL > 0 ? `<div class="price" style="font-size:40px">FREE</div><p style="margin:0 0 10px;color:#e8b931;font-weight:800">${FL} of 100 Founding Creator places left</p><button class="gbtn" id="claim">Claim my place</button><p style="color:#9d90c6;font-size:13px">Permanent Founding Creator badge.</p>` : `<div class="price">€4.99</div>${link ? `<a class="gbtn" href="${esc(link)}?client_reference_id=${u.id}&prefilled_email=${encodeURIComponent(u.email || "")}">Become a creator</a><p style="color:#9d90c6;font-size:13px">Your badge is switched on after payment.</p>` : `<button class="gbtn" disabled>Opening soon</button>`}`}</div></div>`}
   </section></div>`;
   $("out").onclick = async () => { await s.sb.auth.signOut(); location.href = "account.html"; };
+  if ($("claim")) $("claim").onclick = async () => { const r = await s.sb.rpc("claim_founding"); if (r.error) return toast(r.error.message); toast("Welcome, Founding Creator!"); setTimeout(() => location.reload(), 900); };
 }
 
 </script>

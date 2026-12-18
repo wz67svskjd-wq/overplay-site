@@ -23,7 +23,7 @@ nav{position:sticky;top:0;z-index:10;background:#05030f;color:var(--w);padding:0
 nav .wrap{display:flex;align-items:center;gap:24px;min-height:78px}
 nav .home img{height:26px;width:auto}
 nav .links{display:flex;align-items:center;gap:26px;margin-left:auto}
-nav .links a{position:relative;text-decoration:none;font-weight:500;font-size:16px;letter-spacing:.01em;color:#e9e4f7;padding:8px 0;display:inline-flex;align-items:center;min-height:44px;transition:color .15s}
+nav .links a{white-space:nowrap;position:relative;text-decoration:none;font-weight:500;font-size:16px;letter-spacing:.01em;color:#e9e4f7;padding:8px 0;display:inline-flex;align-items:center;min-height:44px;transition:color .15s}
 nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--w);transform:scaleX(0);transform-origin:left;transition:transform .2s}
 nav .links a:hover{color:#fff}
 nav .links a:hover::after,nav .links a[aria-current=page]::after{transform:scaleX(1)}
@@ -37,7 +37,7 @@ nav .links a.acct.on{border-color:var(--lav);color:var(--lav)}
 nav .links a.opf{padding:0;margin-left:4px}
 nav .links a.opf::after{display:none}
 nav .links a.opf img{height:26px;width:auto}
-@media(max-width:1100px){nav .links{gap:18px}nav .links a{font-size:15px}}
+@media(max-width:1200px){nav .links{gap:16px}nav .links a{font-size:15px}}
 @media(max-width:900px){nav .wrap{flex-wrap:wrap;gap:6px;min-height:0;padding:12px 0 4px}nav .links{width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}nav .links::-webkit-scrollbar{display:none}nav .links a{flex:none}}
 
 /* buttons */
