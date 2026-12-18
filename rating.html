@@ -9,37 +9,50 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:28px}
-.steps div{background:var(--card);border-radius:16px;padding:20px;box-shadow:inset 0 0 0 1.5px var(--rule)}
-.steps b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;display:block;line-height:1.05;margin-bottom:6px}
-.steps p{color:var(--mute);font-size:15px}
-.plain{max-width:640px;margin:20px 0 0;color:#ddd5f2;font-size:clamp(16px,1.5vw,18px);line-height:1.55;font-weight:500}
-.pts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:6px;color:#ddd5f2;font-size:clamp(16px,1.5vw,18px);font-weight:600}
-.pts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lav);margin-right:12px;vertical-align:middle}
-.nums{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.nums div{background:#ffffff12;border-radius:14px;padding:12px 18px;min-width:120px}
-.nums b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1}
-.nums span{font-size:13px;color:#cfc4ec;font-weight:600}
-.bars{display:grid;gap:12px;margin-top:28px;max-width:900px}
-.bar{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:14px;align-items:center}
-.bar .lab{font-family:Anton,Impact,sans-serif;font-size:26px}
-.bar .track{height:26px;background:#ffffff14;border-radius:6px;overflow:hidden}
-.bar .fill{height:100%;border-radius:6px}
-.bar .pct{font-weight:800;text-align:right}
-.scale .note{margin-top:20px;color:#cfc4ec;max-width:70ch}
-.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:24px}
-.tops div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:inset 0 0 0 1.5px var(--rule)}
-.tops .grade{grid-row:span 2;font-size:20px;min-width:58px;padding:8px}
-.tops b{font-size:16px}
-.tops span{color:var(--mute);font-size:13px}
-.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}
-.ctrl .search{flex:1 1 220px}
-.pos{display:flex;gap:6px;flex-wrap:wrap}
-#count{color:var(--mute);font-size:14px;margin-top:14px}
-#more{margin-top:18px}
-td .meta{display:block;color:var(--mute);font-weight:500;font-size:13px}
-.show-s{display:none}
-@media(max-width:640px){.hide-s{display:none}.show-s{display:inline}}
+.top{padding:clamp(28px,4vw,48px) max(5vw,16px) 0}
+.top .wrap{border-bottom:1px solid var(--rule)}
+.top h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(36px,5vw,56px);line-height:1;margin:0}
+.top p{max-width:680px;color:var(--mute);margin:12px 0 0}
+.scale{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 4px;font-size:14px;color:var(--mute)}
+.scale span{display:inline-flex;align-items:center;gap:8px}
+.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin-top:14px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:none;border:0;padding:12px 0 11px;font:600 15px Inter,sans-serif;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.sheet{padding:24px max(5vw,16px) clamp(40px,6vw,80px)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
+@media(max-width:980px){.cols{grid-template-columns:1fr}}
+.sheet h2{font:800 20px Inter,sans-serif;text-transform:none;margin:0 0 12px;letter-spacing:-.01em}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.bar input{flex:1 1 200px;font:15px Inter,sans-serif;padding:10px 14px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:3px}
+.seg button{background:none;border:0;font:600 13px Inter,sans-serif;color:var(--mute);padding:7px 12px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+table.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
+.st th{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:right;padding:12px 10px;border-bottom:1px solid var(--rule)}
+.st td{text-align:right;padding:0 10px;height:50px;border-bottom:1px solid var(--rule);color:var(--mute)}
+.st tr:last-child td{border-bottom:0}
+.st .l{text-align:left}
+.st td.n{width:44px;color:var(--ink);font-weight:600;padding-left:14px}
+.who{display:flex;align-items:center;gap:12px}
+.who img{width:22px;height:22px;object-fit:contain;flex:none}
+.who b{display:block;color:var(--ink);font-weight:600;line-height:1.25}
+.who small{display:block;font-size:13px;color:var(--mute);line-height:1.25}
+.st tbody tr:hover td{background:color-mix(in srgb,var(--lav) 12%,transparent)}
+.r{display:inline-block;min-width:44px;text-align:center;padding:4px 0;border-radius:6px;font-weight:800;font-size:15px}
+.r.t{background:var(--p);color:#fff}.r.g{background:#2fbf7124;color:light-dark(#1a7f4b,#5fd69a)}.r.m{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--ink)}.r.lo{background:#ff5c6c1f;color:light-dark(#b3303e,#ff8f9a)}
+#count{color:var(--mute);font-size:13px;margin:10px 0 0}
+#more{margin-top:14px;background:none;border:1px solid var(--rule);border-radius:10px;padding:10px 16px;font:600 14px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.best{background:var(--card);border-radius:12px;overflow:hidden}
+.best li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--rule)}
+.best li:last-child{border-bottom:0}
+.best .r{grid-row:span 2}
+.best b{font-weight:600;font-size:15px}
+.best small{color:var(--mute);font-size:13px;line-height:1.35}
+.best ol{list-style:none;margin:0;padding:0}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:640px){.hide-s{display:none}.st td,.st th{padding-inline:7px}}
 </style>
 </head>
 <body>
@@ -56,55 +69,45 @@ td .meta{display:block;color:var(--mute);font-weight:500;font-size:13px}
   </div>
 </nav>
 
-<header class="phead band">
+<header class="top">
   <div class="wrap">
-    <p class="kick">Player ratings</p>
-    <h1>Overplay <em>Rating</em></h1>
-    <p class="plain">We rate every player in every match from 0 to 10, using the full match stats. Goals, assists, saves and tackles add to the grade. Cards, own goals and goals conceded take away from it. A normal game is around 6.</p>
-    <div class="nums" id="bars"></div>
+    <h1>Overplay Rating</h1>
+    <p>We rate every player in every match from 0 to 10, using the full match stats. Goals, assists, saves and tackles add to the grade. Cards, own goals and goals conceded take away from it.</p>
+    <div class="scale" id="scale"></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Competition"></div>
   </div>
 </header>
-
-<section class="band">
-  <div class="wrap">
-    <h2>Best performances</h2>
-    <p class="lead muted">The highest single-match ratings of the season, all competitions.</p>
-    <div class="tops" id="tops"><p class="muted">Loading…</p></div>
-  </div>
-</section>
-
-<section class="band" id="bank" style="padding-top:0">
-  <div class="wrap">
-    <h2>Player bank</h2>
-    <p class="lead muted">Season ratings for every qualified player. Search by name or team, or filter by league and position. Grades compare players within the same competition: a league's best player is measured against that league, not against every league. The European cups have fewer games so far.</p>
-    <div class="ctrl">
-      <label class="sr" for="q">Search players or teams</label>
-      <input class="search" id="q" type="search" placeholder="Search a player or team">
-      <label class="sr" for="lg">League</label>
-      <select class="sel" id="lg"><option value="">All domestic leagues (each on its own scale)</option></select>
-      <div class="pos" id="pos" role="group" aria-label="Position">
-        <button class="pill" type="button" data-p="" aria-pressed="true">All</button>
-        <button class="pill" type="button" data-p="G" aria-pressed="false">GK</button>
-        <button class="pill" type="button" data-p="D" aria-pressed="false">DEF</button>
-        <button class="pill" type="button" data-p="M" aria-pressed="false">MID</button>
-        <button class="pill" type="button" data-p="F" aria-pressed="false">FWD</button>
+<main class="sheet" id="bank">
+  <div class="wrap cols">
+    <div>
+      <h2 id="title">Season ratings</h2>
+      <div class="bar">
+        <label class="sr" for="q">Search players or clubs</label>
+        <input id="q" type="search" placeholder="Search a player or club">
+        <div class="seg" id="pos" role="group" aria-label="Position">
+          <button type="button" data-p="" aria-pressed="true">All</button><button type="button" data-p="G" aria-pressed="false">GK</button><button type="button" data-p="D" aria-pressed="false">DEF</button><button type="button" data-p="M" aria-pressed="false">MID</button><button type="button" data-p="F" aria-pressed="false">FWD</button>
+        </div>
       </div>
+      <div class="scroll">
+        <table class="st">
+          <thead><tr><th class="l">#</th><th class="l">Player</th><th>Pos</th><th class="hide-s">Apps</th><th class="hide-s">Mins</th><th>Rating</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="6" class="l">Loading…</td></tr></tbody>
+        </table>
+      </div>
+      <p id="count" aria-live="polite"></p>
+      <button id="more" type="button" hidden>Show more</button>
+      <p class="note">Players need 40% of their team's minutes to appear. Each competition is rated on its own scale.</p>
     </div>
-    <p id="count" aria-live="polite"></p>
-    <div class="scroll">
-      <table class="data">
-        <thead><tr><th>#</th><th class="l">Player</th><th class="l hide-s">League</th><th>Pos</th><th class="hide-s">Apps</th><th class="hide-s">Mins</th><th>Rating</th></tr></thead>
-        <tbody id="rows"><tr><td colspan="7" class="l muted">Loading…</td></tr></tbody>
-      </table>
-    </div>
-    <button class="pill" id="more" type="button" hidden>Show more</button>
+    <aside>
+      <h2>Best single games</h2>
+      <div class="best"><ol id="tops"></ol></div>
+    </aside>
   </div>
-</section>
-
+</main>
 <footer class="band">
   <div class="wrap">
     <img src="overplay-wordmark.png" alt="Overplay">
-    <p id="updated">overplay.info · © 2026 Overplay</p>
+    <p>overplay.info · © 2026 Overplay</p>
     <p class="legal">The Overplay Rating is Overplay's own model and opinion, built from licensed match data supplied by a third-party data provider. It is not an official rating of any league or club. Overplay is independent and not affiliated with any club, league, federation or data provider.</p>
   </div>
 </footer>
@@ -113,35 +116,38 @@ td .meta{display:block;color:var(--mute);font-weight:500;font-size:13px}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const cls = r => r >= 8 ? "g-top" : r >= 7 ? "g-good" : r >= 6 ? "g-mid" : "g-low";
-const badge = r => `<span class="grade ${cls(r)}">${Number(r).toFixed(1)}</span>`;
+const rc = r => r >= 8 ? "t" : r >= 7 ? "g" : r >= 6 ? "m" : "lo";
+const R = r => `<span class="r ${rc(r)}">${Number(r).toFixed(1)}</span>`;
+const logo = id => id ? `<img src="https://media.api-sports.io/football/teams/${Number(id)}.png" alt="" loading="lazy" width="22" height="22">` : "";
 const POS = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
-let data = null, filt = { q: "", lg: "eng.1", p: "" }, shown = 100;
+let data = null, filt = { q: "", lg: "eng.1", p: "" }, shown = 50;
 
 function draw() {
   const q = filt.q.toLowerCase();
-  const list = data.players.filter(p => (filt.lg ? p[2] === filt.lg : !p[2].startsWith("uefa.")) && (!filt.p || p[3] === filt.p) && (!q || p[0].toLowerCase().includes(q) || p[1].toLowerCase().includes(q)));
-  $("count").textContent = `${list.length.toLocaleString("en")} players`;
-  $("rows").innerHTML = list.slice(0, shown).map((p, i) => `<tr><td>${i + 1}</td><td class="l team">${esc(p[0])}<span class="meta">${esc(p[1])}<span class="show-s"> · ${esc(data.comps[p[2]] || p[2])}</span></span></td><td class="l hide-s">${esc(data.comps[p[2]] || p[2])}</td><td>${POS[p[3]] || ""}</td><td class="hide-s">${p[4]}</td><td class="hide-s">${p[5].toLocaleString("en")}</td><td>${badge(p[6])}</td></tr>`).join("") || `<tr><td colspan="7" class="l muted">No players match.</td></tr>`;
+  $("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === filt.lg));
+  $("title").textContent = (data.comps[filt.lg] || "") + " season ratings";
+  const list = data.players.filter(p => p[2] === filt.lg && (!filt.p || p[3] === filt.p) && (!q || p[0].toLowerCase().includes(q) || p[1].toLowerCase().includes(q)));
+  $("count").textContent = `${Math.min(shown, list.length)} of ${list.length.toLocaleString("en")} players`;
+  $("rows").innerHTML = list.slice(0, shown).map((p, i) => `<tr><td class="l n">${i + 1}</td><td class="l"><span class="who">${logo(p[7])}<span><b>${esc(p[0])}</b><small>${esc(p[1])}</small></span></span></td><td>${POS[p[3]] || ""}</td><td class="hide-s">${p[4]}</td><td class="hide-s">${p[5].toLocaleString("en")}</td><td>${R(p[6])}</td></tr>`).join("") || `<tr><td colspan="6" class="l">No players match.</td></tr>`;
   $("more").hidden = list.length <= shown;
+  try { history.replaceState(null, "", "#" + filt.lg.replace(/\./g, "-")); } catch (e) {}
 }
 
 fetch("data/ratings.json").then(r => r.json()).then(d => {
   data = d;
-  $("lg").insertAdjacentHTML("beforeend", Object.entries(d.comps).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join(""));
+  $("tabs").innerHTML = Object.entries(d.comps).map(([k, v]) => `<button type="button" data-c="${esc(k)}" aria-pressed="false">${esc(v)}</button>`).join("");
   const D = d.dist, f = x => x.toFixed(x < 1 ? 2 : 1) + "%";
-  $("bars").innerHTML = [["6.0", "average"], ["7+", f(D.p7) + " of games"], ["8+", f(D.p8) + " of games"], ["9+", f(D.p9) + " of games"]]
-    .map(([n, t], i) => `<div><b style="color:${["#fff", "#5fd69a", "#c3b2ff", "#fff"][i]}">${n}</b><span>${t}</span></div>`).join("");
-  $("tops").innerHTML = d.top.map(t => `<div>${badge(t[0])}<b>${esc(t[1])}</b><span>${esc(t[2])} vs ${esc(t[3])} · ${esc(d.comps[t[5]] || t[5])} · ${esc(t[4])}${t[6] ? " · " + esc(t[6]) : ""}</span></div>`).join("");
-  $("updated").textContent = `Ratings updated ${d.updated} · model v${d.version} · © 2026 Overplay`;
-  $("lg").value = filt.lg;
+  $("scale").innerHTML = `<span>${R(6)} average game</span><span>${R(7)} or more in ${f(D.p7)} of games</span><span>${R(8)} or more in ${f(D.p8)}</span><span>${R(9)} or more in ${f(D.p9)}</span>`;
+  $("tops").innerHTML = d.top.map(t => `<li>${R(t[0])}<b>${esc(t[1])}</b><small>${esc(t[2])} vs ${esc(t[3])} · ${esc(d.comps[t[5]] || t[5])}</small></li>`).join("");
+  const want = (location.hash || "").slice(1).replace(/-/g, ".");
+  if (d.comps[want]) filt.lg = want;
   draw();
-}).catch(() => { $("rows").innerHTML = `<tr><td colspan="7" class="l muted">Ratings could not load. Try again later.</td></tr>`; $("tops").innerHTML = ""; });
+}).catch(() => { $("rows").innerHTML = `<tr><td colspan="6" class="l">Ratings could not load. Try again later.</td></tr>`; });
 
-$("q").addEventListener("input", e => { filt.q = e.target.value.trim(); shown = 100; draw(); });
-$("lg").addEventListener("change", e => { filt.lg = e.target.value; shown = 100; draw(); });
-$("pos").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filt.p = b.dataset.p; shown = 100; $("pos").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
-$("more").addEventListener("click", () => { shown += 200; draw(); });
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filt.lg = b.dataset.c; shown = 50; draw(); });
+$("q").addEventListener("input", e => { filt.q = e.target.value.trim(); shown = 50; draw(); });
+$("pos").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filt.p = b.dataset.p; shown = 50; $("pos").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+$("more").addEventListener("click", () => { shown += 100; draw(); });
 }
 </script>
 </body>
