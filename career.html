@@ -79,6 +79,33 @@
 .cc .clubs span{display:inline-flex;align-items:center;gap:8px;background:#fff9;border-radius:999px;padding:5px 12px 5px 6px;font-weight:700;font-size:14px}
 .cc .clubs img{width:24px;height:24px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.maker{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.maker{grid-template-columns:1fr}}
+.preview{background:var(--lav);border-radius:20px;padding:22px;display:grid;justify-items:center;gap:10px;position:sticky;top:90px}
+@media(max-width:860px){.preview{position:static}}
+.preview svg{width:220px;height:220px}
+.preview b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;color:var(--pd);line-height:1;text-align:center}
+.preview span{color:#3b2178;font-weight:700;display:flex;gap:8px;align-items:center}
+.opts{padding:20px;display:grid;gap:16px}
+.opt label,.opts>label{font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6;display:block;margin-bottom:8px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{min-width:44px;height:44px;border-radius:10px;border:2px solid #3a2766;background:#0c0620;color:var(--w);font:700 13px Inter,sans-serif;cursor:pointer;padding:0 12px}
+.sw button.c{width:44px;padding:0;border-radius:50%}
+.sw button[aria-pressed=true]{border-color:var(--lav);box-shadow:0 0 0 3px #c3b2ff55}
+.opts input,.opts select{width:100%;font:700 18px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #3a2766;background:#0c0620;color:var(--w);outline:none}
+.opts input:focus,.opts select:focus{border-color:var(--lav)}
+.av{width:78px;height:78px;border-radius:50%;background:var(--lav);overflow:hidden;flex:none;position:relative}
+.av svg{width:100%;height:100%}
+.hudl{display:flex;align-items:center;gap:12px}
+.ovr2{font-family:Anton,Impact,sans-serif;font-size:34px;line-height:1;color:var(--lav)}
+.ovr2 small{display:block;font:800 10px Inter,sans-serif;letter-spacing:.1em;color:#9d90c6}
+.cab{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;margin-top:16px}
+.cab div{background:#2f18571a;border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:12px;line-height:1.25}
+.cab svg{width:44px;height:44px;display:block;margin:0 auto 6px}
+.cab b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px}
+.tags i svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.endav{width:120px;height:120px;border-radius:50%;background:#fff6;float:right;margin:0 0 8px 12px;overflow:hidden}
+.endav svg{width:100%;height:100%}
 </style>
 </head>
 <body class="g">
@@ -108,173 +135,296 @@
 <script src="games.js"></script>
 <script>
 
-const { esc, crest, store, toast } = OP;
+const { esc, crest, flag, store, toast } = OP;
 const LG = { "eng.1": ["Premier League", 92], "esp.1": ["LaLiga", 90], "ger.1": ["Bundesliga", 87], "ita.1": ["Serie A", 87], "fra.1": ["Ligue 1", 83], "por.1": ["Liga Portugal", 74], "ned.1": ["Eredivisie", 73], "esp.2": ["LaLiga Hypermotion", 62] };
+const CUP = { "eng.1": "FA Cup", "esp.1": "Copa del Rey", "esp.2": "Copa del Rey", "ger.1": "DFB-Pokal", "ita.1": "Coppa Italia", "fra.1": "Coupe de France", "por.1": "Taça de Portugal", "ned.1": "KNVB Cup" };
 const POSN = { G: "Goalkeeper", D: "Defender", M: "Midfielder", F: "Forward" };
+const NATIONS = [["Spain", "es", 1], ["France", "fr", 1], ["England", "gb-eng", 1], ["Germany", "de", 1], ["Portugal", "pt", 1], ["Netherlands", "nl", 1], ["Italy", "it", 1], ["Belgium", "be", 1], ["Brazil", "br", 1], ["Argentina", "ar", 1],
+  ["Croatia", "hr", 2], ["Denmark", "dk", 2], ["Switzerland", "ch", 2], ["Morocco", "ma", 2], ["Uruguay", "uy", 2], ["Colombia", "co", 2], ["Japan", "jp", 2], ["USA", "us", 2], ["Senegal", "sn", 2], ["Norway", "no", 2], ["Sweden", "se", 2], ["Austria", "at", 2], ["Serbia", "rs", 2], ["Poland", "pl", 2], ["Türkiye", "tr", 2], ["Scotland", "gb-sct", 2], ["Nigeria", "ng", 2], ["Côte d'Ivoire", "ci", 2], ["Mexico", "mx", 2], ["Ghana", "gh", 3], ["Algeria", "dz", 3], ["Republic of Ireland", "ie", 3], ["Greece", "gr", 3], ["Ukraine", "ua", 3], ["Cameroon", "cm", 3], ["Canada", "ca", 3], ["Wales", "gb-wls", 3], ["Australia", "au", 3], ["Egypt", "eg", 3], ["Korea Republic", "kr", 3]];
+const EURO = ["es", "fr", "gb-eng", "de", "pt", "nl", "it", "be", "hr", "dk", "ch", "no", "se", "at", "rs", "pl", "tr", "gb-sct", "ie", "gr", "ua", "gb-wls"];
+const SAM = ["br", "ar", "uy", "co"], AFR = ["ma", "sn", "ng", "ci", "gh", "dz", "cm", "eg"], ASI = ["jp", "kr", "au"], NAM = ["us", "mx", "ca"];
+const contTourn = f => EURO.includes(f) ? "European Championship" : SAM.includes(f) ? "Copa América" : AFR.includes(f) ? "Africa Cup of Nations" : ASI.includes(f) ? "Asian Cup" : "Gold Cup";
 const R = (a, b) => a + Math.random() * (b - a), RI = (a, b) => Math.floor(R(a, b + 1)), C = (x, a, b) => Math.max(a, Math.min(b, x));
 const pick = a => a[Math.floor(Math.random() * a.length)];
-let CLUBS = [], S;
 const $ = id => document.getElementById(id), app = $("app");
+let CLUBS = [], S;
 
+/* ---------- face ---------- */
+const SKIN = ["#f6d7c3", "#eac096", "#d4a373", "#b07a4f", "#8a5a3b", "#5e3b26"];
+const HAIRC = ["#1b1310", "#4a2f1f", "#8a5a2b", "#d9b46a", "#b5482a", "#d9d4cc"];
+const HAIR = ["Short", "Buzz", "Curly", "Afro", "Long", "Mohawk", "Bun", "Bald"];
+const BEARD = ["None", "Stubble", "Full", "Goatee", "Moustache"];
+const EYES = ["Normal", "Narrow", "Wide"];
+function face(L, shirt = "#2f1857") {
+  const sk = SKIN[L.skin], hc = HAIRC[L.hc];
+  const dark = "#00000022";
+  let back = "", top = "", beard = "";
+  switch (HAIR[L.hair]) {
+    case "Short": top = `<path d="M30 50 Q30 18 60 17 Q90 18 90 50 Q86 34 74 30 Q60 36 44 30 Q33 36 30 50Z" fill="${hc}"/>`; break;
+    case "Buzz": top = `<path d="M30 50 Q30 19 60 18 Q90 19 90 50 Q88 32 60 29 Q32 32 30 50Z" fill="${hc}" opacity=".75"/>`; break;
+    case "Curly": top = [36, 46, 56, 66, 76, 84, 31, 89].map((x, i) => `<circle cx="${x}" cy="${i > 5 ? 40 : 24 + (i % 2) * 4}" r="${i > 5 ? 8 : 10}" fill="${hc}"/>`).join(""); break;
+    case "Afro": back = `<circle cx="60" cy="40" r="40" fill="${hc}"/>`; top = `<path d="M30 46 Q32 24 60 22 Q88 24 90 46 Q80 32 60 32 Q40 32 30 46Z" fill="${hc}"/>`; break;
+    case "Long": back = `<path d="M24 52 Q22 14 60 14 Q98 14 96 52 L98 96 L80 96 L82 54 L38 54 L40 96 L22 96Z" fill="${hc}"/>`; top = `<path d="M29 52 Q30 18 60 17 Q90 18 91 52 Q84 30 60 28 Q42 30 29 52Z" fill="${hc}"/>`; break;
+    case "Mohawk": top = `<path d="M52 36 Q52 8 60 6 Q68 8 68 36 Q60 32 52 36Z" fill="${hc}"/><path d="M31 48 Q31 26 60 22 Q89 26 89 48 Q86 36 60 33 Q34 36 31 48Z" fill="${hc}" opacity=".35"/>`; break;
+    case "Bun": top = `<circle cx="60" cy="12" r="11" fill="${hc}"/><path d="M30 50 Q30 18 60 17 Q90 18 90 50 Q84 30 60 28 Q36 30 30 50Z" fill="${hc}"/>`; break;
+  }
+  switch (BEARD[L.beard]) {
+    case "Stubble": beard = `<path d="M33 60 Q34 92 60 94 Q86 92 87 60 Q84 80 60 82 Q36 80 33 60Z" fill="${hc}" opacity=".35"/>`; break;
+    case "Full": beard = `<path d="M32 58 Q32 96 60 98 Q88 96 88 58 Q84 74 74 78 Q60 72 46 78 Q36 74 32 58Z" fill="${hc}"/>`; break;
+    case "Goatee": beard = `<path d="M50 80 Q60 76 70 80 Q68 94 60 95 Q52 94 50 80Z" fill="${hc}"/>`; break;
+    case "Moustache": beard = `<path d="M46 74 Q60 68 74 74 Q66 77 60 75 Q54 77 46 74Z" fill="${hc}"/>`; break;
+  }
+  const ey = [3.2, 1.8, 4.2][L.eyes];
+  return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${back}
+    <path d="M14 120 Q16 98 42 92 L78 92 Q104 98 106 120Z" fill="${shirt}"/><path d="M48 92 L60 104 L72 92" fill="none" stroke="#c3b2ff" stroke-width="3"/>
+    <rect x="50" y="78" width="20" height="18" rx="6" fill="${sk}"/><rect x="50" y="84" width="20" height="6" fill="${dark}"/>
+    <circle cx="29" cy="58" r="7" fill="${sk}"/><circle cx="91" cy="58" r="7" fill="${sk}"/>
+    <ellipse cx="60" cy="56" rx="30" ry="36" fill="${sk}"/>
+    <rect x="42" y="45" width="13" height="3.4" rx="1.7" fill="${hc}"/><rect x="65" y="45" width="13" height="3.4" rx="1.7" fill="${hc}"/>
+    <ellipse cx="48.5" cy="55" rx="3.6" ry="${ey}" fill="#1b1310"/><ellipse cx="71.5" cy="55" rx="3.6" ry="${ey}" fill="#1b1310"/>
+    <path d="M60 58 L56 68 Q60 70 63 68" fill="none" stroke="${dark}" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M51 77 Q60 83 69 77" fill="none" stroke="#7a3b2e" stroke-width="2.6" stroke-linecap="round"/>
+    ${beard}${top}</svg>`;
+}
+
+/* ---------- trophies ---------- */
+const GOLD = "#e8b931", GD = "#b8891a";
+function tIcon(kind) {
+  if (kind === "league") return `<svg viewBox="0 0 48 48"><path d="M10 6h28v18a14 14 0 0 1-28 0z" fill="${GOLD}"/><path d="M16 12h16v10a8 8 0 0 1-16 0z" fill="${GD}"/><rect x="19" y="38" width="10" height="4" fill="${GOLD}"/><rect x="14" y="42" width="20" height="4" rx="1" fill="${GD}"/></svg>`;
+  if (kind === "cup") return `<svg viewBox="0 0 48 48"><path d="M14 6h20v12a10 10 0 0 1-20 0z" fill="${GOLD}"/><path d="M14 9H7a6 6 0 0 0 7 10M34 9h7a6 6 0 0 1-7 10" fill="none" stroke="${GOLD}" stroke-width="3"/><rect x="21" y="28" width="6" height="8" fill="${GD}"/><rect x="15" y="36" width="18" height="6" rx="1" fill="${GOLD}"/></svg>`;
+  if (kind === "ucl") return `<svg viewBox="0 0 48 48"><path d="M16 4h16v16a8 8 0 0 1-16 0z" fill="#d9d4cc"/><path d="M16 8C4 6 4 26 17 24M32 8c12-2 12 18-1 16" fill="none" stroke="#d9d4cc" stroke-width="3.4"/><rect x="21" y="28" width="6" height="9" fill="#a9a3b8"/><rect x="14" y="37" width="20" height="7" rx="1" fill="#d9d4cc"/></svg>`;
+  if (kind === "uel") return `<svg viewBox="0 0 48 48"><path d="M17 4h14l3 22a10 10 0 0 1-20 0z" fill="#d9d4cc"/><path d="M20 10h8l2 15a6 6 0 0 1-12 0z" fill="#a9a3b8"/><rect x="21" y="34" width="6" height="4" fill="#a9a3b8"/><rect x="15" y="38" width="18" height="6" rx="1" fill="#d9d4cc"/></svg>`;
+  if (kind === "intl") return `<svg viewBox="0 0 48 48"><path d="M24 4a10 10 0 0 1 10 10c0 8-6 10-6 18h-8c0-8-6-10-6-18A10 10 0 0 1 24 4z" fill="${GOLD}"/><circle cx="24" cy="14" r="5" fill="${GD}"/><rect x="16" y="34" width="16" height="4" fill="#2fbf71"/><rect x="14" y="38" width="20" height="6" rx="1" fill="${GOLD}"/></svg>`;
+  if (kind === "boot") return `<svg viewBox="0 0 48 48"><path d="M8 30c0-4 2-6 6-6l6-14h10l-2 12 12 4c3 1 4 4 4 8v4H8z" fill="${GOLD}"/><rect x="8" y="38" width="36" height="4" rx="2" fill="${GD}"/></svg>`;
+  return `<svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="12" fill="${GOLD}"/><path d="M24 10l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="${GD}"/><path d="M16 28l-4 16 8-4 4 6 4-6 8 4-4-16" fill="#c3b2ff"/></svg>`;
+}
+const T = (name, kind) => ({ name, kind });
+
+/* ---------- data ---------- */
 fetch("data/tables.json").then(r => r.json()).then(d => {
   for (const c of d.comps) {
     if (!LG[c.code]) continue;
     const n = c.rows.length;
     for (const r of c.rows) CLUBS.push({ id: r.logo.match(/teams\/(\d+)/)?.[1], name: r.team, lg: c.code, str: Math.round(LG[c.code][1] + 8 - 18 * (r.rank - 1) / (n - 1)) });
   }
-  startScreen();
+  creator();
 });
+function clubNear(target, not) { const p = CLUBS.filter(c => c.name !== not && Math.abs(c.str - target) <= 5); return pick(p.length ? p : CLUBS); }
 
-function clubNear(target, not) {
-  const pool = CLUBS.filter(c => c.name !== not && Math.abs(c.str - target) <= 5);
-  return pick(pool.length ? pool : CLUBS);
-}
-
-function startScreen() {
-  let pos = "F";
-  app.innerHTML = `<section class="start">
-    <div><a class="back" href="games.html" style="color:#a99bd0;text-decoration:none;font-weight:600;font-size:14px">← All games</a>
-      <h1>Overplay <em>Career</em></h1>
-      <p>You're 16 and just signed your first deal. One decision every season. Play it right and you lift trophies. Get it wrong and you're done at 29.</p>
-      <p style="font-size:14px;color:#7d6db3">Best career so far: <b style="color:var(--w)" id="best"></b></p></div>
-    <div class="panel form">
-      <label>Your name<input id="nm" maxlength="22" placeholder="e.g. Alex Moreno"></label>
-      <div><label>Position</label><div class="posb" id="posb">${["G", "D", "M", "F"].map(p => `<button type="button" data-p="${p}" aria-pressed="${p === pos}">${OP.SHORT[p]}</button>`).join("")}</div></div>
-      <button class="gbtn" id="go" style="margin-top:6px">Start career →</button>
-    </div></section>`;
-  const b = store.get("career.best", null);
-  $("best").textContent = b ? `${b.name}, ${b.verdict} (${b.score} pts)` : "none yet";
-  $("posb").onclick = e => { const x = e.target.closest("button"); if (!x) return; pos = x.dataset.p; $("posb").querySelectorAll("button").forEach(y => y.setAttribute("aria-pressed", y === x)); };
+/* ---------- creator ---------- */
+function creator() {
+  const L = store.get("career.look", { skin: RI(0, 5), hair: RI(0, 6), hc: RI(0, 4), beard: 0, eyes: 0 });
+  let pos = "F", nat = store.get("career.nat", 0);
+  const best = store.get("career.best", null);
+  const row = (key, arr, colors) => `<div class="opt"><label>${key === "hc" ? "Hair colour" : key[0].toUpperCase() + key.slice(1)}</label><div class="sw" data-k="${key}">${arr.map((v, i) => colors ? `<button class="c" style="background:${v}" data-i="${i}" aria-label="${key} ${i + 1}" aria-pressed="${L[key] === i}"></button>` : `<button data-i="${i}" aria-pressed="${L[key] === i}">${v}</button>`).join("")}</div></div>`;
+  app.innerHTML = `<div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Overplay <em>Career</em></h1><p class="gsub">You're 16 and just signed your first deal. Build your player, then live the whole career. ${best ? `Best so far: <b style="color:var(--w)">${esc(best.name)}, ${esc(best.verdict)}</b>` : ""}</p></div></div>
+  <div class="maker">
+    <div class="preview"><div id="pv"></div><b id="pvn">Alex Moreno</b><span id="pvs"></span></div>
+    <div class="panel opts">
+      <label>Name<input id="nm" maxlength="22" placeholder="Alex Moreno"></label>
+      <label>Country<select id="nat">${NATIONS.map((n, i) => `<option value="${i}"${i == nat ? " selected" : ""}>${esc(n[0])}</option>`).join("")}</select></label>
+      <div class="opt"><label>Position</label><div class="sw" id="pos">${["G", "D", "M", "F"].map(p => `<button data-p="${p}" aria-pressed="${p === pos}">${POSN[p]}</button>`).join("")}</div></div>
+      ${row("skin", SKIN, true)}${row("hair", HAIR)}${row("hc", HAIRC, true)}${row("beard", BEARD)}${row("eyes", EYES)}
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="gbtn" id="go">Start career →</button><button class="gbtn ghost" id="rand">Random look</button></div>
+    </div>
+  </div>`;
+  const upd = () => {
+    $("pv").innerHTML = face(L);
+    $("pvn").textContent = $("nm").value.trim() || "Alex Moreno";
+    $("pvs").innerHTML = `${flag(NATIONS[nat][1])} ${esc(NATIONS[nat][0])} · ${POSN[pos]}`;
+    app.querySelectorAll(".sw[data-k]").forEach(sw => sw.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === L[sw.dataset.k])));
+  };
+  app.querySelectorAll(".sw[data-k]").forEach(sw => sw.onclick = e => { const b = e.target.closest("button"); if (b) { L[sw.dataset.k] = +b.dataset.i; upd(); } });
+  $("pos").onclick = e => { const b = e.target.closest("button"); if (!b) return; pos = b.dataset.p; $("pos").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); };
+  $("nat").onchange = e => { nat = +e.target.value; upd(); };
+  $("nm").oninput = upd;
+  $("rand").onclick = () => { L.skin = RI(0, 5); L.hair = RI(0, 7); L.hc = RI(0, 5); L.beard = RI(0, 4); L.eyes = RI(0, 2); upd(); };
+  upd();
   $("go").onclick = () => {
-    const name = $("nm").value.trim() || "Alex Moreno";
+    store.set("career.look", L); store.set("career.nat", nat);
     const start = clubNear(RI(56, 66));
-    S = { name, pos, age: 16, year: 2027, ovr: RI(52, 58), pot: RI(74, 95), club: start, wage: 1, fame: 0, apps: 0, g: 0, a: 0, trophies: [], poty: 0, caps: 0, seasons: [], clubs: [start], gym: 0, focus: 0, inj: 0, done: false, peak: 0 };
-    nextEvent();
+    S = { name: $("nm").value.trim() || "Alex Moreno", look: { ...L }, nat: NATIONS[nat], pos, age: 16, year: 2027, ovr: RI(52, 58), pot: RI(74, 95), club: start, clubs: [start],
+      apps: 0, g: 0, a: 0, cs: 0, trophies: [], caps: 0, intlG: 0, seasons: [], gym: 1, mor: 0, fame: 0, peak: 0, captain: false, done: false, queue: [], notes: [] };
+    season();
   };
 }
 
+/* ---------- screens ---------- */
+const capsNeed = () => S.nat[2] === 1 ? 82 : S.nat[2] === 2 ? 76 : 71;
 function hud() {
   return `<div class="panel hud">
-    <div class="ovr">${S.ovr}<small>OVR</small></div>
-    <div class="club">${crest(S.club.id).replace('class="crest"', "")}<div style="min-width:0"><b>${esc(S.club.name)}</b><span>${esc(LG[S.club.lg][0])} · ${esc(S.name)} · ${POSN[S.pos]}</span></div></div>
-    <div class="stat"><div><b>${S.age}</b><span>Age</span></div><div><b>${S.apps}</b><span>Apps</span></div><div><b>${S.pos === "G" ? S.seasons.reduce((t, s) => t + s.cs, 0) : S.g}</b><span>${S.pos === "G" ? "Clean sheets" : "Goals"}</span></div><div><b>${S.trophies.length}</b><span>Trophies</span></div></div>
+    <div class="hudl"><div class="av">${face(S.look)}</div><div class="ovr2">${S.ovr}<small>OVR</small></div></div>
+    <div class="club">${crest(S.club.id).replace('class="crest"', "")}<div style="min-width:0"><b>${esc(S.club.name)}</b><span>${esc(LG[S.club.lg][0])} · ${esc(S.name)} ${flag(S.nat[1])}${S.captain ? " · Captain" : ""}</span></div></div>
+    <div class="stat"><div><b>${S.age}</b><span>Age</span></div><div><b>${S.apps}</b><span>Apps</span></div><div><b>${S.pos === "G" ? S.cs : S.g}</b><span>${S.pos === "G" ? "Clean sheets" : "Goals"}</span></div><div><b>${S.trophies.length}</b><span>Trophies</span></div></div>
   </div>`;
 }
 function logPanel() {
-  return `<aside class="panel log"><h3>Career so far</h3>${S.seasons.length ? `<ol>${S.seasons.slice().reverse().map(s => `<li><span class="y">${s.yr}</span>${crest(s.club.id)}<span class="n">${esc(s.club.name)}<small>${s.apps} apps · ${S.pos === "G" ? s.cs + " clean sheets" : s.g + " goals, " + s.a + " assists"}${s.tr.length ? " · " + s.tr.join(", ") : ""}</small></span><span class="rt${s.r >= 8 ? " t" : ""}">${s.apps ? s.r.toFixed(1) : "–"}</span></li>`).join("")}</ol>` : `<p class="empty">Your seasons will show up here.</p>`}</aside>`;
+  return `<aside class="panel log"><h3>Career so far</h3>${S.seasons.length ? `<ol>${S.seasons.slice().reverse().map(s => `<li><span class="y">${s.yr}</span>${crest(s.club.id)}<span class="n">${esc(s.club.name)}<small>${s.apps} apps · ${S.pos === "G" ? s.cs + " clean sheets" : s.g + " goals, " + s.a + " assists"}${s.tr.length ? " · " + s.tr.map(t => t.name).join(", ") : ""}</small></span><span class="rt${s.r >= 8 ? " t" : ""}">${s.apps ? s.r.toFixed(1) : "–"}</span></li>`).join("")}</ol>` : `<p class="empty">Your seasons will show up here.</p>`}</aside>`;
 }
-function screen(cardHtml) { app.innerHTML = hud() + `<div class="stage">${cardHtml}${logPanel()}</div>`; }
-
-function events() {
-  const E = [], a = S.age, o = S.ovr, str = S.club.str;
-  const need = str * .8 + 5;
-  // transfer offer
-  if (a >= 17) {
-    const up = clubNear(C(o + RI(6, 18), 55, 100), S.club.name);
-    if (up.str > str) E.push({ w: 3, when: "Transfer window", t: `${up.name} want you`, p: `They play in the ${LG[up.lg][0]} and see you as a big part of their plans. Bigger stage, bigger wages, more competition for a place.`, club: up,
-      c: [["Sign for " + up.name, "Move up", () => move(up, "Signed for " + up.name)], ["Stay where you are", "Keep your place", () => ({ note: "Stayed loyal" })]] });
-  }
-  // loan
-  if (a <= 21 && o < need) {
-    const lo = clubNear(C(o + 2, 50, 85), S.club.name);
-    E.push({ w: 3, when: "Pre-season", t: "The coach wants you on loan", p: `You're not getting minutes. ${lo.name} would play you every week for a season.`, club: lo,
-      c: [["Go on loan to " + lo.name, "Play every week", () => { S.loan = lo; return { note: "Loan to " + lo.name }; }], ["Stay and fight", "Risky", () => ({ note: "Stayed to fight for a place" })]] });
-  }
-  // training
-  E.push({ w: 2, when: "Summer", t: "How do you spend the summer?", p: "The squad is off for four weeks. What you do now shows up in October.",
-    c: [["Private coach, double sessions", "Faster growth, injury risk", () => { S.gym = 2; return { note: "Trained all summer" }; }], ["Train normally", "Steady", () => { S.gym = 1; return {}; }], ["Full rest", "Fresh legs, slower growth", () => { S.gym = 0; S.inj = -1; return { note: "Rested" }; }]] });
-  // sponsorship / fame
-  if (o >= 70) E.push({ w: 1, when: "Off the pitch", t: "A big boot deal is on the table", p: "Photo shoots, adverts and trips. Great money. Your agent loves it. Your coach doesn't.",
-    c: [["Sign the deal", "More fame, less focus", () => { S.fame += 3; S.focus = -1; return { note: "Signed a boot deal" }; }], ["Say no, focus on football", "", () => { S.focus = 1; return {}; }]] });
-  // late career
-  if (a >= 31) E.push({ w: 2, when: "Contract talks", t: "A last big contract abroad", p: "A club outside Europe offers the biggest wage of your life for two years. The football will be easier. Nobody will be watching.",
-    c: [["Take the money", "Ends your European career", () => { S.abroad = true; return { note: "Moved abroad" }; }], ["Stay in Europe", "", () => ({})]] });
-  if (a >= 33) E.push({ w: 3, when: "End of the road?", t: "Your body is telling you something", p: "Recovery takes longer. You could go out on your own terms now.",
-    c: [["Retire now", "End the career", () => { S.done = true; return {}; }], ["One more season", "", () => ({})]] });
-  const bag = E.flatMap(e => Array(e.w).fill(e));
-  return pick(bag);
+function screen(card) { app.innerHTML = hud() + `<div class="stage">${card}${logPanel()}</div>`; window.scrollTo({ top: 0 }); }
+function choiceCard(when, title, text, club, choices, onPick) {
+  screen(`<section class="card pop"><span class="when">${S.year}/${String(S.year + 1).slice(2)} · ${esc(when)}</span><h2>${esc(title)}</h2><p>${esc(text)}</p>
+    ${club ? `<div class="who">${crest(club.id).replace('class="crest"', "")}<span>${esc(club.name)} · ${esc(LG[club.lg][0])}</span></div>` : ""}
+    <div class="choices">${choices.map((c, i) => `<button data-i="${i}"><span>${esc(c[0])}</span><small>${esc(c[1] || "")}</small></button>`).join("")}</div></section>`);
+  app.querySelector(".choices").onclick = e => { const b = e.target.closest("button"); if (b) onPick(+b.dataset.i); };
 }
-function move(c, note) { S.club = c; if (!S.clubs.some(x => x.name === c.name)) S.clubs.push(c); return { note }; }
+function outcome(title, text, good, next) {
+  screen(`<section class="card pop"><span class="when">${S.year}/${String(S.year + 1).slice(2)}</span><h2>${esc(title)}</h2><p>${esc(text)}</p>
+    <div class="tags">${good === true ? "<i>Good call</i>" : good === false ? '<i class="bad">Backfired</i>' : ""}</div>
+    <div class="choices"><button id="nx"><span>Continue →</span><small></small></button></div></section>`);
+  $("nx").onclick = next;
+}
 
-function nextEvent() {
+/* ---------- moments: each returns {when,t,p,club?,c:[[label,hint,fn]]}, fn returns [title,text,good] ---------- */
+function moments() {
+  const a = S.age, o = S.ovr, str = S.club.str, need = str * .8 + 5, M = [];
+  const add = (w, m) => M.push({ w, m });
+  if (a >= 17) { const up = clubNear(C(o + RI(6, 18), 55, 100), S.club.name); if (up.str > str + 2) add(4, { when: "Transfer window", t: `${up.name} want you`, p: `They play in the ${LG[up.lg][0]} and see you as a key player. Bigger stage, bigger wages, more competition.`, club: up,
+    c: [["Sign for " + up.name, "Move up", () => { move(up); return ["Welcome to " + up.name, "The fans are excited. Now you have to earn your place.", null]; }], ["Stay", "Loyalty", () => { S.mor++; return ["You stayed", "The club appreciates it. The fans sing your name.", null]; }]] }); }
+  if (a <= 21 && o < need) { const lo = clubNear(C(o + 2, 50, 85), S.club.name); add(4, { when: "Pre-season", t: "The coach wants you on loan", p: `You're not getting minutes. ${lo.name} would play you every week.`, club: lo,
+    c: [["Go on loan", "Play every week", () => { S.loan = lo; return ["Off to " + lo.name, "One season to show what you can do.", null]; }], ["Stay and fight", "Risky", () => Math.random() < .35 ? (S.mor++, ["You won a place", "Your attitude in training changed the coach's mind.", true]) : (S.mor--, ["Still on the bench", "The coach didn't change his mind.", false])]] }); }
+  add(2, { when: "Summer", t: "How do you spend the summer?", p: "Four weeks off. What you do now shows in October.",
+    c: [["Private coach, double sessions", "Faster growth, injury risk", () => { S.gym = 2; return ["Back in the best shape of your life", "You'll feel it later in the season. Hopefully only in a good way.", null]; }], ["Beach and family", "Fresh head", () => { S.gym = 0; S.mor++; return ["Fully recharged", "You come back happy and rested.", null]; }]] });
+  if (a >= 18 && Math.random() < .5) add(2, { when: "Derby day", t: "Penalty in the last minute", p: "It's 1-1 in the derby. The ball is on the spot and the captain looks at you.",
+    c: [["Take it", "Hero or villain", () => Math.random() < .55 + (o - 70) / 100 ? (S.fame += 2, S.mor += 2, ["You scored!", "Bottom corner. The stadium goes crazy. They'll sing about this one for years.", true]) : (S.mor -= 2, ["Saved", "The keeper guessed right. A long, quiet week.", false])], ["Let the captain take it", "Safe", () => ["The captain scores", "You run to celebrate with him. Nobody remembers who stepped back.", null]]] });
+  if (a >= 19 && o < need + 6 && Math.random() < .5) add(2, { when: "Team news", t: "You've been dropped", p: "The coach left you out for three games in a row. Reporters are asking questions.",
+    c: [["Keep quiet and work", "", () => { S.gym = 2; return Math.random() < .6 ? (S.mor++, ["Back in the team", "You trained harder than anyone. The coach noticed.", true]) : ["Still waiting", "It's a long season. Your chance will come.", null]; }], ["Hint at a transfer to the press", "Pressure", () => Math.random() < .5 ? (move(clubNear(C(o + RI(-2, 6), 55, 100), S.club.name)), ["Gone in January", "The club cashed in. A new start at " + S.club.name + ".", null]) : (S.mor -= 2, ["The club is furious", "You train with the reserves for a month.", false])]] });
+  if (a >= 25 && !S.captain && o >= need) add(1, { when: "Dressing room", t: "The armband is yours if you want it", p: "The captain has left. The coach wants you to lead the team.",
+    c: [["Become captain", "", () => { S.captain = true; S.mor++; S.fame++; return ["Captain " + S.name.split(" ").pop(), "You lead them out on the first day. Your family is in the stands.", true]; }], ["Not yet", "", () => ["Maybe next year", "You want to focus on your own game.", null]]] });
+  if (a >= 20 && Math.random() < .5) add(1, { when: "Contract talks", t: "The club offers a new deal", p: "Five years, a fair raise. Your agent thinks you could get much more elsewhere.",
+    c: [["Sign it", "Security", () => { S.mor++; return ["Signed until 20" + String(S.year + 6).slice(2), "No more questions about your future.", null]; }], ["Ask for double", "Gamble", () => Math.random() < .45 ? (S.fame++, ["They said yes", "You're now one of the best-paid players at the club.", true]) : (S.mor--, ["Talks broke down", "The fans think you only care about money.", false])]] });
+  if (o >= 72 && Math.random() < .5) add(1, { when: "Interview", t: "A reporter asks about your rival", p: "Live on TV after the match: what do you think of the other team's star?",
+    c: [["Respect him", "", () => ["Classy", "Nobody writes about it. That's fine.", null]], ["Say what you really think", "Spicy", () => Math.random() < .5 ? (S.fame += 2, ["It goes viral", "Millions of views. Your followers double overnight.", true]) : (S.mor -= 2, ["It backfires", "He scores twice against you a month later. Everyone remembers.", false])]] });
+  if (o >= 74 && Math.random() < .4) add(1, { when: "Off the pitch", t: "A big boot deal", p: "Photo shoots, adverts and trips. Great money. Your coach isn't keen.",
+    c: [["Sign it", "Fame", () => { S.fame += 3; S.mor--; return ["Your face is everywhere", "Billboards in three countries. Less time to rest.", null]; }], ["Say no", "Focus", () => { S.mor++; return ["Football first", "The coach loves to hear it.", null]; }]] });
+  if (Math.random() < .25) add(1, { when: "Social media", t: "An old post goes viral", p: "Something you posted at 15 is all over the internet. It's not great.",
+    c: [["Apologise straight away", "", () => ["It blows over", "Most people move on within a week.", true]], ["Ignore it", "", () => Math.random() < .5 ? ["Forgotten by Monday", "The internet found something else.", null] : (S.mor -= 2, ["It gets worse", "Your own fans whistle at the next home game.", false])]] });
+  if (S.lastInj && Math.random() < .8) add(3, { when: "Rehab", t: "Rush back for the big games?", p: "The physio says six more weeks. The coach wants you back in three.",
+    c: [["Rush back", "Risky", () => Math.random() < .55 ? (S.mor++, ["Perfect timing", "You came back for the big games and played well.", true]) : (S.ovr -= 2, ["It went again", "The injury came back. You lost a step.", false])], ["Take the full six weeks", "", () => ["Fully healed", "You come back slowly, but at 100%.", null]]] });
+  if (a >= 31) add(2, { when: "Contract talks", t: "A huge contract abroad", p: "A club outside Europe offers the biggest wage of your life. The football will be easier. Fewer people will be watching.",
+    c: [["Take the money", "Ends your European career", () => { S.abroad = true; return ["See you, Europe", "Two more years in the sun.", null]; }], ["Stay in Europe", "", () => ["Unfinished business", "You still want to win here.", null]]] });
+  if (a >= 30 && Math.random() < .4) add(1, { when: "Dressing room", t: "Mentor the club's new wonderkid?", p: "A 17-year-old is the talk of the academy. The coach wants you to take him under your wing.",
+    c: [["Help him", "", () => { S.fame++; S.mentor = true; return ["Big brother", "He scores his first goal and runs straight to you.", true]; }], ["Focus on yourself", "", () => ["Fair enough", "Your career won't last forever either.", null]]] });
+  return M;
+}
+function move(c) { S.club = c; if (!S.clubs.some(x => x.name === c.name)) S.clubs.push(c); }
+
+/* ---------- season flow ---------- */
+function season() {
   if (S.done) return finish();
-  const e = events();
-  screen(`<section class="card pop"><span class="when">${S.year}/${String(S.year + 1).slice(2)} · ${e.when}</span><h2>${esc(e.t)}</h2><p>${esc(e.p)}</p>
-    ${e.club ? `<div class="who">${crest(e.club.id).replace('class="crest"', "")}<span>${esc(e.club.name)} · ${esc(LG[e.club.lg][0])}</span></div>` : ""}
-    <div class="choices">${e.c.map((c, i) => `<button data-i="${i}"><span>${esc(c[0])}</span><small>${esc(c[1])}</small></button>`).join("")}</div></section>`);
-  app.querySelector(".choices").onclick = ev => {
-    const b = ev.target.closest("button"); if (!b) return;
-    const out = e.c[+b.dataset.i][2]() || {};
+  // 0, 1 or 2 moments this season (quiet years happen)
+  const roll = Math.random(), n = S.age === 16 ? 1 : roll < .3 ? 0 : roll < .82 ? 1 : 2;
+  const pool = moments(), chosen = [];
+  for (let i = 0; i < n && pool.length; i++) {
+    const tot = pool.reduce((t, x) => t + x.w, 0); let r = Math.random() * tot, k = 0;
+    while ((r -= pool[k].w) > 0) k++;
+    chosen.push(pool[k].m); pool.splice(k, 1);
+  }
+  if (S.age >= 33) chosen.push({ when: "End of the road?", t: "Your body is telling you something", p: "Recovery takes longer. You could retire on your own terms now.",
+    c: [["Retire now", "End the career", () => { S.done = true; return null; }], ["One more season", "", () => null]] });
+  S.queue = chosen;
+  if (!chosen.length) return quiet();
+  nextMoment();
+}
+function quiet() {
+  screen(`<section class="card pop"><span class="when">${S.year}/${String(S.year + 1).slice(2)} · Age ${S.age}</span><h2>A quiet summer</h2><p>No drama, no headlines. Just you, the ball and pre-season.</p>
+    <div class="choices"><button id="pl"><span>Play the season →</span><small></small></button></div></section>`);
+  $("pl").onclick = play;
+}
+function nextMoment() {
+  if (S.done) return finish();
+  if (S.abroad) return finish(true);
+  const m = S.queue.shift();
+  if (!m) return play();
+  choiceCard(m.when, m.t, m.p, m.club, m.c, i => {
+    const res = m.c[i][2]();
     if (S.done) return finish();
-    if (S.abroad) return finish(true);
-    play(out.note);
-  };
+    if (!res) return nextMoment();
+    outcome(res[0], res[1], res[2], nextMoment);
+  });
 }
 
-function play(note) {
-  const club = S.loan || S.club, str = club.str, need = str * .8 + 5;
-  let share = C(.5 + (S.ovr - need) / 14 + R(-.08, .08), .04, .97);
+function play() {
+  const club = S.loan || S.club, str = club.str, need = str * .8 + 5, lgc = club.lg;
+  let share = C(.5 + (S.ovr - need) / 14 + S.mor * .04 + R(-.08, .08), .04, .97);
   if (S.age <= 17) share *= .55;
-  const tags = []; if (note) tags.push(note);
+  const tags = [];
   let missed = 0;
-  const injRisk = .1 + (S.gym === 2 ? .12 : 0) + (S.age > 30 ? .08 : 0) + (S.inj < 0 ? -.06 : 0);
-  if (Math.random() < injRisk) { missed = RI(4, 18); tags.push(`Injured, missed ${missed} games`); }
+  const injRisk = .1 + (S.gym === 2 ? .12 : 0) + (S.age > 30 ? .08 : 0) - (S.gym === 0 ? .05 : 0);
+  S.lastInj = false;
+  if (Math.random() < injRisk) { missed = RI(4, 18); S.lastInj = true; tags.push([`Injured, missed ${missed} games`, 1]); }
   const apps = Math.max(0, Math.round(38 * share * R(.9, 1.03)) - missed);
   const q = S.ovr - 60;
   const gpa = { G: 0, D: .03 + q / 900, M: .07 + q / 300, F: .2 + q / 110 }[S.pos], apa = { G: 0, D: .04 + q / 700, M: .1 + q / 260, F: .1 + q / 300 }[S.pos];
   const g = S.pos === "G" ? 0 : Math.max(0, Math.round(apps * Math.max(0, gpa) * R(.7, 1.3))), a = S.pos === "G" ? 0 : Math.max(0, Math.round(apps * Math.max(0, apa) * R(.6, 1.4)));
   const cs = S.pos === "G" ? Math.round(apps * C((str - 50) / 110, .1, .5) * R(.8, 1.2)) : 0;
-  const r = apps ? C(6.0 + (S.ovr - need) / 18 + (S.focus || 0) * .1 + R(-.35, .35), 5.4, 8.9) : 0;
+  const r = apps ? C(6.0 + (S.ovr - need) / 18 + S.mor * .12 + R(-.35, .35), 5.4, 8.9) : 0;
   const tr = [];
   const eff = str + (S.ovr - need) / 6 * share;
-  const lgWin = 1 / (1 + Math.exp(-(eff - 98.5) / 1.6));
-  if (apps >= 10 && Math.random() < lgWin) tr.push(LG[club.lg][0]);
-  if (apps >= 5 && Math.random() < .06 + C((str - 70) / 260, 0, .14)) tr.push("Cup");
-  if (apps >= 8 && eff >= 94 && LG[club.lg][1] >= 83 && Math.random() < .06 + (eff - 94) * .02) tr.push("European title");
-  if (S.ovr >= 86 && r >= 8.0 && apps >= 25 && Math.random() < .55) { S.poty++; tr.push("Player of the Year"); }
-  if (S.ovr >= 78 && apps >= 15) { const c = RI(3, 9); S.caps += c; if (S.caps === c) tags.push("First international cap"); }
+  if (apps >= 10 && Math.random() < 1 / (1 + Math.exp(-(eff - 98.5) / 1.6))) tr.push(T(LG[lgc][0], "league"));
+  if (apps >= 5 && Math.random() < .06 + C((str - 70) / 260, 0, .14)) tr.push(T(CUP[lgc], "cup"));
+  if (apps >= 8 && LG[lgc][1] >= 83) {
+    if (eff >= 95 && Math.random() < .05 + (eff - 95) * .025) tr.push(T("Champions League", "ucl"));
+    else if (eff >= 86 && eff < 97 && Math.random() < .07) tr.push(T("Europa League", "uel"));
+  }
+  if (S.pos === "F" && g >= 24 && LG[lgc][1] >= 83 && Math.random() < .5) tr.push(T("Golden Boot", "boot"));
+  if (S.ovr >= 86 && r >= 8.0 && apps >= 25 && Math.random() < .55) tr.push(T("Player of the Year", "award"));
+  // national team
+  const yEnd = S.year + 1;
+  if (S.ovr >= capsNeed() && apps >= 12) {
+    const c = RI(4, 9); S.caps += c; if (S.caps === c) tags.push(["First cap for " + S.nat[0], 0]);
+    const wc = yEnd % 4 === 2, ct = yEnd % 4 === 0;
+    if (wc || ct) {
+      const tn = wc ? "World Cup" : contTourn(S.nat[1]);
+      const p = (S.nat[2] === 1 ? (wc ? .14 : .22) : S.nat[2] === 2 ? (wc ? .04 : .12) : (wc ? .01 : .08)) + (S.ovr - 85) * .006;
+      if (Math.random() < p) { tr.push(T(tn, "intl")); tags.push([`Won the ${tn} with ${S.nat[0]}`, 0]); }
+      else tags.push([`Played at the ${tn}`, 0]);
+    }
+  }
   // growth
   let d;
   if (S.age < 21) d = RI(2, 6); else if (S.age < 25) d = RI(0, 4); else if (S.age < 29) d = RI(-1, 2); else if (S.age < 32) d = RI(-3, 0); else d = RI(-5, -1);
   if (S.ovr + d > S.pot) d = Math.min(d, RI(0, 1));
-  d += (S.gym === 2 ? 1 : S.gym === 0 ? -1 : 0) + (share < .2 && S.age < 24 ? -1 : 0) + (r >= 7.5 ? 1 : 0);
-  if (missed > 12) d -= 1;
+  d += (S.gym === 2 ? 1 : 0) + (share < .2 && S.age < 24 ? -1 : 0) + (r >= 7.5 ? 1 : 0) - (missed > 12 ? 1 : 0);
   const before = S.ovr;
   S.ovr = C(S.ovr + d, 40, 99); S.peak = Math.max(S.peak, S.ovr);
-  S.apps += apps; S.g += g; S.a += a; S.trophies.push(...tr);
-  S.seasons.push({ yr: `${String(S.year).slice(2)}/${String(S.year + 1).slice(2)}`, club, apps, g, a, cs, r, tr });
+  S.apps += apps; S.g += g; S.a += a; S.cs += cs; S.trophies.push(...tr);
+  const yr = `${String(S.year).slice(2)}/${String(S.year + 1).slice(2)}`;
+  S.seasons.push({ yr, club, apps, g, a, cs, r, tr });
   const sAge = S.age;
-  S.age++; S.year++; S.gym = 1; S.focus = 0; S.inj = 0; S.loan = null;
+  S.age++; S.year++; S.gym = 1; S.mor = C(Math.round(S.mor * .5), -2, 2); S.loan = null;
   if (S.age >= 39 || (S.age >= 34 && S.ovr < 70)) S.done = true;
   const delta = S.ovr - before;
-  screen(`<section class="card pop"><span class="when">Season ${S.seasons.at(-1).yr} · age ${sAge}</span>
+  screen(`<section class="card pop"><span class="when">Season ${yr} · age ${sAge}</span>
     <h2>${apps === 0 ? "A lost season" : r >= 8 ? "A season to remember" : r >= 7 ? "A strong season" : r >= 6.2 ? "A solid season" : "A tough season"}</h2>
-    <div class="who">${crest(club.id).replace('class="crest"', "")}<span>${esc(club.name)}</span></div>
+    <div class="who">${crest(club.id).replace('class="crest"', "")}<span>${esc(club.name)}${S.loan === null && club !== S.club ? " (loan)" : ""}</span></div>
     <div class="res"><div><b data-n="${apps}">0</b><span>Apps</span></div>${S.pos === "G" ? `<div><b data-n="${cs}">0</b><span>Clean sheets</span></div>` : `<div><b data-n="${g}">0</b><span>Goals</span></div><div><b data-n="${a}">0</b><span>Assists</span></div>`}<div><b>${apps ? r.toFixed(1) : "–"}</b><span>Rating</span></div></div>
-    <div class="tags">${tr.map(t => `<i>${esc(t)}</i>`).join("")}${tags.map(t => `<i${/Injur/.test(t) ? ' class="bad"' : ""}>${esc(t)}</i>`).join("")}<i>OVR ${delta >= 0 ? "+" : ""}${delta}</i></div>
+    <div class="tags">${tr.map(t => `<i>${tIcon(t.kind)}${esc(t.name)}</i>`).join("")}${tags.map(t => `<i${t[1] ? ' class="bad"' : ""}>${esc(t[0])}</i>`).join("")}<i>OVR ${delta >= 0 ? "+" : ""}${delta}</i></div>
     <div class="choices"><button id="nx"><span>${S.done ? "See your career" : "Next season →"}</span><small>${S.done ? "Time to hang up the boots" : ""}</small></button></div></section>`);
   app.querySelectorAll("[data-n]").forEach(el => { const n = +el.dataset.n, t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 600); el.textContent = Math.round(n * k); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
-  $("nx").onclick = () => S.done ? finish() : nextEvent();
+  $("nx").onclick = () => S.done ? finish() : season();
 }
 
 function finish(abroad) {
-  const big = S.trophies.filter(t => t !== "Cup" && t !== "Player of the Year").length;
-  const score = Math.round(S.peak * 2 + S.apps * .3 + (S.pos === "G" ? 0 : S.g * 1.2 + S.a * .6) + S.trophies.length * 15 + big * 15 + S.poty * 60 + S.caps * .5);
-  const verdict = score >= 900 ? "All-time great" : score >= 650 ? "Club legend" : score >= 450 ? "Top-flight star" : score >= 300 ? "Solid pro" : score >= 180 ? "Journeyman" : "What could have been";
+  const w = { league: 30, cup: 15, ucl: 60, uel: 30, intl: 70, boot: 25, award: 60 };
+  const score = Math.round(S.peak * 2 + S.apps * .3 + (S.pos === "G" ? S.cs * .8 : S.g * 1.2 + S.a * .6) + S.trophies.reduce((t, x) => t + w[x.kind], 0) + S.caps * .5 + S.fame * 4 + (S.captain ? 15 : 0));
+  const verdict = score >= 950 ? "All-time great" : score >= 680 ? "Club legend" : score >= 460 ? "Top-flight star" : score >= 300 ? "Solid pro" : score >= 180 ? "Journeyman" : "What could have been";
   const best = store.get("career.best", null);
   if (!best || score > best.score) store.set("career.best", { name: S.name, verdict, score });
-  const count = t => S.trophies.filter(x => x === t).length;
-  const tl = [...new Set(S.trophies)].map(t => `${count(t)}× ${t}`).join(", ") || "No trophies";
-  const text = `${S.name} · ${POSN[S.pos]} · ${verdict}\n${S.apps} apps · ${S.g} goals · ${S.a} assists · peak ${S.peak} OVR\n${tl}\nClubs: ${S.clubs.map(c => c.name).join(" → ")}\nPlay Overplay Career: overplay.info/career.html`;
+  const cab = {}; S.trophies.forEach(t => (cab[t.name] ||= { ...t, n: 0 }).n++);
+  const list = Object.values(cab);
+  const tl = list.map(t => `${t.n}× ${t.name}`).join(", ") || "No trophies";
+  const text = `${S.name} (${S.nat[0]}) · ${POSN[S.pos]} · ${verdict}\n${S.apps} apps · ${S.pos === "G" ? S.cs + " clean sheets" : S.g + " goals · " + S.a + " assists"} · peak ${S.peak} OVR\n${tl}\nClubs: ${S.clubs.map(c => c.name).join(" → ")}\nPlay Overplay Career: overplay.info/career.html`;
   app.innerHTML = `<div class="end">
-    <section class="cc pop"><span class="lbl">Career over${abroad ? " · moved abroad" : ""} · retired at ${S.age}</span><h2>${esc(S.name)}</h2>
-      <span style="font-weight:700">${POSN[S.pos]} · peak ${S.peak} OVR${S.caps ? ` · ${S.caps} caps` : ""}</span><br><span class="verdict">${verdict}</span>
-      <div class="big"><div><b>${S.apps}</b><span>Apps</span></div><div><b>${S.pos === "G" ? S.seasons.reduce((t, s) => t + s.cs, 0) : S.g}</b><span>${S.pos === "G" ? "Clean sheets" : "Goals"}</span></div><div><b>${S.trophies.length}</b><span>Trophies</span></div></div>
-      <p style="margin:16px 0 0;font-weight:700">${esc(tl)}</p>
+    <section class="cc pop"><div class="endav">${face(S.look)}</div><span class="lbl">Career over${abroad ? " · moved abroad" : ""} · retired at ${S.age}</span><h2>${esc(S.name)}</h2>
+      <span style="font-weight:700;display:inline-flex;gap:8px;align-items:center">${flag(S.nat[1])} ${esc(S.nat[0])} · ${POSN[S.pos]} · peak ${S.peak} OVR${S.caps ? ` · ${S.caps} caps` : ""}</span><br><span class="verdict">${verdict}</span>
+      <div class="big" style="clear:both"><div><b>${S.apps}</b><span>Apps</span></div><div><b>${S.pos === "G" ? S.cs : S.g}</b><span>${S.pos === "G" ? "Clean sheets" : "Goals"}</span></div><div><b>${S.trophies.length}</b><span>Trophies</span></div></div>
+      ${list.length ? `<div class="cab">${list.map(t => `<div>${tIcon(t.kind)}<b>${t.n}×</b>${esc(t.name)}</div>`).join("")}</div>` : `<p style="margin:16px 0 0;font-weight:700">No trophies. Football can be cruel.</p>`}
       <div class="clubs">${S.clubs.map(c => `<span>${crest(c.id).replace('class="crest"', "")}${esc(c.name)}</span>`).join("")}</div>
       <div class="acts"><button class="gbtn" style="background:var(--pd);color:var(--w)" id="again">Play again</button><button class="gbtn ghost" style="color:var(--pd);box-shadow:inset 0 0 0 2px var(--pd)" id="cp">Copy result</button></div>
     </section>${logPanel()}</div>`;
-  $("again").onclick = startScreen;
+  window.scrollTo({ top: 0 });
+  $("again").onclick = creator;
   $("cp").onclick = () => navigator.clipboard?.writeText(text).then(() => toast("Copied. Paste it anywhere."), () => toast("Couldn't copy"));
 }
 
