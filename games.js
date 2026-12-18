@@ -47,5 +47,67 @@ window.OP = (() => {
     input.addEventListener("blur", () => setTimeout(() => ul.hidden = true, 120));
     function choose(i) { const p = hits[i]; if (!p) return; input.value = ""; hits = []; ul.hidden = true; onPick(p); }
   }
-  return { esc, crest, flag, norm, POS, SHORT, load, rnd, pick, shuffle, store, seeded, today, toast, search };
+  // ---- difficulty: easy = famous (f 1), medium = plus regular starters (f <= 2), hard = everyone
+  const LEVELS = { easy: ["Easy", "Easy: famous players from the big clubs"], medium: ["Medium", "Medium: plus regular starters"], hard: ["Hard", "Hard: every player, deep cuts included"] };
+  const level = game => { const v = store.get("lvl." + game, "medium"); return LEVELS[v] ? v : "medium"; };
+  const pool = (players, lv) => lv === "easy" ? players.filter(p => (p.f || 3) === 1) : lv === "medium" ? players.filter(p => (p.f || 3) <= 2) : players.slice();
+  // picker: three pills plus a hint line; onChange(level) fires when the level changes
+  // several pickers for one game (menu + result screen) stay in sync; onChange(level) fires on a change
+  const pickers = {};
+  function diff(el, game, onChange) {
+    if (typeof el === "string") el = document.getElementById(el);
+    if (!el) return;
+    el.classList.add("diff");
+    const draw = x => {
+      const lv = level(game);
+      x.innerHTML = `<div class="pills" role="radiogroup" aria-label="Difficulty">${Object.entries(LEVELS).map(([k, v]) => `<button type="button" role="radio" data-l="${k}" aria-checked="${k === lv}" tabindex="${k === lv ? 0 : -1}">${v[0]}</button>`).join("")}</div><span class="hint">${LEVELS[lv][1]}</span>`;
+    };
+    const set = n => {
+      store.set("lvl." + game, n);
+      (pickers[game] = (pickers[game] || []).filter(x => x.isConnected)).forEach(draw);
+      onChange && onChange(n);
+    };
+    (pickers[game] ||= []).push(el); draw(el);
+    el.onclick = e => { const b = e.target.closest("button[data-l]"); if (b && b.dataset.l !== level(game)) set(b.dataset.l); };
+    el.onkeydown = e => {
+      if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      const ks = Object.keys(LEVELS), n = ks[(ks.indexOf(level(game)) + (e.key === "ArrowRight" ? 1 : 2)) % 3];
+      set(n); el.querySelector(`[data-l="${n}"]`).focus(); e.preventDefault();
+    };
+  }
+  // best score per difficulty (local display only)
+  const best = (game, lv) => store.get(`best.${game}.${lv}`, 0);
+  const setBest = (game, lv, v) => { if (v > best(game, lv)) { store.set(`best.${game}.${lv}`, v); return true; } return false; };
+  // ---- game pages: a back button in the sticky nav (always reachable) and a compact header
+  function backBar() {
+    if (!document.body.classList.contains("g") || /(^|\/)games\.html$/.test(location.pathname) || document.querySelector(".gback")) return;
+    document.body.classList.add("gp");
+    const home = document.querySelector("nav .home"); if (!home) return;
+    const a = document.createElement("a"); a.className = "gback"; a.href = "games.html"; a.textContent = "← All games";
+    home.after(a);
+    a.addEventListener("click", () => { try { window.dispatchEvent(new Event("op:leave")); } catch (e) {} });
+    // long descriptions fold into a "How to play" toggle so the board fits on one screen
+    document.querySelectorAll(".ghead .gsub").forEach(p => {
+      const d = document.createElement("details"); d.className = "howto";
+      d.innerHTML = `<summary>How to play</summary><p>${p.innerHTML}</p>`; p.replaceWith(d);
+    });
+  }
+  // bring the game area to the top of the screen (under the sticky nav)
+  function focusGame(el) {
+    el = typeof el === "string" ? document.getElementById(el) : el || document.querySelector("main");
+    const nav = document.querySelector("nav"); if (!el) return;
+    const y = el.getBoundingClientRect().top + scrollY - (nav ? nav.offsetHeight : 0) - 8;
+    if (Math.abs(scrollY - y) > 4 && y > 0) scrollTo({ top: y, behavior: "smooth" });
+  }
+  // [data-fit] elements get --fit: the screen height left below their top edge (page scrolled to the top)
+  function fit() {
+    document.querySelectorAll("[data-fit]").forEach(el => {
+      const top = el.getBoundingClientRect().top + scrollY;
+      el.style.setProperty("--fit", Math.max(260, innerHeight - top - 12) + "px");
+    });
+  }
+  addEventListener("resize", fit); addEventListener("load", fit);
+  if (window.ResizeObserver) document.addEventListener("DOMContentLoaded", () => { const h = document.querySelector(".ghead"); if (h) new ResizeObserver(fit).observe(h); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", backBar); else backBar();
+  return { esc, crest, flag, norm, POS, SHORT, load, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
 })();

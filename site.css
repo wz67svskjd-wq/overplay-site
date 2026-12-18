@@ -33,7 +33,11 @@ nav .links a.cta::after{background:var(--lav)}
 nav .links a.acct{padding:0 16px;border:1.5px solid #ffffff33;border-radius:6px;min-height:38px}
 nav .links a.acct::after{display:none}
 nav .links a.acct:hover{border-color:#fff}
-nav .links a.acct.on{border-color:var(--lav);color:var(--lav)}
+nav .links a.acct.on{border:0;padding:4px 14px 4px 4px;gap:10px;display:inline-flex;align-items:center;border-radius:999px;background:#ffffff10;color:var(--w);transition:background .15s}
+nav .links a.acct.on:hover{background:#c3b2ff26}
+.acct-av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--lav);color:#1d0f38;font:400 16px/1 Anton,Impact,sans-serif;box-shadow:0 0 0 2px #c3b2ff55}
+.acct-av img{width:100%;height:100%;object-fit:cover;display:block}
+.acct-nm{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 nav .links a.opf{padding:0;margin-left:4px}
 nav .links a.opf::after{display:none}
 nav .links a.opf img{height:26px;width:auto}

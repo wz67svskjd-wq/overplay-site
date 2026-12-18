@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <title>Creator studio · Overplay</title>
-<meta name="description" content="Overplay creator studio: make graphics from Overplay's licensed football stats.">
+<meta name="description" content="Overplay creator studio: a free canvas for graphics built from Overplay's licensed football stats.">
 <meta charset="utf-8">
 <link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -10,103 +10,203 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797630285">
-<link rel="stylesheet" href="games.css?v=1797630285">
+<link rel="stylesheet" href="site.css?v=1797631073">
+<link rel="stylesheet" href="games.css?v=1797631073">
 <style>
-main{padding-top:18px}
-.wrap.sw{max-width:1720px;display:block}
+main{padding-top:14px}
+.wrap.sw{max-width:1760px;display:block}
 .lock{padding:30px;text-align:center;display:grid;gap:12px;justify-items:center;max-width:640px;margin:40px auto}
 .lock h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;margin:0;text-transform:uppercase}
-/* editor shell */
-.stu{display:grid;grid-template-columns:236px minmax(0,1fr) 344px;grid-template-areas:"top top top" "gal stage insp";gap:14px;align-items:start}
-.stu-top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap;padding:4px 0 2px}
-.stu-top h1{font:400 34px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.01em}
+/* shell */
+.stu{--hd:#0a0620;--ln:#2a1d55;--ln2:#3a2766;--mu:#9d90c6;--mu2:#7f72a8;display:grid;grid-template-columns:292px minmax(0,1fr) 312px;grid-template-areas:"top top top" "lp stage rp";gap:12px;align-items:start}
+.stu-top{grid-area:top;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:2px 0}
+.stu-top h1{font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 8px 0 0;letter-spacing:.01em;white-space:nowrap}
 .stu-top h1 span{color:var(--lav)}
-.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.seg{display:inline-flex;background:#0a0620;border:1px solid #33235f;border-radius:10px;padding:3px;gap:2px}
-.seg button{min-height:34px;padding:0 12px;border:0;background:transparent;color:#b9aed6;font:700 12.5px Inter,sans-serif;border-radius:7px;cursor:pointer;white-space:nowrap}
-.seg button small{font-weight:600;color:#7f72a8;margin-left:5px}
+.stu-top .grow{flex:1}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--hd);border:1px solid #33235f;border-radius:10px;padding:3px;gap:2px}
+.seg button{min-height:32px;padding:0 11px;border:0;background:transparent;color:#b9aed6;font:700 12.5px Inter,sans-serif;border-radius:7px;cursor:pointer;white-space:nowrap}
+.seg button small{font-weight:600;color:var(--mu2);margin-left:5px}
 .seg button:hover{color:#fff}
 .seg button[aria-pressed=true]{background:#2c1c58;color:#fff}
 .seg button[aria-pressed=true] small{color:#c3b2ff}
 .seg.full{display:flex}.seg.full button{flex:1;padding:0 6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid #3a2766;background:#130b2c;color:var(--w);font:700 13.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--ln2);background:#130b2c;color:var(--w);font:700 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:#5a46a0}
+.btn:disabled{opacity:.4;cursor:default}
 .btn.pri{background:var(--lav);border-color:var(--lav);color:var(--pd);font-weight:800}
 .btn.pri:hover{background:#d4c7ff}
+.btn.sm{min-height:32px;padding:0 10px;font-size:12.5px;border-radius:8px}
+.btn.ic{padding:0 10px}
 .btn.wide{width:100%}
-.btn svg{width:16px;height:16px}
+.btn.dan{color:#ff8f9a}
+.btn.on{background:#2c1c58;border-color:var(--lav)}
+.btn svg{width:16px;height:16px;flex:none}
 :where(.stu) :focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 .pane{background:#100926;border:1px solid #251a4b;border-radius:16px}
-/* gallery */
-.gal{grid-area:gal;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:12px;scrollbar-width:thin}
-.gal h2,.insp h2{font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9d90c6;margin:2px 4px 10px}
+.lp,.rp{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin;scrollbar-color:#33235f transparent}
+.lp{grid-area:lp}.rp{grid-area:rp}
+.shd{display:none}
+/* left tabs */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px;position:sticky;top:0;background:#100926;z-index:2;border-bottom:1px solid #221748;border-radius:16px 16px 0 0}
+.tabs button{min-height:36px;border:0;border-radius:8px;background:transparent;color:#b9aed6;font:700 12.5px Inter,sans-serif;cursor:pointer}
+.tabs button:hover{color:#fff}
+.tabs button[aria-selected=true]{background:#2c1c58;color:#fff}
+.lpb{padding:14px 14px 18px;display:grid;gap:16px}
+h3.k{font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:0 0 -6px}
+.hint{font:500 12px/1.5 Inter,sans-serif;color:var(--mu2);margin:0}
+.hint b{color:#cfc4ec;font-weight:700}
+/* template gallery */
 .gg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tc{display:grid;gap:7px;padding:6px 6px 9px;border:1px solid #251a4b;border-radius:12px;background:#0b0620;color:var(--w);text-align:left;cursor:pointer;font:inherit}
+.tc{display:grid;gap:6px;padding:6px 6px 9px;border:1px solid #251a4b;border-radius:12px;background:#0b0620;color:var(--w);text-align:left;cursor:pointer;font:inherit;align-content:start}
 .tc:hover{border-color:#4a3888}
 .tc[aria-pressed=true]{border-color:var(--lav);box-shadow:0 0 0 1px var(--lav)}
-.tc canvas{width:100%;aspect-ratio:4/5;border-radius:7px;background:#1d0f38;display:block}
+.tc .th{width:100%;aspect-ratio:4/5;border-radius:7px;background:#1d0f38;display:block;object-fit:cover}
+.tc .th.blank{display:grid;place-items:center;font:700 12px Inter,sans-serif;color:var(--mu2);border:1px dashed #3a2766;background:#0e0826}
 .tc b{font:700 12.5px/1.2 Inter,sans-serif;padding:0 2px}
-.tc small{font:500 11px/1.3 Inter,sans-serif;color:#8d80b8;padding:0 2px;margin-top:-4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
-.tc{align-content:start}
+.tc small{font:500 11px/1.3 Inter,sans-serif;color:#8d80b8;padding:0 2px;margin-top:-3px}
+/* element tiles */
+.addt{display:grid;gap:6px}
+.addt button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #251a4b;background:#0b0620;color:#F4F2EE;cursor:pointer;line-height:1.1}
+.addt button:hover{border-color:#4a3888}
+.addt .a1{font:400 26px Anton,sans-serif;text-transform:uppercase}
+.addt .a2{font:800 17px Inter,sans-serif}
+.addt .a3{font:500 14px Inter,sans-serif;color:#cfc4ec}
+.addt .a4{font:800 11.5px Inter,sans-serif;letter-spacing:.16em;color:var(--lav)}
+.addt .a5{font:400 30px Anton,sans-serif;color:var(--lav)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{aspect-ratio:1;border-radius:10px;border:1px solid #251a4b;background:#0b0620;cursor:pointer;display:grid;place-items:center;padding:8px;color:var(--mu);font:700 10.5px Inter,sans-serif;gap:6px;align-content:center;position:relative}
+.tile:hover{border-color:#4a3888;color:#fff}
+.tile i{display:block}
+.tile .s-rect{width:46px;height:30px;background:var(--lav)}
+.tile .s-round{width:46px;height:30px;background:var(--lav);border-radius:8px}
+.tile .s-panel{width:46px;height:30px;background:#ffffff1c;border-radius:8px;border:1px solid #ffffff22}
+.tile .s-circle{width:36px;height:36px;background:var(--lav);border-radius:50%}
+.tile .s-ring{width:32px;height:32px;border:4px solid var(--lav);border-radius:50%}
+.tile .s-line{width:48px;height:4px;background:var(--lav)}
+.tile .s-fade{width:46px;height:34px;background:linear-gradient(#0a062000,#0a0620);border:1px solid #ffffff22;border-radius:4px}
+.stks{display:flex;flex-wrap:wrap;gap:8px}
+.stk{border:0;cursor:pointer;font:900 11px Inter,sans-serif;letter-spacing:.08em;padding:8px 12px;border-radius:999px;background:var(--lav);color:var(--pd)}
+.stk.tag{border-radius:4px}
+.stk.out{background:transparent;border:2px solid #F4F2EE;color:#F4F2EE}
+.stk.stamp{background:transparent;border:3px double var(--lav);color:var(--lav);border-radius:50%;font:400 13px Anton,sans-serif;letter-spacing:.04em;padding:14px 8px;transform:rotate(-10deg)}
+.stk.disc{border-radius:50%;width:42px;height:42px;padding:0;font:400 17px Anton,sans-serif}
+.stk.dot::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.brand{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.brand button{min-height:58px;border-radius:10px;border:1px solid #251a4b;background:#0b0620;cursor:pointer;display:grid;place-items:center;padding:10px;color:#cfc4ec;font:700 12px Inter,sans-serif}
+.brand button:hover{border-color:#4a3888}
+.brand img{max-width:100%;max-height:26px}
+.crg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-height:260px;overflow:auto;scrollbar-width:thin}
+.crg button{aspect-ratio:1;border-radius:9px;border:1px solid #251a4b;background:#0b0620;cursor:pointer;padding:6px;display:grid;place-items:center}
+.crg button:hover{border-color:#4a3888}
+.crg img{width:100%;height:100%;object-fit:contain}
+.dl{display:grid;gap:6px}
+.dl button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid #251a4b;background:#0b0620;color:var(--w);cursor:pointer;font:inherit}
+.dl button:hover{border-color:#4a3888}
+.dl b{font:700 13px Inter,sans-serif}
+.dl small{font:500 11.5px Inter,sans-serif;color:#8d80b8;grid-column:1}
+.dl em{grid-row:1/3;grid-column:2;font:800 18px Inter,sans-serif;color:var(--lav);font-style:normal}
+.dl button.on{border-color:var(--lav)}
+/* uploads */
+.lic{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:10px;background:#1a1040;border:1px solid #33235f;font:600 12.5px/1.45 Inter,sans-serif;color:#cfc4ec;cursor:pointer}
+.lic input{accent-color:var(--lav);width:18px;height:18px;margin:1px 0 0;flex:none}
+.drop{border:1.5px dashed #3a2766;border-radius:12px;padding:20px 12px;text-align:center;display:grid;gap:10px;justify-items:center;color:var(--mu);font:600 12.5px Inter,sans-serif}
+.drop.dis{opacity:.5}
+.upg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.upg div{position:relative}
+.upg button.u{width:100%;aspect-ratio:1;border-radius:10px;border:1px solid #251a4b;background:#0b0620 center/cover;cursor:pointer;padding:0}
+.upg button.u:hover{border-color:#4a3888}
+.upg button.x{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:#0a0620d0;color:#fff;font:700 13px/1 Inter,sans-serif;cursor:pointer}
 /* stage */
-.stage{grid-area:stage;position:sticky;top:12px;height:calc(100vh - 24px);min-height:560px;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;
-  background:#0a0620 radial-gradient(#ffffff0c 1px,transparent 1px) 0 0/18px 18px}
-.view{overflow:auto;display:grid;place-items:center;padding:24px;min-height:0}
-.view canvas{display:block;box-shadow:0 30px 60px #000a,0 0 0 1px #ffffff10;border-radius:4px;background:#1d0f38}
-.sbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid #251a4b;font:600 12px Inter,sans-serif;color:#8d80b8;background:#0c0722}
-.sbar .seg button{min-height:28px;padding:0 10px;font-size:12px}
+.stage{grid-area:stage;position:sticky;top:12px;height:calc(100vh - 24px);min-height:560px;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:#0a0620 radial-gradient(#ffffff0c 1px,transparent 1px) 0 0/18px 18px}
+.view{overflow:auto;display:flex;min-height:0;padding:28px;overscroll-behavior:contain}
+.board{margin:auto;box-shadow:0 30px 70px #000b,0 0 0 1px #ffffff14;line-height:0;flex:none}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 12px;border-top:1px solid #251a4b;font:600 12px Inter,sans-serif;color:#8d80b8;background:#0c0722}
+.sbar .seg button{min-height:26px;padding:0 9px;font-size:12px}
 .keys{display:flex;gap:12px;flex-wrap:wrap}
-kbd{font:700 11px Inter,sans-serif;background:#1c1240;border:1px solid #33235f;border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:#cfc4ec}
+kbd{font:700 11px Inter,sans-serif;background:#1c1240;border:1px solid #33235f;border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:#cfc4ec}
+.busy{position:absolute;inset:0;display:grid;place-items:center;background:#0a0620c0;font:700 14px Inter,sans-serif;color:#fff;z-index:5}
 /* inspector */
-.insp{grid-area:insp;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin}
 .sec{border-bottom:1px solid #221748}
 .sec:last-child{border-bottom:0}
-.sec summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:15px 16px;cursor:pointer;font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cfc4ec}
-.sec summary::-webkit-details-marker{display:none}
-.sec summary::after{content:"";width:7px;height:7px;border-right:2px solid #7f72a8;border-bottom:2px solid #7f72a8;transform:rotate(45deg);margin-top:-4px;transition:transform .15s}
-.sec[open] summary::after{transform:rotate(-135deg);margin-top:4px}
-.sec .bd{display:grid;gap:14px;padding:0 16px 18px}
-.fld{display:grid;gap:7px;min-width:0}
+.sec>summary,.sec>h2{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px;margin:0;cursor:pointer;font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cfc4ec}
+.sec>h2{cursor:default}
+.sec>summary::-webkit-details-marker{display:none}
+.sec>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--mu2);border-bottom:2px solid var(--mu2);transform:rotate(45deg);margin-top:-4px;transition:transform .15s}
+.sec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.sec .bd{display:grid;gap:13px;padding:0 16px 16px}
+.oname{width:100%;font:700 15px Inter,sans-serif;padding:6px 8px;margin:-4px -8px;border:1px solid transparent;border-radius:8px;background:transparent;color:#fff;outline:none}
+.oname:hover{border-color:#33235f}.oname:focus{border-color:var(--lav);background:#0a0620}
+.fld{display:grid;gap:6px;min-width:0}
 .fld>span{font:600 12px Inter,sans-serif;color:#b9aed6;display:flex;justify-content:space-between;gap:8px}
-.fld>span em{font-style:normal;color:#7f72a8;font-weight:500}
-.fld select,.fld input[type=text],.fld input[type=number],.fld textarea,.find input{width:100%;font:600 14px Inter,sans-serif;padding:10px 11px;border-radius:9px;border:1px solid #33235f;background:#0a0620;color:var(--w);outline:none;min-width:0}
-.find input{font-size:14px;padding:10px 11px;border-width:1px;border-radius:9px}
-.fld textarea{font:500 13px/1.45 Inter,sans-serif;resize:vertical;min-height:84px}
+.fld>span em{font-style:normal;color:var(--mu2);font-weight:500}
+.fld select,.fld input[type=text],.fld input[type=number],.fld textarea,.find input{width:100%;font:600 13.5px Inter,sans-serif;padding:9px 10px;border-radius:9px;border:1px solid #33235f;background:#0a0620;color:var(--w);outline:none;min-width:0}
+.fld textarea{font:500 13px/1.45 Inter,sans-serif;resize:vertical;min-height:70px}
 .fld select:focus,.fld input:focus,.fld textarea:focus{border-color:var(--lav)}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld input[type=range]{width:100%;accent-color:var(--lav)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.nums label{display:flex;align-items:center;gap:6px;border:1px solid #33235f;border-radius:9px;background:#0a0620;padding:0 8px}
+.nums label:focus-within{border-color:var(--lav)}
+.nums span{font:700 11px Inter,sans-serif;color:var(--mu2);width:12px}
+.nums input{width:100%;min-width:0;border:0;background:transparent;color:#fff;font:600 13px Inter,sans-serif;padding:8px 0;outline:none}
 .chip{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;background:#1a1040;border:1px solid #33235f}
 .chip img{width:26px;height:26px;object-fit:contain}
-.chip b{font:700 13.5px Inter,sans-serif;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chip small{font:500 11.5px Inter,sans-serif;color:#9d90c6}
+.chip b{font:700 13px Inter,sans-serif;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip small{font:500 11.5px Inter,sans-serif;color:var(--mu)}
 .chip div{min-width:0}
-.sws{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.sws button{width:28px;height:28px;border-radius:50%;border:2px solid #0a0620;box-shadow:0 0 0 1px #3a2766;cursor:pointer;padding:0}
+.sws{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.sws button{width:26px;height:26px;border-radius:50%;border:2px solid var(--hd);box-shadow:0 0 0 1px var(--ln2);cursor:pointer;padding:0;position:relative}
+.sws button.tk::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1.5px solid #ffffffa0;mix-blend-mode:difference}
 .sws button[aria-pressed=true]{box-shadow:0 0 0 2px var(--w)}
-.sws input[type=color]{width:34px;height:30px;border:1px solid #3a2766;border-radius:8px;background:#0a0620;padding:2px;cursor:pointer}
+.sws input[type=color]{width:32px;height:28px;border:1px solid var(--ln2);border-radius:8px;background:var(--hd);padding:2px;cursor:pointer}
+.sws .none{background:repeating-linear-gradient(45deg,#0a0620 0 4px,#3a2766 4px 6px)}
 .tog{display:flex;align-items:center;justify-content:space-between;font:600 13px Inter,sans-serif;color:#cfc4ec;cursor:pointer}
 .tog input{appearance:none;width:38px;height:22px;border-radius:11px;background:#2a1d55;position:relative;cursor:pointer;transition:background .15s;margin:0}
 .tog input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#b9aed6;transition:transform .15s}
 .tog input:checked{background:var(--lav)}.tog input:checked::after{transform:translateX(16px);background:var(--pd)}
-.hint{font:500 11.5px/1.45 Inter,sans-serif;color:#7f72a8;margin:0}
+.rows{display:grid;gap:6px}
+.rows div{display:grid;grid-template-columns:20px 1fr 74px;gap:6px;align-items:center}
+.rows b{font:400 15px Anton,sans-serif;color:var(--mu);text-align:center}
+.rows input{width:100%;min-width:0;font:600 12.5px Inter,sans-serif;padding:7px 8px;border-radius:8px;border:1px solid #33235f;background:#0a0620;color:#fff;outline:none}
+.rows input:focus{border-color:var(--lav)}
+/* layers */
+.lyr{list-style:none;margin:0;padding:0 8px 10px;display:grid;gap:2px}
+.lyr li{display:grid;grid-template-columns:1fr repeat(4,28px);align-items:center;gap:2px;border-radius:8px}
+.lyr li.on{background:#2c1c58}
+.lyr li.off .ln{opacity:.45}
+.lyr button{height:30px;border:0;background:transparent;color:#b9aed6;cursor:pointer;border-radius:6px;font:600 12.5px Inter,sans-serif;display:grid;place-items:center;padding:0}
+.lyr button:hover{background:#ffffff10;color:#fff}
+.lyr .ln{text-align:left;padding:0 8px;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;min-width:0}
+.lyr .ln span{overflow:hidden;text-overflow:ellipsis}
+.lyr .ln i{font:800 9.5px Inter,sans-serif;font-style:normal;letter-spacing:.06em;color:var(--mu2);background:#ffffff0d;border-radius:4px;padding:2px 5px;flex:none;text-transform:uppercase}
+.lyr svg{width:15px;height:15px}
+.lyr button[aria-pressed=true]{color:var(--lav)}
+.lyr li.fixed .ln{cursor:default}
+.mtabs{display:none}
 /* responsive */
-@media(max-width:1180px){
-  .stu{grid-template-columns:minmax(0,1fr) 330px;grid-template-areas:"top top" "gal gal" "stage insp"}
-  .gal{position:static;max-height:none;overflow:hidden}
-  .gg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:108px;overflow-x:auto;padding-bottom:6px}
-}
-@media(max-width:760px){
-  .stu{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "stage" "gal" "insp"}
-  .stage{position:static;height:auto;min-height:0}
-  .view{padding:14px}
-  .insp{position:static;max-height:none}
-  .stu-top .tools{width:100%}
-  .stu-top .seg{width:100%}.stu-top .seg button{flex:1;padding:0 4px}
-  .stu-top .seg button small{display:none}
-  .stu-top .acts{display:grid;grid-template-columns:1fr 1fr;width:100%}
+@media(max-width:1240px){.stu{grid-template-columns:268px minmax(0,1fr) 288px}.stu-top .keys{display:none}}
+@media(max-width:980px){
+  main{padding-top:8px}
+  .stu{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "stage";gap:8px;padding-bottom:70px}
+  .stu-top h1{font-size:24px}
+  .stu-top .hide-m{display:none}
+  .stage{position:relative;top:0;height:62vh;min-height:360px}
+  .view{padding:12px}
   .keys{display:none}
-  .sbar .seg{display:none}
+  .lp,.rp{position:fixed;left:0;right:0;bottom:58px;top:auto;max-height:58vh;z-index:40;border-radius:18px 18px 0 0;transform:translateY(110%);transition:transform .22s ease;box-shadow:0 -20px 50px #000a;visibility:hidden}
+  .lp.open,.rp.open{transform:none;visibility:visible}
+  .shd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 0;position:sticky;top:0;background:#100926;z-index:3}
+  .shd b{font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+  .lp .tabs{display:none}
+  .mtabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;height:58px;background:#0c0722;border-top:1px solid #251a4b;z-index:41;padding:0 4px env(safe-area-inset-bottom)}
+  .mtabs button{border:0;background:transparent;color:#b9aed6;font:700 12px Inter,sans-serif;cursor:pointer;border-radius:10px;margin:6px 2px;position:relative}
+  .mtabs button[aria-pressed=true]{background:#2c1c58;color:#fff}
+  .mtabs button.has::after{content:"";position:absolute;top:7px;right:12px;width:7px;height:7px;border-radius:50%;background:var(--lav)}
 }
+@media(max-width:560px){.stu-top .fmtseg button small{display:none}.stu-top .fmtseg button{padding:0 8px}.btn.lbl span{display:none}}
 </style>
 </head>
 <body class="g">
@@ -134,8 +234,8 @@ kbd{font:700 11px Inter,sans-serif;background:#1c1240;border:1px solid #33235f;b
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797630285"></script>
-<script src="acct.js?v=1797630285"></script>
+<script src="games.js?v=1797631073"></script>
+<script src="acct.js?v=1797631073"></script>
 <script>
 
 const { esc, toast, load } = OP;
@@ -244,11 +344,10 @@ const al = (h, a) => { const [r, g, b] = rgb(h); return `rgba(${r},${g},${b},${a
 const lum = h => { const c = rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
 const con = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
 
-/* ---------- state ---------- */
-const DEF = { tpl: "leaders", fmt: "post", theme: "purple", accent: "", bg: "rings", logo: true, handle: "", club: "", txt: {}, d: {}, zoom: "fit" };
-let S = Object.assign({}, DEF, OP.store.get("studio.v2", {}));
-S.txt = S.txt || {}; S.d = S.d || {};
-let saveT; const save = () => { clearTimeout(saveT); saveT = setTimeout(() => OP.store.set("studio.v2", S), 300); };
+/* ---------- page settings (theme, accent, background, handle) ---------- */
+let S = Object.assign({ theme: "purple", accent: "", bg: "rings", club: "", handle: "" }, OP.store.get("studio.v3.page", {}));
+S.logo = true; S.txt = {}; S.d = {};
+const savePage = () => OP.store.set("studio.v3.page", { theme: S.theme, accent: S.accent, bg: S.bg, club: S.club, handle: S.handle });
 
 /* ---------- theme ---------- */
 function theme(tp, d) {
@@ -429,6 +528,7 @@ function footer(c, W, H, f, T, foot) {
 /* ---------- shared renderers ---------- */
 // ranked list of players. items: {p, v (bar value), val (string), sub, glyph}
 async function rankList(c, b, items, T, o = {}) {
+  if (o.ov) items = items.map((it, i) => { const v = o.ov[i]; if (!v) return it; const p = Object.assign({}, it.p); if (v.name) { p.full = p.name = v.name; } return Object.assign({}, it, { p, val: v.val || it.val }); });
   const n = items.length; if (!n) return empty(c, b, T, "No players match these filters");
   const cols = b.h / n < 58 && b.w > 1300 ? 2 : 1, per = Math.ceil(n / cols), gx = b.w * .03;
   const cw = (b.w - gx * (cols - 1)) / cols, rh = Math.min(b.h / per, cols === 2 ? 104 : 116), gap = Math.max(5, rh * .1), h = rh - gap;
@@ -500,7 +600,7 @@ const TPL = {
     team: d => { const r = ranked(d.stat, pool(d))[0]; return r && r[0].team; },
     auto: d => ({ eyebrow: `${lgName(d.lg)}${d.pos ? " · " + POSP[d.pos] : ""}`, title: ST[d.stat][0], sub: `Top ${d.n} this season${d.mm ? `, minimum ${d.mm} minutes` : ""}.`, foot: ST[d.stat][4] === "%" ? "Rates need a minimum number of attempts to qualify." : "",
       cap: `${ST[d.stat][0]}, top ${d.n}, ${lgName(d.lg)}${d.pos ? ", " + POSP[d.pos] : ""}${d.mm ? ` (${d.mm}+ minutes)` : ""}.` }),
-    draw: (c, b, d, T) => rankList(c, b, ranked(d.stat, pool(d)).slice(0, d.n).map(([p, v]) => ({ p, v, val: fmtV(d.stat, v), sub: subLine(p, POSS[p.pos]) })), T, { lo: LO(d.stat) })
+    draw: (c, b, d, T) => rankList(c, b, ranked(d.stat, pool(d)).slice(0, d.n).map(([p, v]) => ({ p, v, val: fmtV(d.stat, v), sub: subLine(p, POSS[p.pos]) })), T, { lo: LO(d.stat), ov: d.ov })
   },
   h2h: {
     n: "Head to head", s: "Two players, bars and radar",
@@ -878,7 +978,7 @@ const TPL = {
     team: d => null,
     auto: d => ({ eyebrow: `${lgName(d.lg)} · aged ${d.age} or under`, title: `Young *talents*`, sub: `Ranked by ${lc(d.stat)}${d.mm ? `, minimum ${d.mm} minutes` : ""}.`, foot: "",
       cap: `The best players aged ${d.age} or under in ${lgName(d.lg)}, ranked by ${lc(d.stat)}.` }),
-    draw: (c, b, d, T) => rankList(c, b, ranked(d.stat, pool(d, p => p.age && p.age <= d.age)).slice(0, d.n).map(([p, v]) => ({ p, v, val: fmtV(d.stat, v), sub: subLine(p, `${p.age} yrs`) })), T, { lo: LO(d.stat) })
+    draw: (c, b, d, T) => rankList(c, b, ranked(d.stat, pool(d, p => p.age && p.age <= d.age)).slice(0, d.n).map(([p, v]) => ({ p, v, val: fmtV(d.stat, v), sub: subLine(p, `${p.age} yrs`) })), T, { lo: LO(d.stat), ov: d.ov })
   },
   disc: {
     n: "Discipline", s: "Most booked players",
@@ -888,209 +988,950 @@ const TPL = {
     auto: d => ({ eyebrow: `${lgName(d.lg)} · discipline`, title: { yc: "Most yellow cards", rc: "Most red cards", fc: "Most fouls committed", fc90: "Fouls per 90" }[d.by], sub: "League matches this season.", foot: "", cap: `${ST[d.by][0]}, ${lgName(d.lg)}, this season.` }),
     draw(c, b, d, T) {
       const list = ranked(d.by, pool(d)).sort((a, z) => d.by === "yc" ? z[1] - a[1] || X(z[0], "rc") - X(a[0], "rc") : 0).slice(0, d.n);
-      return rankList(c, b, list.map(([p, v]) => ({ p, v, val: fmtV(d.by, v), sub: subLine(p, d.by === "yc" ? (X(p, "rc") ? `${X(p, "rc")} red` : "") : `${X(p, "yc")} yellow`), glyph: d.by === "yc" ? "#f2c230" : d.by === "rc" ? "#e0313f" : null })), T);
+      return rankList(c, b, list.map(([p, v]) => ({ p, v, val: fmtV(d.by, v), sub: subLine(p, d.by === "yc" ? (X(p, "rc") ? `${X(p, "rc")} red` : "") : `${X(p, "yc")} yellow`), glyph: d.by === "yc" ? "#f2c230" : d.by === "rc" ? "#e0313f" : null })), T, { ov: d.ov });
     }
   }
 };
 const ORDER = ["leaders", "h2h", "pct", "card", "table", "scatter", "podium", "club", "xi", "big", "young", "disc"];
-const D = k => { const d = S.d[k] = Object.assign(TPL[k].def(), S.d[k] || {}); return d; };
 
-/* ---------- render ---------- */
-async function render(cv, key, fk, thumb) {
+/* ---------- extra data blocks (charts) ---------- */
+TPL.bars = {
+  n: "Bar chart", s: "Top players as columns",
+  def: () => ({ stat: "g", lg: "", mm: 0, pos: "", n: 8 }),
+  ctl: [{ k: "stat", t: "stat", l: "Stat" }, { k: "lg", t: "lg", l: "League" }, { k: "pos", t: "seg", l: "Position", o: POSOPT }, { k: "n", t: "seg", l: "Players", o: [[5, "Top 5"], [8, "Top 8"], [10, "Top 10"]] }, MMOPT],
+  team: d => ranked(d.stat, pool(d))[0]?.[0].team,
+  auto: d => ({ eyebrow: `${lgName(d.lg)}${d.pos ? " · " + POSP[d.pos] : ""}`, title: ST[d.stat][0], sub: `Top ${d.n} this season${d.mm ? `, minimum ${d.mm} minutes` : ""}.`, foot: "", cap: `${ST[d.stat][0]}, top ${d.n}, ${lgName(d.lg)}.` }),
+  async draw(c, b, d, T) {
+    const list = ranked(d.stat, pool(d)).slice(0, d.n); if (!list.length) return empty(c, b, T, "No players match these filters");
+    const n = list.length, gap = b.w * .022, bw = (b.w - gap * (n - 1)) / n, lab = Math.min(b.h * .26, bw * 1.3), vf = Math.min(bw * .4, 70, b.h * .1);
+    const base = b.y + b.h - lab, maxH = base - b.y - vf * 1.5, lo = LO(d.stat), vals = list.map(x => x[1]), mx = Math.max(...vals), mn = Math.min(...vals);
+    c.fillStyle = T.line; c.fillRect(b.x, base, b.w, 2);
+    for (let i = 0; i < n; i++) {
+      const [p, v] = list[i], x = b.x + i * (bw + gap), frac = lo ? mn / Math.max(v, 1e-9) : (mx ? v / mx : 0), bh = Math.max(bw * .12, maxH * frac);
+      c.fillStyle = i === 0 ? T.acc : al(T.acc, T.dark ? .34 : .28); rr(c, x, base - bh, bw, bh, Math.min(12, bw * .14)); c.fill();
+      num(c, fmtV(d.stat, v), x + bw / 2, base - bh - vf * .32, F(0, vf, "Anton"), i === 0 ? T.acc : T.ink, "center");
+      const cs = Math.min(bw * .56, lab * .4); await crest(c, p.teamId, x + (bw - cs) / 2, base + lab * .1, cs, T);
+      const fs = Math.min(bw * .19, lab * .14); c.font = F(800, fs);
+      const sur = p.name.split(" ").slice(-1)[0];
+      T_(c, ell(c, sur, bw + gap * .6), x + bw / 2, base + lab * .1 + cs + fs * 1.35, F(800, fs), T.ink, "center");
+      c.font = F(500, fs * .78); T_(c, ell(c, p.team, bw + gap * .6), x + bw / 2, base + lab * .1 + cs + fs * 2.45, F(500, fs * .78), T.mute, "center");
+    }
+  }
+};
+TPL.radar = {
+  n: "Radar", s: "One or two players, percentiles",
+  def: () => ({ p1: defP(p => p.pos === "F"), p2: 0 }),
+  ctl: [{ k: "p1", t: "player", l: "Player" }, { k: "p2", t: "player", l: "Compare with", opt: true }],
+  team: d => P(d.p1)?.team,
+  auto: d => { const a = P(d.p1), b = P(d.p2); return { eyebrow: "Percentile radar", title: a ? (b ? `${a.name} *vs* ${b.name}` : a.full) : "", sub: a ? (b ? `${a.team} and ${b.team}.` : `${a.team}, ${LGS[a.lg]}.`) : "", foot: "Percentile against players in the same position across 8 leagues, 450+ minutes.", cap: a ? `${a.full}${b ? " vs " + b.full : ""}: percentile radar.` : "" }; },
+  draw(c, b, d, T) {
+    const ps = [P(d.p1), P(d.p2)].filter(Boolean); if (!ps.length) return empty(c, b, T, "Pick a player");
+    const set = ps.every(p => p.pos === "G") ? "gk" : "out", axes = RADAR[set], cols = [T.acc, T.acc2];
+    const lh = Math.min(70, b.h * .1), fs = lh * .42; let lx = b.x;
+    ps.forEach((p, i) => { c.fillStyle = cols[i]; rr(c, lx, b.y + lh * .28, fs * .9, fs * .9, fs * .2); c.fill(); c.font = F(800, fs); T_(c, p.full, lx + fs * 1.4, b.y + lh * .28 + fs * .78, F(800, fs), T.ink); lx += fs * 1.4 + c.measureText(p.full).width + fs * 1.6; });
+    const top = b.y + lh, hh = b.h - lh, R = Math.min(b.w, hh) / 2 - Math.max(34, Math.min(b.w, hh) * .15);
+    radar(c, b.x + b.w / 2, top + hh / 2, R, axes.map(a => a[1]), ps.map((p, i) => ({ color: cols[i], vals: axes.map(([k]) => pctile(k, p, peersOf(p))) })), T);
+  }
+};
+
+/* ---------- thumbnails (static render of each template) ---------- */
+const D = k => { const d = S.d[k] = Object.assign(TPL[k].def(), S.d[k] || {}); return d; };
+async function render(cv, key, fk) {
   const f = FMT[fk], [W, H] = f.s; if (cv.width !== W) cv.width = W; if (cv.height !== H) cv.height = H;
   const c = cv.getContext("2d"), tp = TPL[key], d = D(key), T = theme(tp, d);
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.textBaseline = "alphabetic"; ls(c, 0);
-  const a = tp.auto(d), tx = thumb ? {} : (S.txt[key] || {});
+  const a = tp.auto(d);
   background(c, W, H, T);
-  const y = await header(c, W, H, f, T, { eyebrow: tx.eyebrow ?? a.eyebrow, title: tx.title || a.title, sub: tx.sub ?? a.sub });
-  const foot = tx.foot ?? a.foot, g = Math.round(Math.min(W, H) * .045);
-  let box;
-  if (f.side) {
-    const sw = Math.round(W * f.side), bottom = footer(c, W, H, f, T, "");
-    if (foot) { c.font = F(500, f.ft * .9); let ly = y + f.ft * 2; for (const l of wrapLines(c, foot, sw, 4)) { T_(c, l, f.pad, ly, F(500, f.ft * .9), T.mute); ly += f.ft * 1.3; } }
-    const bx = f.pad + sw + 72; box = { x: bx, y: f.top + 4, w: W - f.pad - bx, h: bottom - g * .6 - f.top - 4 };
-  } else { const bottom = footer(c, W, H, f, T, foot); box = { x: f.pad, y: y + g, w: W - 2 * f.pad, h: bottom - g * .8 - (y + g) }; }
+  const y = await header(c, W, H, f, T, { eyebrow: a.eyebrow, title: a.title, sub: a.sub });
+  const g = Math.round(Math.min(W, H) * .045), bottom = footer(c, W, H, f, T, a.foot);
+  const box = { x: f.pad, y: y + g, w: W - 2 * f.pad, h: bottom - g * .8 - (y + g) };
   if (box.h > 60) await tp.draw(c, box, d, T, f);
 }
-const buf = document.createElement("canvas"); let tok = 0;
-async function draw() {
-  const my = ++tok; await fontsReady;
-  try { await render(buf, S.tpl, S.fmt); } catch (e) { console.error(e); return; }
-  if (my !== tok) return;
-  const cv = $("cv"); cv.width = buf.width; cv.height = buf.height; cv.getContext("2d").drawImage(buf, 0, 0);
-  fit(); caption(); save(); thumbsSoon();
-}
-const fontsReady = Promise.all(["400 80px Anton", "500 20px Inter", "600 20px Inter", "700 20px Inter", "800 20px Inter", "900 20px Inter"].map(f => document.fonts.load(f))).then(() => document.fonts.ready).catch(() => {});
-let thT, thTok = 0; const tbuf = document.createElement("canvas");
-function thumbsSoon() { clearTimeout(thT); thT = setTimeout(thumbs, 450); }
+(() => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"; document.head.append(l); })();
+const fontsReady = Promise.all(["400 80px Anton", "400 20px Inter", "500 20px Inter", "600 20px Inter", "700 20px Inter", "800 20px Inter", "900 20px Inter"].map(f => document.fonts.load(f))).then(() => document.fonts.ready).catch(() => {});
+const TH = {};
 async function thumbs() {
-  const my = ++thTok;
+  const cv = document.createElement("canvas"), sm = document.createElement("canvas"); sm.width = 216; sm.height = 270;
   for (const k of ORDER) {
-    if (my !== thTok) return; const el = document.querySelector(`canvas[data-th="${k}"]`); if (!el) continue;
-    try { await render(tbuf, k, "post", true); } catch (e) { continue; }
-    const x = el.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(tbuf, 0, 0, el.width, el.height);
+    try { await render(cv, k, "post"); } catch (e) { continue; }
+    const x = sm.getContext("2d"); x.imageSmoothingQuality = "high"; x.clearRect(0, 0, 216, 270); x.drawImage(cv, 0, 0, 216, 270);
+    TH[k] = sm.toDataURL("image/jpeg", .82);
+    const el = document.querySelector(`img[data-th="${k}"]`); if (el) el.src = TH[k];
     await new Promise(r => setTimeout(r, 0));
   }
 }
 
-/* ---------- UI ---------- */
-const ICON = { dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>',
-  cp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>' };
-const seg = (k, opts, v, cls = "") => `<div class="seg ${cls}" role="group" data-seg="${k}">${opts.map(([val, l, sm]) => `<button type="button" data-v='${JSON.stringify(val)}' aria-pressed="${JSON.stringify(val) === JSON.stringify(v)}">${l}${sm ? `<small>${sm}</small>` : ""}</button>`).join("")}</div>`;
-function statSelect(k, v) {
-  const groups = {}; for (const [key, s] of Object.entries(ST)) (groups[s[1]] = groups[s[1]] || []).push([key, s]);
-  return `<select data-k="${k}">${Object.entries(groups).map(([g, l]) => `<optgroup label="${g}">${l.map(([key, s]) => `<option value="${key}"${key === v ? " selected" : ""}>${esc(s[0])}${s[4] === "%" ? " (%)" : ""}</option>`).join("")}</optgroup>`).join("")}</select>`;
+/* ======================= editor (object canvas on Fabric.js 5.3.0, MIT) ======================= */
+function loadFabric() {
+  if (window.fabric) return Promise.resolve();
+  return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"; s.onload = ok; s.onerror = () => ko(new Error("fabric")); document.head.append(s); });
 }
-function ui() {
-  app.innerHTML = `<div class="stu">
-    <div class="stu-top"><h1>Creator <span>studio</span></h1>
-      <div class="tools">${seg("fmt", Object.entries(FMT).map(([k, f]) => [k, f.n, f.r]), S.fmt)}
-        <div class="tools acts"><button class="btn" id="cap1">${ICON.cp}Copy caption</button><button class="btn pri" id="dl1">${ICON.dl}Download PNG</button></div></div></div>
-    <nav class="gal pane" aria-label="Templates"><h2>Templates</h2><div class="gg">${ORDER.map(k => `<button type="button" class="tc" data-t="${k}" aria-pressed="${k === S.tpl}"><canvas data-th="${k}" width="216" height="270"></canvas><b>${TPL[k].n}</b><small>${TPL[k].s}</small></button>`).join("")}</div></nav>
-    <section class="stage pane" aria-label="Preview"><div class="view" id="view"><canvas id="cv" width="1080" height="1350" aria-label="Graphic preview"></canvas></div>
-      <div class="sbar"><span id="dims"></span><div class="keys"><span><kbd>[</kbd> <kbd>]</kbd> template</span><span><kbd>1</kbd>–<kbd>4</kbd> format</span><span><kbd>Ctrl</kbd> <kbd>S</kbd> download</span></div>${seg("zoom", [["fit", "Fit"], ["50", "50%"], ["100", "100%"]], S.zoom)}</div></section>
-    <aside class="insp pane" aria-label="Inspector">
-      <details class="sec" open><summary>Data</summary><div class="bd" id="dataBd"></div></details>
-      <details class="sec" open><summary>Text</summary><div class="bd" id="textBd"></div></details>
-      <details class="sec" open><summary>Design</summary><div class="bd" id="designBd"></div></details>
-      <details class="sec" open><summary>Export</summary><div class="bd" id="expBd"></div></details>
-    </aside></div>`;
-  $("dl1").onclick = download; $("cap1").onclick = copyCaption;
-  document.querySelector(".gal").onclick = e => { const b = e.target.closest(".tc"); if (b) setTpl(b.dataset.t); };
-  app.addEventListener("click", e => {
-    const b = e.target.closest(".seg button"); if (!b) return; const sg = b.parentNode.dataset.seg, v = JSON.parse(b.dataset.v);
-    [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x === b));
-    if (sg === "fmt") { S.fmt = v; draw(); exportPanel(); }
-    else if (sg === "zoom") { S.zoom = v; fit(); save(); }
-    else if (sg.startsWith("d:")) { D(S.tpl)[sg.slice(2)] = v; if (sg === "d:comp") dataPanel(); draw(); }
-    else if (sg.startsWith("s:")) { S[sg.slice(2)] = v; designPanel(); draw(); }
+let C = null, FK = "post", hist = [], hpos = -1, mute = 0, PRESET = null, clip = null, ZM = "fit", guideLines = [], exporting = false, tab = "tpl", capEdited = false, PT = null, TSIG = "";
+const PROPS = ["op", "name", "selectable", "evented", "editable", "lockMovementX", "lockMovementY", "lockScalingX", "lockScalingY", "lockRotation", "hasControls"];
+const WH = () => FMT[FK].s;
+const objs = () => C ? C.getObjects() : [];
+const isBlock = o => !!o && o.type === "opBlock";
+const isData = o => isBlock(o) && o.op.k === "data";
+const isText = o => !!o && (o.type === "textbox" || o.type === "i-text" || o.type === "text");
+const isBg = o => isBlock(o) && o.op.k === "bg";
+const dataBlocks = () => objs().filter(isData);
+const hasData = () => dataBlocks().length > 0;
+const uid = () => Math.random().toString(36).slice(2, 9);
+const clone = v => v == null ? v : JSON.parse(JSON.stringify(v));
+const meas = document.createElement("canvas").getContext("2d");
+
+/* page theme (from the first data block's club when the theme is "club") */
+function pageTheme() {
+  const b = dataBlocks()[0], tp = b ? TPL[b.op.tpl] : {};
+  PT = theme(tp, b ? b.op.d : {});
+  TSIG = JSON.stringify([S.theme, S.accent, S.bg, S.club, PT.bg1, PT.bg2, PT.acc, PT.acc2]);
+  return PT;
+}
+function blockT(o) {
+  let T = PT || pageTheme();
+  if (o.op.acc) { const a = rc(o.op.acc, T); T = Object.assign({}, T, { acc: a, accHi: a, accLo: al(a, .2) }); T.accInk = lum(a) > .32 ? "#1D0F38" : "#F4F2EE"; }
+  return T;
+}
+const rc = (v, T = PT) => typeof v === "string" && v.startsWith("tok:") ? T[v.slice(4)] : v;
+const TOKS = [["ink", "Text colour"], ["mute", "Muted"], ["acc", "Accent"], ["acc2", "Second accent"]];
+const PALETTE = ["#F4F2EE", "#1D0F38", "#2F1857", "#C3B2FF", "#E8B931", "#2fbf71", "#ff5c6c", "#5b8cff", "#000000"];
+
+/* ---------- rendered elements: one class for background, logos, crests, images, stickers and data blocks ---------- */
+const MEMO = new Map();
+function memo(k, v) { MEMO.set(k, v); if (MEMO.size > 80) MEMO.delete(MEMO.keys().next().value); }
+function containImg(c, im, w, h) { if (!im) return; const r = Math.min(w / im.width, h / im.height), dw = im.width * r, dh = im.height * r; c.imageSmoothingQuality = "high"; c.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh); }
+async function tintImg(src, color) {
+  const key = src + "|" + color; if (tinted[key]) return tinted[key];
+  const i = await img(src); if (!i) return null; if (!color) return i;
+  const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const x = c.getContext("2d");
+  x.drawImage(i, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
+  return tinted[key] = c;
+}
+const STK = {
+  official: { n: "Official", txt: "OFFICIAL", st: "stamp", bg: "", fg: "tok:acc" },
+  breaking: { n: "Breaking", txt: "BREAKING", st: "tag", bg: "#ff5c6c", fg: "#F4F2EE" },
+  sotd: { n: "Stat of the day", txt: "STAT OF THE DAY", st: "pill", bg: "tok:acc", fg: "tok:accInk" },
+  live: { n: "Live", txt: "LIVE", st: "dot", bg: "#ff5c6c", fg: "#F4F2EE" },
+  ft: { n: "Full time", txt: "FULL TIME", st: "outline", bg: "", fg: "tok:ink" },
+  transfer: { n: "Transfer", txt: "TRANSFER NEWS", st: "tag", bg: "#E8B931", fg: "#1D0F38" },
+  thread: { n: "Thread", txt: "THREAD", st: "pill", bg: "#F4F2EE", fg: "#1D0F38" },
+  swipe: { n: "Swipe", txt: "SWIPE FOR MORE", st: "outline", bg: "", fg: "tok:acc" },
+  vs: { n: "VS", txt: "VS", st: "disc", bg: "tok:acc", fg: "tok:accInk" }
+};
+const STKST = [["pill", "Pill"], ["tag", "Tag"], ["outline", "Outline"], ["dot", "Live dot"], ["stamp", "Stamp"], ["disc", "Disc"]];
+const round = op => op.st === "stamp" || op.st === "disc";
+function stkW(op, h) {
+  if (round(op)) return h;
+  meas.font = F(900, h * .4); ls(meas, h * .4 * .08); const w = meas.measureText(op.txt || " ").width; ls(meas, 0);
+  return Math.round(w + h * (op.st === "dot" ? 1.25 : .95));
+}
+const KINDS = {
+  bg: { n: "Background", draw: (c, w, h, op, T) => background(c, w, h, T) },
+  logo: { n: "Overplay wordmark", draw: async (c, w, h, op, T) => containImg(c, await tintImg("overplay-wordmark.png", rc(op.col || "tok:ink", T)), w, h) },
+  opf: { n: "OPF logo", draw: async (c, w, h, op, T) => containImg(c, await tintImg("opf.png", op.col ? rc(op.col, T) : ""), w, h) },
+  crest: { n: "Club badge", draw: async (c, w, h, op, T) => { const i = op.id ? await img(crestSrc(op.id)) : null; if (i) containImg(c, i, w, h); else { c.fillStyle = T.faint2; c.beginPath(); c.ellipse(w / 2, h / 2, w * .42, h * .42, 0, 0, 7); c.fill(); } } },
+  img: { n: "Image", draw: async (c, w, h, op, T) => {
+    const u = UP.get(op.up), im = u ? await img(u.url) : null;
+    const rad = op.circle ? 0 : Math.min(op.rad || 0, w / 2, h / 2), bw = op.bw || 0;
+    c.save();
+    if (op.circle) { c.beginPath(); c.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, 7); c.clip(); } else if (rad) { rr(c, 0, 0, w, h, rad); c.clip(); }
+    if (!im) { c.fillStyle = T.faint2; c.fillRect(0, 0, w, h); T_(c, "Image not in this browser", w / 2, h / 2, F(600, Math.max(14, Math.min(w, h) * .06)), T.mute, "center"); }
+    else if (op.fit === "contain") containImg(c, im, w, h);
+    else { const r = Math.max(w / im.width, h / im.height) * (op.zoom || 1), dw = im.width * r, dh = im.height * r; c.imageSmoothingQuality = "high"; c.drawImage(im, (w - dw) * (op.fx ?? .5), (h - dh) * (op.fy ?? .5), dw, dh); }
+    c.restore();
+    if (bw) { c.strokeStyle = rc(op.bc || "tok:acc", T); c.lineWidth = bw; if (op.circle) { c.beginPath(); c.ellipse(w / 2, h / 2, w / 2 - bw / 2, h / 2 - bw / 2, 0, 0, 7); } else rr(c, bw / 2, bw / 2, w - bw, h - bw, Math.max(0, rad - bw / 2)); c.stroke(); }
+  } },
+  sticker: { n: "Sticker", draw: (c, w, h, op, T) => {
+    const bg = rc(op.bg, T), fg = rc(op.fg, T), st = op.st, txt = op.txt || "";
+    if (st === "stamp") {
+      const r = Math.min(w, h) / 2 - h * .04; c.strokeStyle = fg; c.lineWidth = h * .045; c.beginPath(); c.arc(w / 2, h / 2, r, 0, 7); c.stroke();
+      c.lineWidth = h * .016; c.beginPath(); c.arc(w / 2, h / 2, r * .84, 0, 7); c.stroke();
+      let fs = h * .27; c.font = F(0, fs, "Anton"); while (c.measureText(txt).width > r * 1.45 && fs > 8) { fs -= 1; c.font = F(0, fs, "Anton"); }
+      T_(c, txt, w / 2, h / 2 + capH(c, F(0, fs, "Anton")) / 2, F(0, fs, "Anton"), fg, "center"); return;
+    }
+    if (st === "disc") { c.fillStyle = bg; c.beginPath(); c.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, 7); c.fill(); let fs = h * .44; c.font = F(0, fs, "Anton"); while (c.measureText(txt).width > w * .74 && fs > 8) { fs -= 1; c.font = F(0, fs, "Anton"); } T_(c, txt, w / 2, h / 2 + capH(c, F(0, fs, "Anton")) / 2, F(0, fs, "Anton"), fg, "center"); return; }
+    const rad = st === "tag" ? h * .1 : h / 2, lw = Math.max(2, h * .065);
+    if (st === "outline") { c.strokeStyle = fg; c.lineWidth = lw; rr(c, lw / 2, lw / 2, w - lw, h - lw, rad - lw / 2); c.stroke(); }
+    else { c.fillStyle = bg; rr(c, 0, 0, w, h, rad); c.fill(); }
+    const fs = h * .4; let tx = w / 2;
+    if (st === "dot") { const dr = h * .12, dx = h * .5; c.fillStyle = fg; c.beginPath(); c.arc(dx, h / 2, dr, 0, 7); c.fill(); tx = (dx + dr + h * .12 + w - h * .38) / 2; }
+    c.font = F(900, fs); ls(c, fs * .08); c.fillStyle = fg; c.textAlign = "center"; c.fillText(txt, tx + fs * .04, h / 2 + capH(c, F(900, fs)) / 2); c.textAlign = "left"; ls(c, 0);
+  } },
+  data: { n: "Data", draw: async (c, w, h, op, T) => { const tp = TPL[op.tpl]; if (!tp) return; await tp.draw(c, { x: 0, y: 0, w, h }, op.d, T, { s: [w, h] }); } }
+};
+const bkey = o => [Math.round(o.width), Math.round(o.height), JSON.stringify(o.op), TSIG].join("|");
+function paint(o) {
+  if (!isBlock(o)) return Promise.resolve();
+  const k = bkey(o);
+  if (o._k === k && o._cache) return Promise.resolve();
+  const m = MEMO.get(k); if (m) { o._cache = m; o._k = k; o.dirty = true; C && C.requestRenderAll(); return Promise.resolve(); }
+  if (o._pk === k && o._p) return o._p;
+  o._pk = k;
+  return o._p = (async () => {
+    const w = Math.max(1, Math.round(o.width)), h = Math.max(1, Math.round(o.height)), cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    const c = cv.getContext("2d"); c.textBaseline = "alphabetic"; ls(c, 0);
+    try { await KINDS[o.op.k].draw(c, w, h, o.op, blockT(o)); } catch (e) { console.error(e); }
+    memo(k, cv);
+    if (o._pk !== k) return;
+    o._cache = cv; o._k = k; o._p = null; o.dirty = true; C && C.requestRenderAll();
+  })();
+}
+const paintAll = () => Promise.all(objs().filter(isBlock).map(paint));
+function defineBlock() {
+  fabric.OpBlock = fabric.util.createClass(fabric.Rect, {
+    type: "opBlock",
+    initialize(opts) { opts = opts || {}; this.callSuper("initialize", opts); this.op = clone(opts.op) || { k: "bg" }; this.objectCaching = false; this.fill = "transparent"; this.strokeWidth = 0; },
+    toObject(p) { return this.callSuper("toObject", (p || []).concat(["op"])); },
+    _render(ctx) {
+      const w = this.width, h = this.height;
+      if (this._cache) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(this._cache, -w / 2, -h / 2, w, h); }
+      else if (!exporting && this.op.k !== "bg") { ctx.fillStyle = "rgba(195,178,255,.07)"; ctx.fillRect(-w / 2, -h / 2, w, h); }
+    }
   });
-  panels(); draw(); new ResizeObserver(fit).observe($("view"));
+  fabric.OpBlock.fromObject = (o, cb) => fabric.Object._fromObject("OpBlock", o, cb);
 }
-function setTpl(k) { S.tpl = k; document.querySelectorAll(".tc").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === k)); panels(); draw(); }
-function panels() { dataPanel(); textPanel(); designPanel(); exportPanel(); }
-function fld(label, inner, hint) { return `<label class="fld"><span>${label}${hint ? `<em>${hint}</em>` : ""}</span>${inner}</label>`; }
-function playerChip(p) { return p ? `<div class="chip"><img src="${crestSrc(p.teamId)}" alt=""><div><b>${esc(p.full)}</b><small>${esc(p.team)} · ${POSS[p.pos]} · ${p.min.toLocaleString("en")} min</small></div></div>` : `<div class="chip"><div><small>No player selected</small></div></div>`; }
-function dataPanel() {
-  const tp = TPL[S.tpl], d = D(S.tpl), bd = $("dataBd");
-  bd.innerHTML = tp.ctl.map(o => {
-    const v = d[o.k];
-    if (o.t === "stat") return fld(o.l, statSelect(o.k, v));
-    if (o.t === "lg") return fld(o.l, `<select data-k="${o.k}"><option value="">All 8 leagues</option>${Object.entries(LGS).map(([k, l]) => `<option value="${k}"${k === v ? " selected" : ""}>${l}</option>`).join("")}</select>`);
-    if (o.t === "num") return fld(o.l, `<input type="number" data-k="${o.k}" data-num="1" value="${v}" min="${o.min}" max="${o.max}" step="${o.step}" inputmode="numeric">`);
-    if (o.t === "seg") return `<div class="fld"><span>${o.l}</span>${seg("d:" + o.k, o.o, v, "full")}</div>`;
-    if (o.t === "sel") { const opts = typeof o.o === "function" ? o.o(d) : o.o; return fld(o.l, `<select data-k="${o.k}">${opts.map(([k, l]) => `<option value="${esc(k)}"${k == v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`); }
-    if (o.t === "text") return fld(o.l, `<input type="text" data-k="${o.k}" value="${esc(v || "")}" placeholder="${esc(o.ph || "")}" maxlength="140">`);
-    if (o.t === "comp") return fld(o.l, `<select data-k="${o.k}" data-re="1">${TB.comps.map(x => `<option value="${x.code}"${x.code === v ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>`);
-    if (o.t === "club") { const by = {}; CLUBS.forEach(cl => (by[cl.lg] = by[cl.lg] || []).push(cl));
-      return fld(o.l, `<select data-k="${o.k}" data-num="1">${Object.keys(LGS).filter(l => by[l]).map(l => `<optgroup label="${LGS[l]}">${by[l].map(cl => `<option value="${cl.id}"${cl.id == v ? " selected" : ""}>${esc(cl.name)}</option>`).join("")}</optgroup>`).join("")}</select>`); }
-    if (o.t === "player") return `<div class="fld"><span>${o.l}${o.opt && v ? `<em><a href="#" data-clear="${o.k}" style="color:#c3b2ff">Clear</a></em>` : ""}</span>${playerChip(P(v))}<div class="find"><input type="text" data-pick="${o.k}" placeholder="Search by name" aria-label="Search player for ${esc(o.l)}"></div></div>`;
-    return "";
-  }).join("");
-  bd.querySelectorAll("[data-pick]").forEach(inp => OP.search(inp, () => PL, p => { D(S.tpl)[inp.dataset.pick] = p.id; dataPanel(); draw(); }));
-  bd.querySelectorAll("[data-clear]").forEach(a => a.onclick = e => { e.preventDefault(); D(S.tpl)[a.dataset.clear] = 0; dataPanel(); draw(); });
-  bd.oninput = bd.onchange = e => {
-    const el = e.target; if (!el.dataset.k) return; let v = el.value; if (el.dataset.num) v = +v || 0;
-    D(S.tpl)[el.dataset.k] = v; if (el.dataset.re && e.type === "change") { D(S.tpl).hl = ""; dataPanel(); }
-    clearTimeout(dataPanel.t); dataPanel.t = setTimeout(draw, el.type === "text" || el.type === "number" ? 160 : 0);
-  };
+function block(op, x, y, w, h, name) { return new fabric.OpBlock({ left: x, top: y, width: w, height: h, op, name }); }
+/* per-type handles and flags (not saved in JSON, so re-applied after every load) */
+function decorate(o) {
+  if (!o.op) o.op = {};
+  if (isBg(o)) { o.set({ selectable: false, evented: false, hoverCursor: "default" }); return; }
+  if (isBlock(o) && ["logo", "opf", "crest", "sticker"].includes(o.op.k)) o.setControlsVisibility({ mt: false, mb: false, ml: false, mr: false });
+  if (isText(o)) o.setControlsVisibility({ mt: false, mb: false });
+  if (o.op.role === "credit") o.set("editable", false);
+  if (o.visible === false) o.set("evented", false);
 }
-function textPanel() {
-  const a = TPL[S.tpl].auto(D(S.tpl)), t = S.txt[S.tpl] || {}, bd = $("textBd");
-  const inp = (k, l, hint) => fld(l, `<input type="text" data-t="${k}" value="${esc(t[k] ?? "")}" placeholder="${esc(a[k] || "None")}" maxlength="120">`, hint);
-  bd.innerHTML = inp("title", "Title", "*word* highlights") + inp("eyebrow", "Label above title") + inp("sub", "Subtitle") + inp("foot", "Footnote") +
-    fld("Your handle", `<input type="text" id="handle" value="${esc(S.handle)}" placeholder="@${esc(user)}" maxlength="40">`) +
-    `<p class="hint">Empty fields use the automatic text shown in grey. The line "Data: Overplay" always stays on the graphic.</p><button class="btn" id="resetTxt" type="button">Reset text to automatic</button>`;
-  bd.oninput = e => {
-    const el = e.target;
-    if (el.id === "handle") S.handle = el.value; else if (el.dataset.t) { const o = S.txt[S.tpl] = S.txt[S.tpl] || {}; if (el.value === "") delete o[el.dataset.t]; else o[el.dataset.t] = el.value; }
-    clearTimeout(textPanel.t); textPanel.t = setTimeout(draw, 140);
-  };
-  $("resetTxt").onclick = () => { delete S.txt[S.tpl]; textPanel(); draw(); };
+function lockObj(o, v) { o.op.lock = v ? 1 : 0; o.set({ lockMovementX: v, lockMovementY: v, lockScalingX: v, lockScalingY: v, lockRotation: v, hasControls: !v }); if (isText(o) && o.op.role !== "credit") o.set("editable", !v); }
+
+/* ---------- element factories ---------- */
+function mkText(txt, o) {
+  const t = new fabric.Textbox(txt, Object.assign({ fontFamily: "Inter", fontWeight: 600, fontSize: 40, lineHeight: 1.22, width: 600, splitByGrapheme: false, op: {} }, o));
+  t.op = Object.assign({ t: { fill: "ink" } }, o && o.op); recolor(t); return t;
 }
-const SWATCH = [["", "Theme default"], ["#C3B2FF", "Lavender"], ["#E8B931", "Gold"], ["#2fbf71", "Green"], ["#ff5c6c", "Red"], ["#5b8cff", "Blue"], ["#F4F2EE", "White"]];
-function designPanel() {
-  const bd = $("designBd"), d = D(S.tpl), auto = TPL[S.tpl].team && TPL[S.tpl].team(d);
-  const teams = [...new Set(CLUBS.map(c => c.name))].filter(n => KIT[n]).sort();
-  bd.innerHTML = `<div class="fld"><span>Theme</span>${seg("s:theme", [["purple", "Overplay"], ["night", "Night"], ["light", "Light"], ["club", "Club"]], S.theme, "full")}</div>` +
-    (S.theme === "club" ? fld("Club colours", `<select id="clubTheme"><option value="">Automatic${auto ? " (" + esc(auto) + ")" : ""}</option>${teams.map(n => `<option${n === S.club ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`) : "") +
-    `<div class="fld"><span>Accent colour</span><div class="sws">${SWATCH.map(([c, l]) => `<button type="button" data-acc="${c}" title="${l}" aria-label="${l}" aria-pressed="${S.accent.toLowerCase() === c.toLowerCase()}" style="background:${c || "conic-gradient(#c3b2ff 0 50%,#2f1857 0)"}"></button>`).join("")}<input type="color" id="accPick" value="${S.accent || "#c3b2ff"}" aria-label="Custom accent colour"></div></div>` +
-    `<div class="fld"><span>Background</span>${seg("s:bg", [["rings", "Rings"], ["gradient", "Glow"], ["pitch", "Pitch"], ["plain", "Plain"]], S.bg, "full")}</div>` +
-    `<label class="tog">Overplay wordmark<input type="checkbox" id="logoT"${S.logo ? " checked" : ""}></label>`;
-  bd.onclick = e => { const b = e.target.closest("[data-acc]"); if (!b) return; S.accent = b.dataset.acc; designPanel(); draw(); };
-  $("accPick").oninput = e => { S.accent = e.target.value; bd.querySelectorAll("[data-acc]").forEach(x => x.setAttribute("aria-pressed", false)); clearTimeout(designPanel.t); designPanel.t = setTimeout(draw, 60); };
-  $("logoT").onchange = e => { S.logo = e.target.checked; draw(); };
-  const ct = $("clubTheme"); if (ct) ct.onchange = e => { S.club = e.target.value; draw(); };
+function recolor(o) { if (!o.op) return; if (o.op.t) for (const [a, k] of Object.entries(o.op.t)) o.set(a, PT[k]); if (o.op.hl) hlRecolor(o); }
+function hlRecolor(o) { for (const ln of Object.values(o.styles || {})) for (const s of Object.values(ln)) if (s.textBackgroundColor) { s.textBackgroundColor = PT.acc; if (s.fill) s.fill = PT.accInk; } o.dirty = true; }
+function setTitle(o, raw) {
+  const toks = titleTokens(raw || " "), styles = { 0: {} }; let i = 0;
+  toks.forEach((t, j) => { if (t.hl) { for (let q = 0; q < t.w.length; q++) styles[0][i + q] = { textBackgroundColor: PT.acc, fill: PT.accInk }; if (toks[j + 1] && toks[j + 1].hl) styles[0][i + t.w.length] = { textBackgroundColor: PT.acc }; } i += t.w.length + 1; });
+  o.set({ text: toks.map(t => t.w).join(" ") }); o.styles = styles; o.op.hl = 1; o.initDimensions(); o.dirty = true;
 }
-function exportPanel() {
-  const [W, H] = FMT[S.fmt].s;
-  $("expBd").innerHTML = `<button class="btn pri wide" id="dl2" type="button">${ICON.dl}Download PNG · ${W} × ${H}</button>
-    <button class="btn wide" id="dlAll" type="button">Download all four formats</button>
-    ${fld("Suggested caption", `<textarea id="capTx" rows="4"></textarea>`)}
-    <button class="btn wide" id="cap2" type="button">${ICON.cp}Copy caption</button>
-    <p class="hint">Please keep the credit "Data: Overplay" on the graphic and in your caption.</p>`;
-  $("dl2").onclick = download; $("cap2").onclick = copyCaption; $("dlAll").onclick = downloadAll;
-  caption(true);
+function titleRaw(o) { // text with *stars* around highlighted words
+  const words = o.text.split(" "); let i = 0, on = false; const out = [];
+  words.forEach((w, j) => { const h = !!(w && o.styles?.[0]?.[i]?.textBackgroundColor); const nx = words[j + 1], nh = !!(nx && o.styles?.[0]?.[i + w.length + 1]?.textBackgroundColor);
+    out.push((h && !on ? "*" : "") + w + (h && !nh ? "*" : "")); on = h && nh; i += w.length + 1; });
+  return out.join(" ");
 }
-let capEdited = false;
-function syncPh() { const a = TPL[S.tpl].auto(D(S.tpl)); document.querySelectorAll("#textBd [data-t]").forEach(el => el.placeholder = a[el.dataset.t] || "None"); }
-function caption(force) {
-  syncPh();
-  const el = $("capTx"); if (!el) return;
-  if (force) { capEdited = false; el.oninput = () => capEdited = true; }
-  if (capEdited) return;
-  const a = TPL[S.tpl].auto(D(S.tpl)); const h = (S.handle || "@" + user).trim();
-  el.value = `${a.cap || ""}\n\nData: Overplay (overplay.info)\nGraphic: ${h}`;
+function mkTitle(raw, s, x, y, w, extra) {
+  const t = mkText(" ", Object.assign({ fontFamily: "Anton", fontWeight: 400, fontSize: s, lineHeight: .9, left: x, top: y, width: w, name: "Headline", op: Object.assign({ t: { fill: "ink" }, role: "title" }, extra) }));
+  setTitle(t, raw); return t;
 }
+const TXT = {
+  head: () => mkTitle("YOUR *HEADLINE*", 110, 0, 0, Math.min(WH()[0] - 144, 860)),
+  sub: () => mkText("Subheading", { fontWeight: 800, fontSize: 44, width: 700, lineHeight: 1.15, name: "Subheading" }),
+  body: () => mkText("Body text. Click twice to edit, or type in the panel on the right.", { fontWeight: 500, fontSize: 30, width: 640, lineHeight: 1.4, name: "Body text", op: { t: { fill: "mute" } } }),
+  kick: () => mkText("LABEL", { fontWeight: 800, fontSize: 24, charSpacing: 140, width: 500, name: "Label", op: { t: { fill: "acc" } } }),
+  num: () => mkText("27", { fontFamily: "Anton", fontWeight: 400, fontSize: 320, lineHeight: .9, width: 520, name: "Big number", op: { t: { fill: "acc" } } })
+};
+function mkRect(o, t) { const r = new fabric.Rect(Object.assign({ width: 420, height: 260, strokeUniform: true, op: {} }, o)); r.op = Object.assign({ t: t || { fill: "acc" } }, o.op); recolor(r); return r; }
+function fadeFill(h) { return new fabric.Gradient({ type: "linear", gradientUnits: "pixels", coords: { x1: 0, y1: 0, x2: 0, y2: h }, colorStops: [{ offset: 0, color: "rgba(10,6,32,0)" }, { offset: 1, color: "rgba(10,6,32,.94)" }] }); }
+const SHP = {
+  rect: () => mkRect({ name: "Rectangle" }),
+  round: () => mkRect({ name: "Rounded rectangle", rx: 28, ry: 28 }),
+  panel: () => mkRect({ name: "Panel", rx: 24, ry: 24, width: 700, height: 420 }, { fill: "faint" }),
+  circle: () => { const e = new fabric.Ellipse({ rx: 150, ry: 150, strokeUniform: true, name: "Circle", op: { t: { fill: "acc" } } }); recolor(e); return e; },
+  ring: () => { const e = new fabric.Ellipse({ rx: 150, ry: 150, fill: "rgba(0,0,0,0)", strokeWidth: 10, strokeUniform: true, name: "Ring", op: { t: { stroke: "acc" } } }); recolor(e); return e; },
+  line: () => mkRect({ name: "Line", width: 600, height: 6 }),
+  fade: () => { const [W, H] = WH(), r = new fabric.Rect({ width: W, height: Math.round(H * .55), left: 0, top: H - Math.round(H * .55), name: "Fade", op: { k: "fade" } }); r.set("fill", fadeFill(r.height)); return r; }
+};
+const SHPN = [["rect", "Rectangle"], ["round", "Rounded"], ["panel", "Panel"], ["circle", "Circle"], ["ring", "Ring"], ["line", "Line"], ["fade", "Fade"]];
+function bgBlock() { const [W, H] = WH(); return block({ k: "bg" }, 0, 0, W, H, "Background"); }
+function logoBlock(x, y, h, col) { return block({ k: "logo", col: col || "tok:ink" }, x, y, Math.round(h * 1200 / 186), h, "Overplay wordmark"); }
+function creditText(f) { const t = mkText("Data: Overplay", { fontWeight: 600, fontSize: f.ft, name: "Data credit", op: { t: { fill: "mute" }, role: "credit" } }); t.set("width", Math.ceil(measW("Data: Overplay", F(600, f.ft))) + 4); t.set({ textAlign: "right" }); return t; }
+const measW = (s, font) => { meas.font = font; return meas.measureText(s).width; };
+const myHandle = () => (S.handle || "@" + user).trim();
+
+/* ---------- presets: each template becomes a set of editable objects ---------- */
+function buildPreset(k, d0) {
+  const f = FMT[FK], [W, H] = f.s, tp = TPL[k], d = Object.assign(tp.def(), clone(d0) || {}), a = tp.auto(d), id = uid();
+  PT = theme(tp, d);
+  const out = [bgBlock()], x = f.pad, side = !!f.side, maxW = side ? Math.round(W * f.side) : W - 2 * f.pad;
+  let y = f.top;
+  out.push(logoBlock(x, y, f.logo)); y += f.logo + f.eb * 1.25;
+  if (a.eyebrow) {
+    const r = f.eb * .26, e = mkText(a.eyebrow.toUpperCase(), { left: x + r * 2 + 14, top: y, fontSize: f.eb, fontWeight: 800, charSpacing: 140, lineHeight: 1.1, width: maxW - r * 2 - 14, name: "Label", op: { t: { fill: "acc" }, auto: "eyebrow", src: id } });
+    const dot = new fabric.Circle({ left: x, top: y + f.eb * .58 - r, radius: r, name: "Label dot", op: { t: { fill: "acc" } } }); recolor(dot);
+    out.push(dot, e); y += e.height + f.eb * .55;
+  }
+  const toks = titleTokens(a.title || " ");
+  const lay = layoutTitle(meas, toks, maxW, f.ts, f.tl) || layoutTitle(meas, toks, maxW, f.ts * .8, f.tl + 1) || { s: f.ts * .5 };
+  const t = mkTitle(a.title || " ", lay.s, x, y, maxW + 6, { auto: "title", src: id }); out.push(t); y += t.height + lay.s * .2;
+  if (a.sub) { const s = mkText(a.sub, { left: x, top: y, fontSize: f.sub, fontWeight: 500, lineHeight: 1.3, width: maxW, name: "Subheading", op: { t: { fill: "mute" }, auto: "sub", src: id } }); out.push(s); y += s.height + f.sub * .2; }
+  const cr = creditText(f), fy = H - f.bot - f.ft * .95; cr.set({ left: W - f.pad - cr.width, top: fy });
+  const hd = mkText(myHandle(), { left: x, top: fy, fontSize: f.ft, fontWeight: 700, width: Math.round(W * .45), name: "Your handle", op: { t: { fill: "ink" }, role: "handle" } });
+  out.push(hd, cr);
+  let bottom = fy;
+  if (a.foot) {
+    const ft = mkText(a.foot, { left: x, top: 0, fontSize: Math.round(f.ft * (side ? .9 : .86)), fontWeight: 500, lineHeight: 1.3, width: maxW, name: "Footnote", op: { t: { fill: "mute" }, auto: "foot", src: id } });
+    if (side) ft.set("top", y + f.ft * .8); else { ft.set("top", bottom - f.ft * .75 - ft.height); bottom = ft.top; }
+    out.push(ft);
+  }
+  const g = Math.round(Math.min(W, H) * .045);
+  const box = side ? (() => { const bx = f.pad + maxW + 72; return { x: bx, y: f.top + 4, w: W - f.pad - bx, h: fy - g * .6 - f.top - 4 }; })() : { x, y: y + g * .55, w: W - 2 * f.pad, h: bottom - g * .8 - (y + g * .55) };
+  out.splice(1, 0, block({ k: "data", tpl: k, d, id }, box.x, box.y, box.w, Math.max(120, box.h), "Data · " + tp.n));
+  return out;
+}
+function buildBlank() {
+  const f = FMT[FK], [W, H] = f.s; PT = theme({}, {});
+  const cr = creditText(f), fy = H - f.bot - f.ft * .95; cr.set({ left: W - f.pad - cr.width, top: fy });
+  const hd = mkText(myHandle(), { left: f.pad, top: fy, fontSize: f.ft, fontWeight: 700, width: Math.round(W * .45), name: "Your handle", op: { t: { fill: "ink" }, role: "handle" } });
+  return [bgBlock(), logoBlock(f.pad, f.top, f.logo), hd, cr];
+}
+async function setScene(list, preset) {
+  mute++; C.discardActiveObject(); C.clear();
+  list.forEach(o => { decorate(o); C.add(o); });
+  PRESET = preset; pageTheme(); objs().forEach(recolor);
+  await paintAll(); mute--; C.requestRenderAll();
+}
+async function applyPreset(k, d) { await setScene(buildPreset(k, d), { k, pristine: true }); }
+async function useTemplate(k) {
+  const same = dataBlocks().find(b => b.op.tpl === k);
+  await applyPreset(k, same ? same.op.d : S.d[k]);
+  snap(true); afterScene(); toast(`${TPL[k].n} added. Every element can be edited`);
+}
+async function newBlank() { await setScene(buildBlank(), null); snap(); afterScene(); }
+async function resetTpl() {
+  if (!PRESET) { toast("This design did not start from a template"); return; }
+  const b = dataBlocks().find(x => x.op.tpl === PRESET.k);
+  await applyPreset(PRESET.k, b ? b.op.d : null); snap(true); afterScene(); toast("Template restored");
+}
+function afterScene() { props(); layers(); bar(); capRefresh(); if (tab === "data" || tab === "tpl") left(); }
+
+/* linked texts follow their data block until the creator edits them */
+function relink(b) {
+  const a = TPL[b.op.tpl].auto(b.op.d);
+  for (const o of objs()) if (isText(o) && o.op && o.op.src === b.op.id && o.op.auto && !o.op.ed) {
+    const v = a[o.op.auto] || "";
+    if (o.op.auto === "title") setTitle(o, v); else { o.set("text", o.op.auto === "eyebrow" ? v.toUpperCase() : v); o.initDimensions(); }
+  }
+  C.requestRenderAll();
+}
+function applyTheme() { pageTheme(); objs().forEach(o => { recolor(o); if (isBlock(o)) paint(o); }); C.requestRenderAll(); }
+
+/* ---------- format change: carry objects over and re-fit them ---------- */
+function axis(p, len, L0, L, s, stretch) {
+  const d1 = p, d2 = L0 - (p + len);
+  if (stretch && len > L0 * .55) { const a = d1 * s, b = d2 * s; return [a, Math.max(40, L - a - b)]; }
+  const n = len * s, c = (p + len / 2) / L0;
+  if (Math.abs(d1 - d2) < L0 * .03) return [(L - n) / 2, n];
+  if (c < .36) return [d1 * s, n]; if (c > .64) return [L - d2 * s - n, n];
+  return [c * L - n / 2, n];
+}
+function refit(W0, H0, W, H) {
+  const s = Math.min(W / W0, H / H0);
+  for (const o of objs()) {
+    if (isBg(o)) { o.set({ left: 0, top: 0, width: W, height: H, angle: 0 }); o.setCoords(); continue; }
+    const r = o.getBoundingRect(true, true), stretch = isData(o) || isText(o) || o.type === "rect" || (isBlock(o) && o.op.k === "img");
+    const [nx, nw] = axis(r.left, r.width, W0, W, s, stretch), [ny, nh] = axis(r.top, r.height, H0, H, s, isData(o) || (isBlock(o) && o.op.k === "img") || o.type === "rect");
+    const fx = nw / r.width, fy = nh / r.height;
+    if (isText(o)) o.set({ fontSize: o.fontSize * s, width: o.width * fx });
+    else if (isBlock(o) && (o.op.k === "data" || o.op.k === "img")) o.set({ width: o.width * fx, height: o.height * fy });
+    else if (o.type === "rect") { o.set({ width: o.width * fx, height: o.height * fy }); if (o.op && o.op.k === "fade") o.set("fill", fadeFill(o.height)); }
+    else if (isBlock(o)) o.set({ width: o.width * s, height: o.height * s });
+    else if (o.type === "ellipse") o.set({ rx: o.rx * s, ry: o.ry * s });
+    else if (o.type === "circle") o.set({ radius: o.radius * s });
+    else o.set({ scaleX: o.scaleX * s, scaleY: o.scaleY * s });
+    if (isText(o)) o.initDimensions();
+    o.setCoords(); const r2 = o.getBoundingRect(true, true);
+    o.set({ left: o.left + (nx - r2.left), top: o.top + (ny - r2.top) }); o.setCoords();
+  }
+}
+async function setFormat(fk) {
+  if (fk === FK || !FMT[fk]) return;
+  const [W0, H0] = WH(); saveDraft(); FK = fk; const [W, H] = WH();
+  if (PRESET && PRESET.pristine) { const b = dataBlocks().find(x => x.op.tpl === PRESET.k); await applyPreset(PRESET.k, b ? b.op.d : null); }
+  else { mute++; C.discardActiveObject(); refit(W0, H0, W, H); await paintAll(); mute--; }
+  fit(); C.requestRenderAll(); fmtSync(); snap(true); props(); layers();
+}
+function fmtSync() { document.querySelectorAll('[data-seg="fmt"] button').forEach(b => b.setAttribute("aria-pressed", JSON.parse(b.dataset.v) === FK)); }
+
+/* ---------- history + drafts ---------- */
+const curJSON = () => JSON.stringify(C.toJSON(PROPS));
+function snap(keep) {
+  if (mute || !C) return;
+  if (!keep && PRESET) PRESET.pristine = false;
+  const e = FK + "\n" + curJSON();
+  if (hist[hpos] === e) return;
+  hist = hist.slice(0, hpos + 1); hist.push(e); if (hist.length > 60) hist.shift(); hpos = hist.length - 1;
+  bar(); layers(); autosave(); capRefresh();
+}
+function loadJSON(j) { return new Promise(ok => { mute++; C.loadFromJSON(j, () => { objs().forEach(decorate); pageTheme(); objs().forEach(recolor); paintAll().then(() => { C.requestRenderAll(); }); mute--; ok(); }); }); }
+async function restore(e) {
+  const i = e.indexOf("\n"), fk = e.slice(0, i); C.discardActiveObject();
+  if (fk !== FK) { FK = fk; fmtSync(); fit(); }
+  await loadJSON(e.slice(i + 1)); if (PRESET) PRESET.pristine = false;
+  C.requestRenderAll(); props(); layers(); bar(); autosave(); capRefresh();
+}
+const undo = () => { if (hpos > 0) { hpos--; restore(hist[hpos]); } };
+const redo = () => { if (hpos < hist.length - 1) { hpos++; restore(hist[hpos]); } };
+function bar() { const u = $("undoB"), r = $("redoB"); if (u) u.disabled = hpos <= 0; if (r) r.disabled = hpos >= hist.length - 1; }
+const DK = fk => "op.studio.v3.d." + fk;
+function autosave() { clearTimeout(autosave.t); autosave.t = setTimeout(saveDraft, 500); }
+function saveDraft() {
+  if (!C) return;
+  try { localStorage.setItem(DK(FK), JSON.stringify({ j: C.toJSON(PROPS), p: PRESET, ts: Date.now() })); localStorage.setItem("op.studio.v3.fk", FK); }
+  catch (e) { if (!saveDraft.w) { toast("This browser could not save the draft"); saveDraft.w = 1; } }
+}
+function getDraft(fk) { try { return JSON.parse(localStorage.getItem(DK(fk)) || "null"); } catch (e) { return null; } }
+async function openDraft(fk) {
+  const dr = getDraft(fk); if (!dr) return; saveDraft(); FK = fk; fmtSync(); fit();
+  await loadJSON(dr.j); PRESET = dr.p || null; snap(true); props(); layers(); toast(`${FMT[fk].n} draft opened`);
+}
+
+/* ---------- uploads (kept in this browser only) ---------- */
+let UPL = []; try { UPL = JSON.parse(localStorage.getItem("op.studio.v3.up") || "[]"); } catch (e) { UPL = []; }
+const UP = new Map(UPL.map(u => [u.id, u]));
+let LIC = false; try { LIC = localStorage.getItem("op.studio.v3.lic") === "1"; } catch (e) {}
+function saveUploads() { try { localStorage.setItem("op.studio.v3.up", JSON.stringify(UPL)); return true; } catch (e) { toast("Browser storage is full: this image stays for this session only"); return false; } }
+async function readImage(file) {
+  const url = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ko; r.readAsDataURL(file); });
+  const im = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
+  const mx = 1800, k = Math.min(1, mx / Math.max(im.width, im.height)), w = Math.round(im.width * k), h = Math.round(im.height * k);
+  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const x = cv.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(im, 0, 0, w, h);
+  const alpha = /png|webp|gif/.test(file.type);
+  return { id: "u" + uid(), url: cv.toDataURL(alpha ? "image/png" : "image/jpeg", .9), w, h, name: file.name.slice(0, 60) };
+}
+async function uploadFiles(files, at) {
+  if (!LIC) { tab = "up"; left(); openSheet("lp"); toast("First confirm you own the image or have a licence to use it"); return; }
+  let n = 0;
+  for (const f of files) {
+    if (!/^image\/(png|jpe?g|webp|gif)$/.test(f.type)) { toast(`${f.name}: use PNG, JPG or WebP`); continue; }
+    try { const u = await readImage(f); UPL.push(u); UP.set(u.id, u); addImage(u, at); n++; } catch (e) { toast(`Could not open ${f.name}`); }
+  }
+  if (n) { saveUploads(); if (tab === "up") left(); }
+}
+function addImage(u, at) {
+  const [W, H] = WH(), w = Math.round(Math.min(W * .6, H * .5 * u.w / u.h)), h = Math.round(w * u.h / u.w);
+  const o = block({ k: "img", up: u.id, fit: "cover", fx: .5, fy: .5, rad: 0 }, at ? at.x - w / 2 : (W - w) / 2, at ? at.y - h / 2 : (H - h) / 2, w, h, "Image");
+  place(o, true);
+}
+
+/* ---------- adding things ---------- */
+function place(o, keepPos) {
+  const [W, H] = WH(); decorate(o);
+  if (!keepPos) { const r = o.getBoundingRect(true, true); o.set({ left: o.left + (W - r.width) / 2 - r.left, top: o.top + (H - r.height) / 2 - r.top }); }
+  if (o.op && o.op.k === "fade") { const bg = objs().find(isBg); C.add(o); C.moveTo(o, bg ? 1 : 0); } else C.add(o);
+  o.setCoords(); C.setActiveObject(o); paint(o); C.requestRenderAll(); snap(); closeSheets();
+}
+function ensureCredit() {
+  if (objs().some(o => o.op && o.op.role === "credit")) return;
+  const f = FMT[FK], [W, H] = f.s, cr = creditText(f); cr.set({ left: W - f.pad - cr.width, top: H - f.bot - f.ft * .95 }); decorate(cr); C.add(cr);
+}
+function addData(tpl) {
+  const [W, H] = WH(), f = FMT[FK], tp = TPL[tpl], d = Object.assign(tp.def(), clone(S.d[tpl]) || {});
+  const w = W - 2 * f.pad, h = Math.round(Math.min(H * .56, w * (tpl === "big" || tpl === "card" ? .9 : 1.05)));
+  const o = block({ k: "data", tpl, d, id: uid() }, f.pad, Math.round((H - h) / 2 + H * .04), w, h, "Data · " + tp.n);
+  const first = !hasData(); place(o, true); ensureCredit(); if (first && S.theme === "club") applyTheme(); snap(); layers();
+}
+function addCrest(id) { const cl = CLUBS.find(x => x.id == id); place(block({ k: "crest", id: +id }, 0, 0, 220, 220, cl ? cl.name : "Club badge")); }
+function addSticker(k) { const s = STK[k], op = { k: "sticker", txt: s.txt, st: s.st, bg: s.bg, fg: s.fg }, h = round(op) ? 240 : 76; place(block(op, 0, 0, stkW(op, h), h, s.n)); }
+function addBrand(k) {
+  const f = FMT[FK];
+  if (k === "logo") place(logoBlock(0, 0, f.logo * 2));
+  else if (k === "opf") place(block({ k: "opf" }, 0, 0, 300, 96, "OPF logo"));
+  else if (k === "handle") place(mkText(myHandle(), { fontSize: f.ft, fontWeight: 700, width: 360, name: "Your handle", op: { t: { fill: "ink" }, role: "handle" } }));
+  else if (k === "credit") { if (objs().some(o => o.op && o.op.role === "credit")) { toast("The credit line is already on the graphic"); return; } place(creditText(f)); }
+}
+
+/* ---------- canvas setup ---------- */
+function initCanvas() {
+  fabric.Object.prototype.set({ transparentCorners: false, cornerColor: "#F4F2EE", cornerStrokeColor: "#2F1857", borderColor: "#C3B2FF", cornerSize: 13, touchCornerSize: 34, cornerStyle: "circle", borderScaleFactor: 2, padding: 0, borderOpacityWhenMoving: .6 });
+  fabric.Textbox.prototype.set({ cursorColor: "#C3B2FF", selectionColor: "rgba(195,178,255,.35)", editingBorderColor: "#C3B2FF" });
+  const [W, H] = WH();
+  C = new fabric.Canvas("cv", { width: W, height: H, preserveObjectStacking: true, selectionColor: "rgba(195,178,255,.12)", selectionBorderColor: "#C3B2FF", selectionLineWidth: 1.5, allowTouchScrolling: false, enableRetinaScaling: true, stopContextMenu: true, fireRightClick: false });
+  C.on("object:moving", snapGuides);
+  C.on("mouse:up", () => { if (guideLines.length) { guideLines = []; C.requestRenderAll(); } });
+  C.on("object:modified", e => { normalize(e.target); snap(); props(); });
+  C.on("text:changed", e => { const o = e.target; if (o.op) o.op.ed = 1; clearTimeout(C._tt); C._tt = setTimeout(() => { snap(); syncText(); }, 400); });
+  C.on("text:editing:exited", () => { snap(); layers(); });
+  C.on("selection:created", selChanged); C.on("selection:updated", selChanged); C.on("selection:cleared", selChanged);
+  ["object:moving", "object:scaling", "object:rotating", "object:resizing"].forEach(ev => C.on(ev, () => { cancelAnimationFrame(C._sx); C._sx = requestAnimationFrame(syncXY); }));
+  C.on("after:render", () => {
+    if (exporting || !guideLines.length) return;
+    const g = C.contextContainer, [W, H] = WH(), z = C.getZoom(); g.save(); g.strokeStyle = "#ff5cc8"; g.lineWidth = 1; g.setLineDash([5, 4]);
+    for (const l of guideLines) { g.beginPath(); if (l.x != null) { g.moveTo(l.x * z + .5, 0); g.lineTo(l.x * z + .5, H * z); } else { g.moveTo(0, l.y * z + .5); g.lineTo(W * z, l.y * z + .5); } g.stroke(); }
+    g.restore();
+  });
+  const st = $("view");
+  st.addEventListener("wheel", e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); const z = Math.min(4, Math.max(.08, C.getZoom() * Math.exp(-e.deltaY * .01))); ZM = String(+z.toFixed(3)); fit(); zoomSync(); }, { passive: false });
+  st.addEventListener("dragover", e => e.preventDefault());
+  st.addEventListener("drop", e => { e.preventDefault(); const fs = [...(e.dataTransfer?.files || [])]; if (fs.length) uploadFiles(fs, C.getPointer(e)); });
+  st.addEventListener("pointerdown", e => { if (e.target === st) { C.discardActiveObject(); C.requestRenderAll(); } });
+  new ResizeObserver(() => fit()).observe(st);
+}
+function selChanged() { props(); layers(); const mt = document.querySelector('.mtabs [data-m="rp"]'); if (mt) mt.classList.toggle("has", !!C.getActiveObject()); }
+function snapGuides(e) {
+  const o = e.target, [W, H] = WH(), t = 7 / C.getZoom(), b = o.getBoundingRect(true, true), xs = [0, W / 2, W], ys = [0, H / 2, H], f = FMT[FK];
+  xs.push(f.pad, W - f.pad); ys.push(f.pad, H - f.pad);
+  for (const x of objs()) {
+    if (x === o || x.visible === false || isBg(x) || (o.type === "activeSelection" && o.contains && o.contains(x))) continue;
+    const r = x.getBoundingRect(true, true); xs.push(r.left, r.left + r.width / 2, r.left + r.width); ys.push(r.top, r.top + r.height / 2, r.top + r.height);
+  }
+  const near = (pts, vals) => { let best = null; for (const p of pts) for (const v of vals) { const d = v - p; if (Math.abs(d) <= t && (!best || Math.abs(d) < Math.abs(best.d))) best = { d, v }; } return best; };
+  const nx = near([b.left, b.left + b.width / 2, b.left + b.width], xs), ny = near([b.top, b.top + b.height / 2, b.top + b.height], ys);
+  guideLines = []; if (nx) { o.set("left", o.left + nx.d); guideLines.push({ x: nx.v }); } if (ny) { o.set("top", o.top + ny.d); guideLines.push({ y: ny.v }); }
+  o.setCoords();
+}
+/* scale handles change real sizes (font size, block size), so text stays sharp and data blocks re-layout */
+function normOne(o) {
+  const sx = o.scaleX, sy = o.scaleY; if (Math.abs(sx - 1) < 1e-3 && Math.abs(sy - 1) < 1e-3) return;
+  if (isText(o)) { o.set({ fontSize: Math.max(6, o.fontSize * sy), width: o.width * sx, scaleX: 1, scaleY: 1 }); o.initDimensions(); }
+  else if (isBlock(o)) { o.set({ width: Math.max(8, o.width * sx), height: Math.max(8, o.height * sy), scaleX: 1, scaleY: 1 }); if (o.op.k === "sticker" && !round(o.op)) o.set("width", Math.max(o.width, stkW(o.op, o.height) * .6)); paint(o); }
+  else if (o.type === "rect") { o.set({ width: o.width * sx, height: o.height * sy, scaleX: 1, scaleY: 1 }); if (o.op && o.op.k === "fade") o.set("fill", fadeFill(o.height)); }
+  else if (o.type === "ellipse") o.set({ rx: o.rx * sx, ry: o.ry * sy, scaleX: 1, scaleY: 1 });
+  o.setCoords();
+}
+function normalize(t) {
+  if (!t) return;
+  if (t.type === "activeSelection") {
+    const list = t.getObjects().slice(); if (Math.abs(t.scaleX - 1) < 1e-3 && Math.abs(t.scaleY - 1) < 1e-3) return;
+    mute++; C.discardActiveObject(); list.forEach(normOne); C.setActiveObject(new fabric.ActiveSelection(list, { canvas: C })); mute--; C.requestRenderAll(); return;
+  }
+  normOne(t); C.requestRenderAll();
+}
+function fit() {
+  if (!C) return; const v = $("view"), [W, H] = WH(), mob = innerWidth <= 980, pad = mob ? 24 : 56;
+  let z = ZM === "fit" ? Math.min((v.clientWidth - pad) / W, (v.clientHeight - pad) / H) : +ZM;
+  z = Math.max(.05, Math.min(4, z || .3));
+  C.setZoom(z); C.setDimensions({ width: Math.round(W * z), height: Math.round(H * z) });
+  const dm = $("dims"); if (dm) dm.textContent = `${FMT[FK].n} · ${W} × ${H} · ${Math.round(z * 100)}%`;
+}
+function zoomSync() { document.querySelectorAll('[data-seg="zoom"] button').forEach(b => b.setAttribute("aria-pressed", JSON.parse(b.dataset.v) === ZM)); }
+
+/* ---------- actions ---------- */
+function alignTo(o, k) { const [W, H] = WH(), b = o.getBoundingRect(true, true); if (k === "l") o.set("left", o.left - b.left); if (k === "r") o.set("left", o.left + (W - b.left - b.width)); if (k === "ch") o.set("left", o.left + (W / 2 - (b.left + b.width / 2))); if (k === "t") o.set("top", o.top - b.top); if (k === "b") o.set("top", o.top + (H - b.top - b.height)); if (k === "cv") o.set("top", o.top + (H / 2 - (b.top + b.height / 2))); o.setCoords(); }
+function canDelete(o) { if (isBg(o)) return false; if (o.op && o.op.role === "credit" && dataBlocks().some(b => !C.getActiveObjects().includes(b))) { toast('"Data: Overplay" stays while Overplay data is on the graphic. You can move it'); return false; } return true; }
+function freshClone(c) { const fix = x => { if (x.op) { x.op = clone(x.op); if (x.op.id) x.op.id = uid(); delete x.op.role; if (x.op.src) delete x.op.src; } decorate(x); if (isBlock(x)) paint(x); }; if (c.type === "activeSelection") c.forEachObject(fix); else fix(c); }
+function act(a) {
+  const o = C.getActiveObject();
+  if (a === "undo") return undo(); if (a === "redo") return redo();
+  if (!o) return;
+  if (a === "del") { const list = C.getActiveObjects().filter(canDelete); C.discardActiveObject(); list.forEach(x => C.remove(x)); }
+  else if (a === "dup") {
+    o.clone(c => { C.discardActiveObject(); freshClone(c); c.set({ left: c.left + 30, top: c.top + 30 }); if (c.type === "activeSelection") { c.canvas = C; c.forEachObject(x => C.add(x)); c.setCoords(); } else C.add(c); C.setActiveObject(c); C.requestRenderAll(); snap(); }, PROPS); return;
+  }
+  else if (a === "front") C.bringForward(o); else if (a === "back") { C.sendBackwards(o); keepBgBottom(); }
+  else if (a === "top") C.bringToFront(o); else if (a === "bottom") { C.sendToBack(o); keepBgBottom(); }
+  else if (a === "group" && o.type === "activeSelection") { const g = o.toGroup(); g.set({ name: "Group" }); g.op = {}; C.setActiveObject(g); }
+  else if (a === "ungroup" && o.type === "group") { o.toActiveSelection(); }
+  else if (a === "lock") lockObj(o, !o.op.lock);
+  else if (/^al-/.test(a)) alignTo(o, a.slice(3));
+  else if ((a === "disth" || a === "distv") && o.type === "activeSelection") {
+    const k = a === "disth" ? "left" : "top", dim = a === "disth" ? "width" : "height", list = o.getObjects().slice(); C.discardActiveObject();
+    const rs = list.map(x => ({ x, r: x.getBoundingRect(true, true) })).sort((p, q) => p.r[k] - q.r[k]);
+    if (rs.length > 2) { const first = rs[0].r, last = rs[rs.length - 1].r, total = rs.reduce((t, p) => t + p.r[dim], 0), gap = (last[k] + last[dim] - first[k] - total) / (rs.length - 1); let pos = first[k] + first[dim] + gap; for (let i = 1; i < rs.length - 1; i++) { const p = rs[i]; p.x.set(k, p.x[k] + (pos - p.r[k])); pos += p.r[dim] + gap; p.x.setCoords(); } }
+    C.setActiveObject(new fabric.ActiveSelection(list, { canvas: C }));
+  }
+  else if (/^sa[lcrtmb]$/.test(a) && o.type === "activeSelection") {
+    const list = o.getObjects().slice(); C.discardActiveObject(); const rs = list.map(x => x.getBoundingRect(true, true)), L = Math.min(...rs.map(r => r.left)), R = Math.max(...rs.map(r => r.left + r.width)), Tp = Math.min(...rs.map(r => r.top)), B = Math.max(...rs.map(r => r.top + r.height));
+    list.forEach(x => { const r = x.getBoundingRect(true, true); if (a === "sal") x.set("left", x.left + (L - r.left)); if (a === "sar") x.set("left", x.left + (R - r.left - r.width)); if (a === "sac") x.set("left", x.left + ((L + R) / 2 - r.left - r.width / 2)); if (a === "sat") x.set("top", x.top + (Tp - r.top)); if (a === "sab") x.set("top", x.top + (B - r.top - r.height)); if (a === "sam") x.set("top", x.top + ((Tp + B) / 2 - r.top - r.height / 2)); x.setCoords(); });
+    C.setActiveObject(new fabric.ActiveSelection(list, { canvas: C }));
+  }
+  else if (a === "upper" && isText(o)) { const t = o.text, up = t === t.toUpperCase(); o.set("text", up ? t.charAt(0) + t.slice(1).toLowerCase() : t.toUpperCase()); o.op.ed = 1; }
+  else if (a === "hl" && isText(o)) {
+    if (o.isEditing && o.selectionStart !== o.selectionEnd) o.setSelectionStyles({ textBackgroundColor: PT.acc, fill: PT.accInk });
+    else { o.setSelectionStyles({ textBackgroundColor: PT.acc, fill: PT.accInk }, 0, o.text.length); }
+    o.op.hl = 1; o.op.ed = 1;
+  }
+  else if (a === "nohl" && isText(o)) { o.removeStyle("textBackgroundColor"); o.removeStyle("fill"); recolor(o); }
+  else if (a === "relink" && isData(o)) { objs().forEach(x => { if (x.op && x.op.src === o.op.id) delete x.op.ed; }); relink(o); }
+  else if (a === "cover" && isBlock(o) && o.op.k === "img") { const [W, H] = WH(); o.set({ left: 0, top: 0, width: W, height: H, angle: 0 }); paint(o); keepBgBottom(); C.moveTo(o, 1); }
+  else if (a === "fitimg" && isBlock(o) && o.op.k === "img") { const u = UP.get(o.op.up); if (u) { o.set("height", o.width * u.h / u.w); paint(o); } }
+  else if (a === "stkfit" && isBlock(o) && o.op.k === "sticker") { if (!round(o.op)) o.set("width", stkW(o.op, o.height)); paint(o); }
+  o.setCoords && o.setCoords(); C.requestRenderAll(); snap(); props(); layers();
+}
+function keepBgBottom() { const bg = objs().find(isBg); if (bg) C.sendToBack(bg); }
+function effect(o, k) {
+  const sh = (c, b, x, y) => new fabric.Shadow({ color: c, blur: b, offsetX: x, offsetY: y });
+  o.set({ stroke: null, strokeWidth: 0, shadow: null }); if (o.op.t) delete o.op.t.stroke;
+  if (k === "outline") { o.set({ stroke: "#1D0F38", strokeWidth: Math.max(2, o.fontSize * .06), paintFirst: "stroke" }); }
+  if (k === "soft") o.set({ shadow: sh("rgba(0,0,0,.6)", Math.round(o.fontSize * .25), 0, Math.round(o.fontSize * .06)) });
+  if (k === "hard") o.set({ shadow: sh(PT.acc, 0, Math.round(o.fontSize * .05), Math.round(o.fontSize * .05)) });
+  if (k === "glow") o.set({ shadow: sh(PT.acc, Math.round(o.fontSize * .35), 0, 0) });
+  if (k === "ghost") { o.set({ stroke: o.fill, strokeWidth: Math.max(2, o.fontSize * .025), fill: "rgba(0,0,0,0)" }); if (o.op.t && o.op.t.fill) { o.op.t.stroke = o.op.t.fill; delete o.op.t.fill; } }
+}
+function keys(e) {
+  if (!C || !$("cv")) return; const t = e.target; if (/INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable) return;
+  const o = C.getActiveObject(); if (o && o.isEditing) return; const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
+  if (mod && k === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if (mod && k === "y") { e.preventDefault(); redo(); return; }
+  if (mod && k === "s") { e.preventDefault(); download(); return; }
+  if (mod && k === "a") { e.preventDefault(); C.discardActiveObject(); const l = objs().filter(x => !isBg(x) && x.visible !== false); if (l.length) C.setActiveObject(new fabric.ActiveSelection(l, { canvas: C })); C.requestRenderAll(); return; }
+  if (mod && k === "v" && clip) { e.preventDefault(); clip.clone(c => { C.discardActiveObject(); freshClone(c); c.set({ left: c.left + 30, top: c.top + 30, evented: true }); if (c.type === "activeSelection") { c.canvas = C; c.forEachObject(x => C.add(x)); c.setCoords(); } else C.add(c); clip.left += 30; clip.top += 30; C.setActiveObject(c); C.requestRenderAll(); snap(); }, PROPS); return; }
+  if (e.key === "Escape") { C.discardActiveObject(); C.requestRenderAll(); return; }
+  if (!o) return;
+  if (mod && k === "c") { e.preventDefault(); o.clone(c => { clip = c; }, PROPS); toast("Copied"); return; }
+  if (mod && k === "g") { e.preventDefault(); act(e.shiftKey ? "ungroup" : "group"); return; }
+  if (mod && k === "d") { e.preventDefault(); act("dup"); return; }
+  if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); act("del"); return; }
+  if (e.key === "Enter" && isText(o) && o.editable !== false && !o.op.lock) { e.preventDefault(); o.enterEditing(); o.selectAll(); C.requestRenderAll(); return; }
+  const d = e.shiftKey ? 10 : 1, mv = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, -d], ArrowDown: [0, d] }[e.key];
+  if (mv && !(o.op && o.op.lock)) { e.preventDefault(); o.set({ left: o.left + mv[0], top: o.top + mv[1] }); o.setCoords(); C.requestRenderAll(); syncXY(); clearTimeout(keys.t); keys.t = setTimeout(snap, 300); }
+}
+
+/* ---------- export ---------- */
+async function exportURL() {
+  await paintAll(); C.discardActiveObject(); exporting = true; C.renderAll();
+  const [W, H] = WH(), vt = C.viewportTransform.slice(), w0 = C.getWidth(), h0 = C.getHeight(); let url;
+  try { C.setViewportTransform([1, 0, 0, 1, 0, 0]); C.setDimensions({ width: W, height: H }, { backstoreOnly: true }); url = C.toDataURL({ format: "png", multiplier: 1 }); }
+  finally { C.setDimensions({ width: w0, height: h0 }, { backstoreOnly: true }); C.setViewportTransform(vt); exporting = false; C.requestRenderAll(); }
+  return url;
+}
+function fname(fk) { return `overplay-${PRESET ? PRESET.k : "design"}-${FMT[fk].n.toLowerCase()}-${FMT[fk].s.join("x")}.png`; }
+function saveURL(url, name) { const a = document.createElement("a"); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); }
+async function download() { try { saveURL(await exportURL(), fname(FK)); toast("PNG downloaded"); } catch (e) { console.error(e); toast("Export failed"); } }
+async function downloadAll() {
+  const keep = FK, snapE = FK + "\n" + curJSON(), keepP = clone(PRESET), busy = document.createElement("div"); busy.className = "busy"; busy.textContent = "Exporting four formats"; document.querySelector(".stage").append(busy);
+  try {
+    for (const fk of Object.keys(FMT)) { await setFormat(fk); saveURL(await exportURL(), fname(fk)); await new Promise(r => setTimeout(r, 260)); }
+  } catch (e) { console.error(e); toast("Export failed"); }
+  FK = keep; fmtSync(); fit(); await loadJSON(snapE.slice(snapE.indexOf("\n") + 1)); PRESET = keepP; hist = hist.slice(0, hpos + 1); snap(true); props(); layers(); busy.remove(); toast("Four PNGs downloaded");
+}
+function autoCap() { const b = dataBlocks()[0], a = b ? TPL[b.op.tpl].auto(b.op.d).cap : ""; return `${a ? a + "\n\n" : ""}Data: Overplay (overplay.info)\nGraphic: ${myHandle()}`; }
+function capRefresh() { const el = $("capTx"); if (el && !capEdited) el.value = autoCap(); }
 async function copyCaption() {
-  const t = ($("capTx") || {}).value || ""; let ok = false;
+  const t = ($("capTx") || {}).value || autoCap(); let ok = false;
   try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { const ta = document.createElement("textarea"); ta.value = t; document.body.append(ta); ta.select(); try { ok = document.execCommand("copy"); } catch (_) {} ta.remove(); }
   toast(ok ? "Caption copied" : "Could not copy, select the text instead");
 }
-function fname(fk) { return `overplay-${S.tpl}-${FMT[fk].n.toLowerCase()}-${FMT[fk].s.join("x")}.png`; }
-function saveCanvas(cv, name) {
-  return new Promise(res => {
-    try {
-      cv.toBlob(b => { if (!b) { toast("Export failed"); return res(false); } const u = URL.createObjectURL(b), a = document.createElement("a"); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); res(true); }, "image/png");
-    } catch (e) { console.error(e); toast("Export failed"); res(false); }
+
+/* ---------- UI ---------- */
+const SV_ = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICON = { dl: SV_('<path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/>'), cp: SV_('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
+  undo: SV_('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>'), redo: SV_('<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>'),
+  eye: SV_('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'), eyeOff: SV_('<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/>'),
+  lock: SV_('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'), unlock: SV_('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>') };
+const seg = (k, opts, v, cls = "") => `<div class="seg ${cls}" role="group" data-seg="${k}">${opts.map(([val, l, sm]) => `<button type="button" data-v='${JSON.stringify(val)}' aria-pressed="${JSON.stringify(val) === JSON.stringify(v)}">${l}${sm ? `<small>${sm}</small>` : ""}</button>`).join("")}</div>`;
+const fld = (label, inner, hint) => `<label class="fld"><span>${label}${hint ? `<em>${hint}</em>` : ""}</span>${inner}</label>`;
+const dfld = (label, inner, hint) => `<div class="fld"><span>${label}${hint ? `<em>${hint}</em>` : ""}</span>${inner}</div>`;
+function statSelect(k, v) {
+  const groups = {}; for (const [key, s] of Object.entries(ST)) (groups[s[1]] = groups[s[1]] || []).push([key, s]);
+  return `<select data-dk="${k}">${Object.entries(groups).map(([g, l]) => `<optgroup label="${g}">${l.map(([key, s]) => `<option value="${key}"${key === v ? " selected" : ""}>${esc(s[0])}${s[4] === "%" ? " (%)" : ""}</option>`).join("")}</optgroup>`).join("")}</select>`;
+}
+function swatches(attr, cur, opt = {}) {
+  const c = String(cur || "").toLowerCase();
+  return `<div class="sws" data-sw="${attr}">${opt.none ? `<button type="button" class="none" data-c="" aria-label="None" title="None" aria-pressed="${!cur}"></button>` : ""}${TOKS.map(([k, l]) => `<button type="button" class="tk" data-c="tok:${k}" title="${l} (follows the theme)" aria-label="${l}" aria-pressed="${c === "tok:" + k.toLowerCase()}" style="background:${PT[k]}"></button>`).join("")}${PALETTE.map(h => `<button type="button" data-c="${h}" title="${h}" aria-label="Colour ${h}" aria-pressed="${c === h.toLowerCase()}" style="background:${h}"></button>`).join("")}<input type="color" data-cp="${attr}" value="${/^#[0-9a-f]{6}$/i.test(cur) ? cur : "#c3b2ff"}" aria-label="Custom colour"></div>`;
+}
+const HTML_TOP = () => `<div class="stu">
+  <div class="stu-top"><h1>Creator <span>studio</span></h1>
+    ${seg("fmt", Object.entries(FMT).map(([k, f]) => [k, f.n, f.r]), FK, "fmtseg")}
+    <div class="tools"><button class="btn ic" id="undoB" type="button" title="Undo (Cmd Z)" aria-label="Undo">${ICON.undo}</button><button class="btn ic" id="redoB" type="button" title="Redo (Shift Cmd Z)" aria-label="Redo">${ICON.redo}</button></div>
+    <div class="grow"></div>
+    <div class="tools"><button class="btn hide-m" id="newB" type="button">New blank</button><button class="btn hide-m" id="resetB" type="button">Reset to template</button><button class="btn hide-m" id="capB" type="button">${ICON.cp}Copy caption</button><button class="btn pri lbl" id="dlB" type="button">${ICON.dl}<span>Export PNG</span></button></div>
+  </div>
+  <aside class="lp pane" id="lp" aria-label="Add"><div class="shd"><b id="lpT">Add</b><button class="btn sm" type="button" data-close>Done</button></div>
+    <div class="tabs" role="tablist">${[["tpl", "Templates"], ["el", "Elements"], ["data", "Data"], ["up", "Uploads"]].map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${l}</button>`).join("")}</div>
+    <div class="lpb" id="lpb"></div></aside>
+  <section class="stage pane" aria-label="Canvas"><div class="view" id="view"><div class="board"><canvas id="cv"></canvas></div></div>
+    <div class="sbar"><span id="dims"></span><div class="keys"><span><kbd>Shift</kbd> click: select several</span><span><kbd>Cmd</kbd> <kbd>D</kbd> duplicate</span><span><kbd>Del</kbd> delete</span></div>${seg("zoom", [["fit", "Fit"], ["0.5", "50%"], ["1", "100%"]], ZM)}</div></section>
+  <aside class="rp pane" id="rp" aria-label="Properties"><div class="shd"><b>Edit</b><button class="btn sm" type="button" data-close>Done</button></div><div id="props"></div>
+    <details class="sec" open id="lyrSec"><summary>Layers</summary><ol class="lyr" id="layers"></ol></details></aside>
+  <nav class="mtabs" aria-label="Studio panels">${[["tpl", "Templates"], ["el", "Elements"], ["data", "Data"], ["up", "Uploads"], ["rp", "Edit"]].map(([k, l]) => `<button type="button" data-m="${k}" aria-pressed="false">${l}</button>`).join("")}</nav>
+</div>`;
+function ui() {
+  app.innerHTML = HTML_TOP();
+  $("undoB").onclick = undo; $("redoB").onclick = redo; $("dlB").onclick = download; $("capB").onclick = copyCaption; $("newB").onclick = newBlank; $("resetB").onclick = resetTpl;
+  app.addEventListener("click", e => {
+    const sb = e.target.closest(".stu-top .seg button, .sbar .seg button");
+    if (sb) { const sg = sb.parentNode.dataset.seg, v = JSON.parse(sb.dataset.v); if (sg === "fmt") setFormat(v); if (sg === "zoom") { ZM = v; fit(); zoomSync(); } return; }
+    const tb = e.target.closest("[data-tab]"); if (tb) { tab = tb.dataset.tab; left(); return; }
+    const mb = e.target.closest("[data-m]"); if (mb) { const m = mb.dataset.m; if (m === "rp") toggleSheet("rp"); else { if (tab === m && $("lp").classList.contains("open")) { closeSheets(); return; } tab = m; left(); openSheet("lp"); } return; }
+    if (e.target.closest("[data-close]")) closeSheets();
   });
+  $("lpb").addEventListener("click", leftClick); $("lpb").addEventListener("change", leftChange);
+  $("props").addEventListener("click", propClick); $("props").addEventListener("input", propInput); $("props").addEventListener("change", propChange);
+  $("layers").addEventListener("click", layerClick);
+  document.addEventListener("keydown", keys);
 }
-async function download() { await draw(); if (await saveCanvas($("cv"), fname(S.fmt))) toast("PNG downloaded"); }
-async function downloadAll() {
-  const cv = document.createElement("canvas");
-  for (const fk of Object.keys(FMT)) { await render(cv, S.tpl, fk); await saveCanvas(cv, fname(fk)); await new Promise(r => setTimeout(r, 250)); }
-  toast("Four PNGs downloaded");
+function openSheet(id) { if (innerWidth > 980) return; ["lp", "rp"].forEach(x => $(x).classList.toggle("open", x === id)); mtabSync(); }
+function toggleSheet(id) { if ($(id).classList.contains("open")) closeSheets(); else openSheet(id); }
+function closeSheets() { ["lp", "rp"].forEach(x => $(x) && $(x).classList.remove("open")); mtabSync(); }
+function mtabSync() { const lo = $("lp").classList.contains("open"), ro = $("rp").classList.contains("open"); document.querySelectorAll(".mtabs [data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === "rp" ? ro : lo && b.dataset.m === tab)); const t = $("lpT"); if (t) t.textContent = { tpl: "Templates", el: "Elements", data: "Data blocks", up: "Uploads" }[tab]; }
+
+/* left panel */
+const DCAT = [["leaders", "Ranking", "Stat bars, top 5 to 15"], ["bars", "Bar chart", "Top players as columns"], ["radar", "Radar", "One or two players"], ["h2h", "Head to head", "Bars and radar for two players"], ["pct", "Percentile bars", "One player against his position"], ["card", "Player card", "Rating, profile, key numbers"], ["big", "Big number", "One stat, huge"], ["podium", "Podium", "Top three"], ["table", "League table", "Standings with zones and form"], ["scatter", "Scatter plot", "Any two stats"], ["club", "Club leaders", "Who leads a squad"], ["xi", "Best XI pitch", "Highest rated eleven"], ["young", "Young talents", "Best under-21s"], ["disc", "Discipline", "Most booked players"]];
+let crLg = "eng.1";
+function left() {
+  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab)); mtabSync();
+  const P = $("lpb"); if (!P) return;
+  if (tab === "tpl") P.innerHTML = `<p class="hint">A template is only a starting point. It drops editable text, data blocks and logos onto the canvas: move, resize, restyle or delete any of them.</p>
+    <div class="gg"><button type="button" class="tc" data-tpl="blank"><span class="th blank">Blank</span><b>Blank canvas</b><small>Background, logo and handle</small></button>${ORDER.map(k => `<button type="button" class="tc" data-tpl="${k}" aria-pressed="${!!PRESET && PRESET.k === k}"><img class="th" data-th="${k}" alt="" ${TH[k] ? `src="${TH[k]}"` : ""}><b>${TPL[k].n}</b><small>${TPL[k].s}</small></button>`).join("")}</div>`;
+  if (tab === "el") {
+    const by = {}; CLUBS.forEach(cl => (by[cl.lg] = by[cl.lg] || []).push(cl));
+    P.innerHTML = `<h3 class="k">Text</h3><div class="addt"><button type="button" data-txt="head" class="a1">Add a headline</button><button type="button" data-txt="sub" class="a2">Add a subheading</button><button type="button" data-txt="body" class="a3">Add body text</button><button type="button" data-txt="kick" class="a4">ADD A LABEL</button><button type="button" data-txt="num" class="a5">27</button></div>
+      <h3 class="k">Shapes</h3><div class="tiles">${SHPN.map(([k, l]) => `<button type="button" class="tile" data-shp="${k}"><i class="s-${k}"></i>${l}</button>`).join("")}</div>
+      <h3 class="k">Stickers</h3><div class="stks">${Object.entries(STK).map(([k, s]) => `<button type="button" class="stk ${s.st === "tag" ? "tag" : s.st === "outline" ? "out" : s.st}" data-stk="${k}" style="${s.bg && !s.bg.startsWith("tok") ? `background:${s.bg};` : ""}${s.fg && !s.fg.startsWith("tok") ? `color:${s.fg};border-color:${s.fg}` : ""}">${s.txt}</button>`).join("")}</div>
+      <h3 class="k">Brand</h3><div class="brand"><button type="button" data-brand="logo" aria-label="Overplay wordmark"><img src="overplay-wordmark.png" alt=""></button><button type="button" data-brand="opf" aria-label="OPF logo"><img src="opf.png" alt=""></button><button type="button" data-brand="handle">Your handle</button><button type="button" data-brand="credit">Data: Overplay</button></div>
+      <h3 class="k">Club badges</h3><div class="fld"><select id="crLg" aria-label="League">${Object.entries(LGS).filter(([l]) => by[l]).map(([l, n]) => `<option value="${l}"${l === crLg ? " selected" : ""}>${n}</option>`).join("")}</select></div>
+      <div class="crg">${(by[crLg] || []).map(cl => `<button type="button" data-crest="${cl.id}" title="${esc(cl.name)}" aria-label="${esc(cl.name)}"><img src="${crestSrc(cl.id)}" alt="" loading="lazy"></button>`).join("")}</div>`;
+  }
+  if (tab === "data") {
+    const on = dataBlocks();
+    P.innerHTML = `<p class="hint">Data blocks are drawn live from Overplay stats. Pick the stat, league or players in the panel on the right after you select one.</p>
+      ${on.length ? `<h3 class="k">On this graphic</h3><div class="dl">${on.map(b => `<button type="button" data-selb="${objs().indexOf(b)}" class="${C.getActiveObject() === b ? "on" : ""}"><b>${esc(TPL[b.op.tpl].n)}</b><small>${esc(TPL[b.op.tpl].auto(b.op.d).title.replace(/\*/g, ""))}</small></button>`).join("")}</div>` : ""}
+      <h3 class="k">Add a data block</h3><div class="dl">${DCAT.map(([k, n, s]) => `<button type="button" data-add="${k}"><b>${n}</b><small>${s}</small><em>+</em></button>`).join("")}</div>`;
+  }
+  if (tab === "up") P.innerHTML = `<label class="lic"><input type="checkbox" id="licCb"${LIC ? " checked" : ""}><span>I own these images or have a licence to use them. Uploads stay in this browser and are never sent to Overplay.</span></label>
+      <div class="drop${LIC ? "" : " dis"}"><span>Drop images on the canvas, or</span><label class="btn pri sm" style="cursor:pointer">Upload images<input type="file" id="upIn" accept="image/png,image/jpeg,image/webp" multiple hidden${LIC ? "" : " disabled"}></label><span style="color:#6f639a">PNG, JPG or WebP</span></div>
+      ${UPL.length ? `<h3 class="k">Your uploads</h3><div class="upg">${UPL.slice().reverse().map(u => `<div><button type="button" class="u" data-up="${u.id}" aria-label="Add ${esc(u.name)}" style="background-image:url('${u.url}')"></button><button type="button" class="x" data-unup="${u.id}" aria-label="Remove from uploads">×</button></div>`).join("")}</div>` : `<p class="hint">No uploads yet. Photos are cropped to their frame: resize the frame to crop, and move the focus in the panel on the right.</p>`}`;
 }
-function fit() {
-  const cv = $("cv"), v = $("view"); if (!cv || !v) return;
-  const W = cv.width, H = cv.height, mob = matchMedia("(max-width:760px)").matches;
-  let s;
-  if (S.zoom === "fit" || mob) { const aw = v.clientWidth - (mob ? 28 : 48), ah = mob ? Infinity : v.clientHeight - 48; s = Math.max(.05, Math.min(aw / W, ah / H)); }
-  else s = (+S.zoom / 100) / (window.devicePixelRatio || 1);
-  cv.style.width = Math.floor(W * s) + "px"; cv.style.height = Math.floor(H * s) + "px";
-  $("dims").textContent = `${FMT[S.fmt].n} · ${W} × ${H} · ${Math.round(s * (window.devicePixelRatio || 1) * 100)}%`;
+function leftClick(e) {
+  const b = e.target.closest("button"); if (!b) return; const ds = b.dataset;
+  if (ds.tpl) { if (ds.tpl === "blank") newBlank(); else useTemplate(ds.tpl); closeSheets(); return; }
+  if (ds.txt) { const o = TXT[ds.txt](); place(o); return; }
+  if (ds.shp) { const o = SHP[ds.shp](); place(o, ds.shp === "fade"); return; }
+  if (ds.stk) return addSticker(ds.stk);
+  if (ds.brand) return addBrand(ds.brand);
+  if (ds.crest) return addCrest(ds.crest);
+  if (ds.add) return addData(ds.add);
+  if (ds.selb) { const o = objs()[+ds.selb]; if (o) { C.setActiveObject(o); C.requestRenderAll(); left(); openSheet("rp"); } return; }
+  if (ds.up) { const u = UP.get(ds.up); if (u) addImage(u); return; }
+  if (ds.unup) { UPL = UPL.filter(u => u.id !== ds.unup); if (!objs().some(o => o.op && o.op.up === ds.unup)) UP.delete(ds.unup); saveUploads(); left(); return; }
 }
-document.addEventListener("keydown", e => {
-  if (!$("cv")) return;
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") { e.preventDefault(); download(); return; }
-  if (e.target.closest("input,select,textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === "[" || e.key === "]") { const i = ORDER.indexOf(S.tpl), n = ORDER[(i + (e.key === "]" ? 1 : ORDER.length - 1)) % ORDER.length]; setTpl(n); document.querySelector(`.tc[data-t="${n}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest" }); }
-  const fk = { 1: "post", 2: "square", 3: "story", 4: "land" }[e.key];
-  if (fk) { S.fmt = fk; document.querySelectorAll('[data-seg="fmt"] button').forEach(b => b.setAttribute("aria-pressed", JSON.parse(b.dataset.v) === fk)); draw(); exportPanel(); }
-});
+function leftChange(e) {
+  if (e.target.id === "crLg") { crLg = e.target.value; left(); }
+  if (e.target.id === "licCb") { LIC = e.target.checked; try { localStorage.setItem("op.studio.v3.lic", LIC ? "1" : "0"); } catch (_) {} left(); }
+  if (e.target.id === "upIn") { uploadFiles([...e.target.files]); e.target.value = ""; }
+}
+
+/* right panel */
+function kindLabel(o) {
+  if (isBg(o)) return "BG"; if (isData(o)) return "Data"; if (isText(o)) return "Text";
+  if (isBlock(o)) return { logo: "Logo", opf: "Logo", crest: "Badge", img: "Image", sticker: "Sticker" }[o.op.k] || "Element";
+  return o.type === "group" ? "Group" : "Shape";
+}
+function nameOf(o) { if (isText(o) && !o.op.role) return (o.text || "").replace(/\s+/g, " ").slice(0, 32) || o.name; return o.name || kindLabel(o); }
+function playerChip(p) { return p ? `<div class="chip"><img src="${crestSrc(p.teamId)}" alt=""><div><b>${esc(p.full)}</b><small>${esc(p.team)} · ${POSS[p.pos]} · ${p.min.toLocaleString("en")} min</small></div></div>` : `<div class="chip"><div><small>No player selected</small></div></div>`; }
+function dataCtl(o) {
+  const tp = TPL[o.op.tpl], d = o.op.d;
+  return tp.ctl.map(c => {
+    const v = d[c.k];
+    if (c.t === "stat") return fld(c.l, statSelect(c.k, v));
+    if (c.t === "lg") return fld(c.l, `<select data-dk="${c.k}"><option value="">All 8 leagues</option>${Object.entries(LGS).map(([k, l]) => `<option value="${k}"${k === v ? " selected" : ""}>${l}</option>`).join("")}</select>`);
+    if (c.t === "num") return fld(c.l, `<input type="number" data-dk="${c.k}" data-num="1" value="${v}" min="${c.min}" max="${c.max}" step="${c.step}" inputmode="numeric">`);
+    if (c.t === "seg") return dfld(c.l, seg("d:" + c.k, c.o, v, "full"));
+    if (c.t === "sel") { const opts = typeof c.o === "function" ? c.o(d) : c.o; return fld(c.l, `<select data-dk="${c.k}">${opts.map(([k, l]) => `<option value="${esc(k)}"${k == v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`); }
+    if (c.t === "text") return fld(c.l, `<input type="text" data-dk="${c.k}" value="${esc(v || "")}" placeholder="${esc(c.ph || "")}" maxlength="140">`);
+    if (c.t === "comp") return fld(c.l, `<select data-dk="${c.k}">${TB.comps.map(x => `<option value="${x.code}"${x.code === v ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>`);
+    if (c.t === "club") { const by = {}; CLUBS.forEach(cl => (by[cl.lg] = by[cl.lg] || []).push(cl)); return fld(c.l, `<select data-dk="${c.k}" data-num="1">${Object.keys(LGS).filter(l => by[l]).map(l => `<optgroup label="${LGS[l]}">${by[l].map(cl => `<option value="${cl.id}"${cl.id == v ? " selected" : ""}>${esc(cl.name)}</option>`).join("")}</optgroup>`).join("")}</select>`); }
+    if (c.t === "player") return `<div class="fld"><span>${c.l}${c.opt && v ? `<em><a href="#" data-clear="${c.k}" style="color:#c3b2ff">Clear</a></em>` : ""}</span>${playerChip(P(v))}<div class="find"><input type="text" data-pick="${c.k}" placeholder="Search by name" aria-label="Search player for ${esc(c.l)}"></div></div>`;
+    return "";
+  }).join("");
+}
+function rankItems(o) {
+  const d = o.op.d, t = o.op.tpl;
+  if (t === "leaders") return ranked(d.stat, pool(d)).slice(0, d.n).map(([p, v]) => [p, fmtV(d.stat, v)]);
+  if (t === "young") return ranked(d.stat, pool(d, p => p.age && p.age <= d.age)).slice(0, d.n).map(([p, v]) => [p, fmtV(d.stat, v)]);
+  if (t === "disc") return ranked(d.by, pool(d)).sort((a, z) => d.by === "yc" ? z[1] - a[1] || X(z[0], "rc") - X(a[0], "rc") : 0).slice(0, d.n).map(([p, v]) => [p, fmtV(d.by, v)]);
+  return [];
+}
+const RANKT = ["leaders", "young", "disc"];
+function rowsEditor(o) {
+  const ov = o.op.d.ov || {};
+  return `<div class="rows">${rankItems(o).map(([p, v], i) => `<div><b>${i + 1}</b><input type="text" data-ov="${i}:name" value="${esc((ov[i] || {}).name || "")}" placeholder="${esc(p.full)}" aria-label="Row ${i + 1} name"><input type="text" data-ov="${i}:val" value="${esc((ov[i] || {}).val || "")}" placeholder="${esc(v)}" aria-label="Row ${i + 1} value"></div>`).join("")}</div>`;
+}
+const num4 = o => { const r = Math.round; return `<div class="nums"><label><span>X</span><input type="number" data-p="x" value="${r(o.left)}"></label><label><span>Y</span><input type="number" data-p="y" value="${r(o.top)}"></label><label><span>W</span><input type="number" data-p="w" value="${r(o.getScaledWidth())}" min="4"></label><label><span>H</span><input type="number" data-p="h" value="${r(o.getScaledHeight())}" min="4"${isText(o) ? " disabled title=\"Text height follows its content\"" : ""}></label><label><span>°</span><input type="number" data-p="angle" value="${r(o.angle || 0)}"></label><label><span>%</span><input type="number" data-p="opacity" value="${r((o.opacity ?? 1) * 100)}" min="0" max="100"></label></div>`; };
+function pagePanel() {
+  const teams = [...new Set(CLUBS.map(c => c.name))].filter(n => KIT[n]).sort(), b = dataBlocks()[0], auto = b && TPL[b.op.tpl].team && TPL[b.op.tpl].team(b.op.d);
+  const drafts = Object.keys(FMT).filter(k => k !== FK).map(k => [k, getDraft(k)]).filter(x => x[1]);
+  return `<section class="sec"><h2>Page</h2><div class="bd">
+    <p class="hint">Click any element on the canvas to edit it. <b>Shift</b> click selects several. Double click a text to type in place.</p>
+    ${dfld("Theme", seg("p:theme", [["purple", "Overplay"], ["night", "Night"], ["light", "Light"], ["club", "Club"]], S.theme, "full"))}
+    ${S.theme === "club" ? fld("Club colours", `<select data-pg="club"><option value="">Automatic${auto ? " (" + esc(auto) + ")" : ""}</option>${teams.map(n => `<option${n === S.club ? " selected" : ""}>${esc(n)}</option>`).join("")}</select>`) : ""}
+    <div class="fld"><span>Accent colour</span><div class="sws" data-pgacc="1">${[["", "Theme default"], ["#C3B2FF", "Lavender"], ["#E8B931", "Gold"], ["#2fbf71", "Green"], ["#ff5c6c", "Red"], ["#5b8cff", "Blue"], ["#F4F2EE", "White"]].map(([c, l]) => `<button type="button" data-c="${c}" title="${l}" aria-label="${l}" aria-pressed="${S.accent.toLowerCase() === c.toLowerCase()}" style="background:${c || "conic-gradient(#c3b2ff 0 50%,#2f1857 0)"}"></button>`).join("")}<input type="color" data-pgcp="1" value="${S.accent || "#c3b2ff"}" aria-label="Custom accent colour"></div></div>
+    ${dfld("Background", seg("p:bg", [["rings", "Rings"], ["gradient", "Glow"], ["pitch", "Pitch"], ["plain", "Plain"]], S.bg, "full"))}
+    ${fld("Your handle", `<input type="text" data-pg="handle" value="${esc(S.handle)}" placeholder="@${esc(user)}" maxlength="40">`)}
+  </div></section>
+  <section class="sec"><h2>Export</h2><div class="bd">
+    <button class="btn pri wide" type="button" data-pa="dl">${ICON.dl}Download PNG · ${WH().join(" × ")}</button>
+    <button class="btn wide" type="button" data-pa="dlall">Download all four formats</button>
+    ${fld("Caption", `<textarea id="capTx" rows="4"></textarea>`)}
+    <button class="btn wide" type="button" data-pa="cap">${ICON.cp}Copy caption</button>
+    <div class="row2"><button class="btn sm" type="button" data-pa="new">New blank</button><button class="btn sm" type="button" data-pa="reset">Reset to template</button></div>
+    ${drafts.length ? `<div class="fld"><span>Saved drafts in this browser</span><div class="row2">${drafts.map(([k, dr]) => `<button class="btn sm" type="button" data-draft="${k}">${FMT[k].n} draft</button>`).join("")}</div></div>` : ""}
+    <p class="hint">Please keep "Data: Overplay" on the graphic and in your caption.</p>
+  </div></section>`;
+}
+function textSec(o) {
+  const fam = o.fontFamily === "Anton" ? "Anton" : "Inter", isTitle = o.op.role === "title";
+  return `<details class="sec" open><summary>Text</summary><div class="bd">
+    ${o.op.role === "credit" ? `<p class="hint">The credit line can be moved, resized and recoloured, but not removed while data blocks are on the graphic.</p>` : fld(isTitle ? "Text" : "Text", `<textarea data-p="text" rows="3">${esc(isTitle ? titleRaw(o) : o.text)}</textarea>`, isTitle ? "*word* highlights" : "")}
+    ${dfld("Font", seg("t:font", [["Anton", "Anton"], ["Inter", "Inter"]], fam, "full"))}
+    <div class="row2">${fam === "Inter" ? fld("Weight", `<select data-p="weight">${[[400, "Regular"], [500, "Medium"], [600, "Semibold"], [700, "Bold"], [800, "Extra bold"], [900, "Black"]].map(([w, l]) => `<option value="${w}"${+o.fontWeight === w ? " selected" : ""}>${l}</option>`).join("")}</select>`) : `<div></div>`}${fld("Size", `<input type="number" data-p="size" value="${Math.round(o.fontSize)}" min="6" max="900">`)}</div>
+    ${dfld("Align", seg("t:align", [["left", "Left"], ["center", "Centre"], ["right", "Right"]], o.textAlign, "full"))}
+    ${dfld("Colour", swatches("fill", o.op.t && o.op.t.fill ? "tok:" + o.op.t.fill : o.fill))}
+    ${fld("Letter spacing", `<input type="range" data-p="cs" min="-60" max="400" value="${o.charSpacing || 0}">`)}
+    ${fld("Line height", `<input type="range" data-p="lh" min="70" max="200" value="${Math.round((o.lineHeight || 1) * 100)}">`)}
+    <div class="row3"><button class="btn sm" type="button" data-a="upper">Aa</button><button class="btn sm" type="button" data-a="hl" title="Highlight the selected words, or all of it">Highlight</button><button class="btn sm" type="button" data-a="nohl">No highlight</button></div>
+    ${dfld("Effect", `<div class="row3">${[["none", "None"], ["outline", "Outline"], ["ghost", "Hollow"], ["soft", "Shadow"], ["hard", "Offset"], ["glow", "Glow"]].map(([k, l]) => `<button class="btn sm" type="button" data-fx="${k}">${l}</button>`).join("")}</div>`)}
+  </div></details>`;
+}
+function props() {
+  const P = $("props"); if (!P || !C) return; const o = C.getActiveObject();
+  if (!o) { P.innerHTML = pagePanel(); capEdited = false; const ct = $("capTx"); if (ct) { ct.value = autoCap(); ct.oninput = () => capEdited = true; } return; }
+  if (o.type === "activeSelection") {
+    P.innerHTML = `<section class="sec"><h2>${o.size()} elements</h2><div class="bd"><div class="fld"><span>Align to each other</span><div class="row3">${[["sal", "Left"], ["sac", "Centre"], ["sar", "Right"], ["sat", "Top"], ["sam", "Middle"], ["sab", "Bottom"]].map(([k, t]) => `<button class="btn sm" type="button" data-a="${k}">${t}</button>`).join("")}</div></div>
+      <div class="fld"><span>Spread evenly</span><div class="row2"><button class="btn sm" type="button" data-a="disth">Horizontally</button><button class="btn sm" type="button" data-a="distv">Vertically</button></div></div>
+      <div class="row3"><button class="btn sm" type="button" data-a="group">Group</button><button class="btn sm" type="button" data-a="dup">Duplicate</button><button class="btn sm dan" type="button" data-a="del">Delete</button></div></div></section>`; return;
+  }
+  const k = isBlock(o) ? o.op.k : "", lockd = !!(o.op && o.op.lock);
+  let h = `<section class="sec"><h2><input class="oname" data-p="name" value="${esc(nameOf(o))}" aria-label="Layer name"></h2></section>`;
+  if (isData(o)) h += `<details class="sec" open><summary>Data</summary><div class="bd">${dataCtl(o)}
+      ${RANKT.includes(o.op.tpl) ? `<details><summary class="hint" style="cursor:pointer;margin-bottom:8px">Edit rows by hand</summary>${rowsEditor(o)}<p class="hint" style="margin-top:6px">Leave a field empty to use the data.</p></details>` : ""}
+      ${objs().some(x => x.op && x.op.src === o.op.id) ? `<button class="btn sm" type="button" data-a="relink">Refresh linked texts from data</button><p class="hint">The headline and labels from this template follow the data until you edit them.</p>` : ""}
+      ${dfld("Block accent", swatches("acc", o.op.acc || "", { none: 1 }))}</div></details>`;
+  if (isText(o)) h += textSec(o);
+  if (k === "img") h += `<details class="sec" open><summary>Image</summary><div class="bd">${dfld("Fit", seg("i:fit", [["cover", "Fill the frame"], ["contain", "Whole image"]], o.op.fit || "cover", "full"))}
+      ${o.op.fit !== "contain" ? `${fld("Zoom", `<input type="range" data-op="zoom" min="100" max="300" value="${Math.round((o.op.zoom || 1) * 100)}">`)}${fld("Focus left / right", `<input type="range" data-op="fx" min="0" max="100" value="${Math.round((o.op.fx ?? .5) * 100)}">`)}${fld("Focus up / down", `<input type="range" data-op="fy" min="0" max="100" value="${Math.round((o.op.fy ?? .5) * 100)}">`)}` : ""}
+      ${fld("Corner radius", `<input type="range" data-op="rad" min="0" max="300" value="${o.op.rad || 0}">`)}
+      <label class="tog">Oval crop<input type="checkbox" data-opc="circle"${o.op.circle ? " checked" : ""}></label>
+      ${fld("Border", `<input type="range" data-op="bw" min="0" max="40" value="${o.op.bw || 0}">`)}${o.op.bw ? swatches("bc", o.op.bc || "tok:acc") : ""}
+      <div class="row2"><button class="btn sm" type="button" data-a="cover">Fill the page</button><button class="btn sm" type="button" data-a="fitimg">Original shape</button></div></div></details>`;
+  if (k === "crest") { const by = {}; CLUBS.forEach(cl => (by[cl.lg] = by[cl.lg] || []).push(cl)); h += `<details class="sec" open><summary>Club badge</summary><div class="bd">${fld("Club", `<select data-op="id">${Object.keys(LGS).filter(l => by[l]).map(l => `<optgroup label="${LGS[l]}">${by[l].map(cl => `<option value="${cl.id}"${cl.id == o.op.id ? " selected" : ""}>${esc(cl.name)}</option>`).join("")}</optgroup>`).join("")}</select>`)}</div></details>`; }
+  if (k === "logo" || k === "opf") h += `<details class="sec" open><summary>Logo</summary><div class="bd">${dfld("Logo", seg("l:k", [["logo", "Wordmark"], ["opf", "OPF"]], k, "full"))}${dfld("Colour", swatches("col", o.op.col || (k === "opf" ? "" : "tok:ink"), { none: k === "opf" }))}</div></details>`;
+  if (k === "sticker") h += `<details class="sec" open><summary>Sticker</summary><div class="bd">${fld("Text", `<input type="text" data-op="txt" value="${esc(o.op.txt)}" maxlength="40">`)}${dfld("Style", `<div class="row3">${STKST.map(([s, l]) => `<button class="btn sm${o.op.st === s ? " on" : ""}" type="button" data-stst="${s}">${l}</button>`).join("")}</div>`)}
+      ${o.op.st !== "outline" && o.op.st !== "stamp" ? dfld("Fill", swatches("bg", o.op.bg)) : ""}${dfld(o.op.st === "outline" || o.op.st === "stamp" ? "Colour" : "Text colour", swatches("fg", o.op.fg))}</div></details>`;
+  if (!isBlock(o) && !isText(o) && o.type !== "group") {
+    const t = o.op.t || {};
+    h += `<details class="sec" open><summary>Shape</summary><div class="bd">${o.op.k === "fade" ? `<p class="hint">A dark fade for photos. Resize it to control where it starts.</p>` : dfld("Fill", swatches("fill", t.fill ? "tok:" + t.fill : (typeof o.fill === "string" ? o.fill : ""), { none: 1 }))}
+      ${o.op.k === "fade" ? "" : `${fld("Outline", `<input type="range" data-p="sw" min="0" max="40" value="${o.strokeWidth || 0}">`)}${o.strokeWidth ? swatches("stroke", t.stroke ? "tok:" + t.stroke : o.stroke) : ""}`}
+      ${o.type === "rect" && o.op.k !== "fade" ? fld("Corner radius", `<input type="range" data-p="rx" min="0" max="${Math.round(Math.min(o.width, o.height) / 2)}" value="${o.rx || 0}">`) : ""}</div></details>`;
+  }
+  h += `<details class="sec" open><summary>Arrange</summary><div class="bd">${num4(o)}
+    <div class="fld"><span>Align on the page</span><div class="row3">${[["l", "Left"], ["ch", "Centre"], ["r", "Right"], ["t", "Top"], ["cv", "Middle"], ["b", "Bottom"]].map(([q, t]) => `<button class="btn sm" type="button" data-a="al-${q}">${t}</button>`).join("")}</div></div>
+    <div class="fld"><span>Layer</span><div class="row4"><button class="btn sm" type="button" data-a="top">Front</button><button class="btn sm" type="button" data-a="front">Forward</button><button class="btn sm" type="button" data-a="back">Back</button><button class="btn sm" type="button" data-a="bottom">Behind</button></div></div>
+    <div class="row3">${o.type === "group" ? `<button class="btn sm" type="button" data-a="ungroup">Ungroup</button>` : ""}<button class="btn sm${lockd ? " on" : ""}" type="button" data-a="lock">${lockd ? "Unlock" : "Lock"}</button><button class="btn sm" type="button" data-a="dup">Duplicate</button><button class="btn sm dan" type="button" data-a="del">Delete</button></div></div></details>`;
+  P.innerHTML = h;
+  P.querySelectorAll("[data-pick]").forEach(inp => OP.search(inp, () => PL, p => { setData(o, inp.dataset.pick, p.id); props(); }));
+}
+function syncXY() {
+  const o = C && C.getActiveObject(); if (!o || o.type === "activeSelection") return; const r = Math.round;
+  const m = { x: r(o.left), y: r(o.top), w: r(o.getScaledWidth()), h: r(o.getScaledHeight()), angle: r(o.angle || 0) };
+  for (const [k, v] of Object.entries(m)) { const el = document.querySelector(`#props [data-p="${k}"]`); if (el && document.activeElement !== el) el.value = v; }
+}
+function syncText() { const o = C.getActiveObject(), el = document.querySelector('#props [data-p="text"]'); if (o && isText(o) && el && document.activeElement !== el) el.value = o.op.role === "title" ? titleRaw(o) : o.text; layers(); }
+function setData(o, k, v) {
+  o.op.d[k] = v; if (k === "comp") o.op.d.hl = ""; if (k !== "ov") delete o.op.d.ov;
+  S.d[o.op.tpl] = clone(o.op.d); delete S.d[o.op.tpl].ov;
+  if (S.theme === "club" && dataBlocks()[0] === o) applyTheme(); else paint(o);
+  relink(o); snap(true); capRefresh(); if (tab === "data") left();
+}
+function setColor(o, attr, v) {
+  if (isBlock(o)) { if (v) o.op[attr] = v; else delete o.op[attr]; paint(o); return; }
+  o.op.t = o.op.t || {};
+  if (v.startsWith("tok:")) { o.op.t[attr] = v.slice(4); o.set(attr, PT[v.slice(4)]); }
+  else { delete o.op.t[attr]; o.set(attr, v || (attr === "fill" ? "rgba(0,0,0,0)" : null)); }
+  if (isText(o) && o.isEditing && attr === "fill" && o.selectionStart !== o.selectionEnd) { o.setSelectionStyles({ fill: v.startsWith("tok:") ? PT[v.slice(4)] : v }); }
+}
+function propClick(e) {
+  const o = C.getActiveObject(), b = e.target.closest("button,a"); if (!b) return;
+  const ds = b.dataset;
+  if (ds.pa) { e.preventDefault(); ({ dl: download, dlall: downloadAll, cap: copyCaption, new: newBlank, reset: resetTpl })[ds.pa](); return; }
+  if (ds.draft) return openDraft(ds.draft);
+  if (b.closest("[data-pgacc]") && b.dataset.c != null) { S.accent = b.dataset.c; savePage(); applyTheme(); snap(true); props(); return; }
+  if (b.closest(".seg")) {
+    const sg = b.parentNode.dataset.seg, v = JSON.parse(b.dataset.v); [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (sg.startsWith("p:")) { S[sg.slice(2)] = v; savePage(); applyTheme(); snap(true); props(); thumbsSoon(); return; }
+    if (!o) return;
+    if (sg.startsWith("d:")) { setData(o, sg.slice(2), v); if (sg === "d:comp") props(); return; }
+    if (sg === "t:font") { o.set({ fontFamily: v, fontWeight: v === "Anton" ? 400 : 700 }); o.initDimensions(); props(); }
+    if (sg === "t:align") o.set("textAlign", v);
+    if (sg === "i:fit") { o.op.fit = v; paint(o); props(); }
+    if (sg === "l:k") { o.op.k = v; if (v === "opf") { o.set({ width: o.height * 300 / 96 }); delete o.op.col; o.name = "OPF logo"; } else { o.set({ width: o.height * 1200 / 186 }); o.op.col = "tok:ink"; o.name = "Overplay wordmark"; } paint(o); props(); }
+    o.setCoords(); C.requestRenderAll(); snap(); return;
+  }
+  if (!o) return;
+  if (ds.clear) { e.preventDefault(); setData(o, ds.clear, 0); props(); return; }
+  if (ds.a) return act(ds.a);
+  if (ds.fx) { effect(o, ds.fx); C.requestRenderAll(); snap(); return; }
+  if (ds.stst) { o.op.st = ds.stst; if (round(o.op)) o.set({ width: Math.max(o.height, 200), height: Math.max(o.height, 200) }); else { if (o.height > 120) o.set("height", 76); o.set("width", stkW(o.op, o.height)); } if (ds.stst === "outline" || ds.stst === "stamp") o.op.fg = o.op.fg === "tok:accInk" ? "tok:acc" : o.op.fg; o.setCoords(); paint(o); C.requestRenderAll(); snap(); props(); return; }
+  const sw = b.closest("[data-sw]"); if (sw && ds.c != null) { setColor(o, sw.dataset.sw, ds.c); [...sw.querySelectorAll("button")].forEach(x => x.setAttribute("aria-pressed", x === b)); C.requestRenderAll(); snap(); if (sw.dataset.sw === "acc") paint(o); return; }
+}
+function propInput(e) {
+  const el = e.target, o = C.getActiveObject();
+  if (el.dataset.pg) { S[el.dataset.pg] = el.value; savePage(); if (el.dataset.pg === "handle") { objs().forEach(x => { if (x.op && x.op.role === "handle" && !x.op.ed) { x.set("text", myHandle()); x.initDimensions(); } }); C.requestRenderAll(); capRefresh(); } if (el.dataset.pg === "club") applyTheme(); return; }
+  if (el.dataset.pgcp) { S.accent = el.value; clearTimeout(propInput.t); propInput.t = setTimeout(() => { savePage(); applyTheme(); }, 60); return; }
+  if (!o) return;
+  const p = el.dataset.p, v = el.value;
+  if (el.dataset.cp) { setColor(o, el.dataset.cp, v); C.requestRenderAll(); return; }
+  if (el.dataset.ov) { const [i, f] = el.dataset.ov.split(":"); const ov = o.op.d.ov = o.op.d.ov || {}; ov[i] = ov[i] || {}; if (v) ov[i][f] = v; else delete ov[i][f]; paint(o); return; }
+  if (el.dataset.op) { const k = el.dataset.op; if (["zoom", "fx", "fy"].includes(k)) o.op[k] = +v / 100; else if (["rad", "bw"].includes(k)) o.op[k] = +v; else if (k === "id") { o.op.id = +v; const cl = CLUBS.find(x => x.id == v); if (cl) o.name = cl.name; } else if (k === "txt") { o.op.txt = v; if (!round(o.op)) o.set("width", stkW(o.op, o.height)); o.setCoords(); } paint(o); return; }
+  if (el.dataset.dk) { if (el.type === "text" || el.type === "number") { clearTimeout(propInput.dt); propInput.dt = setTimeout(() => setData(o, el.dataset.dk, el.dataset.num ? (+v || 0) : v), 220); } return; }
+  if (!p) return;
+  if (p === "name") { o.name = v; layers(); return; }
+  if (p === "x") o.set("left", +v); else if (p === "y") o.set("top", +v);
+  else if (p === "w" && +v > 3) { if (isText(o)) o.set("width", +v / (o.scaleX || 1)); else if (o.type === "ellipse") o.set("rx", +v / 2 / (o.scaleX || 1)); else if (isBlock(o) || o.type === "rect") { o.set("width", +v); if (isBlock(o)) paint(o); } else o.scaleToWidth(+v); }
+  else if (p === "h" && +v > 3) { if (o.type === "ellipse") o.set("ry", +v / 2 / (o.scaleY || 1)); else if (isBlock(o) || o.type === "rect") { o.set("height", +v); if (isBlock(o)) paint(o); if (o.op && o.op.k === "fade") o.set("fill", fadeFill(+v)); } else if (!isText(o)) o.scaleToHeight(+v); }
+  else if (p === "angle") o.rotate(+v || 0);
+  else if (p === "opacity") o.set("opacity", Math.max(o.op && o.op.role === "credit" ? .5 : 0, Math.min(1, (+v || 0) / 100)));
+  else if (p === "text") { if (o.op.role === "title") setTitle(o, v); else o.set("text", v); o.op.ed = 1; o.initDimensions(); }
+  else if (p === "size") { if (+v >= 6) { o.set("fontSize", +v); o.initDimensions(); } }
+  else if (p === "weight") { o.set("fontWeight", +v); o.initDimensions(); }
+  else if (p === "cs") { o.set("charSpacing", +v); o.initDimensions(); }
+  else if (p === "lh") { o.set("lineHeight", +v / 100); o.initDimensions(); }
+  else if (p === "sw") { o.set({ strokeWidth: +v, stroke: +v ? (o.stroke || PT.ink) : null }); if (+v && !o.op.t?.stroke && !o.stroke) { o.op.t = o.op.t || {}; o.op.t.stroke = "ink"; } }
+  else if (p === "rx") o.set({ rx: +v, ry: +v });
+  o.setCoords(); C.requestRenderAll(); if (p !== "text") syncXY(); else layers();
+}
+function propChange(e) {
+  const el = e.target, o = C.getActiveObject();
+  if (el.dataset.pg || el.dataset.pgcp) { snap(true); if (el.dataset.pgcp) props(); return; }
+  if (!o) return;
+  if (el.dataset.dk && el.tagName === "SELECT") { setData(o, el.dataset.dk, el.dataset.num ? +el.value : el.value); if (el.dataset.dk === "comp") props(); return; }
+  if (el.dataset.dk) return;
+  if (el.dataset.opc) { o.op[el.dataset.opc] = el.checked ? 1 : 0; paint(o); snap(); return; }
+  if (el.dataset.ov) { snap(true); return; }
+  if (el.dataset.op === "bw" || el.dataset.p === "sw") { snap(); props(); return; }
+  snap();
+}
+
+/* layers */
+function layers() {
+  const L = $("layers"); if (!L || !C) return; const act_ = C.getActiveObjects(), list = objs().slice().reverse();
+  L.innerHTML = list.map(o => { const i = objs().indexOf(o), bg = isBg(o), hid = o.visible === false, lk = !!(o.op && o.op.lock);
+    return `<li class="${act_.includes(o) ? "on" : ""}${hid ? " off" : ""}${bg ? " fixed" : ""}" data-i="${i}"><button type="button" class="ln" data-la="sel"><i>${kindLabel(o)}</i><span>${esc(nameOf(o))}</span></button>${bg ? "<span></span><span></span><span></span><span></span>" : `<button type="button" data-la="vis" aria-label="${hid ? "Show" : "Hide"}" title="${hid ? "Show" : "Hide"}">${hid ? ICON.eyeOff : ICON.eye}</button><button type="button" data-la="lock" aria-pressed="${lk}" aria-label="${lk ? "Unlock" : "Lock"}" title="${lk ? "Unlock" : "Lock"}">${lk ? ICON.lock : ICON.unlock}</button><button type="button" data-la="up" aria-label="Move up" title="Move up">↑</button><button type="button" data-la="dn" aria-label="Move down" title="Move down">↓</button>`}</li>`; }).join("");
+}
+function layerClick(e) {
+  const b = e.target.closest("button"); if (!b) return; const li = b.closest("li"), o = objs()[+li.dataset.i]; if (!o) return; const a = b.dataset.la;
+  if (isBg(o)) { C.discardActiveObject(); C.requestRenderAll(); return; }
+  if (a === "sel") { if (o.visible === false) return; C.setActiveObject(o); C.requestRenderAll(); return; }
+  if (a === "vis") { if (o.op && o.op.role === "credit" && hasData() && o.visible !== false) { toast('"Data: Overplay" stays visible while data blocks are on the graphic'); return; } o.visible = o.visible === false; o.evented = o.visible; if (!o.visible && C.getActiveObjects().includes(o)) C.discardActiveObject(); }
+  if (a === "lock") lockObj(o, !o.op.lock);
+  if (a === "up") C.bringForward(o);
+  if (a === "dn") { C.sendBackwards(o); keepBgBottom(); }
+  C.requestRenderAll(); snap(); layers(); props();
+}
+let thT; function thumbsSoon() { clearTimeout(thT); thT = setTimeout(thumbs, 600); }
 
 /* ---------- boot + creators-only gate ---------- */
-Promise.all([ACCT.ready, load(), fetch("data/tables.json").then(r => r.json())]).then(([s, ps, tb]) => {
+Promise.all([ACCT.ready, load(), fetch("data/tables.json").then(r => r.json())]).then(async ([s, ps, tb]) => {
   const fix = t => { if (!/[ÃÂ]/.test(t || "")) return t; try { return decodeURIComponent(escape(t)); } catch (e) { return t; } };
   PL = ps.filter(p => p.min > 0).map(p => Object.assign(p, { full: fix(p.full), name: fix(p.name), team: fix(p.team) })); TB = tb; PL.forEach(p => PBY.set(p.id, p));
   const seen = new Map(); PL.forEach(p => { if (!seen.has(p.teamId)) seen.set(p.teamId, { id: p.teamId, name: p.team, lg: p.lg }); });
   CLUBS = [...seen.values()].sort((a, b) => a.name.localeCompare(b.name));
-  if (!TPL[S.tpl]) S.tpl = "leaders"; if (!FMT[S.fmt]) S.fmt = "post";
   if (!s.user || !s.profile?.is_creator) {
-    app.innerHTML = `<div class="panel lock"><h2>Creators only</h2><p style="color:#b9aed6;max-width:46ch;margin:0">The studio turns Overplay's licensed stats into graphics for your own channels: stat leaders, head to heads, percentile profiles, player cards, tables, scatter plots and more. ${s.user ? "Become a creator on your profile to unlock it." : "Create a free account, then become a creator."}</p><a class="gbtn" href="account.html">${s.user ? "Become a creator" : "Create account"}</a></div>`; return;
+    app.innerHTML = `<div class="panel lock"><h2>Creators only</h2><p style="color:#b9aed6;max-width:46ch;margin:0">The studio is a free canvas for your own graphics: start from a template or a blank page, then edit every text, move and resize data blocks built from Overplay's licensed stats, add club badges, shapes and your own photos. ${s.user ? "Become a creator on your profile to unlock it." : "Create a free account, then become a creator."}</p><a class="gbtn" href="account.html">${s.user ? "Become a creator" : "Create account"}</a></div>`; return;
   }
-  user = s.profile.username || "creator"; ui();
+  user = s.profile.username || "creator";
+  app.innerHTML = `<div class="panel lock"><p style="color:#b9aed6;margin:0">Loading the studio…</p></div>`;
+  try { await loadFabric(); } catch (e) { app.innerHTML = `<div class="panel lock"><h2>Studio offline</h2><p style="color:#b9aed6;margin:0">The editor could not load. Check your connection and reload the page.</p></div>`; return; }
+  await fontsReady; defineBlock();
+  try { FK = localStorage.getItem("op.studio.v3.fk") || "post"; } catch (e) {} if (!FMT[FK]) FK = "post";
+  ui(); initCanvas(); pageTheme(); fit();
+  const dr = getDraft(FK);
+  if (dr && dr.j) { await loadJSON(dr.j); PRESET = dr.p || null; } else await applyPreset("leaders");
+  snap(true); left(); props(); layers(); bar(); zoomSync(); fit();
+  setTimeout(thumbs, 300);
 });
+
 
 </script>
 </body>

@@ -36,3 +36,36 @@ body.g{background:var(--night);color:var(--w)}
 .pop{animation:pop .35s ease-out both}
 .shake{animation:shake .35s}
 @media(prefers-reduced-motion:reduce){.pop,.shake{animation:none}}
+/* difficulty picker */
+.diff{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.diff .pills{display:inline-flex;padding:4px;border-radius:999px;background:#0c0620;border:1.5px solid #3a2766}
+.diff button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#b9aed6;font:700 14px Inter,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.diff button:hover{color:var(--w)}
+.diff button[aria-checked=true]{background:var(--lav);color:var(--pd)}
+.diff button:focus-visible{outline:2px solid var(--w);outline-offset:2px}
+.diff .hint{color:#9d90c6;font-size:13px;font-weight:600}
+/* game pages: back button in the sticky nav, compact header so the board fits one screen */
+.gback{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--lav);color:var(--lav);font:700 15px Inter,sans-serif;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.gback:hover,.gback:focus-visible{background:var(--lav);color:var(--pd);outline:none}
+.ghead a.back[href="games.html"]{display:none}
+.gp main{padding-top:12px;padding-bottom:28px}
+.gp .ghead{margin-bottom:10px;align-items:center}
+.gp .gtitle{font-size:clamp(30px,3.2vw,44px);margin:0}
+.gp .stat b{font-size:28px}
+.howto{margin-top:4px;color:#b9aed6;font-size:14px;max-width:62ch}
+.howto summary{cursor:pointer;color:#a99bd0;font-weight:700;font-size:13px;list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:28px}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary::after{content:"+";font-weight:800}
+.howto[open] summary::after{content:"–"}
+.howto p{margin:4px 0 0}
+.gp .diff{margin-bottom:10px}
+@media(max-width:900px){
+  .gp nav .links{display:none}
+  .gp nav .wrap{flex-wrap:nowrap;padding:8px 0;justify-content:space-between}
+  .gp nav .home img{height:20px}
+  .gp main{padding-top:8px}
+  .gp .gtitle{font-size:28px}
+  .gp .stat{gap:14px}.gp .stat b{font-size:24px}
+  .gp .diff{gap:6px 10px}.gp .diff button{min-height:36px;padding:0 14px;font-size:13px}.gp .diff .hint{font-size:12px}
+}
+.ghead .diff{margin:0!important}

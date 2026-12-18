@@ -28,7 +28,15 @@
   }
   function nav() {
     const a = document.getElementById("acctlink"); if (!a) return;
-    if (state.user) { a.textContent = "@" + (state.profile?.username || "me"); a.href = "account.html"; a.classList.add("on"); }
+    if (state.user) {
+      const u = state.profile?.username || "me", pic = state.profile?.avatar_url;
+      const okPic = typeof pic === "string" && /^https:\/\/zhmbfmjtagdrknilepqm\.supabase\.co\/storage\/v1\/object\/public\/avatars\//.test(pic);
+      a.textContent = "";
+      const av = document.createElement("span"); av.className = "acct-av";
+      if (okPic) { const im = document.createElement("img"); im.src = pic; im.alt = ""; av.append(im); } else av.textContent = u.slice(0, 1).toUpperCase();
+      const nm = document.createElement("span"); nm.className = "acct-nm"; nm.textContent = u;
+      a.append(av, nm); a.href = "account.html"; a.classList.add("on"); a.setAttribute("aria-label", "Your account, @" + u);
+    }
   }
   // records: always kept on this device; synced to the account when signed in
   const KEY = g => "op.rec." + g;

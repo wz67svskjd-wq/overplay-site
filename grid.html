@@ -10,8 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797630285">
-<link rel="stylesheet" href="games.css?v=1797630285">
+<link rel="stylesheet" href="site.css?v=1797631073">
+<link rel="stylesheet" href="games.css?v=1797631073">
 <style>
 .gridwrap{display:grid;grid-template-columns:minmax(0,640px) 260px;justify-content:start;gap:18px;align-items:start;margin-top:6px}
 @media(max-width:900px){.gridwrap{grid-template-columns:1fr}}
@@ -35,6 +35,20 @@
 .dlg .box{width:min(520px,100%);padding:20px;display:grid;gap:12px}
 .dlg h3{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;line-height:1}
 .dlg .x{justify-self:end;background:none;border:0;color:#9d90c6;font:700 14px Inter,sans-serif;cursor:pointer}
+/* fit one screen: the 4x4 board is sized from the height left under the header */
+.gg{width:min(640px,calc((var(--fit,700px) - 24px) / 3.6 * 4 + 24px));max-width:none}
+.gg>.lbl:nth-child(-n+4){aspect-ratio:5/3;min-height:0}
+.gg .lbl{min-height:0}
+.gridwrap{grid-template-columns:auto 260px}
+@media(max-height:820px){.gg .lbl img.crest{width:40px;height:40px}.gg .lbl img.flag{width:40px;height:28px}}
+@media(max-width:900px){
+  .gridwrap{grid-template-columns:1fr;gap:10px}
+  .gg{width:min(100%,calc((var(--fit,700px) - 150px) / 3.6 * 4 + 24px));gap:6px;margin:0 auto}
+  .gg .lbl{font-size:12px;gap:4px;padding:4px}.gg .lbl img.crest{width:30px;height:30px}.gg .lbl img.flag{width:30px;height:21px}.gg .lbl .big{font-size:22px}
+  .gg .corner{font-size:18px}.gg button.cell{font-size:11px;padding:4px}.gg button.cell.got img{width:24px;height:24px}.gg button.cell.got{font-size:11px}
+  .side{grid-template-columns:auto 1fr 1fr;align-items:center;gap:10px;padding:12px}.side p{display:none}.side .gbtn{min-height:44px;font-size:15px;padding:0 8px;white-space:nowrap}
+  .side .stat{gap:12px}
+}
 </style>
 </head>
 <body class="g">
@@ -56,9 +70,9 @@
 </nav>
 <main>
   <div class="wrap">
-    <div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Football <em>Grid</em></h1><p class="gsub">Pick a square and name a player who fits his row and his column this season. Each player only once.</p></div></div>
+    <div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Football <em>Grid</em></h1><p class="gsub">Pick a square and name a player who fits his row and his column this season. Each player only once.</p></div><div id="diff"></div></div>
     <div class="gridwrap">
-      <div class="gg" id="gg"></div>
+      <div class="gg" id="gg" data-fit></div>
       <aside class="panel side">
         <div class="stat"><div><b id="sc">0</b><span>Correct</span></div><div><b id="lf">12</b><span>Guesses left</span></div></div>
         <p>Rows are clubs. Columns can be a country, a position or a season stat. Stats count league games only.</p>
@@ -75,13 +89,13 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797630285"></script>
-<script src="acct.js?v=1797630285"></script>
+<script src="games.js?v=1797631073"></script>
+<script src="acct.js?v=1797631073"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast, shuffle } = OP;
 const TOP = ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1"];
-let all = [], rows, cols, cells, left, score, used, rnd;
+let all = [], lv = OP.level("grid"), rows, cols, cells, left, score, used, rnd;
 const $ = id => document.getElementById(id);
 const COND = [];
 load().then(ps => {
@@ -97,9 +111,14 @@ load().then(ps => {
   start(true);
 });
 const fits = (p, r, c) => p.teamId === r.id && c.t(p);
-function make(rand) {
-  const clubs = {}; all.forEach(p => { (clubs[p.teamId] ||= { id: p.teamId, name: p.team, n: 0 }).n++; });
-  const cl = Object.values(clubs).filter(c => c.n >= 16).sort((a, b) => a.id - b.id);
+// any player counts as an answer; on Easy/Medium every square must also be solvable with players from that level
+function make(rand, level) {
+  const sol = OP.pool(all, level);
+  const clubs = {}; all.forEach(p => { (clubs[p.teamId] ||= { id: p.teamId, name: p.team, n: 0, s: 0 }).n++; });
+  sol.forEach(p => clubs[p.teamId].s++);
+  const need = level === "easy" ? 5 : level === "medium" ? 10 : 0;
+  const cl = Object.values(clubs).filter(c => c.n >= 16 && c.s >= need).sort((a, b) => a.id - b.id);
+  if (cl.length < 3) return level === "hard" ? null : make(rand, level === "easy" ? "medium" : "hard");
   for (let tries = 0; tries < 400; tries++) {
     const R = [], C = [];
     while (R.length < 3) { const c = cl[Math.floor(rand() * cl.length)]; if (!R.includes(c)) R.push(c); }
@@ -108,14 +127,15 @@ function make(rand) {
       if (C.length === 3) break;
       if (C.some(x => x.k.split(":")[0] === c.k.split(":")[0] && x.k.startsWith("nat") === c.k.startsWith("nat") && c.k.startsWith("nat"))) { if (C.filter(x => x.k.startsWith("nat")).length >= 1) continue; }
       if (C.some(x => x.k.startsWith("pos") && c.k.startsWith("pos"))) continue;
-      if (R.every(r => all.some(p => fits(p, r, c)))) C.push(c);
+      if (R.every(r => sol.some(p => fits(p, r, c)))) C.push(c);
     }
     if (C.length === 3) return [R, C];
   }
+  return level === "hard" ? null : make(rand, level === "easy" ? "medium" : "hard");
 }
 function start(daily) {
-  rnd = daily ? seeded(today()) : Math.random;
-  [rows, cols] = make(rnd);
+  rnd = daily ? seeded(today() + ["hard", "easy", "medium"].indexOf(lv) * 1000003) : Math.random;
+  [rows, cols] = make(rnd, lv);
   cells = Array(9).fill(null); left = 12; score = 0; used = new Set();
   render();
 }
@@ -152,9 +172,10 @@ function ask(k, btn) {
     else if (!left) toast(`Out of guesses: ${score}/9`);
   });
 }
+OP.diff("diff", "grid", l => { lv = l; if (all.length) start(true); });
 $("new").onclick = () => start(false);
 $("give").onclick = () => {
-  rows.forEach((r, i) => cols.forEach((c, j) => { const k = i * 3 + j; if (!cells[k]) { const a = all.filter(p => fits(p, r, c)).sort((x, y) => y.min - x.min)[0]; cells[k] = { miss: a ? a.full : "–" }; } }));
+  rows.forEach((r, i) => cols.forEach((c, j) => { const k = i * 3 + j; if (!cells[k]) { const a = all.filter(p => fits(p, r, c) && !used.has(p.id)).sort((x, y) => (x.f || 3) - (y.f || 3) || y.min - x.min)[0]; cells[k] = { miss: a ? a.full : "–" }; } }));
   left = 0; render();
 };
 
