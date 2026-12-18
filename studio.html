@@ -10,11 +10,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797624552">
-<link rel="stylesheet" href="games.css?v=1797624552">
+<link rel="stylesheet" href="site.css?v=1797624940">
+<link rel="stylesheet" href="games.css?v=1797624940">
 <style>
 main{padding-top:18px}
-.sw{max-width:1720px}
+.wrap.sw{max-width:1720px;display:block}
 .lock{padding:30px;text-align:center;display:grid;gap:12px;justify-items:center;max-width:640px;margin:40px auto}
 .lock h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;margin:0;text-transform:uppercase}
 /* editor shell */
@@ -47,7 +47,8 @@ main{padding-top:18px}
 .tc[aria-pressed=true]{border-color:var(--lav);box-shadow:0 0 0 1px var(--lav)}
 .tc canvas{width:100%;aspect-ratio:4/5;border-radius:7px;background:#1d0f38;display:block}
 .tc b{font:700 12.5px/1.2 Inter,sans-serif;padding:0 2px}
-.tc small{font:500 11px/1.3 Inter,sans-serif;color:#8d80b8;padding:0 2px;margin-top:-4px}
+.tc small{font:500 11px/1.3 Inter,sans-serif;color:#8d80b8;padding:0 2px;margin-top:-4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.tc{align-content:start}
 /* stage */
 .stage{grid-area:stage;position:sticky;top:12px;height:calc(100vh - 24px);min-height:560px;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;
   background:#0a0620 radial-gradient(#ffffff0c 1px,transparent 1px) 0 0/18px 18px}
@@ -104,6 +105,7 @@ kbd{font:700 11px Inter,sans-serif;background:#1c1240;border:1px solid #33235f;b
   .stu-top .seg button small{display:none}
   .stu-top .acts{display:grid;grid-template-columns:1fr 1fr;width:100%}
   .keys{display:none}
+  .sbar .seg{display:none}
 }
 </style>
 </head>
@@ -132,8 +134,8 @@ kbd{font:700 11px Inter,sans-serif;background:#1c1240;border:1px solid #33235f;b
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797624552"></script>
-<script src="acct.js?v=1797624552"></script>
+<script src="games.js?v=1797624940"></script>
+<script src="acct.js?v=1797624940"></script>
 <script>
 
 const { esc, toast, load } = OP;
@@ -146,7 +148,7 @@ const FMT = {
   post:   { s: [1080, 1350], n: "Post", r: "4:5",  pad: 72, top: 70,  bot: 66,  logo: 34, ts: 100, tl: 2, eb: 23, sub: 28, ft: 24 },
   square: { s: [1080, 1080], n: "Square", r: "1:1", pad: 64, top: 58, bot: 54, logo: 30, ts: 84, tl: 1, eb: 21, sub: 25, ft: 22 },
   story:  { s: [1080, 1920], n: "Story", r: "9:16", pad: 72, top: 210, bot: 250, logo: 40, ts: 116, tl: 2, eb: 26, sub: 31, ft: 26 },
-  land:   { s: [1920, 1080], n: "Landscape", r: "16:9", pad: 88, top: 66, bot: 60, logo: 34, ts: 90, tl: 1, eb: 23, sub: 28, ft: 24 }
+  land:   { s: [1920, 1080], n: "Landscape", r: "16:9", pad: 80, top: 76, bot: 64, logo: 36, ts: 96, tl: 3, eb: 23, sub: 29, ft: 24, side: .27 }
 };
 
 /* ---------- stats catalogue ---------- */
@@ -380,7 +382,7 @@ function layoutTitle(c, toks, max, size, lines) {
   return null;
 }
 async function header(c, W, H, f, T, t) {
-  const x = f.pad, max = W - 2 * f.pad; let y = f.top;
+  const x = f.pad, max = f.side ? Math.round(W * f.side) : W - 2 * f.pad; let y = f.top;
   if (S.logo) { const wm = await logoImg(T.ink); if (wm) c.drawImage(wm, x, y, f.logo * 1200 / 186, f.logo); y += f.logo + f.eb * 1.9; }
   else y += f.eb * .4;
   if (t.eyebrow) {
@@ -402,7 +404,7 @@ async function header(c, W, H, f, T, t) {
     y += lay.s * .2;
   }
   if (t.sub) {
-    c.font = F(500, f.sub); const lines = wrapLines(c, t.sub, max, f.tl === 1 ? 1 : 2);
+    c.font = F(500, f.sub); const lines = wrapLines(c, t.sub, max, f.side ? 4 : f.tl === 1 ? 1 : 2);
     y += f.sub * .5;
     for (const l of lines) { y += f.sub; T_(c, l, x, y, F(500, f.sub), T.mute); y += f.sub * .32; }
   }
@@ -428,7 +430,7 @@ function footer(c, W, H, f, T, foot) {
 // ranked list of players. items: {p, v (bar value), val (string), sub, glyph}
 async function rankList(c, b, items, T, o = {}) {
   const n = items.length; if (!n) return empty(c, b, T, "No players match these filters");
-  const cols = b.w / b.h > 1.5 && n >= 8 ? 2 : 1, per = Math.ceil(n / cols), gx = b.w * .03;
+  const cols = b.h / n < 58 && b.w > 1300 ? 2 : 1, per = Math.ceil(n / cols), gx = b.w * .03;
   const cw = (b.w - gx * (cols - 1)) / cols, rh = Math.min(b.h / per, cols === 2 ? 104 : 116), gap = Math.max(5, rh * .1), h = rh - gap;
   const vals = items.map(i => i.v), lo = o.lo, mx = Math.max(...vals), mn = Math.min(...vals);
   const vf = F(0, h * .5, "Anton"), vw = Math.max(...items.map(i => numW(c, i.val, vf)));
@@ -460,7 +462,7 @@ function radar(c, cx, cy, R, axes, series, T) {
     c.fillStyle = al(s.color, .22); c.fill(); c.strokeStyle = s.color; c.lineWidth = Math.max(2.5, R * .012); c.lineJoin = "round"; c.stroke();
     s.vals.forEach((v, i) => { const a = ang(i), k = Math.max(.04, (v ?? 0) / 100); c.fillStyle = s.color; c.beginPath(); c.arc(cx + Math.cos(a) * R * k, cy + Math.sin(a) * R * k, Math.max(4, R * .018), 0, 7); c.fill(); });
   }
-  const fs = Math.max(15, R * .075);
+  const fs = Math.max(17, R * .085);
   axes.forEach((l, i) => {
     const a = ang(i), lx = cx + Math.cos(a) * (R + fs * 1.1), ly = cy + Math.sin(a) * (R + fs * 1.1) + fs * .35;
     const al_ = Math.abs(Math.cos(a)) < .2 ? "center" : Math.cos(a) > 0 ? "left" : "right";
@@ -510,26 +512,28 @@ const TPL = {
         foot: "Radar: percentile against players in the same position across 8 leagues, 450+ minutes.", cap: a && b ? `${a.full} vs ${b.full}, this season.` : "" }; },
     async draw(c, b, d, T) {
       const A = P(d.p1), B = P(d.p2); if (!A || !B) return empty(c, b, T, "Pick two players");
-      const wide = b.w / b.h > 1.5, gk = A.pos === "G" && B.pos === "G", set = gk ? "gk" : "out";
+      const wide = b.w / b.h > 1.28, gk = A.pos === "G" && B.pos === "G", set = gk ? "gk" : "out";
       const hh = Math.min(wide ? b.h * .2 : b.h * .17, 170), cs = hh * .66;
       for (const [i, p] of [[0, A], [1, B]]) {
         const col = i ? T.acc2 : T.acc, right = i === 1, x0 = right ? b.x + b.w - cs : b.x;
         await crest(c, p.teamId, x0, b.y + (hh - cs) / 2, cs, T);
         const tx = right ? x0 - hh * .2 : x0 + cs + hh * .2, al_ = right ? "right" : "left", mw = b.w / 2 - cs - hh * .4;
-        c.font = F(900, hh * .25); T_(c, nameFit(c, p, mw), tx, b.y + hh * .44, F(900, hh * .25), T.ink, al_);
+        let nf = hh * .25; c.font = F(900, nf); while (c.measureText(p.full).width > mw && nf > hh * .17) { nf -= 1; c.font = F(900, nf); }
+        T_(c, nameFit(c, p, mw), tx, b.y + hh * .44, F(900, nf), T.ink, al_);
         c.font = F(500, hh * .155); T_(c, ell(c, `${p.team} · ${POSN[p.pos]}`, mw), tx, b.y + hh * .7, F(500, hh * .155), T.mute, al_);
         c.fillStyle = col; c.fillRect(right ? tx - hh * .5 : tx, b.y + hh * .82, hh * .5, Math.max(4, hh * .035));
       }
       const top = b.y + hh + b.h * .04, rest = b.y + b.h - top;
       const axes = RADAR[set], ser = [A, B].map((p, i) => ({ color: i ? T.acc2 : T.acc, vals: axes.map(([k]) => pctile(k, p, peersOf(p))) }));
-      const rows = H2HROWS[set];
+      let rows = H2HROWS[set];
       let rbox, bbox;
       if (wide) { const rw = Math.min(rest, b.w * .42); rbox = { x: b.x, y: top, w: rw, h: rest }; bbox = { x: b.x + rw + b.w * .05, y: top, w: b.w - rw - b.w * .05, h: rest }; }
-      else { const rh = Math.min(b.w * .64, rest * .5); rbox = { x: b.x, y: top, w: b.w, h: rh }; bbox = { x: b.x, y: top + rh + rest * .03, w: b.w, h: rest - rh - rest * .03 }; }
+      else { const rh = Math.min(b.w * .64, rest * .42); rbox = { x: b.x, y: top, w: b.w, h: rh }; bbox = { x: b.x, y: top + rh + rest * .03, w: b.w, h: rest - rh - rest * .03 }; }
       const R = Math.min(rbox.w, rbox.h) / 2 - Math.max(28, Math.min(rbox.w, rbox.h) * .14);
       radar(c, rbox.x + rbox.w / 2, rbox.y + rbox.h / 2, R, axes.map(a => a[1]), ser, T);
-      const n = rows.length, rh = Math.min(bbox.h / n, 92), h = rh * .8, y0 = bbox.y + (bbox.h - rh * n) / 2;
-      const lw = Math.min(bbox.w * .34, 330), half = (bbox.w - lw) / 2, vw = h * 1.9, maxL = half - vw - 10;
+      if (bbox.h / rows.length < 52) rows = rows.filter(k => !["min", "pacc", "cs", "duwp"].includes(k));
+      const n = rows.length, rh = Math.min(bbox.h / n, 92), h = rh * .84, y0 = bbox.y + (bbox.h - rh * n) / 2;
+      const lw = Math.min(bbox.w * .34, 330), half = (bbox.w - lw) / 2, vw = h * 2.1, maxL = half - vw - 10;
       rows.forEach((k, i) => {
         const y = y0 + i * rh, va = SV(k, A), vb = SV(k, B), mx = Math.max(va || 0, vb || 0) || 1, lo = LO(k);
         const aw = va != null && vb != null ? (lo ? va < vb : va > vb) : false, bw = va != null && vb != null ? (lo ? vb < va : vb > va) : false;
@@ -538,8 +542,8 @@ const TPL = {
         const la = lo ? (va ? Math.min(va, vb ?? va) / va : 0) : (va || 0) / mx, lb = lo ? (vb ? Math.min(vb, va ?? vb) / vb : 0) : (vb || 0) / mx;
         c.fillStyle = aw ? T.acc : al(T.acc, .4); rr(c, cl - maxL * la, by, maxL * la, bh, bh / 2); c.fill();
         c.fillStyle = bw ? T.acc2 : al(T.acc2, .4); rr(c, cr, by, maxL * lb, bh, bh / 2); c.fill();
-        c.font = F(700, h * .3); ls(c, h * .02); T_(c, ell(c, (SHL[k] || short(k)).toUpperCase() + (ST[k][4] === "p90" ? " /90" : ""), lw - 12), bbox.x + bbox.w / 2, y + h * .6, F(700, h * .3), T.mute, "center"); ls(c, 0);
-        const vf = F(0, h * .5, "Anton"), cy = y + h / 2 + capH(c, vf) / 2;
+        c.font = F(700, h * .4); ls(c, h * .02); T_(c, ell(c, (SHL[k] || short(k)).toUpperCase() + (ST[k][4] === "p90" ? " /90" : ""), lw - 12), bbox.x + bbox.w / 2, y + h * .64, F(700, h * .4), T.mute, "center"); ls(c, 0);
+        const vf = F(0, h * .62, "Anton"), cy = y + h / 2 + capH(c, vf) / 2;
         num(c, fmtV(k, va), bbox.x, cy, vf, aw ? T.acc : T.ink, "left"); num(c, fmtV(k, vb), bbox.x + bbox.w, cy, vf, bw ? T.acc2 : T.ink, "right");
       });
     }
@@ -564,7 +568,7 @@ const TPL = {
       if (p.r != null) { /* ring signature around the rating */ }
       const top = b.y + hs + b.h * .05, H = b.y + b.h - top;
       const nrows = groups.reduce((a, g) => a + g[1].length, 0);
-      let cols = 1; for (const k of [1, 2, 3]) { cols = k; const cw = (b.w - (k - 1) * 40) / k; const rpc = Math.ceil(nrows / k) + Math.ceil(groups.length / k) * .9; if (H / rpc >= 74 && cw >= 300) break; if (cw / 2 < 300) break; }
+      let cols = 1; for (const k of [1, 2, 3]) { cols = k; const cw = (b.w - (k - 1) * 40) / k; const rpc = Math.ceil(nrows / k) + Math.ceil(groups.length / k) * .9; if (H / rpc >= 62 && cw >= 300) break; if (cw / 2 < 300) break; }
       // distribute groups into columns, balancing rows
       const colsArr = Array.from({ length: cols }, () => ({ g: [], n: 0 }));
       for (const g of groups) { const t = colsArr.reduce((m, x) => x.n < m.n ? x : m); t.g.push(g); t.n += g[1].length + .9; }
@@ -610,7 +614,7 @@ const TPL = {
         F: ["apps", "min", "g", "a", "sh", "sot", "conv", "ga90", "drs"] }[p.pos];
       const head = wide ? { x: b.x, y: b.y, w: b.w * .36, h: b.h } : { x: b.x, y: b.y, w: b.w, h: Math.min(b.h * .44, 430) };
       // rating ring
-      const R = Math.min(wide ? head.w * .4 : head.h * .42, head.h * .42), cx = head.x + R + 4, cy = head.y + R + 4;
+      const fs0 = Math.min(32, head.w * .072), R = wide ? Math.max(90, Math.min(head.w * .4, (head.h - fs0 * 10.5) / 2)) : head.h * .42, cx = head.x + R + 4, cy = head.y + R + 4;
       c.fillStyle = T.faint; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill(); ring(c, cx, cy, R, T, Math.max(3, R * .03));
       if (p.r != null) {
         const f = F(0, R * .82, "Anton"); num(c, p.r.toFixed(1), cx, cy + capH(c, f) * .36, f, T.acc, "center");
@@ -618,7 +622,7 @@ const TPL = {
       } else T_(c, "No rating yet", cx, cy + R * .08, F(700, R * .14), T.mute, "center");
       // identity block
       const ix = wide ? head.x : cx + R + head.w * .05, iy = wide ? cy + R + head.h * .07 : head.y + R * .12, iw = wide ? head.w : head.x + head.w - ix;
-      const fs = wide ? Math.min(30, head.w * .05) : Math.min(32, iw * .055);
+      const fs = wide ? Math.min(32, head.w * .072) : Math.min(32, iw * .055);
       const lines = [
         [POSN[p.pos].toUpperCase() + (p.no ? `  ·  #${p.no}` : ""), "eb"],
         [p.age ? `${p.age} years old` : "", "t"],
@@ -665,13 +669,13 @@ const TPL = {
         if (z.includes("europa")) return ["Europa League", "#ff9f43"]; if (z.includes("promotion") || z.includes("qualifying")) return ["Qualifying", T.good]; return null; };
       const legend = new Map(); rows.forEach(r => { const z = zc(r.zone); if (z) legend.set(z[0], z[1]); });
       const lgH = legend.size ? Math.min(46, b.h * .06) : 0, H = b.h - lgH;
-      const cols = (b.w / H > 1.5 && rows.length > 12) ? 2 : 1, per = Math.ceil(rows.length / cols), gx = b.w * .035, cw = (b.w - gx * (cols - 1)) / cols;
+      const cols = rows.length > 12 && ((b.w / H > 1.5) || ((H - 40) / rows.length < 44 && b.w > 1000)) ? 2 : 1, per = Math.ceil(rows.length / cols), gx = b.w * .035, cw = (b.w - gx * (cols - 1)) / cols;
       const hdr = Math.min(40, H * .06), rh = Math.min((H - hdr) / per, 96), h = rh * .9;
-      const fsz = Math.min(h * .48, 36), heads = [["P", "p"], ["W", "w"], ["D", "d"], ["L", "l"], ["GD", "gd"], ["PTS", "pts"]];
+      const fsz = Math.min(h * .48, 36), heads = cw < 760 ? [["P", "p"], ["GD", "gd"], ["PTS", "pts"]] : [["P", "p"], ["W", "w"], ["D", "d"], ["L", "l"], ["GD", "gd"], ["PTS", "pts"]];
       const showForm = d.form && cw > 700;
       for (let ci = 0; ci < cols; ci++) {
         const x = b.x + ci * (cw + gx), part = rows.slice(ci * per, ci * per + per);
-        const colW = fsz * 2.5, ptsX = x + cw - h * .3, colX = heads.map((_, i) => ptsX - (heads.length - 1 - i) * colW), formW = showForm ? fsz * 5 * 1.05 + fsz : 0;
+        const colW = fsz * 2.2, ptsX = x + cw - h * .3, colX = heads.map((_, i) => ptsX - (heads.length - 1 - i) * colW), formW = showForm ? fsz * 5 * 1.05 + fsz : 0;
         const formX = colX[0] - colW * .7 - formW;
         heads.forEach(([l], i) => { c.font = F(800, hdr * .45); ls(c, 1); T_(c, l, colX[i], b.y + hdr * .62, F(800, hdr * .45), T.mute, "right"); ls(c, 0); });
         if (showForm) { c.font = F(800, hdr * .45); ls(c, 1); T_(c, "FORM", formX, b.y + hdr * .62, F(800, hdr * .45), T.mute); ls(c, 0); }
@@ -682,8 +686,10 @@ const TPL = {
           if (z) { c.fillStyle = z[1]; rr(c, x, y + h * .14, Math.max(5, h * .08), h * .72, 3); c.fill(); }
           num(c, String(r.rank), x + h * .72, y + h * .5 + capH(c, F(0, fsz * 1.05, "Anton")) / 2, F(0, fsz * 1.05, "Anton"), T.ink, "right");
           const cs = h * .64; await crest(c, (r.logo.match(/(\d+)\.png/) || [])[1], x + h * .95, y + (h - cs) / 2, cs, T);
-          const nx = x + h * .95 + cs + h * .22; c.font = F(700, fsz * .92);
-          T_(c, ell(c, r.team, (showForm ? formX : colX[0] - colW * .9) - nx - 10), nx, y + h * .5 + fsz * .33, F(700, fsz * .92), T.ink);
+          const nx = x + h * .95 + cs + h * .22, nmax = (showForm ? formX : colX[0] - colW * .9) - nx - 10; let tf = fsz * .92; c.font = F(700, tf);
+          while (c.measureText(r.team).width > nmax && tf > fsz * .7) { tf -= 1; c.font = F(700, tf); }
+          const tn = c.measureText(r.team).width > nmax ? r.team.replace(/^Manchester /, "Man ").replace("Nottingham Forest", "Nott'm Forest").replace("Wolverhampton Wanderers", "Wolves").replace("Borussia ", "").replace("Atletico Madrid", "Atlético") : r.team;
+          T_(c, ell(c, tn, nmax), nx, y + h * .5 + tf * .36, F(700, tf), T.ink);
           heads.forEach(([, k], j) => { const v = k === "gd" ? (r.gd > 0 ? "+" : "") + r.gd : r[k]; num(c, String(v), colX[j], y + h * .5 + fsz * .34, k === "pts" ? F(0, fsz * 1.1, "Anton") : F(600, fsz * .86), k === "pts" ? T.acc : T.mute, "right"); });
           if (showForm) { [...(r.form || "")].slice(-5).forEach((ch, j) => { const dc = ch === "W" ? T.good : ch === "L" ? T.bad : al(T.dark ? "#F4F2EE" : "#1D0F38", .55); c.fillStyle = dc; c.beginPath(); c.arc(formX + fsz * .42 + j * fsz * 1.05, y + h / 2, fsz * .34, 0, 7); c.fill(); }); }
         }
@@ -846,6 +852,7 @@ const TPL = {
       const auto = rA === 1 ? `${best} across all 8 leagues this season${q}.` : rL ? `${rL === 1 ? best : ord(rL)} in ${LGS[p.lg]}${rA ? `, ${ord(rA)} across all 8 leagues` : ""}${q}.` : "";
       const line = d.line || auto, s = fmtV(k, v);
       let size = Math.min(b.h * .5, 560); while (numW(c, s, F(0, size, "Anton")) > b.w * .92 && size > 60) size -= 8;
+      if (b.w / b.h > 1.25) size = Math.min(size, b.h * .44);
       const nf = F(0, size, "Anton"), ch = capH(c, nf), ny = b.y + b.h * .06 + ch;
       const nw = numW(c, s, nf);
       num(c, s, b.x, ny, nf, T.acc, "left");
@@ -896,8 +903,13 @@ async function render(cv, key, fk, thumb) {
   const a = tp.auto(d), tx = thumb ? {} : (S.txt[key] || {});
   background(c, W, H, T);
   const y = await header(c, W, H, f, T, { eyebrow: tx.eyebrow ?? a.eyebrow, title: tx.title || a.title, sub: tx.sub ?? a.sub });
-  const bottom = footer(c, W, H, f, T, tx.foot ?? a.foot);
-  const g = Math.round(Math.min(W, H) * .045), box = { x: f.pad, y: y + g, w: W - 2 * f.pad, h: bottom - g * .8 - (y + g) };
+  const foot = tx.foot ?? a.foot, g = Math.round(Math.min(W, H) * .045);
+  let box;
+  if (f.side) {
+    const sw = Math.round(W * f.side), bottom = footer(c, W, H, f, T, "");
+    if (foot) { c.font = F(500, f.ft * .9); let ly = y + f.ft * 2; for (const l of wrapLines(c, foot, sw, 4)) { T_(c, l, f.pad, ly, F(500, f.ft * .9), T.mute); ly += f.ft * 1.3; } }
+    const bx = f.pad + sw + 72; box = { x: bx, y: f.top + 4, w: W - f.pad - bx, h: bottom - g * .6 - f.top - 4 };
+  } else { const bottom = footer(c, W, H, f, T, foot); box = { x: f.pad, y: y + g, w: W - 2 * f.pad, h: bottom - g * .8 - (y + g) }; }
   if (box.h > 60) await tp.draw(c, box, d, T, f);
 }
 const buf = document.createElement("canvas"); let tok = 0;
@@ -1021,7 +1033,9 @@ function exportPanel() {
   caption(true);
 }
 let capEdited = false;
+function syncPh() { const a = TPL[S.tpl].auto(D(S.tpl)); document.querySelectorAll("#textBd [data-t]").forEach(el => el.placeholder = a[el.dataset.t] || "None"); }
 function caption(force) {
+  syncPh();
   const el = $("capTx"); if (!el) return;
   if (force) { capEdited = false; el.oninput = () => capEdited = true; }
   if (capEdited) return;
