@@ -29,8 +29,11 @@ body.g{background:var(--night);color:var(--w)}
 .find li{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:8px;cursor:pointer}
 .find li[aria-selected=true],.find li:hover{background:#2a1a5a}
 .find li b{font-weight:600}
-.find li small{display:block;color:#9d90c6;font-size:12px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--w);color:var(--pd);font-weight:800;padding:12px 18px;border-radius:12px;z-index:50;box-shadow:0 10px 30px #0008}
+.find ul{color:var(--w)}
+.find li b{color:var(--w)}
+.find li small{display:block;color:#c9bfe9;font-size:12px}
+.lv-hard .find li small{display:none}
+.toast{position:fixed;left:0;right:0;top:92px;margin:0 auto;width:fit-content;max-width:calc(100vw - 32px);text-align:center;background:var(--w);color:var(--pd);font-weight:800;padding:12px 18px;border-radius:12px;z-index:50;box-shadow:0 10px 30px #0008}
 @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
 @keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .pop{animation:pop .35s ease-out both}

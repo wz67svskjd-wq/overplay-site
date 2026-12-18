@@ -55,3 +55,17 @@
   window.ACCT = { ready, report, local, state };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
+// Phone menu: the Menu button opens the nav links as a full-width sheet.
+(function () {
+  function init() {
+    const btn = document.querySelector("nav .menu-btn"), nav = btn && btn.closest("nav"), links = document.getElementById("navlinks");
+    if (!btn || !links) return;
+    const set = open => { nav.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
+    btn.addEventListener("click", () => { const open = !nav.classList.contains("open"); set(open); if (open) { const f = links.querySelector("a"); if (f) f.focus(); } });
+    links.addEventListener("click", e => { if (e.target.closest("a")) set(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); } });
+    document.addEventListener("click", e => { if (nav.classList.contains("open") && !nav.contains(e.target)) set(false); });
+    matchMedia("(min-width: 901px)").addEventListener("change", e => { if (e.matches) set(false); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();

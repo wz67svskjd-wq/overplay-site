@@ -2,7 +2,17 @@
 <html lang="en">
 <head>
 <title>Budget XI · Overplay Games</title>
-<meta name="description" content="Budget XI: €20 to build a 4-3-3. Players appear one at a time, buy or skip, then your team plays the bot. Built on this season's real stats.">
+<meta name="description" content="Budget XI: build a team at auction, €20 for 5-a-side or €100 for a full 4-3-3. Players appear one at a time, bid or pass, then your team plays the bot or a friend. Built on this season's real stats.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overplay">
+<meta property="og:title" content="Budget XI · Overplay Games">
+<meta property="og:description" content="Budget XI: build a team at auction, €20 for 5-a-side or €100 for a full 4-3-3. Players appear one at a time, bid or pass, then your team plays the bot or a friend. Built on this season's real stats.">
+<meta property="og:url" content="https://overplay.info/budget.html">
+<meta property="og:image" content="https://overplay.info/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Overplay">
+<meta name="twitter:card" content="summary_large_image">
 <meta charset="utf-8">
 <link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -10,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797636363">
-<link rel="stylesheet" href="games.css?v=1797636363">
+<link rel="stylesheet" href="site.css?v=1797638066">
+<link rel="stylesheet" href="games.css?v=1797638066">
 <style>
 .bx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;margin-top:8px;align-items:start}
 @media(max-width:900px){.bx{grid-template-columns:1fr}}
@@ -99,6 +109,12 @@
 .modes2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .modes2 button{font:700 13px Inter,sans-serif;color:#cfc4ec;border:1.5px solid #3a2766;background:transparent;border-radius:999px;padding:9px 14px;cursor:pointer}
 .modes2 button[aria-pressed=true]{color:var(--pd);background:var(--lav);border-color:var(--lav)}
+.frh{color:#cfc4ec;font-weight:700;margin:6px 0 10px}
+.joinbox{margin-top:14px;padding:20px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.joinbox b{font-size:18px;color:var(--w)}.joinbox p{color:#b9aed6;margin:2px 0 0}
+.joinbox .jrow{display:flex;gap:8px}
+.joinbox input{font:800 20px Inter,sans-serif;text-transform:uppercase;letter-spacing:.2em;text-align:center;padding:10px;border-radius:12px;border:2px solid #3a2766;background:#0c0620;color:var(--w);width:150px}
+.joinbox input:focus{border-color:var(--lav);outline:none}
 .room{padding:26px;text-align:center;display:grid;gap:12px;justify-items:center}
 .room .code{font-family:Anton,Impact,sans-serif;font-size:72px;letter-spacing:.12em;color:var(--lav);line-height:1}
 .room input{font:800 24px Inter,sans-serif;text-transform:uppercase;letter-spacing:.2em;text-align:center;padding:12px;border-radius:12px;border:2px solid #3a2766;background:#0c0620;color:var(--w);width:220px}
@@ -141,7 +157,8 @@
 <nav aria-label="Main">
   <div class="wrap">
     <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
-    <div class="links">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <div class="links" id="navlinks">
       <a href="matches.html">Matches</a>
       <a href="tables.html">Tables</a>
       <a href="rating.html">Rating</a>
@@ -158,7 +175,7 @@
   <div class="wrap">
     <div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Budget <em>XI</em></h1><p class="gsub">An auction. Players appear one at a time and you bid against your opponent: €1, €2, €3… whoever stops loses him. €20 for five players or €100 for an XI. Then your teams play.</p>
       <div class="modes2" id="opp"><button data-o="bot" aria-pressed="true">vs Bot</button><button data-o="friend" aria-pressed="false">Play a friend</button><button data-o="quick" aria-pressed="false">Quick match</button></div></div>
-      <div class="stat"><div><b id="wins">0</b><span>Wins vs bot</span></div></div></div>
+      <div class="stat" id="wstat"><div><b id="wins">0</b><span>Wins vs bot</span></div></div></div>
     <div id="app"></div>
   </div>
 </main>
@@ -166,11 +183,12 @@
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
+    <p class="flinks"><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="index.html#collaborate">Work with us</a></p>
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797636363"></script>
-<script src="acct.js?v=1797636363"></script>
+<script src="games.js?v=1797638066"></script>
+<script src="acct.js?v=1797638066"></script>
 <script>
 
 const { esc, crest, flag, store, load, toast, shuffle } = OP;
@@ -202,11 +220,17 @@ function setMode(m) {
 }
 function menu() {
   app.innerHTML = `<div id="bdiff"></div><div class="pick2">${Object.entries(MODES).map(([k, m]) => `<button data-m="${k}"><span class="b">€${m.budget}</span><b>${m.name}</b><small>${m.shape.length} players each · bids go up €${m.base} at a time</small></button>`).join("")}</div>`;
+  if (OPPM === "friend") {
+    // two ways in: create a room (pick a mode) or join a friend's room with its code
+    app.querySelector(".pick2").insertAdjacentHTML("beforebegin", `<p class="frh">Create a room: pick a mode, then send your friend the code</p>`);
+    app.insertAdjacentHTML("beforeend", `<form class="panel joinbox" id="jf"><div><b>Join a friend's room</b><p>Got a 4-character code from a friend? Type it here.</p></div><div class="jrow"><input id="jc0" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code"><button class="gbtn" type="submit">Join</button></div></form>`);
+    $("jf").onsubmit = e => { e.preventDefault(); const c = $("jc0").value.trim().toUpperCase(); if (!/^[A-Z0-9]{4}$/.test(c)) return toast("Codes have 4 letters or numbers"); leaveMP(); waitScreen("Joining " + c, "Connecting to your friend's room…"); joinRoom(c, false, "five"); };
+  }
   OP.diff("bdiff", "budget", l => setPool(l));
   app.querySelector(".pick2").onclick = e => { const b = e.target.closest("button"); if (!b) return; setMode(b.dataset.m); setPool(OP.level("budget")); if (OPPM === "bot") { R = Math.random; window.MP = null; start(); } else if (OPPM === "friend") friendRoom(b.dataset.m); else quickMatch(b.dataset.m); };
 }
 let OPPM = "bot";
-document.getElementById("opp").onclick = e => { const b = e.target.closest("button"); if (!b) return; OPPM = b.dataset.o; document.querySelectorAll("#opp button").forEach(x => x.setAttribute("aria-pressed", x === b)); leaveMP(); menu(); };
+document.getElementById("opp").onclick = e => { const b = e.target.closest("button"); if (!b) return; OPPM = b.dataset.o; $("wstat").hidden = OPPM !== "bot"; document.querySelectorAll("#opp button").forEach(x => x.setAttribute("aria-pressed", x === b)); leaveMP(); menu(); };
 /* ---------- multiplayer (Supabase Realtime, Overplay project) ---------- */
 const UID = Math.random().toString(36).slice(2, 10);
 async function client() { const s = await ACCT.ready; if (!s.sb) throw new Error("offline"); return s.sb; }
@@ -262,9 +286,10 @@ async function quickMatch(modeKey) {
     })
     .subscribe(async st => { if (st === "SUBSCRIBED") await ch.track({ at: Date.now() }); });
 }
-addEventListener("load", () => { const m = location.hash.match(/room=([A-Z0-9]{4})/i); if (m) { OPPM = "friend"; document.querySelectorAll("#opp button").forEach(x => x.setAttribute("aria-pressed", x.dataset.o === "friend")); setTimeout(() => { waitScreen("Joining " + m[1].toUpperCase(), "Connecting to your friend's room…"); joinRoom(m[1].toUpperCase(), false, "five"); }, 300); } });
+addEventListener("load", () => { const m = location.hash.match(/room=([A-Z0-9]{4})/i); if (m) { OPPM = "friend"; $("wstat").hidden = true; document.querySelectorAll("#opp button").forEach(x => x.setAttribute("aria-pressed", x.dataset.o === "friend")); setTimeout(() => { waitScreen("Joining " + m[1].toUpperCase(), "Connecting to your friend's room…"); joinRoom(m[1].toUpperCase(), false, "five"); }, 300); } });
+const surname = p => { let n = String(p.name || "").replace(/^(?:\p{Lu}\.\s*)+/u, "").trim(); if (!n || n === p.name && n.split(" ").length > 2) n = String(p.full || p.name || "").split(" ").slice(-1)[0]; return n.charAt(0).toUpperCase() + n.slice(1); };  // "J. de Lange" -> "De Lange", "Vinícius Júnior" stays whole
 function pitchHtml(t) {
-  return `<div class="pitch">${t.map(s => `<div class="spot ${s.p ? (s.p.youth ? "on yth" : "on") : ""}" style="left:${s.x}%;top:${s.y}%"><div class="dot">${s.p ? (s.p.youth ? "U19" : crest(s.p.teamId)) : s.lb}</div>${s.p ? `<b>${esc(s.p.full.split(" ").slice(-1)[0])}</b><small>${s.lb} · ${s.p.youth ? "5.8" : s.p.r.toFixed(1)}</small>` : ""}</div>`).join("")}</div>`;
+  return `<div class="pitch">${t.map(s => `<div class="spot ${s.p ? (s.p.youth ? "on yth" : "on") : ""}" style="left:${s.x}%;top:${s.y}%"><div class="dot">${s.p ? (s.p.youth ? "U19" : crest(s.p.teamId)) : s.lb}</div>${s.p ? `<b>${esc(surname(s.p))}</b><small>${s.lb} · ${s.p.youth ? "5.8" : s.p.r.toFixed(1)}</small>` : ""}</div>`).join("")}</div>`;
 }
 const slotsLeft = t => t.filter(s => !s.p).length;
 const reserve = side => Math.max(0, slotsLeft(side.team) - 1) * MODE.base;
@@ -414,8 +439,8 @@ function play(me, bot) {
   const sum = t => t === me ? SPENT[0] : SPENT[1];
   // scoreboard and feed first, both line-ups beside it (below on phones), so the match fits one screen
   app.innerHTML = `<div class="mlay"><div class="panel match"><div class="sb"><div class="t">Your team<small>${MODE.name}</small></div><div class="score" id="sc">0 – 0</div><div class="t">${OPP()}<small>${MODE.name}</small></div></div><div class="clock" id="clk">KICK-OFF</div><ul class="feed" id="feed"></ul><div id="end"></div></div>
-    <div class="mp pitches"><div><p>Your team · ${eur(sum(me))} · avg ${(me.reduce((a, s) => a + s.p.r, 0) / me.length).toFixed(2)}</p>${pitchHtml(me)}</div>
-    <div><p>${OPP()} · ${eur(sum(bot))} · avg ${(bot.reduce((a, s) => a + s.p.r, 0) / bot.length).toFixed(2)}</p>${pitchHtml(bot)}</div></div></div>`;
+    <div class="mp pitches"><div><p>Your team · spent ${eur(sum(me))} · avg ${(me.reduce((a, s) => a + s.p.r, 0) / me.length).toFixed(2)}</p>${pitchHtml(me)}</div>
+    <div><p>${OPP()} · spent ${eur(sum(bot))} · avg ${(bot.reduce((a, s) => a + s.p.r, 0) / bot.length).toFixed(2)}</p>${pitchHtml(bot)}</div></div></div>`;
   OP.focusGame("app");
   let a = 0, b = 0, m = 0;
   const tick = setInterval(() => {
@@ -431,9 +456,9 @@ function end(a, b) {
   const res = a > b ? "You win" : a < b ? "You lose" : "Draw";
   if (a > b && !window.MP) { wins++; store.set("bxi.wins", wins); $("wins").textContent = wins; }
   window.ACCT && ACCT.report("budget", { winBot: a > b && !window.MP, winPlayer: a > b && !!window.MP });
-  const txt = `Overplay · Budget XI (${MODE.name}, €${MODE.budget}, ${OP.LEVELS[LV][0]})\nMy team ${a}–${b} the bot (${res.toLowerCase()})\n${team.map(s => s.p.full.split(" ").slice(-1)[0]).join(", ")}\noverplay.info/budget.html`;
+  const txt = `Overplay · Budget XI (${MODE.name}, €${MODE.budget}, ${OP.LEVELS[LV][0]})\nMy team ${a}–${b} the bot (${res.toLowerCase()})\n${team.map(s => surname(s.p)).join(", ")}\noverplay.info/budget.html`;
   setTimeout(() => $("end").scrollIntoView({ block: "nearest", behavior: "smooth" }), 50);
-  $("end").innerHTML = `<div class="verdict pop"><h3>${res}</h3><p style="color:#b9aed6">${a > b ? "Smart spending." : a < b ? "The bot spent better this time." : "Honours even."}</p><button class="gbtn" id="again">New draft</button> <button class="gbtn ghost" id="cp">Copy result</button></div>`;
+  $("end").innerHTML = `<div class="verdict pop"><h3>${res}</h3><p style="color:#b9aed6">${a > b ? "Smart spending." : a < b ? (window.MP ? OPP() : "The bot") + " spent better this time." : "Honours even."}</p><button class="gbtn" id="again">New draft</button> <button class="gbtn ghost" id="cp">Copy result</button></div>`;
   $("again").onclick = () => { menu(); window.scrollTo({ top: 0 }); };
   $("cp").onclick = () => navigator.clipboard?.writeText(txt).then(() => toast("Copied"), () => toast("Couldn't copy"));
 }

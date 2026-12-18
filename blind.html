@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797637337">
-<link rel="stylesheet" href="games.css?v=1797637337">
+<link rel="stylesheet" href="site.css?v=1797638066">
+<link rel="stylesheet" href="games.css?v=1797638066">
 <style>
 .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:10px;align-items:start}
 @media(max-width:820px){.br{grid-template-columns:1fr}}
@@ -102,8 +102,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797637337"></script>
-<script src="acct.js?v=1797637337"></script>
+<script src="games.js?v=1797638066"></script>
+<script src="acct.js?v=1797638066"></script>
 <script>
 
 const { esc, crest, flag, pick, shuffle, store, load, toast } = OP;
@@ -129,14 +129,17 @@ function draw() {
   const p = five[i];
   $("now").innerHTML = p ? `<span class="k">Player ${i + 1} of 5 · rank by ${CATS[cat][0].toLowerCase()}</span>${crest(p.teamId).replace('class="crest"', 'class="big"')}<h2>${esc(p.full)}</h2><div class="m">${flag(p.flag)}${esc(p.team)} · ${OP.SHORT[p.pos]}</div><p class="hint">Where does he go? 1 = ${CATS[cat][2]}</p>`
     : `<span class="k">All placed</span><h2>The real order</h2><p class="hint">Green: right spot. Yellow: one off.</p>`;
-  $("slots").innerHTML = placed.map((q, k) => q ? `<div class="slot full ${q.mark || ""}"><span class="n">${k + 1}</span><span class="who">${crest(q.teamId)}<span><b>${esc(q.full)}</b><small>${esc(q.team)}${q.real ? ` · real #${q.real}` : ""}</small></span></span><span class="v">${q.mark ? fmt(val(q)) : ""}</span></div>`
+  $("slots").innerHTML = placed.map((q, k) => q ? `<div class="slot full ${q.mark || ""}"><span class="n">${k + 1}</span><span class="who">${crest(q.teamId)}<span><b>${esc(q.full)}</b><small>${esc(q.team)}${q.real ? ` · ${q.real}` : ""}</small></span></span><span class="v">${q.mark ? fmt(val(q)) : ""}</span></div>`
     : `<button class="slot" data-k="${k}" ${p ? "" : "disabled"}><span class="n">${k + 1}</span><span>Put him here</span><span></span></button>`).join("");
 }
 $("slots").onclick = e => { const b = e.target.closest("button.slot"); if (!b || !five[i]) return; placed[+b.dataset.k] = { ...five[i] }; i++; draw(); if (i === 5) setTimeout(reveal, 400); };
 function reveal() {
   const order = five.slice().sort((a, b) => val(b) - val(a));
   let score = 0;
-  placed.forEach((q, k) => { const r = order.findIndex(x => x.id === q.id); q.real = r + 1; q.mark = r === k ? "ok" : Math.abs(r - k) === 1 ? "near" : "bad"; if (r === k) score++; });
+  // players with equal values share a range of ranks, so either order between them is right
+  placed.forEach((q, k) => { const v = val(q), lo = order.findIndex(x => val(x) === v), hi = order.length - 1 - order.slice().reverse().findIndex(x => val(x) === v);
+    const ok = k >= lo && k <= hi, near = !ok && (k === lo - 1 || k === hi + 1);
+    q.real = lo === hi ? `real #${lo + 1}` : `joint #${lo + 1}`; q.mark = ok ? "ok" : near ? "near" : "bad"; if (ok) score++; });
   window.ACCT && ACCT.report("blind", { best: score });
   if (score > best) { best = score; OP.setBest("blind", lv, best); $("bs").textContent = best + "/5"; }
   draw();

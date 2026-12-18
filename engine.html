@@ -5,13 +5,23 @@
 <title>Overplay Engine</title>
 <meta name="claude:search" content="Page about Overplay Engine, the refereeing tool Overplay's team uses to go through big refereeing decisions against the Laws of the Game before writing a post. Explains how it is used, what it is not, and legal notes. Dark purple and lavender.">
 <meta name="description" content="Overplay Engine is the tool we use to go through big refereeing decisions against the Laws of the Game before we post our view.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overplay">
+<meta property="og:title" content="Overplay Engine">
+<meta property="og:description" content="Overplay Engine is the tool we use to go through big refereeing decisions against the Laws of the Game before we post our view.">
+<meta property="og:url" content="https://overplay.info/engine.html">
+<meta property="og:image" content="https://overplay.info/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Overplay">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797632155">
+<link rel="stylesheet" href="site.css?v=1797638066">
 <style>
 .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px);counter-reset:s}
 @media(max-width:760px){.flow{grid-template-columns:1fr}}
@@ -43,7 +53,8 @@
 <nav aria-label="Main">
   <div class="wrap">
     <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
-    <div class="links">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <div class="links" id="navlinks">
       <a href="matches.html">Matches</a>
       <a href="tables.html">Tables</a>
       <a href="rating.html">Rating</a>
@@ -100,9 +111,10 @@
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
+    <p class="flinks"><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="index.html#collaborate">Work with us</a></p>
     <p class="legal">Overplay is independent and not affiliated with, endorsed by or sponsored by any club, league, federation, FIFA, UEFA, IFAB or data provider. Club names, crests and competition names belong to their owners and are used for identification and news reporting only.</p>
   </div>
 </footer>
-<script src="acct.js?v=1797632155"></script>
+<script src="acct.js?v=1797638066"></script>
 </body>
 </html>
