@@ -10,8 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797628347">
-<link rel="stylesheet" href="games.css?v=1797628347">
+<link rel="stylesheet" href="site.css?v=1797628546">
+<link rel="stylesheet" href="games.css?v=1797628546">
 <style>
 
 .ptile{position:relative;background:#f1ecfb;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;min-height:130px;height:100%;border-left:4px solid #1d0f38}
@@ -343,15 +343,15 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797628347"></script>
-<script src="acct.js?v=1797628347"></script>
+<script src="games.js?v=1797628546"></script>
+<script src="acct.js?v=1797628546"></script>
 <script>
 
 const { esc, toast } = OP;
 const $ = id => document.getElementById(id), app = $("app");
 const KINDS = { post: "Post", article: "Article", tactics: "Tactical analysis", poll: "Poll", scouting: "Scouting report", ranking: "Ranking" };
 const FILTERS = [["all", "Front page"], ["ratings", "Ratings"], ["stats", "Stats"], ["tables", "Tables"], ["community", "Community"], ["polls", "Polls"], ["articles", "Articles"], ["partners", "Partners"], ["overplay", "Overplay"]];
-const DESC = { ratings: "Who the Overplay Rating rates highest, from single games to whole seasons.", stats: "The leaders in every category across Europe's leagues.", tables: "Where every league stands this morning.", community: "Posts, analysis, polls and scouting reports from Overplay creators.", polls: "Vote on the questions our creators are asking.", articles: "Long reads from Overplay and our creators.", partners: "Hand-picked analysis from academic experts, republished from The Conversation under a Creative Commons licence.", overplay: "Every data story from Overplay, rebuilt from match data each morning." };
+const DESC = { ratings: "Who the Overplay Rating rates highest, from single games to whole seasons.", stats: "The leaders in every category across Europe's leagues.", tables: "Where every league stands this morning.", community: "Posts, analysis, polls and scouting reports from Overplay creators.", polls: "Vote on the questions our creators are asking.", articles: "Long reads from Overplay and our creators.", partners: "Analysis and news from openly licensed publishers such as The Conversation and Agência Brasil, republished unedited with full credit.", overplay: "Every data story from Overplay, rebuilt from match data each morning." };
 const ICON = {
   heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.2 4 4 7.3 4c2 0 3.6 1.1 4.7 2.8C13.1 5.1 14.7 4 16.7 4 20 4 22.4 7.2 21.2 10.7 19.5 15.4 12 20 12 20z"/></svg>',
   chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
@@ -436,8 +436,8 @@ function partnerArticle(id) {
   app.innerHTML = `<article class="art"><header class="ahd"><div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="partners">From ${esc(a.publisher)}</a></div>
   <h1 class="hd">${esc(a.title)}</h1><p class="dek">${esc(a.dek)}</p>
   <div class="byl"><span class="who"><span class="mt">By <b>${esc(a.author)}</b>, ${esc(a.role)}</span><span class="mt">${fdate(a.date, true)} · ${Math.max(1, Math.round(words / 230))} min read</span></span></div></header>
-  <p class="pnote">This article is republished from <a href="https://theconversation.com" target="_blank" rel="noopener">${esc(a.publisher)}</a> under a <a href="${esc(a.licence_url)}" target="_blank" rel="noopener">Creative Commons licence (${esc(a.licence)})</a>. <a href="${esc(a.url)}" target="_blank" rel="noopener">Read the original article</a>.</p>
-  <div class="abody pbody">${a.html}</div>${a.pixel ? `<img src="${esc(a.pixel)}" alt="The Conversation" width="1" height="1" referrerpolicy="no-referrer-when-downgrade" style="border:0">` : ""}
+  <p class="pnote">This article is republished from <a href="${esc(a.publisher_url || "https://theconversation.com")}" target="_blank" rel="noopener">${esc(a.publisher)}</a> ${/^CC /.test(a.licence) ? `under a <a href="${esc(a.licence_url)}" target="_blank" rel="noopener">Creative Commons licence (${esc(a.licence)})</a>` : `under its <a href="${esc(a.licence_url)}" target="_blank" rel="noopener">free reproduction policy</a>`}. <a href="${esc(a.url)}" target="_blank" rel="noopener">Read the original article</a>.</p>
+  <div class="abody pbody">${a.html}</div>${a.pixel && /^https:\/\/counter\.theconversation\.com\//.test(a.pixel) ? `<img src="${esc(a.pixel)}" alt="The Conversation" width="1" height="1" referrerpolicy="no-referrer-when-downgrade" style="border:0">` : ""}
   <p class="srcl">Republished from <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.publisher)}</a> (${esc(a.licence)}). Overplay has not edited this article. Opinions are the author's own.</p>
   ${rel.length ? sh("More from " + a.publisher) + `<div class="g3">${rel.map(pcard).join("")}</div>` : ""}</article>`;
   scrollTo({ top: 0 });
@@ -504,7 +504,7 @@ function front() {
   m += sh("Community", "community", posts.length ? "" : community === false ? "Community posts are opening very soon." : "No community posts yet. Creators, be the first.");
   if (posts.length) m += `<div class="g2">${posts.map(cmini).join("")}</div>` + spotlight();
   m += founding();
-  if (PART.length) m += sh("From The Conversation", "partners", "Expert analysis, republished under Creative Commons.") + `<div class="g2">${PART.slice(0, 2).map(pcard).join("")}</div><div class="rows top2">${PART.slice(2, 5).map(prow).join("")}</div>`;
+  if (PART.length) m += sh("From our partners", "partners", "Expert analysis and news from openly licensed publishers, credited and unedited.") + `<div class="g2">${PART.slice(0, 2).map(pcard).join("")}</div><div class="rows top2">${PART.slice(2, 5).map(prow).join("")}</div>`;
   const st = OFF.filter(a => a.tag === "Stats" && !used.has(a.slug)).map(u);
   if (st.length) m += sh("Stats", "stats") + `<div class="g2">${st.slice(0, 2).map(card).join("")}</div><div class="rows top2">${st.slice(2, 8).map(row).join("")}</div>${st.length > 8 ? `<div class="g2 top2">${st.slice(8).map(card).join("")}</div>` : ""}`;
   const tb = OFF.filter(a => a.tag === "Tables" && !used.has(a.slug)).map(u);
