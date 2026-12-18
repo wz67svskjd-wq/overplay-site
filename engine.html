@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Overplay Engine</title>
-<meta name="claude:search" content="Page describing Overplay Engine, the in-house software tool Overplay's team uses to turn licensed football match data into posts: match coverage, the Overplay Rating, a design studio, a news desk and a refereeing review assistant. Includes how the team checks its work and the legal notes on data, AI assistance and independence. Dark purple and lavender.">
+<meta name="claude:search" content="Page about Overplay Engine, the refereeing tool Overplay's team uses to go through big refereeing decisions against the Laws of the Game before writing a post. Explains how it is used, what it is not, and legal notes. Dark purple and lavender.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px);counter-reset:s}
-@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px);counter-reset:s}
+@media(max-width:760px){.flow{grid-template-columns:1fr}}
 @media(max-width:520px){.flow{grid-template-columns:1fr}}
 .flow div{background:var(--card);border-radius:16px;padding:22px;box-shadow:inset 0 0 0 1.5px var(--rule);position:relative}
 .flow div::before{counter-increment:s;content:counter(s);font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1;color:var(--lav);display:block;margin-bottom:8px;-webkit-text-stroke:1px var(--p)}
@@ -51,57 +51,43 @@
 
 <header class="phead band">
   <div class="wrap">
-    <p class="kick">Our in-house tool</p>
+    <p class="kick">Refereeing</p>
     <h1>Overplay <em>Engine</em></h1>
-    <p class="lead">The software our team built to turn licensed match data into accurate, readable football posts. It does the heavy lifting; people make every final call.</p>
+    <p class="lead">Our tool for looking at refereeing decisions. When there's a big call in a match, we use it to go through the incident against the Laws of the Game. Then one of us writes the post.</p>
   </div>
 </header>
-
 <section class="band">
   <div class="wrap">
-    <h2>How a post is made</h2>
-    <div class="flow">
-      <div><h3>Data in</h3><p>Results, line-ups, events and player stats arrive from our licensed data provider within minutes of each match.</p></div>
-      <div><h3>Checked</h3><p>Numbers are cross-checked automatically. Anything that doesn't add up is flagged for a person to look at.</p></div>
-      <div><h3>Designed</h3><p>The studio turns the numbers into graphics in our style. The source goes in the caption, never hidden.</p></div>
-      <div><h3>Approved</h3><p>A member of the team reads every post before it goes out. Nothing is published automatically.</p></div>
+    <h2>How we use it</h2>
+    <div class="flow three">
+      <div><h3>The incident</h3><p>What happened, the minute, and the decision the referee gave, from the match events and still images.</p></div>
+      <div><h3>The Laws</h3><p>It finds the law that applies, what the wording says and how similar incidents are usually judged.</p></div>
+      <div><h3>Our post</h3><p>One of us checks it and writes the post. If we're not sure, we say so, or we don't post.</p></div>
     </div>
   </div>
 </section>
-
 <section class="mods band">
   <div class="wrap">
-    <h2>What it does</h2>
-    <div class="mod"><h3>Match desk<small>Results, tables, fixtures</small></h3><div><p>Keeps scores, standings and fixtures up to date for 11 competitions: the Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, LaLiga Hypermotion and the three UEFA club competitions.</p></div></div>
-    <div class="mod"><h3>Overplay Rating<small>Our player ratings</small></h3><div><p>Rates every player in every match on a strict 0–10 scale, with the reasons behind each grade. <a href="rating.html">How the rating works →</a></p></div></div>
-    <div class="mod"><h3>Studio<small>Graphics in our style</small></h3><div><p>Builds results, tables, line-ups and stat graphics from the data, so posts are consistent and fast without retyping numbers by hand.</p></div></div>
-    <div class="mod"><h3>News desk<small>Confirmed vs reported</small></h3><div><p>Tracks transfers, injuries and suspensions with their sources. A story is news once it's confirmed; until then we say who reported it.</p></div></div>
-    <div class="mod" id="referees"><h3>Referee review assistant<small>AI-assisted, human-checked</small></h3><div><p>Helps our team break down a refereeing incident step by step against the Laws of the Game.</p><ul><li>It gives our team a structured first analysis; a person checks it and writes the post.</li><li>What we publish is our opinion and explanation, <b>not an official decision</b>. Only the competition's referees and governing bodies make those.</li><li>We work from descriptions and still images. We don't host or redistribute broadcast footage.</li></ul></div></div>
+    <h2>What it isn't</h2>
+    <div class="mod"><h3>Not an official decision</h3><div><p>What we post is our opinion. Only the referees and the competition can make or change a decision.</p></div></div>
+    <div class="mod"><h3>Not broadcast footage</h3><div><p>We work from match events, descriptions and still images. We don't host or share match video.</p></div></div>
+    <div class="mod"><h3>Not public</h3><div><p>Only our team uses it. There's no app or login for anyone else.</p></div></div>
   </div>
 </section>
-
 <section class="band">
   <div class="wrap">
-    <h2>Our rules</h2>
-    <div class="rules2">
-      <div><h3>Every number has a source</h3><p>We name where our data comes from. If we can't source it, we don't post it.</p></div>
-      <div><h3>People decide</h3><p>The Engine suggests; a member of the team approves. AI can be wrong, so nothing goes out unread.</p></div>
-      <div><h3>We correct mistakes</h3><p>Spotted an error? Email overplayteam@overplay.info. We fix it and say so.</p></div>
-    </div>
     <div class="legalbox">
       <h3>Legal notes</h3>
       <ol>
-        <li><b>Internal tool.</b> Overplay Engine is used only by the Overplay team. It is not offered to the public and has no public login.</li>
-        <li><b>Data.</b> Match data is licensed from a third-party sports data provider and used under its terms. Statistics may contain occasional errors from the source; we correct them when we find them.</li>
-        <li><b>Refereeing.</b> Our refereeing content is commentary and education. It is not an official ruling and does not represent any referee body, competition or IFAB.</li>
-        <li><b>AI assistance.</b> Parts of the Engine use AI to draft analysis and summaries. All published content is reviewed and approved by a person.</li>
-        <li><b>Independence.</b> Overplay is not affiliated with, endorsed by or sponsored by any club, league, federation, FIFA, UEFA, IFAB or data provider. Names and crests belong to their owners and are used for identification and news reporting.</li>
-        <li><b>No betting advice.</b> Nothing we publish is betting or financial advice.</li>
+        <li><b>Commentary.</b> Our refereeing posts are commentary and education. They are not official rulings and don't represent any referee body, competition or IFAB.</li>
+        <li><b>AI assistance.</b> The Engine uses AI to prepare a first analysis. A person reviews every post before it's published.</li>
+        <li><b>Data.</b> Match data comes from a licensed third-party provider and is used under its terms.</li>
+        <li><b>Independence.</b> Overplay isn't affiliated with, endorsed by or sponsored by any club, league, federation, FIFA, UEFA or IFAB.</li>
+        <li><b>Corrections.</b> If we get something wrong, email overplayteam@overplay.info and we'll fix it.</li>
       </ol>
     </div>
   </div>
 </section>
-
 <footer class="band">
   <div class="wrap">
     <img src="overplay-wordmark.png" alt="Overplay">
