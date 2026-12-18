@@ -1,0 +1,44 @@
+// Overplay accounts: Supabase auth (Overplay project only), nav state, and game records.
+(function () {
+  const CFG = window.OP_MP || {};
+  let resolveReady; const ready = new Promise(r => (resolveReady = r));
+  const state = { sb: null, user: null, profile: null, tables: null };
+  function load(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); }); }
+  async function boot() {
+    try {
+      if (!window.OP_MP) await load("mp-config.js?v=" + Date.now().toString(36).slice(0, 5));
+      const c = window.OP_MP || {};
+      if (!c.url || !c.key) return resolveReady(state);
+      if (!window.supabase) await load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js");
+      state.sb = window.supabase.createClient(c.url, c.key, { auth: { persistSession: true, autoRefreshToken: true } });
+      const { data } = await state.sb.auth.getSession();
+      state.user = data.session?.user || null;
+      if (state.user) {
+        const { data: p, error } = await state.sb.from("profiles").select("*").eq("id", state.user.id).maybeSingle();
+        state.tables = !error; state.profile = p || { username: state.user.user_metadata?.username || "player" };
+      }
+      state.sb.auth.onAuthStateChange((_e, s) => { const was = !!state.user; state.user = s?.user || null; if (was !== !!state.user) setTimeout(() => location.reload(), 50); });
+    } catch (e) { console.warn("accounts unavailable", e.message); }
+    nav(); resolveReady(state);
+  }
+  function nav() {
+    const a = document.getElementById("acctlink"); if (!a) return;
+    if (state.user) { a.textContent = "@" + (state.profile?.username || "me"); a.href = "account.html"; a.classList.add("on"); }
+  }
+  // records: always kept on this device; synced to the account when signed in
+  const KEY = g => "op.rec." + g;
+  function local(g) { try { return JSON.parse(localStorage.getItem(KEY(g))) || { best: 0, wins_bot: 0, wins_players: 0, plays: 0 }; } catch (e) { return { best: 0, wins_bot: 0, wins_players: 0, plays: 0 }; } }
+  async function report(game, r = {}) {
+    const L = local(game);
+    L.plays++; if (r.best != null) L.best = Math.max(L.best, r.best); if (r.winBot) L.wins_bot++; if (r.winPlayer) L.wins_players++;
+    try { localStorage.setItem(KEY(game), JSON.stringify(L)); } catch (e) {}
+    const s = await ready; if (!s.user || !s.sb) return;
+    try {
+      const { data: row } = await s.sb.from("scores").select("*").eq("user_id", s.user.id).eq("game", game).maybeSingle();
+      const n = row || { best: 0, wins_bot: 0, wins_players: 0, plays: 0 };
+      await s.sb.from("scores").upsert({ user_id: s.user.id, game, best: Math.max(+n.best, r.best ?? 0), wins_bot: n.wins_bot + (r.winBot ? 1 : 0), wins_players: n.wins_players + (r.winPlayer ? 1 : 0), plays: n.plays + 1, updated_at: new Date().toISOString() });
+    } catch (e) {}
+  }
+  window.ACCT = { ready, report, local, state };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();

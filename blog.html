@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Blog · Overplay</title>
+<meta name="description" content="Overplay blog: football data stories built on licensed match data, plus posts, articles, polls and scouting reports from our creators.">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1797623175">
+<link rel="stylesheet" href="games.css?v=1797623175">
+<style>
+body.g{background:var(--night)}
+.bhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.bhead h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(56px,9vw,110px);line-height:.85;margin:0}
+.bhead p{color:#b9aed6;margin:10px 0 0;max-width:52ch}
+.ftabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.ftabs button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #3a2766;background:transparent;color:#b9aed6;font:700 14px Inter,sans-serif;cursor:pointer}
+.ftabs button[aria-pressed=true]{background:var(--w);color:var(--pd);border-color:var(--w)}
+.blay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media(max-width:960px){.blay{grid-template-columns:1fr}}
+.feedc{display:grid;gap:14px}
+.card2{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0;border-radius:18px;overflow:hidden;background:#120a2b;border:1px solid #2c1d57;color:var(--w);text-decoration:none;transition:border-color .15s,transform .15s}
+.card2:hover{border-color:var(--lav);transform:translateY(-2px)}
+@media(max-width:640px){.card2{grid-template-columns:1fr}}
+.card2 .hero{position:relative;min-height:170px;background:radial-gradient(120% 100% at 30% 20%,#5b3fa0,#2f1857 55%,#160b33);display:grid;place-items:center;overflow:hidden}
+.card2 .hero img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 10px 18px #0009);position:relative}
+.card2 .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;aspect-ratio:1;border-radius:50%;border:3px solid #c3b2ff33}
+.card2 .hero .tg{position:absolute;left:12px;top:12px;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--lav);color:var(--pd);padding:5px 9px;border-radius:999px}
+.card2 .txt{padding:20px 22px;display:flex;flex-direction:column;gap:8px}
+.meta{font-size:13px;color:#9d90c6;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.meta .by{color:var(--w);font-weight:800}
+.meta .v{width:16px;height:16px;border-radius:50%;background:var(--lav);display:inline-grid;place-items:center;color:var(--pd);font-size:10px;font-weight:900}
+.card2 h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;text-transform:none;font-size:clamp(22px,2.4vw,28px);line-height:1.15;margin:0}
+.card2 p{color:#cfc4ec;margin:0;line-height:1.55}
+.post{border-radius:18px;background:#120a2b;border:1px solid #2c1d57;padding:18px 20px}
+.post .kind{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--lav)}
+.post h3{margin:6px 0;font-size:20px}
+.post .bd{color:#d8cff3;white-space:pre-wrap;line-height:1.6}
+.post .src{font-size:13px;color:#9d90c6}.post .src a{color:var(--lav)}
+.acts2{display:flex;gap:6px;margin-top:12px}
+.acts2 button{min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid #3a2766;background:transparent;color:#cfc4ec;font:700 13px Inter,sans-serif;cursor:pointer}
+.acts2 button.on{background:var(--lav);color:var(--pd);border-color:var(--lav)}
+.pollo{display:grid;gap:6px;margin-top:10px}
+.pollo button{position:relative;text-align:left;min-height:42px;padding:0 14px;border-radius:10px;border:1.5px solid #3a2766;background:#0c0620;color:var(--w);font:700 14px Inter,sans-serif;cursor:pointer;overflow:hidden}
+.pollo button i{position:absolute;left:0;top:0;bottom:0;background:#c3b2ff2e}
+.pollo button span{position:relative}
+.side{display:grid;gap:14px;position:sticky;top:90px}
+@media(max-width:960px){.side{position:static}}
+.side .panel{padding:18px}
+.side h4{margin:0 0 10px;font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9d90c6}
+.side ol{margin:0;padding-left:18px;display:grid;gap:8px}.side ol a{color:var(--w);text-decoration:none;font-weight:700}
+.side ol a:hover{color:var(--lav)}
+.empty{padding:22px;border-radius:18px;border:1.5px dashed #3a2766;color:#b9aed6;text-align:center}
+.read{max-width:780px;margin:0 auto}
+.read .back{color:#a99bd0;text-decoration:none;font-weight:600;font-size:14px}
+.read h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,5vw,54px);line-height:1.08;margin:14px 0 10px}
+.read .dek{font-size:20px;color:#cfc4ec;margin:0 0 14px;line-height:1.45}
+.read .hero{border-radius:18px;height:220px;background:radial-gradient(120% 100% at 30% 20%,#5b3fa0,#2f1857 55%,#160b33);display:grid;place-items:center;margin:18px 0}
+.read .hero img{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 12px 22px #000a)}
+.read p{font-size:18px;line-height:1.7;color:#e6dcff}
+.rt{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;font-variant-numeric:tabular-nums;background:#120a2b;border-radius:12px;overflow:hidden}
+.rt th{text-align:left;font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9d90c6;padding:10px 12px;border-bottom:1px solid #2c1d57}
+.rt td{padding:10px 12px;border-bottom:1px solid #2c1d57}
+.rt tr:last-child td{border-bottom:0}
+.rscroll{overflow-x:auto}
+.cmts{margin-top:22px;display:grid;gap:8px}
+.cmt{background:#120a2b;border-radius:12px;padding:10px 14px}.cmt b{font-size:14px}.cmt p{margin:4px 0 0;font-size:15px}
+.compose{position:fixed;inset:0;background:#07051acc;display:grid;place-items:start center;padding:8vh 16px 0;z-index:40;overflow:auto}
+.compose .box{width:min(640px,100%);padding:22px;display:grid;gap:10px}
+.compose h3{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase}
+.compose select,.compose input,.compose textarea{width:100%;font:600 15px Inter,sans-serif;padding:12px;border-radius:12px;border:2px solid #2c1d57;background:#07051a;color:var(--w);outline:none}
+.compose textarea{min-height:180px;resize:vertical}
+.compose .row3{display:flex;gap:10px;justify-content:flex-end}
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <div class="links">
+      <a href="index.html#what">What we do</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html">Games</a>
+      <a href="blog.html" aria-current="page">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+    </div>
+  </div>
+</nav>
+<main><div class="wrap" id="app"></div></main>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js?v=1797623175"></script>
+<script src="acct.js?v=1797623175"></script>
+<script>
+
+const { esc, toast } = OP;
+const $ = id => document.getElementById(id), app = $("app");
+const CR = id => id ? `<img src="https://media.api-sports.io/football/teams/${Number(id)}.png" alt="">` : `<img src="opf.png" alt="" style="width:140px;height:auto">`;
+const KINDS = { post: "Post", article: "Article", tactics: "Tactical analysis", poll: "Poll", scouting: "Scouting report", ranking: "Ranking" };
+const ago = d => { const s = (Date.now() - new Date(d)) / 1000; return s < 3600 ? Math.max(1, Math.round(s / 60)) + " min ago" : s < 86400 ? Math.round(s / 3600) + " h ago" : new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+let OFF = [], COM = [], S, filt = "all", community = null;
+Promise.all([fetch("data/blog.json").then(r => r.json()), ACCT.ready]).then(async ([b, s]) => {
+  OFF = b.articles; S = s;
+  if (s.sb) { const { data, error } = await s.sb.from("feed").select("*").order("created_at", { ascending: false }).limit(60); community = !error; COM = data || []; }
+  route(); addEventListener("hashchange", route);
+});
+function route() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("a")) return article(h.get("a"));
+  if (h.get("p")) return postView(+h.get("p"));
+  feed(); if (h.has("write")) compose();
+}
+function feed() {
+  const items = [...OFF.map(a => ({ off: true, ...a, t: a.date })), ...COM.map(p => ({ off: false, ...p, t: p.created_at }))].sort((a, b) => b.t.localeCompare(a.t));
+  const show = items.filter(x => filt === "all" || (filt === "overplay" && x.off) || (filt === "community" && !x.off) || (filt === "articles" && (x.off || x.kind === "article")) || (filt === "polls" && x.kind === "poll"));
+  app.innerHTML = `<div class="bhead"><div><h1>Blog</h1><p>Data stories from Overplay and posts from our creators. Facts need a source, rumours stay rumours.</p></div><button class="gbtn" id="wr">Write a post</button></div>
+  <div class="ftabs" id="ft">${[["all", "All"], ["overplay", "Overplay"], ["community", "Community"], ["articles", "Articles"], ["polls", "Polls"]].map(([k, l]) => `<button data-f="${k}" aria-pressed="${k === filt}">${l}</button>`).join("")}</div>
+  <div class="blay"><div class="feedc">${show.map(x => x.off ? offCard(x) : postCard(x)).join("") || ""}${filt === "community" || filt === "polls" ? (community === false || !COM.length ? `<div class="empty">${community === false ? "Community posts are opening very soon." : "No community posts yet. Creators, be the first."}</div>` : "") : ""}</div>
+  <aside class="side"><div class="panel"><h4>Trending</h4><ol>${OFF.slice(0, 5).map(a => `<li><a href="#a=${a.slug}">${esc(a.title)}</a></li>`).join("")}</ol></div>
+  <div class="panel"><h4>Join the community</h4><p style="color:#cfc4ec;margin:0 0 12px;font-size:14px">Free account: like, comment and vote. Creators (€4.99 one-time) can publish.</p><a class="gbtn" href="account.html" style="width:100%">${S.user ? "Your profile" : "Create account"}</a></div>
+  <div class="panel"><h4>Guidelines</h4><p style="color:#cfc4ec;margin:0;font-size:14px">Name your sources. Opinion is fine, fake news isn't. No abuse. <a href="terms.html#posting" style="color:var(--lav)">Read the rules</a></p></div></aside></div>`;
+  $("ft").onclick = e => { const b = e.target.closest("button"); if (b) { filt = b.dataset.f; feed(); } };
+  $("wr").onclick = () => compose();
+  bindPosts();
+}
+const offCard = a => `<a class="card2" href="#a=${a.slug}"><div class="hero"><span class="tg">${esc(a.tag)}</span>${CR(a.crest)}</div><div class="txt"><div class="meta"><span class="v">✓</span><span class="by">Overplay</span><span>· ${ago(a.date)}</span></div><h2>${esc(a.title)}</h2><p>${esc(a.dek)}</p></div></a>`;
+function postCard(p, full) {
+  const opts = p.poll_options || [];
+  return `<article class="post" data-id="${p.id}"><div class="meta"><span class="by">@${esc(p.username)}</span>${p.is_creator ? '<span class="v">✓</span>' : ""}<span>· ${ago(p.created_at)}</span></div>
+    <span class="kind">${KINDS[p.kind] || "Post"}</span>${p.title ? `<h3>${full ? esc(p.title) : `<a href="#p=${p.id}" style="color:inherit;text-decoration:none">${esc(p.title)}</a>`}</h3>` : ""}
+    <div class="bd">${esc(full || p.body.length < 400 ? p.body : p.body.slice(0, 380) + "…")}</div>
+    ${p.source_url ? `<div class="src">Source: <a href="${esc(p.source_url)}" rel="nofollow ugc noopener" target="_blank">${esc(new URL(p.source_url).hostname)}</a></div>` : ""}
+    ${opts.length ? `<div class="pollo">${opts.map((o, i) => `<button data-vote="${i}"><i style="width:0"></i><span>${esc(o)}</span></button>`).join("")}</div>` : ""}
+    <div class="acts2"><button data-like>♥ ${p.likes || 0}</button><a class="acts2b" href="#p=${p.id}"><button>Comments ${p.comments || 0}</button></a><button data-rep>Report</button></div></article>`;
+}
+function needAcct() { if (!S.user) { toast("Create a free account first"); setTimeout(() => location.href = "account.html", 900); return true; } if (!community) { toast("Community features are opening soon"); return true; } return false; }
+function bindPosts() {
+  app.querySelectorAll(".post").forEach(el => {
+    const id = +el.dataset.id;
+    el.querySelector("[data-like]").onclick = async e => { if (needAcct()) return; const { error } = await S.sb.from("likes").insert({ post_id: id, user_id: S.user.id }); if (error) await S.sb.from("likes").delete().eq("post_id", id).eq("user_id", S.user.id); e.target.classList.toggle("on"); };
+    el.querySelector("[data-rep]").onclick = async () => { if (needAcct()) return; const reason = prompt("Why are you reporting this post?"); if (!reason) return; await S.sb.from("reports").insert({ post_id: id, user_id: S.user.id, reason: reason.slice(0, 300) }); toast("Thanks, our team will review it"); };
+    el.querySelectorAll("[data-vote]").forEach(b => b.onclick = async () => { if (needAcct()) return; const { error } = await S.sb.from("votes").insert({ post_id: id, user_id: S.user.id, option: +b.dataset.vote }); toast(error ? "You already voted" : "Vote counted"); showVotes(el, id); });
+  });
+}
+async function showVotes(el, id) { const { data } = await S.sb.from("votes").select("option").eq("post_id", id); const n = (data || []).length || 1, c = [0, 0, 0, 0]; (data || []).forEach(v => c[v.option]++); el.querySelectorAll("[data-vote]").forEach((b, i) => { b.querySelector("i").style.width = (c[i] / n * 100) + "%"; b.querySelector("span").textContent = b.querySelector("span").textContent.replace(/ · \d+%$/, "") + ` · ${Math.round(c[i] / n * 100)}%`; }); }
+function article(slug) {
+  const a = OFF.find(x => x.slug === slug); if (!a) return feed();
+  app.innerHTML = `<div class="read"><a class="back" href="#">← Blog</a><div class="meta" style="margin-top:14px"><span class="v">✓</span><span class="by">Overplay</span><span>· ${new Date(a.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })} · ${esc(a.tag)}</span></div>
+  <h1>${esc(a.title)}</h1><p class="dek">${esc(a.dek)}</p><div class="hero">${CR(a.crest)}</div>
+  ${a.sections.map(s => s.p ? `<p>${esc(s.p)}</p>` : s.table ? `<div class="rscroll"><table class="rt"><thead><tr>${s.table.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.table.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "").join("")}
+  <p style="font-size:14px;color:#9d90c6">Source: Overplay, built on licensed match data. Updated every morning.</p></div>`;
+  scrollTo({ top: 0 });
+}
+async function postView(id) {
+  const p = COM.find(x => x.id === id); if (!p) return feed();
+  app.innerHTML = `<div class="read"><a class="back" href="#">← Blog</a><div style="margin-top:14px">${postCard(p, true)}</div><div class="cmts" id="cm"></div>
+  <form id="cf" style="display:flex;gap:8px;margin-top:12px"><input id="ct" maxlength="1000" placeholder="${S.user ? "Write a comment" : "Sign in to comment"}" style="flex:1;font:600 15px Inter,sans-serif;padding:12px;border-radius:12px;border:2px solid #2c1d57;background:#07051a;color:var(--w)"><button class="gbtn">Send</button></form></div>`;
+  bindPosts(); if (p.poll_options) showVotes(app.querySelector(".post"), id);
+  const load = async () => { const { data } = await S.sb.from("comments").select("id,body,created_at,user_id,profiles(username)").eq("post_id", id).order("created_at"); $("cm").innerHTML = (data || []).map(c => `<div class="cmt"><b>@${esc(c.profiles?.username || "user")}</b> <span class="meta" style="display:inline">${ago(c.created_at)}</span><p>${esc(c.body)}</p></div>`).join("") || `<p style="color:#9d90c6">No comments yet.</p>`; };
+  load();
+  $("cf").onsubmit = async e => { e.preventDefault(); if (needAcct()) return; const t = $("ct").value.trim(); if (!t) return; const { error } = await S.sb.from("comments").insert({ post_id: id, user_id: S.user.id, body: t }); if (error) toast("Couldn't post"); else { $("ct").value = ""; load(); } };
+  scrollTo({ top: 0 });
+}
+function compose() {
+  if (!S.user) { toast("Create a free account first"); setTimeout(() => location.href = "account.html", 900); return; }
+  if (!community) return toast("Community posting is opening soon");
+  if (!S.profile?.is_creator) { toast("Publishing is for creators. Upgrade on your profile."); setTimeout(() => location.href = "account.html", 1100); return; }
+  const d = document.createElement("div"); d.className = "compose";
+  d.innerHTML = `<form class="panel box" id="cp"><h3>New post</h3><select id="k">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select>
+    <input id="tt" maxlength="140" placeholder="Title (optional for short posts)"><textarea id="bd" maxlength="20000" placeholder="Write here. If you state a fact, add the source below."></textarea>
+    <input id="su" placeholder="Source link (https://…)"><div id="po" hidden><input class="o" placeholder="Option 1" maxlength="60"><input class="o" placeholder="Option 2" maxlength="60" style="margin-top:6px"><input class="o" placeholder="Option 3 (optional)" maxlength="60" style="margin-top:6px"><input class="o" placeholder="Option 4 (optional)" maxlength="60" style="margin-top:6px"></div>
+    <label class="chk" style="display:flex;gap:8px;color:#cfc4ec;font-size:14px"><input type="checkbox" id="ok"> This follows the <a href="terms.html#rules" target="_blank" style="color:var(--lav)">community guidelines</a>.</label>
+    <div class="row3"><button type="button" class="gbtn ghost" id="cx">Cancel</button><button class="gbtn">Publish</button></div></form>`;
+  document.body.append(d);
+  d.querySelector("#k").onchange = e => d.querySelector("#po").hidden = e.target.value !== "poll";
+  d.querySelector("#cx").onclick = () => { d.remove(); history.replaceState(null, "", "#"); };
+  d.querySelector("#cp").onsubmit = async e => {
+    e.preventDefault();
+    const kind = d.querySelector("#k").value, body = d.querySelector("#bd").value.trim(), title = d.querySelector("#tt").value.trim() || null, src = d.querySelector("#su").value.trim() || null;
+    const opts = [...d.querySelectorAll(".o")].map(i => i.value.trim()).filter(Boolean);
+    if (!body) return toast("Write something first");
+    if (src && !/^https?:\/\//.test(src)) return toast("The source must be a link starting with https://");
+    if (kind === "poll" && opts.length < 2) return toast("A poll needs at least 2 options");
+    if (!d.querySelector("#ok").checked) return toast("Please confirm it follows the guidelines");
+    const { error } = await S.sb.from("posts").insert({ author: S.user.id, kind, title, body, source_url: src, poll_options: kind === "poll" ? opts : null });
+    if (error) return toast("Couldn't publish: " + error.message);
+    toast("Published"); d.remove(); location.hash = ""; location.reload();
+  };
+}
+
+</script>
+</body>
+</html>

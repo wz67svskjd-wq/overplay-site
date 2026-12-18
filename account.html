@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Account · Overplay</title>
+<meta name="description" content="Create a free Overplay account to save your game records, like and comment, and become a creator.">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1797623175">
+<link rel="stylesheet" href="games.css?v=1797623175">
+<style>
+.acwrap{display:grid;grid-template-columns:1fr 1fr;min-height:640px;border-radius:24px;overflow:hidden;border:1px solid #2c1d57;margin-top:10px}
+@media(max-width:900px){.acwrap{grid-template-columns:1fr}}
+.acside{position:relative;padding:clamp(28px,4vw,52px);background:radial-gradient(120% 90% at 0% 0%,#5b3fa0,#2f1857 45%,#160b33);overflow:hidden}
+.acside::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;aspect-ratio:1;border-radius:50%;border:3px solid #c3b2ff33}
+.acside .lg{height:38px;width:auto}
+.acside h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(44px,5vw,68px);line-height:.92;margin:28px 0 12px}
+.acside h1 em{font-style:normal;color:var(--lav)}
+.acside p{color:#d8cff3;font-size:17px;max-width:40ch}
+.perks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;position:relative;z-index:1}
+.perks li{display:flex;gap:12px;align-items:flex-start;color:#efe9ff;font-weight:600}
+.perks li i{flex:none;width:28px;height:28px;border-radius:8px;background:#c3b2ff2a;display:grid;place-items:center;color:var(--lav);font-style:normal;font-weight:900}
+.acform{background:#0e0723;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center}
+.tabs2{display:grid;grid-template-columns:1fr 1fr;background:#160d33;border-radius:12px;padding:4px;margin-bottom:22px}
+.tabs2 button{min-height:46px;border:0;border-radius:9px;background:none;color:#9d90c6;font:800 15px Inter,sans-serif;cursor:pointer}
+.tabs2 button[aria-selected=true]{background:var(--lav);color:var(--pd)}
+.fld{display:block;margin-bottom:14px}
+.fld span{display:block;font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9d90c6;margin-bottom:6px}
+.fld input,.fld textarea{width:100%;font:600 16px Inter,sans-serif;padding:13px 14px;border-radius:12px;border:2px solid #2c1d57;background:#07051a;color:var(--w);outline:none}
+.fld input:focus,.fld textarea:focus{border-color:var(--lav)}
+.fld small{display:block;color:#7d6db3;font-size:12px;margin-top:5px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:#cfc4ec;font-size:14px;margin:6px 0 10px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--lav);flex:none;margin-top:1px}
+.chk a{color:var(--lav)}
+.msg2{min-height:22px;font-weight:700;font-size:14px;margin:8px 0}
+.msg2.err{color:#ff8f9a}.msg2.ok{color:#5fd69a}
+.acform .gbtn{width:100%;margin-top:6px}
+.prof{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;margin-top:10px}
+@media(max-width:900px){.prof{grid-template-columns:1fr}}
+.pcol{padding:24px;display:grid;gap:12px;align-content:start}
+.ava{width:96px;height:96px;border-radius:50%;background:var(--lav);color:var(--pd);display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:46px}
+.pcol h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:36px;margin:0;line-height:1}
+.badge{display:inline-block;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#2a1a5a;color:#cfc4ec}
+.badge.cr{background:#e8b931;color:#241500}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.rec{background:#120a2b;border:1px solid #2c1d57;border-radius:16px;padding:16px}
+.rec b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase}
+.rec dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0 0;font-size:14px}
+.rec dt{color:#9d90c6}.rec dd{margin:0;font-weight:800;text-align:right}
+.creator{margin-top:16px;padding:24px;border-radius:18px;background:linear-gradient(135deg,#e8b93122,#5b3fa033);border:1px solid #e8b93155;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+@media(max-width:700px){.creator{grid-template-columns:1fr}}
+.creator h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;margin:0}
+.creator .price{font-family:Anton,Impact,sans-serif;font-size:52px;line-height:1;color:#e8b931}
+.creator ul{margin:8px 0 0;padding-left:18px;color:#d8cff3}
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <div class="links">
+      <a href="index.html#what">What we do</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html">Games</a>
+      <a href="blog.html">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+    </div>
+  </div>
+</nav>
+<main><div class="wrap" id="app"><p style="color:#9d90c6">Loading…</p></div></main>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js?v=1797623175"></script>
+<script src="acct.js?v=1797623175"></script>
+<script>
+
+const { esc, toast } = OP;
+const $ = id => document.getElementById(id), app = $("app");
+const GAMES = [["career", "Overplay Career", "Best career score"], ["higher-lower", "Higher or Lower", "Best streak"], ["whoami", "Who Am I?", "Best (6 = first guess)"], ["grid", "Football Grid", "Best grid"], ["blind", "Blind Rankings", "Best score"], ["budget", "Budget XI", null]];
+ACCT.ready.then(s => s.user ? profile(s) : authForm(s));
+function authForm(s, tab = "up") {
+  const off = !s.sb;
+  app.innerHTML = `<div class="acwrap">
+    <aside class="acside"><img class="lg" src="opf.png" alt="OPF"><h1>Join <em>Overplay</em></h1><p>Free account. Your game records follow you on every device, and you can join the conversation.</p>
+      <ul class="perks"><li><i>1</i>Save your best scores and wins against the bot and other players</li><li><i>2</i>Like, comment, vote in polls and follow creators</li><li><i>3</i>Become a creator for a one-time €4.99 and publish posts, articles, rankings and scouting reports</li></ul></aside>
+    <section class="acform"><div class="tabs2" role="tablist"><button role="tab" data-t="up" aria-selected="${tab === "up"}">Create account</button><button role="tab" data-t="in" aria-selected="${tab === "in"}">Sign in</button></div>
+      <form id="f" novalidate>
+        ${tab === "up" ? `<label class="fld"><span>Username</span><input id="un" autocomplete="username" maxlength="20" placeholder="e.g. tikitaka_10"><small>3–20 letters, numbers or _. This is shown on your posts.</small></label>` : ""}
+        <label class="fld"><span>Email</span><input id="em" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        <label class="fld"><span>Password</span><input id="pw" type="password" autocomplete="${tab === "up" ? "new-password" : "current-password"}" placeholder="At least 8 characters"></label>
+        ${tab === "up" ? `<label class="chk"><input type="checkbox" id="age"><span>I am 16 or older.</span></label>
+        <label class="chk"><input type="checkbox" id="tos"><span>I accept the <a href="terms.html" target="_blank">Terms of Use and Community Guidelines</a>, including the rules on what may be posted, and the <a href="terms.html#privacy" target="_blank">Privacy notice</a>.</span></label>` : `<p style="margin:0 0 8px"><a href="#" id="fg" style="color:var(--lav);font-size:14px">Forgot your password?</a></p>`}
+        <div class="msg2" id="m">${off ? "Accounts are being switched on. Try again shortly." : ""}</div>
+        <button class="gbtn" type="submit" ${off ? "disabled" : ""}>${tab === "up" ? "Create account" : "Sign in"}</button>
+      </form></section></div>`;
+  app.querySelector(".tabs2").onclick = e => { const b = e.target.closest("button"); if (b) authForm(s, b.dataset.t); };
+  const say = (t, ok) => { $("m").textContent = t; $("m").className = "msg2 " + (ok ? "ok" : "err"); };
+  if ($("fg")) $("fg").onclick = async e => { e.preventDefault(); const em = $("em").value.trim(); if (!/^\S+@\S+\.\S+$/.test(em)) return say("Type your email first."); const { error } = await s.sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + "/account.html" }); say(error ? error.message : "Check your inbox for a reset link.", !error); };
+  $("f").onsubmit = async e => {
+    e.preventDefault(); if (off) return;
+    const em = $("em").value.trim(), pw = $("pw").value;
+    if (!/^\S+@\S+\.\S+$/.test(em)) return say("Enter a valid email.");
+    if (pw.length < 8) return say("Password needs at least 8 characters.");
+    if (tab === "in") { const { error } = await s.sb.auth.signInWithPassword({ email: em, password: pw }); if (error) say(error.message === "Invalid login credentials" ? "Wrong email or password." : error.message); return; }
+    const un = $("un").value.trim();
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(un)) return say("Username: 3–20 letters, numbers or _.");
+    if (!$("age").checked) return say("You need to be 16 or older to create an account.");
+    if (!$("tos").checked) return say("Please accept the Terms of Use and Community Guidelines.");
+    const { data, error } = await s.sb.auth.signUp({ email: em, password: pw, options: { data: { username: un, terms_accepted_at: new Date().toISOString(), terms_version: "2026-12-18" }, emailRedirectTo: location.origin + "/account.html" } });
+    if (error) return say(error.message);
+    if (!data.session) say("Almost there: check your inbox and confirm your email, then sign in.", true);
+  };
+}
+async function profile(s) {
+  const p = s.profile || {}, u = s.user;
+  let rows = {};
+  if (s.tables) { const { data } = await s.sb.from("scores").select("*").eq("user_id", u.id); (data || []).forEach(r => rows[r.game] = r); }
+  const rec = g => { const a = rows[g] || {}, b = ACCT.local(g); return { best: Math.max(+a.best || 0, b.best || 0), wins_bot: Math.max(a.wins_bot || 0, b.wins_bot || 0), wins_players: Math.max(a.wins_players || 0, b.wins_players || 0), plays: Math.max(a.plays || 0, b.plays || 0) }; };
+  const link = (window.OP_MP || {}).creatorLink;
+  app.innerHTML = `<div class="ghead"><div><h1 class="gtitle">Your <em>profile</em></h1></div></div>
+  <div class="prof"><aside class="panel pcol"><div class="ava">${esc((p.username || "?")[0].toUpperCase())}</div><h2>@${esc(p.username || "player")}</h2>
+    <div>${p.is_creator ? '<span class="badge cr">Creator</span>' : '<span class="badge">Member</span>'} ${p.is_moderator ? '<span class="badge">Moderator</span>' : ""}</div>
+    <p style="color:#9d90c6;margin:0">Member since ${new Date(p.created_at || u.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</p>
+    <a class="gbtn ghost" href="blog.html">Go to the blog</a><button class="gbtn ghost" id="out">Sign out</button></aside>
+  <section><div class="recs">${GAMES.map(([g, n, lbl]) => { const r = rec(g); return `<div class="rec"><b>${n}</b><dl>${lbl ? `<dt>${lbl}</dt><dd>${r.best || "–"}</dd>` : ""}${g === "budget" ? `<dt>Wins vs bot</dt><dd>${r.wins_bot}</dd><dt>Wins vs players</dt><dd>${r.wins_players}</dd>` : g === "whoami" ? `<dt>Players found</dt><dd>${r.wins_bot}</dd>` : ""}<dt>Games played</dt><dd>${r.plays}</dd></dl></div>`; }).join("")}</div>
+    ${p.is_creator ? `<div class="creator"><div><h3>You're a creator</h3><ul><li>Publish posts, articles, polls, rankings and scouting reports on the blog.</li><li>Follow the community guidelines: facts need a source, rumours stay rumours.</li></ul></div><a class="gbtn" href="blog.html#write">Write a post</a></div>`
+      : `<div class="creator"><div><h3>Become a creator</h3><ul><li>Publish posts, articles, tactical analysis, polls, rankings and scouting reports</li><li>Creator badge on your profile and posts</li><li>One-time payment, no subscription</li></ul></div><div style="text-align:center"><div class="price">€4.99</div>${link ? `<a class="gbtn" href="${esc(link)}?client_reference_id=${u.id}&prefilled_email=${encodeURIComponent(u.email || "")}">Become a creator</a><p style="color:#9d90c6;font-size:13px">Your badge is switched on after payment.</p>` : `<button class="gbtn" disabled>Opening soon</button>`}</div></div>`}
+  </section></div>`;
+  $("out").onclick = async () => { await s.sb.auth.signOut(); location.href = "account.html"; };
+}
+
+</script>
+</body>
+</html>
