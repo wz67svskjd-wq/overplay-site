@@ -10,9 +10,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797625549">
-<link rel="stylesheet" href="games.css?v=1797625549">
+<link rel="stylesheet" href="site.css?v=1797627036">
+<link rel="stylesheet" href="games.css?v=1797627036">
 <style>
+
+.ptile{position:relative;background:#f1ecfb;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;min-height:130px;height:100%;border-left:4px solid #1d0f38}
+.ptile span{font:800 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5b3fa0}
+.ptile b{font:400 26px/1 Anton,Impact,sans-serif;text-transform:uppercase;color:#1d0f38}
+.ptile small{font:600 12px Inter,sans-serif;color:#6b5f8c}
+.cd .ptile{aspect-ratio:16/9;min-height:0}
+.pnote{background:#f6f2ff;border-left:4px solid #5b3fa0;padding:12px 16px;margin:18px 0;font:500 15px/1.5 Inter,sans-serif;color:#3a2f58}
+.pnote a{color:#5b3fa0;font-weight:700}
+.pbody p.fine{font:italic 14px/1.5 Inter,sans-serif;color:#6b5f8c;border-top:1px solid #e6e0f5;padding-top:12px}
+.pbody blockquote{border-left:3px solid #c3b2ff;margin:18px 0;padding:4px 0 4px 18px;color:#3a2f58}
+.pbody h2,.pbody h3{font:400 28px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;color:#1d0f38;margin:28px 0 10px}
+.pbody a{color:#5b3fa0}
 body.g main{background:#f6f4fb;color:#1d0f38}
 .bl{--ink:#1d0f38;--ink2:#3a2f5c;--mu:#6b6190;--mu2:#9a92b8;--ln:#e6e1f2;--card:#fff;--lav:#c3b2ff;--pu:#5b3fa0;--p:#2f1857;--gold:#e8b931;--sh:0 1px 2px #1d0f3812,0 8px 24px #1d0f380a;--serif:"Newsreader",Georgia,"Times New Roman",serif;max-width:1320px;margin:0 auto;color:var(--ink);font-family:Inter,system-ui,sans-serif}
 .bl a{color:inherit}
@@ -331,15 +343,15 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797625549"></script>
-<script src="acct.js?v=1797625549"></script>
+<script src="games.js?v=1797627036"></script>
+<script src="acct.js?v=1797627036"></script>
 <script>
 
 const { esc, toast } = OP;
 const $ = id => document.getElementById(id), app = $("app");
 const KINDS = { post: "Post", article: "Article", tactics: "Tactical analysis", poll: "Poll", scouting: "Scouting report", ranking: "Ranking" };
-const FILTERS = [["all", "Front page"], ["ratings", "Ratings"], ["stats", "Stats"], ["tables", "Tables"], ["community", "Community"], ["polls", "Polls"], ["articles", "Articles"], ["overplay", "Overplay"]];
-const DESC = { ratings: "Who the Overplay Rating rates highest, from single games to whole seasons.", stats: "The leaders in every category across Europe's leagues.", tables: "Where every league stands this morning.", community: "Posts, analysis, polls and scouting reports from Overplay creators.", polls: "Vote on the questions our creators are asking.", articles: "Long reads from Overplay and our creators.", overplay: "Every data story from Overplay, rebuilt from match data each morning." };
+const FILTERS = [["all", "Front page"], ["ratings", "Ratings"], ["stats", "Stats"], ["tables", "Tables"], ["community", "Community"], ["polls", "Polls"], ["articles", "Articles"], ["partners", "Partners"], ["overplay", "Overplay"]];
+const DESC = { ratings: "Who the Overplay Rating rates highest, from single games to whole seasons.", stats: "The leaders in every category across Europe's leagues.", tables: "Where every league stands this morning.", community: "Posts, analysis, polls and scouting reports from Overplay creators.", polls: "Vote on the questions our creators are asking.", articles: "Long reads from Overplay and our creators.", partners: "Hand-picked analysis from academic experts, republished from The Conversation under a Creative Commons licence.", overplay: "Every data story from Overplay, rebuilt from match data each morning." };
 const ICON = {
   heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.2 4 4 7.3 4c2 0 3.6 1.1 4.7 2.8C13.1 5.1 14.7 4 16.7 4 20 4 22.4 7.2 21.2 10.7 19.5 15.4 12 20 12 20z"/></svg>',
   chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
@@ -352,7 +364,7 @@ const ICON = {
 const ago = d => { const s = (Date.now() - new Date(d)) / 1000; return s < 3600 ? Math.max(1, Math.round(s / 60)) + " min ago" : s < 86400 ? Math.round(s / 3600) + " h ago" : new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
 const fdate = (d, long) => new Date(d + "T12:00:00").toLocaleDateString("en-GB", long ? { weekday: "long", day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "short", year: "numeric" });
 const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-let OFF = [], COM = [], UPD = "", S = { sb: null, user: null, profile: null }, filt = "all", community = null, FL = 0, READY = false, GL = false;
+let PART = [], OFF = [], COM = [], UPD = "", S = { sb: null, user: null, profile: null }, filt = "all", community = null, FL = 0, READY = false, GL = false;
 const TEAM = new Map(), PLAYER = new Map();
 
 /* ---------- data: chart model from an article's table ---------- */
@@ -412,6 +424,24 @@ const byline = a => `<span class="mt"><b>${esc(a.author || "Overplay")}</b> · $
 
 const card = a => `<a class="cd" href="#a=${a.slug}">${tile(a, "md")}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${byline(a)}</div></a>`;
 const row = a => `<a class="rw" href="#a=${a.slug}">${tile(a, "sm")}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${byline(a)}</div></a>`;
+
+const ptile = a => `<div class="ptile"><span>${esc(a.publisher)}</span><b>Analysis</b><small>${esc(a.author)}</small></div>`;
+const pby = a => `<span class="mt">${esc(a.author)} · ${esc((a.role || "").split(", ").slice(-1)[0])} · ${fdate(a.date, true)}</span>`;
+const prow = a => `<a class="rw" href="#c=${a.id}">${ptile(a)}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${pby(a)}</div></a>`;
+const pcard = a => `<a class="cd" href="#c=${a.id}">${ptile(a)}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${pby(a)}</div></a>`;
+function partnerArticle(id) {
+  const a = PART.find(x => x.id === id); if (!a) return feed();
+  const rel = PART.filter(x => x.id !== id).slice(0, 3);
+  const words = a.html.replace(/<[^>]+>/g, " ").split(/\s+/).length;
+  app.innerHTML = `<article class="art"><header class="ahd"><div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="partners">From ${esc(a.publisher)}</a></div>
+  <h1 class="hd">${esc(a.title)}</h1><p class="dek">${esc(a.dek)}</p>
+  <div class="byl"><span class="who"><span class="mt">By <b>${esc(a.author)}</b>, ${esc(a.role)}</span><span class="mt">${fdate(a.date, true)} · ${Math.max(1, Math.round(words / 230))} min read</span></span></div></header>
+  <p class="pnote">This article is republished from <a href="https://theconversation.com" target="_blank" rel="noopener">${esc(a.publisher)}</a> under a <a href="${esc(a.licence_url)}" target="_blank" rel="noopener">Creative Commons licence (${esc(a.licence)})</a>. <a href="${esc(a.url)}" target="_blank" rel="noopener">Read the original article</a>.</p>
+  <div class="abody pbody">${a.html}</div>${a.pixel ? `<img src="${esc(a.pixel)}" alt="The Conversation" width="1" height="1" referrerpolicy="no-referrer-when-downgrade" style="border:0">` : ""}
+  <p class="srcl">Republished from <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.publisher)}</a> (${esc(a.licence)}). Overplay has not edited this article. Opinions are the author's own.</p>
+  ${rel.length ? sh("More from " + a.publisher) + `<div class="g3">${rel.map(pcard).join("")}</div>` : ""}</article>`;
+  scrollTo({ top: 0 });
+}
 function lead(a) {
   const m = model(a); if (!m) return card(a);
   const t = m.rows[0];
@@ -474,6 +504,7 @@ function front() {
   m += sh("Community", "community", posts.length ? "" : community === false ? "Community posts are opening very soon." : "No community posts yet. Creators, be the first.");
   if (posts.length) m += `<div class="g2">${posts.map(cmini).join("")}</div>` + spotlight();
   m += founding();
+  if (PART.length) m += sh("From The Conversation", "partners", "Expert analysis, republished under Creative Commons.") + `<div class="g2">${PART.slice(0, 2).map(pcard).join("")}</div><div class="rows top2">${PART.slice(2, 5).map(prow).join("")}</div>`;
   const st = OFF.filter(a => a.tag === "Stats" && !used.has(a.slug)).map(u);
   if (st.length) m += sh("Stats", "stats") + `<div class="g2">${st.slice(0, 2).map(card).join("")}</div><div class="rows top2">${st.slice(2, 8).map(row).join("")}</div>${st.length > 8 ? `<div class="g2 top2">${st.slice(8).map(card).join("")}</div>` : ""}`;
   const tb = OFF.filter(a => a.tag === "Tables" && !used.has(a.slug)).map(u);
@@ -485,11 +516,11 @@ function front() {
 function section() {
   const [, label] = FILTERS.find(f => f[0] === filt) || FILTERS[0];
   const tagF = { ratings: "Ratings", stats: "Stats", tables: "Tables" }[filt];
-  const items = [...OFF.filter(a => filt === "overplay" || filt === "articles" || a.tag === tagF).map(a => ({ off: true, ...a, t: a.date })),
+  const items = [...(filt === "partners" || filt === "articles" ? PART.map(a => ({ part: true, ...a, t: a.date })) : []), ...OFF.filter(a => filt === "overplay" || filt === "articles" || a.tag === tagF).map(a => ({ off: true, ...a, t: a.date })),
     ...COM.filter(p => filt === "community" || (filt === "articles" && p.kind === "article") || (filt === "polls" && p.kind === "poll")).map(p => ({ off: false, ...p, t: p.created_at }))].sort((a, b) => b.t.localeCompare(a.t));
   const isCom = filt === "community" || filt === "polls";
   const empty = isCom && !COM.filter(p => filt === "community" || p.kind === "poll").length ? `<div class="empty">${community === false ? "Community posts are opening very soon." : READY ? "No community posts yet. Creators, be the first." : "Loading community posts"}</div>` : "";
-  return sh(label, null, DESC[filt]) + `<div class="blay"><div class="rows">${items.map(x => x.off ? row(x) : postCard(x)).join("")}${empty}</div><aside class="side">${founding(true)}${aotm()}${filt === "community" || filt === "polls" ? "" : topList()}${rules()}</aside></div>`;
+  return sh(label, null, DESC[filt]) + `<div class="blay"><div class="rows">${items.map(x => x.part ? prow(x) : x.off ? row(x) : postCard(x)).join("")}${empty}</div><aside class="side">${founding(true)}${aotm()}${filt === "community" || filt === "polls" ? "" : topList()}${rules()}</aside></div>`;
 }
 function feed() {
   app.innerHTML = mast() + (filt === "all" ? front() : section());
@@ -601,6 +632,7 @@ function compose() {
 function route() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (h.get("a")) return article(h.get("a"));
+  if (h.get("c")) return partnerArticle(h.get("c"));
   if (h.get("p")) return postView(+h.get("p"));
   feed(); if (h.has("write") && READY) compose();
 }
@@ -611,7 +643,8 @@ app.addEventListener("click", e => {
   if (location.hash.replace("#", "")) location.hash = ""; else feed();
   const nav = app.querySelector(".snav"); if (nav && filt !== "all") { const y = nav.getBoundingClientRect().top + scrollY - 90; if (scrollY > y) scrollTo({ top: y }); } else scrollTo({ top: 0 });
 });
-Promise.all([fetch("data/blog.json").then(r => r.json()), fetch("data/tables.json").then(r => r.json()).catch(() => null)]).then(([b, t]) => {
+Promise.all([fetch("data/blog.json").then(r => r.json()), fetch("data/tables.json").then(r => r.json()).catch(() => null), fetch("data/partners.json").then(r => r.json()).catch(() => ({ articles: [] }))]).then(([b, t, pa]) => {
+  PART = pa.articles || [];
   OFF = b.articles; UPD = b.updated;
   if (t) t.comps.forEach(c => c.rows.forEach(r => { const m = /teams\/(\d+)/.exec(r.logo || ""); if (m && !TEAM.has(norm(r.team))) TEAM.set(norm(r.team), +m[1]); }));
   route(); addEventListener("hashchange", route);
@@ -621,7 +654,7 @@ Promise.all([fetch("data/blog.json").then(r => r.json()), fetch("data/tables.jso
     if (s.sb) { const { data, error } = await s.sb.from("feed").select("*").order("featured", { ascending: false }).order("created_at", { ascending: false }).limit(60); community = !error; COM = data || []; const r = await s.sb.rpc("founding_left"); FL = r.error ? 0 : r.data; }
     else community = false;
     READY = true;
-    if (!new URLSearchParams(location.hash.slice(1)).get("a")) route();
+    { const q = new URLSearchParams(location.hash.slice(1)); if (!q.get("a") && !q.get("c")) route(); }
   });
 }).catch(() => { app.innerHTML = `<div class="ld">The blog couldn't load. Please refresh.</div>`; });
 
