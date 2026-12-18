@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <title>Overplay Games</title>
-<meta name="description" content="Free football games from Overplay: Overplay Career, Higher or Lower, Guess the Player, Football Grid and more, built on this season's real stats.">
+<meta name="description" content="Free football games from Overplay: Overplay Career, Higher or Lower, Who Am I?, Football Grid, Wordle, Connections, Tic-Tac-Toe, Career Path and more, built on this season's real stats.">
 <meta charset="utf-8">
 <link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
@@ -10,8 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797632155">
-<link rel="stylesheet" href="games.css?v=1797632155">
+<link rel="stylesheet" href="site.css?v=1797637337">
+<link rel="stylesheet" href="games.css?v=1797637337">
 <style>
 .top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
 .top h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(64px,12vw,150px);line-height:.82;margin:0}
@@ -46,6 +46,28 @@ a.tile:hover{transform:translateY(-3px);border-color:var(--lav)}
 .a-bud2 .bids i{font-style:normal;font:800 12px Inter,sans-serif;padding:6px 10px;border-radius:999px;background:var(--pd);color:var(--w);border:1.5px solid #4a3590;width:max-content}
 .a-bud2 .bids i.o{background:var(--w);color:var(--pd);border-color:var(--w)}
 .fc{display:block;object-fit:cover;border-radius:12px}
+.a-wd{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-content:center}
+.a-wd i{font-style:normal;aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:28px;line-height:1}
+.a-wd i.g{background:#2fbf71;color:#04200f}.a-wd i.y{background:#e8b931;color:#241500}.a-wd i.x{background:#2a2148;color:#8f84b5}
+.a-cx{display:grid;gap:5px;align-content:start}
+.a-cx .bar{height:30px;border-radius:8px;background:#e8b931;color:#241500;display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.a-cx .cells{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.a-cx i{font-style:normal;height:38px;border-radius:8px;background:#1c1240;display:grid;place-items:center;font:800 11px Inter,sans-serif;color:var(--w)}
+.a-cx i.on{background:var(--w);color:var(--pd)}
+.a-ttt{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:118px;height:118px}
+.a-ttt i{font-style:normal;border-radius:8px;background:#1c1240;border:1.5px dashed #3a2766;display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:24px;line-height:1}
+.a-ttt i.X{background:var(--lav);color:var(--pd);border:0}.a-ttt i.O{background:#ff9f43;color:#2a1300;border:0}
+.a-cp{display:flex;align-items:center;justify-content:space-between;position:relative}
+.a-cp::before{content:"";position:absolute;left:24px;right:24px;top:41px;height:3px;background:#3a2766}
+.a-cp div{position:relative;display:grid;justify-items:center;gap:6px}
+.a-cp i{font-style:normal;width:50px;height:50px;border-radius:50%;background:var(--w);display:grid;place-items:center;box-shadow:0 0 0 4px #120a2b;margin-top:16px}
+.a-cp i img{width:32px;height:32px;object-fit:contain}
+.a-cp div:last-child i{background:var(--lav);color:var(--pd);font-family:Anton,Impact,sans-serif;font-size:26px}
+.a-cp span{font:800 11px Inter,sans-serif;color:#9d90c6}
+.a-mx{width:min(100%,240px);border-radius:12px;background:repeating-linear-gradient(90deg,#1b1040 0 12.5%,#1f1349 12.5% 25%);border:1.5px solid #3a2766;overflow:hidden}
+.a-mx::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:#c3b2ff2e}
+.a-mx i{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:var(--w);font-style:normal}
+.a-mx i.q{background:#0c0620;border:1.5px dashed var(--lav);color:var(--lav);display:grid;place-items:center;font:800 10px Inter,sans-serif;width:18px;height:18px}
 .a-soon{height:0;margin:0}
 .a-hl{display:flex;align-items:center;gap:0}
 .a-hl .fc{width:50%;height:118px}
@@ -90,6 +112,8 @@ a.tile:hover{transform:translateY(-3px);border-color:var(--lav)}
 .tile .go{position:absolute;top:18px;right:18px;font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--lav);color:var(--pd)}
 .tile.soon{opacity:.55}
 .tile.soon .go{background:transparent;color:#9d90c6;box-shadow:inset 0 0 0 1.5px #3a2766}
+.tile.wide{grid-column:span 2}
+@media(max-width:520px){.tile.wide{grid-column:auto}}
 .tile.hero{grid-column:span 2;grid-row:span 2;background:var(--lav);color:var(--pd);border:0;min-height:412px;padding:28px}
 @media(max-width:520px){.tile.hero{grid-column:auto;min-height:320px}}
 .tile.hero::before{content:"";position:absolute;right:-90px;top:-90px;width:380px;aspect-ratio:1;border-radius:50%;border:3px solid #2f185733}
@@ -125,14 +149,13 @@ a.tile:hover{transform:translateY(-3px);border-color:var(--lav)}
       <a class="tile" href="higher-lower.html"><span class="no">02</span><div class="art a-hl2"><div><img src="https://media.api-sports.io/football/teams/50.png" alt=""><b>13</b><span>goals</span></div><div class="vs">▲<br>▼</div><div class="q"><img src="https://media.api-sports.io/football/teams/529.png" alt=""><b>?</b><span>goals</span></div></div><h2>Higher or Lower</h2><p>Goals, assists, minutes, ratings. Keep the streak going.</p><span class="go">Play</span></a>
       <a class="tile" href="whoami.html"><span class="no">03</span><div class="art a-who2"><i class="g"><img src="https://flagcdn.com/es.svg" alt=""></i><i class="r"><img src="https://media.api-sports.io/football/teams/541.png" alt=""></i><i class="y">MID</i><i class="g">24</i><i class="r">#9 ↓</i><i class="y">7.4 ↑</i><em>?</em></div><h2>Who Am I?</h2><p>A mystery player. Six guesses. Seven clues.</p><span class="go">Play</span></a>
       <a class="tile" href="grid.html"><span class="no">04</span><div class="art a-grid"><i><img src="https://media.api-sports.io/football/teams/529.png" alt=""></i><i></i><i></i><i><img src="https://media.api-sports.io/football/teams/50.png" alt=""></i><i></i><i><img src="https://media.api-sports.io/football/teams/541.png" alt=""></i><i></i><i><img src="https://media.api-sports.io/football/teams/40.png" alt=""></i><i></i></div><h2>Football Grid</h2><p>Fill nine squares. Club meets country, position or stat.</p><span class="go">Play</span></a>
-      <a class="tile" href="blind.html"><span class="no">05</span><div class="art a-blind"><i><b>1</b><img src="https://media.api-sports.io/football/teams/157.png" alt=""><span>18</span></i><i><b>2</b><img src="https://media.api-sports.io/football/teams/40.png" alt=""><span>14</span></i><i><b>3</b><img src="https://media.api-sports.io/football/teams/85.png" alt=""><span>12</span></i><i><b>4</b><img src="https://media.api-sports.io/football/teams/505.png" alt=""><span>9</span></i><i><b>5</b><img src="https://media.api-sports.io/football/teams/165.png" alt=""><span>7</span></i></div><h2>Blind Rankings</h2><p>Five players, one at a time. Rank them before you see the next.</p><span class="go">Play</span></a>
-      <a class="tile" href="budget.html"><span class="no">06</span><div class="art a-bud2"><div class="lot"><img src="https://media.api-sports.io/football/teams/165.png" alt=""><b>€7</b><span>Highest bid</span></div><div class="bids"><i>You €3</i><i class="o">Rival €5</i><i>You €7</i></div></div><h2>Budget XI</h2><p>A live auction: €1, €2, €3… outbid your rival, then your teams play.</p><span class="go">Play</span></a>
-      <div class="tile soon"><span class="no">07</span><div class="art a-soon"></div><h2>Long Shots</h2><p>Shots from distance. Aim, power, score.</p><span class="go">Soon</span></div>
-      <div class="tile soon"><span class="no">08</span><div class="art a-soon"></div><h2>Career Path</h2><p>Name the player from the clubs he played for.</p><span class="go">Soon</span></div>
-      <div class="tile soon"><span class="no">09</span><div class="art a-soon"></div><h2>Missing XI</h2><p>One line-up, gaps in it. Fill them.</p><span class="go">Soon</span></div>
-      <div class="tile soon"><span class="no">10</span><div class="art a-soon"></div><h2>Football Wordle</h2><p>One surname a day. Six tries.</p><span class="go">Soon</span></div>
-      <div class="tile soon"><span class="no">11</span><div class="art a-soon"></div><h2>Tic-Tac-Toe</h2><p>Two players, one grid, one phone.</p><span class="go">Soon</span></div>
-      <div class="tile soon"><span class="no">12</span><div class="art a-soon"></div><h2>Connections</h2><p>Sixteen players. Four hidden groups.</p><span class="go">Soon</span></div>
+      <a class="tile" href="wordle.html"><span class="no">05</span><div class="art a-wd"><i class="g">Y</i><i class="x">A</i><i class="y">M</i><i class="g">A</i><i class="g">L</i></div><h2>Football Wordle</h2><p>One surname a day. Six tries.</p><span class="go">Play</span></a>
+      <a class="tile" href="connections.html"><span class="no">06</span><div class="art a-cx"><div class="bar">Teammates</div><div class="cells"><i class="">Saka</i><i class="">Rice</i><i class="">Raya</i><i class="">Saliba</i><i class="on">Kane</i><i class="on">Musiala</i><i class="on">Olise</i><i class="on">Kimmich</i></div></div><h2>Connections</h2><p>Sixteen players. Four hidden groups.</p><span class="go">Play</span></a>
+      <a class="tile" href="tictactoe.html"><span class="no">07</span><div class="art a-ttt"><i class="X">X</i><i></i><i class="O">O</i><i></i><i class="X">X</i><i></i><i class="O">O</i><i></i><i class="X">X</i></div><h2>Tic-Tac-Toe</h2><p>Name a player, claim a square. Bot, same phone or online.</p><span class="go">Play</span></a>
+      <a class="tile" href="career-path.html"><span class="no">08</span><div class="art a-cp"><div><i><img src="https://media.api-sports.io/football/teams/212.png" alt=""></i><span>2016</span></div><div><i><img src="https://media.api-sports.io/football/teams/211.png" alt=""></i><span>2018</span></div><div><i><img src="https://media.api-sports.io/football/teams/85.png" alt=""></i><span>2021</span></div><div><i>?</i><span>2024</span></div></div><h2>Career Path</h2><p>Name the player from the clubs he moved between.</p><span class="go">Play</span></a>
+      <a class="tile" href="blind.html"><span class="no">09</span><div class="art a-blind"><i><b>1</b><img src="https://media.api-sports.io/football/teams/157.png" alt=""><span>18</span></i><i><b>2</b><img src="https://media.api-sports.io/football/teams/40.png" alt=""><span>14</span></i><i><b>3</b><img src="https://media.api-sports.io/football/teams/85.png" alt=""><span>12</span></i><i><b>4</b><img src="https://media.api-sports.io/football/teams/505.png" alt=""><span>9</span></i><i><b>5</b><img src="https://media.api-sports.io/football/teams/165.png" alt=""><span>7</span></i></div><h2>Blind Rankings</h2><p>Five players, one at a time. Rank them before you see the next.</p><span class="go">Play</span></a>
+      <a class="tile wide" href="budget.html"><span class="no">10</span><div class="art a-bud2"><div class="lot"><img src="https://media.api-sports.io/football/teams/165.png" alt=""><b>€7</b><span>Highest bid</span></div><div class="bids"><i>You €3</i><i class="o">Rival €5</i><i>You €7</i></div></div><h2>Budget XI</h2><p>A live auction: €1, €2, €3… outbid your rival, then your teams play.</p><span class="go">Play</span></a>
+      <a class="tile wide" href="missing-xi.html"><span class="no">11</span><div class="art a-mx"><i class="" style="left:9%;top:50%"></i><i class="" style="left:30%;top:16%"></i><i class="q" style="left:30%;top:39%">?</i><i class="" style="left:30%;top:61%"></i><i class="" style="left:30%;top:84%"></i><i class="" style="left:55%;top:25%"></i><i class="q" style="left:55%;top:50%">?</i><i class="" style="left:55%;top:75%"></i><i class="" style="left:80%;top:20%"></i><i class="q" style="left:80%;top:50%">?</i><i class="" style="left:80%;top:80%"></i></div><h2>Missing XI</h2><p>A real line-up from a recent match, gaps in it. Fill them.</p><span class="go">Play</span></a>
     </div>
   </div>
 </main>
@@ -143,8 +166,8 @@ a.tile:hover{transform:translateY(-3px);border-color:var(--lav)}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797632155"></script>
-<script src="acct.js?v=1797632155"></script>
+<script src="games.js?v=1797637337"></script>
+<script src="acct.js?v=1797637337"></script>
 <script>
 
 </script>

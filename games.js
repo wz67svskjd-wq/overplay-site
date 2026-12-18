@@ -80,7 +80,7 @@ window.OP = (() => {
   const setBest = (game, lv, v) => { if (v > best(game, lv)) { store.set(`best.${game}.${lv}`, v); return true; } return false; };
   // ---- game pages: a back button in the sticky nav (always reachable) and a compact header
   function backBar() {
-    const GAME_PAGES = /(^|\/)(career|higher-lower|whoami|guess|grid|blind|budget)\.html$/;  // only real game pages get the back button
+    const GAME_PAGES = /(^|\/)(career|higher-lower|whoami|guess|grid|blind|budget|wordle|connections|tictactoe|career-path|missing-xi)\.html$/;  // only real game pages get the back button
     if (!document.body.classList.contains("g") || !GAME_PAGES.test(location.pathname) || document.querySelector(".gback")) return;
     document.body.classList.add("gp");
     const home = document.querySelector("nav .home"); if (!home) return;
@@ -113,5 +113,29 @@ window.OP = (() => {
   addEventListener("resize", fit); addEventListener("load", fit);
   if (window.ResizeObserver) document.addEventListener("DOMContentLoaded", () => { const h = document.querySelector(".ghead"); if (h) new ResizeObserver(fit).observe(h); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", backBar); else backBar();
-  return { esc, crest, flag, norm, POS, SHORT, load, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
+  // copy a result to the clipboard (falls back to the share sheet, then a toast)
+  function share(text) {
+    const done = () => toast("Result copied");
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(done, () => fallback());
+    fallback();
+    function fallback() {
+      if (navigator.share) { navigator.share({ text }).catch(() => {}); return; }
+      const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0"; document.body.append(t); t.select();
+      try { document.execCommand("copy"); done(); } catch (e) { toast("Couldn't copy"); } t.remove();
+    }
+  }
+  // records for games the account server doesn't track yet: kept on this device in the same shape as ACCT.local
+  const SERVER_GAMES = ["career", "higher-lower", "whoami", "grid", "blind", "budget"];
+  function record(game, r = {}) {
+    try {
+      if (window.ACCT && SERVER_GAMES.includes(game)) return void ACCT.report(game, r).catch(() => {});
+      const k = "op.rec." + game; let L; try { L = JSON.parse(localStorage.getItem(k)); } catch (e) {}
+      L = L || { best: 0, wins_bot: 0, wins_players: 0, plays: 0 };
+      L.plays++; if (r.best != null) L.best = Math.max(L.best, r.best); if (r.winBot) L.wins_bot++; if (r.winPlayer) L.wins_players++;
+      localStorage.setItem(k, JSON.stringify(L));
+    } catch (e) {}
+  }
+  // daily seed: same puzzle for everyone on a given day and difficulty
+  const daySeed = (game, lv) => { let h = 2166136261; for (const c of game + lv) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (today() * 31 + (h >>> 0)) | 0; };
+  return { share, record, daySeed, esc, crest, flag, norm, POS, SHORT, load, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
 })();

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Missing XI · Overplay Games</title>
+<meta name="description" content="Missing XI: a real starting line-up from a recent match with names missing. Fill the gaps from the club's squad.">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1797637337">
+<link rel="stylesheet" href="games.css?v=1797637337">
+<style>
+.mx{display:grid;grid-template-columns:auto minmax(0,340px);justify-content:start;gap:18px;align-items:start}
+.pitch{position:relative;height:var(--fit,620px);max-height:640px;aspect-ratio:68/80;border-radius:18px;overflow:hidden;background:repeating-linear-gradient(0deg,#1b1040 0 10%,#1f1349 10% 20%);border:2px solid #3a2766}
+.pitch::before{content:"";position:absolute;inset:4%;border:2px solid #c3b2ff2e;border-radius:6px}
+.pitch::after{content:"";position:absolute;left:30%;right:30%;bottom:4%;height:13%;border:2px solid #c3b2ff2e;border-bottom:0}
+.pitch .mid{position:absolute;left:4%;right:4%;top:50%;height:2px;background:#c3b2ff2e}
+.pitch .ring{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #c3b2ff2e;border-radius:50%}
+.spot{position:absolute;transform:translate(-50%,-50%);width:22%;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;z-index:1}
+.spot .dot{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--w);color:var(--pd);font-family:Anton,Impact,sans-serif;font-size:19px;line-height:1}
+.spot.hid .dot{background:#0c0620;border:2px dashed var(--lav);color:var(--lav);font-size:22px}
+.spot.got .dot{background:#2fbf71;color:#04200f;animation:pop .35s both}
+.spot.miss .dot{background:#ff5c6c;color:#fff}
+.spot b{font-size:12px;line-height:1.1;color:var(--w);background:#07051acc;padding:3px 7px;border-radius:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spot.hid b{color:#9d90c6;font-weight:700}
+.side{padding:16px;display:grid;gap:12px;align-content:start}
+.fx{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}
+.fx .t{display:grid;justify-items:center;gap:4px;font-weight:800;font-size:13px;line-height:1.15}
+.fx .t img{width:40px;height:40px}
+.fx .t.me{color:var(--lav)}
+.fx .sc{font-family:Anton,Impact,sans-serif;font-size:40px;line-height:1;background:var(--lav);color:var(--pd);border-radius:12px;padding:4px 12px}
+.fx small{grid-column:1/-1;color:#9d90c6;font-weight:700;font-size:12px}
+.task{font-family:Anton,Impact,sans-serif;font-size:22px;text-transform:uppercase;line-height:1}
+.task span{color:var(--lav)}
+.meta{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;color:#b9aed6}
+.lives{display:flex;gap:6px}.lives i{width:14px;height:14px;border-radius:50%;background:var(--lav)}.lives i.off{background:#2c1d57}
+.tries{display:flex;gap:6px;flex-wrap:wrap}
+.tries span{padding:4px 9px;border-radius:999px;background:#2a1520;color:#ffb3bc;font-weight:700;font-size:12px;text-decoration:line-through;text-decoration-color:#ff5c6c88}
+#end:empty{display:none}
+@media(max-width:900px){
+  .mx{grid-template-columns:1fr;gap:8px}
+  .side{order:-1;padding:8px 10px;gap:6px}.side.over .tries,.side.over .task{display:none}.mx:has(.side.over) .pitch{width:min(100%,calc((var(--fit,560px) - 250px) * 68 / 80))}
+  .fx{grid-template-columns:1fr auto 1fr;gap:6px}.fx .t{font-size:11px;grid-template-columns:auto 1fr;align-items:center;text-align:left;justify-items:start}.fx .t img{width:26px;height:26px}.fx .t:last-of-type{grid-template-columns:1fr auto;text-align:right;justify-items:end}.fx .t:last-of-type img{order:2}
+  .fx .sc{font-size:24px;padding:2px 8px}.fx small{font-size:10px}
+  .task{font-size:16px}.find input{padding:11px 12px;font-size:16px}
+  .pitch{height:auto;width:min(100%,calc((var(--fit,560px) - 190px) * 68 / 80));margin:0 auto}
+  .spot .dot{width:34px;height:34px;font-size:15px}.spot.hid .dot{font-size:17px}.spot b{font-size:10px;padding:2px 5px}
+}
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <div class="links">
+      <a href="matches.html">Matches</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html" aria-current="page">Games</a>
+      <a href="blog.html">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="ghead">
+      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Missing <em>XI</em></h1><p class="gsub">A real starting line-up from a recent match, with gaps in it. Name the missing starters; the search only lists players who have played for that club this season. Three wrong names and the sheet is revealed. Lines are drawn from each player's listed position.</p></div>
+      <div class="hright"><div id="diff"></div><div class="gmodes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button></div></div>
+    </div>
+    <div class="mx" data-fit>
+      <div class="pitch" id="pitch"></div>
+      <aside class="panel side">
+        <div class="fx" id="fx"></div>
+        <div class="task" id="task"></div>
+        <div class="find"><input id="in" placeholder="Search the squad" aria-label="Search the squad"></div>
+        <div class="meta"><span id="cnt"></span><div class="lives" id="lives" aria-label="Wrong names left"></div></div>
+        <div class="tries" id="tries"></div>
+        <div id="end"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js?v=1797637337"></script>
+<script src="acct.js?v=1797637337"></script>
+<script>
+
+const { esc, crest, store, load, seeded, today, toast } = OP;
+const HIDE = { easy: 4, medium: 6, hard: 8 }, LIVES = 3;
+let byId = {}, D = null, sides = [], lv = OP.level("missingxi"), mode = "daily", cur, squad, hidden, found, wrong, over;
+const $ = id => document.getElementById(id);
+Promise.all([load(), fetch("data/lineups.json").then(r => r.json())]).then(([ps, d]) => {
+  ps.forEach(p => byId[p.id] = p); D = d;
+  d.matches.forEach(m => Object.entries(m.xi).forEach(([s, xi]) => sides.push({ m, s, xi, f1: xi.filter(x => (byId[x[0]] || {}).f === 1).length, f2: xi.filter(x => ((byId[x[0]] || {}).f || 3) <= 2).length })));
+  sides.sort((a, b) => a.m.id - b.m.id || a.s.localeCompare(b.s));
+  OP.search($("in"), () => squad || [], guess);
+  start();
+});
+const elig = l => sides.filter(x => l === "easy" ? x.f1 >= 4 : l === "medium" ? x.f2 >= 5 : true);
+const dkey = () => "mxi.daily." + lv;
+function start() {
+  let pool = elig(lv); if (!pool.length) pool = sides;
+  const rand = mode === "daily" ? seeded(OP.daySeed("missingxi", lv)) : Math.random;
+  cur = pool[Math.floor(rand() * pool.length)];
+  const tid = cur.s === "h" ? cur.m.hid : cur.m.aid, team = cur.s === "h" ? cur.m.h : cur.m.a;
+  squad = (D.squads[tid] || []).map(([id, name, pos]) => ({ id, name, full: name, pos, teamId: tid, team }));
+  // which starters are hidden: the best-known ones on Easy, a mix on Medium, anyone on Hard
+  const fame = x => (byId[x[0]] || {}).f || 3;
+  const order = cur.xi.map(x => [x, rand()]).sort((a, b) => lv === "easy" ? fame(a[0]) - fame(b[0]) || a[1] - b[1] : lv === "medium" ? Math.min(fame(a[0]), 2) - Math.min(fame(b[0]), 2) || a[1] - b[1] : a[1] - b[1]);
+  hidden = new Set(order.slice(0, HIDE[lv]).map(x => x[0][0]));
+  found = new Set(); wrong = []; over = false; $("end").innerHTML = ""; $("in").disabled = false; $("in").closest(".find").hidden = false; document.querySelector(".side").classList.remove("over");
+  if (mode === "daily") { const s = store.get(dkey(), null); if (s && s.day === today() && s.k === cur.m.id + cur.s) { s.f.forEach(id => hidden.has(id) && found.add(id)); wrong = s.w.slice(); } }
+  render();
+  if (found.size === hidden.size || wrong.length >= LIVES) finish(true);
+}
+const surname = n => { const w = String(n).split(" "); return w.length > 1 ? w.slice(1).join(" ") : n; };
+function render() {
+  const m = cur.m, me = cur.s, tid = me === "h" ? m.hid : m.aid;
+  const lines = { G: [], D: [], M: [], F: [] }; cur.xi.forEach(x => lines[x[2]].push(x));
+  const Y = { G: 88, D: 68, M: 45, F: 20 };
+  let h = `<div class="mid"></div><div class="ring"></div>`;
+  Object.entries(lines).forEach(([pos, xs]) => xs.forEach((x, i) => {
+    const left = (i + 1) / (xs.length + 1) * 100, hid = hidden.has(x[0]), got = found.has(x[0]), show = !hid || got || over;
+    const bp = byId[x[0]], no = bp && bp.teamId === tid ? bp.no : null;  // shirt number only when he's still at this club
+    const cls = hid ? (got ? "got" : over ? "miss" : "hid") : "";
+    h += `<div class="spot ${cls}" style="left:${left}%;top:${Y[pos]}%"><div class="dot">${show ? (no != null ? no : OP.SHORT[pos][0]) : "?"}</div><b>${show ? esc(surname(x[1])) : OP.SHORT[pos]}</b></div>`;
+  }));
+  $("pitch").innerHTML = h;
+  const d = new Date(m.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  $("fx").innerHTML = `<div class="t ${me === "h" ? "me" : ""}">${crest(m.hid)}<span>${esc(m.h)}</span></div><div class="sc">${m.hg}–${m.ag}</div><div class="t ${me === "a" ? "me" : ""}">${crest(m.aid)}<span>${esc(m.a)}</span></div><small>${esc(m.comp)} · ${d}</small>`;
+  $("task").innerHTML = `Name the <span>${esc(me === "h" ? m.h : m.a)}</span> starters`;
+  $("cnt").textContent = `${found.size} of ${hidden.size} found`;
+  $("lives").innerHTML = Array.from({ length: LIVES }, (_, i) => `<i class="${i < LIVES - wrong.length ? "" : "off"}"></i>`).join("");
+  $("tries").innerHTML = wrong.map(id => { const p = squad.find(s => s.id === id); return p ? `<span>${esc(p.full)}</span>` : ""; }).join("");
+}
+function save() { if (mode === "daily") store.set(dkey(), { day: today(), k: cur.m.id + cur.s, f: [...found], w: wrong }); }
+function guess(p) {
+  if (over) return;
+  if (found.has(p.id) || wrong.includes(p.id)) return toast("Already tried");
+  if (hidden.has(p.id)) { found.add(p.id); toast(`Yes: ${p.full}`); }
+  else if (cur.xi.some(x => x[0] === p.id)) return toast(`${p.full} is already on the sheet`);
+  else { wrong.push(p.id); toast(`${p.full} didn't start`); }
+  save(); render();
+  if (found.size === hidden.size || wrong.length >= LIVES) setTimeout(() => finish(false), 500);
+}
+function finish(restored) {
+  over = true; $("in").disabled = true; $("in").closest(".find").hidden = true; document.querySelector(".side").classList.add("over"); render();
+  const won = found.size === hidden.size, m = cur.m, team = cur.s === "h" ? m.h : m.a;
+  if (!restored) OP.record("missingxi", { best: found.size });
+  const txt = `Overplay Missing XI${mode === "daily" ? " " + today() : ""} (${OP.LEVELS[lv][0]})\n${m.h} ${m.hg}-${m.ag} ${m.a}, ${team} XI\nFound ${found.size}/${hidden.size}, ${wrong.length} wrong\noverplay.info/missing-xi.html`;
+  $("end").innerHTML = `<div class="gend pop"><span class="k">${OP.LEVELS[lv][0]}</span><h2>${won ? (wrong.length ? "Full sheet" : "Perfect sheet") : `${found.size} of ${hidden.size}`}</h2>
+    <div class="row">${mode === "daily" ? `<button class="gbtn" id="cp">Copy result</button><button class="gbtn ghost" id="fr">Play unlimited</button>` : `<button class="gbtn" id="nx">Next line-up</button><button class="gbtn ghost" id="cp">Copy result</button>`}</div></div>`;
+  $("cp").onclick = () => OP.share(txt);
+  if ($("nx")) $("nx").onclick = start;
+  if ($("fr")) $("fr").onclick = () => setMode("free");
+}
+function setMode(m) { mode = m; $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === m)); if (D) start(); }
+$("modes").onclick = e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); };
+OP.diff("diff", "missingxi", l => { lv = l; if (D) start(); });
+
+</script>
+</body>
+</html>

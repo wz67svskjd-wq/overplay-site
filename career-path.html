@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Career Path · Overplay Games</title>
+<meta name="description" content="Career Path: name the footballer from the clubs he moved between. Five guesses, clues on each miss, a new player every day.">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1797637337">
+<link rel="stylesheet" href="games.css?v=1797637337">
+<style>
+.cp{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
+.path{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:0;padding:clamp(18px,4vh,40px) 14px;align-items:start}
+.stop{position:relative;display:grid;justify-items:center;gap:6px;text-align:center;padding:0 4px;min-width:0}
+.stop::before{content:"";position:absolute;top:39px;left:-50%;width:100%;height:3px;background:#3a2766;z-index:0}
+.stop:first-child::before{display:none}
+.stop .dot{position:relative;z-index:1;width:80px;height:80px;border-radius:50%;background:#f4f2ee;display:grid;place-items:center;box-shadow:0 0 0 4px #120a2b}
+.stop .dot img{width:52px;height:52px;object-fit:contain}
+.stop.loan .dot{background:#1c1240;box-shadow:0 0 0 4px #120a2b,inset 0 0 0 2px #7d6db3}
+.stop.q .dot{background:var(--lav);color:var(--pd);font-family:Anton,Impact,sans-serif;font-size:40px}
+.stop b{font-size:14px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}
+.stop span{font:700 12px Inter,sans-serif;color:#9d90c6}
+.stop em{font-style:normal;font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c3b2ff;border:1px solid #4a3590;border-radius:999px;padding:2px 7px}
+.stop .fee{font:800 11px Inter,sans-serif;color:var(--pd);background:var(--lav);border-radius:6px;padding:2px 6px}
+.ask{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-top:12px}
+.ask .find{flex:1}
+.ask .left{text-align:right}.ask .left b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:32px;line-height:1}.ask .left span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6}
+.tries{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;min-height:32px}
+.tries span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#2a1520;color:#ffb3bc;font-weight:700;font-size:13px;text-decoration:line-through;text-decoration-color:#ff5c6c88}
+.side{padding:16px;display:grid;gap:8px;align-content:start}
+.side h3{margin:0 0 2px;font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9d90c6}
+.clu{display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 10px;border-radius:10px;background:#0c0620;border:1px solid #2c1d57;font-weight:700;font-size:14px}
+.clu small{display:block;color:#9d90c6;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.clu.lock{color:#7d6db3;font-weight:600}
+#end{margin-top:12px}#end:empty{display:none}
+@media(max-width:900px){
+  .cp{grid-template-columns:1fr;gap:8px}
+  .side{order:2;grid-template-columns:1fr 1fr;padding:8px;gap:6px}.side h3{display:none}
+  .clu{min-height:38px;padding:4px 8px;font-size:12px}.clu small{font-size:9px}
+  .path{grid-template-columns:repeat(var(--m,4),minmax(0,1fr));row-gap:10px;padding:10px 6px}
+  .stop::before{top:23px}.stop:nth-child(4n+1)::before{display:none}
+  .stop .dot{width:48px;height:48px}.stop .dot img{width:32px;height:32px}.stop.q .dot{font-size:24px}
+  .stop b{font-size:11px}.stop span{font-size:10px}.stop em{font-size:8px;padding:1px 5px}
+  .ask{padding:8px 10px;margin-top:8px}.ask .left b{font-size:24px}.ask .find input{padding:11px 12px;font-size:16px}
+  .tries{margin-top:6px;min-height:0}
+}
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <div class="links">
+      <a href="matches.html">Matches</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html" aria-current="page">Games</a>
+      <a href="blog.html">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="ghead">
+      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Career <em>Path</em></h1><p class="gsub">These are the clubs one current player has moved between, oldest first, with the year of each move. His current club is hidden. Name him in five guesses. Every miss unlocks a clue: position, nation, age, then the current club. Fees are shown at the end.</p></div>
+      <div class="hright"><div id="diff"></div><div class="gmodes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button></div></div>
+    </div>
+    <div class="cp" data-fit>
+      <div>
+        <div class="panel path" id="path"></div>
+        <div class="panel ask"><div class="find"><input id="in" placeholder="Search a player" aria-label="Search a player"></div><div class="left"><b id="lft">5</b><span>guesses left</span></div></div>
+        <div class="tries" id="tries"></div>
+        <div id="end"></div>
+      </div>
+      <aside class="panel side"><h3>Clues</h3><div id="hints" style="display:contents"></div></aside>
+    </div>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js?v=1797637337"></script>
+<script src="acct.js?v=1797637337"></script>
+<script>
+
+const { esc, crest, flag, store, load, seeded, today, toast } = OP;
+const MAX = 5;
+let all = [], byId = {}, cands = [], lv = OP.level("careerpath"), mode = "daily", ans, path, tries, over;
+const $ = id => document.getElementById(id);
+Promise.all([load(), fetch("data/transfers.json").then(r => r.json())]).then(([ps, tr]) => {
+  all = ps; ps.forEach(p => byId[p.id] = p);
+  // only careers that look complete: every move joins on to the last one, it ends at his current club, 3+ different clubs
+  Object.entries(tr).forEach(([id, list]) => {
+    const p = byId[id]; if (!p || !Array.isArray(list) || !list.length) return;
+    const t = list.slice().sort((a, b) => a.date.localeCompare(b.date));
+    if (t.some(x => !x.fromId || !x.toId || !x.date)) return;
+    const st = [{ id: t[0].fromId, name: t[0].from, y: null }];
+    for (const x of t) {
+      const last = st[st.length - 1];
+      if (x.toId === last.id) { if (x.type && !last.fee) last.fee = x.type; continue; }
+      if (x.fromId !== last.id) return;
+      st.push({ id: x.toId, name: x.to, y: +x.date.slice(0, 4), loan: /loan/i.test(x.type) && !/back|return/i.test(x.type), fee: x.type || "" });
+    }
+    if (st[st.length - 1].id !== p.teamId || new Set(st.map(s => s.id)).size < 3 || st.length > 8) return;
+    p.path = st; cands.push(p);
+  });
+  cands.sort((a, b) => a.id - b.id);
+  OP.search($("in"), () => all, guess);
+  start();
+});
+const dkey = () => "cpath.daily." + lv;
+function start() {
+  const pl = OP.pool(cands, lv);
+  ans = mode === "daily" ? pl[Math.floor(seeded(OP.daySeed("careerpath", lv))() * pl.length)] : pl[Math.floor(Math.random() * pl.length)];
+  path = ans.path; tries = []; over = false; $("end").innerHTML = ""; $("in").disabled = false; $("in").value = ""; document.querySelector(".ask").hidden = false;
+  if (mode === "daily") { const s = store.get(dkey(), null); if (s && s.day === today() && s.a === ans.id) tries = s.t.map(id => byId[id]).filter(Boolean); }
+  render();
+  if (tries.some(p => p.id === ans.id) || tries.length >= MAX) finish(true);
+}
+const misses = () => tries.filter(p => p.id !== ans.id).length;
+function feeText(f) { return /€|\d/.test(f) ? f.replace(/\s+/g, "") : /free/i.test(f) ? "Free" : /loan/i.test(f) && !/back|return/i.test(f) ? "Loan" : ""; }
+function render() {
+  const showCur = over || misses() >= 4, n = path.length;
+  $("path").style.setProperty("--n", n); $("path").style.setProperty("--m", Math.min(4, n));
+  $("path").innerHTML = path.map((s, i) => {
+    const last = i === n - 1, hide = last && !showCur;
+    const yrs = i === 0 ? `until ${path[1].y}` : last ? `${s.y} to now` : s.y === path[i + 1].y ? `${s.y}` : `${s.y} to ${path[i + 1].y}`;
+    const fee = over && i > 0 ? feeText(s.fee) : "";
+    return `<div class="stop${s.loan ? " loan" : ""}${hide ? " q" : ""}"><div class="dot">${hide ? "?" : crest(s.id)}</div><b>${hide ? "Current club" : esc(s.name)}</b><span>${yrs}</span>${s.loan ? "<em>Loan</em>" : ""}${fee && !s.loan ? `<i class="fee" style="font-style:normal">${esc(fee)}</i>` : ""}</div>`;
+  }).join("");
+  const m = misses(), A = ans;
+  const H = [["Position", OP.POS[A.pos], ""], ["Nation", esc(A.nat), flag(A.flag)], ["Age", A.age, ""], ["Current club", esc(A.team), crest(A.teamId)]];
+  $("hints").innerHTML = H.map(([k, v, ic], i) => over || m > i ? `<div class="clu">${ic}<span><small>${k}</small>${v}</span></div>` : `<div class="clu lock"><span><small>${k}</small>After miss ${i + 1}</span></div>`).join("");
+  $("tries").innerHTML = tries.filter(p => p.id !== ans.id).map(p => `<span>${esc(p.full)}</span>`).join("");
+  $("lft").textContent = MAX - tries.length;
+}
+function guess(p) {
+  if (over) return;
+  if (tries.some(t => t.id === p.id)) return toast("Already guessed");
+  tries.push(p);
+  if (mode === "daily") store.set(dkey(), { day: today(), a: ans.id, t: tries.map(t => t.id) });
+  if (p.id === ans.id || tries.length >= MAX) return finish(false);
+  toast("Not him"); render();
+}
+function finish(restored) {
+  over = true; $("in").disabled = true; document.querySelector(".ask").hidden = true; render();
+  const won = tries.some(p => p.id === ans.id);
+  if (!restored) OP.record("careerpath", { best: won ? MAX + 1 - tries.length : 0 });
+  const txt = `Overplay Career Path${mode === "daily" ? " " + today() : ""} (${OP.LEVELS[lv][0]}) ${won ? tries.length : "X"}/${MAX}\n${tries.map(p => p.id === ans.id ? "■" : "□").join("")}\noverplay.info/career-path.html`;
+  $("end").innerHTML = `<div class="gend pop"><span class="k">${won ? `Got him in ${tries.length}` : "Out of guesses"} · ${OP.LEVELS[lv][0]}</span><h2>${esc(ans.full)}</h2>
+    <div class="m">${crest(ans.teamId)}${esc(ans.team)} · ${flag(ans.flag)}${esc(ans.nat)} · ${OP.SHORT[ans.pos]} · ${ans.age}</div>
+    <div class="row">${mode === "daily" ? `<button class="gbtn" id="cp">Copy result</button><button class="gbtn ghost" id="fr">Play unlimited</button>` : `<button class="gbtn" id="nx">Next player</button><button class="gbtn ghost" id="cp">Copy result</button>`}</div></div>`;
+  $("cp").onclick = () => OP.share(txt);
+  if ($("nx")) $("nx").onclick = start;
+  if ($("fr")) $("fr").onclick = () => setMode("free");
+}
+function setMode(m) { mode = m; $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === m)); if (cands.length) start(); }
+$("modes").onclick = e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); };
+OP.diff("diff", "careerpath", l => { lv = l; if (cands.length) start(); });
+
+</script>
+</body>
+</html>

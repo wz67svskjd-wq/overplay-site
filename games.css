@@ -69,3 +69,19 @@ body.g{background:var(--night);color:var(--w)}
   .gp .diff{gap:6px 10px}.gp .diff button{min-height:36px;padding:0 14px;font-size:13px}.gp .diff .hint{font-size:12px}
 }
 .ghead .diff{margin:0!important}
+/* shared by the newer games: mode switch (daily / unlimited) and the result card */
+.gmodes{display:inline-flex;padding:4px;border-radius:999px;background:#0c0620;border:1.5px solid #3a2766}
+.gmodes button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#b9aed6;font:700 14px Inter,sans-serif;cursor:pointer}
+.gmodes button:hover{color:var(--w)}
+.gmodes button[aria-pressed=true]{background:var(--w);color:var(--pd)}
+.gmodes button:focus-visible{outline:2px solid var(--w);outline-offset:2px}
+.hright{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;justify-content:flex-end}
+.gend{background:var(--lav);color:var(--pd);border-radius:18px;padding:18px 20px;text-align:center;display:grid;gap:6px;justify-items:center}
+.gend .k{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5b3fa0}
+.gend h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,4vw,48px);line-height:.92;margin:0}
+.gend .m{display:flex;align-items:center;gap:8px;font-weight:700;flex-wrap:wrap;justify-content:center}
+.gend .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.gend .gbtn{background:var(--pd);color:var(--w);min-height:46px;font-size:18px}
+.gend .gbtn.ghost{background:transparent;color:var(--pd);box-shadow:inset 0 0 0 2px var(--pd)}
+@media(max-width:900px){.hright{justify-content:flex-start;gap:6px 8px}.gmodes button{min-height:36px;padding:0 12px;font-size:13px}.gend{padding:12px 14px}.gend .gbtn{min-height:42px;font-size:16px}}
+@media(max-width:900px){.hright .diff{display:contents}.hright .pills{order:1}.hright .gmodes,.hright .opp{order:2}.hright .hint{order:3;flex-basis:100%;font-size:11px}.hright .diff button{padding:0 10px}.hright .gmodes button{padding:0 9px}}
