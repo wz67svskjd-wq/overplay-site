@@ -10,8 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797631073">
-<link rel="stylesheet" href="games.css?v=1797631073">
+<link rel="stylesheet" href="site.css?v=1797631174">
+<link rel="stylesheet" href="games.css?v=1797631174">
 <style>
 .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:10px;align-items:start}
 @media(max-width:820px){.br{grid-template-columns:1fr}}
@@ -40,6 +40,22 @@
 .cats{display:flex;gap:8px;flex-wrap:wrap}
 .cats button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #3a2766;background:transparent;color:#b9aed6;font:700 13px Inter,sans-serif;cursor:pointer}
 .cats button[aria-pressed=true]{background:var(--w);color:var(--pd);border-color:var(--w)}
+/* fit one screen */
+.top{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:10px}.top .diff{margin:0}
+.br{margin-top:0}
+.now{min-height:0;height:calc(5 * clamp(54px,calc((var(--fit,600px) - 32px) / 5),70px) + 32px);padding:20px}
+.slot{min-height:clamp(54px,calc((var(--fit,600px) - 32px) / 5),70px);padding-top:4px;padding-bottom:4px}
+.endb{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}.endb .gbtn{background:var(--pd);color:var(--w);min-height:46px;font-size:18px}.endb #cp{background:transparent;color:var(--pd);box-shadow:inset 0 0 0 2px var(--pd)}
+.now .diff{justify-content:center;margin:4px 0 0}.now .diff .pills{background:#2f185718;border-color:#2f185744}.now .diff button{color:#3b2178}.now .diff button[aria-checked=true]{background:var(--pd);color:var(--w)}.now .diff .hint{display:none}
+@media(max-width:820px){
+  .br{gap:10px}
+  .now{height:auto;min-height:0;display:grid;grid-template-columns:56px 1fr;text-align:left;justify-items:start;align-items:center;gap:2px 12px;padding:12px 14px;border-radius:16px}
+  .now .k,.now .diff,.now .endb,.now h2.pop,.now h2.pop+.hint{grid-column:1/-1}.now .k{font-size:10px}.now img.big{width:52px;height:52px;grid-row:span 3}
+  .now h2{font-size:26px;margin:0}.now .m{font-size:13px}.now .hint{margin:0;font-size:12px}
+  .now::after{display:none}
+  .slot{min-height:52px;grid-template-columns:40px minmax(0,1fr) auto;font-size:13px}.slot .n{font-size:26px}.slot .v{font-size:20px}
+  .cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cats button{flex:none;min-height:36px;padding:0 12px}
+}
 </style>
 </head>
 <body class="g">
@@ -63,9 +79,8 @@
   <div class="wrap">
     <div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Blind <em>Rankings</em></h1><p class="gsub">Five players, one at a time. Put each one in a spot from 1 to 5 before you see the next. No moving them later.</p></div>
       <div class="stat"><div><b id="bs">0</b><span>Best</span></div></div></div>
-    <div id="diff"></div>
-    <div class="cats" id="cats" role="group" aria-label="Rank by"></div>
-    <div class="br"><div class="now" id="now"></div><div><div class="slots" id="slots"></div><div id="res"></div></div></div>
+    <div class="top"><div id="diff"></div><div class="cats" id="cats" role="group" aria-label="Rank by"></div></div>
+    <div class="br" data-fit><div class="now" id="now"></div><div><div class="slots" id="slots"></div><div id="res"></div></div></div>
   </div>
 </main>
 <footer class="band">
@@ -75,8 +90,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797631073"></script>
-<script src="acct.js?v=1797631073"></script>
+<script src="games.js?v=1797631174"></script>
+<script src="acct.js?v=1797631174"></script>
 <script>
 
 const { esc, crest, flag, pick, shuffle, store, load, toast } = OP;
@@ -114,8 +129,11 @@ function reveal() {
   if (score > best) { best = score; OP.setBest("blind", lv, best); $("bs").textContent = best + "/5"; }
   draw();
   const txt = `Overplay · Blind Rankings (${CATS[cat][0]}, ${OP.LEVELS[lv][0]})\n${placed.map(q => q.mark === "ok" ? "🟩" : q.mark === "near" ? "🟨" : "🟥").join("")} ${score}/5\noverplay.info/blind.html`;
-  $("res").innerHTML = `<div class="panel res pop"><h2>${score}/5</h2><p style="color:#b9aed6">${score === 5 ? "Perfect. Unreal." : score >= 3 ? "Strong ranking." : "Tough one."}</p><div id="diff2" style="justify-content:center;margin:0 0 14px"></div><button class="gbtn" id="again">Play again</button> <button class="gbtn ghost" id="cp">Copy result</button></div>`;
+  // the result takes the player card's place, so board, score and buttons stay on one screen
+  $("now").innerHTML = `<span class="k">The real order · ${OP.LEVELS[lv][0]}</span><h2 class="pop">${score}/5</h2><p class="hint">${score === 5 ? "Perfect. Unreal." : score >= 3 ? "Strong ranking." : "Tough one."} Green: right spot. Yellow: one off.</p>
+    <div id="diff2" class="ondark"></div><div class="endb"><button class="gbtn" id="again">Play again</button><button class="gbtn" id="cp">Copy result</button></div>`;
   OP.diff("diff2", "blind", setLevel);
+  if (innerWidth <= 820) $("now").scrollIntoView({ block: "nearest", behavior: "smooth" });
   $("again").onclick = start;
   $("cp").onclick = () => navigator.clipboard?.writeText(txt).then(() => toast("Copied"), () => toast("Couldn't copy"));
 }

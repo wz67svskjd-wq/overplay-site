@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797631073">
+<link rel="stylesheet" href="site.css?v=1797631174">
 <style>
 .top{padding:clamp(28px,4vw,48px) max(5vw,16px) 0}
 .top .wrap{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:0}
@@ -54,6 +54,38 @@ table.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;f
 .pc .n{font-weight:700;color:#8a82a3;font-size:13px}.pc img{width:24px;height:24px;object-fit:contain}
 .pc .who{min-width:0}.pc .who b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc .who small{display:block;color:#8a82a3;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pc .v{font:400 22px Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}
+
+.tlay{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+@media(max-width:1100px){.tlay{grid-template-columns:1fr}}
+.tip{color:#8a82a3;font-size:13px;margin:10px 0 0}
+.st tbody tr[data-tid]{cursor:pointer}.st tbody tr[data-tid]:hover td{background:#f6f2ff}
+.pst{margin-top:0;position:sticky;top:96px}@media(max-width:1100px){.pst{position:static;margin-top:32px}}
+.pst-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.pst-h h2{margin:0!important}
+.pst select{font:700 14px Inter,sans-serif;padding:9px 12px;border-radius:10px;border:1px solid #ddd6ee;background:#fff;color:#1d0f38;max-width:210px}
+.pst-sub{color:#8a82a3;font-size:12px;margin:10px 0 18px}
+.pmini{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pmini .pc li{padding:7px 12px}.pmini .pc .v{font-size:18px}
+.pmini .pc h3{padding:10px 12px;font-size:11px}
+/* team sheet */
+.tsheet{position:fixed;inset:0;z-index:60;display:flex;justify-content:flex-end;background:#07051a80;backdrop-filter:blur(2px)}
+.tsheet .in{width:min(720px,100%);height:100%;overflow:auto;background:var(--paper,#f4f2ee);box-shadow:-20px 0 60px #0004;animation:sl .2s ease-out}
+@keyframes sl{from{transform:translateX(40px);opacity:.4}}
+.th{background:#1d0f38;color:#fff;padding:22px 24px;display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:center}
+.th img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:16px;padding:8px}
+.th h2{margin:0!important;font:400 34px/1 Anton,Impact,sans-serif!important;text-transform:uppercase;color:#fff}
+.th p{margin:6px 0 0;color:#cfc4ec;font-size:14px}
+.th button{background:#ffffff1a;color:#fff;border:0;border-radius:10px;padding:10px 14px;font:800 14px Inter,sans-serif;cursor:pointer}
+.tb{padding:20px 24px 40px}
+.tnums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.tnums div{background:#fff;border-radius:12px;padding:12px 14px}.tnums b{display:block;font:400 30px/1 Anton,Impact,sans-serif}.tnums span{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a82a3}
+@media(max-width:560px){.tnums{grid-template-columns:repeat(2,1fr)}.th{grid-template-columns:52px minmax(0,1fr) auto}.th img{width:52px;height:52px}.th h2{font-size:26px!important}}
+.tcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}@media(max-width:560px){.tcards{grid-template-columns:1fr}}
+.pc.nl li{grid-template-columns:20px minmax(0,1fr) auto}
+.sq{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px;font-variant-numeric:tabular-nums}
+.sq th{font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a82a3;text-align:right;padding:10px;cursor:pointer;user-select:none;background:#faf8ff}
+.sq th.l,.sq td.l{text-align:left}.sq td{padding:9px 10px;border-top:1px solid #f0ecf7;text-align:right}
+.sq td.l b{display:block}.sq td.l small{color:#8a82a3}
+.tsec{font:800 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b6480;margin:6px 0 10px}
 </style>
 </head>
 <body>
@@ -82,6 +114,7 @@ table.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;f
 </header>
 <main class="sheet">
   <div class="wrap">
+    <div class="tlay"><div class="tleft">
     <h2 id="title">Loading…</h2>
     <div class="scroll">
       <table class="st">
@@ -90,7 +123,10 @@ table.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;f
       </table>
     </div>
     <div class="key" id="legend"></div>
-    <section class="pst" id="pst" hidden><h2>Player stats</h2><p class="pst-sub" id="pstsub"></p><div class="pgrid" id="pgrid"></div></section>
+    <p class="tip">Tap a club to see its stats.</p>
+    </div>
+    <aside class="pst" id="pst" hidden><div class="pst-h"><h2>Player stats</h2><select id="psel" aria-label="Choose a stat"></select></div><div id="plist"></div><p class="pst-sub">League matches this season. Ratings and per-90 stats need enough minutes. Data: Overplay.</p><div class="pmini" id="pmini"></div></aside>
+    </div>
   </div>
 </main>
 <footer class="band">
@@ -114,7 +150,8 @@ function show(code) {
   $("title").textContent = c.name;
   $("rows").innerHTML = c.rows.map((r, i) => {
     const next = c.rows[i + 1], cut = next && next.zone !== r.zone;
-    return `<tr${cut ? ' class="cut"' : ""}><td class="l rk"${r.zone ? ` style="--z:${ZC(r.zone)}" title="${esc(ZL(r.zone))}"` : ""}>${r.rank}</td>`
+    const tid = (/teams\/(\d+)/.exec(r.logo || "") || [])[1];
+    return `<tr${cut ? ' class="cut"' : ""}${tid ? ` data-tid="${tid}" tabindex="0" title="See ${esc(r.team)} stats"` : ""}><td class="l rk"${r.zone ? ` style="--z:${ZC(r.zone)}" title="${esc(ZL(r.zone))}"` : ""}>${r.rank}</td>`
       + `<td class="l tm"><span>${r.logo ? `<img src="${esc(r.logo)}" alt="" loading="lazy" width="22" height="22">` : ""}${esc(r.team)}</span></td>`
       + `<td>${r.p}</td><td class="hide-s">${r.w}</td><td class="hide-s">${r.d}</td><td class="hide-s">${r.l}</td><td class="hide-s">${r.gf}</td><td class="hide-s">${r.ga}</td>`
       + `<td>${r.gd > 0 ? "+" : ""}${r.gd}</td><td class="pt">${r.pts}</td>`
@@ -141,22 +178,49 @@ const STATS = [
   ["Clean sheets", p => p.pos === "G" && p.x ? p.x.cs : null, v => v, 0],
   ["Saves", p => p.pos === "G" && p.x ? p.x.sv : null, v => v, 0],
   ["Yellow cards", p => p.x && p.x.yc, v => v, 0]];
+let CUR = null;
+const POSN = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
+const card = (t, top, fmt, logos = true) => `<div class="pc${logos ? "" : " nl"}"><h3>${esc(t)}</h3><ol>${top.map((o, i) => `<li><span class="n">${i + 1}</span>${logos ? (o.p.teamId ? `<img src="crests/${Number(o.p.teamId)}.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : "<span></span>") : ""}<span class="who"><b>${esc(o.p.name)}</b><small>${esc(logos ? o.p.team : (POSN[o.p.pos] || ""))}</small></span><span class="v">${fmt(o.v)}</span></li>`).join("")}</ol></div>`;
+const topN = (ps, f, n) => ps.map(p => ({ p, v: f(p) })).filter(o => o.v != null && o.v > 0).sort((a, b) => b.v - a.v).slice(0, n);
 function stats(code) {
-  const box = $("pst");
+  const box = $("pst"); CUR = code;
   const go = () => {
     const ps = GP.filter(p => p.lg === code);
     if (!ps.length) { box.hidden = true; return; }
     box.hidden = false;
-    $("pstsub").textContent = "This season, league matches. Ratings and per-90 stats need enough minutes. Data: Overplay, licensed match data.";
-    $("pgrid").innerHTML = STATS.map(([t, f, fmt]) => {
-      const top = ps.map(p => ({ p, v: f(p) })).filter(o => o.v != null && o.v > 0).sort((a, b) => b.v - a.v).slice(0, 5);
-      if (!top.length) return "";
-      return `<div class="pc"><h3>${esc(t)}</h3><ol>${top.map((o, i) => `<li><span class="n">${i + 1}</span>${o.p.teamId ? `<img src="crests/${Number(o.p.teamId)}.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : "<span></span>"}<span class="who"><b>${esc(o.p.name)}</b><small>${esc(o.p.team)}</small></span><span class="v">${fmt(o.v)}</span></li>`).join("")}</ol></div>`;
-    }).join("");
+    const sel = $("psel");
+    if (!sel.options.length) { sel.innerHTML = STATS.map(([t], i) => `<option value="${i}">${esc(t)}</option>`).join(""); sel.onchange = () => go(); }
+    const [t, f, fmt] = STATS[+sel.value || 0];
+    $("plist").innerHTML = card(t, topN(ps, f, 10), fmt);
+    $("pmini").innerHTML = [1, 3, 5, 9].filter(i => i !== (+sel.value || 0)).slice(0, 4).map(i => { const [tt, ff, fm] = STATS[i]; const tp = topN(ps, ff, 3); return tp.length ? card(tt, tp, fm, false) : ""; }).join("");
   };
   if (GP) return go();
   fetch("data/games.json").then(r => r.json()).then(d => { GP = d.players; go(); }).catch(() => { box.hidden = true; });
 }
+async function teamSheet(tid) {
+  if (!GP) { try { GP = (await fetch("data/games.json").then(r => r.json())).players; } catch (e) { GP = []; } }
+  const c = data.comps.find(x => x.code === CUR) || data.comps[0];
+  const r = c.rows.find(x => (/teams\/(\d+)/.exec(x.logo || "") || [])[1] === String(tid)); if (!r) return;
+  const ps = GP.filter(p => String(p.teamId) === String(tid));
+  const sum = k => ps.reduce((a, p) => a + (p[k] || 0), 0);
+  const el = document.createElement("div"); el.className = "tsheet";
+  const rowsHtml = list => list.map(p => `<tr><td class="l"><b>${esc(p.name)}</b><small>${esc(({ G: "GK", D: "DEF", M: "MID", F: "FWD" })[p.pos] || p.pos || "")}${p.no ? " · #" + p.no : ""}</small></td><td>${p.apps}</td><td>${(p.min || 0).toLocaleString("en")}</td><td>${p.g}</td><td>${p.a}</td><td>${p.r ? p.r.toFixed(1) : "–"}</td></tr>`).join("");
+  let sortK = "min";
+  el.innerHTML = `<div class="in" role="dialog" aria-label="${esc(r.team)} stats"><div class="th"><img src="crests/${Number(tid)}.png" alt="" onerror="this.src='${esc(r.logo)}'"><div><h2>${esc(r.team)}</h2><p>${esc(c.name)} · ${r.rank}${["th","st","nd","rd"][(r.rank % 100 > 10 && r.rank % 100 < 14) ? 0 : (r.rank % 10 < 4 ? r.rank % 10 : 0)]} · ${r.pts} pts</p></div><button type="button" id="tsx">Close</button></div>
+    <div class="tb"><div class="tnums"><div><b>${r.w}-${r.d}-${r.l}</b><span>Won-drawn-lost</span></div><div><b>${r.gf}</b><span>Goals for</span></div><div><b>${r.ga}</b><span>Goals against</span></div><div><b><span class="fm" style="display:inline-flex">${[...(r.form || "")].map(f => `<i class="${esc(f)}"></i>`).join("")}</span></b><span>Last 5</span></div></div>
+    ${ps.length ? `<p class="tsec">Team leaders</p><div class="tcards">${[["Goals", p => p.g, v => v], ["Assists", p => p.a, v => v], ["Overplay Rating", p => p.min >= 450 ? p.r : null, v => v.toFixed(1)], ["Minutes", p => p.min, v => v.toLocaleString("en")]].map(([t, f, fm]) => { const tp = topN(ps, f, 3); return tp.length ? card(t, tp, fm, false) : ""; }).join("")}</div>
+    <p class="tsec">Squad (${ps.length} players with 450+ minutes) · ${sum("g")} goals, ${sum("a")} assists</p>
+    <table class="sq"><thead><tr><th class="l" data-k="name">Player</th><th data-k="apps">Apps</th><th data-k="min">Mins</th><th data-k="g">G</th><th data-k="a">A</th><th data-k="r">Rating</th></tr></thead><tbody id="sqb"></tbody></table>` : `<p style="color:#8a82a3">No player stats for this club yet.</p>`}</div></div>`;
+  document.body.append(el); document.body.style.overflow = "hidden";
+  const close = () => { el.remove(); document.body.style.overflow = ""; };
+  el.querySelector("#tsx").onclick = close; el.onclick = e => { if (e.target === el) close(); };
+  addEventListener("keydown", function k(e) { if (e.key === "Escape") { close(); removeEventListener("keydown", k); } });
+  const draw = () => { const sb = el.querySelector("#sqb"); if (sb) sb.innerHTML = rowsHtml([...ps].sort((a, b) => sortK === "name" ? a.name.localeCompare(b.name) : (b[sortK] || 0) - (a[sortK] || 0))); };
+  el.querySelectorAll(".sq th").forEach(th => th.onclick = () => { sortK = th.dataset.k; draw(); });
+  draw(); el.querySelector("#tsx").focus();
+}
+document.addEventListener("click", e => { const tr = e.target.closest("tr[data-tid]"); if (tr) teamSheet(tr.dataset.tid); });
+document.addEventListener("keydown", e => { if (e.key === "Enter") { const tr = e.target.closest && e.target.closest("tr[data-tid]"); if (tr) teamSheet(tr.dataset.tid); } });
 fetch("data/tables.json").then(r => r.json()).then(d => {
   data = d;
   $("tabs").innerHTML = d.comps.map(c => `<button type="button" data-c="${esc(c.code)}" aria-pressed="false">${esc(c.name)}</button>`).join("");
@@ -166,6 +230,6 @@ fetch("data/tables.json").then(r => r.json()).then(d => {
 }).catch(() => { $("title").textContent = "Tables could not load. Try again later."; });
 }
 </script>
-<script src="acct.js?v=1797631073"></script>
+<script src="acct.js?v=1797631174"></script>
 </body>
 </html>

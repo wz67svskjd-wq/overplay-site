@@ -10,8 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797631073">
-<link rel="stylesheet" href="games.css?v=1797631073">
+<link rel="stylesheet" href="site.css?v=1797631174">
+<link rel="stylesheet" href="games.css?v=1797631174">
 <style>
 main{padding-top:14px}
 .wrap.sw{max-width:1760px;display:block}
@@ -44,7 +44,7 @@ main{padding-top:14px}
 .btn svg{width:16px;height:16px;flex:none}
 :where(.stu) :focus-visible{outline:2px solid var(--lav);outline-offset:2px}
 .pane{background:#100926;border:1px solid #251a4b;border-radius:16px}
-.lp,.rp{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin;scrollbar-color:#33235f transparent}
+.lp,.rp{position:sticky;top:12px;height:calc(100vh - 148px);min-height:520px;overflow:auto;scrollbar-width:thin;scrollbar-color:#33235f transparent}
 .lp{grid-area:lp}.rp{grid-area:rp}
 .shd{display:none}
 /* left tabs */
@@ -118,7 +118,7 @@ h3.k{font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercas
 .upg button.u:hover{border-color:#4a3888}
 .upg button.x{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:#0a0620d0;color:#fff;font:700 13px/1 Inter,sans-serif;cursor:pointer}
 /* stage */
-.stage{grid-area:stage;position:sticky;top:12px;height:calc(100vh - 24px);min-height:560px;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:#0a0620 radial-gradient(#ffffff0c 1px,transparent 1px) 0 0/18px 18px}
+.stage{grid-area:stage;position:sticky;top:12px;height:calc(100vh - 148px);min-height:520px;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:#0a0620 radial-gradient(#ffffff0c 1px,transparent 1px) 0 0/18px 18px}
 .view{overflow:auto;display:flex;min-height:0;padding:28px;overscroll-behavior:contain}
 .board{margin:auto;box-shadow:0 30px 70px #000b,0 0 0 1px #ffffff14;line-height:0;flex:none}
 .sbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 12px;border-top:1px solid #251a4b;font:600 12px Inter,sans-serif;color:#8d80b8;background:#0c0722}
@@ -196,12 +196,12 @@ kbd{font:700 11px Inter,sans-serif;background:#1c1240;border:1px solid #33235f;b
   .stage{position:relative;top:0;height:62vh;min-height:360px}
   .view{padding:12px}
   .keys{display:none}
-  .lp,.rp{position:fixed;left:0;right:0;bottom:58px;top:auto;max-height:58vh;z-index:40;border-radius:18px 18px 0 0;transform:translateY(110%);transition:transform .22s ease;box-shadow:0 -20px 50px #000a;visibility:hidden}
+  .lp,.rp{position:fixed;left:0;right:0;bottom:58px;top:auto;height:auto;min-height:0;max-height:58vh;z-index:40;border-radius:18px 18px 0 0;transform:translateY(110%);transition:transform .22s ease;box-shadow:0 -20px 50px #000a;visibility:hidden}
   .lp.open,.rp.open{transform:none;visibility:visible}
   .shd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 0;position:sticky;top:0;background:#100926;z-index:3}
   .shd b{font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
   .lp .tabs{display:none}
-  .mtabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;height:58px;background:#0c0722;border-top:1px solid #251a4b;z-index:41;padding:0 4px env(safe-area-inset-bottom)}
+  .mtabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;top:auto;bottom:0;height:58px;background:#0c0722;border-top:1px solid #251a4b;z-index:41;padding:0 4px env(safe-area-inset-bottom)}
   .mtabs button{border:0;background:transparent;color:#b9aed6;font:700 12px Inter,sans-serif;cursor:pointer;border-radius:10px;margin:6px 2px;position:relative}
   .mtabs button[aria-pressed=true]{background:#2c1c58;color:#fff}
   .mtabs button.has::after{content:"";position:absolute;top:7px;right:12px;width:7px;height:7px;border-radius:50%;background:var(--lav)}
@@ -234,8 +234,8 @@ kbd{font:700 11px Inter,sans-serif;background:#1c1240;border:1px solid #33235f;b
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797631073"></script>
-<script src="acct.js?v=1797631073"></script>
+<script src="games.js?v=1797631174"></script>
+<script src="acct.js?v=1797631174"></script>
 <script>
 
 const { esc, toast, load } = OP;
@@ -1634,7 +1634,7 @@ const HTML_TOP = () => `<div class="stu">
     <div class="sbar"><span id="dims"></span><div class="keys"><span><kbd>Shift</kbd> click: select several</span><span><kbd>Cmd</kbd> <kbd>D</kbd> duplicate</span><span><kbd>Del</kbd> delete</span></div>${seg("zoom", [["fit", "Fit"], ["0.5", "50%"], ["1", "100%"]], ZM)}</div></section>
   <aside class="rp pane" id="rp" aria-label="Properties"><div class="shd"><b>Edit</b><button class="btn sm" type="button" data-close>Done</button></div><div id="props"></div>
     <details class="sec" open id="lyrSec"><summary>Layers</summary><ol class="lyr" id="layers"></ol></details></aside>
-  <nav class="mtabs" aria-label="Studio panels">${[["tpl", "Templates"], ["el", "Elements"], ["data", "Data"], ["up", "Uploads"], ["rp", "Edit"]].map(([k, l]) => `<button type="button" data-m="${k}" aria-pressed="false">${l}</button>`).join("")}</nav>
+  <div class="mtabs" role="navigation" aria-label="Studio panels">${[["tpl", "Templates"], ["el", "Elements"], ["data", "Data"], ["up", "Uploads"], ["rp", "Edit"]].map(([k, l]) => `<button type="button" data-m="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
 </div>`;
 function ui() {
   app.innerHTML = HTML_TOP();

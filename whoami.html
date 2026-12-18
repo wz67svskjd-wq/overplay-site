@@ -10,8 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797631073">
-<link rel="stylesheet" href="games.css?v=1797631073">
+<link rel="stylesheet" href="site.css?v=1797631174">
+<link rel="stylesheet" href="games.css?v=1797631174">
 <style>
 .modes{display:flex;gap:8px}
 .modes button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #3a2766;background:transparent;color:#b9aed6;font:700 13px Inter,sans-serif;cursor:pointer}
@@ -50,9 +50,11 @@
 .row>div{min-height:clamp(44px,calc((var(--fit,600px) - 24px) / 6 - 6px),66px)}
 @media(max-width:760px){
   .hright{justify-content:flex-start}
-  .mystery{flex-wrap:wrap;padding:10px 12px;gap:10px}.mystery .q{display:none}.mystery .mt{flex:1}.mystery b{font-size:20px}
-  .mystery .find{order:3;flex-basis:100%}.mystery .find input{padding:12px 14px}
-  .row>div{min-height:42px;font-size:12px;padding:3px;border-radius:9px}.row>div:first-child{padding:3px 8px;flex-direction:row;gap:8px;align-items:center}
+  .hright{gap:6px 8px}.hright .diff{display:contents}.hright .pills{order:1}.hright .modes{order:2}.hright .hint{order:3;flex-basis:100%}
+  .modes{gap:4px}.modes button{min-height:36px;padding:0 10px;font-size:12px}
+  .mystery{padding:8px 10px;gap:10px}.mystery .q,.mystery .mt{display:none}.mystery .left span{font-size:11px}.mystery .left b{font-size:26px}
+  .mystery .find input{padding:11px 12px;font-size:16px}
+  .row>div{min-height:40px;font-size:12px;padding:3px;border-radius:9px}.row{gap:4px}.board{gap:5px}.row>div:first-child{padding:1px 8px;flex-direction:row;gap:8px;align-items:center;background:none;border:0}.row>div:first-child b{font-size:12px}
   .row>div:first-child small{font-size:11px}.row>div small{font-size:9px}
 }
 </style>
@@ -93,8 +95,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797631073"></script>
-<script src="acct.js?v=1797631073"></script>
+<script src="games.js?v=1797631174"></script>
+<script src="acct.js?v=1797631174"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;
