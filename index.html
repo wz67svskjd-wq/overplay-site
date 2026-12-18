@@ -136,9 +136,8 @@
   <div class="wrap">
     <div class="chead">
       <h2>Work with us</h2>
-      <p>Brands, clubs, creators or press: send us an email.</p>
+      <p>For partnerships, press or a correction, write to us below.</p>
     </div>
-    <div class="fmt" id="offer"></div>
     <form class="mail" id="mf" novalidate>
       <div class="mtop">
         <h3>Email us</h3>
@@ -167,7 +166,6 @@
       </div>
     </form>
     <div class="reach">
-      <p class="say" id="reach">Or send us a DM on Instagram or TikTok.</p>
       <p class="small">Paid posts are always marked as paid. Partners can't change our stats, ratings or refereeing posts.</p>
     </div>
   </div>
@@ -187,13 +185,6 @@ const CONTACT = { instagram: "", tiktok: "", email: "overplayteam@overplay.info"
 const $ = id => document.getElementById(id);
 const team = [["Janpol","janpol"],["Anay","anay"],["Maxim","maxim"],["Arthur","arthur"],["Jaden","jaden"]];
 $("team").innerHTML = team.map(m => `<figure><div class="ph"><img src="team/${m[1]}.jpg" alt="${m[0]}" loading="lazy"></div><figcaption>${m[0]}<span>Co-founder</span></figcaption></figure>`).join("");
-const offer = [
-  ["Sponsored series", "Your brand on a weekly post, like the table or the team of the week."],
-  ["Data posts", "A post made with your data or about your product."],
-  ["Creators", "Joint posts and match reactions."],
-  ["Clubs and leagues", "Records, milestones and season reviews."]
-];
-$("offer").innerHTML = offer.map(o => `<div><h3>${o[0]}</h3><p>${o[1]}</p></div>`).join("");
 const topics = [["Partnership","Partnership"],["Club or league","Club or league"],["Press","Press"],["Correction or image rights","Correction or image rights"],["Something else","Other"]];
 $("topics").innerHTML = topics.map((t, i) => `<label><input type="radio" name="topic" id="t${i}" value="${t[1]}"${i ? "" : " checked"}><span>${t[0]}</span></label>`).join("");
 const em = CONTACT.email;
@@ -212,7 +203,7 @@ $("mf").addEventListener("submit", e => {
 });
 $("cpy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("body").textContent); $("cpy").textContent = "Copied" } catch { $("cpy").textContent = "Select the text to copy it" } });
 const ch = [CONTACT.instagram && `Instagram <b>${CONTACT.instagram}</b>`, CONTACT.tiktok && `TikTok <b>${CONTACT.tiktok}</b>`].filter(Boolean);
-if (ch.length) $("reach").innerHTML = "Or send us a DM on " + ch.join(", or ");
+if (ch.length && $("reach")) $("reach").innerHTML = "Or send us a DM on " + ch.join(", or ");
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
