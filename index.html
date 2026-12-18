@@ -115,19 +115,19 @@
   <div class="wrap">
     <div class="head">
       <h2>What we do</h2>
-      <p class="lead muted">Independent football coverage built on match data. Every number has a source. We support no club.</p>
+      <p class="lead muted">We post about world football in English: results, tables, player ratings and refereeing. We don't support any club.</p>
     </div>
     <div class="pillars">
-      <a class="pillar" href="tables.html"><span class="n">11</span><h3>Match coverage</h3><p>Results, tables and the stories behind them, across the big five leagues, Portugal, the Netherlands and all three European cups.</p><span class="go">League tables →</span></a>
-      <a class="pillar alt" href="rating.html"><span class="n">6.0</span><h3>Overplay Rating</h3><p>Our own, strict player rating. A typical game is a 6.0; only about 3 in 100 performances reach an 8.</p><span class="go">Player ratings →</span></a>
-      <a class="pillar" href="engine.html"><span class="n">17</span><h3>Overplay Engine</h3><p>Our refereeing tool. We use it to go through big decisions against the 17 Laws of the Game. What we post is our view, not an official ruling.</p><span class="go">How we use it →</span></a>
+      <a class="pillar" href="tables.html"><span class="n">11</span><h3>Results and tables</h3><p>The top five leagues, Portugal, the Netherlands, LaLiga 2 and the three European cups.</p><span class="go">League tables →</span></a>
+      <a class="pillar alt" href="rating.html"><span class="n">6.0</span><h3>Overplay Rating</h3><p>We rate every player from 0 to 10 after each match. An average game is a 6. About 3 in 100 get an 8.</p><span class="go">Player ratings →</span></a>
+      <a class="pillar" href="engine.html"><span class="n">17</span><h3>Refereeing</h3><p>When there's a big call, we go through it with the Laws of the Game and give our view.</p><span class="go">Overplay Engine →</span></a>
     </div>
   </div>
 </section>
 
 <section class="team-band band" id="team-section">
   <div class="wrap">
-    <div class="head"><h2>The team</h2><p class="muted">Five co-founders.</p></div>
+    <div class="head"><h2>The team</h2><p class="muted">Five of us, based in the Netherlands.</p></div>
     <div class="team" id="team"></div>
   </div>
 </section>
@@ -136,7 +136,7 @@
   <div class="wrap">
     <div class="chead">
       <h2>Work with us</h2>
-      <p>Brands, clubs, leagues, creators and data partners: if it helps fans understand the game, we want to hear it.</p>
+      <p>Brands, clubs, creators or press: send us an email.</p>
     </div>
     <div class="fmt" id="offer"></div>
     <form class="mail" id="mf" novalidate>
@@ -168,7 +168,7 @@
     </form>
     <div class="reach">
       <p class="say" id="reach">Or send us a DM on Instagram or TikTok.</p>
-      <p class="small">Paid posts are always labelled. No partner ever changes a score, a stat, a rating or a refereeing call.</p>
+      <p class="small">Paid posts are always marked as paid. Partners can't change our stats, ratings or refereeing posts.</p>
     </div>
   </div>
 </section>
@@ -188,10 +188,10 @@ const $ = id => document.getElementById(id);
 const team = [["Janpol","janpol"],["Anay","anay"],["Maxim","maxim"],["Arthur","arthur"],["Jaden","jaden"]];
 $("team").innerHTML = team.map(m => `<figure><div class="ph"><img src="team/${m[1]}.jpg" alt="${m[0]}" loading="lazy"></div><figcaption>${m[0]}<span>Co-founder</span></figcaption></figure>`).join("");
 const offer = [
-  ["Presented-by series", "Your brand on a recurring post fans come back to, like the matchday table or the team of the week."],
-  ["Co-created data posts", "A story built from your data or product, checked and designed in our style."],
-  ["Creator collaborations", "Joint posts and match reactions with creators who share our audience."],
-  ["Club and league stories", "Records, milestones and season reviews told with real numbers."]
+  ["Sponsored series", "Your brand on a weekly post, like the table or the team of the week."],
+  ["Data posts", "A post made with your data or about your product."],
+  ["Creators", "Joint posts and match reactions."],
+  ["Clubs and leagues", "Records, milestones and season reviews."]
 ];
 $("offer").innerHTML = offer.map(o => `<div><h3>${o[0]}</h3><p>${o[1]}</p></div>`).join("");
 const topics = [["Partnership","Partnership"],["Club or league","Club or league"],["Press","Press"],["Correction or image rights","Correction or image rights"],["Something else","Other"]];
