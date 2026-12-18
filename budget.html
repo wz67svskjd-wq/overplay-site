@@ -33,7 +33,7 @@
 .deal .skip{background:transparent;color:var(--pd);box-shadow:inset 0 0 0 3px var(--pd)}
 .deal .buy:disabled{opacity:.35;cursor:default}
 .deal .why{font-size:13px;font-weight:700;color:#7a1f2c;min-height:18px}
-.pitch{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:3/3.6;background:repeating-linear-gradient(0deg,#1b1040 0 10%,#1f1349 10% 20%);border:2px solid #3a2766}
+.pitch{position:relative;max-width:520px;width:100%;margin:0 auto;border-radius:20px;overflow:hidden;aspect-ratio:3/3.6;background:repeating-linear-gradient(0deg,#1b1040 0 10%,#1f1349 10% 20%);border:2px solid #3a2766}
 .pitch::before{content:"";position:absolute;inset:5%;border:2px solid #c3b2ff33;border-radius:6px}
 .pitch::after{content:"";position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid #c3b2ff33;border-radius:50%}
 .spot{position:absolute;transform:translate(-50%,-50%);width:20%;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;z-index:1}
@@ -57,6 +57,14 @@
 .feed li.me{background:#2fbf7133}.feed li.op{background:#ff5c6c26}
 .verdict{text-align:center;margin-top:16px}
 .verdict h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:52px;text-transform:uppercase;margin:0;line-height:1}
+.pick2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+@media(max-width:640px){.pick2{grid-template-columns:1fr}}
+.pick2 button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:26px;border-radius:20px;border:0;cursor:pointer;background:var(--lav);color:var(--pd);transition:transform .12s}
+.pick2 button:nth-child(2){background:#120a2b;color:var(--w);box-shadow:inset 0 0 0 2px #3a2766}
+.pick2 button:hover{transform:translateY(-3px)}
+.pick2 .b{font-family:Anton,Impact,sans-serif;font-size:72px;line-height:.9}
+.pick2 b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase}
+.pick2 small{font-weight:700;opacity:.75}
 .modes2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .modes2 span{font:700 12px Inter,sans-serif;color:#9d90c6;border:1.5px dashed #3a2766;border-radius:999px;padding:8px 12px}
 .modes2 span.on{color:var(--pd);background:var(--lav);border:1.5px solid var(--lav)}
@@ -78,7 +86,7 @@
 </nav>
 <main>
   <div class="wrap">
-    <div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Budget <em>XI</em></h1><p class="gsub">You have €20. Players appear one at a time with a price. Buy or skip, fill a 4-3-3, then your team plays. Prices come from the Overplay Rating.</p>
+    <div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Budget <em>XI</em></h1><p class="gsub">€20 for a 5-a-side team or €100 for a full XI. Players appear one at a time with a price. Buy or skip, then your team plays. Prices come from the Overplay Rating.</p>
       <div class="modes2"><span class="on">vs Bot</span><span>vs Friend · soon</span><span>Quick match · soon</span></div></div>
       <div class="stat"><div><b id="wins">0</b><span>Wins vs bot</span></div></div></div>
     <div id="app"></div>
@@ -95,16 +103,19 @@
 <script>
 
 const { esc, crest, flag, store, load, toast, shuffle } = OP;
-const SHAPE = [["G", 50, 90], ["D", 14, 70], ["D", 38, 74], ["D", 62, 74], ["D", 86, 70], ["M", 26, 50], ["M", 50, 54], ["M", 74, 50], ["F", 18, 26], ["F", 50, 20], ["F", 82, 26]];
-const BUDGET = 20, CARDS = 26;
-let pool = [], price = {}, deck = [], k = 0, team, money, wins = store.get("bxi.wins", 0);
+const MODES = {
+  five: { name: "5-a-side", budget: 20, cards: 14, base: .5, top: 14.5, shape: [["G", 50, 88], ["D", 28, 66], ["D", 72, 66], ["M", 50, 46], ["F", 50, 22]] },
+  xi: { name: "Full XI · 4-3-3", budget: 100, cards: 26, base: 1, top: 35, shape: [["G", 50, 90], ["D", 14, 70], ["D", 38, 74], ["D", 62, 74], ["D", 86, 70], ["M", 26, 50], ["M", 50, 54], ["M", 74, 50], ["F", 18, 26], ["F", 50, 20], ["F", 82, 26]] }
+};
+let MODE = MODES.five, SHAPE = MODE.shape, BUDGET = MODE.budget, CARDS = MODE.cards;
+let pool = [], qv = {}, price = {}, deck = [], k = 0, team, money, wins = store.get("bxi.wins", 0);
 const $ = id => document.getElementById(id), app = $("app");
 $("wins").textContent = wins;
 load().then(ps => {
   pool = ps.filter(p => ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1"].includes(p.lg) && p.min >= 600 && p.r);
   const sorted = pool.slice().sort((a, b) => a.r - b.r);
-  sorted.forEach((p, i) => { const q = i / (sorted.length - 1); price[p.id] = Math.max(.5, Math.round((0.5 + 5.5 * q ** 3) * 2) / 2); });
-  start();
+  sorted.forEach((p, i) => { qv[p.id] = i / (sorted.length - 1); });
+  menu();
 });
 const eur = v => "€" + (v % 1 ? v.toFixed(1) : v);
 const open = pos => team.filter(s => s.pos === pos && !s.p).length;
@@ -114,6 +125,14 @@ function dealCard() {
   const tier = Math.random();
   const cand = pool.filter(p => p.pos === want && !team.some(s => s.p && s.p.id === p.id) && !deck.includes(p) && (tier < .35 ? price[p.id] >= 3 : tier < .7 ? price[p.id] >= 1 && price[p.id] < 3 : price[p.id] < 1.5));
   return cand[Math.floor(Math.random() * cand.length)] || pool[Math.floor(Math.random() * pool.length)];
+}
+function setMode(m) {
+  MODE = MODES[m]; SHAPE = MODE.shape; BUDGET = MODE.budget; CARDS = MODE.cards;
+  for (const id in qv) price[id] = Math.max(MODE.base, Math.round((MODE.base + MODE.top * qv[id] ** 3) * 2) / 2);
+}
+function menu() {
+  app.innerHTML = `<div class="pick2">${Object.entries(MODES).map(([k, m]) => `<button data-m="${k}"><span class="b">€${m.budget}</span><b>${m.name}</b><small>${m.shape.length} players · ${m.cards} cards · prices €${m.base}–${m.base + m.top}</small></button>`).join("")}</div>`;
+  app.querySelector(".pick2").onclick = e => { const b = e.target.closest("button"); if (!b) return; setMode(b.dataset.m); start(); };
 }
 function start() {
   team = SHAPE.map(([pos, x, y]) => ({ pos, x, y, p: null })); money = BUDGET; k = 0; deck = [];
@@ -130,7 +149,7 @@ function pitchHtml(t) {
 function draw(p) {
   const pr = price[p.id], canPos = open(p.pos) > 0, canPay = pr <= money;
   const filled = team.filter(s => s.p).length;
-  app.innerHTML = `<div class="hud2 panel" style="padding:14px 18px"><div class="stat"><div><b>${eur(money)}</b><span>Budget left</span></div><div><b>${filled}/11</b><span>Signed</span></div><div><b>${CARDS - k}</b><span>Cards left</span></div></div></div>
+  app.innerHTML = `<div class="hud2 panel" style="padding:14px 18px"><div class="stat"><div><b>${eur(money)}</b><span>Budget left</span></div><div><b>${filled}/${SHAPE.length}</b><span>Signed</span></div><div><b>${CARDS - k}</b><span>Cards left</span></div></div></div>
   <div class="bx"><div class="deal pop"><span class="k">Card ${k} of ${CARDS} · ${OP.POS[p.pos]}</span>${crest(p.teamId).replace('class="crest"', 'class="big"')}<h2>${esc(p.full)}</h2>
     <div class="m">${flag(p.flag)}${esc(p.team)}</div>
     <div class="nums"><div><b>${p.r.toFixed(1)}</b><span>Rating</span></div><div><b>${p.pos === "G" ? p.apps : p.g}</b><span>${p.pos === "G" ? "Apps" : "Goals"}</span></div><div><b>${p.a}</b><span>Assists</span></div></div>
@@ -150,8 +169,8 @@ function botTeam() {
   let m = BUDGET; const t = SHAPE.map(([pos, x, y]) => ({ pos, x, y, p: null }));
   const order = shuffle(t.map((_, i) => i));
   order.forEach((i, n) => {
-    const left = 11 - n - 1, cap = Math.max(.5, m - left * .5);
-    const target = Math.min(cap, (m / (11 - n)) * (0.6 + Math.random() * 1.2));
+    const N = t.length, left = N - n - 1, cap = Math.max(MODE.base, m - left * MODE.base);
+    const target = Math.min(cap, (m / (N - n)) * (0.6 + Math.random() * 1.2));
     const c = pool.filter(p => p.pos === t[i].pos && price[p.id] <= cap && !t.some(s => s.p && s.p.id === p.id) && !team.some(s => s.p.id === p.id));
     c.sort((a, b) => Math.abs(price[a.id] - target) - Math.abs(price[b.id] - target));
     const p = c[Math.floor(Math.random() * Math.min(6, c.length))];
@@ -173,14 +192,14 @@ function play(me, bot) {
     if (Math.random() < lb / 90) events.push({ m, me: false, who: scorer(bot) });
   }
   const sum = t => Math.round(t.reduce((a, s) => a + (s.p.youth ? 0 : price[s.p.id]), 0) * 10) / 10;
-  app.innerHTML = `<div class="bx"><div>${pitchHtml(me)}<p style="text-align:center;color:#b9aed6;margin:8px 0 0">Your XI · spent ${eur(sum(me))} · average ${(me.reduce((a, s) => a + s.p.r, 0) / 11).toFixed(2)}</p></div>
-    <div>${pitchHtml(bot)}<p style="text-align:center;color:#b9aed6;margin:8px 0 0">Bot XI · spent ${eur(sum(bot))} · average ${(bot.reduce((a, s) => a + s.p.r, 0) / 11).toFixed(2)}</p></div></div>
-    <div class="panel match"><div class="sb"><div class="t">Your XI<small>4-3-3</small></div><div class="score" id="sc">0 – 0</div><div class="t">Bot XI<small>4-3-3</small></div></div><div class="clock" id="clk">KICK-OFF</div><ul class="feed" id="feed"></ul><div id="end"></div></div>`;
+  app.innerHTML = `<div class="bx"><div>${pitchHtml(me)}<p style="text-align:center;color:#b9aed6;margin:8px 0 0">Your team · spent ${eur(sum(me))} · average ${(me.reduce((a, s) => a + s.p.r, 0) / me.length).toFixed(2)}</p></div>
+    <div>${pitchHtml(bot)}<p style="text-align:center;color:#b9aed6;margin:8px 0 0">Bot · spent ${eur(sum(bot))} · average ${(bot.reduce((a, s) => a + s.p.r, 0) / bot.length).toFixed(2)}</p></div></div>
+    <div class="panel match"><div class="sb"><div class="t">Your team<small>${MODE.name}</small></div><div class="score" id="sc">0 – 0</div><div class="t">Bot<small>${MODE.name}</small></div></div><div class="clock" id="clk">KICK-OFF</div><ul class="feed" id="feed"></ul><div id="end"></div></div>`;
   window.scrollTo({ top: document.querySelector(".match").offsetTop - 80, behavior: "smooth" });
   let a = 0, b = 0, m = 0;
   const tick = setInterval(() => {
     m += 1; $("clk").textContent = m >= 90 ? "FULL TIME" : m + "'";
-    events.filter(e => e.m === m).forEach(e => { e.me ? a++ : b++; $("sc").textContent = `${a} – ${b}`; $("feed").insertAdjacentHTML("afterbegin", `<li class="${e.me ? "me" : "op"}"><span class="mn">${e.m}'</span><span>⚽ ${esc(e.who)} · ${e.me ? "Your XI" : "Bot XI"}</span></li>`); });
+    events.filter(e => e.m === m).forEach(e => { e.me ? a++ : b++; $("sc").textContent = `${a} – ${b}`; $("feed").insertAdjacentHTML("afterbegin", `<li class="${e.me ? "me" : "op"}"><span class="mn">${e.m}'</span><span>⚽ ${esc(e.who)} · ${e.me ? "You" : "Bot"}</span></li>`); });
     if (m >= 90) { clearInterval(tick); end(a, b); }
   }, 70);
 }
@@ -193,9 +212,9 @@ function scorer(t) {
 function end(a, b) {
   const res = a > b ? "You win" : a < b ? "You lose" : "Draw";
   if (a > b) { wins++; store.set("bxi.wins", wins); $("wins").textContent = wins; }
-  const txt = `Overplay · Budget XI\nMy €20 XI ${a}–${b} the bot (${res.toLowerCase()})\n${team.map(s => s.p.full.split(" ").slice(-1)[0]).join(", ")}\noverplay.info/budget.html`;
+  const txt = `Overplay · Budget XI (${MODE.name}, €${MODE.budget})\nMy team ${a}–${b} the bot (${res.toLowerCase()})\n${team.map(s => s.p.full.split(" ").slice(-1)[0]).join(", ")}\noverplay.info/budget.html`;
   $("end").innerHTML = `<div class="verdict pop"><h3>${res}</h3><p style="color:#b9aed6">${a > b ? "Smart spending." : a < b ? "The bot spent better this time." : "Honours even."}</p><button class="gbtn" id="again">New draft</button> <button class="gbtn ghost" id="cp">Copy result</button></div>`;
-  $("again").onclick = () => { start(); window.scrollTo({ top: 0 }); };
+  $("again").onclick = () => { menu(); window.scrollTo({ top: 0 }); };
   $("cp").onclick = () => navigator.clipboard?.writeText(txt).then(() => toast("Copied"), () => toast("Couldn't copy"));
 }
 
