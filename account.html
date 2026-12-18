@@ -10,8 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797625549">
-<link rel="stylesheet" href="games.css?v=1797625549">
+<link rel="stylesheet" href="site.css?v=1797627678">
+<link rel="stylesheet" href="games.css?v=1797627678">
 <style>
 .ts{margin:6px 0 10px;min-height:0}
 .linkerr{background:#fff6dd;color:#4a3600;border-radius:14px;padding:18px 20px;margin:0 0 18px}.linkerr p{margin:6px 0}.linkerr .lr{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.linkerr input{flex:1;min-width:200px;padding:11px 12px;border:1px solid #e2cf8f;border-radius:10px;font:inherit}.linkerr button{background:#1d0f38;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}
@@ -41,23 +41,209 @@
 .msg2{min-height:22px;font-weight:700;font-size:14px;margin:8px 0}
 .msg2.err{color:#ff8f9a}.msg2.ok{color:#5fd69a}
 .acform .gbtn{width:100%;margin-top:6px}
-.prof{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;margin-top:10px}
-@media(max-width:900px){.prof{grid-template-columns:1fr}}
-.pcol{padding:24px;display:grid;gap:12px;align-content:start}
-.ava{width:96px;height:96px;border-radius:50%;background:var(--lav);color:var(--pd);display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:46px}
-.pcol h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:36px;margin:0;line-height:1}
-.badge{display:inline-block;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#2a1a5a;color:#cfc4ec}
-.badge.cr{background:#e8b931;color:#241500}
-.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.rec{background:#120a2b;border:1px solid #2c1d57;border-radius:16px;padding:16px}
-.rec b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase}
-.rec dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0 0;font-size:14px}
-.rec dt{color:#9d90c6}.rec dd{margin:0;font-weight:800;text-align:right}
-.creator{margin-top:16px;padding:24px;border-radius:18px;background:linear-gradient(135deg,#e8b93122,#5b3fa033);border:1px solid #e8b93155;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
-@media(max-width:700px){.creator{grid-template-columns:1fr}}
-.creator h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;margin:0}
-.creator .price{font-family:Anton,Impact,sans-serif;font-size:52px;line-height:1;color:#e8b931}
-.creator ul{margin:8px 0 0;padding-left:18px;color:#d8cff3}
+/* sign-up account type */
+.atype{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px;border:0;padding:0}
+.atype legend{font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9d90c6;margin-bottom:8px;padding:0}
+@media(max-width:440px){.atype{grid-template-columns:1fr}}
+.atype label{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 16px 15px;border-radius:14px;background:#120a2b;box-shadow:inset 0 0 0 1.5px #2c1d57;cursor:pointer;transition:box-shadow .15s,background .15s}
+.atype label:hover{box-shadow:inset 0 0 0 1.5px #4a3590}
+.atype input{position:absolute;opacity:0;pointer-events:none}
+.atype label:has(input:checked){background:#1a1042;box-shadow:inset 0 0 0 2px var(--lav),0 0 0 4px #c3b2ff1f}
+.atype label:has(input:focus-visible){outline:2px solid var(--lav);outline-offset:3px}
+.atype .dot{position:absolute;top:16px;right:16px;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #4a3590;transition:box-shadow .15s}
+.atype label:has(input:checked) .dot{box-shadow:inset 0 0 0 5px var(--lav)}
+.atype b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.atype .pr{font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--lav)}
+.atype .pr.gold{color:#e8b931}
+.atype p{margin:0;color:#b9aed6;font-size:13px;line-height:1.45}
+.atype small{color:#8f82bb;font-size:12px;line-height:1.4}
+/* profile */
+.pv{--card:#0e0824;--line:#2a1c52;--mut:#9d90c6;margin-top:10px}
+.pv .card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.eyb{font:800 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ph{position:relative;overflow:hidden}
+.ph-ban{position:relative;height:clamp(120px,16vw,190px);overflow:hidden;border-bottom:1px solid #c3b2ff1a;transition:background .2s}
+.bn-purple{background:linear-gradient(160deg,#2F1857,#1D0F38);color:#C3B2FF}
+.bn-night{background:linear-gradient(160deg,#150c30,#07051a);color:#8f7fd0}
+.bn-pitch{background:linear-gradient(160deg,#1b5638,#0b281a);color:#e6fff0}
+.bn-gold{background:linear-gradient(160deg,#5a4212,#2a1a3c 62%,#1D0F38);color:#e8b931}
+.bn-lavender{background:linear-gradient(160deg,#C3B2FF,#9883ea);color:#2F1857}
+.bn-rings{background:radial-gradient(120% 140% at 85% 0%,#3b2178,#1D0F38 62%);color:#C3B2FF}
+.ph-ban .rg{display:none}.ph-ban.bn-rings .rg{display:inline}.ph-ban.bn-rings .pl{display:none}
+.ph-ban.bn-lavender .pl,.ph-ban.bn-pitch .pl{stroke-opacity:.3}
+.ph-ban svg{position:absolute;inset:0;width:100%;height:100%}
+.ph-ban .tag{position:absolute;right:clamp(16px,3vw,32px);top:18px;font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:currentColor;opacity:.75}
+.ph-body{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 28px;align-items:start;padding:0 clamp(18px,3vw,36px) 28px}
+.ph-ava{width:clamp(108px,12vw,148px);aspect-ratio:1;border-radius:50%;margin-top:calc(-1 * clamp(54px,6vw,74px));background:radial-gradient(90% 90% at 30% 20%,#3b2178,#1D0F38);box-shadow:0 0 0 5px var(--card),0 0 0 8px #C3B2FF,0 18px 40px #0008;display:grid;place-items:center;align-self:start;font-family:Anton,Impact,sans-serif;font-size:clamp(54px,6.4vw,78px);line-height:1;color:#C3B2FF;position:relative}
+.ph-ava img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.chk2{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font:800 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:#e8b931;color:#241500;white-space:nowrap;box-shadow:0 0 0 3px var(--card)}
+.ph-id{min-width:0;padding-top:22px}
+.ph-name{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,4.6vw,58px);line-height:.95;margin:0;letter-spacing:.005em;overflow-wrap:anywhere}
+.ph-name span{color:#7d6db3}
+.bdgs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.bdg{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#ffffff0d;color:#d9d0f5;box-shadow:inset 0 0 0 1px #ffffff1f;white-space:nowrap}
+.bdg svg{width:13px;height:13px}
+.bdg.gold{background:#e8b9311a;color:#f1cd5e;box-shadow:inset 0 0 0 1px #e8b93170}
+.bdg.lav{background:#c3b2ff17;color:#C3B2FF;box-shadow:inset 0 0 0 1px #c3b2ff5c}
+.ph-meta{color:var(--mut);font-size:14px;margin:10px 0 0}
+.ph-bio{color:#ddd5f5;font-size:15px;line-height:1.5;max-width:60ch;margin:8px 0 0}
+.ph-bio.none{color:#7d6db3}
+.lnk{background:none;border:0;padding:0;font:700 14px Inter,sans-serif;color:var(--lav);cursor:pointer;text-decoration:none}
+.lnk:hover{text-decoration:underline}
+.bioed{display:grid;gap:8px;margin-top:10px;max-width:60ch}
+.bioed textarea{width:100%;min-height:76px;resize:vertical;font:500 15px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #2c1d57;background:#07051a;color:var(--w);outline:none}
+.bioed textarea:focus{border-color:var(--lav)}
+.bioed .r{display:flex;gap:8px;align-items:center}
+.bioed .r small{margin-left:auto;color:#7d6db3;font-size:12px}
+.ph-act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:26px;max-width:460px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:0;font:800 14px Inter,sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,box-shadow .15s,transform .08s}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.pri{background:var(--lav);color:var(--pd)}.btn.pri:hover{background:#d6c9ff}
+.btn.sec{background:#ffffff08;color:var(--w);box-shadow:inset 0 0 0 1.5px #3d2b78}.btn.sec:hover{box-shadow:inset 0 0 0 1.5px var(--lav)}
+.btn.gold{background:#e8b931;color:#241500}.btn.gold:hover{background:#f3cb52}
+.btn.sm{min-height:36px;padding:0 14px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:default}
+@media(max-width:820px){.ph-body{grid-template-columns:1fr;align-items:start}.ph-id{padding-top:0}.ph-act{justify-content:flex-start;padding-top:0;max-width:none}}
+@media(max-width:520px){.ph-act .btn{flex:1 1 auto}}
+/* summary */
+.sstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px;overflow:hidden}
+.sstrip>div{padding:22px clamp(16px,2.4vw,28px);border-left:1px solid var(--line);min-width:0}
+.sstrip>div:first-child{border-left:0}
+.sstrip b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,4.6vw,60px);line-height:1;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.sstrip b small{font-size:.5em;color:#7d6db3;margin-left:2px}
+.sstrip p{margin:0;color:#7d6db3;font-size:13px}
+@media(max-width:760px){.sstrip{grid-template-columns:1fr 1fr}.sstrip>div:nth-child(3){border-left:0}.sstrip>div:nth-child(n+3){border-top:1px solid var(--line)}}
+/* sections */
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:38px 0 14px}
+.sh h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,3vw,34px);line-height:1;margin:0}
+.sh a{color:var(--lav);font:700 14px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.sh a:hover{text-decoration:underline}
+/* record cards */
+.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:960px){.recs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.recs{grid-template-columns:1fr}}
+.rc{position:relative;display:flex;flex-direction:column;min-height:214px;padding:20px;overflow:hidden;isolation:isolate}
+.rc::before{content:"";position:absolute;left:20px;right:20px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--ac)}
+.rc .bgic{position:absolute;right:-22px;bottom:-26px;width:150px;height:150px;color:var(--ac);opacity:.07;z-index:-1}
+.rc-top{display:flex;align-items:center;gap:12px}
+.rc-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 30%,transparent)}
+.rc-ic svg{width:26px;height:26px}
+.rc-t{min-width:0}
+.rc-t b{display:block;font:800 16px Inter,sans-serif;line-height:1.2}
+.rc-t span{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.rc-go{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--mut);box-shadow:inset 0 0 0 1.5px #3d2b78;transition:color .15s,box-shadow .15s}
+.rc-go:hover{color:var(--pd);background:var(--lav);box-shadow:none}
+.rc-go svg{width:15px;height:15px}
+.rc-key{margin-top:auto;padding-top:22px}
+.rc-key b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:58px;line-height:.95;font-variant-numeric:tabular-nums}
+.rc-key b small{font-size:.42em;color:#7d6db3;margin-left:3px}
+.rc-key span{display:block;font:800 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+.rc-sec{display:flex;gap:22px;margin:16px 0 0;padding:14px 0 0;border-top:1px solid #ffffff10}
+.rc-sec div{min-width:0}
+.rc-sec dt{color:#7d6db3;font-size:12px}
+.rc-sec dd{margin:2px 0 0;font:800 16px Inter,sans-serif;font-variant-numeric:tabular-nums}
+.rc.empty .rc-key b{font:700 18px Inter,sans-serif;color:#cfc4ec;line-height:1.3}
+.rc.empty .rc-key p{margin:4px 0 14px;color:#7d6db3;font-size:13px}
+/* lower */
+.lower{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:900px){.lower{grid-template-columns:1fr}}
+.pad{padding:clamp(20px,2.6vw,30px)}
+.ct{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ct h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,3vw,32px);line-height:1;margin:6px 0 0}
+.qls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+@media(max-width:480px){.qls{grid-template-columns:1fr}}
+.ql{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;background:#ffffff06;box-shadow:inset 0 0 0 1px var(--line);color:var(--w);text-decoration:none;transition:box-shadow .15s,background .15s}
+.ql:hover{box-shadow:inset 0 0 0 1.5px var(--lav);background:#c3b2ff0d}
+.ql i{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#c3b2ff1a;color:var(--lav)}
+.ql i svg{width:20px;height:20px}
+.ql b{display:block;font:800 15px Inter,sans-serif;color:var(--w)}
+.ql span{display:block;color:var(--mut);font-size:13px;margin-top:1px}
+.perk{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+@media(max-width:560px){.perk{grid-template-columns:1fr}}
+.perk li{display:flex;gap:10px;align-items:flex-start;color:#d8cff3;font-size:14px;line-height:1.45}
+.perk li svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--lav)}
+.perk li b{color:var(--w)}
+.fstrip{display:flex;gap:14px;align-items:center;margin-top:20px;padding:14px 16px;border-radius:14px;background:#e8b93112;box-shadow:inset 0 0 0 1px #e8b93147}
+.fstrip svg{flex:none;width:30px;height:30px;color:#e8b931}
+.fstrip b{display:block;font:800 14px Inter,sans-serif;color:#f1cd5e}
+.fstrip span{display:block;color:#cdbf98;font-size:13px;margin-top:1px}
+.fnote{margin:14px 0 0;color:var(--mut);font-size:13px;line-height:1.5}
+/* upgrade */
+.up{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,#2a1757 0%,var(--card) 55%);border-color:#e8b93150}
+.up::after{content:"";position:absolute;right:-110px;top:-110px;width:300px;aspect-ratio:1;border-radius:50%;border:2px solid #e8b93124;pointer-events:none}
+.up-g{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:center;position:relative;z-index:1}
+.up.big .up-g{grid-template-columns:minmax(0,1fr) 320px}
+.up:not(.big) .up-g{grid-template-columns:minmax(0,1fr) 250px}
+.up:not(.big) .perk{grid-template-columns:1fr}
+@media(max-width:820px){.up-g,.up.big .up-g,.up:not(.big) .up-g{grid-template-columns:1fr}}
+.up h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.6vw,44px);line-height:.95;margin:8px 0 0}
+.up .lead{color:#d8cff3;font-size:15px;line-height:1.5;margin:10px 0 0;max-width:52ch}
+.up .eyb{color:#e8b931}
+.offer{padding:20px;border-radius:16px;background:#07051acc;box-shadow:inset 0 0 0 1px #e8b93147}
+.offer .amt{font-family:Anton,Impact,sans-serif;font-size:56px;line-height:1;color:#e8b931}
+.offer .amt small{font-family:Inter,sans-serif;font-weight:700;font-size:13px;color:var(--mut);margin-left:6px;letter-spacing:0}
+.offer .left{font:800 13px Inter,sans-serif;color:#f1cd5e;margin:10px 0 8px}
+.bar{height:6px;border-radius:6px;background:#ffffff14;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:#e8b931;border-radius:6px}
+.offer .btn{width:100%}
+.offer p{margin:10px 0 0;color:var(--mut);font-size:12px;line-height:1.45}
+/* settings */
+.set h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,3vw,32px);line-height:1;margin:6px 0 10px}
+.srow{display:flex;align-items:center;gap:12px;padding:15px 0;border-top:1px solid #ffffff10;min-width:0}
+.set h3+.srow{border-top:0}
+.srow>div{min-width:0;flex:1}
+.srow .k{display:block;color:#7d6db3;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.srow .v{display:block;margin:3px 0 0;font:600 15px Inter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pwbox{display:grid;gap:8px;padding:0 0 15px}
+.pwbox input{width:100%;font:600 15px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #2c1d57;background:#07051a;color:var(--w);outline:none}
+.pwbox input:focus{border-color:var(--lav)}
+.pwbox .msg2{margin:0;min-height:0}
+.out{display:flex;align-items:center;gap:8px;margin-top:6px;padding-top:16px;border-top:1px solid #ffffff10}
+.out button{background:none;border:0;padding:0;font:700 14px Inter,sans-serif;color:#ff8f9a;cursor:pointer}
+.out button:hover{text-decoration:underline}
+
+@media(max-width:560px){.rc{min-height:0;padding:18px}.rc-key{padding-top:16px}.rc-key b{font-size:48px}.rc .bgic{width:120px;height:120px}}
+/* edit profile dialog */
+.ed{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid #2c1d57;border-radius:20px;background:#0e0824;color:var(--w);box-shadow:0 30px 80px #000c;--mut:#9d90c6}
+.ed::backdrop{background:#04020ecc;backdrop-filter:blur(4px)}
+.ed-h{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 6px}
+.ed-h h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;line-height:1;margin:0}
+.ed-x{width:38px;height:38px;border-radius:50%;border:0;background:#ffffff0d;color:var(--w);display:grid;place-items:center;cursor:pointer}
+.ed-x svg{width:18px;height:18px}
+.ed-s{padding:16px 22px;border-top:1px solid #ffffff10}
+.ed-s:first-of-type{border-top:0}
+.ed-s .eyb{margin-bottom:12px}
+.pa{display:flex;gap:18px;align-items:center}
+.pa-ava{position:relative;flex:none;width:96px;height:96px;border-radius:50%;background:radial-gradient(90% 90% at 30% 20%,#3b2178,#1D0F38);box-shadow:0 0 0 3px #C3B2FF;display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:46px;color:#C3B2FF}
+.pa-ava img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.pa-ava .chk2{box-shadow:0 0 0 3px #0e0824}
+.pa p{margin:0 0 10px;color:var(--mut);font-size:13px;line-height:1.45}
+.pa .r{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pa p.pmsg{margin:10px 0 0;font-weight:700;color:#d8cff3}
+.pa p.pmsg.err{color:#ff8f9a}.pa p.pmsg.ok{color:#5fd69a}
+.crop{position:relative;width:min(280px,100%);aspect-ratio:1;margin:0 auto;border-radius:16px;overflow:hidden;background:#07051a;touch-action:none;cursor:grab;user-select:none}
+.crop:active{cursor:grabbing}
+.crop img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;pointer-events:none}
+.crop::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px #07051aa6;outline:2px solid #C3B2FF;outline-offset:-2px;pointer-events:none}
+.cz{display:flex;align-items:center;gap:10px;max-width:280px;margin:14px auto 0;color:var(--mut);font:700 12px Inter,sans-serif}
+.cz input{flex:1;accent-color:var(--lav)}
+.crow{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sw label{position:relative;height:58px;border-radius:12px;display:flex;align-items:flex-end;padding:7px 9px;font:800 12px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff1f;overflow:hidden}
+.sw label span{color:#fff}.sw .bn-lavender span{color:#2F1857}
+.sw .bn-pitch{background-image:linear-gradient(90deg,transparent calc(50% - 1px),#ffffff40 0 calc(50% + 1px),transparent 0),linear-gradient(160deg,#1b5638,#0b281a)}
+.sw .bn-rings{background-image:repeating-radial-gradient(circle at 85% 0%,transparent 0 13px,#c3b2ff40 13px 15px),radial-gradient(120% 140% at 85% 0%,#3b2178,#1D0F38 62%)}
+.sw input{position:absolute;opacity:0}
+.sw label:has(input:checked){box-shadow:inset 0 0 0 2px #C3B2FF,0 0 0 3px #c3b2ff33}
+.sw label:has(input:focus-visible){outline:2px solid var(--lav);outline-offset:2px}
+.ed textarea{width:100%;min-height:84px;resize:vertical;font:500 15px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #2c1d57;background:#07051a;color:var(--w);outline:none}
+.ed textarea:focus{border-color:var(--lav)}
+.ed small{display:block;text-align:right;color:#7d6db3;font-size:12px;margin-top:4px}
+.ed-f{display:flex;align-items:center;gap:8px;padding:16px 22px 20px;border-top:1px solid #ffffff10}
+.ed-f .msg2{flex:1;margin:0;min-height:0}
+#acctlink img{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px}
+
 </style>
 </head>
 <body class="g">
@@ -85,13 +271,34 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797625549"></script>
-<script src="acct.js?v=1797625549"></script>
+<script src="games.js?v=1797627678"></script>
+<script src="acct.js?v=1797627678"></script>
 <script>
 
 const { esc, toast } = OP;
 const $ = id => document.getElementById(id), app = $("app");
-const GAMES = [["career", "Overplay Career", "Best career score"], ["higher-lower", "Higher or Lower", "Best streak"], ["whoami", "Who Am I?", "Best (6 = first guess)"], ["grid", "Football Grid", "Best grid"], ["blind", "Blind Rankings", "Best score"], ["budget", "Budget XI", null]];
+const RECOVERY = /type=recovery/.test(location.hash);
+const SV = (d, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const GI = d => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const I = {
+  arrow: SV('<path d="M5 12h14M13 6l6 6-6 6"/>'), check: SV('<path d="M20 6 9 17l-5-5"/>', 2.4),
+  star: SV('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),
+  shield: SV('<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>'), pen: SV('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
+  studio: SV('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>'),
+  user: SV('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'), games: SV('<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 10v4M5 12h4M15 11h.01M18 13h.01"/>'),
+  blog: SV('<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>'), ball: SV('<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/>'),
+  edit: SV('<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'),
+  x: SV('<path d="M18 6 6 18M6 6l12 12"/>'),
+  table: SV('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>'),
+};
+const GAMES = [
+  { g: "career", n: "Overplay Career", href: "career.html", ac: "#C3B2FF", key: "Best career score", ic: '<circle cx="22" cy="14" r="7"/><path d="M12 42V30a10 10 0 0 1 20 0v12"/><path d="M38 44h8V34h8V24h6"/><path d="M52 16l8 8-8 0"/>' },
+  { g: "higher-lower", n: "Higher or Lower", href: "higher-lower.html", ac: "#2fbf71", key: "Best streak", ic: '<path d="M20 50V12M10 22l10-10 10 10"/><path d="M44 14v38M34 42l10 10 10-10"/>' },
+  { g: "whoami", n: "Who Am I?", href: "whoami.html", ac: "#e8b931", key: "Players found", ic: '<circle cx="32" cy="22" r="12"/><path d="M12 56a20 20 0 0 1 40 0"/><path d="M28 18a4 4 0 1 1 5 4c-1 1-1 2-1 3"/>' },
+  { g: "grid", n: "Football Grid", href: "grid.html", ac: "#5b8cff", key: "Best grid", ic: '<rect x="8" y="8" width="48" height="48" rx="4"/><path d="M24 8v48M40 8v48M8 24h48M8 40h48"/><path d="M44 31l3 3 6-6"/>' },
+  { g: "blind", n: "Blind Rankings", href: "blind.html", ac: "#ff9f43", key: "Best score", ic: '<path d="M24 14h30M24 32h30M24 50h30"/><path d="M9 10l3-2v12M8 36a3 3 0 1 1 5 2l-5 4h6M8 46h5l-3 4a3 3 0 1 1-2 5"/>' },
+  { g: "budget", n: "Budget XI", href: "budget.html", ac: "#ff5c6c", key: "Wins", ic: '<path d="M20 8l-12 8 5 9 5-3v30h28V22l5 3 5-9-12-8c-2 4-6 6-12 6S22 12 20 8z"/>' },
+];
 // Cloudflare Turnstile: proves a person is signing up. Site key is public; the secret lives only in Supabase.
 let TSL = null;
 function tsLoad() { return TSL ||= new Promise(r => { window.__tsOk = r; const x = document.createElement("script"); x.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsOk"; x.async = true; document.head.appendChild(x); }); }
@@ -118,14 +325,19 @@ ACCT.ready.then(s => {
     m.textContent = error ? error.message : "Sent. Check your inbox (and spam) and open the newest email.";
   };
 });
+let ATYPE = "fan";
 function authForm(s, tab = "up") {
   const off = !s.sb;
   app.innerHTML = `<div class="acwrap">
     <aside class="acside"><img class="lg" src="opf.png" alt="OPF"><h1>Join <em>Overplay</em></h1><p>Free account. Your game records follow you on every device, and you can join the conversation.</p>
-      <ul class="perks"><li><i>1</i>Save your best scores and wins against the bot and other players</li><li><i>2</i>Like, comment, vote in polls and follow creators</li><li><i>3</i>Become a creator for a one-time €4.99 and publish posts, articles, rankings and scouting reports</li></ul></aside>
+      <ul class="perks"><li><i>1</i>Save your best scores and wins against the bot and other players</li><li><i>2</i>Like, comment, vote in polls and follow creators</li><li><i>3</i>Choose Creator to publish posts and use the creator studio. Free for the first 10 Founding Creators, then a one-time €4.99</li></ul></aside>
     <section class="acform"><div class="tabs2" role="tablist"><button role="tab" data-t="up" aria-selected="${tab === "up"}">Create account</button><button role="tab" data-t="in" aria-selected="${tab === "in"}">Sign in</button></div>
       <form id="f" novalidate>
-        ${tab === "up" ? `<label class="fld"><span>Username</span><input id="un" autocomplete="username" maxlength="20" placeholder="e.g. tikitaka_10"><small>3–20 letters, numbers or _. This is shown on your posts.</small></label>` : ""}
+        ${tab === "up" ? `<fieldset class="atype"><legend>Account type</legend>
+          <label><input type="radio" name="atype" value="fan" ${ATYPE === "fan" ? "checked" : ""}><i class="dot"></i><b>Fan</b><span class="pr">Free</span><p>Play the games, save your records and join the conversation.</p></label>
+          <label><input type="radio" name="atype" value="creator" ${ATYPE === "creator" ? "checked" : ""}><i class="dot"></i><b>Creator</b><span class="pr gold" id="crPr">Free for the first 10</span><p>Everything in Fan, plus publish posts and use the creator studio.</p></label>
+        </fieldset>
+        <label class="fld"><span>Username</span><input id="un" autocomplete="username" maxlength="20" placeholder="e.g. tikitaka_10"><small>3–20 letters, numbers or _. This is shown on your posts.</small></label>` : ""}
         <label class="fld"><span>Email</span><input id="em" type="email" autocomplete="email" placeholder="you@example.com"></label>
         <label class="fld"><span>Password</span><input id="pw" type="password" autocomplete="${tab === "up" ? "new-password" : "current-password"}" placeholder="At least 8 characters"></label>
         ${tab === "up" ? `<label class="chk"><input type="checkbox" id="age"><span>I am 16 or older.</span></label>
@@ -135,6 +347,8 @@ function authForm(s, tab = "up") {
         <button class="gbtn" type="submit" ${off ? "disabled" : ""}>${tab === "up" ? "Create account" : "Sign in"}</button>
       </form></section></div>`;
   app.querySelector(".tabs2").onclick = e => { const b = e.target.closest("button"); if (b) authForm(s, b.dataset.t); };
+  app.querySelectorAll('input[name="atype"]').forEach(r => r.onchange = () => { ATYPE = r.value; });
+  if (tab === "up" && s.sb) s.sb.rpc("founding_left").then(r => { if (r.error || !$("crPr")) return; const n = Math.min(10, +r.data || 0); $("crPr").textContent = n > 0 ? `Free · ${n} of 10 left` : "€4.99 one-time"; }, () => {});
   const say = (t, ok) => { $("m").textContent = t; $("m").className = "msg2 " + (ok ? "ok" : "err"); };
   let tsW = null; if (!off) tsMount($("ts")).then(w => tsW = w);
   const need = () => { const t = tsToken(tsW); if (t === null) { say("Tick the check box first, so we know you're not a bot."); return false; } return t; };
@@ -150,29 +364,195 @@ function authForm(s, tab = "up") {
     if (!/^[A-Za-z0-9_]{3,20}$/.test(un)) return say("Username: 3–20 letters, numbers or _.");
     if (!$("age").checked) return say("You need to be 16 or older to create an account.");
     if (!$("tos").checked) return say("Please accept the Terms of Use and Community Guidelines.");
-    const { data, error } = await s.sb.auth.signUp({ email: em, password: pw, options: { data: { username: un, terms_accepted_at: new Date().toISOString(), terms_version: "2026-12-18" }, emailRedirectTo: location.origin + "/account.html", captchaToken: tk } }); tsReset(tsW);
+    const { data, error } = await s.sb.auth.signUp({ email: em, password: pw, options: { data: { username: un, wants_creator: ATYPE === "creator", terms_accepted_at: new Date().toISOString(), terms_version: "2026-12-18" }, emailRedirectTo: location.origin + "/account.html", captchaToken: tk } }); tsReset(tsW);
     if (error) return say(error.message);
-    if (!data.session) say("Almost there: check your inbox and confirm your email, then sign in.", true);
+    if (!data.session) say(ATYPE === "creator" ? "Almost there: confirm your email, then sign in to finish becoming a creator." : "Almost there: check your inbox and confirm your email, then sign in.", true);
   };
 }
+const BANNER = `<svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="mow" width="160" height="240" patternUnits="userSpaceOnUse"><rect width="80" height="240" fill="#ffffff" fill-opacity=".018"/></pattern></defs><rect width="1200" height="240" fill="url(#mow)"/><g class="pl" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="2"><rect x="-40" y="-60" width="1280" height="360"/><path d="M600 -60v360"/><circle cx="600" cy="120" r="84"/><rect x="1060" y="10" width="180" height="220"/><rect x="1160" y="70" width="80" height="100"/><path d="M1060 70a60 60 0 0 0 0 100"/><rect x="-40" y="10" width="180" height="220"/><path d="M140 70a60 60 0 0 1 0 100"/></g><circle class="pl" cx="600" cy="120" r="4" fill="currentColor" fill-opacity=".35"/><g class="rg" fill="none" stroke="currentColor" stroke-width="2">${[60, 120, 180, 240, 300, 360, 420].map((r, k) => `<circle cx="1010" cy="-10" r="${r}" stroke-opacity="${(0.3 - k * 0.03).toFixed(2)}"/>`).join("")}</g><circle cx="1010" cy="-10" r="190" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="3"/></svg>`;
+const BAN = ["purple", "night", "pitch", "gold", "lavender", "rings"];
+const TAG = { career: "A whole career in five minutes", "higher-lower": "Keep the streak going", whoami: "Six guesses, seven clues", grid: "Club meets country", blind: "Rank them before you see the next", budget: "Live auction, then kick-off" };
 async function profile(s) {
-  const p = s.profile || {}, u = s.user;
+  const p = s.profile || {}, u = s.user || {}, md = u.user_metadata || {};
+  const uname = p.username || md.username || "player";
+  const fmt = n => Number(n || 0).toLocaleString("en-GB");
   let rows = {};
-  if (s.tables) { const { data } = await s.sb.from("scores").select("*").eq("user_id", u.id); (data || []).forEach(r => rows[r.game] = r); }
+  if (s.tables) { try { const { data } = await s.sb.from("scores").select("*").eq("user_id", u.id); (data || []).forEach(r => rows[r.game] = r); } catch (e) {} }
   const rec = g => { const a = rows[g] || {}, b = ACCT.local(g); return { best: Math.max(+a.best || 0, b.best || 0), wins_bot: Math.max(a.wins_bot || 0, b.wins_bot || 0), wins_players: Math.max(a.wins_players || 0, b.wins_players || 0), plays: Math.max(a.plays || 0, b.plays || 0) }; };
   const link = (window.OP_MP || {}).creatorLink;
-  let FL = 0; if (s.tables) { const r = await s.sb.rpc("founding_left"); FL = r.error ? 0 : r.data; }
-  app.innerHTML = `<div class="ghead"><div><h1 class="gtitle">Your <em>profile</em></h1></div></div>
-  <div class="prof"><aside class="panel pcol"><div class="ava">${esc((p.username || "?")[0].toUpperCase())}</div><h2>@${esc(p.username || "player")}</h2>
-    <div>${p.founding ? '<span class="badge cr">Founding Creator</span>' : p.is_creator ? '<span class="badge cr">Creator</span>' : '<span class="badge">Member</span>'} ${p.is_moderator ? '<span class="badge">Moderator</span>' : ""}</div>
-    <p style="color:#9d90c6;margin:0">Member since ${new Date(p.created_at || u.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</p>
-    ${p.is_creator ? `<a class="gbtn" href="studio.html">Creator studio</a><a class="gbtn ghost" href="profile.html?u=${encodeURIComponent(p.username || "")}">Public profile</a>` : ""}<a class="gbtn ghost" href="blog.html">Go to the blog</a><button class="gbtn ghost" id="out">Sign out</button></aside>
-  <section><div class="recs">${GAMES.map(([g, n, lbl]) => { const r = rec(g); return `<div class="rec"><b>${n}</b><dl>${lbl ? `<dt>${lbl}</dt><dd>${r.best || "–"}</dd>` : ""}${g === "budget" ? `<dt>Wins vs bot</dt><dd>${r.wins_bot}</dd><dt>Wins vs players</dt><dd>${r.wins_players}</dd>` : g === "whoami" ? `<dt>Players found</dt><dd>${r.wins_bot}</dd>` : ""}<dt>Games played</dt><dd>${r.plays}</dd></dl></div>`; }).join("")}</div>
-    ${p.is_creator ? `<div class="creator"><div><h3>You're a creator</h3><ul><li>Publish posts, articles, polls, rankings and scouting reports on the blog.</li><li>Make graphics in the creator studio and tag @overplay: the best work is featured on our channels every week.</li><li>Follow the community guidelines: facts need a source, rumours stay rumours.</li></ul></div><div style="display:grid;gap:8px"><a class="gbtn" href="blog.html#write">Write a post</a><a class="gbtn ghost" href="studio.html">Open studio</a></div></div>`
-      : `<div class="creator"><div><h3>Become a creator</h3><ul><li><b>Get featured</b>: every week we post the best creator work on Overplay's Instagram and TikTok, credited to you</li><li><b>Creator studio</b>: make graphics from Overplay's licensed stats for your own channels</li><li><b>Your public profile</b> with followers, views and likes, a portfolio you can share</li><li><b>Article of the month</b> wins a prize</li><li><b>Revenue share</b> from sponsorship once sponsors fund the blog (planned)</li><li>Publish posts, articles, tactics, polls, rankings and scouting reports</li></ul></div><div style="text-align:center">${FL > 0 ? `<div class="price" style="font-size:40px">FREE</div><p style="margin:0 0 10px;color:#e8b931;font-weight:800">${FL} of 100 Founding Creator places left</p><button class="gbtn" id="claim">Claim my place</button><p style="color:#9d90c6;font-size:13px">Permanent Founding Creator badge.</p>` : `<div class="price">€4.99</div>${link ? `<a class="gbtn" href="${esc(link)}?client_reference_id=${u.id}&prefilled_email=${encodeURIComponent(u.email || "")}">Become a creator</a><p style="color:#9d90c6;font-size:13px">Your badge is switched on after payment.</p>` : `<button class="gbtn" disabled>Opening soon</button>`}`}</div></div>`}
-  </section></div>`;
-  $("out").onclick = async () => { await s.sb.auth.signOut(); location.href = "account.html"; };
+  let FL = 0; if (s.tables) { try { const r = await s.sb.rpc("founding_left"); FL = r.error ? 0 : Math.min(10, +r.data || 0); } catch (e) {} }
+  const R = GAMES.map(G => ({ ...G, r: rec(G.g) }));
+  const played = r => r.plays > 0 || r.best > 0 || r.wins_bot > 0 || r.wins_players > 0;
+  const plays = R.reduce((t, G) => t + G.r.plays, 0), wins = R.reduce((t, G) => t + G.r.wins_bot + G.r.wins_players, 0);
+  const tried = R.filter(G => played(G.r)).length, careerBest = R[0].r.best;
+  const since = new Date(p.created_at || u.created_at || Date.now()).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  const wants = !p.is_creator && !!md.wants_creator;
+  const fno = p.founding_no || p.founding_number;
+  const pub = `profile.html?u=${encodeURIComponent(uname)}`;
+  let bn = BAN.includes(p.banner) ? p.banner : "purple", pendUrl = null, picMsg = /^Not approved/.test(p.avatar_note || "") ? [p.avatar_note, "err"] : null;
+  const avaHTML = () => ((pendUrl || p.avatar_url) ? `<img src="${esc(pendUrl || p.avatar_url)}" alt="">` : esc(uname[0].toUpperCase())) + (pendUrl ? `<span class="chk2">Checking</span>` : "");
+
+  const badges = (p.founding ? `<span class="bdg gold">${I.star}Founding Creator${fno ? ` #${esc(String(fno))}` : ""}</span>` : p.is_creator ? `<span class="bdg lav">${I.pen}Creator</span>` : `<span class="bdg">Fan</span>`)
+    + (p.is_moderator ? `<span class="bdg">${I.shield}Moderator</span>` : "");
+  const actions = p.is_creator
+    ? `<a class="btn pri" href="studio.html">${I.studio}Creator studio</a><a class="btn sec" href="${pub}">Public profile</a><a class="btn sec" href="blog.html#write">${I.pen}Write a post</a>${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`
+    : `${wants ? `<a class="btn gold" href="#upgrade">Finish creator setup</a>` : `<a class="btn pri" href="games.html">${I.games}Play games</a>`}<a class="btn sec" href="blog.html">Go to the blog</a>${p.is_moderator ? `<a class="btn sec" href="mod.html">${I.shield}Moderation</a>` : ""}${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`;
+  const bioView = () => `${p.bio ? `<p class="ph-bio">${esc(p.bio)}</p>` : ""}${s.tables && !p.bio ? `<p class="ph-meta" style="margin-top:6px"><button class="lnk" id="bioEd" type="button">Add a bio</button></p>` : ""}`;
+
+  const card = G => {
+    const r = G.r, on = played(r);
+    let key = r.best, unit = "", sec = [["Games played", fmt(r.plays)]];
+    if (G.g === "whoami") { key = r.wins_bot; sec = [["Best score", r.best ? `${r.best}/6` : "–"], ["Games played", fmt(r.plays)]]; }
+    if (G.g === "grid") unit = "/9";
+    if (G.g === "budget") { key = r.wins_bot + r.wins_players; sec = [["vs bot", fmt(r.wins_bot)], ["vs players", fmt(r.wins_players)], ["Played", fmt(r.plays)]]; }
+    const top = `<div class="rc-top"><span class="rc-ic">${GI(G.ic)}</span><div class="rc-t"><b>${G.n}</b><span>${TAG[G.g]}</span></div>${on ? `<a class="rc-go" href="${G.href}" aria-label="Play ${G.n} again">${I.arrow}</a>` : ""}</div>`;
+    const body = on
+      ? `<div class="rc-key"><b>${fmt(key)}${unit && key ? `<small>${unit}</small>` : ""}</b><span>${G.key}</span></div><dl class="rc-sec">${sec.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`
+      : `<div class="rc-key"><b>Not played yet</b><p>Your record will show here after your first game.</p><a class="btn sec sm" href="${G.href}">Play ${I.arrow}</a></div>`;
+    return `<article class="card rc${on ? "" : " empty"}" style="--ac:${G.ac}"><span class="bgic">${GI(G.ic)}</span>${top}${body}</article>`;
+  };
+
+  const PERKS = [["Get featured", "every week we post the best creator work on Overplay's Instagram and TikTok, credited to you"], ["Creator studio", "make graphics from Overplay's licensed stats for your own channels"], ["Public profile", "followers, views and likes, a portfolio you can share"], ["Publish", "posts, articles, tactics, polls, rankings and scouting reports"], ["Article of the month", "wins a prize"], ["Revenue share", "from sponsorship once sponsors fund the blog (planned)"]];
+  const perkList = list => `<ul class="perk">${list.map(([b, t]) => `<li>${I.check}<span><b>${b}</b>: ${t}</span></li>`).join("")}</ul>`;
+  const ql = (href, ic, b, t) => `<a class="ql" href="${href}"><i>${ic}</i><span><b>${b}</b><span>${t}</span></span></a>`;
+  const offer = FL > 0
+    ? `<div class="offer"><div class="eyb" style="color:#e8b931">Founding Creator</div><div class="amt">Free</div><div class="left">${FL} of 10 places left</div><div class="bar"><i style="width:${Math.max(4, (10 - FL) * 10)}%"></i></div><button class="btn gold" id="claim" type="button">Claim my Founding place</button><p>Permanent Founding Creator badge on your profile and posts.</p></div>`
+    : `<div class="offer"><div class="eyb" style="color:#e8b931">Creator</div><div class="amt">€4.99<small>one-time</small></div><div class="left" style="color:var(--mut)">All 10 Founding places are taken</div>${link ? `<a class="btn gold" href="${esc(link)}?client_reference_id=${u.id}&prefilled_email=${encodeURIComponent(u.email || "")}">Become a creator</a><p>Your creator badge is switched on after payment.</p>` : `<button class="btn gold" type="button" disabled>Payments open soon</button><p>Creator payments are opening shortly.</p>`}</div>`;
+  const upCard = big => `<section class="card pad up${big ? " big" : ""}" id="upgrade"><div class="up-g"><div><div class="eyb">${big ? "One step left" : "Creator"}</div><h3>${big ? "Finish becoming a creator" : "Become a creator"}</h3><p class="lead">${big ? (FL > 0 ? "You chose a creator account when you signed up. Claim your Founding place to unlock publishing and the studio." : "You chose a creator account when you signed up. Complete the one-time payment to unlock publishing and the studio.") : "Publish on Overplay and make graphics from licensed stats for your own channels."}</p>${perkList(big ? PERKS : PERKS.slice(0, 4))}</div>${offer}</div></section>`;
+  const creatorCard = `<section class="card pad"><div class="ct"><div><div class="eyb">Creator</div><h3>Creator dashboard</h3></div></div>
+    <div class="qls">${ql("studio.html", I.studio, "Creator studio", "Graphics from licensed stats")}${ql("blog.html#write", I.pen, "Write a post", "Posts, articles, polls, scouting")}${ql(pub, I.user, "Public profile", "Followers, views and likes")}${p.is_moderator ? ql("mod.html", I.shield, "Moderation", "Review reported posts") : ql("blog.html", I.blog, "The blog", "Read the latest posts")}</div>
+    ${p.founding ? `<div class="fstrip">${I.star}<div><b>Founding Creator${fno ? ` #${esc(String(fno))}` : ""}</b><span>One of the first 10 creators on Overplay. The badge is permanent.</span></div></div>` : ""}
+    ${perkList([PERKS[0], PERKS[4], PERKS[5], ["Community guidelines", 'facts need a source, rumours stay rumours (<a href="terms.html" style="color:var(--lav)">read them</a>)']])}
+    <p class="fnote">Tag @overplay on graphics you make in the studio. We pick featured work every week.</p></section>`;
+  const exploreCard = `<section class="card pad"><div class="ct"><div><div class="eyb">Explore</div><h3>Keep playing</h3></div></div><div class="qls">${ql("games.html", I.games, "Games", "Six games on real stats")}${ql("blog.html", I.blog, "The blog", "Read the latest posts")}${ql("matches.html", I.ball, "Matches", "Fixtures and results")}${ql("tables.html", I.table, "Tables", "Every league table")}</div></section>`;
+  const settings = `<section class="card pad set"><div class="eyb">Account</div><h3>Settings</h3>
+    <div class="srow"><div><span class="k">Email</span><span class="v">${esc(u.email || "–")}</span></div></div>
+    <div class="srow"><div><span class="k">Username</span><span class="v">@${esc(uname)}</span></div></div>
+    <div class="srow"><div><span class="k">Account type</span><span class="v">${p.founding ? "Founding Creator" : p.is_creator ? "Creator" : wants ? "Fan (creator setup not finished)" : "Fan"}</span></div></div>
+    <div class="srow"><div><span class="k">Password</span><span class="v">••••••••</span></div><button class="btn sec sm" id="pwBtn" type="button">Change</button></div>
+    <form class="pwbox" id="pwBox" hidden novalidate><input id="pw1" type="password" autocomplete="new-password" placeholder="New password (8+ characters)"><input id="pw2" type="password" autocomplete="new-password" placeholder="Repeat new password"><div class="msg2" id="pwMsg"></div><button class="btn pri" type="submit">Save new password</button></form>
+    <div class="out"><button id="out" type="button">Sign out</button></div></section>`;
+
+  app.innerHTML = `<div class="pv">
+  <section class="card ph"><div class="ph-ban bn-${bn}" id="ban">${BANNER}<span class="tag">Overplay ${p.is_creator ? "Creator" : "Member"}</span></div>
+    <div class="ph-body"><div class="ph-ava" id="ava" aria-hidden="true">${avaHTML()}</div>
+      <div class="ph-id"><h1 class="ph-name"><span>@</span>${esc(uname)}</h1><div class="bdgs">${badges}</div><p class="ph-meta">Member since ${since}</p><div id="bioBox">${bioView()}</div></div>
+      <div class="ph-act">${actions}</div></div></section>
+  ${wants ? `<div style="margin-top:12px">${upCard(true)}</div>` : ""}
+  <div class="card sstrip">
+    <div><span class="eyb">Games played</span><b>${fmt(plays)}</b><p>Across all six games</p></div>
+    <div><span class="eyb">Wins</span><b>${fmt(wins)}</b><p>vs the bot and other players</p></div>
+    <div><span class="eyb">Games tried</span><b>${tried}<small>/6</small></b><p>${tried === 6 ? "Every game played" : `${6 - tried} still to try`}</p></div>
+    <div><span class="eyb">Best career</span><b>${careerBest ? fmt(careerBest) : "–"}</b><p>Overplay Career score</p></div>
+  </div>
+  <div class="sh"><h2>Game records</h2><a href="games.html">All games</a></div>
+  <div class="recs">${R.map(card).join("")}</div>
+  <div class="lower" style="margin-top:38px">${p.is_creator ? creatorCard : wants ? exploreCard : upCard(false)}${settings}</div>
+  </div>`;
+
+  $("out").onclick = async () => { try { await s.sb.auth.signOut(); } catch (e) {} location.href = "account.html"; };
   if ($("claim")) $("claim").onclick = async () => { const r = await s.sb.rpc("claim_founding"); if (r.error) return toast(r.error.message); toast("Welcome, Founding Creator!"); setTimeout(() => location.reload(), 900); };
+  // Edit profile: picture (moderated), banner, bio
+  const soon = m => /bucket|not found|column|schema cache|does not exist/i.test(m || "") ? "Profile pictures are switching on soon. Try again later." : m;
+  const refreshAva = () => { $("ava").innerHTML = avaHTML(); if ($("paAva")) $("paAva").innerHTML = avaHTML(); };
+  const al = $("acctlink"); if (al && p.avatar_url) al.innerHTML = `<img src="${esc(p.avatar_url)}" alt="">@${esc(uname)}`;
+  if (s.tables && p.avatar_pending && !picMsg) { try { s.sb.storage.from("avatars-pending").createSignedUrl(p.avatar_pending, 600).then(r => { if (r && r.data && r.data.signedUrl) { pendUrl = r.data.signedUrl; refreshAva(); } }, () => {}); } catch (e) {} }
+  const dlg = document.createElement("dialog"); dlg.className = "ed"; dlg.id = "ed"; app.append(dlg);
+  const picView = () => {
+    $("picArea").innerHTML = `<div class="pa"><div class="pa-ava" id="paAva">${avaHTML()}</div><div><p>JPG, PNG or WebP. A moderator checks every picture before it appears.</p><div class="r"><label class="btn sec sm">Choose picture<input type="file" id="picF" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" hidden></label>${p.avatar_url ? `<button type="button" class="lnk" id="picRm">Remove picture</button>` : ""}</div>${picMsg ? `<p class="pmsg ${picMsg[1] || ""}">${esc(picMsg[0])}</p>` : ""}</div></div>`;
+    $("picF").onchange = e => { const f = e.target.files[0]; if (f) pickFile(f); };
+    if ($("picRm")) $("picRm").onclick = async () => { const { error } = await s.sb.from("profiles").update({ avatar_url: null }).eq("id", u.id); if (error) { picMsg = [soon(error.message), "err"]; return picView(); } p.avatar_url = null; picMsg = ["Picture removed.", "ok"]; refreshAva(); if (al) al.textContent = "@" + uname; picView(); };
+  };
+  const say = (t, k) => { picMsg = [t, k]; if ($("picArea") && !$("crop")) picView(); };
+  function pickFile(f) {
+    if (/hei[cf]/i.test(f.type) || /\.hei[cf]$/i.test(f.name)) return say("HEIC photos aren't supported yet. Choose a JPG or PNG (on iPhone: Settings, Camera, Formats, Most Compatible).", "err");
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return say("Choose a JPG, PNG or WebP image.", "err");
+    if (f.size > 15e6) return say("That image is too large. Choose one under 15 MB.", "err");
+    const url = URL.createObjectURL(f), img = new Image();
+    img.onerror = () => say("That image couldn't be opened. Try a JPG or PNG.", "err");
+    img.onload = () => cropper(img);
+    img.src = url;
+  }
+  function cropper(img) {
+    $("picArea").innerHTML = `<div class="crop" id="crop"></div><div class="cz"><span>Zoom</span><input type="range" id="cz" min="1" max="3" step="0.01" value="1" aria-label="Zoom"></div><div class="crow"><button type="button" class="btn pri sm" id="cUse">Use this picture</button><button type="button" class="btn sec sm" id="cX">Cancel</button></div>`;
+    const box = $("crop"); box.append(img);
+    const V = () => box.clientWidth, W = img.naturalWidth, H = img.naturalHeight;
+    let z = 1, x = 0, y = 0;
+    const sc = () => Math.max(V() / W, V() / H) * z;
+    const clamp = () => { const k = sc(); x = Math.min(0, Math.max(V() - W * k, x)); y = Math.min(0, Math.max(V() - H * k, y)); };
+    const draw = () => { clamp(); img.style.transform = `translate(${x}px,${y}px) scale(${sc()})`; };
+    const k0 = sc(); x = (V() - W * k0) / 2; y = (V() - H * k0) / 2; draw();
+    $("cz").oninput = e => { const v = V(), before = sc(), cx = (v / 2 - x) / before, cy = (v / 2 - y) / before; z = +e.target.value; const k = sc(); x = v / 2 - cx * k; y = v / 2 - cy * k; draw(); };
+    let drag = null;
+    box.onpointerdown = e => { drag = [e.clientX - x, e.clientY - y]; box.setPointerCapture(e.pointerId); };
+    box.onpointermove = e => { if (!drag) return; x = e.clientX - drag[0]; y = e.clientY - drag[1]; draw(); };
+    box.onpointerup = box.onpointercancel = () => { drag = null; };
+    $("cX").onclick = () => picView();
+    $("cUse").onclick = async () => {
+      const k = sc(), c = document.createElement("canvas"); c.width = c.height = 512;
+      c.getContext("2d").drawImage(img, -x / k, -y / k, V() / k, V() / k, 0, 0, 512, 512);
+      $("cUse").disabled = true; $("cUse").textContent = "Uploading…";
+      const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.9));
+      const path = `${u.id}/${Date.now()}.jpg`;
+      try {
+        const up = await s.sb.storage.from("avatars-pending").upload(path, blob, { contentType: "image/jpeg" });
+        if (up.error) throw up.error;
+        const { error } = await s.sb.from("profiles").update({ avatar_pending: path }).eq("id", u.id);
+        if (error) throw error;
+      } catch (e) { picMsg = [soon(e.message || String(e)), "err"]; return picView(); }
+      p.avatar_pending = path; p.avatar_note = null; pendUrl = URL.createObjectURL(blob); refreshAva();
+      picMsg = ["Your picture is being checked. It usually appears within a minute.", ""]; picView(); watch();
+    };
+  }
+  function watch() {
+    const t0 = Date.now(), prev = p.avatar_url;
+    const tick = async () => {
+      let d = null; try { const r = await s.sb.from("profiles").select("avatar_url,avatar_note,avatar_pending").eq("id", u.id).maybeSingle(); d = r.data; } catch (e) {}
+      if (d && d.avatar_url && d.avatar_url !== prev) { p.avatar_url = d.avatar_url; pendUrl = null; refreshAva(); if (al) al.innerHTML = `<img src="${esc(p.avatar_url)}" alt="">@${esc(uname)}`; say("Approved. Your new picture is live.", "ok"); if (!dlg.open) toast("Your new profile picture is live"); return; }
+      if (d && /^Not approved/.test(d.avatar_note || "")) { p.avatar_note = d.avatar_note; pendUrl = null; refreshAva(); say(d.avatar_note, "err"); if (!dlg.open) toast(d.avatar_note); return; }
+      if (Date.now() - t0 >= 40000) return say("A moderator will check it soon.", "");
+      setTimeout(tick, 4000);
+    };
+    setTimeout(tick, 4000);
+  }
+  const openEdit = () => {
+    const start = bn;
+    dlg.innerHTML = `<div class="ed-h"><h2>Edit profile</h2><button class="ed-x" type="button" id="edX" aria-label="Close">${I.x}</button></div>
+      <section class="ed-s"><div class="eyb">Profile picture</div><div id="picArea"></div></section>
+      <section class="ed-s"><div class="eyb">Banner</div><div class="sw">${BAN.map(b => `<label class="bn-${b}"><input type="radio" name="bn" value="${b}" ${b === bn ? "checked" : ""}><span>${b[0].toUpperCase() + b.slice(1)}</span></label>`).join("")}</div></section>
+      <section class="ed-s"><div class="eyb">Bio</div><textarea id="edBio" maxlength="160" placeholder="A line about you: your club, what you write about.">${esc((p.bio || "").slice(0, 160))}</textarea><small id="edN"></small></section>
+      <div class="ed-f"><div class="msg2" id="edMsg"></div><button type="button" class="btn sec" id="edC">Cancel</button><button type="button" class="btn pri" id="edS">Save</button></div>`;
+    picView();
+    const t = $("edBio"), n = () => $("edN").textContent = `${t.value.length}/160`; n(); t.oninput = n;
+    const setBan = b => { $("ban").className = "ph-ban bn-" + b; };
+    dlg.querySelectorAll('input[name="bn"]').forEach(r => r.onchange = () => { bn = r.value; setBan(bn); });
+    const close = () => { bn = start; setBan(bn); dlg.close(); };
+    $("edX").onclick = $("edC").onclick = close;
+    dlg.oncancel = e => { e.preventDefault(); close(); };
+    $("edS").onclick = async () => {
+      const v = t.value.trim().slice(0, 160), m = $("edMsg"); $("edS").disabled = true;
+      let { error } = await s.sb.from("profiles").update({ bio: v, banner: bn }).eq("id", u.id);
+      let note = "";
+      if (error && /banner|column|schema cache/i.test(error.message)) { ({ error } = await s.sb.from("profiles").update({ bio: v }).eq("id", u.id)); note = "Bio saved. Banner styles are switching on soon."; if (!error) { bn = start; setBan(bn); } }
+      $("edS").disabled = false;
+      if (error) { m.textContent = error.message; m.className = "msg2 err"; return; }
+      p.bio = v; if (!note) p.banner = bn;
+      $("bioBox").innerHTML = bioView(); bindBioLink(); dlg.close(); toast(note || "Profile saved");
+    };
+    dlg.showModal();
+  };
+  const bindBioLink = () => { if ($("bioEd")) $("bioEd").onclick = openEdit; };
+  if ($("edOpen")) $("edOpen").onclick = openEdit;
+  bindBioLink();
+  const pwOpen = () => { $("pwBox").hidden = false; $("pwBtn").hidden = true; $("pw1").focus(); };
+  $("pwBtn").onclick = pwOpen;
+  $("pwBox").onsubmit = async e => {
+    e.preventDefault(); const a = $("pw1").value, b = $("pw2").value, m = $("pwMsg"), say = (t, ok) => { m.textContent = t; m.className = "msg2 " + (ok ? "ok" : "err"); };
+    if (a.length < 8) return say("Password needs at least 8 characters."); if (a !== b) return say("The two passwords don't match.");
+    const { error } = await s.sb.auth.updateUser({ password: a }); if (error) return say(error.message);
+    $("pw1").value = $("pw2").value = ""; say("Password changed.", true);
+  };
+  if (RECOVERY) { pwOpen(); $("pwMsg").textContent = "Set a new password for your account."; $("pwMsg").className = "msg2 ok"; $("pwBox").scrollIntoView({ block: "center" }); }
 }
 
 </script>
