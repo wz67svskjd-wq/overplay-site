@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797630245">
+<link rel="stylesheet" href="site.css?v=1797630285">
 <style>
 .top{padding:clamp(28px,4vw,48px) max(5vw,16px) 0}
 .top .wrap{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:0}
@@ -43,6 +43,17 @@ table.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;f
 .key span{display:inline-flex;align-items:center;gap:8px}
 .key b{width:3px;height:14px;display:inline-block}
 @media(max-width:640px){.hide-s{display:none}.st td,.st th{padding-inline:7px}.st td.tm span{gap:9px}}
+
+.pst{margin-top:44px}.pst h2{margin-bottom:4px}.pst-sub{color:var(--mute,#6b6480);margin:0 0 18px;font-size:14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.pc{background:#fff;border-radius:14px;box-shadow:0 1px 2px #1d0f3814;overflow:hidden}
+.pc h3{margin:0;padding:12px 16px;font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b6480;border-bottom:1px solid #eee9f5}
+.pc ol{list-style:none;margin:0;padding:0}
+.pc li{display:grid;grid-template-columns:22px 26px minmax(0,1fr) auto;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid #f3f0f8}
+.pc li:last-child{border-bottom:0}.pc li:first-child{background:#f6f2ff}
+.pc .n{font-weight:700;color:#8a82a3;font-size:13px}.pc img{width:24px;height:24px;object-fit:contain}
+.pc .who{min-width:0}.pc .who b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pc .who small{display:block;color:#8a82a3;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .v{font:400 22px Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -79,6 +90,7 @@ table.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;f
       </table>
     </div>
     <div class="key" id="legend"></div>
+    <section class="pst" id="pst" hidden><h2>Player stats</h2><p class="pst-sub" id="pstsub"></p><div class="pgrid" id="pgrid"></div></section>
   </div>
 </main>
 <footer class="band">
@@ -112,6 +124,38 @@ function show(code) {
   $("legend").innerHTML = zones.map(z => `<span><b style="background:${ZC(z)}"></b>${esc(ZL(z))}</span>`).join("")
     + `<span><i class="fm"><i class="W"></i></i>Win</span><span><i class="fm"><i></i></i>Draw</span><span><i class="fm"><i class="L"></i></i>Loss</span>`;
   try { history.replaceState(null, "", "#" + c.code.replace(/\./g, "-")); } catch (e) {}
+  stats(c.code);
+}
+
+let GP = null;
+const STATS = [
+  ["Top scorers", p => p.g, v => v, 0],
+  ["Assists", p => p.a, v => v, 0],
+  ["Goal contributions", p => p.g + p.a, v => v, 0],
+  ["Overplay Rating", p => p.min >= 600 ? p.r : null, v => v.toFixed(1), 0],
+  ["Goals per 90", p => p.min >= 900 ? p.g / p.min * 90 : null, v => v.toFixed(2), 0],
+  ["Key passes", p => p.x && p.x.kp, v => v, 0],
+  ["Shots on target", p => p.x && p.x.sot, v => v, 0],
+  ["Dribbles completed", p => p.x && p.x.drs, v => v, 0],
+  ["Tackles + interceptions", p => p.x && (p.x.tk || 0) + (p.x.int || 0), v => v, 0],
+  ["Clean sheets", p => p.pos === "G" && p.x ? p.x.cs : null, v => v, 0],
+  ["Saves", p => p.pos === "G" && p.x ? p.x.sv : null, v => v, 0],
+  ["Yellow cards", p => p.x && p.x.yc, v => v, 0]];
+function stats(code) {
+  const box = $("pst");
+  const go = () => {
+    const ps = GP.filter(p => p.lg === code);
+    if (!ps.length) { box.hidden = true; return; }
+    box.hidden = false;
+    $("pstsub").textContent = "This season, league matches. Ratings and per-90 stats need enough minutes. Data: Overplay, licensed match data.";
+    $("pgrid").innerHTML = STATS.map(([t, f, fmt]) => {
+      const top = ps.map(p => ({ p, v: f(p) })).filter(o => o.v != null && o.v > 0).sort((a, b) => b.v - a.v).slice(0, 5);
+      if (!top.length) return "";
+      return `<div class="pc"><h3>${esc(t)}</h3><ol>${top.map((o, i) => `<li><span class="n">${i + 1}</span>${o.p.teamId ? `<img src="crests/${Number(o.p.teamId)}.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : "<span></span>"}<span class="who"><b>${esc(o.p.name)}</b><small>${esc(o.p.team)}</small></span><span class="v">${fmt(o.v)}</span></li>`).join("")}</ol></div>`;
+    }).join("");
+  };
+  if (GP) return go();
+  fetch("data/games.json").then(r => r.json()).then(d => { GP = d.players; go(); }).catch(() => { box.hidden = true; });
 }
 fetch("data/tables.json").then(r => r.json()).then(d => {
   data = d;
@@ -122,6 +166,6 @@ fetch("data/tables.json").then(r => r.json()).then(d => {
 }).catch(() => { $("title").textContent = "Tables could not load. Try again later."; });
 }
 </script>
-<script src="acct.js?v=1797630245"></script>
+<script src="acct.js?v=1797630285"></script>
 </body>
 </html>
