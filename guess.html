@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Guess the Player · Overplay Games</title>
+<meta name="description" content="Guess the Player: a mystery footballer, eight guesses, clues on club, nation, position, age and goals. New daily player every day.">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="games.css">
+<style>
+.modes{display:flex;gap:8px}
+.modes button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #3a2766;background:transparent;color:#b9aed6;font:700 13px Inter,sans-serif;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--w);color:var(--pd);border-color:var(--w)}
+.mystery{display:flex;align-items:center;gap:18px;padding:18px 20px;margin:14px 0}
+.mystery .q{width:64px;height:64px;border-radius:50%;background:var(--lav);color:var(--pd);display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:36px;flex:none}
+.mystery b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;text-transform:uppercase;line-height:1}
+.mystery span{color:#9d90c6;font-size:14px}
+.left{margin-left:auto;text-align:right}
+.left b{font-size:40px}
+.board{margin-top:14px;display:grid;gap:8px}
+.hdr,.row{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(5,minmax(0,1fr));gap:8px}
+.hdr span{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7d6db3;text-align:center}
+.hdr span:first-child{text-align:left;padding-left:4px}
+.row>div{min-height:66px;border-radius:12px;background:#1c1240;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-weight:800;font-size:15px;padding:6px;animation:pop .35s both}
+.row>div:first-child{align-items:flex-start;text-align:left;padding:8px 14px;background:#120a2b;border:1px solid #2c1d57}
+.row>div:first-child small{color:#9d90c6;font-weight:600;font-size:12px}
+.row>div small{font-size:11px;font-weight:700;opacity:.85}
+.row .y{background:#e8b931;color:#241500}.row .gr{background:#2fbf71;color:#04200f}
+.row>div:nth-child(2){animation-delay:.08s}.row>div:nth-child(3){animation-delay:.16s}.row>div:nth-child(4){animation-delay:.24s}.row>div:nth-child(5){animation-delay:.32s}.row>div:nth-child(6){animation-delay:.4s}
+@media(max-width:640px){.hdr,.row{grid-template-columns:repeat(5,minmax(0,1fr))}.row>div:first-child{grid-column:1/-1;min-height:0}.hdr span:first-child{display:none}.row>div{min-height:56px;font-size:13px}}
+.done{text-align:center;padding:28px 20px;margin-top:14px;background:var(--lav);color:var(--pd);border-radius:18px}
+.done h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,6vw,72px);line-height:.9;margin:6px 0}
+.done .who{display:inline-flex;align-items:center;gap:10px;font-weight:800;margin:6px 0 14px}
+.key{display:flex;gap:16px;flex-wrap:wrap;color:#9d90c6;font-size:13px;margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <div class="links">
+      <a href="index.html#what">What we do</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html" aria-current="page">Games</a>
+      <a href="engine.html">Engine</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="ghead">
+      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Guess the <em>Player</em></h1><p class="gsub">Top-five-league players with 900+ minutes this season. Green is a match, yellow is close, arrows point to the answer.</p></div>
+      <div class="modes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button></div>
+    </div>
+    <div class="panel mystery"><div class="q">?</div><div><b>Who is it?</b><br><span id="hint">Type any player to start</span></div><div class="left"><b class="stat" id="lft" style="display:block;font-family:Anton,Impact,sans-serif">8</b><span>guesses left</span></div></div>
+    <div class="find"><input id="in" placeholder="Search a player" aria-label="Search a player"></div>
+    <div class="board" id="board"><div class="hdr"><span>Player</span><span>Club</span><span>Nation</span><span>Pos</span><span>Age</span><span>Goals</span></div></div>
+    <div id="end"></div>
+    <div class="key"><span><i style="background:#2fbf71"></i>Match</span><span><i style="background:#e8b931"></i>Close (same league, age ±2, goals ±3)</span><span><i style="background:#1c1240"></i>No</span></div>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <img src="overplay-wordmark.png" alt="Overplay">
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js"></script>
+<script>
+
+const { esc, crest, flag, store, load, seeded, today, toast } = OP;
+const MAX = 8, TOP = ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1"];
+let all = [], pool = [], answer, guesses = [], mode = "daily", over = false;
+const $ = id => document.getElementById(id);
+load().then(ps => {
+  all = ps.filter(p => TOP.includes(p.lg) && p.min >= 900);
+  pool = all.filter(p => p.g + p.a >= 4 || (p.r || 0) >= 7.2).sort((a, b) => a.id - b.id);
+  OP.search($("in"), () => all, guess);
+  start();
+});
+$("modes").onclick = e => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.m; $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); start(); };
+function start() {
+  guesses = []; over = false; $("end").innerHTML = ""; $("in").disabled = false;
+  if (mode === "daily") { const r = seeded(today()); answer = pool[Math.floor(r() * pool.length)]; const s = store.get("guess.daily", null); if (s && s.day === today()) guesses = s.ids.map(id => all.find(p => p.id === id)).filter(Boolean); }
+  else answer = pool[Math.floor(Math.random() * pool.length)];
+  render();
+  if (guesses.some(g => g.id === answer.id) || guesses.length >= MAX) finish();
+}
+function arrow(a, b) { return a === b ? "" : b > a ? " ▲" : " ▼"; }
+function row(p) {
+  const A = answer;
+  const club = p.teamId === A.teamId ? "gr" : p.lg === A.lg ? "y" : "";
+  const nat = p.nat === A.nat ? "gr" : "", pos = p.pos === A.pos ? "gr" : "";
+  const age = p.age === A.age ? "gr" : Math.abs(p.age - A.age) <= 2 ? "y" : "", gl = p.g === A.g ? "gr" : Math.abs(p.g - A.g) <= 3 ? "y" : "";
+  return `<div class="row"><div><b>${esc(p.full)}</b><small>${esc(p.team)}</small></div>
+    <div class="${club}">${crest(p.teamId)}<small>${esc(p.league)}</small></div>
+    <div class="${nat}">${flag(p.flag)}<small>${esc(p.nat)}</small></div>
+    <div class="${pos}">${OP.SHORT[p.pos]}</div>
+    <div class="${age}">${p.age}${arrow(p.age, A.age)}</div>
+    <div class="${gl}">${p.g}${arrow(p.g, A.g)}</div></div>`;
+}
+function render() {
+  $("board").innerHTML = `<div class="hdr"><span>Player</span><span>Club</span><span>Nation</span><span>Pos</span><span>Age</span><span>Goals</span></div>` + guesses.map(row).join("");
+  $("lft").textContent = MAX - guesses.length;
+  $("hint").textContent = guesses.length ? `${guesses.length} guess${guesses.length > 1 ? "es" : ""} so far` : "Type any player to start";
+}
+function guess(p) {
+  if (over) return;
+  if (guesses.some(g => g.id === p.id)) return toast("Already guessed");
+  guesses.push(p);
+  if (mode === "daily") store.set("guess.daily", { day: today(), ids: guesses.map(g => g.id) });
+  render();
+  if (p.id === answer.id || guesses.length >= MAX) setTimeout(finish, 500);
+}
+function finish() {
+  over = true; $("in").disabled = true;
+  const won = guesses.some(g => g.id === answer.id);
+  const grid = guesses.map(p => [p.teamId === answer.teamId ? "🟩" : p.lg === answer.lg ? "🟨" : "⬛", p.nat === answer.nat ? "🟩" : "⬛", p.pos === answer.pos ? "🟩" : "⬛", p.age === answer.age ? "🟩" : Math.abs(p.age - answer.age) <= 2 ? "🟨" : "⬛", p.g === answer.g ? "🟩" : Math.abs(p.g - answer.g) <= 3 ? "🟨" : "⬛"].join("")).join("\n");
+  const txt = `Overplay · Guess the Player ${mode === "daily" ? today() : ""}\n${won ? guesses.length : "X"}/${MAX}\n${grid}\noverplay.info/guess.html`;
+  $("end").innerHTML = `<div class="done pop"><span style="font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase">${won ? `Got it in ${guesses.length}` : "Out of guesses"}</span>
+    <h2>${esc(answer.full)}</h2><div class="who">${crest(answer.teamId)}${esc(answer.team)} · ${flag(answer.flag)} ${esc(answer.nat)} · ${answer.g} goals</div><br>
+    ${mode === "free" ? `<button class="gbtn" style="background:var(--pd);color:var(--w)" id="nx">Next player</button>` : `<button class="gbtn" style="background:var(--pd);color:var(--w)" id="cp">Copy result</button> <button class="gbtn" style="background:transparent;color:var(--pd);box-shadow:inset 0 0 0 2px var(--pd)" id="fr">Play unlimited</button>`}</div>`;
+  if ($("nx")) $("nx").onclick = start;
+  if ($("cp")) $("cp").onclick = () => navigator.clipboard?.writeText(txt).then(() => toast("Copied"), () => toast("Couldn't copy"));
+  if ($("fr")) $("fr").onclick = () => $("modes").querySelector('[data-m="free"]').click();
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Overplay Games</title>
+<meta name="description" content="Free football games from Overplay: Overplay Career, Higher or Lower, Guess the Player, Football Grid and more, built on this season's real stats.">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="games.css">
+<style>
+.top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.top h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(64px,12vw,150px);line-height:.82;margin:0}
+.top p{color:#b9aed6;max-width:36ch;margin:0 0 6px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;min-height:200px;padding:20px;border-radius:16px;background:#120a2b;border:1px solid #2c1d57;color:var(--w);text-decoration:none;overflow:hidden;transition:transform .15s,border-color .15s}
+a.tile:hover{transform:translateY(-3px);border-color:var(--lav)}
+.tile .no{font-family:Anton,Impact,sans-serif;font-size:15px;color:#7d6db3;letter-spacing:.06em}
+.tile h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;line-height:.95;margin:auto 0 0}
+.tile p{color:#b9aed6;font-size:14px;line-height:1.45;margin:0}
+.tile .go{position:absolute;top:18px;right:18px;font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--lav);color:var(--pd)}
+.tile.soon{opacity:.55}
+.tile.soon .go{background:transparent;color:#9d90c6;box-shadow:inset 0 0 0 1.5px #3a2766}
+.tile.hero{grid-column:span 2;grid-row:span 2;background:var(--lav);color:var(--pd);border:0;min-height:412px;padding:28px}
+@media(max-width:520px){.tile.hero{grid-column:auto;min-height:320px}}
+.tile.hero::before{content:"";position:absolute;right:-90px;top:-90px;width:380px;aspect-ratio:1;border-radius:50%;border:3px solid #2f185733}
+.tile.hero::after{content:"";position:absolute;right:20px;top:20px;width:200px;aspect-ratio:1;border-radius:50%;border:3px solid #2f185722}
+.tile.hero .no{color:#5b3fa0}
+.tile.hero h2{font-size:clamp(52px,6vw,88px);position:relative}
+.tile.hero p{color:#3b2178;font-size:17px;font-weight:600;max-width:30ch;position:relative}
+.tile.hero .go{background:var(--pd);color:var(--w);font-size:14px;padding:10px 16px;z-index:1}
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <div class="links">
+      <a href="index.html#what">What we do</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html" aria-current="page">Games</a>
+      <a href="engine.html">Engine</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="top"><h1>Games</h1><p>Free to play, on any phone. Built on this season's real stats from 8 leagues.</p></div>
+    <div class="tiles">
+      <a class="tile hero" href="career.html"><span class="no">01</span><h2>Overplay Career</h2><p>Live a whole career in five minutes. Every choice changes it.</p><span class="go">Play</span></a>
+      <a class="tile" href="higher-lower.html"><span class="no">02</span><h2>Higher or Lower</h2><p>Goals, assists, minutes, ratings. Keep the streak going.</p><span class="go">Play</span></a>
+      <a class="tile" href="guess.html"><span class="no">03</span><h2>Guess the Player</h2><p>A mystery player. Eight guesses. Clues get warmer.</p><span class="go">Play</span></a>
+      <a class="tile" href="grid.html"><span class="no">04</span><h2>Football Grid</h2><p>Fill nine squares. Club meets country, position or stat.</p><span class="go">Play</span></a>
+      <div class="tile soon"><span class="no">05</span><h2>Career Path</h2><p>Name the player from the clubs he played for.</p><span class="go">Soon</span></div>
+      <div class="tile soon"><span class="no">06</span><h2>Guess the Fee</h2><p>How much did that transfer cost?</p><span class="go">Soon</span></div>
+      <div class="tile soon"><span class="no">07</span><h2>Missing XI</h2><p>One line-up, gaps in it. Fill them.</p><span class="go">Soon</span></div>
+      <div class="tile soon"><span class="no">08</span><h2>Football Wordle</h2><p>One surname a day. Six tries.</p><span class="go">Soon</span></div>
+      <div class="tile soon"><span class="no">09</span><h2>Tic-Tac-Toe</h2><p>Two players, one grid, one phone.</p><span class="go">Soon</span></div>
+      <div class="tile soon"><span class="no">10</span><h2>Connections</h2><p>Sixteen players. Four hidden groups.</p><span class="go">Soon</span></div>
+      <div class="tile soon"><span class="no">11</span><h2>Guess the Rating</h2><p>What did he get? Closest wins.</p><span class="go">Soon</span></div>
+      <div class="tile soon"><span class="no">12</span><h2>Budget XI</h2><p>Build an eleven under a budget.</p><span class="go">Soon</span></div>
+    </div>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <img src="overplay-wordmark.png" alt="Overplay">
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Football Grid · Overplay Games</title>
+<meta name="description" content="Football Grid: three clubs, three conditions, nine squares. Name a player who fits both, using this season's real stats.">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="games.css">
+<style>
+.gridwrap{display:grid;grid-template-columns:minmax(0,640px) 260px;justify-content:start;gap:18px;align-items:start;margin-top:6px}
+@media(max-width:900px){.gridwrap{grid-template-columns:1fr}}
+.gg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:640px;width:100%}
+.gg .lbl{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:8px;font-family:Anton,Impact,sans-serif;font-size:clamp(14px,1.8vw,20px);text-transform:uppercase;line-height:1}
+.gg .lbl img.crest{width:52px;height:52px}
+.gg .lbl img.flag{width:52px;height:36px}
+.gg .lbl .big{font-size:clamp(28px,3.4vw,44px);color:var(--lav)}
+.gg .corner{background:var(--lav);color:var(--pd);border-radius:14px;font-size:clamp(22px,2.6vw,34px)}
+.gg button.cell{aspect-ratio:1;border-radius:14px;border:2px dashed #3a2766;background:#120a2b;color:#7d6db3;font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;transition:border-color .15s,background .15s}
+.gg button.cell:hover{border-color:var(--lav);color:var(--w)}
+.gg button.cell.on{border:2px solid var(--lav);background:#1c1240}
+.gg button.cell.got{border:0;background:var(--lav);color:var(--pd);cursor:default;text-transform:none;letter-spacing:0;font-size:clamp(12px,1.4vw,15px);animation:pop .35s both}
+.gg button.cell.got img{width:34px;height:34px}
+.gg button.cell.miss{border:0;background:#1c1240;color:#9d90c6;cursor:default;text-transform:none;letter-spacing:0}
+.side{padding:18px;display:grid;gap:14px}
+.side .stat{justify-content:space-between}
+.side .stat div{text-align:left}
+.side p{color:#b9aed6;font-size:14px;margin:0}
+.dlg{position:fixed;inset:0;background:#07051acc;display:grid;place-items:start center;padding:12vh 16px 0;z-index:40}
+.dlg .box{width:min(520px,100%);padding:20px;display:grid;gap:12px}
+.dlg h3{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;line-height:1}
+.dlg .x{justify-self:end;background:none;border:0;color:#9d90c6;font:700 14px Inter,sans-serif;cursor:pointer}
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <div class="links">
+      <a href="index.html#what">What we do</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html" aria-current="page">Games</a>
+      <a href="engine.html">Engine</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Football <em>Grid</em></h1><p class="gsub">Pick a square and name a player who fits his row and his column this season. Each player only once.</p></div></div>
+    <div class="gridwrap">
+      <div class="gg" id="gg"></div>
+      <aside class="panel side">
+        <div class="stat"><div><b id="sc">0</b><span>Correct</span></div><div><b id="lf">12</b><span>Guesses left</span></div></div>
+        <p>Rows are clubs. Columns can be a country, a position or a season stat. Stats count league games only.</p>
+        <button class="gbtn" id="new">New grid</button>
+        <button class="gbtn ghost" id="give">Show answers</button>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <img src="overplay-wordmark.png" alt="Overplay">
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js"></script>
+<script>
+
+const { esc, crest, flag, store, load, seeded, today, toast, shuffle } = OP;
+const TOP = ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1"];
+let all = [], rows, cols, cells, left, score, used, rnd;
+const $ = id => document.getElementById(id);
+const COND = [];
+load().then(ps => {
+  all = ps.filter(p => TOP.includes(p.lg));
+  const nats = {}; all.forEach(p => nats[p.nat] = (nats[p.nat] || 0) + 1);
+  Object.entries(nats).filter(([, n]) => n >= 25).forEach(([n]) => { const f = all.find(p => p.nat === n).flag; COND.push({ k: "nat:" + n, html: `${flag(f)}<span>${esc(n)}</span>`, t: p => p.nat === n }); });
+  [["G", "Goalkeeper"], ["D", "Defender"], ["M", "Midfielder"], ["F", "Forward"]].forEach(([c, n]) => COND.push({ k: "pos:" + c, html: `<span class="big">${OP.SHORT[c]}</span><span>${n}</span>`, t: p => p.pos === c }));
+  COND.push({ k: "g5", html: `<span class="big">5+</span><span>League goals</span>`, t: p => p.g >= 5 });
+  COND.push({ k: "a3", html: `<span class="big">3+</span><span>Assists</span>`, t: p => p.a >= 3 });
+  COND.push({ k: "u23", html: `<span class="big">U23</span><span>Under 23</span>`, t: p => p.age < 23 });
+  COND.push({ k: "o30", html: `<span class="big">30+</span><span>Aged 30+</span>`, t: p => p.age >= 30 });
+  COND.push({ k: "r7", html: `<span class="big">7.0+</span><span>Overplay Rating</span>`, t: p => (p.r || 0) >= 7 });
+  start(true);
+});
+const fits = (p, r, c) => p.teamId === r.id && c.t(p);
+function make(rand) {
+  const clubs = {}; all.forEach(p => { (clubs[p.teamId] ||= { id: p.teamId, name: p.team, n: 0 }).n++; });
+  const cl = Object.values(clubs).filter(c => c.n >= 16).sort((a, b) => a.id - b.id);
+  for (let tries = 0; tries < 400; tries++) {
+    const R = [], C = [];
+    while (R.length < 3) { const c = cl[Math.floor(rand() * cl.length)]; if (!R.includes(c)) R.push(c); }
+    const pool = COND.slice().sort(() => rand() - .5);
+    for (const c of pool) {
+      if (C.length === 3) break;
+      if (C.some(x => x.k.split(":")[0] === c.k.split(":")[0] && x.k.startsWith("nat") === c.k.startsWith("nat") && c.k.startsWith("nat"))) { if (C.filter(x => x.k.startsWith("nat")).length >= 1) continue; }
+      if (C.some(x => x.k.startsWith("pos") && c.k.startsWith("pos"))) continue;
+      if (R.every(r => all.some(p => fits(p, r, c)))) C.push(c);
+    }
+    if (C.length === 3) return [R, C];
+  }
+}
+function start(daily) {
+  rnd = daily ? seeded(today()) : Math.random;
+  [rows, cols] = make(rnd);
+  cells = Array(9).fill(null); left = 12; score = 0; used = new Set();
+  render();
+}
+function render() {
+  let h = `<div class="lbl corner">Grid</div>` + cols.map(c => `<div class="lbl">${c.html}</div>`).join("");
+  rows.forEach((r, i) => {
+    h += `<div class="lbl">${crest(r.id)}<span>${esc(r.name)}</span></div>`;
+    cols.forEach((c, j) => {
+      const k = i * 3 + j, v = cells[k];
+      h += v ? (v.miss ? `<button class="cell miss" disabled>${esc(v.miss)}</button>` : `<button class="cell got" disabled>${crest(v.teamId)}<b>${esc(v.full)}</b></button>`)
+        : `<button class="cell" data-k="${k}" ${left ? "" : "disabled"}>+<span>Pick</span></button>`;
+    });
+  });
+  $("gg").innerHTML = h; $("sc").textContent = score; $("lf").textContent = left;
+}
+$("gg").onclick = e => { const b = e.target.closest("button.cell[data-k]"); if (b && left) ask(+b.dataset.k, b); };
+function ask(k, btn) {
+  btn.classList.add("on");
+  const r = rows[Math.floor(k / 3)], c = cols[k % 3];
+  const d = document.createElement("div"); d.className = "dlg";
+  d.innerHTML = `<div class="panel box"><button class="x" type="button">Close ✕</button><h3>${esc(r.name)} × ${c.html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()}</h3><div class="find"><input placeholder="Search a player" aria-label="Search a player"></div></div>`;
+  document.body.append(d);
+  const inp = d.querySelector("input"); inp.focus();
+  const close = () => { d.remove(); btn.classList.remove("on"); };
+  d.querySelector(".x").onclick = close; d.onclick = e => { if (e.target === d) close(); };
+  OP.search(inp, () => all, p => {
+    if (used.has(p.id)) { toast("Already used"); return; }
+    left--;
+    if (fits(p, r, c)) { cells[k] = p; used.add(p.id); score++; }
+    else toast(`No: ${p.full} doesn't fit`);
+    close(); render();
+    if (score === 9) toast("Perfect grid!");
+    else if (!left) toast(`Out of guesses: ${score}/9`);
+  });
+}
+$("new").onclick = () => start(false);
+$("give").onclick = () => {
+  rows.forEach((r, i) => cols.forEach((c, j) => { const k = i * 3 + j; if (!cells[k]) { const a = all.filter(p => fits(p, r, c)).sort((x, y) => y.min - x.min)[0]; cells[k] = { miss: a ? a.full : "–" }; } }));
+  left = 0; render();
+};
+
+</script>
+</body>
+</html>

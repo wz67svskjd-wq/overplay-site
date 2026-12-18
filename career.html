@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Overplay Career</title>
+<meta name="description" content="Overplay Career: live a whole football career in five minutes. One decision every season, real clubs, real stakes.">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="games.css">
+<style>
+.start{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;min-height:62vh}
+@media(max-width:860px){.start{grid-template-columns:1fr;min-height:0}}
+.start h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(64px,11vw,140px);line-height:.84;margin:0}
+.start h1 em{font-style:normal;color:var(--lav);display:block}
+.start p{color:#b9aed6;font-size:18px;max-width:38ch}
+.form{padding:24px;display:grid;gap:16px}
+.form label{font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6}
+.form input{width:100%;margin-top:8px;font:700 22px Inter,sans-serif;padding:14px 16px;border-radius:12px;border:2px solid #3a2766;background:#0c0620;color:var(--w);outline:none}
+.form input:focus{border-color:var(--lav)}
+.posb{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.posb button{min-height:64px;border-radius:12px;border:2px solid #3a2766;background:#0c0620;color:var(--w);font-family:Anton,Impact,sans-serif;font-size:24px;cursor:pointer}
+.posb button[aria-pressed=true]{background:var(--lav);color:var(--pd);border-color:var(--lav)}
+.hud{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:16px 20px;margin-bottom:14px}
+.hud .club{display:flex;align-items:center;gap:14px;min-width:0}
+.hud .club img{width:52px;height:52px}
+.hud .club b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud .club span{color:#9d90c6;font-size:13px}
+.ovr{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--lav);color:var(--pd);font-family:Anton,Impact,sans-serif;font-size:36px;line-height:1;position:relative}
+.ovr small{position:absolute;bottom:-8px;font:800 10px Inter,sans-serif;letter-spacing:.1em;background:var(--pd);color:var(--lav);padding:2px 6px;border-radius:6px}
+.hud .stat{justify-content:end}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.hud{grid-template-columns:auto 1fr}.hud .stat{grid-column:1/-1;justify-content:space-between}.hud .stat div{text-align:left}}
+.card{padding:clamp(22px,3vw,34px);background:var(--lav);color:var(--pd);border-radius:18px;min-height:320px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;right:-70px;bottom:-70px;width:240px;aspect-ratio:1;border-radius:50%;border:3px solid #2f185722}
+.card .when{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5b3fa0}
+.card h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,4.6vw,56px);line-height:.95;margin:10px 0 12px}
+.card p{font-size:18px;font-weight:500;color:#2f1857;margin:0;max-width:46ch}
+.card .who{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:800}
+.card .who img{width:40px;height:40px}
+.choices{display:grid;gap:10px;margin-top:auto;padding-top:22px;position:relative;z-index:1}
+.choices button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:58px;padding:0 20px;border-radius:12px;border:0;background:var(--pd);color:var(--w);font:700 17px Inter,sans-serif;cursor:pointer;transition:transform .08s,background .15s}
+.choices button:hover{background:#2f1857}
+.choices button:active{transform:translateY(2px)}
+.choices button small{color:#b9aed6;font-weight:600;font-size:13px}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 4px}
+.res div{background:#2f18571a;border-radius:12px;padding:12px}
+.res b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:38px;line-height:1}
+.res span{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b3fa0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tags i{font-style:normal;font:800 12px Inter,sans-serif;letter-spacing:.04em;padding:6px 10px;border-radius:999px;background:var(--pd);color:var(--lav)}
+.tags i.bad{background:#ff5c6c;color:#fff}
+.log{padding:16px}
+.log h3{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9d90c6;margin:0 0 10px}
+.log ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-height:430px;overflow:auto}
+.log li{display:grid;grid-template-columns:44px 26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid #2c1d57;font-size:14px}
+.log li .y{color:#9d90c6;font-variant-numeric:tabular-nums}
+.log li .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log li .n small{display:block;color:#9d90c6;font-size:12px}
+.log li .rt{font-weight:800;min-width:38px;text-align:center;padding:3px 0;border-radius:6px;background:#2a1a5a}
+.log li .rt.t{background:var(--lav);color:var(--pd)}
+.log .empty{color:#7d6db3;font-size:14px}
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.end{grid-template-columns:1fr}}
+.cc{background:var(--lav);color:var(--pd);border-radius:20px;padding:28px;position:relative;overflow:hidden}
+.cc::before{content:"";position:absolute;right:-80px;top:-80px;width:300px;aspect-ratio:1;border-radius:50%;border:3px solid #2f185726}
+.cc .lbl{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5b3fa0}
+.cc h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(46px,6vw,76px);line-height:.9;margin:8px 0 4px}
+.cc .verdict{display:inline-block;margin-top:8px;font-family:Anton,Impact,sans-serif;font-size:26px;text-transform:uppercase;background:var(--pd);color:var(--lav);padding:6px 14px;border-radius:10px}
+.cc .big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.cc .big div{background:#2f18571a;border-radius:12px;padding:12px}
+.cc .big b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;line-height:1}
+.cc .big span{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5b3fa0}
+.cc .clubs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cc .clubs span{display:inline-flex;align-items:center;gap:8px;background:#fff9;border-radius:999px;padding:5px 12px 5px 6px;font-weight:700;font-size:14px}
+.cc .clubs img{width:24px;height:24px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <div class="links">
+      <a href="index.html#what">What we do</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html" aria-current="page">Games</a>
+      <a href="engine.html">Engine</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap" id="app"></div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <img src="overplay-wordmark.png" alt="Overplay">
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js"></script>
+<script>
+
+const { esc, crest, store, toast } = OP;
+const LG = { "eng.1": ["Premier League", 92], "esp.1": ["LaLiga", 90], "ger.1": ["Bundesliga", 87], "ita.1": ["Serie A", 87], "fra.1": ["Ligue 1", 83], "por.1": ["Liga Portugal", 74], "ned.1": ["Eredivisie", 73], "esp.2": ["LaLiga Hypermotion", 62] };
+const POSN = { G: "Goalkeeper", D: "Defender", M: "Midfielder", F: "Forward" };
+const R = (a, b) => a + Math.random() * (b - a), RI = (a, b) => Math.floor(R(a, b + 1)), C = (x, a, b) => Math.max(a, Math.min(b, x));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+let CLUBS = [], S;
+const $ = id => document.getElementById(id), app = $("app");
+
+fetch("data/tables.json").then(r => r.json()).then(d => {
+  for (const c of d.comps) {
+    if (!LG[c.code]) continue;
+    const n = c.rows.length;
+    for (const r of c.rows) CLUBS.push({ id: r.logo.match(/teams\/(\d+)/)?.[1], name: r.team, lg: c.code, str: Math.round(LG[c.code][1] + 8 - 18 * (r.rank - 1) / (n - 1)) });
+  }
+  startScreen();
+});
+
+function clubNear(target, not) {
+  const pool = CLUBS.filter(c => c.name !== not && Math.abs(c.str - target) <= 5);
+  return pick(pool.length ? pool : CLUBS);
+}
+
+function startScreen() {
+  let pos = "F";
+  app.innerHTML = `<section class="start">
+    <div><a class="back" href="games.html" style="color:#a99bd0;text-decoration:none;font-weight:600;font-size:14px">← All games</a>
+      <h1>Overplay <em>Career</em></h1>
+      <p>You're 16 and just signed your first deal. One decision every season. Play it right and you lift trophies. Get it wrong and you're done at 29.</p>
+      <p style="font-size:14px;color:#7d6db3">Best career so far: <b style="color:var(--w)" id="best"></b></p></div>
+    <div class="panel form">
+      <label>Your name<input id="nm" maxlength="22" placeholder="e.g. Alex Moreno"></label>
+      <div><label>Position</label><div class="posb" id="posb">${["G", "D", "M", "F"].map(p => `<button type="button" data-p="${p}" aria-pressed="${p === pos}">${OP.SHORT[p]}</button>`).join("")}</div></div>
+      <button class="gbtn" id="go" style="margin-top:6px">Start career →</button>
+    </div></section>`;
+  const b = store.get("career.best", null);
+  $("best").textContent = b ? `${b.name}, ${b.verdict} (${b.score} pts)` : "none yet";
+  $("posb").onclick = e => { const x = e.target.closest("button"); if (!x) return; pos = x.dataset.p; $("posb").querySelectorAll("button").forEach(y => y.setAttribute("aria-pressed", y === x)); };
+  $("go").onclick = () => {
+    const name = $("nm").value.trim() || "Alex Moreno";
+    const start = clubNear(RI(56, 66));
+    S = { name, pos, age: 16, year: 2027, ovr: RI(52, 58), pot: RI(74, 95), club: start, wage: 1, fame: 0, apps: 0, g: 0, a: 0, trophies: [], poty: 0, caps: 0, seasons: [], clubs: [start], gym: 0, focus: 0, inj: 0, done: false, peak: 0 };
+    nextEvent();
+  };
+}
+
+function hud() {
+  return `<div class="panel hud">
+    <div class="ovr">${S.ovr}<small>OVR</small></div>
+    <div class="club">${crest(S.club.id).replace('class="crest"', "")}<div style="min-width:0"><b>${esc(S.club.name)}</b><span>${esc(LG[S.club.lg][0])} · ${esc(S.name)} · ${POSN[S.pos]}</span></div></div>
+    <div class="stat"><div><b>${S.age}</b><span>Age</span></div><div><b>${S.apps}</b><span>Apps</span></div><div><b>${S.pos === "G" ? S.seasons.reduce((t, s) => t + s.cs, 0) : S.g}</b><span>${S.pos === "G" ? "Clean sheets" : "Goals"}</span></div><div><b>${S.trophies.length}</b><span>Trophies</span></div></div>
+  </div>`;
+}
+function logPanel() {
+  return `<aside class="panel log"><h3>Career so far</h3>${S.seasons.length ? `<ol>${S.seasons.slice().reverse().map(s => `<li><span class="y">${s.yr}</span>${crest(s.club.id)}<span class="n">${esc(s.club.name)}<small>${s.apps} apps · ${S.pos === "G" ? s.cs + " clean sheets" : s.g + " goals, " + s.a + " assists"}${s.tr.length ? " · " + s.tr.join(", ") : ""}</small></span><span class="rt${s.r >= 8 ? " t" : ""}">${s.apps ? s.r.toFixed(1) : "–"}</span></li>`).join("")}</ol>` : `<p class="empty">Your seasons will show up here.</p>`}</aside>`;
+}
+function screen(cardHtml) { app.innerHTML = hud() + `<div class="stage">${cardHtml}${logPanel()}</div>`; }
+
+function events() {
+  const E = [], a = S.age, o = S.ovr, str = S.club.str;
+  const need = str * .8 + 5;
+  // transfer offer
+  if (a >= 17) {
+    const up = clubNear(C(o + RI(6, 18), 55, 100), S.club.name);
+    if (up.str > str) E.push({ w: 3, when: "Transfer window", t: `${up.name} want you`, p: `They play in the ${LG[up.lg][0]} and see you as a big part of their plans. Bigger stage, bigger wages, more competition for a place.`, club: up,
+      c: [["Sign for " + up.name, "Move up", () => move(up, "Signed for " + up.name)], ["Stay where you are", "Keep your place", () => ({ note: "Stayed loyal" })]] });
+  }
+  // loan
+  if (a <= 21 && o < need) {
+    const lo = clubNear(C(o + 2, 50, 85), S.club.name);
+    E.push({ w: 3, when: "Pre-season", t: "The coach wants you on loan", p: `You're not getting minutes. ${lo.name} would play you every week for a season.`, club: lo,
+      c: [["Go on loan to " + lo.name, "Play every week", () => { S.loan = lo; return { note: "Loan to " + lo.name }; }], ["Stay and fight", "Risky", () => ({ note: "Stayed to fight for a place" })]] });
+  }
+  // training
+  E.push({ w: 2, when: "Summer", t: "How do you spend the summer?", p: "The squad is off for four weeks. What you do now shows up in October.",
+    c: [["Private coach, double sessions", "Faster growth, injury risk", () => { S.gym = 2; return { note: "Trained all summer" }; }], ["Train normally", "Steady", () => { S.gym = 1; return {}; }], ["Full rest", "Fresh legs, slower growth", () => { S.gym = 0; S.inj = -1; return { note: "Rested" }; }]] });
+  // sponsorship / fame
+  if (o >= 70) E.push({ w: 1, when: "Off the pitch", t: "A big boot deal is on the table", p: "Photo shoots, adverts and trips. Great money. Your agent loves it. Your coach doesn't.",
+    c: [["Sign the deal", "More fame, less focus", () => { S.fame += 3; S.focus = -1; return { note: "Signed a boot deal" }; }], ["Say no, focus on football", "", () => { S.focus = 1; return {}; }]] });
+  // late career
+  if (a >= 31) E.push({ w: 2, when: "Contract talks", t: "A last big contract abroad", p: "A club outside Europe offers the biggest wage of your life for two years. The football will be easier. Nobody will be watching.",
+    c: [["Take the money", "Ends your European career", () => { S.abroad = true; return { note: "Moved abroad" }; }], ["Stay in Europe", "", () => ({})]] });
+  if (a >= 33) E.push({ w: 3, when: "End of the road?", t: "Your body is telling you something", p: "Recovery takes longer. You could go out on your own terms now.",
+    c: [["Retire now", "End the career", () => { S.done = true; return {}; }], ["One more season", "", () => ({})]] });
+  const bag = E.flatMap(e => Array(e.w).fill(e));
+  return pick(bag);
+}
+function move(c, note) { S.club = c; if (!S.clubs.some(x => x.name === c.name)) S.clubs.push(c); return { note }; }
+
+function nextEvent() {
+  if (S.done) return finish();
+  const e = events();
+  screen(`<section class="card pop"><span class="when">${S.year}/${String(S.year + 1).slice(2)} · ${e.when}</span><h2>${esc(e.t)}</h2><p>${esc(e.p)}</p>
+    ${e.club ? `<div class="who">${crest(e.club.id).replace('class="crest"', "")}<span>${esc(e.club.name)} · ${esc(LG[e.club.lg][0])}</span></div>` : ""}
+    <div class="choices">${e.c.map((c, i) => `<button data-i="${i}"><span>${esc(c[0])}</span><small>${esc(c[1])}</small></button>`).join("")}</div></section>`);
+  app.querySelector(".choices").onclick = ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    const out = e.c[+b.dataset.i][2]() || {};
+    if (S.done) return finish();
+    if (S.abroad) return finish(true);
+    play(out.note);
+  };
+}
+
+function play(note) {
+  const club = S.loan || S.club, str = club.str, need = str * .8 + 5;
+  let share = C(.5 + (S.ovr - need) / 14 + R(-.08, .08), .04, .97);
+  if (S.age <= 17) share *= .55;
+  const tags = []; if (note) tags.push(note);
+  let missed = 0;
+  const injRisk = .1 + (S.gym === 2 ? .12 : 0) + (S.age > 30 ? .08 : 0) + (S.inj < 0 ? -.06 : 0);
+  if (Math.random() < injRisk) { missed = RI(4, 18); tags.push(`Injured, missed ${missed} games`); }
+  const apps = Math.max(0, Math.round(38 * share * R(.9, 1.03)) - missed);
+  const q = S.ovr - 60;
+  const gpa = { G: 0, D: .03 + q / 900, M: .07 + q / 300, F: .2 + q / 110 }[S.pos], apa = { G: 0, D: .04 + q / 700, M: .1 + q / 260, F: .1 + q / 300 }[S.pos];
+  const g = S.pos === "G" ? 0 : Math.max(0, Math.round(apps * Math.max(0, gpa) * R(.7, 1.3))), a = S.pos === "G" ? 0 : Math.max(0, Math.round(apps * Math.max(0, apa) * R(.6, 1.4)));
+  const cs = S.pos === "G" ? Math.round(apps * C((str - 50) / 110, .1, .5) * R(.8, 1.2)) : 0;
+  const r = apps ? C(6.0 + (S.ovr - need) / 18 + (S.focus || 0) * .1 + R(-.35, .35), 5.4, 8.9) : 0;
+  const tr = [];
+  const eff = str + (S.ovr - need) / 6 * share;
+  const lgWin = 1 / (1 + Math.exp(-(eff - 98.5) / 1.6));
+  if (apps >= 10 && Math.random() < lgWin) tr.push(LG[club.lg][0]);
+  if (apps >= 5 && Math.random() < .06 + C((str - 70) / 260, 0, .14)) tr.push("Cup");
+  if (apps >= 8 && eff >= 94 && LG[club.lg][1] >= 83 && Math.random() < .06 + (eff - 94) * .02) tr.push("European title");
+  if (S.ovr >= 86 && r >= 8.0 && apps >= 25 && Math.random() < .55) { S.poty++; tr.push("Player of the Year"); }
+  if (S.ovr >= 78 && apps >= 15) { const c = RI(3, 9); S.caps += c; if (S.caps === c) tags.push("First international cap"); }
+  // growth
+  let d;
+  if (S.age < 21) d = RI(2, 6); else if (S.age < 25) d = RI(0, 4); else if (S.age < 29) d = RI(-1, 2); else if (S.age < 32) d = RI(-3, 0); else d = RI(-5, -1);
+  if (S.ovr + d > S.pot) d = Math.min(d, RI(0, 1));
+  d += (S.gym === 2 ? 1 : S.gym === 0 ? -1 : 0) + (share < .2 && S.age < 24 ? -1 : 0) + (r >= 7.5 ? 1 : 0);
+  if (missed > 12) d -= 1;
+  const before = S.ovr;
+  S.ovr = C(S.ovr + d, 40, 99); S.peak = Math.max(S.peak, S.ovr);
+  S.apps += apps; S.g += g; S.a += a; S.trophies.push(...tr);
+  S.seasons.push({ yr: `${String(S.year).slice(2)}/${String(S.year + 1).slice(2)}`, club, apps, g, a, cs, r, tr });
+  const sAge = S.age;
+  S.age++; S.year++; S.gym = 1; S.focus = 0; S.inj = 0; S.loan = null;
+  if (S.age >= 39 || (S.age >= 34 && S.ovr < 70)) S.done = true;
+  const delta = S.ovr - before;
+  screen(`<section class="card pop"><span class="when">Season ${S.seasons.at(-1).yr} · age ${sAge}</span>
+    <h2>${apps === 0 ? "A lost season" : r >= 8 ? "A season to remember" : r >= 7 ? "A strong season" : r >= 6.2 ? "A solid season" : "A tough season"}</h2>
+    <div class="who">${crest(club.id).replace('class="crest"', "")}<span>${esc(club.name)}</span></div>
+    <div class="res"><div><b data-n="${apps}">0</b><span>Apps</span></div>${S.pos === "G" ? `<div><b data-n="${cs}">0</b><span>Clean sheets</span></div>` : `<div><b data-n="${g}">0</b><span>Goals</span></div><div><b data-n="${a}">0</b><span>Assists</span></div>`}<div><b>${apps ? r.toFixed(1) : "–"}</b><span>Rating</span></div></div>
+    <div class="tags">${tr.map(t => `<i>${esc(t)}</i>`).join("")}${tags.map(t => `<i${/Injur/.test(t) ? ' class="bad"' : ""}>${esc(t)}</i>`).join("")}<i>OVR ${delta >= 0 ? "+" : ""}${delta}</i></div>
+    <div class="choices"><button id="nx"><span>${S.done ? "See your career" : "Next season →"}</span><small>${S.done ? "Time to hang up the boots" : ""}</small></button></div></section>`);
+  app.querySelectorAll("[data-n]").forEach(el => { const n = +el.dataset.n, t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 600); el.textContent = Math.round(n * k); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  $("nx").onclick = () => S.done ? finish() : nextEvent();
+}
+
+function finish(abroad) {
+  const big = S.trophies.filter(t => t !== "Cup" && t !== "Player of the Year").length;
+  const score = Math.round(S.peak * 2 + S.apps * .3 + (S.pos === "G" ? 0 : S.g * 1.2 + S.a * .6) + S.trophies.length * 15 + big * 15 + S.poty * 60 + S.caps * .5);
+  const verdict = score >= 900 ? "All-time great" : score >= 650 ? "Club legend" : score >= 450 ? "Top-flight star" : score >= 300 ? "Solid pro" : score >= 180 ? "Journeyman" : "What could have been";
+  const best = store.get("career.best", null);
+  if (!best || score > best.score) store.set("career.best", { name: S.name, verdict, score });
+  const count = t => S.trophies.filter(x => x === t).length;
+  const tl = [...new Set(S.trophies)].map(t => `${count(t)}× ${t}`).join(", ") || "No trophies";
+  const text = `${S.name} · ${POSN[S.pos]} · ${verdict}\n${S.apps} apps · ${S.g} goals · ${S.a} assists · peak ${S.peak} OVR\n${tl}\nClubs: ${S.clubs.map(c => c.name).join(" → ")}\nPlay Overplay Career: overplay.info/career.html`;
+  app.innerHTML = `<div class="end">
+    <section class="cc pop"><span class="lbl">Career over${abroad ? " · moved abroad" : ""} · retired at ${S.age}</span><h2>${esc(S.name)}</h2>
+      <span style="font-weight:700">${POSN[S.pos]} · peak ${S.peak} OVR${S.caps ? ` · ${S.caps} caps` : ""}</span><br><span class="verdict">${verdict}</span>
+      <div class="big"><div><b>${S.apps}</b><span>Apps</span></div><div><b>${S.pos === "G" ? S.seasons.reduce((t, s) => t + s.cs, 0) : S.g}</b><span>${S.pos === "G" ? "Clean sheets" : "Goals"}</span></div><div><b>${S.trophies.length}</b><span>Trophies</span></div></div>
+      <p style="margin:16px 0 0;font-weight:700">${esc(tl)}</p>
+      <div class="clubs">${S.clubs.map(c => `<span>${crest(c.id).replace('class="crest"', "")}${esc(c.name)}</span>`).join("")}</div>
+      <div class="acts"><button class="gbtn" style="background:var(--pd);color:var(--w)" id="again">Play again</button><button class="gbtn ghost" style="color:var(--pd);box-shadow:inset 0 0 0 2px var(--pd)" id="cp">Copy result</button></div>
+    </section>${logPanel()}</div>`;
+  $("again").onclick = startScreen;
+  $("cp").onclick = () => navigator.clipboard?.writeText(text).then(() => toast("Copied. Paste it anywhere."), () => toast("Couldn't copy"));
+}
+
+</script>
+</body>
+</html>
