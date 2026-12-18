@@ -10,8 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797632155">
-<link rel="stylesheet" href="games.css?v=1797632155">
+<link rel="stylesheet" href="site.css?v=1797636363">
+<link rel="stylesheet" href="games.css?v=1797636363">
 <style>
 .bx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;margin-top:8px;align-items:start}
 @media(max-width:900px){.bx{grid-template-columns:1fr}}
@@ -169,8 +169,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797632155"></script>
-<script src="acct.js?v=1797632155"></script>
+<script src="games.js?v=1797636363"></script>
+<script src="acct.js?v=1797636363"></script>
 <script>
 
 const { esc, crest, flag, store, load, toast, shuffle } = OP;
@@ -195,7 +195,7 @@ function setPool(l) {
   const sorted = pool.slice().sort((a, b) => a.r - b.r || a.id - b.id);
   sorted.forEach((p, i) => { qv[p.id] = i / (sorted.length - 1); });
 }
-const eur = v => "€" + (v % 1 ? v.toFixed(1) : v);
+const eur = v => { const n = Number(v); return "€" + (Number.isFinite(n) ? (n % 1 ? n.toFixed(1) : n) : 0); };
 const open = pos => team.filter(s => s.pos === pos && !s.p).length;
 function setMode(m) {
   MODE = MODES[m]; SHAPE = MODE.shape; BUDGET = MODE.budget; CARDS = MODE.cards;
@@ -222,8 +222,15 @@ async function joinRoom(code, host, modeKey) {
   let sb; try { sb = await client(); } catch (e) { toast("Multiplayer is offline right now"); return menu(); }
   const ch = sb.channel("bxi-" + code, { config: { broadcast: { self: false }, presence: { key: UID } } });
   window.MP = { sb, ch, code, host, ready: false };
-  ch.on("broadcast", { event: "start" }, ({ payload }) => { if (!host && !MP.ready) { MP.ready = true; beginMP(payload); } })
-    .on("broadcast", { event: "act" }, ({ payload }) => { if (turn === "bot") act("bot", payload.a); })
+  ch.on("broadcast", { event: "start" }, ({ payload }) => {
+      const p = payload || {}, ok = Number.isInteger(p.seed) && p.seed >= 0 && p.seed < 1e9 && Object.prototype.hasOwnProperty.call(MODES, p.mode) && (!p.lv || ["easy", "medium", "hard"].includes(p.lv));
+      if (!host && !MP.ready && ok) { MP.ready = true; beginMP({ seed: p.seed, mode: p.mode, lv: p.lv || "hard" }); }
+    })
+    .on("broadcast", { event: "act" }, ({ payload }) => {
+      // only accept a pass (0) or one of the legal bid steps from the rival; anything else is ignored
+      const a = Number(payload && payload.a), legal = a === 0 || [1, 2, 5].some(x => x * MODE.base === a);
+      if (turn === "bot" && Number.isFinite(a) && legal) act("bot", a);
+    })
     .on("presence", { event: "sync" }, () => {
       const ps = ch.presenceState(), n = Object.keys(ps).length;
       const other = Object.entries(ps).find(([k]) => k !== UID); if (other && other[1][0]) MP.oppName = cleanName(other[1][0].name);
@@ -247,7 +254,7 @@ async function quickMatch(modeKey) {
   waitScreen("Finding a rival", `Looking for someone who also wants a ${MODES[modeKey].name} auction on ${OP.LEVELS[LV][0]}…`);
   const ch = sb.channel("bxi-lobby-" + modeKey + "-" + LV, { config: { broadcast: { self: false }, presence: { key: UID } } });
   window.LOBBY = { sb, ch }; let done = false;
-  ch.on("broadcast", { event: "pair" }, ({ payload }) => { if (!done && payload.b === UID) { done = true; sb.removeChannel(ch); window.LOBBY = null; joinRoom(payload.room, false, modeKey); } })
+  ch.on("broadcast", { event: "pair" }, ({ payload }) => { if (!done && payload && payload.b === UID && /^[A-Z0-9]{6}$/.test(String(payload.room || ""))) { done = true; sb.removeChannel(ch); window.LOBBY = null; joinRoom(payload.room, false, modeKey); } })
     .on("presence", { event: "sync" }, () => {
       if (done) return;
       const list = Object.entries(ch.presenceState()).map(([k, v]) => ({ k, at: v[0].at })).sort((x, y) => x.at - y.at || x.k.localeCompare(y.k));

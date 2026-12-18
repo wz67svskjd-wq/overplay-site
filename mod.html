@@ -10,8 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797632155">
-<link rel="stylesheet" href="games.css?v=1797632155">
+<link rel="stylesheet" href="site.css?v=1797636363">
+<link rel="stylesheet" href="games.css?v=1797636363">
 <style>
 body.g{background:#f6f4fb;color:#1d0f38}
 .mod h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(36px,5vw,56px);margin:8px 0 6px}
@@ -58,8 +58,8 @@ body.g{background:#f6f4fb;color:#1d0f38}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797632155"></script>
-<script src="acct.js?v=1797632155"></script>
+<script src="games.js?v=1797636363"></script>
+<script src="acct.js?v=1797636363"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -133,7 +133,7 @@ function item(r, t) {
   return `<div class="item"><div class="meta"><span>${t === "posts" ? esc(r.kind || "post") : "comment"}</span><span>${new Date(r.created_at).toLocaleString("en-GB")}</span></div>${r.title ? `<h3>${esc(r.title)}</h3>` : ""}<div class="body">${esc(r.body || "")}</div>${imgHtml}${r.source_url ? `<p>Source: ${esc(r.source_url)}</p>` : ""}${note ? `<div class="note">${esc(note)}</div>` : ""}<div class="acts"><button class="ok" data-act="ok" data-t="${t}" data-id="${r.id}">Publish</button><button class="no" data-act="no" data-t="${t}" data-id="${r.id}">Remove</button></div></div>`;
 }
 function rep(r) {
-  if (r.target) { const [k, ref] = r.target.split(":"); const href = k === "a" ? `blog.html#a=${ref}` : `blog.html#c=${ref}`; return `<div class="item"><div class="meta"><span>Report on article ${esc(r.target)}</span><span>${new Date(r.created_at).toLocaleString("en-GB")}</span></div><div class="body">${esc(r.reason || "")}</div><div class="acts"><a class="ok" style="text-decoration:none;padding:9px 16px;border-radius:8px" href="${href}">Open</a></div></div>`; }
+  if (r.target) { const m = /^([ac]):([A-Za-z0-9_-]{1,100})$/.exec(r.target || ""); if (!m) return ""; const href = `blog.html#${m[1]}=${encodeURIComponent(m[2])}`; return `<div class="item"><div class="meta"><span>Report on article ${esc(r.target)}</span><span>${new Date(r.created_at).toLocaleString("en-GB")}</span></div><div class="body">${esc(r.reason || "")}</div><div class="acts"><a class="ok" style="text-decoration:none;padding:9px 16px;border-radius:8px" href="${esc(href)}">Open</a></div></div>`; }
   const t = r.post_id ? "posts" : "comments", id = r.post_id || r.comment_id;
   return `<div class="item"><div class="meta"><span>Report on ${t === "posts" ? "post" : "comment"} #${id}</span><span>${new Date(r.created_at).toLocaleString("en-GB")}</span></div><div class="body">${esc(r.reason || "No reason given")}</div><div class="acts"><a class="ok" style="text-decoration:none;padding:9px 16px;border-radius:8px" href="blog.html#p=${r.post_id || ""}">Open</a><button class="no" data-act="no" data-t="${t}" data-id="${id}">Remove it</button></div></div>`;
 }
