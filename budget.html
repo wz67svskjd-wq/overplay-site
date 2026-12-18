@@ -10,8 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797631174">
-<link rel="stylesheet" href="games.css?v=1797631174">
+<link rel="stylesheet" href="site.css?v=1797631592">
+<link rel="stylesheet" href="games.css?v=1797631592">
 <style>
 .bx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;margin-top:8px;align-items:start}
 @media(max-width:900px){.bx{grid-template-columns:1fr}}
@@ -106,6 +106,35 @@
 @keyframes pulse{from{opacity:.2}to{opacity:1}}
 .modes2 span{font:700 12px Inter,sans-serif;color:#9d90c6;border:1.5px dashed #3a2766;border-radius:999px;padding:8px 12px}
 .modes2 span.on{color:var(--pd);background:var(--lav);border:1.5px solid var(--lav)}
+/* fit one screen: the auction scrolls to the top and the card is compact */
+.deal{min-height:0;padding:16px 20px;gap:4px}
+.deal img.big{width:clamp(48px,8vh,80px);height:clamp(48px,8vh,80px);margin-top:0}
+.deal h2{font-size:clamp(30px,3.6vw,46px);margin:2px 0}
+.deal .nums{margin:6px 0 2px}.deal .nums div{padding:6px 12px;min-width:76px}.deal .nums b{font-size:24px}
+.bid{margin-top:2px}.bid b{font-size:clamp(44px,7vh,64px)}
+.deal .acts{margin-top:6px}.deal .acts button{min-height:50px;font-size:21px}
+.msg{margin-top:8px;font-size:22px}
+.duo{margin-bottom:10px}.duo .side{padding:10px 16px}.duo .side b{font-size:28px}
+.pitches .pitch{max-height:calc(100svh - 230px);width:auto;max-width:100%}
+.match{margin-top:12px;padding:16px}.sb .score{font-size:56px}.feed{max-height:min(240px,calc(100svh - 420px));min-height:120px}
+.verdict{margin-top:10px}.verdict h3{font-size:42px}
+.mlay{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}.mlay .match{margin-top:0}
+.mlay .feed{max-height:calc(100svh - 430px)}
+.mp .pitch{max-height:calc(100svh - 190px)}
+@media(max-width:900px){.mlay{grid-template-columns:1fr}.mlay .feed{max-height:180px}}
+@media(max-width:900px){
+  .bx{gap:10px}
+  .deal{padding:12px 14px;border-radius:16px}.deal::after{display:none}
+  .deal img.big{width:44px;height:44px}.deal h2{font-size:28px}.deal .m{font-size:13px}.deal .k{font-size:10px}
+  .deal .nums{gap:6px;margin:4px 0 0}.deal .nums div{padding:4px 10px;min-width:64px}.deal .nums b{font-size:20px}
+  .bid b{font-size:40px}.chips{min-height:0}.chips i{font-size:11px;padding:4px 8px}
+  .deal .acts{gap:6px}.deal .acts button{min-width:64px;min-height:46px;font-size:18px}
+  .duo .side{padding:8px 12px;gap:8px}.duo .side b{font-size:22px}.duo .side small{font-size:11px}
+  .pitches .pitch{max-height:none;width:100%}.pitches .spot .dot{width:28px;height:28px}.pitches .spot.on .dot img{width:20px;height:20px}.pitches .spot b{font-size:9px;padding:1px 4px}.pitches .spot small{font-size:9px}
+  .sb .t{font-size:18px}.sb .score{font-size:40px;min-width:110px;padding:4px 12px}
+  .pick2 button{padding:18px}.pick2 .b{font-size:48px}
+}
+
 </style>
 </head>
 <body class="g">
@@ -140,8 +169,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797631174"></script>
-<script src="acct.js?v=1797631174"></script>
+<script src="games.js?v=1797631592"></script>
+<script src="acct.js?v=1797631592"></script>
 <script>
 
 const { esc, crest, flag, store, load, toast, shuffle } = OP;
@@ -249,6 +278,7 @@ function start() {
   bot = { money: BUDGET, team: SHAPE.map(([pos, x, y, lb]) => ({ pos, x, y, lb, p: null })) };
   k = 0; seen = []; opener = !window.MP || MP.host ? "me" : "bot";
   nextCard();
+  OP.focusGame("app");
 }
 function nextCard() {
   if ((!slotsLeft(me.team) && !slotsLeft(bot.team)) || k >= 60) return finishDraft();
@@ -375,10 +405,11 @@ function play(me, bot) {
     if (R() < .0025) { const c = pickW(onPitch(x), s => s.p.youth ? 0 : 1); x.mult *= .94; events.push({ m, me: x.me, k: "inj", txt: `${c.p.full} goes off injured, an academy kid comes on` }); }
   }
   const sum = t => t === me ? SPENT[0] : SPENT[1];
-  app.innerHTML = `<div class="bx"><div>${pitchHtml(me)}<p style="text-align:center;color:#b9aed6;margin:8px 0 0">Your team · spent ${eur(sum(me))} · average ${(me.reduce((a, s) => a + s.p.r, 0) / me.length).toFixed(2)}</p></div>
-    <div>${pitchHtml(bot)}<p style="text-align:center;color:#b9aed6;margin:8px 0 0">${OPP()} · spent ${eur(sum(bot))} · average ${(bot.reduce((a, s) => a + s.p.r, 0) / bot.length).toFixed(2)}</p></div></div>
-    <div class="panel match"><div class="sb"><div class="t">Your team<small>${MODE.name}</small></div><div class="score" id="sc">0 – 0</div><div class="t">${OPP()}<small>${MODE.name}</small></div></div><div class="clock" id="clk">KICK-OFF</div><ul class="feed" id="feed"></ul><div id="end"></div></div>`;
-  window.scrollTo({ top: document.querySelector(".match").offsetTop - 80, behavior: "smooth" });
+  // scoreboard and feed first, both line-ups beside it (below on phones), so the match fits one screen
+  app.innerHTML = `<div class="mlay"><div class="panel match"><div class="sb"><div class="t">Your team<small>${MODE.name}</small></div><div class="score" id="sc">0 – 0</div><div class="t">${OPP()}<small>${MODE.name}</small></div></div><div class="clock" id="clk">KICK-OFF</div><ul class="feed" id="feed"></ul><div id="end"></div></div>
+    <div class="mp pitches"><div><p>Your team · ${eur(sum(me))} · avg ${(me.reduce((a, s) => a + s.p.r, 0) / me.length).toFixed(2)}</p>${pitchHtml(me)}</div>
+    <div><p>${OPP()} · ${eur(sum(bot))} · avg ${(bot.reduce((a, s) => a + s.p.r, 0) / bot.length).toFixed(2)}</p>${pitchHtml(bot)}</div></div></div>`;
+  OP.focusGame("app");
   let a = 0, b = 0, m = 0;
   const tick = setInterval(() => {
     m += 1; $("clk").textContent = m === 45 ? "HALF TIME" : m >= 90 ? "FULL TIME" : m + "'";
@@ -394,6 +425,7 @@ function end(a, b) {
   if (a > b && !window.MP) { wins++; store.set("bxi.wins", wins); $("wins").textContent = wins; }
   window.ACCT && ACCT.report("budget", { winBot: a > b && !window.MP, winPlayer: a > b && !!window.MP });
   const txt = `Overplay · Budget XI (${MODE.name}, €${MODE.budget}, ${OP.LEVELS[LV][0]})\nMy team ${a}–${b} the bot (${res.toLowerCase()})\n${team.map(s => s.p.full.split(" ").slice(-1)[0]).join(", ")}\noverplay.info/budget.html`;
+  setTimeout(() => $("end").scrollIntoView({ block: "nearest", behavior: "smooth" }), 50);
   $("end").innerHTML = `<div class="verdict pop"><h3>${res}</h3><p style="color:#b9aed6">${a > b ? "Smart spending." : a < b ? "The bot spent better this time." : "Honours even."}</p><button class="gbtn" id="again">New draft</button> <button class="gbtn ghost" id="cp">Copy result</button></div>`;
   $("again").onclick = () => { menu(); window.scrollTo({ top: 0 }); };
   $("cp").onclick = () => navigator.clipboard?.writeText(txt).then(() => toast("Copied"), () => toast("Couldn't copy"));

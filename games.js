@@ -87,10 +87,13 @@ window.OP = (() => {
     home.after(a);
     a.addEventListener("click", () => { try { window.dispatchEvent(new Event("op:leave")); } catch (e) {} });
     // long descriptions fold into a "How to play" toggle so the board fits on one screen
-    document.querySelectorAll(".ghead .gsub").forEach(p => {
+    const fold = () => document.querySelectorAll(".ghead .gsub").forEach(p => {
       const d = document.createElement("details"); d.className = "howto";
       d.innerHTML = `<summary>How to play</summary><p>${p.innerHTML}</p>`; p.replaceWith(d);
     });
+    fold();
+    const main = document.querySelector("main");
+    if (main && window.MutationObserver) new MutationObserver(() => { if (main.querySelector(".ghead .gsub")) fold(); fit(); }).observe(main, { childList: true, subtree: true });
   }
   // bring the game area to the top of the screen (under the sticky nav)
   function focusGame(el) {
