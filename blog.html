@@ -10,9 +10,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797629886">
-<link rel="stylesheet" href="games.css?v=1797629886">
+<link rel="stylesheet" href="site.css?v=1797630017">
+<link rel="stylesheet" href="games.css?v=1797630017">
 <style>
+.pimg{margin:12px 0 4px}.pimg img{display:block;width:100%;max-height:560px;object-fit:cover;border-radius:12px;background:#eee}
+.pimg figcaption{font:600 12px Inter,sans-serif;color:var(--mu);margin-top:6px}
+.imgup{border:1.5px dashed #cfc5e8;border-radius:12px;padding:14px;display:grid;gap:10px;background:#faf8ff}
+.imgup .pv{display:none;max-height:220px;border-radius:10px;object-fit:cover;width:100%}
+.imgup.has .pv{display:block}.imgup .pick{justify-self:start}
+.imgup small{color:var(--mu);font-size:12px;line-height:1.4}
+.rep{background:none;border:0;color:var(--mu);font:700 12px Inter,sans-serif;cursor:pointer;padding:0;text-decoration:underline}
+.arep{display:flex;justify-content:flex-end;margin-top:8px}
 
 .ptile{position:relative;background:#f1ecfb;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;min-height:130px;height:100%;border-left:4px solid #1d0f38}
 .ptile span{font:800 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5b3fa0}
@@ -343,8 +351,8 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797629886"></script>
-<script src="acct.js?v=1797629886"></script>
+<script src="games.js?v=1797630017"></script>
+<script src="acct.js?v=1797630017"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -438,9 +446,9 @@ function partnerArticle(id) {
   <div class="byl"><span class="who"><span class="mt">By <b>${esc(a.author)}</b>, ${esc(a.role)}</span><span class="mt">${fdate(a.date, true)} · ${Math.max(1, Math.round(words / 230))} min read</span></span></div></header>
   <p class="pnote">This article is republished from <a href="${esc(a.publisher_url || "https://theconversation.com")}" target="_blank" rel="noopener">${esc(a.publisher)}</a> ${/^CC /.test(a.licence) ? `under a <a href="${esc(a.licence_url)}" target="_blank" rel="noopener">Creative Commons licence (${esc(a.licence)})</a>` : `under its <a href="${esc(a.licence_url)}" target="_blank" rel="noopener">free reproduction policy</a>`}. <a href="${esc(a.url)}" target="_blank" rel="noopener">Read the original article</a>.</p>
   <div class="abody pbody">${a.html}</div>${a.pixel && /^https:\/\/counter\.theconversation\.com\//.test(a.pixel) ? `<img src="${esc(a.pixel)}" alt="The Conversation" width="1" height="1" referrerpolicy="no-referrer-when-downgrade" style="border:0">` : ""}
-  <p class="srcl">Republished from <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.publisher)}</a> (${esc(a.licence)}). Overplay has not edited this article. Opinions are the author's own.</p>
+  <p class="srcl">Republished from <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.publisher)}</a> (${esc(a.licence)}). Overplay has not edited this article. Opinions are the author's own.</p><div class="arep"><button class="rep" id="arep">Report this article</button></div>
   ${rel.length ? sh("More from " + a.publisher) + `<div class="g3">${rel.map(pcard).join("")}</div>` : ""}</article>`;
-  scrollTo({ top: 0 });
+  scrollTo({ top: 0 }); $("arep").onclick = () => reportIt({ target: "c:" + a.id }, "article");
 }
 function lead(a) {
   const m = model(a); if (!m) return card(a);
@@ -533,6 +541,7 @@ function postCard(p, full) {
     <div class="au">${avatar(p.username, p.avatar_url)}<a class="by" href="profile.html?u=${encodeURIComponent(p.username)}">@${esc(p.username)}</a>${p.is_creator ? `<span class="vf" title="Creator">${ICON.tick}</span>` : ""}${p.founding ? '<span class="fc">Founding Creator</span>' : ""}${own(p)}<span class="mt">${ago(p.created_at)}${p.views ? ` · ${p.views} views` : ""}</span></div>
     <span class="kind">${KINDS[p.kind] || "Post"}</span>${p.title ? `<h3>${full ? esc(p.title) : `<a href="#p=${p.id}">${esc(p.title)}</a>`}</h3>` : ""}
     <div class="bd">${esc(full || p.body.length < 400 ? p.body : p.body.slice(0, 380) + "…")}</div>
+    ${imgOk(p.image_url) ? `<figure class="pimg"><img src="${esc(p.image_url)}" alt="" loading="lazy">${p.image_credit ? `<figcaption>${esc(p.image_credit)}</figcaption>` : ""}</figure>` : ""}
     ${p.source_url ? `<div class="src">Source: <a href="${esc(p.source_url)}" rel="nofollow ugc noopener" target="_blank">${esc((() => { try { return new URL(p.source_url).hostname; } catch (e) { return p.source_url; } })())}</a></div>` : ""}
     ${opts.length ? `<div class="pollo">${opts.map((o, i) => `<button data-vote="${i}"><i style="width:0"></i><span>${esc(o)}</span></button>`).join("")}</div>` : ""}
     <div class="acts2"><button data-like aria-label="Like">${ICON.heart}<span>${p.likes || 0}</span></button><a href="#p=${p.id}">${ICON.chat}<span>${p.comments || 0} comments</span></a><button data-rep>${ICON.flag}Report</button></div></article>`;
@@ -566,9 +575,9 @@ function article(slug) {
   ${m ? `<figure class="afig"><div class="fh"><h2 class="hd">${esc(m.label)}${m.inv ? ", fewer is better" : ""}</h2><div class="tnum"><b>${esc(m.rows[0].raw)}</b><small>${esc(m.rows[0].name)}</small></div></div>${chart(m, 10, "L")}<figcaption class="cap">Chart: Overplay · Data: licensed match data</figcaption></figure>` : ""}
   <div class="abody">${a.sections.map((s, i) => s.p ? `<p${i === firstP ? ' class="lede"' : ""}>${esc(s.p)}</p>` : s.table ? table(s.table) : "").join("")}</div>
   <p class="srcl"><b>Data:</b> Overplay, licensed match data. Updated every morning.</p>
-  <div class="endsh"><span class="mt">Share this story</span>${shareBar(a)}</div>
+  <div class="endsh"><span class="mt">Share this story</span>${shareBar(a)}</div><div class="arep"><button class="rep" id="arep">Report this article</button></div>
   ${sh("Related stories")}<div class="g3">${rel.map(card).join("")}</div></article>`;
-  fillCrests(app); scrollTo({ top: 0 });
+  fillCrests(app); scrollTo({ top: 0 }); $("arep").onclick = () => reportIt({ target: "a:" + a.slug }, "article");
 }
 async function postView(id) {
   if (!READY) { app.innerHTML = `<div class="ld">Loading post</div>`; return; }
@@ -577,10 +586,21 @@ async function postView(id) {
   <div class="cmts"><h2 class="hd">Comments</h2><div id="cm" style="display:grid;gap:10px"></div></div>
   <form id="cf" class="cform"><input id="ct" maxlength="1000" placeholder="${S.user ? "Write a comment" : "Sign in to comment"}"><button class="wbtn">Send</button></form></div>`;
   bindPosts(); if (p.poll_options) showVotes(app.querySelector(".post"), id); S.sb.rpc("count_view", { pid: id });
-  const load = async () => { const { data } = await S.sb.from("comments").select("id,body,created_at,user_id,profiles(username)").eq("post_id", id).order("created_at"); $("cm").innerHTML = (data || []).map(c => `<div class="cmt">${avatar(c.profiles?.username || "u")}<div><b>@${esc(c.profiles?.username || "user")}</b> <span class="mt">${ago(c.created_at)}</span><p>${esc(c.body)}</p></div></div>`).join("") || `<p style="color:var(--mu);font:400 17px var(--serif);margin:0">No comments yet. Start the conversation.</p>`; };
-  load();
+  const load = async () => { const { data } = await S.sb.from("comments").select("id,body,created_at,user_id,profiles(username)").eq("post_id", id).order("created_at"); $("cm").innerHTML = (data || []).map(c => `<div class="cmt">${avatar(c.profiles?.username || "u")}<div><b>@${esc(c.profiles?.username || "user")}</b> <span class="mt">${ago(c.created_at)}</span><p>${esc(c.body)}</p><button class="rep" data-crep="${c.id}">Report</button></div></div>`).join("") || `<p style="color:var(--mu);font:400 17px var(--serif);margin:0">No comments yet. Start the conversation.</p>`; };
+  load(); $("cm").onclick = e => { const b = e.target.closest("[data-crep]"); if (b) reportIt({ comment_id: +b.dataset.crep }, "comment"); };
   $("cf").onsubmit = async e => { e.preventDefault(); if (needAcct()) return; const t = $("ct").value.trim(); if (!t) return; const { error } = await S.sb.from("comments").insert({ post_id: id, user_id: S.user.id, body: t }); if (error) toast("Couldn't post"); else { $("ct").value = ""; load(); } };
   scrollTo({ top: 0 });
+}
+async function reportIt(ref, what) {
+  if (needAcct()) return;
+  const reason = prompt(`Why are you reporting this ${what}? (for example: abuse, fake news, copyright, spam)`);
+  if (!reason || reason.trim().length < 3) return;
+  const { error } = await S.sb.from("reports").insert({ ...ref, user_id: S.user.id, reason: reason.trim().slice(0, 300) });
+  toast(error ? "Couldn't send the report. Try again later." : "Thanks. A moderator will look at it.");
+}
+const imgOk = u => typeof u === "string" && /^https:\/\/zhmbfmjtagdrknilepqm\.supabase\.co\/storage\/v1\/object\/public\/post-images\//.test(u);
+function shrink(file, max = 1600) {
+  return new Promise((res, rej) => { const fr = new FileReader(); fr.onerror = rej; fr.onload = () => { const im = new Image(); im.onerror = () => rej(new Error("This image type can't be read. Use JPG, PNG or WebP.")); im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement("canvas"); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); c.toBlob(b => b ? res(b) : rej(new Error("Couldn't process the image")), "image/jpeg", .88); }; im.src = fr.result; }; fr.readAsDataURL(file); });
 }
 function compose() {
   if (!READY) return toast("One moment, loading your account");
@@ -594,10 +614,19 @@ function compose() {
     <label class="f">Text<textarea id="bd" maxlength="20000" placeholder="Write here. If you state a fact, add the source below."></textarea></label>
     <label class="f">Source<input id="su" placeholder="https://…"></label>
     <div id="po" class="po" hidden><input class="o" placeholder="Option 1" maxlength="60"><input class="o" placeholder="Option 2" maxlength="60"><input class="o" placeholder="Option 3 (optional)" maxlength="60"><input class="o" placeholder="Option 4 (optional)" maxlength="60"></div>
+    <div class="f">Image <span style="font-weight:500;color:var(--mu)">(optional)</span><div class="imgup" id="iu"><img class="pv" id="ipv" alt=""><button type="button" class="wbtn o pick" id="ipk">Add an image</button><input type="file" id="if" accept="image/jpeg,image/png,image/webp" hidden>
+      <div id="imeta" hidden><label class="f" style="margin:0">Credit<input id="icr" maxlength="140" placeholder="e.g. Photo: your name (own photo), or photographer + licence"></label>
+      <label class="chk" style="margin:8px 0 0"><input type="checkbox" id="ilic"> <span>I took this image myself or I have the licence to use it here. It is not a photo from Getty, Reuters, AP, a club or a TV broadcast without permission.</span></label>
+      <button type="button" class="rep" id="irm" style="margin-top:6px">Remove image</button></div>
+      <small>JPG, PNG or WebP. It's checked together with your post before anything appears.</small></div></div>
     <label class="chk"><input type="checkbox" id="ok"> <span>This follows the <a href="terms.html#rules" target="_blank">community guidelines</a>.</span></label>
     <div class="row3"><button type="button" class="wbtn o" id="cx">Cancel</button><button class="wbtn">Publish</button></div></form>`;
   document.body.append(d);
   d.querySelector("#k").onchange = e => d.querySelector("#po").hidden = e.target.value !== "poll";
+  let IMG = null; const iu = d.querySelector("#iu"), ifile = d.querySelector("#if");
+  d.querySelector("#ipk").onclick = () => ifile.click();
+  ifile.onchange = async () => { const f = ifile.files[0]; if (!f) return; if (/heic|heif/i.test(f.type + f.name)) return toast("HEIC photos aren't supported yet. Export it as JPG first."); try { IMG = await shrink(f); d.querySelector("#ipv").src = URL.createObjectURL(IMG); iu.classList.add("has"); d.querySelector("#imeta").hidden = false; d.querySelector("#ipk").textContent = "Change image"; } catch (er) { toast(er.message); } };
+  d.querySelector("#irm").onclick = () => { IMG = null; ifile.value = ""; iu.classList.remove("has"); d.querySelector("#imeta").hidden = true; d.querySelector("#ipk").textContent = "Add an image"; };
   d.querySelector("#cx").onclick = () => { d.remove(); history.replaceState(null, "", "#"); };
   d.querySelector("#cp").onsubmit = async e => {
     e.preventDefault();
@@ -607,8 +636,15 @@ function compose() {
     if (src && !/^https?:\/\//.test(src)) return toast("The source must be a link starting with https://");
     if (kind === "poll" && opts.length < 2) return toast("A poll needs at least 2 options");
     if (!d.querySelector("#ok").checked) return toast("Please confirm it follows the guidelines");
+    const credit = IMG ? d.querySelector("#icr").value.trim() : null;
+    if (IMG && credit.length < 3) return toast("Add who made the image (credit)");
+    if (IMG && !d.querySelector("#ilic").checked) return toast("Confirm that you own the image or have the licence to use it");
     const btn = e.submitter; if (btn) btn.disabled = true;
-    const { data: ins, error } = await S.sb.from("posts").insert({ author: S.user.id, kind, title, body, source_url: src, poll_options: kind === "poll" ? opts : null }).select("id").single();
+    let image_pending = null;
+    if (IMG) { image_pending = `${S.user.id}/${Date.now()}.jpg`; const up = await S.sb.storage.from("post-images-pending").upload(image_pending, IMG, { contentType: "image/jpeg" }); if (up.error) { if (btn) btn.disabled = false; return toast(/not found|bucket/i.test(up.error.message) ? "Images are switching on soon. Post without an image for now." : "Couldn't upload the image: " + up.error.message); } }
+    const row = { author: S.user.id, kind, title, body, source_url: src, poll_options: kind === "poll" ? opts : null };
+    if (IMG) Object.assign(row, { image_pending, image_credit: credit, image_licence_at: new Date().toISOString() });
+    const { data: ins, error } = await S.sb.from("posts").insert(row).select("id").single();
     if (error) { if (btn) btn.disabled = false; return toast(error.message); }
     const box = d.querySelector("#cp"), say = (msg, spin, close) => { box.innerHTML = `<h3>${spin ? "Checking your post" : "Thanks"}</h3><div class="wait">${spin ? '<div class="spin"></div>' : ""}<p>${msg}</p>${close ? `<div class="row3"><a class="wbtn o" href="profile.html?u=${encodeURIComponent(S.profile.username || "")}">Your profile</a><button type="button" class="wbtn" id="cx2">Back to the blog</button></div>` : ""}</div>`; const c = box.querySelector("#cx2"); if (c) c.onclick = () => { d.remove(); history.replaceState(null, "", "#"); route(); }; };
     say("Your post is being checked. It usually goes live within a minute.", true);

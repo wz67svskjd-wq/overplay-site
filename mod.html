@@ -10,8 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797629886">
-<link rel="stylesheet" href="games.css?v=1797629886">
+<link rel="stylesheet" href="site.css?v=1797630017">
+<link rel="stylesheet" href="games.css?v=1797630017">
 <style>
 body.g{background:#f6f4fb;color:#1d0f38}
 .mod h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(36px,5vw,56px);margin:8px 0 6px}
@@ -58,8 +58,8 @@ body.g{background:#f6f4fb;color:#1d0f38}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797629886"></script>
-<script src="acct.js?v=1797629886"></script>
+<script src="games.js?v=1797630017"></script>
+<script src="acct.js?v=1797630017"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -79,6 +79,7 @@ async function load() {
     sb.from("comments").select("*").eq("status", "hidden").order("created_at", { ascending: false }).limit(100),
     sb.from("profiles").select("id, username, avatar_pending, avatar_note").not("avatar_pending", "is", null).limit(100)]);
   const P = pics.error ? [] : (pics.data || []);
+  await Promise.all([...(held.data || []), ...(pend.data || [])].filter(r => r.image_pending).map(async r => { const u = await sb.storage.from("post-images-pending").createSignedUrl(r.image_pending, 900); r._img = u.data?.signedUrl || ""; }));
   await Promise.all(P.map(async r => { const u = await sb.storage.from("avatars-pending").createSignedUrl(r.avatar_pending, 900); r.src = u.data?.signedUrl || ""; }));
   const L = { held: held.data || [], pending: pend.data || [], comments: coms.data || [], reports: reps.data || [], pics: P };
   const names = { held: "Held posts", pending: "Waiting for AI", comments: "Held comments", pics: "Profile pictures", reports: "Reports" };
@@ -92,6 +93,16 @@ async function load() {
     if (t === "pics") return picAct(act, rows.find(r => r.id === id));
     const status = act === "ok" ? "published" : (t === "posts" ? "removed" : "hidden");
     const patch = { status, reviewed_at: new Date().toISOString() };
+    const row = rows.find(x => String(x.id) === String(id));
+    if (t === "posts" && act === "ok" && row && row.image_pending) {
+      try {
+        const { data: blob, error: de } = await sb.storage.from("post-images-pending").download(row.image_pending); if (de) throw de;
+        const dest = `${row.author}/${crypto.randomUUID()}.jpg`;
+        const up = await sb.storage.from("post-images").upload(dest, blob, { contentType: "image/jpeg" }); if (up.error) throw up.error;
+        patch.image_url = sb.storage.from("post-images").getPublicUrl(dest).data.publicUrl; patch.image_pending = null;
+        sb.storage.from("post-images-pending").remove([row.image_pending]);
+      } catch (er) { return toast("Couldn't publish the image: " + (er.message || er)); }
+    }
     const { error } = await sb.from(t).update(patch).eq("id", id);
     if (error) return toast("Couldn't save: " + error.message);
     toast(act === "ok" ? "Published" : "Removed"); load();
@@ -118,9 +129,11 @@ async function picAct(act, r) {
 }
 function item(r, t) {
   const note = r.review_note || r.flag_reason;
-  return `<div class="item"><div class="meta"><span>${t === "posts" ? esc(r.kind || "post") : "comment"}</span><span>${new Date(r.created_at).toLocaleString("en-GB")}</span></div>${r.title ? `<h3>${esc(r.title)}</h3>` : ""}<div class="body">${esc(r.body || "")}</div>${r.source_url ? `<p>Source: ${esc(r.source_url)}</p>` : ""}${note ? `<div class="note">${esc(note)}</div>` : ""}<div class="acts"><button class="ok" data-act="ok" data-t="${t}" data-id="${r.id}">Publish</button><button class="no" data-act="no" data-t="${t}" data-id="${r.id}">Remove</button></div></div>`;
+  const imgHtml = r._img ? `<figure style="margin:10px 0"><img src="${esc(r._img)}" alt="" style="max-width:100%;max-height:320px;border-radius:10px"><figcaption style="font-size:13px;color:#6b5f8c">${esc(r.image_credit || "")} · licence confirmed ${r.image_licence_at ? new Date(r.image_licence_at).toLocaleDateString("en-GB") : "no"}</figcaption></figure>` : "";
+  return `<div class="item"><div class="meta"><span>${t === "posts" ? esc(r.kind || "post") : "comment"}</span><span>${new Date(r.created_at).toLocaleString("en-GB")}</span></div>${r.title ? `<h3>${esc(r.title)}</h3>` : ""}<div class="body">${esc(r.body || "")}</div>${imgHtml}${r.source_url ? `<p>Source: ${esc(r.source_url)}</p>` : ""}${note ? `<div class="note">${esc(note)}</div>` : ""}<div class="acts"><button class="ok" data-act="ok" data-t="${t}" data-id="${r.id}">Publish</button><button class="no" data-act="no" data-t="${t}" data-id="${r.id}">Remove</button></div></div>`;
 }
 function rep(r) {
+  if (r.target) { const [k, ref] = r.target.split(":"); const href = k === "a" ? `blog.html#a=${ref}` : `blog.html#c=${ref}`; return `<div class="item"><div class="meta"><span>Report on article ${esc(r.target)}</span><span>${new Date(r.created_at).toLocaleString("en-GB")}</span></div><div class="body">${esc(r.reason || "")}</div><div class="acts"><a class="ok" style="text-decoration:none;padding:9px 16px;border-radius:8px" href="${href}">Open</a></div></div>`; }
   const t = r.post_id ? "posts" : "comments", id = r.post_id || r.comment_id;
   return `<div class="item"><div class="meta"><span>Report on ${t === "posts" ? "post" : "comment"} #${id}</span><span>${new Date(r.created_at).toLocaleString("en-GB")}</span></div><div class="body">${esc(r.reason || "No reason given")}</div><div class="acts"><a class="ok" style="text-decoration:none;padding:9px 16px;border-radius:8px" href="blog.html#p=${r.post_id || ""}">Open</a><button class="no" data-act="no" data-t="${t}" data-id="${id}">Remove it</button></div></div>`;
 }
