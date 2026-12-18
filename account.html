@@ -10,9 +10,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797624940">
-<link rel="stylesheet" href="games.css?v=1797624940">
+<link rel="stylesheet" href="site.css?v=1797625549">
+<link rel="stylesheet" href="games.css?v=1797625549">
 <style>
+.ts{margin:6px 0 10px;min-height:0}
 .linkerr{background:#fff6dd;color:#4a3600;border-radius:14px;padding:18px 20px;margin:0 0 18px}.linkerr p{margin:6px 0}.linkerr .lr{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.linkerr input{flex:1;min-width:200px;padding:11px 12px;border:1px solid #e2cf8f;border-radius:10px;font:inherit}.linkerr button{background:#1d0f38;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}
 .acwrap{display:grid;grid-template-columns:1fr 1fr;min-height:640px;border-radius:24px;overflow:hidden;border:1px solid #2c1d57;margin-top:10px}
 @media(max-width:900px){.acwrap{grid-template-columns:1fr}}
@@ -84,13 +85,19 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797624940"></script>
-<script src="acct.js?v=1797624940"></script>
+<script src="games.js?v=1797625549"></script>
+<script src="acct.js?v=1797625549"></script>
 <script>
 
 const { esc, toast } = OP;
 const $ = id => document.getElementById(id), app = $("app");
 const GAMES = [["career", "Overplay Career", "Best career score"], ["higher-lower", "Higher or Lower", "Best streak"], ["whoami", "Who Am I?", "Best (6 = first guess)"], ["grid", "Football Grid", "Best grid"], ["blind", "Blind Rankings", "Best score"], ["budget", "Budget XI", null]];
+// Cloudflare Turnstile: proves a person is signing up. Site key is public; the secret lives only in Supabase.
+let TSL = null;
+function tsLoad() { return TSL ||= new Promise(r => { window.__tsOk = r; const x = document.createElement("script"); x.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsOk"; x.async = true; document.head.appendChild(x); }); }
+async function tsMount(el) { const k = (window.OP_MP || {}).turnstile; if (!k || !el) return null; await tsLoad(); return turnstile.render(el, { sitekey: k, theme: "dark", size: "flexible" }); }
+function tsToken(id) { return id == null ? undefined : (turnstile.getResponse(id) || null); }
+function tsReset(id) { if (id != null) try { turnstile.reset(id); } catch {} }
 const LINKERR = new URLSearchParams(location.hash.slice(1)).get("error_code");
 if (LINKERR) history.replaceState(null, "", location.pathname);
 ACCT.ready.then(s => {
@@ -99,13 +106,15 @@ ACCT.ready.then(s => {
   if (!LINKERR) return;
   const box = document.createElement("div");
   box.className = "linkerr";
-  box.innerHTML = `<b>That link has expired or was already used.</b><p>Email links work once and for one hour. Type your email to get a new one.</p><div class="lr"><input id="rsEm" type="email" placeholder="you@example.com" autocomplete="email"><button id="rsBtn" type="button">Send new link</button></div><p id="rsMsg"></p>`;
+  box.innerHTML = `<b>That link has expired or was already used.</b><p>Email links work once and for one hour. Type your email to get a new one.</p><div class="lr"><input id="rsEm" type="email" placeholder="you@example.com" autocomplete="email"><button id="rsBtn" type="button">Send new link</button></div><div id="rsTs" class="ts"></div><p id="rsMsg"></p>`;
   const host = document.querySelector("#app") || document.querySelector("main .wrap") || document.body;
   host.prepend(box);
+  let rsW = null; tsMount(document.getElementById("rsTs")).then(w => rsW = w);
   document.getElementById("rsBtn").onclick = async () => {
     const em = document.getElementById("rsEm").value.trim(), m = document.getElementById("rsMsg");
     if (!/^\S+@\S+\.\S+$/.test(em)) { m.textContent = "Type the email you signed up with."; return; }
-    const { error } = await s.sb.auth.resend({ type: "signup", email: em, options: { emailRedirectTo: location.origin + "/account.html" } });
+    const t = tsToken(rsW); if (t === null) { m.textContent = "Tick the check box first."; return; }
+    const { error } = await s.sb.auth.resend({ type: "signup", email: em, options: { emailRedirectTo: location.origin + "/account.html", captchaToken: t } }); tsReset(rsW);
     m.textContent = error ? error.message : "Sent. Check your inbox (and spam) and open the newest email.";
   };
 });
@@ -121,23 +130,27 @@ function authForm(s, tab = "up") {
         <label class="fld"><span>Password</span><input id="pw" type="password" autocomplete="${tab === "up" ? "new-password" : "current-password"}" placeholder="At least 8 characters"></label>
         ${tab === "up" ? `<label class="chk"><input type="checkbox" id="age"><span>I am 16 or older.</span></label>
         <label class="chk"><input type="checkbox" id="tos"><span>I accept the <a href="terms.html" target="_blank">Terms of Use and Community Guidelines</a>, including the rules on what may be posted, and the <a href="terms.html#privacy" target="_blank">Privacy notice</a>.</span></label>` : `<p style="margin:0 0 8px"><a href="#" id="fg" style="color:var(--lav);font-size:14px">Forgot your password?</a></p>`}
+        <div id="ts" class="ts"></div>
         <div class="msg2" id="m">${off ? "Accounts are being switched on. Try again shortly." : ""}</div>
         <button class="gbtn" type="submit" ${off ? "disabled" : ""}>${tab === "up" ? "Create account" : "Sign in"}</button>
       </form></section></div>`;
   app.querySelector(".tabs2").onclick = e => { const b = e.target.closest("button"); if (b) authForm(s, b.dataset.t); };
   const say = (t, ok) => { $("m").textContent = t; $("m").className = "msg2 " + (ok ? "ok" : "err"); };
-  if ($("fg")) $("fg").onclick = async e => { e.preventDefault(); const em = $("em").value.trim(); if (!/^\S+@\S+\.\S+$/.test(em)) return say("Type your email first."); const { error } = await s.sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + "/account.html" }); say(error ? error.message : "Check your inbox for a reset link.", !error); };
+  let tsW = null; if (!off) tsMount($("ts")).then(w => tsW = w);
+  const need = () => { const t = tsToken(tsW); if (t === null) { say("Tick the check box first, so we know you're not a bot."); return false; } return t; };
+  if ($("fg")) $("fg").onclick = async e => { e.preventDefault(); const em = $("em").value.trim(); if (!/^\S+@\S+\.\S+$/.test(em)) return say("Type your email first."); const t = need(); if (t === false) return; const { error } = await s.sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + "/account.html", captchaToken: t }); tsReset(tsW); say(error ? error.message : "Check your inbox for a reset link.", !error); };
   $("f").onsubmit = async e => {
     e.preventDefault(); if (off) return;
     const em = $("em").value.trim(), pw = $("pw").value;
     if (!/^\S+@\S+\.\S+$/.test(em)) return say("Enter a valid email.");
     if (pw.length < 8) return say("Password needs at least 8 characters.");
-    if (tab === "in") { const { error } = await s.sb.auth.signInWithPassword({ email: em, password: pw }); if (error) say(error.message === "Invalid login credentials" ? "Wrong email or password." : error.message); return; }
+    const tk = need(); if (tk === false) return;
+    if (tab === "in") { const { error } = await s.sb.auth.signInWithPassword({ email: em, password: pw, options: { captchaToken: tk } }); tsReset(tsW); if (error) say(error.message === "Invalid login credentials" ? "Wrong email or password." : error.message); return; }
     const un = $("un").value.trim();
     if (!/^[A-Za-z0-9_]{3,20}$/.test(un)) return say("Username: 3–20 letters, numbers or _.");
     if (!$("age").checked) return say("You need to be 16 or older to create an account.");
     if (!$("tos").checked) return say("Please accept the Terms of Use and Community Guidelines.");
-    const { data, error } = await s.sb.auth.signUp({ email: em, password: pw, options: { data: { username: un, terms_accepted_at: new Date().toISOString(), terms_version: "2026-12-18" }, emailRedirectTo: location.origin + "/account.html" } });
+    const { data, error } = await s.sb.auth.signUp({ email: em, password: pw, options: { data: { username: un, terms_accepted_at: new Date().toISOString(), terms_version: "2026-12-18" }, emailRedirectTo: location.origin + "/account.html", captchaToken: tk } }); tsReset(tsW);
     if (error) return say(error.message);
     if (!data.session) say("Almost there: check your inbox and confirm your email, then sign in.", true);
   };

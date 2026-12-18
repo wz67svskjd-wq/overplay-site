@@ -10,5 +10,5 @@ window.OP_MP = {
   url: "https://zhmbfmjtagdrknilepqm.supabase.co",
   key: "sb_publishable_OeXQxDDNmAgn-A-mAWNjdw_dLDyL9Gt",
   // 3. Stripe Payment Link for the €4.99 creator fee (Stripe > Payment Links > copy link, starts with https://buy.stripe.com/)
-  creatorLink: ""
+  creatorLink: "", turnstile: "0x4AAAAAAG2hNmyb4K9nyl1u"
 };
