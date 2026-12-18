@@ -10,8 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797627678">
-<link rel="stylesheet" href="games.css?v=1797627678">
+<link rel="stylesheet" href="site.css?v=1797628039">
+<link rel="stylesheet" href="games.css?v=1797628039">
 <style>
 .bx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;margin-top:8px;align-items:start}
 @media(max-width:900px){.bx{grid-template-columns:1fr}}
@@ -140,8 +140,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797627678"></script>
-<script src="acct.js?v=1797627678"></script>
+<script src="games.js?v=1797628039"></script>
+<script src="acct.js?v=1797628039"></script>
 <script>
 
 const { esc, crest, flag, store, load, toast, shuffle } = OP;
@@ -175,6 +175,12 @@ const UID = Math.random().toString(36).slice(2, 10);
 async function client() { const s = await ACCT.ready; if (!s.sb) throw new Error("offline"); return s.sb; }
 function leaveMP() { if (window.MP && MP.ch) { try { MP.sb.removeChannel(MP.ch); } catch (e) {} } if (window.LOBBY) { try { LOBBY.sb.removeChannel(LOBBY.ch); } catch (e) {} } window.MP = null; window.LOBBY = null; }
 function waitScreen(title, sub, extra = "") { app.innerHTML = `<div class="panel room"><h2 style="font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;text-transform:uppercase;margin:0">${title}</h2><p style="color:#b9aed6;margin:0">${sub}</p>${extra}<div class="dots"><i></i><i></i><i></i></div><button class="gbtn ghost" id="cancel">Cancel</button></div>`; $("cancel").onclick = () => { leaveMP(); menu(); }; }
+// Names shown to the other player: your Overplay username, or "Guest 1234" if you're not signed in.
+let MYNAME = null;
+function guestName() { let g = null; try { g = sessionStorage.getItem("op_guest"); } catch (e) {} if (!g) { g = "Guest " + (1000 + Math.floor(Math.random() * 9000)); try { sessionStorage.setItem("op_guest", g); } catch (e) {} } return g; }
+async function myName() { if (MYNAME) return MYNAME; try { const st = window.ACCT ? await Promise.race([ACCT.ready, new Promise(r => setTimeout(() => r(null), 2500))]) : null; MYNAME = st && st.profile && st.profile.username ? "@" + st.profile.username : guestName(); } catch (e) { MYNAME = guestName(); } return MYNAME; }
+myName();
+const cleanName = n => String(n || "").replace(/[^@\w .-]/g, "").slice(0, 24) || "Guest";
 async function joinRoom(code, host, modeKey) {
   let sb; try { sb = await client(); } catch (e) { toast("Multiplayer is offline right now"); return menu(); }
   const ch = sb.channel("bxi-" + code, { config: { broadcast: { self: false }, presence: { key: UID } } });
@@ -182,11 +188,12 @@ async function joinRoom(code, host, modeKey) {
   ch.on("broadcast", { event: "start" }, ({ payload }) => { if (!host && !MP.ready) { MP.ready = true; beginMP(payload); } })
     .on("broadcast", { event: "act" }, ({ payload }) => { if (turn === "bot") act("bot", payload.a); })
     .on("presence", { event: "sync" }, () => {
-      const n = Object.keys(ch.presenceState()).length;
+      const ps = ch.presenceState(), n = Object.keys(ps).length;
+      const other = Object.entries(ps).find(([k]) => k !== UID); if (other && other[1][0]) MP.oppName = cleanName(other[1][0].name);
       if (host && n >= 2 && !MP.ready) { MP.ready = true; const payload = { seed: Math.floor(Math.random() * 1e9), mode: modeKey }; ch.send({ type: "broadcast", event: "start", payload }); beginMP(payload); }
     })
-    .on("presence", { event: "leave" }, () => { if (window.MP && MP.ready && !$("sc")) { toast("Your rival left the game"); leaveMP(); menu(); } })
-    .subscribe(async st => { if (st === "SUBSCRIBED") await ch.track({ at: Date.now() }); });
+    .on("presence", { event: "leave" }, () => { if (window.MP && MP.ready && !$("sc")) { toast(OPP() + " left the game"); leaveMP(); menu(); } })
+    .subscribe(async st => { if (st === "SUBSCRIBED") await ch.track({ at: Date.now(), name: await myName() }); });
 }
 function beginMP(p) { setMode(p.mode); R = OP.seeded(p.seed); start(); }
 function friendRoom(modeKey) {
@@ -219,7 +226,7 @@ const reserve = side => Math.max(0, slotsLeft(side.team) - 1) * MODE.base;
 const maxBid = side => side.money - reserve(side);
 const hasSlot = (side, pos) => side.team.some(s => s.pos === pos && !s.p);
 let me, bot, card, bid, leader, turn, log, opener = "me", seen = [];
-const OPP = () => window.MP ? "Rival" : "Bot";
+const OPP = () => window.MP ? (MP.oppName || "Guest") : "Bot";
 function dealCard() {
   const need = [...new Set((!window.MP || MP.host ? [...me.team, ...bot.team] : [...bot.team, ...me.team]).filter(s => !s.p).map(s => s.pos))].sort();
   const want = need[Math.floor(R() * need.length)];
@@ -253,7 +260,7 @@ function botValue() {
   return Math.min(maxBid(bot), fair * (0.75 + Math.random() * .5) * Math.min(1.4, Math.max(.6, pressure)));
 }
 function act(side, amount) {
-  const who = side === "me" ? "You" : "Bot";
+  const who = side === "me" ? "You" : OPP();
   if (amount === 0) {
     log.push([side, "pass"]);
     if (leader && leader !== side) return win(leader);
