@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overplay Rating</title>
+<meta name="claude:search" content="Overplay Rating: how Overplay's strict 0–10 football player rating works, its grade scale, the best single-match performances of the season and a searchable player bank of season ratings across 11 competitions, filterable by league and position. Deep purple and lavender, with coloured grade badges.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:28px}
+.steps div{background:var(--card);border-radius:16px;padding:20px;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.steps b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;display:block;line-height:1.05;margin-bottom:6px}
+.steps p{color:var(--mute);font-size:15px}
+.scale{background:var(--pd);color:var(--w)}
+.bars{display:grid;gap:12px;margin-top:28px;max-width:900px}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;gap:14px;align-items:center}
+.bar .lab{font-family:Anton,Impact,sans-serif;font-size:26px}
+.bar .track{height:26px;background:#ffffff14;border-radius:6px;overflow:hidden}
+.bar .fill{height:100%;border-radius:6px}
+.bar .pct{font-weight:800;text-align:right}
+.scale .note{margin-top:20px;color:#cfc4ec;max-width:70ch}
+.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:24px}
+.tops div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.tops .grade{grid-row:span 2;font-size:20px;min-width:58px;padding:8px}
+.tops b{font-size:16px}
+.tops span{color:var(--mute);font-size:13px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}
+.ctrl .search{flex:1 1 220px}
+.pos{display:flex;gap:6px;flex-wrap:wrap}
+#count{color:var(--mute);font-size:14px;margin-top:14px}
+#more{margin-top:18px}
+td .meta{display:block;color:var(--mute);font-weight:500;font-size:13px}
+.show-s{display:none}
+@media(max-width:640px){.hide-s{display:none}.show-s{display:inline}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <div class="links">
+      <a href="index.html#what">What we do</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html" aria-current="page">Rating</a>
+      <a href="engine.html">Engine</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+    </div>
+  </div>
+</nav>
+
+<header class="phead band">
+  <div class="wrap">
+    <p class="kick">Our own player rating</p>
+    <h1>Overplay <em>Rating</em></h1>
+    <p class="lead">Every player, every match, on a strict 0–10 scale. A typical game is a 6.0. An 8 means something. A 10 has not happened yet.</p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><b>Every action counts in goals</b><p>Each action is worth what it is worth in goals, fitted on thousands of real matches: a goal is 1.0, a shot on target, a key pass or an interception much less.</p></div>
+      <div><b>Mistakes cost in full</b><p>Cards, penalties conceded, own goals and goals conceded while you are on the pitch all count against you. A red card costs more when it is early or the score is level.</p></div>
+      <div><b>Compared with your position</b><p>Each player is measured against the typical game in his position, so defenders are not punished for not scoring.</p></div>
+      <div><b>A fixed, strict scale</b><p>Scores become grades on a published scale. Under 10 minutes: no rating. Under 30 minutes: at most 7.0. A 9 needs excellence in two areas.</p></div>
+      <div><b>Season ratings</b><p>All matches combined, weighted by minutes; players need 40% of their team's minutes, and the season scale is even stricter.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="scale band">
+  <div class="wrap">
+    <h2>The scale</h2>
+    <div class="bars" id="bars"></div>
+    <p class="note" id="scalenote">Share of all performances of 60+ minutes this season reaching each grade.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Best performances</h2>
+    <p class="lead muted">The highest single-match ratings of the season, all competitions.</p>
+    <div class="tops" id="tops"><p class="muted">Loading…</p></div>
+  </div>
+</section>
+
+<section class="band" id="bank" style="padding-top:0">
+  <div class="wrap">
+    <h2>Player bank</h2>
+    <p class="lead muted">Season ratings for every qualified player. Search by name or team, or filter by league and position. Grades compare players within the same competition: a league's best player is measured against that league, not against every league. The European cups have fewer games so far.</p>
+    <div class="ctrl">
+      <label class="sr" for="q">Search players or teams</label>
+      <input class="search" id="q" type="search" placeholder="Search a player or team">
+      <label class="sr" for="lg">League</label>
+      <select class="sel" id="lg"><option value="">All domestic leagues (each on its own scale)</option></select>
+      <div class="pos" id="pos" role="group" aria-label="Position">
+        <button class="pill" type="button" data-p="" aria-pressed="true">All</button>
+        <button class="pill" type="button" data-p="G" aria-pressed="false">GK</button>
+        <button class="pill" type="button" data-p="D" aria-pressed="false">DEF</button>
+        <button class="pill" type="button" data-p="M" aria-pressed="false">MID</button>
+        <button class="pill" type="button" data-p="F" aria-pressed="false">FWD</button>
+      </div>
+    </div>
+    <p id="count" aria-live="polite"></p>
+    <div class="scroll">
+      <table class="data">
+        <thead><tr><th>#</th><th class="l">Player</th><th class="l hide-s">League</th><th>Pos</th><th class="hide-s">Apps</th><th class="hide-s">Mins</th><th>Rating</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="7" class="l muted">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <button class="pill" id="more" type="button" hidden>Show more</button>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <img src="overplay-wordmark.png" alt="Overplay">
+    <p id="updated">overplay.info · © 2026 Overplay</p>
+    <p class="legal">The Overplay Rating is Overplay's own model and opinion, built from licensed match data supplied by a third-party data provider. It is not an official rating of any league or club. Overplay is independent and not affiliated with any club, league, federation or data provider.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cls = r => r >= 8 ? "g-top" : r >= 7 ? "g-good" : r >= 6 ? "g-mid" : "g-low";
+const badge = r => `<span class="grade ${cls(r)}">${Number(r).toFixed(1)}</span>`;
+const POS = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
+let data = null, filt = { q: "", lg: "eng.1", p: "" }, shown = 100;
+
+function draw() {
+  const q = filt.q.toLowerCase();
+  const list = data.players.filter(p => (filt.lg ? p[2] === filt.lg : !p[2].startsWith("uefa.")) && (!filt.p || p[3] === filt.p) && (!q || p[0].toLowerCase().includes(q) || p[1].toLowerCase().includes(q)));
+  $("count").textContent = `${list.length.toLocaleString("en")} players`;
+  $("rows").innerHTML = list.slice(0, shown).map((p, i) => `<tr><td>${i + 1}</td><td class="l team">${esc(p[0])}<span class="meta">${esc(p[1])}<span class="show-s"> · ${esc(data.comps[p[2]] || p[2])}</span></span></td><td class="l hide-s">${esc(data.comps[p[2]] || p[2])}</td><td>${POS[p[3]] || ""}</td><td class="hide-s">${p[4]}</td><td class="hide-s">${p[5].toLocaleString("en")}</td><td>${badge(p[6])}</td></tr>`).join("") || `<tr><td colspan="7" class="l muted">No players match.</td></tr>`;
+  $("more").hidden = list.length <= shown;
+}
+
+fetch("data/ratings.json").then(r => r.json()).then(d => {
+  data = d;
+  $("lg").insertAdjacentHTML("beforeend", Object.entries(d.comps).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join(""));
+  const D = d.dist;
+  $("bars").innerHTML = [["6.0", "Typical", 50, "#6b6585", "half of all games"], ["7+", "Very good", D.p7, "#2a9d63"], ["8+", "Elite", D.p8, "#c3b2ff"], ["9+", "Historic", D.p9, "#ffffff"]]
+    .map(([lab, name, pct, c, txt]) => `<div class="bar"><span class="lab">${lab}</span><div class="track" title="${name}"><div class="fill" style="width:${Math.max(0.6, Math.min(100, pct))}%;background:${c}"></div></div><span class="pct">${txt ? "median" : pct.toFixed(pct < 1 ? 2 : 1) + "%"}</span></div>`).join("");
+  $("scalenote").textContent = `Share of ${D.n.toLocaleString("en")} performances of 60+ minutes this season reaching each grade. No player has reached a 10.`;
+  $("tops").innerHTML = d.top.map(t => `<div>${badge(t[0])}<b>${esc(t[1])}</b><span>${esc(t[2])} vs ${esc(t[3])} · ${esc(d.comps[t[5]] || t[5])} · ${esc(t[4])}${t[6] ? " · " + esc(t[6]) : ""}</span></div>`).join("");
+  $("updated").textContent = `Ratings updated ${d.updated} · model v${d.version} · © 2026 Overplay`;
+  $("lg").value = filt.lg;
+  draw();
+}).catch(() => { $("rows").innerHTML = `<tr><td colspan="7" class="l muted">Ratings could not load. Try again later.</td></tr>`; $("tops").innerHTML = ""; });
+
+$("q").addEventListener("input", e => { filt.q = e.target.value.trim(); shown = 100; draw(); });
+$("lg").addEventListener("change", e => { filt.lg = e.target.value; shown = 100; draw(); });
+$("pos").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filt.p = b.dataset.p; shown = 100; $("pos").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+$("more").addEventListener("click", () => { shown += 200; draw(); });
+}
+</script>
+</body>
+</html>

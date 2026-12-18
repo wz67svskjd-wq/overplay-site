@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>League tables</title>
+<meta name="claude:search" content="Football league tables on Overplay: current standings for the Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, LaLiga Hypermotion and the Champions League, Europa League and Conference League league phase, with recent form and qualification zones. Deep purple and lavender.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.tabs .pill{flex:none;scroll-snap-align:start}
+.tbl{margin-top:20px;background:var(--card);border-radius:18px;padding:clamp(8px,2vw,20px);box-shadow:inset 0 0 0 1.5px var(--rule)}
+.tbl h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,4vw,44px);line-height:1;padding:8px 8px 14px;margin:0}
+td.rk{position:relative;font-weight:800;padding-left:14px}
+td.rk i{position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:2px}
+td.pts{font-family:Anton,Impact,sans-serif;font-size:20px}
+.form{display:inline-flex;gap:3px}
+.form b{width:18px;height:18px;border-radius:4px;display:inline-grid;place-items:center;font-size:10px;color:#fff;font-weight:800}
+.fW{background:var(--g)}.fD{background:#8b84a6}.fL{background:var(--r)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;padding:0 8px;font-size:14px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+@media(max-width:640px){.hide-s{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <div class="links">
+      <a href="index.html#what">What we do</a>
+      <a href="tables.html" aria-current="page">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="engine.html">Engine</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+    </div>
+  </div>
+</nav>
+
+<header class="phead band">
+  <div class="wrap">
+    <p class="kick">Standings</p>
+    <h1>League <em>tables</em></h1>
+    <p class="lead">Where every team stands in the 11 competitions we cover, with each team's last five results.</p>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="tabs" id="tabs" role="group" aria-label="Competition"></div>
+    <div class="tbl">
+      <h3 id="title">Loading…</h3>
+      <div class="scroll">
+        <table class="data">
+          <thead><tr><th class="l">#</th><th class="l">Team</th><th>P</th><th class="hide-s">W</th><th class="hide-s">D</th><th class="hide-s">L</th><th class="hide-s">Goals</th><th>GD</th><th>Pts</th><th class="hide-s">Form</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <img src="overplay-wordmark.png" alt="Overplay">
+    <p id="updated">overplay.info · © 2026 Overplay</p>
+    <p class="legal">Standings use licensed data from a third-party sports data provider. Club and competition names belong to their owners. Overplay is independent and not affiliated with any club, league, federation or data provider.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ZC = d => /relegation/i.test(d) ? (/play/i.test(d) ? "#ff8f9a" : "#ff5c6c") : /1\/8|round of 16/i.test(d) ? "#5b8cff" : /play.?off/i.test(d) ? "#ff9f43" : /champions league/i.test(d) ? "#5b8cff" : /europa league/i.test(d) ? "#ff9f43" : /conference/i.test(d) ? "#2fbf71" : /promotion|1\/8|round of 16/i.test(d) ? "#5b8cff" : "#9b8fc4";
+const ZL = d => d.replace(/^Promotion\s*-\s*/i, "");
+let data;
+function show(code) {
+  const c = data.comps.find(x => x.code === code) || data.comps[0];
+  $("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c.code));
+  $("title").textContent = c.name;
+  $("rows").innerHTML = c.rows.map(r => `<tr><td class="l rk">${r.zone ? `<i style="background:${ZC(r.zone)}" title="${esc(ZL(r.zone))}"></i>` : ""}${r.rank}</td><td class="l team">${esc(r.team)}</td><td>${r.p}</td><td class="hide-s">${r.w}</td><td class="hide-s">${r.d}</td><td class="hide-s">${r.l}</td><td class="hide-s">${r.gf}–${r.ga}</td><td>${r.gd > 0 ? "+" : ""}${r.gd}</td><td class="pts">${r.pts}</td><td class="hide-s"><span class="form">${[...(r.form || "")].map(f => `<b class="f${esc(f)}">${esc(f)}</b>`).join("")}</span></td></tr>`).join("");
+  const zones = [...new Set(c.rows.map(r => r.zone).filter(Boolean))];
+  $("legend").innerHTML = zones.map(z => `<span><i style="background:${ZC(z)}"></i>${esc(ZL(z))}</span>`).join("");
+  try { history.replaceState(null, "", "#" + c.code.replace(/\./g, "-")); } catch (e) {}
+}
+fetch("data/tables.json").then(r => r.json()).then(d => {
+  data = d;
+  $("tabs").innerHTML = d.comps.map(c => `<button class="pill" type="button" data-c="${esc(c.code)}" aria-pressed="false">${esc(c.name)}</button>`).join("");
+  $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.c); });
+  $("updated").textContent = `Tables updated ${d.updated} · © 2026 Overplay`;
+  const want = (location.hash || "").slice(1).replace(/-/g, ".");
+  show(d.comps.some(c => c.code === want) ? want : d.comps[0].code);
+}).catch(() => { $("title").textContent = "Tables could not load. Try again later."; });
+}
+</script>
+</body>
+</html>
