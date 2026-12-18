@@ -10,8 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797627036">
-<link rel="stylesheet" href="games.css?v=1797627036">
+<link rel="stylesheet" href="site.css?v=1797627475">
+<link rel="stylesheet" href="games.css?v=1797627475">
 <style>
 body.g{background:#f6f4fb;color:#1d0f38}
 .mod h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(36px,5vw,56px);margin:8px 0 6px}
@@ -50,7 +50,7 @@ body.g{background:#f6f4fb;color:#1d0f38}
     </div>
   </div>
 </nav>
-<main><div class="wrap mod"><h1>Moderation</h1><p class="sub">Every post passes the word filter, then Claude Haiku 5.5. Anything either one is unsure about waits here for a person.</p><div id="app"><div class="gate">Loading…</div></div></div></main>
+<main><div class="wrap mod"><h1>Moderation</h1><p class="sub">Every post passes the word filter, then Claude Haiku 5.5, and so does every new profile picture. Anything either one is unsure about waits here for a person.</p><div id="app"><div class="gate">Loading…</div></div></div></main>
 <footer class="band">
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
@@ -58,8 +58,8 @@ body.g{background:#f6f4fb;color:#1d0f38}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797627036"></script>
-<script src="acct.js?v=1797627036"></script>
+<script src="games.js?v=1797627475"></script>
+<script src="acct.js?v=1797627475"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -72,26 +72,49 @@ ACCT.ready.then(async st => {
   load();
 });
 async function load() {
-  const [held, pend, reps, coms] = await Promise.all([
+  const [held, pend, reps, coms, pics] = await Promise.all([
     sb.from("posts").select("*").eq("status", "hidden").order("created_at", { ascending: false }).limit(100),
     sb.from("posts").select("*").eq("status", "pending").order("created_at", { ascending: false }).limit(100),
     sb.from("reports").select("*").order("created_at", { ascending: false }).limit(100),
-    sb.from("comments").select("*").eq("status", "hidden").order("created_at", { ascending: false }).limit(100)]);
-  const L = { held: held.data || [], pending: pend.data || [], comments: coms.data || [], reports: reps.data || [] };
-  const names = { held: "Held posts", pending: "Waiting for AI", comments: "Held comments", reports: "Reports" };
+    sb.from("comments").select("*").eq("status", "hidden").order("created_at", { ascending: false }).limit(100),
+    sb.from("profiles").select("id, username, avatar_pending, avatar_note").not("avatar_pending", "is", null).limit(100)]);
+  const P = pics.error ? [] : (pics.data || []);
+  await Promise.all(P.map(async r => { const u = await sb.storage.from("avatars-pending").createSignedUrl(r.avatar_pending, 900); r.src = u.data?.signedUrl || ""; }));
+  const L = { held: held.data || [], pending: pend.data || [], comments: coms.data || [], reports: reps.data || [], pics: P };
+  const names = { held: "Held posts", pending: "Waiting for AI", comments: "Held comments", pics: "Profile pictures", reports: "Reports" };
   $("app").innerHTML = `<div class="mtabs">${Object.keys(names).map(k => `<button data-v="${k}" aria-pressed="${k === view}">${names[k]}<b>${L[k].length}</b></button>`).join("")}</div><div id="list"></div>`;
   $("app").querySelector(".mtabs").onclick = e => { const b = e.target.closest("button"); if (b) { view = b.dataset.v; load(); } };
   const rows = L[view];
-  $("list").innerHTML = rows.length ? rows.map(r => view === "reports" ? rep(r) : item(r, view === "comments" ? "comments" : "posts")).join("") : `<div class="gate">Nothing here. All clear.</div>`;
+  $("list").innerHTML = rows.length ? rows.map(r => view === "pics" ? pic(r) : view === "reports" ? rep(r) : item(r, view === "comments" ? "comments" : "posts")).join("") : `<div class="gate">Nothing here. All clear.</div>`;
   $("list").onclick = async e => {
     const b = e.target.closest("button[data-act]"); if (!b) return;
     const { act, id, t } = b.dataset;
+    if (t === "pics") return picAct(act, rows.find(r => r.id === id));
     const status = act === "ok" ? "published" : (t === "posts" ? "removed" : "hidden");
     const patch = { status, reviewed_at: new Date().toISOString() };
     const { error } = await sb.from(t).update(patch).eq("id", id);
     if (error) return toast("Couldn't save: " + error.message);
     toast(act === "ok" ? "Published" : "Removed"); load();
   };
+}
+function pic(r) {
+  return `<div class="item pic"><img src="${esc(r.src)}" alt="" width="120" height="120" style="width:120px;height:120px;border-radius:50%;object-fit:cover;background:#eee;float:left;margin:0 18px 8px 0"><div class="meta"><span>@${esc(r.username)}</span><span>New profile picture</span></div>${r.avatar_note ? `<div class="note">${esc(r.avatar_note)}</div>` : ""}<div class="acts"><button class="ok" data-act="ok" data-t="pics" data-id="${r.id}">Approve</button><button class="no" data-act="no" data-t="pics" data-id="${r.id}">Reject</button></div><div style="clear:both"></div></div>`;
+}
+async function picAct(act, r) {
+  if (!r) return;
+  try {
+    if (act === "ok") {
+      const { data: blob, error } = await sb.storage.from("avatars-pending").download(r.avatar_pending); if (error) throw error;
+      const dest = `${r.id}/${crypto.randomUUID()}.jpg`;
+      const up = await sb.storage.from("avatars").upload(dest, blob, { contentType: blob.type || "image/jpeg" }); if (up.error) throw up.error;
+      const url = sb.storage.from("avatars").getPublicUrl(dest).data.publicUrl;
+      const u = await sb.from("profiles").update({ avatar_url: url, avatar_pending: null, avatar_note: null }).eq("id", r.id); if (u.error) throw u.error;
+    } else {
+      const u = await sb.from("profiles").update({ avatar_pending: null, avatar_note: "Not approved by a moderator." }).eq("id", r.id); if (u.error) throw u.error;
+    }
+    await sb.storage.from("avatars-pending").remove([r.avatar_pending]);
+    toast(act === "ok" ? "Picture approved" : "Picture rejected"); load();
+  } catch (e) { toast("Couldn't save: " + (e.message || e)); }
 }
 function item(r, t) {
   const note = r.review_note || r.flag_reason;

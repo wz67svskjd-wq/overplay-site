@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797627036">
+<link rel="stylesheet" href="site.css?v=1797627475">
 <style>
 .hero{position:relative;overflow:hidden;display:flex;align-items:flex-start;height:calc(100svh - 68px);min-height:560px;max-height:1000px;padding-top:clamp(24px,6vh,72px);padding-bottom:0;background:var(--night);color:var(--w)}
 .earth{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;pointer-events:none}
@@ -232,13 +232,26 @@ if (ch.length && $("reach")) $("reach").innerHTML = "Or send us a DM on " + ch.j
   const cv = document.getElementById("net"); if (!cv) return;
   const c = cv.getContext("2d"), hero = cv.parentElement, img = hero.querySelector(".earth");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // points of light on the earth photo (fractions of the image), Europe, Africa and the Americas
-  const SPOTS = [[.47,.68],[.44,.62],[.40,.66],[.36,.73],[.31,.80],[.27,.86],[.52,.58],[.56,.55],[.60,.52],[.66,.55],[.70,.58],[.74,.52],[.78,.56],[.81,.62],[.84,.52],[.88,.58],[.92,.66],[.76,.68],[.71,.74],[.82,.74],[.69,.83],[.86,.85],[.95,.80],[.63,.70],[.58,.78],[.50,.85],[.42,.80],[.22,.92],[.90,.46],[.97,.55]];
-  let W, H, nodes = [], links = [], mouse = null, t0 = performance.now();
+  // Points come from the photo itself: we sample earth.webp and keep only bright city-light pixels on land.
+  let W, H, nodes = [], links = [], mouse = null, SPOTS = [];
+  function findLights() {
+    const iw = 1774, ih = 887, sw = 444, sh = 222, k = document.createElement("canvas"); k.width = sw; k.height = sh;
+    const g = k.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0, sw, sh);
+    const d = g.getImageData(0, 0, sw, sh).data, cell = 14, best = new Map();
+    for (let y = Math.floor(sh * .42); y < sh - 2; y++) for (let x = 2; x < sw - 2; x++) {
+      const i = (y * sw + x) * 4, r = d[i], gg = d[i + 1], bb = d[i + 2], lum = .3 * r + .59 * gg + .11 * bb;
+      // city lights: bright and warm (yellow/white) or bright lilac dots; skip blue-white cloud and atmosphere glow
+      const warm = r > 150 && gg > 110 && r >= bb + 25, lilac = r > 170 && bb > 170 && gg < r - 25 && lum > 150;
+      if (!(warm || lilac) || lum < 140) continue;
+      const key = Math.floor(x / cell) + "," + Math.floor(y / cell), cur = best.get(key);
+      if (!cur || lum > cur.l) best.set(key, { x: x / sw, y: y / sh, l: lum });
+    }
+    SPOTS = [...best.values()].sort((a, b) => b.l - a.l).slice(0, 34).map(p => [p.x, p.y]);
+  }
   function map() {
     const r = hero.getBoundingClientRect(); W = cv.width = r.width * devicePixelRatio; H = cv.height = r.height * devicePixelRatio;
     const iw = 1774, ih = 887, s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s, ox = (W - dw) * .6, oy = (H - dh) * .55;
-    nodes = SPOTS.map(([x, y], i) => ({ x: ox + x * dw, y: oy + y * dh, p: Math.random() * 6.3, i }));
+    nodes = SPOTS.map(([x, y], i) => ({ x: ox + x * dw, y: oy + y * dh, p: Math.random() * 6.3, i })).filter(n => n.x > 0 && n.x < W && n.y > 0 && n.y < H);
   }
   function link(a, b) { if (a === b) return; links.push({ a, b, t: 0, life: 1, speed: .004 + Math.random() * .004, lift: .18 + Math.random() * .22 }); }
   function spawn() { const a = nodes[Math.floor(Math.random() * nodes.length)], b = nodes[Math.floor(Math.random() * nodes.length)]; if (Math.hypot(a.x - b.x, a.y - b.y) > W * .08) link(a, b); }
@@ -261,18 +274,19 @@ if (ch.length && $("reach")) $("reach").innerHTML = "Or send us a DM on " + ch.j
     if (mouse) { c.fillStyle = "rgba(255,255,255,.9)"; c.beginPath(); c.arc(mouse.x, mouse.y, 3 * dpr, 0, 7); c.fill(); }
     if (!reduce) requestAnimationFrame(frame);
   }
-  map(); addEventListener("resize", map);
+  const start = () => { try { findLights(); } catch (e) { SPOTS = []; } map(); go(); };
+  addEventListener("resize", map);
   hero.addEventListener("pointermove", e => {
     const r = hero.getBoundingClientRect(); const m = { x: (e.clientX - r.left) * devicePixelRatio, y: (e.clientY - r.top) * devicePixelRatio };
-    if (!mouse || Math.hypot(m.x - mouse.x, m.y - mouse.y) > 60 * devicePixelRatio) { mouse = m; const near = nodes.slice().sort((a, b) => Math.hypot(a.x - m.x, a.y - m.y) - Math.hypot(b.x - m.x, b.y - m.y)).slice(0, 2); near.forEach(n => link({ x: m.x, y: m.y }, n)); }
+    if (!mouse || Math.hypot(m.x - mouse.x, m.y - mouse.y) > 60 * devicePixelRatio) { mouse = m; const near = nodes.slice().sort((a, b) => Math.hypot(a.x - m.x, a.y - m.y) - Math.hypot(b.x - m.x, b.y - m.y)).slice(0, 2); if (nodes.length) near.forEach(n => link({ x: m.x, y: m.y }, n)); }
   });
   hero.addEventListener("pointerleave", () => mouse = null);
-  for (let i = 0; i < 6; i++) spawn();
-  if (!reduce) { setInterval(() => { if (links.length < 22) spawn(); }, 350); requestAnimationFrame(frame); } else frame(0);
+  function go() { if (!nodes.length) return; for (let i = 0; i < 6; i++) spawn(); if (!reduce) { setInterval(() => { if (links.length < 22) spawn(); }, 350); requestAnimationFrame(frame); } else frame(0); }
+  if (img.complete && img.naturalWidth) start(); else img.addEventListener("load", start, { once: true });
   fetch("data/blog.json").then(r => r.json()).then(d => { const e = document.getElementById("lv2"); if (e) e.textContent = d.articles.length; }).catch(() => {});
   fetch("data/games.json").then(r => r.json()).then(d => { const e = document.getElementById("lv1"); if (e) e.textContent = d.players.length.toLocaleString("en"); }).catch(() => {});
 })();
 </script>
-<script src="acct.js?v=1797627036"></script>
+<script src="acct.js?v=1797627475"></script>
 </body>
 </html>
