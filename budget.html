@@ -65,6 +65,25 @@
 .pick2 .b{font-family:Anton,Impact,sans-serif;font-size:72px;line-height:.9}
 .pick2 b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase}
 .pick2 small{font-weight:700;opacity:.75}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.duo .side{padding:14px 18px;display:flex;align-items:baseline;gap:12px;transition:box-shadow .2s}
+.duo .side span{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9d90c6}
+.duo .side b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:34px;line-height:1}
+.duo .side small{color:#9d90c6;font-weight:700;margin-left:auto}
+.duo .side.act{box-shadow:inset 0 0 0 2px var(--lav)}
+.bid{margin-top:8px}
+.bid span{display:block;font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5b3fa0}
+.bid b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:76px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:30px;max-width:420px}
+.chips i{font-style:normal;font:800 13px Inter,sans-serif;padding:6px 10px;border-radius:999px;animation:pop .25s both}
+.chips i.me{background:var(--pd);color:var(--w)}.chips i.bot{background:#fff;color:var(--pd)}
+.deal .acts button{min-width:96px}
+.msg{margin-top:14px;font-family:Anton,Impact,sans-serif;font-size:26px;text-transform:uppercase;padding:10px 16px;border-radius:12px;background:#2f185714}
+.msg.me{background:#2fbf71;color:#04200f}.msg.bot{background:var(--pd);color:var(--w)}
+.pitches{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pitches p{margin:0 0 6px;text-align:center;font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9d90c6}
+.pitches .spot .dot{width:36px;height:36px}.pitches .spot.on .dot img{width:26px;height:26px}.pitches .spot b{font-size:11px}
+@media(max-width:900px){.pitches{grid-template-columns:1fr 1fr}}
 .modes2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .modes2 span{font:700 12px Inter,sans-serif;color:#9d90c6;border:1.5px dashed #3a2766;border-radius:999px;padding:8px 12px}
 .modes2 span.on{color:var(--pd);background:var(--lav);border:1.5px solid var(--lav)}
@@ -86,7 +105,7 @@
 </nav>
 <main>
   <div class="wrap">
-    <div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Budget <em>XI</em></h1><p class="gsub">€20 for a 5-a-side team or €100 for a full XI. Players appear one at a time with a price. Buy or skip, then your team plays. Prices come from the Overplay Rating.</p>
+    <div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Budget <em>XI</em></h1><p class="gsub">An auction. Players appear one at a time and you bid against your opponent: €1, €2, €3… whoever stops loses him. €20 for five players or €100 for an XI. Then your teams play.</p>
       <div class="modes2"><span class="on">vs Bot</span><span>vs Friend · soon</span><span>Quick match · soon</span></div></div>
       <div class="stat"><div><b id="wins">0</b><span>Wins vs bot</span></div></div></div>
     <div id="app"></div>
@@ -104,8 +123,8 @@
 
 const { esc, crest, flag, store, load, toast, shuffle } = OP;
 const MODES = {
-  five: { name: "5-a-side", budget: 20, cards: 14, base: .5, top: 14.5, shape: [["G", 50, 88], ["D", 28, 66], ["D", 72, 66], ["M", 50, 46], ["F", 50, 22]] },
-  xi: { name: "Full XI · 4-3-3", budget: 100, cards: 26, base: 1, top: 35, shape: [["G", 50, 90], ["D", 14, 70], ["D", 38, 74], ["D", 62, 74], ["D", 86, 70], ["M", 26, 50], ["M", 50, 54], ["M", 74, 50], ["F", 18, 26], ["F", 50, 20], ["F", 82, 26]] }
+  five: { name: "5-a-side", budget: 20, cards: 14, base: 1, top: 9, shape: [["G", 50, 88], ["D", 28, 66], ["D", 72, 66], ["M", 50, 46], ["F", 50, 22]] },
+  xi: { name: "Full XI · 4-3-3", budget: 100, cards: 26, base: 1, top: 30, shape: [["G", 50, 90], ["D", 14, 70], ["D", 38, 74], ["D", 62, 74], ["D", 86, 70], ["M", 26, 50], ["M", 50, 54], ["M", 74, 50], ["F", 18, 26], ["F", 50, 20], ["F", 82, 26]] }
 };
 let MODE = MODES.five, SHAPE = MODE.shape, BUDGET = MODE.budget, CARDS = MODE.cards;
 let pool = [], qv = {}, price = {}, deck = [], k = 0, team, money, wins = store.get("bxi.wins", 0);
@@ -119,64 +138,109 @@ load().then(ps => {
 });
 const eur = v => "€" + (v % 1 ? v.toFixed(1) : v);
 const open = pos => team.filter(s => s.pos === pos && !s.p).length;
-function dealCard() {
-  const need = [...new Set(team.filter(s => !s.p).map(s => s.pos))];
-  const want = Math.random() < .75 && need.length ? need[Math.floor(Math.random() * need.length)] : ["G", "D", "M", "F"][Math.floor(Math.random() * 4)];
-  const tier = Math.random();
-  const cand = pool.filter(p => p.pos === want && !team.some(s => s.p && s.p.id === p.id) && !deck.includes(p) && (tier < .35 ? price[p.id] >= 3 : tier < .7 ? price[p.id] >= 1 && price[p.id] < 3 : price[p.id] < 1.5));
-  return cand[Math.floor(Math.random() * cand.length)] || pool[Math.floor(Math.random() * pool.length)];
-}
 function setMode(m) {
   MODE = MODES[m]; SHAPE = MODE.shape; BUDGET = MODE.budget; CARDS = MODE.cards;
-  for (const id in qv) price[id] = Math.max(MODE.base, Math.round((MODE.base + MODE.top * qv[id] ** 3) * 2) / 2);
 }
 function menu() {
-  app.innerHTML = `<div class="pick2">${Object.entries(MODES).map(([k, m]) => `<button data-m="${k}"><span class="b">€${m.budget}</span><b>${m.name}</b><small>${m.shape.length} players · ${m.cards} cards · prices €${m.base}–${m.base + m.top}</small></button>`).join("")}</div>`;
+  app.innerHTML = `<div class="pick2">${Object.entries(MODES).map(([k, m]) => `<button data-m="${k}"><span class="b">€${m.budget}</span><b>${m.name}</b><small>${m.shape.length} players each · bids go up €${m.base} at a time</small></button>`).join("")}</div>`;
   app.querySelector(".pick2").onclick = e => { const b = e.target.closest("button"); if (!b) return; setMode(b.dataset.m); start(); };
-}
-function start() {
-  team = SHAPE.map(([pos, x, y]) => ({ pos, x, y, p: null })); money = BUDGET; k = 0; deck = [];
-  next();
-}
-function next() {
-  if (team.every(s => s.p) || k >= CARDS) return finishDraft();
-  const p = dealCard(); deck.push(p); k++;
-  draw(p);
 }
 function pitchHtml(t) {
   return `<div class="pitch">${t.map(s => `<div class="spot ${s.p ? (s.p.youth ? "on yth" : "on") : ""}" style="left:${s.x}%;top:${s.y}%"><div class="dot">${s.p ? (s.p.youth ? "U19" : crest(s.p.teamId)) : OP.SHORT[s.pos]}</div>${s.p ? `<b>${esc(s.p.full.split(" ").slice(-1)[0])}</b><small>${s.p.youth ? "5.8" : s.p.r.toFixed(1)}</small>` : ""}</div>`).join("")}</div>`;
 }
-function draw(p) {
-  const pr = price[p.id], canPos = open(p.pos) > 0, canPay = pr <= money;
-  const filled = team.filter(s => s.p).length;
-  app.innerHTML = `<div class="hud2 panel" style="padding:14px 18px"><div class="stat"><div><b>${eur(money)}</b><span>Budget left</span></div><div><b>${filled}/${SHAPE.length}</b><span>Signed</span></div><div><b>${CARDS - k}</b><span>Cards left</span></div></div></div>
-  <div class="bx"><div class="deal pop"><span class="k">Card ${k} of ${CARDS} · ${OP.POS[p.pos]}</span>${crest(p.teamId).replace('class="crest"', 'class="big"')}<h2>${esc(p.full)}</h2>
+const slotsLeft = t => t.filter(s => !s.p).length;
+const reserve = side => Math.max(0, slotsLeft(side.team) - 1) * MODE.base;
+const maxBid = side => side.money - reserve(side);
+const hasSlot = (side, pos) => side.team.some(s => s.pos === pos && !s.p);
+let me, bot, card, bid, leader, turn, log, opener = "me", seen = [];
+function dealCard() {
+  const need = [...new Set([...me.team, ...bot.team].filter(s => !s.p).map(s => s.pos))];
+  const want = need[Math.floor(Math.random() * need.length)];
+  const tier = Math.random();
+  const used = id => seen.includes(id);
+  const cand = pool.filter(p => p.pos === want && !used(p.id) && (tier < .4 ? qv[p.id] >= .8 : tier < .75 ? qv[p.id] >= .45 && qv[p.id] < .8 : qv[p.id] < .5));
+  return cand[Math.floor(Math.random() * cand.length)] || pool.find(p => p.pos === want && !used(p.id));
+}
+function start() {
+  me = { money: BUDGET, team: SHAPE.map(([pos, x, y]) => ({ pos, x, y, p: null })) };
+  bot = { money: BUDGET, team: SHAPE.map(([pos, x, y]) => ({ pos, x, y, p: null })) };
+  k = 0; seen = []; opener = "me";
+  nextCard();
+}
+function nextCard() {
+  if ((!slotsLeft(me.team) && !slotsLeft(bot.team)) || k >= 60) return finishDraft();
+  card = dealCard(); if (!card) return finishDraft();
+  seen.push(card.id); k++;
+  bid = 0; leader = null; log = [];
+  const can = s => hasSlot(s, card.pos) && maxBid(s) >= MODE.base;
+  if (!can(me) && !can(bot)) return nextCard();
+  turn = can(opener === "me" ? me : bot) ? opener : (opener === "me" ? "bot" : "me");
+  opener = opener === "me" ? "bot" : "me";
+  render();
+  if (turn === "bot") setTimeout(botMove, 900);
+}
+function botValue() {
+  const q = qv[card.id], left = slotsLeft(bot.team);
+  const fair = MODE.base + MODE.top * q ** 2.2;
+  const pressure = bot.money / Math.max(1, left) / (BUDGET / SHAPE.length);
+  return Math.min(maxBid(bot), fair * (0.75 + Math.random() * .5) * Math.min(1.4, Math.max(.6, pressure)));
+}
+function act(side, amount) {
+  const who = side === "me" ? "You" : "Bot";
+  if (amount === 0) {
+    log.push([side, "pass"]);
+    if (leader && leader !== side) return win(leader);
+    if (!leader) {
+      const other = side === "me" ? "bot" : "me";
+      const o = other === "me" ? me : bot;
+      if (hasSlot(o, card.pos) && maxBid(o) >= MODE.base && !log.some(l => l[0] === other)) { turn = other; render(); if (turn === "bot") setTimeout(botMove, 900); return; }
+      return setTimeout(nextCard, 700, render(`Nobody wanted ${card.full}`));
+    }
+  }
+  bid = bid + amount; leader = side; log.push([side, bid]);
+  const other = side === "me" ? "bot" : "me", o = other === "me" ? me : bot;
+  if (!hasSlot(o, card.pos) || maxBid(o) < bid + MODE.base) return win(side);
+  turn = other; render();
+  if (turn === "bot") setTimeout(botMove, 700 + Math.random() * 600);
+}
+function botMove() {
+  if (turn !== "bot") return;
+  const v = botValue();
+  if (bid + MODE.base <= v) {
+    const gap = v - bid, step = gap > 6 * MODE.base && Math.random() < .35 ? 2 * MODE.base : MODE.base;
+    act("bot", step);
+  } else act("bot", 0);
+}
+function win(side) {
+  const s = side === "me" ? me : bot;
+  const slot = s.team.find(x => x.pos === card.pos && !x.p);
+  slot.p = card; s.money = Math.round((s.money - bid) * 10) / 10;
+  render(`${side === "me" ? "You win" : "Bot wins"} ${card.full} for ${eur(bid)}`, side);
+  setTimeout(nextCard, 1500);
+}
+function render(msg, who) {
+  const p = card, myTurn = turn === "me" && !msg;
+  const mb = maxBid(me), steps = [1, 2, 5].map(x => x * MODE.base);
+  app.innerHTML = `<div class="duo">
+      <div class="panel side ${turn === "me" && !msg ? "act" : ""}"><span>You</span><b>${eur(me.money)}</b><small>${SHAPE.length - slotsLeft(me.team)}/${SHAPE.length} signed</small></div>
+      <div class="panel side ${turn === "bot" && !msg ? "act" : ""}"><span>Bot</span><b>${eur(bot.money)}</b><small>${SHAPE.length - slotsLeft(bot.team)}/${SHAPE.length} signed</small></div></div>
+  <div class="bx"><div class="deal pop">
+    <span class="k">Player ${k} · ${OP.POS[p.pos]}</span>${crest(p.teamId).replace('class="crest"', 'class="big"')}<h2>${esc(p.full)}</h2>
     <div class="m">${flag(p.flag)}${esc(p.team)}</div>
     <div class="nums"><div><b>${p.r.toFixed(1)}</b><span>Rating</span></div><div><b>${p.pos === "G" ? p.apps : p.g}</b><span>${p.pos === "G" ? "Apps" : "Goals"}</span></div><div><b>${p.a}</b><span>Assists</span></div></div>
-    <div class="price">${eur(pr)}</div>
-    <div class="acts"><button class="buy" id="buy" ${canPos && canPay ? "" : "disabled"}>Buy</button><button class="skip" id="skip">Skip</button></div>
-    <div class="why">${!canPos ? `Your ${OP.POS[p.pos].toLowerCase()} spots are full` : !canPay ? "Not enough money" : ""}</div></div>
-  ${pitchHtml(team)}</div>`;
-  $("buy").onclick = () => { const s = team.find(s => s.pos === p.pos && !s.p); s.p = p; money = Math.round((money - pr) * 10) / 10; next(); };
-  $("skip").onclick = next;
+    <div class="bid"><span>${leader ? (leader === "me" ? "Your bid" : "Bot's bid") : "No bids yet"}</span><b>${eur(bid)}</b></div>
+    <div class="chips">${log.map(([s, v]) => `<i class="${s}">${s === "me" ? "You" : "Bot"} ${v === "pass" ? "pass" : eur(v)}</i>`).join("")}</div>
+    ${msg ? `<div class="msg ${who || ""}">${esc(msg)}</div>` : myTurn ? `<div class="acts">${steps.map(st => `<button class="buy" data-a="${st}" ${bid + st > mb || !hasSlot(me, p.pos) ? "disabled" : ""}>+${eur(st)}</button>`).join("")}<button class="skip" data-a="0">Pass</button></div>
+      <div class="why">${!hasSlot(me, p.pos) ? `Your ${OP.POS[p.pos].toLowerCase()} spots are full` : bid + MODE.base > mb ? "You can't go higher: keep money for your other spots" : `You can bid up to ${eur(mb)}`}</div>`
+      : `<div class="msg">Bot is thinking…</div>`}
+  </div>
+  <div class="pitches"><div><p>Your team</p>${pitchHtml(me.team)}</div><div><p>Bot</p>${pitchHtml(bot.team)}</div></div></div>`;
+  if (myTurn) app.querySelector(".acts").onclick = e => { const b = e.target.closest("button"); if (b && !b.disabled) act("me", +b.dataset.a); };
 }
 function finishDraft() {
-  team.forEach(s => { if (!s.p) s.p = { youth: true, full: "Academy kid", r: 5.8, g: 0, a: 0, pos: s.pos, teamId: 0 }; });
-  const bot = botTeam();
-  play(team, bot);
-}
-function botTeam() {
-  let m = BUDGET; const t = SHAPE.map(([pos, x, y]) => ({ pos, x, y, p: null }));
-  const order = shuffle(t.map((_, i) => i));
-  order.forEach((i, n) => {
-    const N = t.length, left = N - n - 1, cap = Math.max(MODE.base, m - left * MODE.base);
-    const target = Math.min(cap, (m / (N - n)) * (0.6 + Math.random() * 1.2));
-    const c = pool.filter(p => p.pos === t[i].pos && price[p.id] <= cap && !t.some(s => s.p && s.p.id === p.id) && !team.some(s => s.p.id === p.id));
-    c.sort((a, b) => Math.abs(price[a.id] - target) - Math.abs(price[b.id] - target));
-    const p = c[Math.floor(Math.random() * Math.min(6, c.length))];
-    t[i].p = p; m -= price[p.id];
-  });
-  return t;
+  [me, bot].forEach(s => s.team.forEach(x => { if (!x.p) x.p = { youth: true, full: "Academy kid", r: 5.8, g: 0, a: 0, pos: x.pos, teamId: 0 }; }));
+  team = me.team;
+  play(me.team, bot.team);
 }
 function strength(t) {
   const avg = pos => { const s = t.filter(x => x.pos === pos); return s.reduce((a, x) => a + x.p.r, 0) / s.length; };
@@ -191,7 +255,7 @@ function play(me, bot) {
     if (Math.random() < la / 90) events.push({ m, me: true, who: scorer(me) });
     if (Math.random() < lb / 90) events.push({ m, me: false, who: scorer(bot) });
   }
-  const sum = t => Math.round(t.reduce((a, s) => a + (s.p.youth ? 0 : price[s.p.id]), 0) * 10) / 10;
+  const sum = t => (t === me.team ? BUDGET - me.money : BUDGET - bot.money);
   app.innerHTML = `<div class="bx"><div>${pitchHtml(me)}<p style="text-align:center;color:#b9aed6;margin:8px 0 0">Your team · spent ${eur(sum(me))} · average ${(me.reduce((a, s) => a + s.p.r, 0) / me.length).toFixed(2)}</p></div>
     <div>${pitchHtml(bot)}<p style="text-align:center;color:#b9aed6;margin:8px 0 0">Bot · spent ${eur(sum(bot))} · average ${(bot.reduce((a, s) => a + s.p.r, 0) / bot.length).toFixed(2)}</p></div></div>
     <div class="panel match"><div class="sb"><div class="t">Your team<small>${MODE.name}</small></div><div class="score" id="sc">0 – 0</div><div class="t">Bot<small>${MODE.name}</small></div></div><div class="clock" id="clk">KICK-OFF</div><ul class="feed" id="feed"></ul><div id="end"></div></div>`;
