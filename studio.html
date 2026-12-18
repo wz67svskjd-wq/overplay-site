@@ -10,15 +10,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797631174">
-<link rel="stylesheet" href="games.css?v=1797631174">
+<link rel="stylesheet" href="site.css?v=1797632080">
+<link rel="stylesheet" href="games.css?v=1797632080">
 <style>
 main{padding-top:14px}
 .wrap.sw{max-width:1760px;display:block}
 .lock{padding:30px;text-align:center;display:grid;gap:12px;justify-items:center;max-width:640px;margin:40px auto}
 .lock h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;margin:0;text-transform:uppercase}
 /* shell */
-.stu{--hd:#0a0620;--ln:#2a1d55;--ln2:#3a2766;--mu:#9d90c6;--mu2:#7f72a8;display:grid;grid-template-columns:292px minmax(0,1fr) 312px;grid-template-areas:"top top top" "lp stage rp";gap:12px;align-items:start}
+.stu{--hd:#0a0620;--ln:#2a1d55;--ln2:#3a2766;--mu:#9d90c6;--mu2:#7f72a8;display:grid;grid-template-columns:76px 276px minmax(0,1fr) 304px;grid-template-areas:"top top top top" "rail lp stage rp";gap:10px;align-items:start}
 .stu-top{grid-area:top;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:2px 0}
 .stu-top h1{font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 8px 0 0;letter-spacing:.01em;white-space:nowrap}
 .stu-top h1 span{color:var(--lav)}
@@ -48,10 +48,6 @@ main{padding-top:14px}
 .lp{grid-area:lp}.rp{grid-area:rp}
 .shd{display:none}
 /* left tabs */
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:6px;position:sticky;top:0;background:#100926;z-index:2;border-bottom:1px solid #221748;border-radius:16px 16px 0 0}
-.tabs button{min-height:36px;border:0;border-radius:8px;background:transparent;color:#b9aed6;font:700 12.5px Inter,sans-serif;cursor:pointer}
-.tabs button:hover{color:#fff}
-.tabs button[aria-selected=true]{background:#2c1c58;color:#fff}
 .lpb{padding:14px 14px 18px;display:grid;gap:16px}
 h3.k{font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:0 0 -6px}
 .hint{font:500 12px/1.5 Inter,sans-serif;color:var(--mu2);margin:0}
@@ -185,26 +181,84 @@ kbd{font:700 11px Inter,sans-serif;background:#1c1240;border:1px solid #33235f;b
 .lyr svg{width:15px;height:15px}
 .lyr button[aria-pressed=true]{color:var(--lav)}
 .lyr li.fixed .ln{cursor:default}
-.mtabs{display:none}
+/* Canva-style rail */
+.rail{grid-area:rail;position:sticky;top:12px;display:flex;flex-direction:column;gap:3px;padding:6px;height:calc(100vh - 148px);min-height:520px;overflow:auto;scrollbar-width:none}
+.rail button{display:grid;justify-items:center;gap:5px;padding:11px 2px 9px;border:0;border-radius:11px;background:transparent;color:#a99fcb;font:700 10.5px Inter,sans-serif;cursor:pointer;position:relative;flex:none}
+.rail button svg{width:22px;height:22px}
+.rail button:hover{color:#fff;background:#ffffff09}
+.rail button[aria-pressed=true]{background:#2c1c58;color:#fff}
+.rail button[aria-pressed=true] svg{color:var(--lav)}
+.rail .m-only{display:none}
+.lp .shd{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 0}
+.lp .shd b{font:400 22px Anton,sans-serif;text-transform:uppercase;color:#fff;letter-spacing:.01em}
+.shd [data-close]{display:none}
+.lp.dropping{outline:2px dashed var(--lav);outline-offset:-6px}
+/* top bar: design name */
+.pname{display:flex;align-items:center;gap:8px;min-width:0}
+.pname input{width:min(200px,18vw);font:700 14px Inter,sans-serif;color:#fff;background:transparent;border:1px solid transparent;border-radius:8px;padding:7px 9px;outline:none;text-overflow:ellipsis}
+.pname input:hover{border-color:#33235f}.pname input:focus{border-color:var(--lav);background:#0a0620}
+.savest{font:600 11.5px Inter,sans-serif;color:var(--mu2);white-space:nowrap}
+/* modal */
+.modal{position:fixed;inset:0;background:#05030fcc;display:grid;place-items:center;z-index:200;padding:16px}
+.mbox{background:#130b2c;border:1px solid #33235f;border-radius:18px;padding:24px;width:min(460px,100%);display:grid;gap:16px;box-shadow:0 30px 80px #000c}
+.mbox h3{font:400 28px/1 Anton,sans-serif;text-transform:uppercase;margin:0}
+.mbox p{margin:0;color:#b9aed6;font:500 14px/1.55 Inter,sans-serif}
+.kl{display:grid;grid-template-columns:1fr auto;gap:9px 18px;align-items:center;font:600 13px Inter,sans-serif;color:#cfc4ec}
+.kl kbd{justify-self:end}
+/* brand + projects + uploads */
+.brand button.lav img{filter:brightness(0) saturate(100%) invert(80%) sepia(19%) saturate(1217%) hue-rotate(205deg)}
+.brand button.lt{background:#F4F2EE}.brand button.lt img{filter:brightness(0) saturate(100%) invert(11%) sepia(39%) saturate(3860%) hue-rotate(253deg)}
+.bcol{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bcol button{display:flex;align-items:center;gap:9px;padding:7px;border-radius:10px;border:1px solid #251a4b;background:#0b0620;color:#e9e4f7;cursor:pointer;text-align:left;font:700 12px Inter,sans-serif}
+.bcol button:hover{border-color:#4a3888}
+.bcol i{width:28px;height:28px;border-radius:8px;flex:none;box-shadow:inset 0 0 0 1px #ffffff22}
+.bcol small{display:block;font:500 10.5px Inter,sans-serif;color:var(--mu2)}
+.addt small{font:600 11px Inter,sans-serif;color:var(--mu2);margin-left:6px;letter-spacing:0;text-transform:none}
+.addt mark{background:var(--lav);color:var(--pd);padding:0 4px}
+.addt .hol{color:transparent;-webkit-text-stroke:1.2px #F4F2EE}
+.addt .a6{font:800 18px Inter,sans-serif}
+.drop .note{font:600 11.5px Inter,sans-serif;color:var(--lav)}
+.upg button.u{display:block;overflow:hidden;background:#0b0620}
+.upg button.u img{width:100%;height:100%;object-fit:cover;display:block}
+.upg button.u.miss{background:repeating-linear-gradient(45deg,#0b0620 0 6px,#1a1040 6px 12px)}
+.upg .dev{position:absolute;left:4px;bottom:4px;font:800 9px Inter,sans-serif;font-style:normal;background:#0a0620d0;color:#cfc4ec;border-radius:4px;padding:2px 4px}
+.pl{display:grid;gap:10px}
+.pc{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:8px;border-radius:12px;border:1px solid #251a4b;background:#0b0620;align-items:center}
+.pc.on{border-color:var(--lav)}
+.pc .pt{padding:0;border:0;border-radius:7px;overflow:hidden;cursor:pointer;background:#1d0f38;aspect-ratio:4/5;display:block}
+.pc .pt img,.pc .pt span{width:100%;height:100%;object-fit:cover;display:block}
+.pm{min-width:0;display:grid;gap:3px}
+.pm b{font:700 13px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm small{font:500 11.5px Inter,sans-serif;color:var(--mu2)}
+.pa{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.pa button{border:1px solid #33235f;background:transparent;color:#cfc4ec;border-radius:7px;font:700 11px Inter,sans-serif;padding:4px 7px;cursor:pointer}
+.pa button:hover{border-color:var(--lav);color:#fff}.pa button.d{color:#ff8f9a}
+.r4w{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}
 /* responsive */
-@media(max-width:1240px){.stu{grid-template-columns:268px minmax(0,1fr) 288px}.stu-top .keys{display:none}}
+@media(max-width:1760px){.stu-top .fmtseg button small{display:none}.stu-top h1{font-size:26px}}
+@media(max-width:1320px){.stu{grid-template-columns:70px 250px minmax(0,1fr) 284px}.pname input{width:150px}}
 @media(max-width:980px){
   main{padding-top:8px}
-  .stu{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "stage";gap:8px;padding-bottom:70px}
+  .stu{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "stage";gap:8px;padding-bottom:74px}
   .stu-top h1{font-size:24px}
-  .stu-top .hide-m{display:none}
+  .hide-m{display:none!important}
   .stage{position:relative;top:0;height:62vh;min-height:360px}
   .view{padding:12px}
   .keys{display:none}
-  .lp,.rp{position:fixed;left:0;right:0;bottom:58px;top:auto;height:auto;min-height:0;max-height:58vh;z-index:40;border-radius:18px 18px 0 0;transform:translateY(110%);transition:transform .22s ease;box-shadow:0 -20px 50px #000a;visibility:hidden}
+  .lp,.rp{position:fixed;left:0;right:0;bottom:62px;top:auto;height:auto;min-height:0;max-height:52vh;z-index:40;border-radius:18px 18px 0 0;transform:translateY(110%);transition:transform .22s ease;box-shadow:0 -20px 50px #000a;visibility:hidden}
   .lp.open,.rp.open{transform:none;visibility:visible}
   .shd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 0;position:sticky;top:0;background:#100926;z-index:3}
   .shd b{font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
-  .lp .tabs{display:none}
-  .mtabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;top:auto;bottom:0;height:58px;background:#0c0722;border-top:1px solid #251a4b;z-index:41;padding:0 4px env(safe-area-inset-bottom)}
-  .mtabs button{border:0;background:transparent;color:#b9aed6;font:700 12px Inter,sans-serif;cursor:pointer;border-radius:10px;margin:6px 2px;position:relative}
-  .mtabs button[aria-pressed=true]{background:#2c1c58;color:#fff}
-  .mtabs button.has::after{content:"";position:absolute;top:7px;right:12px;width:7px;height:7px;border-radius:50%;background:var(--lav)}
+  .tiles{grid-template-columns:repeat(5,1fr)}.gg{grid-template-columns:repeat(3,1fr)}.crg{grid-template-columns:repeat(7,1fr)}
+  .rail{position:fixed;left:0;right:0;bottom:0;top:auto;height:62px;min-height:0;flex-direction:row;z-index:41;border-radius:0;border-width:1px 0 0;padding:4px 6px env(safe-area-inset-bottom);background:#0c0722;overflow-x:auto}
+  .rail button{flex:0 0 64px;padding:7px 2px 6px;gap:3px}
+  .rail button svg{width:20px;height:20px}
+  .rail .m-only{display:grid}
+  .rail button.has::after{content:"";position:absolute;top:6px;right:14px;width:7px;height:7px;border-radius:50%;background:var(--lav)}
+  .shd{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 0;position:sticky;top:0;background:#100926;z-index:3}
+  .lp .shd b{font-size:18px}
+  .shd [data-close]{display:inline-flex}
+  .pname{order:5;width:100%}.pname input{flex:1;min-width:0;width:auto;max-width:none}
 }
 @media(max-width:560px){.stu-top .fmtseg button small{display:none}.stu-top .fmtseg button{padding:0 8px}.btn.lbl span{display:none}}
 </style>
@@ -234,8 +288,8 @@ kbd{font:700 11px Inter,sans-serif;background:#1c1240;border:1px solid #33235f;b
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797631174"></script>
-<script src="acct.js?v=1797631174"></script>
+<script src="games.js?v=1797632080"></script>
+<script src="acct.js?v=1797632080"></script>
 <script>
 
 const { esc, toast, load } = OP;
@@ -1131,13 +1185,23 @@ const KINDS = {
   opf: { n: "OPF logo", draw: async (c, w, h, op, T) => containImg(c, await tintImg("opf.png", op.col ? rc(op.col, T) : ""), w, h) },
   crest: { n: "Club badge", draw: async (c, w, h, op, T) => { const i = op.id ? await img(crestSrc(op.id)) : null; if (i) containImg(c, i, w, h); else { c.fillStyle = T.faint2; c.beginPath(); c.ellipse(w / 2, h / 2, w * .42, h * .42, 0, 0, 7); c.fill(); } } },
   img: { n: "Image", draw: async (c, w, h, op, T) => {
-    const u = UP.get(op.up), im = u ? await img(u.url) : null;
+    const url = op.up ? await assetURL(op.up) : null, im = url ? await img(url) : null;
     const rad = op.circle ? 0 : Math.min(op.rad || 0, w / 2, h / 2), bw = op.bw || 0;
     c.save();
     if (op.circle) { c.beginPath(); c.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, 7); c.clip(); } else if (rad) { rr(c, 0, 0, w, h, rad); c.clip(); }
-    if (!im) { c.fillStyle = T.faint2; c.fillRect(0, 0, w, h); T_(c, "Image not in this browser", w / 2, h / 2, F(600, Math.max(14, Math.min(w, h) * .06)), T.mute, "center"); }
-    else if (op.fit === "contain") containImg(c, im, w, h);
-    else { const r = Math.max(w / im.width, h / im.height) * (op.zoom || 1), dw = im.width * r, dh = im.height * r; c.imageSmoothingQuality = "high"; c.drawImage(im, (w - dw) * (op.fx ?? .5), (h - dh) * (op.fy ?? .5), dw, dh); }
+    if (!im) { c.fillStyle = T.faint2; c.fillRect(0, 0, w, h); T_(c, "Image not found", w / 2, h / 2, F(600, Math.max(14, Math.min(w, h) * .06)), T.mute, "center"); }
+    else {
+      c.save(); if (op.fh || op.fv) { c.translate(op.fh ? w : 0, op.fv ? h : 0); c.scale(op.fh ? -1 : 1, op.fv ? -1 : 1); }
+      if (op.fit === "contain") containImg(c, im, w, h);
+      else { const r = Math.max(w / im.width, h / im.height) * (op.zoom || 1), dw = im.width * r, dh = im.height * r; c.imageSmoothingQuality = "high"; c.drawImage(im, (w - dw) * (op.fx ?? .5), (h - dh) * (op.fy ?? .5), dw, dh); }
+      c.restore();
+      if (op.br || op.ct || op.sat || op.gray) { // simple filters, pixel by pixel (works in every browser)
+        const d = c.getImageData(0, 0, w, h), px = d.data, b = (op.br || 0) * 1.6, k = 1 + (op.ct || 0) / 100, sa = op.gray ? 0 : 1 + (op.sat || 0) / 100;
+        for (let i = 0; i < px.length; i += 4) { const r = px[i], g = px[i + 1], bl = px[i + 2], L = .2126 * r + .7152 * g + .0722 * bl;
+          px[i] = (L + (r - L) * sa - 128) * k + 128 + b; px[i + 1] = (L + (g - L) * sa - 128) * k + 128 + b; px[i + 2] = (L + (bl - L) * sa - 128) * k + 128 + b; }
+        c.putImageData(d, 0, 0);
+      }
+    }
     c.restore();
     if (bw) { c.strokeStyle = rc(op.bc || "tok:acc", T); c.lineWidth = bw; if (op.circle) { c.beginPath(); c.ellipse(w / 2, h / 2, w / 2 - bw / 2, h / 2 - bw / 2, 0, 0, 7); } else rr(c, bw / 2, bw / 2, w - bw, h - bw, Math.max(0, rad - bw / 2)); c.stroke(); }
   } },
@@ -1168,14 +1232,16 @@ function paint(o) {
   if (o._pk === k && o._p) return o._p;
   o._pk = k;
   return o._p = (async () => {
-    const w = Math.max(1, Math.round(o.width)), h = Math.max(1, Math.round(o.height)), cv = document.createElement("canvas"); cv.width = w; cv.height = h;
-    const c = cv.getContext("2d"); c.textBaseline = "alphabetic"; ls(c, 0);
+    const w = Math.max(1, Math.round(o.width)), h = Math.max(1, Math.round(o.height)), M = bleed(o.op, w, h), cv = document.createElement("canvas"); cv.width = w + 2 * M; cv.height = h + 2 * M; cv._m = M;
+    const c = cv.getContext("2d"); c.textBaseline = "alphabetic"; ls(c, 0); c.translate(M, M);
     try { await KINDS[o.op.k].draw(c, w, h, o.op, blockT(o)); } catch (e) { console.error(e); }
     memo(k, cv);
     if (o._pk !== k) return;
     o._cache = cv; o._k = k; o._p = null; o.dirty = true; C && C.requestRenderAll();
   })();
 }
+/* data blocks may draw a little outside their box (radar labels, rings), like on a full page */
+const bleed = (op, w, h) => op.k === "data" ? Math.round(Math.max(24, Math.min(w, h) * .08)) : 0;
 const paintAll = () => Promise.all(objs().filter(isBlock).map(paint));
 function defineBlock() {
   fabric.OpBlock = fabric.util.createClass(fabric.Rect, {
@@ -1184,7 +1250,7 @@ function defineBlock() {
     toObject(p) { return this.callSuper("toObject", (p || []).concat(["op"])); },
     _render(ctx) {
       const w = this.width, h = this.height;
-      if (this._cache) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(this._cache, -w / 2, -h / 2, w, h); }
+      if (this._cache) { const cv = this._cache, m = cv._m || 0, kx = w / (cv.width - 2 * m), ky = h / (cv.height - 2 * m); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; ctx.drawImage(cv, -w / 2 - m * kx, -h / 2 - m * ky, w + 2 * m * kx, h + 2 * m * ky); }
       else if (!exporting && this.op.k !== "bg") { ctx.fillStyle = "rgba(195,178,255,.07)"; ctx.fillRect(-w / 2, -h / 2, w, h); }
     }
   });
@@ -1198,6 +1264,7 @@ function decorate(o) {
   if (isBlock(o) && ["logo", "opf", "crest", "sticker"].includes(o.op.k)) o.setControlsVisibility({ mt: false, mb: false, ml: false, mr: false });
   if (isText(o)) o.setControlsVisibility({ mt: false, mb: false });
   if (o.op.role === "credit") o.set("editable", false);
+  if (o.op.hl) o.objectCaching = false; // the highlight box pads past the text box
   if (o.visible === false) o.set("evented", false);
 }
 function lockObj(o, v) { o.op.lock = v ? 1 : 0; o.set({ lockMovementX: v, lockMovementY: v, lockScalingX: v, lockScalingY: v, lockRotation: v, hasControls: !v }); if (isText(o) && o.op.role !== "credit") o.set("editable", !v); }
@@ -1212,7 +1279,7 @@ function hlRecolor(o) { for (const ln of Object.values(o.styles || {})) for (con
 function setTitle(o, raw) {
   const toks = titleTokens(raw || " "), styles = { 0: {} }; let i = 0;
   toks.forEach((t, j) => { if (t.hl) { for (let q = 0; q < t.w.length; q++) styles[0][i + q] = { textBackgroundColor: PT.acc, fill: PT.accInk }; if (toks[j + 1] && toks[j + 1].hl) styles[0][i + t.w.length] = { textBackgroundColor: PT.acc }; } i += t.w.length + 1; });
-  o.set({ text: toks.map(t => t.w).join(" ") }); o.styles = styles; o.op.hl = 1; o.initDimensions(); o.dirty = true;
+  o.set({ text: toks.map(t => t.w).join(" ") }); o.styles = styles; o.op.hl = 1; o.objectCaching = false; o.initDimensions(); o.dirty = true;
 }
 function titleRaw(o) { // text with *stars* around highlighted words
   const words = o.text.split(" "); let i = 0, on = false; const out = [];
@@ -1229,6 +1296,10 @@ const TXT = {
   sub: () => mkText("Subheading", { fontWeight: 800, fontSize: 44, width: 700, lineHeight: 1.15, name: "Subheading" }),
   body: () => mkText("Body text. Click twice to edit, or type in the panel on the right.", { fontWeight: 500, fontSize: 30, width: 640, lineHeight: 1.4, name: "Body text", op: { t: { fill: "mute" } } }),
   kick: () => mkText("LABEL", { fontWeight: 800, fontSize: 24, charSpacing: 140, width: 500, name: "Label", op: { t: { fill: "acc" } } }),
+  hl: () => mkTitle("MAKE IT *COUNT*", 120, 0, 0, Math.min(WH()[0] - 144, 860)),
+  hollow: () => { const t = mkText("HOLLOW", { fontFamily: "Anton", fontWeight: 400, fontSize: 200, lineHeight: .9, width: 760, name: "Hollow headline" }); effect(t, "ghost"); return t; },
+  quote: () => mkText("“A quote that lands.”", { fontWeight: 800, fontSize: 64, lineHeight: 1.12, width: 820, name: "Quote" }),
+  cap: () => mkText("Source: Overplay, league matches this season", { fontWeight: 500, fontSize: 24, lineHeight: 1.35, width: 640, name: "Caption", op: { t: { fill: "mute" } } }),
   num: () => mkText("27", { fontFamily: "Anton", fontWeight: 400, fontSize: 320, lineHeight: .9, width: 520, name: "Big number", op: { t: { fill: "acc" } } })
 };
 function mkRect(o, t) { const r = new fabric.Rect(Object.assign({ width: 420, height: 260, strokeUniform: true, op: {} }, o)); r.op = Object.assign({ t: t || { fill: "acc" } }, o.op); recolor(r); return r; }
@@ -1356,12 +1427,12 @@ function fmtSync() { document.querySelectorAll('[data-seg="fmt"] button').forEac
 /* ---------- history + drafts ---------- */
 const curJSON = () => JSON.stringify(C.toJSON(PROPS));
 function snap(keep) {
-  if (mute || !C) return;
+  if (mute || quiet || !C) return;
   if (!keep && PRESET) PRESET.pristine = false;
   const e = FK + "\n" + curJSON();
   if (hist[hpos] === e) return;
   hist = hist.slice(0, hpos + 1); hist.push(e); if (hist.length > 60) hist.shift(); hpos = hist.length - 1;
-  bar(); layers(); autosave(); capRefresh();
+  bar(); layers(); autosave(); projAutosave(); capRefresh();
 }
 function loadJSON(j) { return new Promise(ok => { mute++; C.loadFromJSON(j, () => { objs().forEach(decorate); pageTheme(); objs().forEach(recolor); paintAll().then(() => { C.requestRenderAll(); }); mute--; ok(); }); }); }
 async function restore(e) {
@@ -1375,8 +1446,9 @@ const redo = () => { if (hpos < hist.length - 1) { hpos++; restore(hist[hpos]); 
 function bar() { const u = $("undoB"), r = $("redoB"); if (u) u.disabled = hpos <= 0; if (r) r.disabled = hpos >= hist.length - 1; }
 const DK = fk => "op.studio.v3.d." + fk;
 function autosave() { clearTimeout(autosave.t); autosave.t = setTimeout(saveDraft, 500); }
+let quiet = false; // true while exporting every format: no drafts, no history
 function saveDraft() {
-  if (!C) return;
+  if (!C || quiet) return;
   try { localStorage.setItem(DK(FK), JSON.stringify({ j: C.toJSON(PROPS), p: PRESET, ts: Date.now() })); localStorage.setItem("op.studio.v3.fk", FK); }
   catch (e) { if (!saveDraft.w) { toast("This browser could not save the draft"); saveDraft.w = 1; } }
 }
@@ -1386,28 +1458,180 @@ async function openDraft(fk) {
   await loadJSON(dr.j); PRESET = dr.p || null; snap(true); props(); layers(); toast(`${FMT[fk].n} draft opened`);
 }
 
-/* ---------- uploads (kept in this browser only) ---------- */
-let UPL = []; try { UPL = JSON.parse(localStorage.getItem("op.studio.v3.up") || "[]"); } catch (e) { UPL = []; }
-const UP = new Map(UPL.map(u => [u.id, u]));
+/* ---------- library: uploads + projects. Supabase (account, every device) when the tables exist, else this device (IndexedDB) ---------- */
+let SB = null, UID = null;
+const BUCKET = "studio-uploads", LIB = { cloudA: false, cloudD: false };
+const UP = new Map();   // asset id -> { id, name, w, h, ts, path (cloud) | blob + local (device) }
+const AURL = new Map(); // asset id -> Promise<object URL>; images are fetched as blobs so PNG export never taints
 let LIC = false; try { LIC = localStorage.getItem("op.studio.v3.lic") === "1"; } catch (e) {}
-function saveUploads() { try { localStorage.setItem("op.studio.v3.up", JSON.stringify(UPL)); return true; } catch (e) { toast("Browser storage is full: this image stays for this session only"); return false; } }
-async function readImage(file) {
-  const url = await new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ko; r.readAsDataURL(file); });
-  const im = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
-  const mx = 1800, k = Math.min(1, mx / Math.max(im.width, im.height)), w = Math.round(im.width * k), h = Math.round(im.height * k);
-  const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const x = cv.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(im, 0, 0, w, h);
-  const alpha = /png|webp|gif/.test(file.type);
-  return { id: "u" + uid(), url: cv.toDataURL(alpha ? "image/png" : "image/jpeg", .9), w, h, name: file.name.slice(0, 60) };
+const IDB = (() => {
+  let dbp; const open = () => dbp || (dbp = new Promise((ok, ko) => { const r = indexedDB.open("op-studio", 1); r.onupgradeneeded = () => { const d = r.result; d.createObjectStore("assets", { keyPath: "id" }); d.createObjectStore("designs", { keyPath: "id" }); }; r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); }));
+  const tx = async (st, mode, fn) => { const d = await open(); return new Promise((ok, ko) => { const t = d.transaction(st, mode), q = fn(t.objectStore(st)); t.oncomplete = () => ok(q && q.result); t.onerror = () => ko(t.error); t.onabort = () => ko(t.error); }); };
+  return { all: st => tx(st, "readonly", s => s.getAll()), get: (st, k) => tx(st, "readonly", s => s.get(k)), put: (st, v) => tx(st, "readwrite", s => s.put(v)), del: (st, k) => tx(st, "readwrite", s => s.delete(k)) };
+})();
+function assetURL(id) {
+  if (AURL.has(id)) return AURL.get(id);
+  const a = UP.get(id); if (!a) return Promise.resolve(null);
+  const p = (async () => {
+    if (a.blob) return URL.createObjectURL(a.blob);
+    if (a.path && SB) { const s = await SB.storage.from(BUCKET).createSignedUrl(a.path, 3600); if (s.error) return null; const r = await fetch(s.data.signedUrl); if (!r.ok) return null; return URL.createObjectURL(await r.blob()); }
+    return null;
+  })().catch(() => null);
+  AURL.set(id, p); p.then(u => { if (!u) AURL.delete(id); });
+  return p;
+}
+async function libLoad() {
+  if (SB && UID) {
+    try {
+      const a = await SB.from("studio_assets").select("id,path,name,width,height,created_at").order("created_at", { ascending: false }).limit(500);
+      LIB.cloudA = !a.error; if (!a.error) a.data.forEach(r => UP.set(r.id, { id: r.id, path: r.path, name: r.name || "Image", w: r.width || 1000, h: r.height || 1000, ts: Date.parse(r.created_at) || 0 }));
+      const d = await SB.from("studio_designs").select("id").limit(1); LIB.cloudD = !d.error;
+    } catch (e) { LIB.cloudA = LIB.cloudD = false; }
+  }
+  try { // move the first studio version's uploads (data URLs in localStorage) into the device library
+    const old = JSON.parse(localStorage.getItem("op.studio.v3.up") || "[]");
+    for (const u of old) { const blob = await (await fetch(u.url)).blob(); await IDB.put("assets", { id: u.id, name: u.name, w: u.w, h: u.h, blob, ts: Date.now(), local: 1 }); }
+    if (old.length) localStorage.removeItem("op.studio.v3.up");
+  } catch (e) {}
+  try { (await IDB.all("assets")).forEach(r => UP.set(r.id, Object.assign({ local: 1 }, r))); } catch (e) {}
+}
+const libList = () => [...UP.values()].sort((a, b) => (b.ts || 0) - (a.ts || 0));
+async function shrinkImage(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
+    const mx = 2400, k = Math.min(1, mx / Math.max(im.width, im.height)), w = Math.round(im.width * k), h = Math.round(im.height * k);
+    if (k === 1 && /jpe?g|png|webp/.test(file.type) && file.size < 4e6) return { blob: file, w, h };
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const x = cv.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(im, 0, 0, w, h);
+    const type = /png|webp|gif/.test(file.type) ? "image/png" : "image/jpeg";
+    const blob = await new Promise(r => cv.toBlob(r, type, .9)); return { blob, w, h };
+  } finally { URL.revokeObjectURL(url); }
+}
+function modal(html) { const d = document.createElement("div"); d.className = "modal"; d.innerHTML = `<div class="mbox" role="dialog" aria-modal="true">${html}</div>`; document.body.append(d); return d; }
+function licenceOK() {
+  if (LIC) return Promise.resolve(true);
+  return new Promise(res => {
+    const d = modal(`<h3>Before your first upload</h3><p>Only upload images you took yourself or have the licence to use. ${LIB.cloudA ? "They are stored privately in your account, so you can reuse them on any device." : "They are saved on this device, so you can reuse them in every design."}</p>
+      <label class="lic"><input type="checkbox" id="licC"><span>I took these images or have the licence to use them</span></label><div class="row2"><button class="btn" type="button" data-x>Cancel</button><button class="btn pri" type="button" data-ok disabled>Continue</button></div>`);
+    const cb = d.querySelector("#licC"), ok = d.querySelector("[data-ok]");
+    const done = v => { d.remove(); if (v) { LIC = true; try { localStorage.setItem("op.studio.v3.lic", "1"); } catch (e) {} } res(v); };
+    cb.onchange = () => ok.disabled = !cb.checked; ok.onclick = () => done(true); d.querySelector("[data-x]").onclick = () => done(false); d.onclick = e => { if (e.target === d) done(false); };
+    d.addEventListener("keydown", e => { if (e.key === "Escape") done(false); }); cb.focus();
+  });
 }
 async function uploadFiles(files, at) {
-  if (!LIC) { tab = "up"; left(); openSheet("lp"); toast("First confirm you own the image or have a licence to use it"); return; }
-  let n = 0;
+  files = files.filter(f => { const ok = /^image\/(png|jpe?g|webp)$/.test(f.type); if (!ok) toast(`${f.name}: use PNG, JPG or WebP`); return ok; });
+  if (!files.length || !(await licenceOK())) return;
+  let last = null; setUpBusy(`Uploading ${files.length} image${files.length > 1 ? "s" : ""}…`);
   for (const f of files) {
-    if (!/^image\/(png|jpe?g|webp|gif)$/.test(f.type)) { toast(`${f.name}: use PNG, JPG or WebP`); continue; }
-    try { const u = await readImage(f); UPL.push(u); UP.set(u.id, u); addImage(u, at); n++; } catch (e) { toast(`Could not open ${f.name}`); }
+    try {
+      const { blob, w, h } = await shrinkImage(f), name = f.name.slice(0, 80); let a = null;
+      if (LIB.cloudA) {
+        const safe = name.toLowerCase().replace(/\.[a-z0-9]+$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "image";
+        const path = `${UID}/${Date.now()}-${safe}.${blob.type === "image/png" ? "png" : blob.type === "image/webp" ? "webp" : "jpg"}`;
+        const up = await SB.storage.from(BUCKET).upload(path, blob, { contentType: blob.type, upsert: false });
+        if (!up.error) {
+          const ins = await SB.from("studio_assets").insert({ user_id: UID, path, name, width: w, height: h, licence_confirmed_at: new Date().toISOString() }).select("id").single();
+          if (!ins.error) a = { id: ins.data.id, path, name, w, h, ts: Date.now() }; else await SB.storage.from(BUCKET).remove([path]);
+        }
+        if (!a) { LIB.cloudA = false; toast("Account library unavailable: saved on this device"); }
+      }
+      if (!a) { a = { id: "u" + uid(), name, w, h, blob, ts: Date.now(), local: 1 }; await IDB.put("assets", a); }
+      UP.set(a.id, a); AURL.set(a.id, Promise.resolve(URL.createObjectURL(blob))); last = a;
+    } catch (e) { console.error(e); toast(`Could not upload ${f.name}`); }
   }
-  if (n) { saveUploads(); if (tab === "up") left(); }
+  setUpBusy("");
+  if (last && at) addImage(last, at.x != null ? at : null);
+  if (tab === "up") left();
 }
+function setUpBusy(t) { const el = $("upBusy"); if (el) { el.textContent = t; el.hidden = !t; } }
+async function libDelete(id) {
+  const a = UP.get(id); if (!a) return;
+  const used = objs().some(o => o.op && o.op.up === id);
+  if (!confirm(`Delete "${a.name}" from your uploads?${used ? " It is used in this design and will show as missing." : ""} This cannot be undone.`)) return;
+  try {
+    if (a.local) await IDB.del("assets", id);
+    else { await SB.storage.from(BUCKET).remove([a.path]); const r = await SB.from("studio_assets").delete().eq("id", id); if (r.error) throw r.error; }
+    UP.delete(id); const u = AURL.get(id); AURL.delete(id); if (u) u.then(x => x && setTimeout(() => URL.revokeObjectURL(x), 5000));
+    left(); toast("Removed from your uploads");
+  } catch (e) { console.error(e); toast("Could not delete this image"); }
+}
+
+/* projects: every design is saved as you work */
+const PRJ = { id: null, title: "Untitled design", list: [], saving: false };
+const isLocalId = id => String(id || "").startsWith("l");
+function thumbURL() { try { let q = .74, u = ""; for (let i = 0; i < 4; i++) { u = C.toDataURL({ format: "jpeg", quality: q, multiplier: 300 / C.getWidth() }); if (u.length < 60000) break; q -= .16; } return u.length < 60000 ? u : null; } catch (e) { return null; } }
+function setSave(t) { const el = $("saveSt"); if (el) el.textContent = t; }
+function titleSync() { const el = $("ptitle"); if (el && document.activeElement !== el) el.value = PRJ.title; }
+let prjT = 0;
+function projAutosave() { if (quiet || !C) return; clearTimeout(prjT); setSave("Unsaved changes"); prjT = setTimeout(projSave, 2500); }
+async function projSave() {
+  clearTimeout(prjT); prjT = 0; if (!C || quiet) return;
+  if (PRJ.saving) { prjT = setTimeout(projSave, 700); return; }
+  PRJ.saving = true; setSave("Saving…");
+  const row = { title: (PRJ.title || "Untitled design").slice(0, 120), format: FK, doc: { fk: FK, j: C.toJSON(PROPS), p: PRESET }, thumb: thumbURL(), updated_at: new Date().toISOString() };
+  try {
+    if (LIB.cloudD && !isLocalId(PRJ.id)) {
+      if (PRJ.id) { const r = await SB.from("studio_designs").update(row).eq("id", PRJ.id); if (r.error) throw r.error; }
+      else { const r = await SB.from("studio_designs").insert(Object.assign({ user_id: UID }, row)).select("id").single(); if (r.error) throw r.error; PRJ.id = r.data.id; }
+      setSave("Saved");
+    } else { if (!PRJ.id) PRJ.id = "l" + uid(); await IDB.put("designs", Object.assign({ id: PRJ.id }, row)); setSave("Saved on this device"); }
+    try { localStorage.setItem("op.studio.v3.cur", PRJ.id); } catch (e) {}
+  } catch (e) { console.warn(e); setSave("Not saved"); }
+  PRJ.saving = false; if (tab === "prj") left();
+}
+async function projList() {
+  let l = [];
+  if (LIB.cloudD) { const r = await SB.from("studio_designs").select("id,title,format,thumb,updated_at").order("updated_at", { ascending: false }).limit(200); if (!r.error) l = r.data; }
+  try { l = l.concat((await IDB.all("designs")).map(x => ({ id: x.id, title: x.title, format: x.format, thumb: x.thumb, updated_at: x.updated_at, local: 1 }))); } catch (e) {}
+  return PRJ.list = l.sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at)));
+}
+async function projGet(id) { try { if (isLocalId(id)) return await IDB.get("designs", id); const r = await SB.from("studio_designs").select("*").eq("id", id).single(); return r.error ? null : r.data; } catch (e) { return null; } }
+async function loadDoc(p) {
+  PRJ.id = p.id; PRJ.title = p.title || "Untitled design"; titleSync();
+  FK = FMT[p.doc.fk] ? p.doc.fk : "post"; fmtSync(); fit(); C.discardActiveObject();
+  await loadJSON(p.doc.j); PRESET = p.doc.p || null;
+  hist = [FK + "\n" + curJSON()]; hpos = 0; bar(); setSave(isLocalId(p.id) ? "Saved on this device" : "Saved");
+  try { localStorage.setItem("op.studio.v3.cur", p.id); } catch (e) {}
+}
+async function openProject(id) {
+  if (id === PRJ.id) { closeSheets(); return; }
+  if (prjT || !PRJ.id) await projSave();
+  const p = await projGet(id); if (!p || !p.doc) { toast("Could not open this design"); return; }
+  await loadDoc(p); props(); layers(); capRefresh(); left(); closeSheets();
+}
+async function newProject() {
+  if (prjT || !PRJ.id) await projSave();
+  PRJ.id = null; PRJ.title = "Untitled design"; titleSync(); hist = []; hpos = -1;
+  await setScene(buildBlank(), null); snap(); afterScene(); if (tab === "prj") left(); toast("New design");
+}
+async function dupProject(id) {
+  if (id === PRJ.id) await projSave();
+  const p = await projGet(id); if (!p) return; const row = { title: (p.title + " copy").slice(0, 120), format: p.format, doc: p.doc, thumb: p.thumb, updated_at: new Date().toISOString() };
+  try {
+    if (!isLocalId(id) && LIB.cloudD) { const r = await SB.from("studio_designs").insert(Object.assign({ user_id: UID }, row)); if (r.error) throw r.error; }
+    else await IDB.put("designs", Object.assign({ id: "l" + uid() }, row));
+    toast("Design duplicated"); left();
+  } catch (e) { toast("Could not duplicate"); }
+}
+async function renameProject(id) {
+  const cur = PRJ.list.find(x => x.id === id); const t = prompt("Rename design", cur ? cur.title : PRJ.title); if (t == null) return; const title = t.trim().slice(0, 120) || "Untitled design";
+  if (id === PRJ.id) { PRJ.title = title; titleSync(); await projSave(); return; }
+  try { if (isLocalId(id)) { const p = await IDB.get("designs", id); p.title = title; await IDB.put("designs", p); } else { const r = await SB.from("studio_designs").update({ title }).eq("id", id); if (r.error) throw r.error; } left(); } catch (e) { toast("Could not rename"); }
+}
+async function deleteProject(id) {
+  const cur = PRJ.list.find(x => x.id === id); if (!confirm(`Delete "${cur ? cur.title : "this design"}"? This cannot be undone.`)) return;
+  try { if (isLocalId(id)) await IDB.del("designs", id); else { const r = await SB.from("studio_designs").delete().eq("id", id); if (r.error) throw r.error; } } catch (e) { toast("Could not delete"); return; }
+  if (id === PRJ.id) { clearTimeout(prjT); prjT = 0; PRJ.id = null; await newProject(); } else left();
+  toast("Design deleted");
+}
+const ago = ts => { const s = (Date.now() - Date.parse(ts)) / 1000; if (!(s >= 0)) return ""; if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + " min ago"; if (s < 86400) return Math.floor(s / 3600) + " h ago"; if (s < 86400 * 7) return Math.floor(s / 86400) + " d ago"; return new Date(ts).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+function showKeys() {
+  const K = [["Select several", "Shift + click"], ["Edit text in place", "Double click or Enter"], ["Duplicate", "Cmd/Ctrl + D"], ["Copy / paste (also between designs)", "Cmd/Ctrl + C / V"], ["Delete", "Delete or Backspace"], ["Undo / redo", "Cmd/Ctrl + Z / Shift + Z"], ["Move 1 px / 10 px", "Arrows / Shift + arrows"], ["Select all", "Cmd/Ctrl + A"], ["Group / ungroup", "Cmd/Ctrl + G / Shift + G"], ["Export PNG", "Cmd/Ctrl + S"], ["Zoom", "Cmd/Ctrl + scroll"], ["Deselect", "Esc"], ["This list", "?"]];
+  const d = modal(`<h3>Keyboard shortcuts</h3><div class="kl">${K.map(([a, b]) => `<span>${a}</span><kbd>${b}</kbd>`).join("")}</div><button class="btn" type="button" data-x>Close</button>`);
+  const close = () => d.remove(); d.querySelector("[data-x]").onclick = close; d.onclick = e => { if (e.target === d) close(); }; d.addEventListener("keydown", e => { if (e.key === "Escape") close(); }); d.querySelector("[data-x]").focus();
+}
+
 function addImage(u, at) {
   const [W, H] = WH(), w = Math.round(Math.min(W * .6, H * .5 * u.w / u.h)), h = Math.round(w * u.h / u.w);
   const o = block({ k: "img", up: u.id, fit: "cover", fx: .5, fy: .5, rad: 0 }, at ? at.x - w / 2 : (W - w) / 2, at ? at.y - h / 2 : (H - h) / 2, w, h, "Image");
@@ -1436,13 +1660,30 @@ function addSticker(k) { const s = STK[k], op = { k: "sticker", txt: s.txt, st: 
 function addBrand(k) {
   const f = FMT[FK];
   if (k === "logo") place(logoBlock(0, 0, f.logo * 2));
+  else if (k === "logoLav") place(logoBlock(0, 0, f.logo * 2, "#C3B2FF"));
+  else if (k === "logoDark") place(logoBlock(0, 0, f.logo * 2, "#2F1857"));
   else if (k === "opf") place(block({ k: "opf" }, 0, 0, 300, 96, "OPF logo"));
   else if (k === "handle") place(mkText(myHandle(), { fontSize: f.ft, fontWeight: 700, width: 360, name: "Your handle", op: { t: { fill: "ink" }, role: "handle" } }));
   else if (k === "credit") { if (objs().some(o => o.op && o.op.role === "credit")) { toast("The credit line is already on the graphic"); return; } place(creditText(f)); }
 }
 
 /* ---------- canvas setup ---------- */
+/* highlighted words: a box around the capitals (like the old title renderer), not fabric's full line box */
+function patchHighlight() {
+  /* fabric 5.3 assigns the invalid baseline "alphabetical" (a console warning on every text draw) */
+  fabric.Text.prototype._setTextStyles = function (ctx, charStyle, forMeasuring) { ctx.textBaseline = "alphabetic"; ctx.font = this._getFontDeclaration(charStyle, forMeasuring); };
+  const r0 = fabric.Text.prototype._renderTextLinesBackground, CH = {};
+  fabric.Text.prototype._renderTextLinesBackground = function (ctx) {
+    if (!(this.op && this.op.hl)) return r0.call(this, ctx);
+    const fs = this.fontSize, key = this.fontWeight + " " + this.fontFamily;
+    const chr = CH[key] || (CH[key] = capH(meas, `${this.fontWeight} 100px ${this.fontFamily}`) / 100);
+    const fr = ctx.fillRect, top = fs * (1.13 * (1 - this._fontSizeFraction) - chr - .1), hh = fs * (chr + .2), px = fs * .06;
+    ctx.fillRect = function (x, y, w, h) { return fr.call(this, x - px, y + top, w + 2 * px, hh); };
+    try { r0.call(this, ctx); } finally { ctx.fillRect = fr; }
+  };
+}
 function initCanvas() {
+  patchHighlight();
   fabric.Object.prototype.set({ transparentCorners: false, cornerColor: "#F4F2EE", cornerStrokeColor: "#2F1857", borderColor: "#C3B2FF", cornerSize: 13, touchCornerSize: 34, cornerStyle: "circle", borderScaleFactor: 2, padding: 0, borderOpacityWhenMoving: .6 });
   fabric.Textbox.prototype.set({ cursorColor: "#C3B2FF", selectionColor: "rgba(195,178,255,.35)", editingBorderColor: "#C3B2FF" });
   const [W, H] = WH();
@@ -1463,11 +1704,12 @@ function initCanvas() {
   const st = $("view");
   st.addEventListener("wheel", e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); const z = Math.min(4, Math.max(.08, C.getZoom() * Math.exp(-e.deltaY * .01))); ZM = String(+z.toFixed(3)); fit(); zoomSync(); }, { passive: false });
   st.addEventListener("dragover", e => e.preventDefault());
-  st.addEventListener("drop", e => { e.preventDefault(); const fs = [...(e.dataTransfer?.files || [])]; if (fs.length) uploadFiles(fs, C.getPointer(e)); });
+  st.addEventListener("drop", e => { e.preventDefault(); const at = C.getPointer(e), fs = [...(e.dataTransfer?.files || [])]; if (fs.length) return uploadFiles(fs, at);
+    const t = e.dataTransfer?.getData("text/plain") || ""; if (t.startsWith("op-asset:")) { const u = UP.get(t.slice(9)); if (u) addImage(u, at); } });
   st.addEventListener("pointerdown", e => { if (e.target === st) { C.discardActiveObject(); C.requestRenderAll(); } });
   new ResizeObserver(() => fit()).observe(st);
 }
-function selChanged() { props(); layers(); const mt = document.querySelector('.mtabs [data-m="rp"]'); if (mt) mt.classList.toggle("has", !!C.getActiveObject()); }
+function selChanged() { props(); layers(); const mt = document.querySelector(".rail [data-edit]"); if (mt) mt.classList.toggle("has", !!C.getActiveObject()); }
 function snapGuides(e) {
   const o = e.target, [W, H] = WH(), t = 7 / C.getZoom(), b = o.getBoundingRect(true, true), xs = [0, W / 2, W], ys = [0, H / 2, H], f = FMT[FK];
   xs.push(f.pad, W - f.pad); ys.push(f.pad, H - f.pad);
@@ -1539,11 +1781,13 @@ function act(a) {
   else if (a === "hl" && isText(o)) {
     if (o.isEditing && o.selectionStart !== o.selectionEnd) o.setSelectionStyles({ textBackgroundColor: PT.acc, fill: PT.accInk });
     else { o.setSelectionStyles({ textBackgroundColor: PT.acc, fill: PT.accInk }, 0, o.text.length); }
-    o.op.hl = 1; o.op.ed = 1;
+    o.op.hl = 1; o.op.ed = 1; o.objectCaching = false;
   }
   else if (a === "nohl" && isText(o)) { o.removeStyle("textBackgroundColor"); o.removeStyle("fill"); recolor(o); }
   else if (a === "relink" && isData(o)) { objs().forEach(x => { if (x.op && x.op.src === o.op.id) delete x.op.ed; }); relink(o); }
   else if (a === "cover" && isBlock(o) && o.op.k === "img") { const [W, H] = WH(); o.set({ left: 0, top: 0, width: W, height: H, angle: 0 }); paint(o); keepBgBottom(); C.moveTo(o, 1); }
+  else if ((a === "flipx" || a === "flipy") && isBlock(o) && o.op.k === "img") { const k = a === "flipx" ? "fh" : "fv"; o.op[k] = o.op[k] ? 0 : 1; paint(o); }
+  else if (a === "shadow") o.set("shadow", o.shadow ? null : new fabric.Shadow({ color: "rgba(5,3,15,.55)", blur: 40, offsetX: 0, offsetY: 16 }));
   else if (a === "fitimg" && isBlock(o) && o.op.k === "img") { const u = UP.get(o.op.up); if (u) { o.set("height", o.width * u.h / u.w); paint(o); } }
   else if (a === "stkfit" && isBlock(o) && o.op.k === "sticker") { if (!round(o.op)) o.set("width", stkW(o.op, o.height)); paint(o); }
   o.setCoords && o.setCoords(); C.requestRenderAll(); snap(); props(); layers();
@@ -1567,6 +1811,7 @@ function keys(e) {
   if (mod && k === "a") { e.preventDefault(); C.discardActiveObject(); const l = objs().filter(x => !isBg(x) && x.visible !== false); if (l.length) C.setActiveObject(new fabric.ActiveSelection(l, { canvas: C })); C.requestRenderAll(); return; }
   if (mod && k === "v" && clip) { e.preventDefault(); clip.clone(c => { C.discardActiveObject(); freshClone(c); c.set({ left: c.left + 30, top: c.top + 30, evented: true }); if (c.type === "activeSelection") { c.canvas = C; c.forEachObject(x => C.add(x)); c.setCoords(); } else C.add(c); clip.left += 30; clip.top += 30; C.setActiveObject(c); C.requestRenderAll(); snap(); }, PROPS); return; }
   if (e.key === "Escape") { C.discardActiveObject(); C.requestRenderAll(); return; }
+  if (e.key === "?" && !mod) { showKeys(); return; }
   if (!o) return;
   if (mod && k === "c") { e.preventDefault(); o.clone(c => { clip = c; }, PROPS); toast("Copied"); return; }
   if (mod && k === "g") { e.preventDefault(); act(e.shiftKey ? "ungroup" : "group"); return; }
@@ -1590,10 +1835,11 @@ function saveURL(url, name) { const a = document.createElement("a"); a.href = ur
 async function download() { try { saveURL(await exportURL(), fname(FK)); toast("PNG downloaded"); } catch (e) { console.error(e); toast("Export failed"); } }
 async function downloadAll() {
   const keep = FK, snapE = FK + "\n" + curJSON(), keepP = clone(PRESET), busy = document.createElement("div"); busy.className = "busy"; busy.textContent = "Exporting four formats"; document.querySelector(".stage").append(busy);
+  quiet = true;
   try {
     for (const fk of Object.keys(FMT)) { await setFormat(fk); saveURL(await exportURL(), fname(fk)); await new Promise(r => setTimeout(r, 260)); }
   } catch (e) { console.error(e); toast("Export failed"); }
-  FK = keep; fmtSync(); fit(); await loadJSON(snapE.slice(snapE.indexOf("\n") + 1)); PRESET = keepP; hist = hist.slice(0, hpos + 1); snap(true); props(); layers(); busy.remove(); toast("Four PNGs downloaded");
+  FK = keep; fmtSync(); fit(); await loadJSON(snapE.slice(snapE.indexOf("\n") + 1)); PRESET = keepP; quiet = false; props(); layers(); bar(); busy.remove(); toast("Four PNGs downloaded");
 }
 function autoCap() { const b = dataBlocks()[0], a = b ? TPL[b.op.tpl].auto(b.op.d).cap : ""; return `${a ? a + "\n\n" : ""}Data: Overplay (overplay.info)\nGraphic: ${myHandle()}`; }
 function capRefresh() { const el = $("capTx"); if (el && !capEdited) el.value = autoCap(); }
@@ -1620,68 +1866,108 @@ function swatches(attr, cur, opt = {}) {
   const c = String(cur || "").toLowerCase();
   return `<div class="sws" data-sw="${attr}">${opt.none ? `<button type="button" class="none" data-c="" aria-label="None" title="None" aria-pressed="${!cur}"></button>` : ""}${TOKS.map(([k, l]) => `<button type="button" class="tk" data-c="tok:${k}" title="${l} (follows the theme)" aria-label="${l}" aria-pressed="${c === "tok:" + k.toLowerCase()}" style="background:${PT[k]}"></button>`).join("")}${PALETTE.map(h => `<button type="button" data-c="${h}" title="${h}" aria-label="Colour ${h}" aria-pressed="${c === h.toLowerCase()}" style="background:${h}"></button>`).join("")}<input type="color" data-cp="${attr}" value="${/^#[0-9a-f]{6}$/i.test(cur) ? cur : "#c3b2ff"}" aria-label="Custom colour"></div>`;
 }
+const RAIL = [["tpl", "Templates", '<rect x="3" y="3" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="6" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/>'],
+  ["el", "Elements", '<circle cx="7.5" cy="7.5" r="4.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><path d="M7.5 13.5l5 8h-10z"/><path d="M14 17h7"/>'],
+  ["txt", "Text", '<path d="M5 6V4h14v2"/><path d="M12 4v16"/><path d="M9 20h6"/>'],
+  ["data", "Data", '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>'],
+  ["up", "Uploads", '<path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>'],
+  ["brand", "Brand", '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>'],
+  ["prj", "Projects", '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>']];
+const TABN = Object.fromEntries(RAIL.map(r => [r[0], r[1]]));
 const HTML_TOP = () => `<div class="stu">
   <div class="stu-top"><h1>Creator <span>studio</span></h1>
+    <div class="pname"><input id="ptitle" maxlength="120" aria-label="Design name" spellcheck="false"><span id="saveSt" class="savest"></span></div>
     ${seg("fmt", Object.entries(FMT).map(([k, f]) => [k, f.n, f.r]), FK, "fmtseg")}
     <div class="tools"><button class="btn ic" id="undoB" type="button" title="Undo (Cmd Z)" aria-label="Undo">${ICON.undo}</button><button class="btn ic" id="redoB" type="button" title="Redo (Shift Cmd Z)" aria-label="Redo">${ICON.redo}</button></div>
     <div class="grow"></div>
-    <div class="tools"><button class="btn hide-m" id="newB" type="button">New blank</button><button class="btn hide-m" id="resetB" type="button">Reset to template</button><button class="btn hide-m" id="capB" type="button">${ICON.cp}Copy caption</button><button class="btn pri lbl" id="dlB" type="button">${ICON.dl}<span>Export PNG</span></button></div>
+    <div class="tools"><button class="btn hide-m" id="newB" type="button">New design</button><button class="btn hide-m" id="resetB" type="button" title="Reset to template">Reset</button><button class="btn hide-m" id="capB" type="button">${ICON.cp}Copy caption</button><button class="btn pri lbl" id="dlB" type="button">${ICON.dl}<span>Export PNG</span></button></div>
   </div>
-  <aside class="lp pane" id="lp" aria-label="Add"><div class="shd"><b id="lpT">Add</b><button class="btn sm" type="button" data-close>Done</button></div>
-    <div class="tabs" role="tablist">${[["tpl", "Templates"], ["el", "Elements"], ["data", "Data"], ["up", "Uploads"]].map(([k, l]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${l}</button>`).join("")}</div>
-    <div class="lpb" id="lpb"></div></aside>
+  <nav class="rail pane" aria-label="Studio panels">${RAIL.map(([k, l, p]) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}">${SV_(p)}<span>${l}</span></button>`).join("")}<button type="button" class="m-only" data-edit="1" aria-pressed="false">${SV_('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>')}<span>Edit</span></button></nav>
+  <aside class="lp pane" id="lp" aria-label="Add to the design"><div class="shd"><b id="lpT">Templates</b><button class="btn sm" type="button" data-close>Done</button></div><div class="lpb" id="lpb"></div></aside>
   <section class="stage pane" aria-label="Canvas"><div class="view" id="view"><div class="board"><canvas id="cv"></canvas></div></div>
-    <div class="sbar"><span id="dims"></span><div class="keys"><span><kbd>Shift</kbd> click: select several</span><span><kbd>Cmd</kbd> <kbd>D</kbd> duplicate</span><span><kbd>Del</kbd> delete</span></div>${seg("zoom", [["fit", "Fit"], ["0.5", "50%"], ["1", "100%"]], ZM)}</div></section>
+    <div class="sbar"><span id="dims"></span><button class="btn sm hide-m" id="keysB" type="button">Keyboard shortcuts</button>${seg("zoom", [["fit", "Fit"], ["0.5", "50%"], ["1", "100%"]], ZM)}</div></section>
   <aside class="rp pane" id="rp" aria-label="Properties"><div class="shd"><b>Edit</b><button class="btn sm" type="button" data-close>Done</button></div><div id="props"></div>
     <details class="sec" open id="lyrSec"><summary>Layers</summary><ol class="lyr" id="layers"></ol></details></aside>
-  <div class="mtabs" role="navigation" aria-label="Studio panels">${[["tpl", "Templates"], ["el", "Elements"], ["data", "Data"], ["up", "Uploads"], ["rp", "Edit"]].map(([k, l]) => `<button type="button" data-m="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
 </div>`;
 function ui() {
   app.innerHTML = HTML_TOP();
-  $("undoB").onclick = undo; $("redoB").onclick = redo; $("dlB").onclick = download; $("capB").onclick = copyCaption; $("newB").onclick = newBlank; $("resetB").onclick = resetTpl;
+  $("undoB").onclick = undo; $("redoB").onclick = redo; $("dlB").onclick = download; $("capB").onclick = copyCaption; $("newB").onclick = newProject; $("resetB").onclick = resetTpl; $("keysB").onclick = showKeys;
+  $("ptitle").onchange = e => { PRJ.title = e.target.value.trim().slice(0, 120) || "Untitled design"; titleSync(); projSave(); };
+  $("ptitle").onkeydown = e => { if (e.key === "Enter") e.target.blur(); };
   app.addEventListener("click", e => {
     const sb = e.target.closest(".stu-top .seg button, .sbar .seg button");
     if (sb) { const sg = sb.parentNode.dataset.seg, v = JSON.parse(sb.dataset.v); if (sg === "fmt") setFormat(v); if (sg === "zoom") { ZM = v; fit(); zoomSync(); } return; }
-    const tb = e.target.closest("[data-tab]"); if (tb) { tab = tb.dataset.tab; left(); return; }
-    const mb = e.target.closest("[data-m]"); if (mb) { const m = mb.dataset.m; if (m === "rp") toggleSheet("rp"); else { if (tab === m && $("lp").classList.contains("open")) { closeSheets(); return; } tab = m; left(); openSheet("lp"); } return; }
+    const tb = e.target.closest(".rail [data-tab]");
+    if (tb) { const k = tb.dataset.tab; if (innerWidth <= 980 && tab === k && $("lp").classList.contains("open")) { closeSheets(); return; } tab = k; left(); openSheet("lp"); return; }
+    if (e.target.closest("[data-edit]")) { toggleSheet("rp"); return; }
     if (e.target.closest("[data-close]")) closeSheets();
   });
-  $("lpb").addEventListener("click", leftClick); $("lpb").addEventListener("change", leftChange);
+  const lpb = $("lpb");
+  lpb.addEventListener("click", leftClick); lpb.addEventListener("change", leftChange);
+  lpb.addEventListener("dragstart", e => { const b = e.target.closest("[data-up]"); if (b) { e.dataTransfer.setData("text/plain", "op-asset:" + b.dataset.up); e.dataTransfer.effectAllowed = "copy"; } });
+  $("lp").addEventListener("dragover", e => { if ([...(e.dataTransfer?.types || [])].includes("Files")) { e.preventDefault(); $("lp").classList.add("dropping"); } });
+  $("lp").addEventListener("dragleave", e => { if (!$("lp").contains(e.relatedTarget)) $("lp").classList.remove("dropping"); });
+  $("lp").addEventListener("drop", e => { const fs = [...(e.dataTransfer?.files || [])]; $("lp").classList.remove("dropping"); if (!fs.length) return; e.preventDefault(); tab = "up"; left(); uploadFiles(fs, null); });
   $("props").addEventListener("click", propClick); $("props").addEventListener("input", propInput); $("props").addEventListener("change", propChange);
   $("layers").addEventListener("click", layerClick);
   document.addEventListener("keydown", keys);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && prjT) projSave(); });
 }
-function openSheet(id) { if (innerWidth > 980) return; ["lp", "rp"].forEach(x => $(x).classList.toggle("open", x === id)); mtabSync(); }
+function openSheet(id) { if (innerWidth > 980) { railSync(); return; } ["lp", "rp"].forEach(x => $(x).classList.toggle("open", x === id)); railSync(); }
 function toggleSheet(id) { if ($(id).classList.contains("open")) closeSheets(); else openSheet(id); }
-function closeSheets() { ["lp", "rp"].forEach(x => $(x) && $(x).classList.remove("open")); mtabSync(); }
-function mtabSync() { const lo = $("lp").classList.contains("open"), ro = $("rp").classList.contains("open"); document.querySelectorAll(".mtabs [data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === "rp" ? ro : lo && b.dataset.m === tab)); const t = $("lpT"); if (t) t.textContent = { tpl: "Templates", el: "Elements", data: "Data blocks", up: "Uploads" }[tab]; }
+function closeSheets() { ["lp", "rp"].forEach(x => $(x) && $(x).classList.remove("open")); railSync(); }
+function railSync() {
+  const mob = innerWidth <= 980, lo = $("lp").classList.contains("open"), ro = $("rp").classList.contains("open");
+  document.querySelectorAll(".rail [data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === tab && (!mob || lo)));
+  const eb = document.querySelector(".rail [data-edit]"); if (eb) eb.setAttribute("aria-pressed", ro);
+  const t = $("lpT"); if (t) t.textContent = TABN[tab] || "";
+}
+const mtabSync = railSync;
 
 /* left panel */
 const DCAT = [["leaders", "Ranking", "Stat bars, top 5 to 15"], ["bars", "Bar chart", "Top players as columns"], ["radar", "Radar", "One or two players"], ["h2h", "Head to head", "Bars and radar for two players"], ["pct", "Percentile bars", "One player against his position"], ["card", "Player card", "Rating, profile, key numbers"], ["big", "Big number", "One stat, huge"], ["podium", "Podium", "Top three"], ["table", "League table", "Standings with zones and form"], ["scatter", "Scatter plot", "Any two stats"], ["club", "Club leaders", "Who leads a squad"], ["xi", "Best XI pitch", "Highest rated eleven"], ["young", "Young talents", "Best under-21s"], ["disc", "Discipline", "Most booked players"]];
+const BRANDC = [["#2F1857", "Overplay purple"], ["#1D0F38", "Deep purple"], ["#C3B2FF", "Lavender"], ["#F4F2EE", "Off white"], ["#E8B931", "Gold"], ["#0a0620", "Night"]];
 let crLg = "eng.1";
 function left() {
-  document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab)); mtabSync();
+  railSync();
   const P = $("lpb"); if (!P) return;
   if (tab === "tpl") P.innerHTML = `<p class="hint">A template is only a starting point. It drops editable text, data blocks and logos onto the canvas: move, resize, restyle or delete any of them.</p>
     <div class="gg"><button type="button" class="tc" data-tpl="blank"><span class="th blank">Blank</span><b>Blank canvas</b><small>Background, logo and handle</small></button>${ORDER.map(k => `<button type="button" class="tc" data-tpl="${k}" aria-pressed="${!!PRESET && PRESET.k === k}"><img class="th" data-th="${k}" alt="" ${TH[k] ? `src="${TH[k]}"` : ""}><b>${TPL[k].n}</b><small>${TPL[k].s}</small></button>`).join("")}</div>`;
-  if (tab === "el") {
-    const by = {}; CLUBS.forEach(cl => (by[cl.lg] = by[cl.lg] || []).push(cl));
-    P.innerHTML = `<h3 class="k">Text</h3><div class="addt"><button type="button" data-txt="head" class="a1">Add a headline</button><button type="button" data-txt="sub" class="a2">Add a subheading</button><button type="button" data-txt="body" class="a3">Add body text</button><button type="button" data-txt="kick" class="a4">ADD A LABEL</button><button type="button" data-txt="num" class="a5">27</button></div>
-      <h3 class="k">Shapes</h3><div class="tiles">${SHPN.map(([k, l]) => `<button type="button" class="tile" data-shp="${k}"><i class="s-${k}"></i>${l}</button>`).join("")}</div>
+  if (tab === "el") P.innerHTML = `<h3 class="k">Shapes</h3><div class="tiles">${SHPN.map(([k, l]) => `<button type="button" class="tile" data-shp="${k}"><i class="s-${k}"></i>${l}</button>`).join("")}</div>
       <h3 class="k">Stickers</h3><div class="stks">${Object.entries(STK).map(([k, s]) => `<button type="button" class="stk ${s.st === "tag" ? "tag" : s.st === "outline" ? "out" : s.st}" data-stk="${k}" style="${s.bg && !s.bg.startsWith("tok") ? `background:${s.bg};` : ""}${s.fg && !s.fg.startsWith("tok") ? `color:${s.fg};border-color:${s.fg}` : ""}">${s.txt}</button>`).join("")}</div>
-      <h3 class="k">Brand</h3><div class="brand"><button type="button" data-brand="logo" aria-label="Overplay wordmark"><img src="overplay-wordmark.png" alt=""></button><button type="button" data-brand="opf" aria-label="OPF logo"><img src="opf.png" alt=""></button><button type="button" data-brand="handle">Your handle</button><button type="button" data-brand="credit">Data: Overplay</button></div>
+      <p class="hint">Every sticker's text, style and colours change in the panel on the right.</p>`;
+  if (tab === "txt") P.innerHTML = `<div class="addt"><button type="button" data-txt="head" class="a1">Add a headline</button><button type="button" data-txt="sub" class="a2">Add a subheading</button><button type="button" data-txt="body" class="a3">Add body text</button></div>
+      <h3 class="k">Text styles</h3><div class="addt"><button type="button" data-txt="hl" class="a1">Make it <mark>count</mark></button><button type="button" data-txt="hollow" class="a1 hol">Hollow headline</button><button type="button" data-txt="kick" class="a4">ADD A LABEL</button><button type="button" data-txt="num" class="a5">27</button><button type="button" data-txt="quote" class="a6">“A quote that lands.”</button><button type="button" data-txt="cap" class="a3">Small caption or source line</button></div>
+      <p class="hint">Double click any text on the canvas to type. Select words while typing, then press Highlight to box them in the accent colour.</p>`;
+  if (tab === "data") {
+    const on = dataBlocks();
+    P.innerHTML = `<p class="hint">Data blocks are drawn live from Overplay stats. Select one to pick the stat, league or players in the panel on the right.</p>
+      ${on.length ? `<h3 class="k">On this design</h3><div class="dl">${on.map(b => `<button type="button" data-selb="${objs().indexOf(b)}" class="${C.getActiveObject() === b ? "on" : ""}"><b>${esc(TPL[b.op.tpl].n)}</b><small>${esc(TPL[b.op.tpl].auto(b.op.d).title.replace(/\*/g, ""))}</small></button>`).join("")}</div>` : ""}
+      <h3 class="k">Add a data block</h3><div class="dl">${DCAT.map(([k, n, s]) => `<button type="button" data-add="${k}"><b>${n}</b><small>${s}</small><em>+</em></button>`).join("")}</div>`;
+  }
+  if (tab === "up") {
+    const L = libList();
+    P.innerHTML = `<label class="btn pri wide" style="cursor:pointer">${ICON.dl.replace("M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5", "M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5")}Upload files<input type="file" id="upIn" accept="image/png,image/jpeg,image/webp" multiple hidden></label>
+      <div class="drop"><span>or drag images here or onto the canvas</span><span class="note">${LIB.cloudA ? "Saved privately in your account, on every device" : "Saved on this device"}</span></div><p class="hint" id="upBusy" hidden></p>
+      ${L.length ? `<h3 class="k">Your uploads · ${L.length}</h3><div class="upg">${L.map(u => `<div><button type="button" class="u" data-up="${u.id}" draggable="true" aria-label="Add ${esc(u.name)} to the design" title="${esc(u.name)}"><img alt="" data-ua="${u.id}"></button><button type="button" class="x" data-unup="${u.id}" aria-label="Delete ${esc(u.name)} from uploads" title="Delete from uploads">×</button>${u.local && LIB.cloudA ? `<i class="dev">This device</i>` : ""}</div>`).join("")}</div><p class="hint">Click or drag a picture onto the canvas. It stays here for every design.</p>`
+        : `<p class="hint">Upload your own photos once and reuse them in every design. Pictures fill their frame: resize the frame to crop, then adjust zoom and focus on the right.</p>`}`;
+    P.querySelectorAll("img[data-ua]").forEach(im => assetURL(im.dataset.ua).then(u => { if (u) im.src = u; else im.closest(".u").classList.add("miss"); }));
+  }
+  if (tab === "brand") {
+    const by = {}; CLUBS.forEach(cl => (by[cl.lg] = by[cl.lg] || []).push(cl));
+    P.innerHTML = `<h3 class="k">Logos</h3><div class="brand"><button type="button" data-brand="logo" aria-label="Overplay wordmark"><img src="overplay-wordmark.png" alt=""></button><button type="button" data-brand="logoLav" aria-label="Overplay wordmark in lavender" class="lav"><img src="overplay-wordmark.png" alt=""></button><button type="button" data-brand="opf" aria-label="OPF logo"><img src="opf.png" alt=""></button><button type="button" data-brand="logoDark" aria-label="Overplay wordmark in purple" class="lt"><img src="overplay-wordmark.png" alt=""></button></div>
+      <h3 class="k">Colours</h3><div class="bcol">${BRANDC.map(([h, n]) => `<button type="button" data-bc="${h}" title="${n}"><i style="background:${h}"></i><span>${n}<small>${h}</small></span></button>`).join("")}</div>
+      <p class="hint">With an element selected, a colour paints it. With nothing selected, it becomes the design's accent.</p>
+      <h3 class="k">Fonts</h3><div class="addt"><button type="button" data-txt="head" class="a1">Anton <small>headlines</small></button><button type="button" data-txt="body" class="a2">Inter <small>text and numbers</small></button></div>
+      <h3 class="k">Sign-off</h3><div class="brand"><button type="button" data-brand="handle">Your handle</button><button type="button" data-brand="credit">Data: Overplay</button></div>
       <h3 class="k">Club badges</h3><div class="fld"><select id="crLg" aria-label="League">${Object.entries(LGS).filter(([l]) => by[l]).map(([l, n]) => `<option value="${l}"${l === crLg ? " selected" : ""}>${n}</option>`).join("")}</select></div>
       <div class="crg">${(by[crLg] || []).map(cl => `<button type="button" data-crest="${cl.id}" title="${esc(cl.name)}" aria-label="${esc(cl.name)}"><img src="${crestSrc(cl.id)}" alt="" loading="lazy"></button>`).join("")}</div>`;
   }
-  if (tab === "data") {
-    const on = dataBlocks();
-    P.innerHTML = `<p class="hint">Data blocks are drawn live from Overplay stats. Pick the stat, league or players in the panel on the right after you select one.</p>
-      ${on.length ? `<h3 class="k">On this graphic</h3><div class="dl">${on.map(b => `<button type="button" data-selb="${objs().indexOf(b)}" class="${C.getActiveObject() === b ? "on" : ""}"><b>${esc(TPL[b.op.tpl].n)}</b><small>${esc(TPL[b.op.tpl].auto(b.op.d).title.replace(/\*/g, ""))}</small></button>`).join("")}</div>` : ""}
-      <h3 class="k">Add a data block</h3><div class="dl">${DCAT.map(([k, n, s]) => `<button type="button" data-add="${k}"><b>${n}</b><small>${s}</small><em>+</em></button>`).join("")}</div>`;
+  if (tab === "prj") {
+    P.innerHTML = `<button class="btn pri wide" type="button" data-pnew="1">New design</button><p class="hint">${LIB.cloudD ? "Designs save to your account as you work and open on any device." : "Designs save on this device as you work."}</p><div class="pl" id="plist"><p class="hint">Loading…</p></div>`;
+    projList().then(l => { const el = $("plist"); if (!el || tab !== "prj") return;
+      el.innerHTML = l.length ? l.map(p => `<div class="pc${p.id === PRJ.id ? " on" : ""}"><button type="button" class="pt" data-popen="${p.id}" aria-label="Open ${esc(p.title)}">${p.thumb ? `<img src="${p.thumb}" alt="">` : `<span></span>`}</button><div class="pm"><b title="${esc(p.title)}">${esc(p.title)}</b><small>${(FMT[p.format] || FMT.post).n} · ${p.id === PRJ.id ? "open now" : ago(p.updated_at)}${p.local && LIB.cloudD ? " · this device" : ""}</small><div class="pa"><button type="button" data-pren="${p.id}">Rename</button><button type="button" data-pdup="${p.id}">Duplicate</button><button type="button" data-pdel="${p.id}" class="d">Delete</button></div></div></div>`).join("") : `<p class="hint">No saved designs yet.</p>`; });
   }
-  if (tab === "up") P.innerHTML = `<label class="lic"><input type="checkbox" id="licCb"${LIC ? " checked" : ""}><span>I own these images or have a licence to use them. Uploads stay in this browser and are never sent to Overplay.</span></label>
-      <div class="drop${LIC ? "" : " dis"}"><span>Drop images on the canvas, or</span><label class="btn pri sm" style="cursor:pointer">Upload images<input type="file" id="upIn" accept="image/png,image/jpeg,image/webp" multiple hidden${LIC ? "" : " disabled"}></label><span style="color:#6f639a">PNG, JPG or WebP</span></div>
-      ${UPL.length ? `<h3 class="k">Your uploads</h3><div class="upg">${UPL.slice().reverse().map(u => `<div><button type="button" class="u" data-up="${u.id}" aria-label="Add ${esc(u.name)}" style="background-image:url('${u.url}')"></button><button type="button" class="x" data-unup="${u.id}" aria-label="Remove from uploads">×</button></div>`).join("")}</div>` : `<p class="hint">No uploads yet. Photos are cropped to their frame: resize the frame to crop, and move the focus in the panel on the right.</p>`}`;
 }
 function leftClick(e) {
   const b = e.target.closest("button"); if (!b) return; const ds = b.dataset;
@@ -1692,14 +1978,19 @@ function leftClick(e) {
   if (ds.brand) return addBrand(ds.brand);
   if (ds.crest) return addCrest(ds.crest);
   if (ds.add) return addData(ds.add);
+  if (ds.bc) { const o = C.getActiveObject(); if (o && o.type !== "activeSelection") { const at = isBlock(o) ? ({ logo: "col", opf: "col", sticker: "bg", img: "bc", data: "acc" })[o.op.k] : "fill"; if (at) { setColor(o, at, ds.bc); C.requestRenderAll(); snap(); props(); } } else { S.accent = ds.bc; savePage(); applyTheme(); snap(true); props(); } return; }
   if (ds.selb) { const o = objs()[+ds.selb]; if (o) { C.setActiveObject(o); C.requestRenderAll(); left(); openSheet("rp"); } return; }
   if (ds.up) { const u = UP.get(ds.up); if (u) addImage(u); return; }
-  if (ds.unup) { UPL = UPL.filter(u => u.id !== ds.unup); if (!objs().some(o => o.op && o.op.up === ds.unup)) UP.delete(ds.unup); saveUploads(); left(); return; }
+  if (ds.unup) return libDelete(ds.unup);
+  if (ds.pnew) return newProject();
+  if (ds.popen) return openProject(ds.popen);
+  if (ds.pren) return renameProject(ds.pren);
+  if (ds.pdup) return dupProject(ds.pdup);
+  if (ds.pdel) return deleteProject(ds.pdel);
 }
 function leftChange(e) {
   if (e.target.id === "crLg") { crLg = e.target.value; left(); }
-  if (e.target.id === "licCb") { LIC = e.target.checked; try { localStorage.setItem("op.studio.v3.lic", LIC ? "1" : "0"); } catch (_) {} left(); }
-  if (e.target.id === "upIn") { uploadFiles([...e.target.files]); e.target.value = ""; }
+  if (e.target.id === "upIn") { const fs = [...e.target.files]; e.target.value = ""; uploadFiles(fs, null); }
 }
 
 /* right panel */
@@ -1741,7 +2032,6 @@ function rowsEditor(o) {
 const num4 = o => { const r = Math.round; return `<div class="nums"><label><span>X</span><input type="number" data-p="x" value="${r(o.left)}"></label><label><span>Y</span><input type="number" data-p="y" value="${r(o.top)}"></label><label><span>W</span><input type="number" data-p="w" value="${r(o.getScaledWidth())}" min="4"></label><label><span>H</span><input type="number" data-p="h" value="${r(o.getScaledHeight())}" min="4"${isText(o) ? " disabled title=\"Text height follows its content\"" : ""}></label><label><span>°</span><input type="number" data-p="angle" value="${r(o.angle || 0)}"></label><label><span>%</span><input type="number" data-p="opacity" value="${r((o.opacity ?? 1) * 100)}" min="0" max="100"></label></div>`; };
 function pagePanel() {
   const teams = [...new Set(CLUBS.map(c => c.name))].filter(n => KIT[n]).sort(), b = dataBlocks()[0], auto = b && TPL[b.op.tpl].team && TPL[b.op.tpl].team(b.op.d);
-  const drafts = Object.keys(FMT).filter(k => k !== FK).map(k => [k, getDraft(k)]).filter(x => x[1]);
   return `<section class="sec"><h2>Page</h2><div class="bd">
     <p class="hint">Click any element on the canvas to edit it. <b>Shift</b> click selects several. Double click a text to type in place.</p>
     ${dfld("Theme", seg("p:theme", [["purple", "Overplay"], ["night", "Night"], ["light", "Light"], ["club", "Club"]], S.theme, "full"))}
@@ -1755,8 +2045,7 @@ function pagePanel() {
     <button class="btn wide" type="button" data-pa="dlall">Download all four formats</button>
     ${fld("Caption", `<textarea id="capTx" rows="4"></textarea>`)}
     <button class="btn wide" type="button" data-pa="cap">${ICON.cp}Copy caption</button>
-    <div class="row2"><button class="btn sm" type="button" data-pa="new">New blank</button><button class="btn sm" type="button" data-pa="reset">Reset to template</button></div>
-    ${drafts.length ? `<div class="fld"><span>Saved drafts in this browser</span><div class="row2">${drafts.map(([k, dr]) => `<button class="btn sm" type="button" data-draft="${k}">${FMT[k].n} draft</button>`).join("")}</div></div>` : ""}
+    <div class="row2"><button class="btn sm" type="button" data-pa="new">New design</button><button class="btn sm" type="button" data-pa="reset">Reset to template</button></div>
     <p class="hint">Please keep "Data: Overplay" on the graphic and in your caption.</p>
   </div></section>`;
 }
@@ -1765,7 +2054,7 @@ function textSec(o) {
   return `<details class="sec" open><summary>Text</summary><div class="bd">
     ${o.op.role === "credit" ? `<p class="hint">The credit line can be moved, resized and recoloured, but not removed while data blocks are on the graphic.</p>` : fld(isTitle ? "Text" : "Text", `<textarea data-p="text" rows="3">${esc(isTitle ? titleRaw(o) : o.text)}</textarea>`, isTitle ? "*word* highlights" : "")}
     ${dfld("Font", seg("t:font", [["Anton", "Anton"], ["Inter", "Inter"]], fam, "full"))}
-    <div class="row2">${fam === "Inter" ? fld("Weight", `<select data-p="weight">${[[400, "Regular"], [500, "Medium"], [600, "Semibold"], [700, "Bold"], [800, "Extra bold"], [900, "Black"]].map(([w, l]) => `<option value="${w}"${+o.fontWeight === w ? " selected" : ""}>${l}</option>`).join("")}</select>`) : `<div></div>`}${fld("Size", `<input type="number" data-p="size" value="${Math.round(o.fontSize)}" min="6" max="900">`)}</div>
+    <div class="${fam === "Inter" ? "row2" : ""}">${fam === "Inter" ? fld("Weight", `<select data-p="weight">${[[400, "Regular"], [500, "Medium"], [600, "Semibold"], [700, "Bold"], [800, "Extra bold"], [900, "Black"]].map(([w, l]) => `<option value="${w}"${+o.fontWeight === w ? " selected" : ""}>${l}</option>`).join("")}</select>`) : ""}${fld("Size", `<input type="number" data-p="size" value="${Math.round(o.fontSize)}" min="6" max="900">`)}</div>
     ${dfld("Align", seg("t:align", [["left", "Left"], ["center", "Centre"], ["right", "Right"]], o.textAlign, "full"))}
     ${dfld("Colour", swatches("fill", o.op.t && o.op.t.fill ? "tok:" + o.op.t.fill : o.fill))}
     ${fld("Letter spacing", `<input type="range" data-p="cs" min="-60" max="400" value="${o.charSpacing || 0}">`)}
@@ -1790,10 +2079,13 @@ function props() {
       ${dfld("Block accent", swatches("acc", o.op.acc || "", { none: 1 }))}</div></details>`;
   if (isText(o)) h += textSec(o);
   if (k === "img") h += `<details class="sec" open><summary>Image</summary><div class="bd">${dfld("Fit", seg("i:fit", [["cover", "Fill the frame"], ["contain", "Whole image"]], o.op.fit || "cover", "full"))}
-      ${o.op.fit !== "contain" ? `${fld("Zoom", `<input type="range" data-op="zoom" min="100" max="300" value="${Math.round((o.op.zoom || 1) * 100)}">`)}${fld("Focus left / right", `<input type="range" data-op="fx" min="0" max="100" value="${Math.round((o.op.fx ?? .5) * 100)}">`)}${fld("Focus up / down", `<input type="range" data-op="fy" min="0" max="100" value="${Math.round((o.op.fy ?? .5) * 100)}">`)}` : ""}
+      <div class="fld"><span>Flip</span><div class="row2"><button class="btn sm${o.op.fh ? " on" : ""}" type="button" data-a="flipx">Horizontal</button><button class="btn sm${o.op.fv ? " on" : ""}" type="button" data-a="flipy">Vertical</button></div></div>
+      ${o.op.fit !== "contain" ? `<p class="hint" style="margin:-4px 0 -6px"><b>Crop</b>: resize the frame with its handles, then zoom and move the focus.</p>${fld("Zoom", `<input type="range" data-op="zoom" min="100" max="300" value="${Math.round((o.op.zoom || 1) * 100)}">`)}${fld("Focus left / right", `<input type="range" data-op="fx" min="0" max="100" value="${Math.round((o.op.fx ?? .5) * 100)}">`)}${fld("Focus up / down", `<input type="range" data-op="fy" min="0" max="100" value="${Math.round((o.op.fy ?? .5) * 100)}">`)}` : ""}
       ${fld("Corner radius", `<input type="range" data-op="rad" min="0" max="300" value="${o.op.rad || 0}">`)}
       <label class="tog">Oval crop<input type="checkbox" data-opc="circle"${o.op.circle ? " checked" : ""}></label>
       ${fld("Border", `<input type="range" data-op="bw" min="0" max="40" value="${o.op.bw || 0}">`)}${o.op.bw ? swatches("bc", o.op.bc || "tok:acc") : ""}
+      ${fld("Brightness", `<input type="range" data-op="br" min="-60" max="60" value="${o.op.br || 0}">`)}${fld("Contrast", `<input type="range" data-op="ct" min="-60" max="60" value="${o.op.ct || 0}">`)}${fld("Saturation", `<input type="range" data-op="sat" min="-100" max="100" value="${o.op.sat || 0}">`)}
+      <label class="tog">Black and white<input type="checkbox" data-opc="gray"${o.op.gray ? " checked" : ""}></label>
       <div class="row2"><button class="btn sm" type="button" data-a="cover">Fill the page</button><button class="btn sm" type="button" data-a="fitimg">Original shape</button></div></div></details>`;
   if (k === "crest") { const by = {}; CLUBS.forEach(cl => (by[cl.lg] = by[cl.lg] || []).push(cl)); h += `<details class="sec" open><summary>Club badge</summary><div class="bd">${fld("Club", `<select data-op="id">${Object.keys(LGS).filter(l => by[l]).map(l => `<optgroup label="${LGS[l]}">${by[l].map(cl => `<option value="${cl.id}"${cl.id == o.op.id ? " selected" : ""}>${esc(cl.name)}</option>`).join("")}</optgroup>`).join("")}</select>`)}</div></details>`; }
   if (k === "logo" || k === "opf") h += `<details class="sec" open><summary>Logo</summary><div class="bd">${dfld("Logo", seg("l:k", [["logo", "Wordmark"], ["opf", "OPF"]], k, "full"))}${dfld("Colour", swatches("col", o.op.col || (k === "opf" ? "" : "tok:ink"), { none: k === "opf" }))}</div></details>`;
@@ -1808,7 +2100,7 @@ function props() {
   h += `<details class="sec" open><summary>Arrange</summary><div class="bd">${num4(o)}
     <div class="fld"><span>Align on the page</span><div class="row3">${[["l", "Left"], ["ch", "Centre"], ["r", "Right"], ["t", "Top"], ["cv", "Middle"], ["b", "Bottom"]].map(([q, t]) => `<button class="btn sm" type="button" data-a="al-${q}">${t}</button>`).join("")}</div></div>
     <div class="fld"><span>Layer</span><div class="row4"><button class="btn sm" type="button" data-a="top">Front</button><button class="btn sm" type="button" data-a="front">Forward</button><button class="btn sm" type="button" data-a="back">Back</button><button class="btn sm" type="button" data-a="bottom">Behind</button></div></div>
-    <div class="row3">${o.type === "group" ? `<button class="btn sm" type="button" data-a="ungroup">Ungroup</button>` : ""}<button class="btn sm${lockd ? " on" : ""}" type="button" data-a="lock">${lockd ? "Unlock" : "Lock"}</button><button class="btn sm" type="button" data-a="dup">Duplicate</button><button class="btn sm dan" type="button" data-a="del">Delete</button></div></div></details>`;
+    <div class="row4 r4w">${o.type === "group" ? `<button class="btn sm" type="button" data-a="ungroup">Ungroup</button>` : ""}${isBg(o) ? "" : `<button class="btn sm${o.shadow ? " on" : ""}" type="button" data-a="shadow">Shadow</button>`}<button class="btn sm${lockd ? " on" : ""}" type="button" data-a="lock">${lockd ? "Unlock" : "Lock"}</button><button class="btn sm" type="button" data-a="dup">Duplicate</button><button class="btn sm dan" type="button" data-a="del">Delete</button></div></div></details>`;
   P.innerHTML = h;
   P.querySelectorAll("[data-pick]").forEach(inp => OP.search(inp, () => PL, p => { setData(o, inp.dataset.pick, p.id); props(); }));
 }
@@ -1834,8 +2126,7 @@ function setColor(o, attr, v) {
 function propClick(e) {
   const o = C.getActiveObject(), b = e.target.closest("button,a"); if (!b) return;
   const ds = b.dataset;
-  if (ds.pa) { e.preventDefault(); ({ dl: download, dlall: downloadAll, cap: copyCaption, new: newBlank, reset: resetTpl })[ds.pa](); return; }
-  if (ds.draft) return openDraft(ds.draft);
+  if (ds.pa) { e.preventDefault(); ({ dl: download, dlall: downloadAll, cap: copyCaption, new: newProject, reset: resetTpl })[ds.pa](); return; }
   if (b.closest("[data-pgacc]") && b.dataset.c != null) { S.accent = b.dataset.c; savePage(); applyTheme(); snap(true); props(); return; }
   if (b.closest(".seg")) {
     const sg = b.parentNode.dataset.seg, v = JSON.parse(b.dataset.v); [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x === b));
@@ -1863,7 +2154,7 @@ function propInput(e) {
   const p = el.dataset.p, v = el.value;
   if (el.dataset.cp) { setColor(o, el.dataset.cp, v); C.requestRenderAll(); return; }
   if (el.dataset.ov) { const [i, f] = el.dataset.ov.split(":"); const ov = o.op.d.ov = o.op.d.ov || {}; ov[i] = ov[i] || {}; if (v) ov[i][f] = v; else delete ov[i][f]; paint(o); return; }
-  if (el.dataset.op) { const k = el.dataset.op; if (["zoom", "fx", "fy"].includes(k)) o.op[k] = +v / 100; else if (["rad", "bw"].includes(k)) o.op[k] = +v; else if (k === "id") { o.op.id = +v; const cl = CLUBS.find(x => x.id == v); if (cl) o.name = cl.name; } else if (k === "txt") { o.op.txt = v; if (!round(o.op)) o.set("width", stkW(o.op, o.height)); o.setCoords(); } paint(o); return; }
+  if (el.dataset.op) { const k = el.dataset.op; if (["zoom", "fx", "fy"].includes(k)) o.op[k] = +v / 100; else if (["rad", "bw", "br", "ct", "sat"].includes(k)) o.op[k] = +v; else if (k === "id") { o.op.id = +v; const cl = CLUBS.find(x => x.id == v); if (cl) o.name = cl.name; } else if (k === "txt") { o.op.txt = v; if (!round(o.op)) o.set("width", stkW(o.op, o.height)); o.setCoords(); } paint(o); return; }
   if (el.dataset.dk) { if (el.type === "text" || el.type === "number") { clearTimeout(propInput.dt); propInput.dt = setTimeout(() => setData(o, el.dataset.dk, el.dataset.num ? (+v || 0) : v), 220); } return; }
   if (!p) return;
   if (p === "name") { o.name = v; layers(); return; }
@@ -1925,10 +2216,14 @@ Promise.all([ACCT.ready, load(), fetch("data/tables.json").then(r => r.json())])
   try { await loadFabric(); } catch (e) { app.innerHTML = `<div class="panel lock"><h2>Studio offline</h2><p style="color:#b9aed6;margin:0">The editor could not load. Check your connection and reload the page.</p></div>`; return; }
   await fontsReady; defineBlock();
   try { FK = localStorage.getItem("op.studio.v3.fk") || "post"; } catch (e) {} if (!FMT[FK]) FK = "post";
-  ui(); initCanvas(); pageTheme(); fit();
-  const dr = getDraft(FK);
-  if (dr && dr.j) { await loadJSON(dr.j); PRESET = dr.p || null; } else await applyPreset("leaders");
-  snap(true); left(); props(); layers(); bar(); zoomSync(); fit();
+  SB = s.sb || null; UID = s.user && s.user.id;
+  await libLoad();
+  ui(); initCanvas(); pageTheme(); fit(); titleSync();
+  const list = await projList(); let cur = null; try { cur = localStorage.getItem("op.studio.v3.cur"); } catch (e) {}
+  const pick = list.find(p => p.id === cur) || list[0], doc = pick ? await projGet(pick.id) : null;
+  if (doc && doc.doc) await loadDoc(doc);
+  else { const dr = getDraft(FK); if (dr && dr.j) { await loadJSON(dr.j); PRESET = dr.p || null; } else await applyPreset("leaders"); snap(true); projSave(); }
+  left(); props(); layers(); bar(); zoomSync(); fit();
   setTimeout(thumbs, 300);
 });
 

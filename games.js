@@ -80,7 +80,8 @@ window.OP = (() => {
   const setBest = (game, lv, v) => { if (v > best(game, lv)) { store.set(`best.${game}.${lv}`, v); return true; } return false; };
   // ---- game pages: a back button in the sticky nav (always reachable) and a compact header
   function backBar() {
-    if (!document.body.classList.contains("g") || /(^|\/)games\.html$/.test(location.pathname) || document.querySelector(".gback")) return;
+    const GAME_PAGES = /(^|\/)(career|higher-lower|whoami|guess|grid|blind|budget)\.html$/;  // only real game pages get the back button
+    if (!document.body.classList.contains("g") || !GAME_PAGES.test(location.pathname) || document.querySelector(".gback")) return;
     document.body.classList.add("gp");
     const home = document.querySelector("nav .home"); if (!home) return;
     const a = document.createElement("a"); a.className = "gback"; a.href = "games.html"; a.textContent = "← All games";
