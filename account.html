@@ -10,37 +10,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797627678">
-<link rel="stylesheet" href="games.css?v=1797627678">
+<link rel="stylesheet" href="site.css?v=1797628347">
+<link rel="stylesheet" href="games.css?v=1797628347">
 <style>
-.ts{margin:6px 0 10px;min-height:0}
-.linkerr{background:#fff6dd;color:#4a3600;border-radius:14px;padding:18px 20px;margin:0 0 18px}.linkerr p{margin:6px 0}.linkerr .lr{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.linkerr input{flex:1;min-width:200px;padding:11px 12px;border:1px solid #e2cf8f;border-radius:10px;font:inherit}.linkerr button{background:#1d0f38;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer}
-.acwrap{display:grid;grid-template-columns:1fr 1fr;min-height:640px;border-radius:24px;overflow:hidden;border:1px solid #2c1d57;margin-top:10px}
-@media(max-width:900px){.acwrap{grid-template-columns:1fr}}
-.acside{position:relative;padding:clamp(28px,4vw,52px);background:radial-gradient(120% 90% at 0% 0%,#5b3fa0,#2f1857 45%,#160b33);overflow:hidden}
-.acside::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;aspect-ratio:1;border-radius:50%;border:3px solid #c3b2ff33}
-.acside .lg{height:38px;width:auto}
-.acside h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(44px,5vw,68px);line-height:.92;margin:28px 0 12px}
-.acside h1 em{font-style:normal;color:var(--lav)}
-.acside p{color:#d8cff3;font-size:17px;max-width:40ch}
-.perks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;position:relative;z-index:1}
-.perks li{display:flex;gap:12px;align-items:flex-start;color:#efe9ff;font-weight:600}
-.perks li i{flex:none;width:28px;height:28px;border-radius:8px;background:#c3b2ff2a;display:grid;place-items:center;color:var(--lav);font-style:normal;font-weight:900}
-.acform{background:#0e0723;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center}
-.tabs2{display:grid;grid-template-columns:1fr 1fr;background:#160d33;border-radius:12px;padding:4px;margin-bottom:22px}
-.tabs2 button{min-height:46px;border:0;border-radius:9px;background:none;color:#9d90c6;font:800 15px Inter,sans-serif;cursor:pointer}
-.tabs2 button[aria-selected=true]{background:var(--lav);color:var(--pd)}
+/* signed-out: step-by-step account flow */
+.au{display:grid;grid-template-columns:minmax(0,1fr) 480px;max-width:1060px;margin:10px auto 0;border-radius:24px;overflow:hidden;border:1px solid #2a1c52;background:#0e0824;min-height:640px}
+.au-side{position:relative;padding:clamp(32px,4vw,52px);background:radial-gradient(120% 90% at 0% 0%,#4a2f8c,#2F1857 45%,#160b33);overflow:hidden;display:flex;flex-direction:column}
+.au-side::before{content:"";position:absolute;right:-140px;bottom:-140px;width:460px;aspect-ratio:1;border-radius:50%;border:3px solid #c3b2ff2e}
+.au-side::after{content:"";position:absolute;right:-40px;bottom:-40px;width:260px;aspect-ratio:1;border-radius:50%;border:2px solid #c3b2ff1f}
+.au-side h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(46px,5vw,70px);line-height:.92;margin:auto 0 14px}
+.au-side h2 em{font-style:normal;color:var(--lav)}
+.au-side p{color:#d8cff3;font-size:17px;line-height:1.5;max-width:36ch;margin:0}
+.perks{list-style:none;padding:0;margin:28px 0 auto;display:grid;gap:14px;position:relative;z-index:1}
+.perks li{display:flex;gap:12px;align-items:flex-start;color:#efe9ff;font-weight:600;line-height:1.4}
+.perks li i{flex:none;font-family:Anton,Impact,sans-serif;font-style:normal;font-size:20px;line-height:1.1;color:var(--lav);width:28px}
+@media(max-width:900px){.au{grid-template-columns:1fr;max-width:480px;min-height:0}.au-side{display:none}}
+.au-card{padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;min-width:0}
+.au-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;margin-bottom:22px}
+.au-top img{height:30px;width:auto}
+.au-back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 0;color:#9d90c6;font:700 14px Inter,sans-serif;cursor:pointer}
+.au-back:hover{color:var(--w)}
+.au-card h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(36px,5vw,46px);line-height:.95;margin:0}
+.au-sub{color:#b9aed6;font-size:15px;line-height:1.5;margin:10px 0 22px}
+.au-sub b{color:var(--w)}
+.au-body{display:flex;flex-direction:column;flex:1;justify-content:center}
+.au-foot{margin:18px 0 0;text-align:center;color:#9d90c6;font-size:14px}
+.ln{background:none;border:0;padding:0;font:700 14px Inter,sans-serif;color:var(--lav);cursor:pointer;text-decoration:none}
+.ln:hover{text-decoration:underline}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:0 20px;border-radius:12px;border:0;font:800 16px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,box-shadow .15s,transform .08s}
+.bt:active{transform:translateY(1px)}
+.bt.pri{background:var(--lav);color:var(--pd)}.bt.pri:hover{background:#d6c9ff}
+.bt.sec{background:#ffffff08;color:var(--w);box-shadow:inset 0 0 0 1.5px #3d2b78}.bt.sec:hover{box-shadow:inset 0 0 0 1.5px var(--lav)}
+.bt:disabled{opacity:.55;cursor:default;transform:none}
+.bt svg{width:18px;height:18px}
+.bt+.bt{margin-top:10px}
+.sp{width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spn .7s linear infinite;flex:none}
+@keyframes spn{to{transform:rotate(360deg)}}
 .fld{display:block;margin-bottom:14px}
-.fld span{display:block;font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9d90c6;margin-bottom:6px}
-.fld input,.fld textarea{width:100%;font:600 16px Inter,sans-serif;padding:13px 14px;border-radius:12px;border:2px solid #2c1d57;background:#07051a;color:var(--w);outline:none}
-.fld input:focus,.fld textarea:focus{border-color:var(--lav)}
-.fld small{display:block;color:#7d6db3;font-size:12px;margin-top:5px}
-.chk{display:flex;gap:10px;align-items:flex-start;color:#cfc4ec;font-size:14px;margin:6px 0 10px;cursor:pointer}
+.fld>span,.fld .lb{display:flex;justify-content:space-between;align-items:baseline;font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9d90c6;margin-bottom:6px}
+.fld .lb .ln{font-size:13px;letter-spacing:0;text-transform:none}
+.fld input{width:100%;font:600 16px Inter,sans-serif;padding:13px 14px;border-radius:12px;border:2px solid #2c1d57;background:#07051a;color:var(--w);outline:none;transition:border-color .15s}
+.fld input:focus{border-color:var(--lav)}
+.fld input[aria-invalid=true]{border-color:#ff8f9a}
+.fld small{display:block;color:#7d6db3;font-size:12px;margin-top:6px;min-height:16px}
+.fld small.ok{color:#5fd69a}.fld small.err{color:#ff8f9a}
+.pwf{position:relative}
+.pwf input{padding-right:70px}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#ffffff0d;border:0;border-radius:8px;padding:7px 10px;color:#cfc4ec;font:700 12px Inter,sans-serif;cursor:pointer}
+.eye:hover{color:var(--w)}
+.str{display:flex;gap:4px;margin:-6px 0 0}
+.str i{flex:1;height:4px;border-radius:4px;background:#ffffff14;transition:background .2s}
+.str[data-s="1"] i:nth-child(1){background:#ff8f9a}
+.str[data-s="2"] i:nth-child(-n+2){background:#e8b931}
+.str[data-s="3"] i{background:#5fd69a}
+.chk{display:flex;gap:10px;align-items:flex-start;color:#cfc4ec;font-size:14px;line-height:1.45;margin:4px 0 6px;cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--lav);flex:none;margin-top:1px}
 .chk a{color:var(--lav)}
+.msg{display:none;margin:12px 0 0;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45;font-weight:600}
+.msg.err{display:block;background:#ff5c6c14;color:#ffb3ba;box-shadow:inset 0 0 0 1px #ff5c6c40}
+.msg.ok{display:block;background:#2fbf7114;color:#9fe8c0;box-shadow:inset 0 0 0 1px #2fbf7140}
+.msg .ln{display:inline;margin-left:4px;color:inherit;text-decoration:underline}
 .msg2{min-height:22px;font-weight:700;font-size:14px;margin:8px 0}
 .msg2.err{color:#ff8f9a}.msg2.ok{color:#5fd69a}
-.acform .gbtn{width:100%;margin-top:6px}
+.ts{margin:10px 0 0}
+.ts:empty{display:none}
+.or{display:flex;align-items:center;gap:12px;color:#7d6db3;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:18px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#ffffff14}
+.pill{display:inline-block;max-width:100%;margin:8px 0 6px;padding:6px 12px;border-radius:999px;background:#c3b2ff1f;color:var(--lav);font:800 15px Inter,sans-serif;box-shadow:inset 0 0 0 1px #c3b2ff4d;overflow-wrap:anywhere}
+.kick{font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lav);margin:0 0 10px}
+.mails{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mails .bt+.bt{margin-top:0}
+@media(max-width:400px){.mails{grid-template-columns:1fr}}
+.rs{margin:22px 0 0;padding:16px 0 0;border-top:1px solid #ffffff10;color:#9d90c6;font-size:14px;line-height:1.6}
+.rs .ln:disabled{color:#7d6db3;cursor:default;text-decoration:none}
+.welc{display:flex;gap:16px;align-items:center;padding:18px 22px;margin:10px 0 12px;border-radius:18px;background:linear-gradient(100deg,#2F1857,#1a0f3a);border:1px solid #c3b2ff40}
+.welc{border-left:4px solid var(--lav)}
+.welc b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;line-height:1}
+.welc span{display:block;color:#cfc4ec;font-size:14px;margin-top:4px}
 /* sign-up account type */
 .atype{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px;border:0;padding:0}
 .atype legend{font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9d90c6;margin-bottom:8px;padding:0}
@@ -271,13 +317,12 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797627678"></script>
-<script src="acct.js?v=1797627678"></script>
+<script src="games.js?v=1797628347"></script>
+<script src="acct.js?v=1797628347"></script>
 <script>
 
 const { esc, toast } = OP;
 const $ = id => document.getElementById(id), app = $("app");
-const RECOVERY = /type=recovery/.test(location.hash);
 const SV = (d, w = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const GI = d => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const I = {
@@ -299,80 +344,254 @@ const GAMES = [
   { g: "blind", n: "Blind Rankings", href: "blind.html", ac: "#ff9f43", key: "Best score", ic: '<path d="M24 14h30M24 32h30M24 50h30"/><path d="M9 10l3-2v12M8 36a3 3 0 1 1 5 2l-5 4h6M8 46h5l-3 4a3 3 0 1 1-2 5"/>' },
   { g: "budget", n: "Budget XI", href: "budget.html", ac: "#ff5c6c", key: "Wins", ic: '<path d="M20 8l-12 8 5 9 5-3v30h28V22l5 3 5-9-12-8c-2 4-6 6-12 6S22 12 20 8z"/>' },
 ];
-// Cloudflare Turnstile: proves a person is signing up. Site key is public; the secret lives only in Supabase.
-let TSL = null;
+// ---------- Signed-out account flow: one screen at a time ----------
+// Read email-link parameters before supabase-js consumes them, and remember what kind of link it was across the reload acct.js does on sign-in.
+const LH = new URLSearchParams(location.hash.slice(1)), LQ = new URLSearchParams(location.search);
+const LINK = { err: LH.get("error_code") || LQ.get("error_code") || (LH.get("error") || LQ.get("error")), desc: LH.get("error_description") || LQ.get("error_description") || "", type: LH.get("type") || LQ.get("type"), token: LH.get("access_token"), code: LQ.get("code") };
+const SS = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} } };
+if (LINK.token || LINK.code) { if (LINK.type === "recovery") SS.set("op.recovery", "1"); else if (LINK.type === "signup" || LINK.type === "invite" || LINK.code) SS.set("op.welcome", "1"); }
+const REDIRECT = location.origin + "/account.html";
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+
+// Cloudflare Turnstile: invisible unless Cloudflare needs a click. Skipped on localhost (the key isn't valid there).
+let TSL = null, TSW = null;
 function tsLoad() { return TSL ||= new Promise(r => { window.__tsOk = r; const x = document.createElement("script"); x.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsOk"; x.async = true; document.head.appendChild(x); }); }
-async function tsMount(el) { const k = (window.OP_MP || {}).turnstile; if (!k || !el) return null; await tsLoad(); return turnstile.render(el, { sitekey: k, theme: "dark", size: "flexible" }); }
-function tsToken(id) { return id == null ? undefined : (turnstile.getResponse(id) || null); }
-function tsReset(id) { if (id != null) try { turnstile.reset(id); } catch {} }
-const LINKERR = new URLSearchParams(location.hash.slice(1)).get("error_code");
-if (LINKERR) history.replaceState(null, "", location.pathname);
-ACCT.ready.then(s => {
-  if (s.user) return profile(s);
-  authForm(s);
-  if (!LINKERR) return;
-  const box = document.createElement("div");
-  box.className = "linkerr";
-  box.innerHTML = `<b>That link has expired or was already used.</b><p>Email links work once and for one hour. Type your email to get a new one.</p><div class="lr"><input id="rsEm" type="email" placeholder="you@example.com" autocomplete="email"><button id="rsBtn" type="button">Send new link</button></div><div id="rsTs" class="ts"></div><p id="rsMsg"></p>`;
-  const host = document.querySelector("#app") || document.querySelector("main .wrap") || document.body;
-  host.prepend(box);
-  let rsW = null; tsMount(document.getElementById("rsTs")).then(w => rsW = w);
-  document.getElementById("rsBtn").onclick = async () => {
-    const em = document.getElementById("rsEm").value.trim(), m = document.getElementById("rsMsg");
-    if (!/^\S+@\S+\.\S+$/.test(em)) { m.textContent = "Type the email you signed up with."; return; }
-    const t = tsToken(rsW); if (t === null) { m.textContent = "Tick the check box first."; return; }
-    const { error } = await s.sb.auth.resend({ type: "signup", email: em, options: { emailRedirectTo: location.origin + "/account.html", captchaToken: t } }); tsReset(rsW);
-    m.textContent = error ? error.message : "Sent. Check your inbox (and spam) and open the newest email.";
+async function tsMount(el) {
+  if (TSW != null) { try { turnstile.remove(TSW); } catch (e) {} TSW = null; }
+  const k = (window.OP_MP || {}).turnstile; if (!k || !el || LOCAL) return null;
+  try { await tsLoad(); if (!el.isConnected) return null; TSW = turnstile.render(el, { sitekey: k, theme: "dark", size: "flexible", appearance: "interaction-only" }); } catch (e) { TSW = null; }
+  return TSW;
+}
+async function tsGet() { // a fresh token for one request; undefined = no captcha in use
+  if (TSW == null) return undefined;
+  let t = turnstile.getResponse(TSW);
+  for (let i = 0; !t && i < 60; i++) { if (i === 0) try { turnstile.execute(TSW); } catch (e) {} await new Promise(r => setTimeout(r, 250)); t = turnstile.getResponse(TSW); }
+  return t || null;
+}
+function tsReset() { if (TSW != null) try { turnstile.reset(TSW); } catch (e) {} }
+
+const F = { email: "", username: "", atype: "fan" }; // remembered between screens
+let S = null, FL = null, RESEND_AT = 0;
+const okEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+function shell(inner, back) {
+  app.innerHTML = `<div class="au"><aside class="au-side"><h2>Your football,<br><em>saved</em></h2><p>One free account for every Overplay game, the blog and the community.</p>
+    <ul class="perks"><li><i>01</i>Your best scores and wins follow you to every device</li><li><i>02</i>Like, comment, vote in polls and follow creators</li><li><i>03</i>Creators publish posts and use the studio. Free for the first 10 Founding Creators</li></ul></aside>
+    <section class="au-card"><div class="au-top">${back ? `<button class="au-back" type="button" id="auBack">Back</button>` : "<span></span>"}<img src="opf.png" alt="Overplay"></div><div class="au-body">${inner}</div></section></div>`;
+  if (back) $("auBack").onclick = back;
+  const f = app.querySelector(".au-body input:not([type=checkbox]):not([type=radio])"); if (f && matchMedia("(hover:hover)").matches) f.focus();
+}
+function busy(b, on, label) { if (!b) return; if (on) { b.dataset.t = b.innerHTML; b.disabled = true; b.innerHTML = `<span class="sp"></span>${label}`; } else { b.disabled = false; if (b.dataset.t) b.innerHTML = b.dataset.t; } }
+function say(html, ok) { const m = $("msg"); if (!m) return; m.innerHTML = html; m.className = "msg " + (ok ? "ok" : "err"); m.setAttribute("role", ok ? "status" : "alert"); }
+function clearMsg() { const m = $("msg"); if (m) { m.className = "msg"; m.innerHTML = ""; } }
+// Supabase messages in plain English, with a next step where one helps
+function explain(err, ctx) {
+  const m = (err && (err.message || err.msg || String(err))) || "";
+  if (/invalid login credentials/i.test(m)) return ["Wrong email or password.", `<button class="ln" type="button" data-go="forgot">Reset your password</button>`];
+  if (/email not confirmed/i.test(m)) return ["Confirm your email first. Open the link we sent you.", `<button class="ln" type="button" data-go="resend">Send the link again</button>`];
+  if (/already (registered|been registered|exists)/i.test(m)) return ["There's already an account with this email.", `<button class="ln" type="button" data-go="signin">Sign in instead?</button>`];
+  if (/signups? not allowed|user not found/i.test(m)) return ["There's no account with this email yet.", `<button class="ln" type="button" data-go="signup">Create one</button>`];
+  if (/captcha/i.test(m)) return ["Please complete the check again.", ""];
+  if (/rate limit|too many|security purposes|429|over_email_send_rate/i.test(m)) return ["Too many tries, wait a minute.", ""];
+  if (/password.*(at least|short|weak)|weak password/i.test(m)) return ["Choose a longer password: at least 8 characters.", ""];
+  if (/same.*password|different from the old/i.test(m)) return ["Choose a password you haven't used before.", ""];
+  if (/fetch|network|failed to/i.test(m)) return ["No connection. Check your internet and try again.", ""];
+  return [m || "Something went wrong. Try again.", ""];
+}
+function fail(err) { const [t, a] = explain(err); say(esc(t) + (a ? " " + a : "")); bindGo(); }
+function bindGo() {
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = async () => {
+    const g = b.dataset.go;
+    if (g === "resend") { const r = await send("signup", b); if (r) go("inbox", { kind: "signup" }); return; }
+    go(g);
+  });
+}
+async function send(kind, btn) { // email sends: signup confirmation, magic link, reset
+  const tk = await tsGet(); if (tk === null) { say("Please complete the check again."); return false; }
+  busy(btn, true, "Sending…");
+  const o = tk ? { captchaToken: tk } : {};
+  let r;
+  try {
+    if (kind === "signup") r = await S.sb.auth.resend({ type: "signup", email: F.email, options: { emailRedirectTo: REDIRECT, ...o } });
+    else if (kind === "magic") r = await S.sb.auth.signInWithOtp({ email: F.email, options: { shouldCreateUser: false, emailRedirectTo: REDIRECT, ...o } });
+    else r = await S.sb.auth.resetPasswordForEmail(F.email, { redirectTo: REDIRECT, ...o });
+  } catch (e) { r = { error: e }; }
+  tsReset(); busy(btn, false);
+  if (r.error) { fail(r.error); return false; }
+  RESEND_AT = Date.now() + 60000; return true;
+}
+const pwField = (id, ac, label, extra = "") => `<label class="fld"><span class="lb">${label}${extra}</span><div class="pwf"><input id="${id}" type="password" autocomplete="${ac}" minlength="8" required placeholder="${ac === "current-password" ? "Your password" : "At least 8 characters"}"><button class="eye" type="button" data-eye="${id}" aria-label="Show password">Show</button></div></label>`;
+function bindEyes() { app.querySelectorAll("[data-eye]").forEach(b => b.onclick = () => { const i = $(b.dataset.eye), sh = i.type === "password"; i.type = sh ? "text" : "password"; b.textContent = sh ? "Hide" : "Show"; b.setAttribute("aria-label", sh ? "Hide password" : "Show password"); }); }
+function strength(v) { return !v ? 0 : v.length < 8 ? 1 : (v.length >= 12 && /[^A-Za-z]/.test(v) && /[A-Za-z]/.test(v)) ? 3 : 2; }
+
+function go(screen, d = {}) {
+  if (!S || !S.sb) { shell(`<h1>Accounts</h1><p class="au-sub">Accounts are being switched on. Try again shortly.</p>`); return; }
+  const SCR = { welcome, signup, signin, forgot, inbox, newpw, expired, wait };
+  (SCR[screen] || welcome)(d);
+  bindGo();
+}
+function welcome() {
+  shell(`<h1>Your Overplay account</h1><p class="au-sub">Free. Save your game records on every device and join the conversation.</p>
+    <button class="bt pri" type="button" id="toUp">Create account</button><button class="bt sec" type="button" id="toIn">Sign in</button>
+    <p class="au-foot">Fan or Creator: you choose on the next screen.</p>`);
+  $("toUp").onclick = () => go("signup"); $("toIn").onclick = () => go("signin");
+}
+function signup() {
+  shell(`<h1>Create account</h1><p class="au-sub">Choose your account type. You can become a creator later too.</p>
+    <form id="f" novalidate>
+      <fieldset class="atype"><legend>Account type</legend>
+        <label><input type="radio" name="atype" value="fan" ${F.atype === "fan" ? "checked" : ""}><i class="dot"></i><b>Fan</b><span class="pr">Free</span><p>Play, save your records, like, comment and vote.</p></label>
+        <label><input type="radio" name="atype" value="creator" ${F.atype === "creator" ? "checked" : ""}><i class="dot"></i><b>Creator</b><span class="pr gold" id="crPr">${FL > 0 ? `Free · ${FL} of 10 left` : FL === 0 ? "€4.99 one-time" : "Free for the first 10"}</span><p>Everything in Fan, plus publish posts and use the studio.</p></label>
+      </fieldset>
+      <label class="fld"><span>Username</span><input id="un" name="username" autocomplete="username" maxlength="20" required spellcheck="false" autocapitalize="off" placeholder="e.g. tikitaka_10" value="${esc(F.username)}" aria-describedby="unH"><small id="unH">3–20 letters, numbers or _. Shown on your posts.</small></label>
+      <label class="fld"><span>Email</span><input id="em" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" value="${esc(F.email)}"></label>
+      ${pwField("pw", "new-password", "Password")}<div class="str" id="str" data-s="0" aria-hidden="true"><i></i><i></i><i></i></div><p class="fld" style="margin:6px 0 14px"><small id="strT">Use at least 8 characters.</small></p>
+      <label class="chk"><input type="checkbox" id="tos" required><span>I'm 16 or older and accept the <a href="terms.html" target="_blank">Terms</a> and <a href="terms.html#privacy" target="_blank">Privacy notice</a>.</span></label>
+      <div id="ts" class="ts"></div><div class="msg" id="msg"></div>
+      <button class="bt pri" type="submit" id="go" style="margin-top:14px">Create account</button>
+    </form><p class="au-foot">Already have an account? <button class="ln" type="button" data-go="signin">Sign in</button></p>`, () => go("welcome"));
+  bindEyes(); tsMount($("ts"));
+  app.querySelectorAll('input[name="atype"]').forEach(r => r.onchange = () => { F.atype = r.value; });
+  if (FL == null) S.sb.rpc("founding_left").then(r => { if (r.error) return; FL = Math.min(10, +r.data || 0); if ($("crPr")) $("crPr").textContent = FL > 0 ? `Free · ${FL} of 10 left` : "€4.99 one-time"; }, () => {});
+  let unT = null, unOK = null;
+  const unH = (t, c) => { if (!$("unH")) return; $("unH").textContent = t; $("unH").className = c || ""; $("un").setAttribute("aria-invalid", c === "err"); };
+  $("un").oninput = () => {
+    const v = $("un").value.trim(); F.username = v; unOK = null; clearTimeout(unT);
+    if (!v) return unH("3–20 letters, numbers or _. Shown on your posts.");
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(v)) return unH(v.length < 3 ? "At least 3 characters." : "Only letters, numbers and _.", "err");
+    unH("Checking…");
+    unT = setTimeout(async () => {
+      try { const { data, error } = await S.sb.from("profiles").select("id").ilike("username", v.replace(/[\\%_]/g, m => "\\" + m)).limit(1); if (!$("un") || $("un").value.trim() !== v) return; if (error) return unH("3–20 letters, numbers or _. Shown on your posts."); unOK = !data.length; unH(unOK ? `@${v} is available` : `@${v} is taken`, unOK ? "ok" : "err"); } catch (e) { unH(""); }
+    }, 350);
   };
-});
-let ATYPE = "fan";
-function authForm(s, tab = "up") {
-  const off = !s.sb;
-  app.innerHTML = `<div class="acwrap">
-    <aside class="acside"><img class="lg" src="opf.png" alt="OPF"><h1>Join <em>Overplay</em></h1><p>Free account. Your game records follow you on every device, and you can join the conversation.</p>
-      <ul class="perks"><li><i>1</i>Save your best scores and wins against the bot and other players</li><li><i>2</i>Like, comment, vote in polls and follow creators</li><li><i>3</i>Choose Creator to publish posts and use the creator studio. Free for the first 10 Founding Creators, then a one-time €4.99</li></ul></aside>
-    <section class="acform"><div class="tabs2" role="tablist"><button role="tab" data-t="up" aria-selected="${tab === "up"}">Create account</button><button role="tab" data-t="in" aria-selected="${tab === "in"}">Sign in</button></div>
-      <form id="f" novalidate>
-        ${tab === "up" ? `<fieldset class="atype"><legend>Account type</legend>
-          <label><input type="radio" name="atype" value="fan" ${ATYPE === "fan" ? "checked" : ""}><i class="dot"></i><b>Fan</b><span class="pr">Free</span><p>Play the games, save your records and join the conversation.</p></label>
-          <label><input type="radio" name="atype" value="creator" ${ATYPE === "creator" ? "checked" : ""}><i class="dot"></i><b>Creator</b><span class="pr gold" id="crPr">Free for the first 10</span><p>Everything in Fan, plus publish posts and use the creator studio.</p></label>
-        </fieldset>
-        <label class="fld"><span>Username</span><input id="un" autocomplete="username" maxlength="20" placeholder="e.g. tikitaka_10"><small>3–20 letters, numbers or _. This is shown on your posts.</small></label>` : ""}
-        <label class="fld"><span>Email</span><input id="em" type="email" autocomplete="email" placeholder="you@example.com"></label>
-        <label class="fld"><span>Password</span><input id="pw" type="password" autocomplete="${tab === "up" ? "new-password" : "current-password"}" placeholder="At least 8 characters"></label>
-        ${tab === "up" ? `<label class="chk"><input type="checkbox" id="age"><span>I am 16 or older.</span></label>
-        <label class="chk"><input type="checkbox" id="tos"><span>I accept the <a href="terms.html" target="_blank">Terms of Use and Community Guidelines</a>, including the rules on what may be posted, and the <a href="terms.html#privacy" target="_blank">Privacy notice</a>.</span></label>` : `<p style="margin:0 0 8px"><a href="#" id="fg" style="color:var(--lav);font-size:14px">Forgot your password?</a></p>`}
-        <div id="ts" class="ts"></div>
-        <div class="msg2" id="m">${off ? "Accounts are being switched on. Try again shortly." : ""}</div>
-        <button class="gbtn" type="submit" ${off ? "disabled" : ""}>${tab === "up" ? "Create account" : "Sign in"}</button>
-      </form></section></div>`;
-  app.querySelector(".tabs2").onclick = e => { const b = e.target.closest("button"); if (b) authForm(s, b.dataset.t); };
-  app.querySelectorAll('input[name="atype"]').forEach(r => r.onchange = () => { ATYPE = r.value; });
-  if (tab === "up" && s.sb) s.sb.rpc("founding_left").then(r => { if (r.error || !$("crPr")) return; const n = Math.min(10, +r.data || 0); $("crPr").textContent = n > 0 ? `Free · ${n} of 10 left` : "€4.99 one-time"; }, () => {});
-  const say = (t, ok) => { $("m").textContent = t; $("m").className = "msg2 " + (ok ? "ok" : "err"); };
-  let tsW = null; if (!off) tsMount($("ts")).then(w => tsW = w);
-  const need = () => { const t = tsToken(tsW); if (t === null) { say("Tick the check box first, so we know you're not a bot."); return false; } return t; };
-  if ($("fg")) $("fg").onclick = async e => { e.preventDefault(); const em = $("em").value.trim(); if (!/^\S+@\S+\.\S+$/.test(em)) return say("Type your email first."); const t = need(); if (t === false) return; const { error } = await s.sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + "/account.html", captchaToken: t }); tsReset(tsW); say(error ? error.message : "Check your inbox for a reset link.", !error); };
+  if (F.username) $("un").oninput();
+  $("em").oninput = () => { F.email = $("em").value.trim(); };
+  $("pw").oninput = () => { const s = strength($("pw").value); $("str").dataset.s = s; $("strT").textContent = ["Use at least 8 characters.", "Too short: at least 8 characters.", "Good. Longer with a number is stronger.", "Strong password."][s]; };
   $("f").onsubmit = async e => {
-    e.preventDefault(); if (off) return;
-    const em = $("em").value.trim(), pw = $("pw").value;
-    if (!/^\S+@\S+\.\S+$/.test(em)) return say("Enter a valid email.");
-    if (pw.length < 8) return say("Password needs at least 8 characters.");
-    const tk = need(); if (tk === false) return;
-    if (tab === "in") { const { error } = await s.sb.auth.signInWithPassword({ email: em, password: pw, options: { captchaToken: tk } }); tsReset(tsW); if (error) say(error.message === "Invalid login credentials" ? "Wrong email or password." : error.message); return; }
-    const un = $("un").value.trim();
-    if (!/^[A-Za-z0-9_]{3,20}$/.test(un)) return say("Username: 3–20 letters, numbers or _.");
-    if (!$("age").checked) return say("You need to be 16 or older to create an account.");
-    if (!$("tos").checked) return say("Please accept the Terms of Use and Community Guidelines.");
-    const { data, error } = await s.sb.auth.signUp({ email: em, password: pw, options: { data: { username: un, wants_creator: ATYPE === "creator", terms_accepted_at: new Date().toISOString(), terms_version: "2026-12-18" }, emailRedirectTo: location.origin + "/account.html", captchaToken: tk } }); tsReset(tsW);
-    if (error) return say(error.message);
-    if (!data.session) say(ATYPE === "creator" ? "Almost there: confirm your email, then sign in to finish becoming a creator." : "Almost there: check your inbox and confirm your email, then sign in.", true);
+    e.preventDefault(); clearMsg();
+    const un = $("un").value.trim(), em = $("em").value.trim(), pw = $("pw").value; F.email = em; F.username = un;
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(un)) { $("un").focus(); return say("Username: 3–20 letters, numbers or _."); }
+    if (unOK === false) { $("un").focus(); return say(`@${esc(un)} is taken. Try another username.`); }
+    if (!okEmail(em)) { $("em").focus(); return say("Enter a valid email address."); }
+    if (pw.length < 8) { $("pw").focus(); return say("Password needs at least 8 characters."); }
+    if (!$("tos").checked) return say("Tick the box to confirm you're 16+ and accept the Terms.");
+    const tk = await tsGet(); if (tk === null) return say("Please complete the check again.");
+    busy($("go"), true, "Creating account…");
+    let r; try { r = await S.sb.auth.signUp({ email: em, password: pw, options: { data: { username: un, wants_creator: F.atype === "creator", terms_accepted_at: new Date().toISOString(), terms_version: "2026-12-18" }, emailRedirectTo: REDIRECT, ...(tk ? { captchaToken: tk } : {}) } }); } catch (x) { r = { error: x }; }
+    tsReset(); busy($("go"), false);
+    if (r.error) return fail(r.error);
+    if (r.data.user && Array.isArray(r.data.user.identities) && !r.data.user.identities.length) return fail({ message: "already registered" });
+    if (r.data.session) { SS.set("op.welcome", "1"); go("wait", { title: "Signing you in" }); setTimeout(() => location.reload(), 1500); return; }
+    RESEND_AT = Date.now() + 60000; go("inbox", { kind: "signup" });
   };
 }
+function signin() {
+  shell(`<h1>Sign in</h1><p class="au-sub">Welcome back.</p>
+    <form id="f" novalidate>
+      <label class="fld"><span>Email</span><input id="em" name="email" type="email" autocomplete="username email" inputmode="email" required placeholder="you@example.com" value="${esc(F.email)}"></label>
+      ${pwField("pw", "current-password", "Password", `<button class="ln" type="button" data-go="forgot">Forgot password?</button>`)}
+      <div id="ts" class="ts"></div><div class="msg" id="msg"></div>
+      <button class="bt pri" type="submit" id="go" style="margin-top:6px">Sign in</button>
+    </form>
+    <div class="or">or</div>
+    <button class="bt sec" type="button" id="mg">Email me a sign-in link</button>
+    <p class="au-foot">New here? <button class="ln" type="button" data-go="signup">Create account</button></p>`, () => go("welcome"));
+  bindEyes(); tsMount($("ts"));
+  $("em").oninput = () => { F.email = $("em").value.trim(); };
+  $("f").onsubmit = async e => {
+    e.preventDefault(); clearMsg();
+    const em = $("em").value.trim(), pw = $("pw").value; F.email = em;
+    if (!okEmail(em)) { $("em").focus(); return say("Enter a valid email address."); }
+    if (!pw) { $("pw").focus(); return say("Enter your password."); }
+    const tk = await tsGet(); if (tk === null) return say("Please complete the check again.");
+    busy($("go"), true, "Signing in…");
+    let r; try { r = await S.sb.auth.signInWithPassword({ email: em, password: pw, options: tk ? { captchaToken: tk } : {} }); } catch (x) { r = { error: x }; }
+    tsReset();
+    if (r.error) { busy($("go"), false); return fail(r.error); }
+    setTimeout(() => location.reload(), 600); // acct.js also reloads on sign-in
+  };
+  $("mg").onclick = async () => {
+    clearMsg(); const em = $("em").value.trim(); F.email = em;
+    if (!okEmail(em)) { $("em").focus(); return say("Type your email above first, then we'll send you a sign-in link."); }
+    if (await send("magic", $("mg"))) go("inbox", { kind: "magic" });
+  };
+}
+function forgot() {
+  shell(`<h1>Reset password</h1><p class="au-sub">Enter the email you signed up with. We'll send you a link to choose a new password.</p>
+    <form id="f" novalidate><label class="fld"><span>Email</span><input id="em" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" value="${esc(F.email)}"></label>
+      <div id="ts" class="ts"></div><div class="msg" id="msg"></div><button class="bt pri" type="submit" id="go" style="margin-top:6px">Send reset link</button></form>
+    <p class="au-foot">Remembered it? <button class="ln" type="button" data-go="signin">Sign in</button></p>`, () => go("signin"));
+  tsMount($("ts"));
+  $("f").onsubmit = async e => { e.preventDefault(); clearMsg(); F.email = $("em").value.trim(); if (!okEmail(F.email)) { $("em").focus(); return say("Enter a valid email address."); } if (await send("reset", $("go"))) go("inbox", { kind: "reset" }); };
+}
+function inbox({ kind = "signup" }) {
+  const what = { signup: "a link to confirm your account", magic: "a sign-in link", reset: "a link to choose a new password" }[kind];
+  const back = { signup: "signup", magic: "signin", reset: "forgot" }[kind];
+  shell(`<p class="kick">Almost there</p><h1>Check your inbox</h1><p class="au-sub">We sent ${what} to<br><span class="pill">${esc(F.email)}</span><br>Open it on this device and you're in.</p>
+    <div class="mails"><a class="bt sec" href="https://mail.google.com/mail/u/0/#search/from%3Aoverplay.info" target="_blank" rel="noopener">Open Gmail</a><a class="bt sec" href="https://outlook.live.com/mail/0/" target="_blank" rel="noopener">Open Outlook</a></div>
+    <div id="ts" class="ts"></div><div class="msg" id="msg"></div>
+    <div class="rs">Didn't get it? Check your spam folder, or <button class="ln" type="button" id="rs">resend</button>.<br>Wrong email? <button class="ln" type="button" id="again">Start again</button></div>`, () => go(back));
+  tsMount($("ts"));
+  const rs = $("rs"); let t = null;
+  const tick = () => { const left = Math.ceil((RESEND_AT - Date.now()) / 1000); if (!rs.isConnected) return clearInterval(t); if (left > 0) { rs.disabled = true; rs.textContent = `resend in ${left}s`; } else { rs.disabled = false; rs.textContent = "resend"; clearInterval(t); } };
+  tick(); t = setInterval(tick, 1000);
+  rs.onclick = async () => { clearMsg(); if (await send(kind, null)) { say("Sent again. It can take a minute to arrive.", true); tick(); t = setInterval(tick, 1000); } };
+  $("again").onclick = () => go(back);
+}
+function newpw() {
+  shell(`<p class="kick">Reset password</p><h1>Choose a new password</h1><p class="au-sub">You're almost back in. Pick a new password for your account.</p>
+    <form id="f" novalidate>${pwField("pw", "new-password", "New password")}<div class="str" id="str" data-s="0" aria-hidden="true"><i></i><i></i><i></i></div><p class="fld" style="margin:6px 0 14px"><small id="strT">Use at least 8 characters.</small></p>
+      <div class="msg" id="msg"></div><button class="bt pri" type="submit" id="go" style="margin-top:6px">Save and continue</button></form>`);
+  bindEyes();
+  $("pw").oninput = () => { const s = strength($("pw").value); $("str").dataset.s = s; $("strT").textContent = ["Use at least 8 characters.", "Too short: at least 8 characters.", "Good. Longer with a number is stronger.", "Strong password."][s]; };
+  $("f").onsubmit = async e => {
+    e.preventDefault(); clearMsg(); const pw = $("pw").value;
+    if (pw.length < 8) { $("pw").focus(); return say("Password needs at least 8 characters."); }
+    busy($("go"), true, "Saving…");
+    let r; try { r = await S.sb.auth.updateUser({ password: pw }); } catch (x) { r = { error: x }; }
+    busy($("go"), false);
+    if (r.error) return fail(r.error);
+    toast("Password saved. You're signed in."); profile(S);
+  };
+}
+function expired({ desc }) {
+  shell(`<p class="kick">Email link</p><h1>That link has expired</h1><p class="au-sub">${desc ? esc(desc.replace(/\+/g, " ")) + ". " : ""}Email links work once and for one hour. Enter your email and we'll send a fresh one.</p>
+    <form id="f" novalidate><label class="fld"><span>Email</span><input id="em" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" value="${esc(F.email)}"></label>
+      <div id="ts" class="ts"></div><div class="msg" id="msg"></div><button class="bt pri" type="submit" id="go" style="margin-top:6px">Send a new link</button></form>
+    <p class="au-foot">Already confirmed? <button class="ln" type="button" data-go="signin">Sign in</button></p>`, () => go("welcome"));
+  tsMount($("ts"));
+  $("f").onsubmit = async e => { e.preventDefault(); clearMsg(); F.email = $("em").value.trim(); if (!okEmail(F.email)) { $("em").focus(); return say("Enter a valid email address."); } if (await send("signup", $("go"))) go("inbox", { kind: "signup" }); };
+}
+function wait({ title = "One moment" }) { shell(`<h1>${esc(title)}</h1><p class="au-sub" style="display:flex;align-items:center;gap:10px"><span class="sp"></span>This takes a second.</p>`); }
+
+ACCT.ready.then(async s => {
+  S = s;
+  const fromLink = !!(LINK.token || LINK.code || LINK.err);
+  if (!s.user && s.sb && (LINK.token || LINK.code)) { // came from an email link: wait for supabase-js to sign in
+    go("wait", { title: LINK.type === "recovery" ? "Opening your reset link" : "Signing you in" });
+    if (LINK.code) { try { await s.sb.auth.exchangeCodeForSession(LINK.code); } catch (e) {} }
+    const user = await new Promise(res => {
+      const t = setTimeout(() => res(null), 5000);
+      s.sb.auth.onAuthStateChange((ev, ss) => { if (ss && ss.user) { clearTimeout(t); res(ss.user); } });
+      s.sb.auth.getSession().then(({ data }) => { if (data.session) { clearTimeout(t); res(data.session.user); } }, () => {});
+    });
+    history.replaceState(null, "", location.pathname);
+    if (user) { setTimeout(() => location.reload(), 300); return; } // acct.js reloads too; the flags above survive it
+    SS.set("op.welcome", null); SS.set("op.recovery", null);
+    return go("expired", { desc: "" });
+  }
+  if (fromLink) history.replaceState(null, "", location.pathname);
+  if (s.user) {
+    if (SS.get("op.recovery") || LINK.type === "recovery") { SS.set("op.recovery", null); SS.set("op.welcome", null); return go("newpw"); }
+    const w = !!SS.get("op.welcome"); SS.set("op.welcome", null);
+    return profile(s, w);
+  }
+  if (LINK.err) return go("expired", { desc: LINK.err === "otp_expired" ? "" : LINK.desc });
+  go("welcome");
+});
 const BANNER = `<svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="mow" width="160" height="240" patternUnits="userSpaceOnUse"><rect width="80" height="240" fill="#ffffff" fill-opacity=".018"/></pattern></defs><rect width="1200" height="240" fill="url(#mow)"/><g class="pl" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="2"><rect x="-40" y="-60" width="1280" height="360"/><path d="M600 -60v360"/><circle cx="600" cy="120" r="84"/><rect x="1060" y="10" width="180" height="220"/><rect x="1160" y="70" width="80" height="100"/><path d="M1060 70a60 60 0 0 0 0 100"/><rect x="-40" y="10" width="180" height="220"/><path d="M140 70a60 60 0 0 1 0 100"/></g><circle class="pl" cx="600" cy="120" r="4" fill="currentColor" fill-opacity=".35"/><g class="rg" fill="none" stroke="currentColor" stroke-width="2">${[60, 120, 180, 240, 300, 360, 420].map((r, k) => `<circle cx="1010" cy="-10" r="${r}" stroke-opacity="${(0.3 - k * 0.03).toFixed(2)}"/>`).join("")}</g><circle cx="1010" cy="-10" r="190" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="3"/></svg>`;
 const BAN = ["purple", "night", "pitch", "gold", "lavender", "rings"];
 const TAG = { career: "A whole career in five minutes", "higher-lower": "Keep the streak going", whoami: "Six guesses, seven clues", grid: "Club meets country", blind: "Rank them before you see the next", budget: "Live auction, then kick-off" };
-async function profile(s) {
+async function profile(s, welcome) {
   const p = s.profile || {}, u = s.user || {}, md = u.user_metadata || {};
   const uname = p.username || md.username || "player";
   const fmt = n => Number(n || 0).toLocaleString("en-GB");
@@ -434,6 +653,7 @@ async function profile(s) {
     <div class="out"><button id="out" type="button">Sign out</button></div></section>`;
 
   app.innerHTML = `<div class="pv">
+  ${welcome ? `<div class="welc"><div><b>Welcome to Overplay, @${esc(uname)}</b><span>${wants ? "Your account is ready. One step left: finish becoming a creator below." : "Your account is ready. Your game records now save to it."}</span></div></div>` : ""}
   <section class="card ph"><div class="ph-ban bn-${bn}" id="ban">${BANNER}<span class="tag">Overplay ${p.is_creator ? "Creator" : "Member"}</span></div>
     <div class="ph-body"><div class="ph-ava" id="ava" aria-hidden="true">${avaHTML()}</div>
       <div class="ph-id"><h1 class="ph-name"><span>@</span>${esc(uname)}</h1><div class="bdgs">${badges}</div><p class="ph-meta">Member since ${since}</p><div id="bioBox">${bioView()}</div></div>
@@ -552,7 +772,6 @@ async function profile(s) {
     const { error } = await s.sb.auth.updateUser({ password: a }); if (error) return say(error.message);
     $("pw1").value = $("pw2").value = ""; say("Password changed.", true);
   };
-  if (RECOVERY) { pwOpen(); $("pwMsg").textContent = "Set a new password for your account."; $("pwMsg").className = "msg2 ok"; $("pwBox").scrollIntoView({ block: "center" }); }
 }
 
 </script>
