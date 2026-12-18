@@ -13,6 +13,7 @@
 .steps div{background:var(--card);border-radius:16px;padding:20px;box-shadow:inset 0 0 0 1.5px var(--rule)}
 .steps b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;display:block;line-height:1.05;margin-bottom:6px}
 .steps p{color:var(--mute);font-size:15px}
+.plain{max-width:640px;margin:20px 0 0;color:#ddd5f2;font-size:clamp(16px,1.5vw,18px);line-height:1.55;font-weight:500}
 .pts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:6px;color:#ddd5f2;font-size:clamp(16px,1.5vw,18px);font-weight:600}
 .pts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lav);margin-right:12px;vertical-align:middle}
 .nums{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
@@ -57,13 +58,9 @@ td .meta{display:block;color:var(--mute);font-weight:500;font-size:13px}
 
 <header class="phead band">
   <div class="wrap">
-    <p class="kick">Our own player rating</p>
+    <p class="kick">Player ratings</p>
     <h1>Overplay <em>Rating</em></h1>
-    <ul class="pts">
-      <li>Every action is valued in goals, fitted on thousands of real matches.</li>
-      <li>Mistakes cost in full. Players are compared with their own position.</li>
-      <li>Strict on purpose: an 8 is rare, a 10 hasn't happened.</li>
-    </ul>
+    <p class="plain">We rate every player in every match from 0 to 10, using the full match stats. Goals, assists, saves and tackles add to the grade. Cards, own goals and goals conceded take away from it. A normal game is around 6.</p>
     <div class="nums" id="bars"></div>
   </div>
 </header>
@@ -133,7 +130,7 @@ fetch("data/ratings.json").then(r => r.json()).then(d => {
   data = d;
   $("lg").insertAdjacentHTML("beforeend", Object.entries(d.comps).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join(""));
   const D = d.dist, f = x => x.toFixed(x < 1 ? 2 : 1) + "%";
-  $("bars").innerHTML = [["6.0", "typical game"], ["7+", f(D.p7) + " of games"], ["8+", f(D.p8) + " of games"], ["9+", f(D.p9) + " of games"]]
+  $("bars").innerHTML = [["6.0", "average"], ["7+", f(D.p7) + " of games"], ["8+", f(D.p8) + " of games"], ["9+", f(D.p9) + " of games"]]
     .map(([n, t], i) => `<div><b style="color:${["#fff", "#5fd69a", "#c3b2ff", "#fff"][i]}">${n}</b><span>${t}</span></div>`).join("");
   $("tops").innerHTML = d.top.map(t => `<div>${badge(t[0])}<b>${esc(t[1])}</b><span>${esc(t[2])} vs ${esc(t[3])} · ${esc(d.comps[t[5]] || t[5])} · ${esc(t[4])}${t[6] ? " · " + esc(t[6]) : ""}</span></div>`).join("");
   $("updated").textContent = `Ratings updated ${d.updated} · model v${d.version} · © 2026 Overplay`;
