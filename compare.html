@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797711087">
-<link rel="stylesheet" href="games.css?v=1797711087">
+<link rel="stylesheet" href="site.css?v=1797711661">
+<link rel="stylesheet" href="games.css?v=1797711661">
 <style>
 
 /* page parts */
@@ -168,7 +168,7 @@
 <main>
   <div class="wrap">
     <div class="pro-head">
-      <div><span class="pro-chip">Players</span><h1 class="gtitle">Compare <em>players</em></h1><p class="gsub">Any two players side by side: rating, stats per 90, form and careers. Creators also get percentiles, Overplay Value, form charts and a post graphic.</p></div>
+      <div><span class="pro-chip">Players</span><h1 class="gtitle">Compare <em>players</em></h1><p class="gsub">Any two players side by side: rating, stats per 90, form and careers. OverPRO members also get percentiles, Overplay Value, form charts and a post graphic.</p></div>
       <div class="cmp-actions" id="acts" hidden><button class="pro-btn ghost sm" type="button" id="swap">Swap</button><button class="pro-btn ghost sm" type="button" id="share">Copy link</button><button class="pro-btn sm" type="button" id="post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5L5 21"/></svg>Make a post</button></div>
     </div>
     <div class="cmp-pick">
@@ -187,11 +187,11 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797711087"></script>
-<script src="acct.js?v=1797711087"></script>
-<script src="live.js?v=1797711087"></script>
-<script src="follow.js?v=1797711087"></script>
-<script src="pro.js?v=1797711087"></script>
+<script src="games.js?v=1797711661"></script>
+<script src="acct.js?v=1797711661"></script>
+<script src="live.js?v=1797711661"></script>
+<script src="follow.js?v=1797711661"></script>
+<script src="pro.js?v=1797711661"></script>
 <script>
 
 const $ = id => document.getElementById(id), esc = OP.esc, money = OP_PRO.money;
@@ -300,7 +300,7 @@ function verdict(sa, sb) {
     else s.push(`Their Overplay estimates are close: ${money(sa.v[0])} and ${money(sb.v[0])}.`);
   }
   const li = (arr, who) => arr.slice(0, 4).map(([k, d, pa, pb]) => `<li><span>${esc(SL[k])}</span><span>${who === "a" ? pa : pb} vs ${who === "a" ? pb : pa}</span></li>`).join("") || `<li><span style="color:#9d90c6">No clear edge</span><span></span></li>`;
-  return `<section class="pro-card sect"><div class="ch"><div><span class="pro-eyb">Creator</span><h2>The Overplay verdict</h2><p>Written from the numbers below. Percentiles: 100 = best in his position in our leagues (min. ${ST.pool} minutes).</p></div></div>
+  return `<section class="pro-card sect"><div class="ch"><div><span class="pro-eyb">OverPRO</span><h2>The Overplay verdict</h2><p>Written from the numbers below. Percentiles: 100 = best in his position in our leagues (min. ${ST.pool} minutes).</p></div></div>
     <p class="verdict">${s.join(" ")}</p>
     <div class="edges"><div class="edge"><h4>Where ${an} is ahead (percentile)</h4><ul>${li(aw, "a")}</ul></div><div class="edge"><h4>Where ${bn} is ahead (percentile)</h4><ul>${li(bw, "b")}</ul></div></div></section>`;
 }
@@ -338,7 +338,7 @@ function deepRows(sa, sb) {
   const fa = sa.f || {}, fb = sb.f || {}, rk = s => s.rk ? `${s.rk[0]} / ${s.rk[1]}` : "–";
   const o = (l, a, b, f, low, note) => row(l, a, b, a == null ? "–" : f(a), b == null ? "–" : f(b), { low, note });
   const f1 = v => v.toFixed(2), pc = v => v + "%";
-  return `<div class="pro-card"><div class="ch"><div><span class="pro-eyb">Creator</span><h2>Deep numbers</h2><p>From every rated match this season</p></div></div><div class="rows">
+  return `<div class="pro-card"><div class="ch"><div><span class="pro-eyb">OverPRO</span><h2>Deep numbers</h2><p>From every rated match this season</p></div></div><div class="rows">
     ${row("Rank in league, position", sa.rk ? sa.rk[0] : null, sb.rk ? sb.rk[0] : null, rk(sa), rk(sb), { low: true, note: "by Overplay Rating" })}
     ${o("Last 5 matches", fa.l5, fb.l5, f1)}
     ${o("Form vs season", fa.trend, fb.trend, v => (v > 0 ? "+" : "") + v.toFixed(2))}
@@ -349,7 +349,7 @@ function deepRows(sa, sb) {
 }
 function pctRows(sa, sb) {
   const ks = [...new Set([...(AX[A.pos] || []), ...(AX[B.pos] || []), "g", "a", "sh", "kp", "pacc", "drs", "tk", "int", "duw", "dup", "fd", "fc"])];
-  return `<div class="pro-card"><div class="ch"><div><span class="pro-eyb">Creator</span><h2>Per 90 with percentiles</h2><p>Small number = percentile in his position</p></div></div><div class="rows">
+  return `<div class="pro-card"><div class="ch"><div><span class="pro-eyb">OverPRO</span><h2>Per 90 with percentiles</h2><p>Small number = percentile in his position</p></div></div><div class="rows">
     ${ks.filter(k => sa.p90[k] != null || sb.p90[k] != null).map(k => row(SL[k] + (PCTK.has(k) ? "" : " /90"), sa.p90[k], sb.p90[k], fmt(k, sa.p90[k]), fmt(k, sb.p90[k]), { low: LOW.has(k), pa: sa.pc[k] ?? null, pb: sb.pc[k] ?? null })).join("")}
   </div></div>`;
 }
@@ -381,17 +381,17 @@ async function go() {
     if (sc) { ST = sc; SC = {}; sc.players.forEach(p => SC[p.id] = p); slot("a"); slot("b"); }
     const sa = SC && SC[A.id], sb = SC && SC[B.id];
     if (!sa || !sb) {
-      html += `<section class="pro-card sect"><p class="pro-empty">${!sc ? "Creator data could not be loaded right now. Try again in a minute." : `Full profile not available for ${esc((!sa ? A : B).full)}: he has no minutes in our eight leagues this season.`}</p></section>`;
+      html += `<section class="pro-card sect"><p class="pro-empty">${!sc ? "OverPRO data could not be loaded right now. Try again in a minute." : `Full profile not available for ${esc((!sa ? A : B).full)}: he has no minutes in our eight leagues this season.`}</p></section>`;
     } else {
       const [da, db] = await Promise.all([OP_PRO.file(`compare/deep-${sa.lg}.json`), OP_PRO.file(`compare/deep-${sb.lg}.json`)]);
       const xa = da && da.players[A.id], xb = db && db.players[B.id];
       html += verdict(sa, sb) + `<div class="two sect">${radar(sa, sb)}${formChart(xa, xb)}</div>`
         + `<div class="two sect">${pctRows(sa, sb)}${deepRows(sa, sb)}</div>`
-        + `<section class="pro-card sect"><div class="ch"><div><span class="pro-eyb">Creator</span><h2>Overplay Value</h2><p>Overplay estimate: what a club would pay today, from a model trained on real transfer fees. Not an official market value.</p></div></div><div class="val">${vbox(A, sa)}${vbox(B, sb)}</div></section>`
-        + `<section class="pro-card sect"><div class="ch"><div><span class="pro-eyb">Creator</span><h2>Similar players</h2><p>Closest statistical profiles in the same position (percentage = how close the profile is)</p></div></div><div class="sim">${simList(A, xa)}${simList(B, xb)}</div></section>`;
+        + `<section class="pro-card sect"><div class="ch"><div><span class="pro-eyb">OverPRO</span><h2>Overplay Value</h2><p>Overplay estimate: what a club would pay today, from a model trained on real transfer fees. Not an official market value.</p></div></div><div class="val">${vbox(A, sa)}${vbox(B, sb)}</div></section>`
+        + `<section class="pro-card sect"><div class="ch"><div><span class="pro-eyb">OverPRO</span><h2>Similar players</h2><p>Closest statistical profiles in the same position (percentage = how close the profile is)</p></div></div><div class="sim">${simList(A, xa)}${simList(B, xb)}</div></section>`;
     }
   } else {
-    html += `<section class="sect">${OP_PRO.lock({ title: "The full comparison is for creators", text: "Unlock the Overplay verdict, percentile profiles, form charts, deep numbers, Overplay Value, similar players and a ready-to-post graphic.", signedIn: st.signedIn })}
+    html += `<section class="sect">${OP_PRO.lock({ title: "The full comparison is for OverPRO members", text: "Unlock the Overplay verdict, percentile profiles, form charts, deep numbers, Overplay Value, similar players and a ready-to-post graphic.", signedIn: st.signedIn })}
       <div class="inc"><div><b>The Overplay verdict</b>Who is ahead, where and by how much</div><div><b>Percentile radar</b>Each stat vs his own position</div><div><b>Form chart</b>Last 15 match ratings</div><div><b>Overplay Value</b>Estimate with its range</div><div><b>Similar players</b>Closest profiles in our leagues</div><div><b>Make a post</b>1080 × 1350 graphic in one click</div></div></section>`;
   }
   out.innerHTML = html + `<div id="car"></div>`;

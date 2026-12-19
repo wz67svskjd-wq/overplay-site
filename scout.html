@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <title>Scouting lists · Overplay</title>
-<meta name="description" content="Overplay scouting lists for creators: filter players by age, minutes, rating, value and stats per 90.">
+<meta name="description" content="Overplay scouting lists for OverPRO members: filter players by age, minutes, rating, value and stats per 90.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Scouting lists · Overplay">
-<meta property="og:description" content="Overplay scouting lists for creators: filter players by age, minutes, rating, value and stats per 90.">
+<meta property="og:description" content="Overplay scouting lists for OverPRO members: filter players by age, minutes, rating, value and stats per 90.">
 <meta property="og:url" content="https://overplay.info/scout.html">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797711087">
-<link rel="stylesheet" href="games.css?v=1797711087">
+<link rel="stylesheet" href="site.css?v=1797711661">
+<link rel="stylesheet" href="games.css?v=1797711661">
 <style>
 
 /* page parts */
@@ -105,7 +105,7 @@
 <main>
   <div class="wrap">
     <div class="pro-head">
-      <div><span class="pro-chip">Creator</span><h1 class="gtitle">Scouting <em>lists</em></h1><p class="gsub">Build your own shortlist from every player in our eight leagues: age, minutes, Overplay Rating, Overplay Value and any stat per 90 or percentile. Save your searches and turn any list into a post.</p></div>
+      <div><span class="pro-chip">OverPRO</span><h1 class="gtitle">Scouting <em>lists</em></h1><p class="gsub">Build your own shortlist from every player in our eight leagues: age, minutes, Overplay Rating, Overplay Value and any stat per 90 or percentile. Save your searches and turn any list into a post.</p></div>
       <div class="cmp-actions" id="acts" hidden><button class="pro-btn sm" type="button" id="post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5L5 21"/></svg>Make a post</button></div>
     </div>
     <div id="out"><div class="pro-skel" aria-hidden="true"></div></div>
@@ -119,11 +119,11 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797711087"></script>
-<script src="acct.js?v=1797711087"></script>
-<script src="live.js?v=1797711087"></script>
-<script src="follow.js?v=1797711087"></script>
-<script src="pro.js?v=1797711087"></script>
+<script src="games.js?v=1797711661"></script>
+<script src="acct.js?v=1797711661"></script>
+<script src="live.js?v=1797711661"></script>
+<script src="follow.js?v=1797711661"></script>
+<script src="pro.js?v=1797711661"></script>
 <script>
 
 const $ = id => document.getElementById(id), esc = OP.esc, money = OP_PRO.money;
@@ -223,8 +223,8 @@ $("post").addEventListener("click", () => {
 (async () => {
   const st = await OP_PRO.status();
   if (!st.creator) {
-    $("out").innerHTML = OP_PRO.lock({ title: "Scouting lists are for creators", text: "Filter every player in our eight leagues by age, minutes, Overplay Rating, Overplay Value, role profile and any stat per 90 or percentile. Save searches and post the shortlist.", signedIn: st.signedIn })
-      + `<div class="pro-card" style="margin-top:16px"><div class="ch"><div><h2>Ready-made searches</h2><p>Included for creators</p></div></div><div class="presets">${PRESETS.map(p => `<span class="pchip" style="cursor:default">${esc(p[0])}</span>`).join("")}</div></div>`;
+    $("out").innerHTML = OP_PRO.lock({ title: "Scouting lists are for OverPRO members", text: "Filter every player in our eight leagues by age, minutes, Overplay Rating, Overplay Value, role profile and any stat per 90 or percentile. Save searches and post the shortlist.", signedIn: st.signedIn })
+      + `<div class="pro-card" style="margin-top:16px"><div class="ch"><div><h2>Ready-made searches</h2><p>Included with OverPRO</p></div></div><div class="presets">${PRESETS.map(p => `<span class="pchip" style="cursor:default">${esc(p[0])}</span>`).join("")}</div></div>`;
     return;
   }
   S = await OP_PRO.file("scout/players.json");

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <title>Predictions and track record · Overplay</title>
-<meta name="description" content="How often the Overplay match estimate picks the winner, and the creators' prediction game with weekly and season leaderboards.">
+<meta name="description" content="How often the Overplay match estimate picks the winner, and the OverPRO prediction game with weekly and season leaderboards.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Predictions and track record · Overplay">
-<meta property="og:description" content="How often the Overplay match estimate picks the winner, and the creators' prediction game with weekly and season leaderboards.">
+<meta property="og:description" content="How often the Overplay match estimate picks the winner, and the OverPRO prediction game with weekly and season leaderboards.">
 <meta property="og:url" content="https://overplay.info/predictions.html">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797711087">
-<link rel="stylesheet" href="games.css?v=1797711087">
+<link rel="stylesheet" href="site.css?v=1797711661">
+<link rel="stylesheet" href="games.css?v=1797711661">
 <style>
 
 /* page parts */
@@ -127,7 +127,7 @@
 <main>
   <div class="wrap">
     <div class="pro-head">
-      <div><span class="pro-chip">Predictions</span><h1 class="gtitle">Who will <em>win</em>?</h1><p class="gsub">The Overplay estimate gives every match a chance for a home win, a draw and an away win, made only from earlier matches. Here is how often it gets it right, and the creators' prediction game.</p></div>
+      <div><span class="pro-chip">Predictions</span><h1 class="gtitle">Who will <em>win</em>?</h1><p class="gsub">The Overplay estimate gives every match a chance for a home win, a draw and an away win, made only from earlier matches. Here is how often it gets it right, and the OverPRO prediction game.</p></div>
     </div>
     <section id="rec"><div class="pro-skel" aria-hidden="true"></div></section>
     <div class="cols"><div id="left"></div><div id="right"></div></div>
@@ -141,11 +141,11 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797711087"></script>
-<script src="acct.js?v=1797711087"></script>
-<script src="live.js?v=1797711087"></script>
-<script src="follow.js?v=1797711087"></script>
-<script src="pro.js?v=1797711087"></script>
+<script src="games.js?v=1797711661"></script>
+<script src="acct.js?v=1797711661"></script>
+<script src="live.js?v=1797711661"></script>
+<script src="follow.js?v=1797711661"></script>
+<script src="pro.js?v=1797711661"></script>
 <script>
 
 const $ = id => document.getElementById(id), esc = OP.esc;
@@ -173,8 +173,8 @@ async function upcoming() {
 }
 function games(L) {
   const can = ST.creator;
-  return `<section class="pro-card"><div class="ch"><div><span class="pro-eyb">Creator prediction game</span><h2>Your picks</h2><p>${can ? "Pick home, draw or away before kick-off. 1 point for every correct pick. You can change a pick until kick-off. Small numbers under each button: the Overplay estimate." : "Creators pick results before kick-off and climb the leaderboard."}</p></div></div>
-    ${can ? "" : `<div style="margin-bottom:14px">${OP_PRO.lock({ title: "Play against other creators", text: "Pick results before kick-off, collect points and see your name on the weekly and season leaderboard.", signedIn: ST.signedIn, compact: true })}</div>`}
+  return `<section class="pro-card"><div class="ch"><div><span class="pro-eyb">OverPRO prediction game</span><h2>Your picks</h2><p>${can ? "Pick home, draw or away before kick-off. 1 point for every correct pick. You can change a pick until kick-off. Small numbers under each button: the Overplay estimate." : "OverPRO members pick results before kick-off and climb the leaderboard."}</p></div></div>
+    ${can ? "" : `<div style="margin-bottom:14px">${OP_PRO.lock({ title: "Play against other OverPRO members", text: "Pick results before kick-off, collect points and see your name on the weekly and season leaderboard.", signedIn: ST.signedIn, compact: true })}</div>`}
     ${L.length ? `<div class="games">${L.map(x => { const p = x.p, pk = PICKS[x.id]; const b = (k, i, lbl) => `<button type="button" data-pick="${k}" data-fx="${x.id}" aria-pressed="${pk === k}"${can ? "" : " disabled"} aria-label="${esc(lbl)}">${k === "H" ? "1" : k === "D" ? "X" : "2"}${p ? `<small>${pc(p[i])}</small>` : ""}</button>`;
       return `<div class="gm"><div><div class="tm"><a href="match.html?id=${x.id}" style="color:inherit;text-decoration:none">${esc(x.h)} – ${esc(x.a)}</a></div><small>${esc(LGN[x.c] || "")} · ${esc(when(x.ts))}</small></div><div class="hda" role="group" aria-label="Your pick for ${esc(x.h)} against ${esc(x.a)}">${b("H", 0, x.h + " win")}${b("D", 1, "Draw")}${b("A", 2, x.a + " win")}</div></div>`; }).join("")}</div>` : `<p class="pro-empty">No matches in the next eight days. Check back soon.</p>`}</section>`;
 }
@@ -209,7 +209,7 @@ document.addEventListener("click", async e => {
   ST = await OP_PRO.status();
   const [L] = await Promise.all([upcoming(), loadPicks()]);
   $("left").innerHTML = games(L);
-  $("right").innerHTML = `<section class="pro-card"><div class="ch"><div><h2>Leaderboard</h2><p>Creators only · usernames and points</p></div><div class="tabs" role="tablist"><button type="button" role="tab" data-scope="week" aria-selected="true">This week</button><button type="button" role="tab" data-scope="season" aria-selected="false">Season</button></div></div><div id="board"><div class="pro-skel" style="height:80px"></div></div></section>
+  $("right").innerHTML = `<section class="pro-card"><div class="ch"><div><h2>Leaderboard</h2><p>OverPRO members only · usernames and points</p></div><div class="tabs" role="tablist"><button type="button" role="tab" data-scope="week" aria-selected="true">This week</button><button type="button" role="tab" data-scope="season" aria-selected="false">Season</button></div></div><div id="board"><div class="pro-skel" style="height:80px"></div></div></section>
     <section class="pro-card"><div class="ch"><div><h2>How it works</h2></div></div><p class="pro-note" style="font-size:14px">Picks are saved to your account and lock at kick-off. After the final whistle every correct pick scores 1 point. The weekly board runs Monday to Sunday (Amsterdam time); the season board since 1 July. The Overplay estimate is shown as a guide; it is not betting advice.</p></section>`;
   board();
 })();

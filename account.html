@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <title>Account · Overplay</title>
-<meta name="description" content="Create a free Overplay account to save your game records, like and comment, and become a creator.">
+<meta name="description" content="Create a free Overplay account to save your game records, like and comment, and get OverPRO.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Account · Overplay">
-<meta property="og:description" content="Create a free Overplay account to save your game records, like and comment, and become a creator.">
+<meta property="og:description" content="Create a free Overplay account to save your game records, like and comment, and get OverPRO.">
 <meta property="og:url" content="https://overplay.info/account.html">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797711087">
-<link rel="stylesheet" href="games.css?v=1797711087">
+<link rel="stylesheet" href="site.css?v=1797711661">
+<link rel="stylesheet" href="games.css?v=1797711661">
 <style>
 .ibx{display:flex;flex-direction:column;gap:0}
 .au-body:has(.ibx){justify-content:flex-start;padding-top:8px}
@@ -340,10 +340,10 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797711087"></script>
-<script src="acct.js?v=1797711087"></script>
-<script src="live.js?v=1797711087"></script>
-<script src="follow.js?v=1797711087"></script>
+<script src="games.js?v=1797711661"></script>
+<script src="acct.js?v=1797711661"></script>
+<script src="live.js?v=1797711661"></script>
+<script src="follow.js?v=1797711661"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -400,7 +400,7 @@ let S = null, FL = null, RESEND_AT = 0;
 const okEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
 function shell(inner, back) {
   app.innerHTML = `<div class="au"><aside class="au-side"><h2>Your football,<br><em>saved</em></h2><p>One free account for every Overplay game, the blog and the community.</p>
-    <ul class="perks"><li><i>01</i>Your best scores and wins follow you to every device</li><li><i>02</i>Like, comment, vote in polls and follow creators</li><li><i>03</i>Creators publish posts and use the studio. Free for the first 10 Founding Creators</li></ul></aside>
+    <ul class="perks"><li><i>01</i>Your best scores and wins follow you to every device</li><li><i>02</i>Like, comment, vote in polls and follow creators</li><li><i>03</i>OverPRO members publish posts and use the studio. Free for the first 10 Founding OverPRO members</li></ul></aside>
     <section class="au-card"><div class="au-top">${back ? `<button class="au-back" type="button" id="auBack">Back</button>` : "<span></span>"}<img src="opf.png" alt="Overplay"></div><div class="au-body">${inner}</div></section></div>`;
   if (back) $("auBack").onclick = back;
   const f = app.querySelector(".au-body input:not([type=checkbox]):not([type=radio])"); if (f && matchMedia("(hover:hover)").matches) f.focus();
@@ -457,15 +457,15 @@ function go(screen, d = {}) {
 function welcome() {
   shell(`<h1>Your Overplay account</h1><p class="au-sub">Free. Save your game records on every device and join the conversation.</p>
     <button class="bt pri" type="button" id="toUp">Create account</button><button class="bt sec" type="button" id="toIn">Sign in</button>
-    <p class="au-foot">Fan or Creator: you choose on the next screen.</p>`);
+    <p class="au-foot">Fan or OverPRO: you choose on the next screen.</p>`);
   $("toUp").onclick = () => go("signup"); $("toIn").onclick = () => go("signin");
 }
 function signup() {
-  shell(`<h1>Create account</h1><p class="au-sub">Choose your account type. You can become a creator later too.</p>
+  shell(`<h1>Create account</h1><p class="au-sub">Choose your account type. You can get OverPRO later too.</p>
     <form id="f" novalidate>
       <fieldset class="atype"><legend>Account type</legend>
         <label><input type="radio" name="atype" value="fan" ${F.atype === "fan" ? "checked" : ""}><i class="dot"></i><b>Fan</b><span class="pr">Free</span><p>Play, save your records, like, comment and vote.</p></label>
-        <label><input type="radio" name="atype" value="creator" ${F.atype === "creator" ? "checked" : ""}><i class="dot"></i><b>Creator</b><span class="pr gold" id="crPr">${FL > 0 ? `Free · ${FL} of 10 left` : FL === 0 ? "€9.99 one-time" : "Free for the first 10"}</span><p>Everything in Fan, plus publish posts and use the studio.</p></label>
+        <label><input type="radio" name="atype" value="creator" ${F.atype === "creator" ? "checked" : ""}><i class="dot"></i><b>OverPRO</b><span class="pr gold" id="crPr">${FL > 0 ? `Free · ${FL} of 10 left` : FL === 0 ? "€9.99 one-time" : "Free for the first 10"}</span><p>Everything in Fan, plus publish posts and use the studio.</p></label>
       </fieldset>
       <label class="fld"><span>Username</span><input id="un" name="username" autocomplete="username" maxlength="20" required spellcheck="false" autocapitalize="off" placeholder="e.g. tikitaka_10" value="${esc(F.username)}" aria-describedby="unH"><small id="unH">3–20 letters, numbers or _. Shown on your posts.</small></label>
       <label class="fld"><span>Email</span><input id="em" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" value="${esc(F.email)}"></label>
@@ -626,7 +626,7 @@ async function profile(s, welcome) {
     profile.waited = true;
     const box = $("app") || document.body, note = document.createElement("p");
     note.className = "op-paid"; note.style.cssText = "max-width:640px;margin:18px auto;padding:12px 16px;border:1.5px solid var(--lav,#c3b2ff);border-radius:12px;color:var(--lav,#c3b2ff);font-weight:700";
-    note.textContent = "Payment received. Switching on your creator badge…"; box.prepend(note);
+    note.textContent = "Payment received. Switching on your OverPRO badge…"; box.prepend(note);
     for (let i = 0; i < 10; i++) {
       await new Promise(r => setTimeout(r, 2000));
       try { const { data } = await s.sb.from("profiles").select("*").eq("id", s.user.id).single(); if (data && data.is_creator) { s.profile = data; break; } } catch (e) {}
@@ -654,11 +654,11 @@ async function profile(s, welcome) {
   let bn = BAN.includes(p.banner) ? p.banner : "purple", pendUrl = null, picMsg = /^Not approved/.test(p.avatar_note || "") ? [p.avatar_note, "err"] : null;
   const avaHTML = () => ((pendUrl || p.avatar_url) ? `<img src="${esc(pendUrl || p.avatar_url)}" alt="">` : esc(uname[0].toUpperCase())) + (pendUrl ? `<span class="chk2">Checking</span>` : "");
 
-  const badges = (p.founding ? `<span class="bdg gold">${I.star}Founding Creator${fno ? ` #${esc(String(fno))}` : ""}</span>` : p.is_creator ? `<span class="bdg lav">${I.pen}Creator</span>` : `<span class="bdg">Fan</span>`)
+  const badges = (p.founding ? `<span class="bdg gold">${I.star}Founding OverPRO${fno ? ` #${esc(String(fno))}` : ""}</span>` : p.is_creator ? `<span class="bdg lav">${I.pen}OverPRO</span>` : `<span class="bdg">Fan</span>`)
     + (p.is_moderator ? `<span class="bdg">${I.shield}Moderator</span>` : "");
   const actions = p.is_creator
-    ? `<a class="btn pri" href="creator.html">${I.star}Creator hub</a><a class="btn sec" href="studio.html">${I.studio}Creator studio</a><a class="btn sec" href="ai.html">Overplay AI</a><a class="btn sec" href="${pub}">Public profile</a><a class="btn sec" href="blog.html#write">${I.pen}Write a post</a>${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`
-    : `${wants ? `<a class="btn gold" href="#upgrade">Finish creator setup</a>` : `<a class="btn pri" href="games.html">${I.games}Play games</a>`}<a class="btn sec" href="blog.html">Go to the blog</a>${p.is_moderator ? `<a class="btn sec" href="mod.html">${I.shield}Moderation</a>` : ""}${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`;
+    ? `<a class="btn pri" href="creator.html">${I.star}OverPRO hub</a><a class="btn sec" href="studio.html">${I.studio}OverPRO Studio</a><a class="btn sec" href="ai.html">Overplay AI</a><a class="btn sec" href="${pub}">Public profile</a><a class="btn sec" href="blog.html#write">${I.pen}Write a post</a>${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`
+    : `${wants ? `<a class="btn gold" href="#upgrade">Finish OverPRO setup</a>` : `<a class="btn pri" href="games.html">${I.games}Play games</a>`}<a class="btn sec" href="blog.html">Go to the blog</a>${p.is_moderator ? `<a class="btn sec" href="mod.html">${I.shield}Moderation</a>` : ""}${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`;
   const bioView = () => `${p.bio ? `<p class="ph-bio">${esc(p.bio)}</p>` : ""}${s.tables && !p.bio ? `<p class="ph-meta" style="margin-top:6px"><button class="lnk" id="bioEd" type="button">Add a bio</button></p>` : ""}`;
 
   const card = G => {
@@ -674,30 +674,30 @@ async function profile(s, welcome) {
     return `<article class="card rc${on ? "" : " empty"}" style="--ac:${G.ac}"><span class="bgic">${GI(G.ic)}</span>${top}${body}</article>`;
   };
 
-  const PERKS = [["Get featured", "every week we post the best creator work on Overplay's Instagram and TikTok, credited to you"], ["Creator studio", "make graphics from Overplay's licensed stats for your own channels"], ["Public profile", "followers, views and likes, a portfolio you can share"], ["Publish", "posts, articles, tactics, polls, rankings and scouting reports"], ["Article of the month", "wins a prize"], ["Revenue share", "from sponsorship once sponsors fund the blog (planned)"]];
+  const PERKS = [["Get featured", "every week we post the best OverPRO work on Overplay's Instagram and TikTok, credited to you"], ["OverPRO Studio", "make graphics from Overplay's licensed stats for your own channels"], ["Public profile", "followers, views and likes, a portfolio you can share"], ["Publish", "posts, articles, tactics, polls, rankings and scouting reports"], ["Article of the month", "wins a prize"], ["Revenue share", "from sponsorship once sponsors fund the blog (planned)"]];
   const perkList = list => `<ul class="perk">${list.map(([b, t]) => `<li>${I.check}<span><b>${b}</b>: ${t}</span></li>`).join("")}</ul>`;
   const ql = (href, ic, b, t) => `<a class="ql" href="${href}"><i>${ic}</i><span><b>${b}</b><span>${t}</span></span></a>`;
   const offer = FL > 0
-    ? `<div class="offer"><div class="eyb" style="color:#e8b931">Founding Creator</div><div class="amt">Free</div><div class="left">${FL} of 10 places left</div><div class="bar"><i style="width:${Math.max(4, (10 - FL) * 10)}%"></i></div><button class="btn gold" id="claim" type="button">Claim my Founding place</button><p>Permanent Founding Creator badge on your profile and posts.</p></div>`
-    : `<div class="offer"><div class="eyb" style="color:#e8b931">Creator</div><div class="amt">€9.99<small>one-time</small></div><div class="left" style="color:var(--mut)">All 10 Founding places are taken</div>${link ? `<a class="btn gold" href="${esc(link)}?client_reference_id=${u.id}&prefilled_email=${encodeURIComponent(u.email || "")}">Become a creator</a><p>Your creator badge is switched on after payment.</p>` : `<button class="btn gold" type="button" disabled>Payments open soon</button><p>Creator payments are opening shortly.</p>`}</div>`;
-  const upCard = big => `<section class="card pad up${big ? " big" : ""}" id="upgrade"><div class="up-g"><div><div class="eyb">${big ? "One step left" : "Creator"}</div><h3>${big ? "Finish becoming a creator" : "Become a creator"}</h3><p class="lead">${big ? (FL > 0 ? "You chose a creator account when you signed up. Claim your Founding place to unlock publishing and the studio." : "You chose a creator account when you signed up. Complete the one-time payment to unlock publishing and the studio.") : "Publish on Overplay and make graphics from licensed stats for your own channels."}</p>${perkList(big ? PERKS : PERKS.slice(0, 4))}</div>${offer}</div></section>`;
-  const creatorCard = `<section class="card pad"><div class="ct"><div><div class="eyb">Creator</div><h3>Creator dashboard</h3></div></div>
-    <div class="qls">${ql("studio.html", I.studio, "Creator studio", "Graphics from licensed stats")}${ql("blog.html#write", I.pen, "Write a post", "Posts, articles, polls, scouting")}${ql(pub, I.user, "Public profile", "Followers, views and likes")}${p.is_moderator ? ql("mod.html", I.shield, "Moderation", "Review reported posts") : ql("blog.html", I.blog, "The blog", "Read the latest posts")}</div>
-    ${p.founding ? `<div class="fstrip">${I.star}<div><b>Founding Creator${fno ? ` #${esc(String(fno))}` : ""}</b><span>One of the first 10 creators on Overplay. The badge is permanent.</span></div></div>` : ""}
+    ? `<div class="offer"><div class="eyb" style="color:#e8b931">Founding OverPRO</div><div class="amt">Free</div><div class="left">${FL} of 10 places left</div><div class="bar"><i style="width:${Math.max(4, (10 - FL) * 10)}%"></i></div><button class="btn gold" id="claim" type="button">Claim my Founding place</button><p>Permanent Founding OverPRO badge on your profile and posts.</p></div>`
+    : `<div class="offer"><div class="eyb" style="color:#e8b931">OverPRO</div><div class="amt">€9.99<small>one-time</small></div><div class="left" style="color:var(--mut)">All 10 Founding places are taken</div>${link ? `<a class="btn gold" href="${esc(link)}?client_reference_id=${u.id}&prefilled_email=${encodeURIComponent(u.email || "")}">Get OverPRO</a><p>Your OverPRO badge is switched on after payment.</p>` : `<button class="btn gold" type="button" disabled>Payments open soon</button><p>OverPRO payments are opening shortly.</p>`}</div>`;
+  const upCard = big => `<section class="card pad up${big ? " big" : ""}" id="upgrade"><div class="up-g"><div><div class="eyb">${big ? "One step left" : "OverPRO"}</div><h3>${big ? "Finish getting OverPRO" : "Get OverPRO"}</h3><p class="lead">${big ? (FL > 0 ? "You chose an OverPRO account when you signed up. Claim your Founding place to unlock publishing and the studio." : "You chose an OverPRO account when you signed up. Complete the one-time payment to unlock publishing and the studio.") : "Publish on Overplay and make graphics from licensed stats for your own channels."}</p>${perkList(big ? PERKS : PERKS.slice(0, 4))}</div>${offer}</div></section>`;
+  const creatorCard = `<section class="card pad"><div class="ct"><div><div class="eyb">OverPRO</div><h3>OverPRO dashboard</h3></div></div>
+    <div class="qls">${ql("studio.html", I.studio, "OverPRO Studio", "Graphics from licensed stats")}${ql("blog.html#write", I.pen, "Write a post", "Posts, articles, polls, scouting")}${ql(pub, I.user, "Public profile", "Followers, views and likes")}${p.is_moderator ? ql("mod.html", I.shield, "Moderation", "Review reported posts") : ql("blog.html", I.blog, "The blog", "Read the latest posts")}</div>
+    ${p.founding ? `<div class="fstrip">${I.star}<div><b>Founding OverPRO${fno ? ` #${esc(String(fno))}` : ""}</b><span>One of the first 10 OverPRO members on Overplay. The badge is permanent.</span></div></div>` : ""}
     ${perkList([PERKS[0], PERKS[4], PERKS[5], ["Community guidelines", 'facts need a source, rumours stay rumours (<a href="terms.html" style="color:var(--lav)">read them</a>)']])}
     <p class="fnote">Tag @overplay on graphics you make in the studio. We pick featured work every week.</p></section>`;
   const exploreCard = `<section class="card pad"><div class="ct"><div><div class="eyb">Explore</div><h3>Keep playing</h3></div></div><div class="qls">${ql("games.html", I.games, "Games", "Six games on real stats")}${ql("blog.html", I.blog, "The blog", "Read the latest posts")}${ql("matches.html", I.ball, "Matches", "Fixtures and results")}${ql("tables.html", I.table, "Tables", "Every league table")}</div></section>`;
   const settings = `<section class="card pad set"><div class="eyb">Account</div><h3>Settings</h3>
     <div class="srow"><div><span class="k">Email</span><span class="v">${esc(u.email || "–")}</span></div></div>
     <div class="srow"><div><span class="k">Username</span><span class="v">@${esc(uname)}</span></div></div>
-    <div class="srow"><div><span class="k">Account type</span><span class="v">${p.founding ? "Founding Creator" : p.is_creator ? "Creator" : wants ? "Fan (creator setup not finished)" : "Fan"}</span></div></div>
+    <div class="srow"><div><span class="k">Account type</span><span class="v">${p.founding ? "Founding OverPRO" : p.is_creator ? "OverPRO" : wants ? "Fan (OverPRO setup not finished)" : "Fan"}</span></div></div>
     <div class="srow"><div><span class="k">Password</span><span class="v">••••••••</span></div><button class="btn sec sm" id="pwBtn" type="button">Change</button></div>
     <form class="pwbox" id="pwBox" hidden novalidate><input id="pw1" type="password" autocomplete="new-password" placeholder="New password (8+ characters)"><input id="pw2" type="password" autocomplete="new-password" placeholder="Repeat new password"><div class="msg2" id="pwMsg"></div><button class="btn pri" type="submit">Save new password</button></form>
     <div class="out"><button id="out" type="button">Sign out</button></div></section>`;
 
   app.innerHTML = `<div class="pv">
-  ${welcome ? `<div class="welc"><div><b>Welcome to Overplay, @${esc(uname)}</b><span>${wants ? "Your account is ready. One step left: finish becoming a creator below." : "Your account is ready. Your game records now save to it."}</span></div></div>` : ""}
-  <section class="card ph"><div class="ph-ban bn-${bn}" id="ban">${BANNER}<span class="tag">Overplay ${p.is_creator ? "Creator" : "Member"}</span></div>
+  ${welcome ? `<div class="welc"><div><b>Welcome to Overplay, @${esc(uname)}</b><span>${wants ? "Your account is ready. One step left: finish getting OverPRO below." : "Your account is ready. Your game records now save to it."}</span></div></div>` : ""}
+  <section class="card ph"><div class="ph-ban bn-${bn}" id="ban">${BANNER}<span class="tag">${p.is_creator ? "OverPRO" : "Overplay Member"}</span></div>
     <div class="ph-body"><div class="ph-ava" id="ava" aria-hidden="true">${avaHTML()}</div>
       <div class="ph-id"><h1 class="ph-name"><span>@</span>${esc(uname)}</h1><div class="bdgs">${badges}</div><p class="ph-meta">Member since ${since}</p><div id="bioBox">${bioView()}</div></div>
       <div class="ph-act">${actions}</div></div></section>
@@ -714,7 +714,7 @@ async function profile(s, welcome) {
   </div>`;
 
   $("out").onclick = async () => { try { await s.sb.auth.signOut(); } catch (e) {} location.href = "account.html"; };
-  if ($("claim")) $("claim").onclick = async () => { const r = await s.sb.rpc("claim_founding"); if (r.error) return toast(r.error.message); toast("Welcome, Founding Creator!"); setTimeout(() => location.reload(), 900); };
+  if ($("claim")) $("claim").onclick = async () => { const r = await s.sb.rpc("claim_founding"); if (r.error) return toast(r.error.message); toast("Welcome, Founding OverPRO member!"); setTimeout(() => location.reload(), 900); };
   // Edit profile: picture (moderated), banner, bio
   const soon = m => /bucket|not found|column|schema cache|does not exist/i.test(m || "") ? "Profile pictures are switching on soon. Try again later." : m;
   const refreshAva = () => { $("ava").innerHTML = avaHTML(); if ($("paAva")) $("paAva").innerHTML = avaHTML(); };

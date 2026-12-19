@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797711087">
-<link rel="stylesheet" href="games.css?v=1797711087">
+<link rel="stylesheet" href="site.css?v=1797711661">
+<link rel="stylesheet" href="games.css?v=1797711661">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.mp{padding:0 max(4vw,16px) 64px}
@@ -269,11 +269,11 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797711087"></script>
-<script src="acct.js?v=1797711087"></script>
-<script src="pro.js?v=1797711087"></script>
-<script src="live.js?v=1797711087"></script>
-<script src="follow.js?v=1797711087"></script>
+<script src="games.js?v=1797711661"></script>
+<script src="acct.js?v=1797711661"></script>
+<script src="pro.js?v=1797711661"></script>
+<script src="live.js?v=1797711661"></script>
+<script src="follow.js?v=1797711661"></script>
 <script>
 
 const { esc } = OP;
@@ -558,13 +558,13 @@ function loadPro() {
 function fillPro() {
   const el = $("pro"); if (!el) return;
   try { el.innerHTML = PRO ? (PRO.kind === "post" ? proPost(PRO) : proPre(PRO)) : locked(); }
-  catch (e) { el.innerHTML = `<div class="empty2">The creator analysis could not be shown.</div>`; }
+  catch (e) { el.innerHTML = `<div class="empty2">The OverPRO analysis could not be shown.</div>`; }
 }
 function locked() {
   const pre = !!D.pred;
   const items = pre ? ["10,000-run match simulation: every likely score, chances to score and keep a clean sheet", "Likely XIs with each player's recent Overplay ratings, Overplay Value and line-by-line strength", "Key matchups: where each side attacks against where the other leaks", "Game-state profile, form beyond results, fatigue, formations and long head-to-head", "Players to watch and the breakout player"]
     : ["What decided the game: the turning points minute by minute", "Expected goals against the result", "The player who changed the match most, with his Overplay rating"];
-  return `<section class="lock"><div class="lock-in"><span class="tag">Creator</span><h2>${pre ? "Creator match analysis" : "What decided the game"}</h2><p>${pre ? "The full Overplay breakdown of this match, built from every match both teams have played this season." : "The creator breakdown of how this match was won and lost."}</p><ul>${items.map(t => `<li>${t}</li>`).join("")}</ul><a class="gbtn" href="account.html#upgrade">Unlock with Creator</a></div></section>`;
+  return `<section class="lock"><div class="lock-in"><span class="tag">OverPRO</span><h2>${pre ? "OverPRO match analysis" : "What decided the game"}</h2><p>${pre ? "The full Overplay breakdown of this match, built from every match both teams have played this season." : "The OverPRO breakdown of how this match was won and lost."}</p><ul>${items.map(t => `<li>${t}</li>`).join("")}</ul><a class="gbtn" href="account.html#upgrade">Unlock with OverPRO</a></div></section>`;
 }
 
 /* ---------- upcoming (public teaser) ---------- */
@@ -708,7 +708,7 @@ function proPre(P) {
     out.push(sec("Head to head", `<p class="note" style="margin:0 0 8px">${hh.n} meeting${hh.n > 1 ? "s" : ""} in our competitions since 2024: ${esc(d.h.n)} ${hh.rec[0]} win${hh.rec[0] === 1 ? "" : "s"}, ${hh.rec[1]} draw${hh.rec[1] === 1 ? "" : "s"}, ${esc(d.a.n)} ${hh.rec[2]} win${hh.rec[2] === 1 ? "" : "s"}.</p><div class="h2h">${hh.list.map(x => { const H = x.h === d.h.id ? d.h : d.a, A = x.h === d.h.id ? d.a : d.h; const inner = `<span>${esc(H.n)}</span><span><b>${x.hg}–${x.ag}</b><small>${new Date(x.d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · ${esc(CSH[x.c] || "")}</small></span><span>${esc(A.n)}</span>`; return x.pg ? `<a href="match.html?id=${Number(x.id)}">${inner}</a>` : `<div>${inner}</div>`; }).join("")}</div>`));
   }
   if (P.ref && P.ref.n) out.push(sec("Referee", `<p>${esc(P.ref.name)}: ${P.ref.cards} cards a match, ${P.ref.pens} penalties in ${P.ref.n} matches.</p>`));
-  return `<div class="prohead"><span class="tag">Creator</span><h2>Creator match analysis</h2><p>Built from every match both teams have played this season. Estimates are Overplay estimates.</p></div>${out.join("")}`;
+  return `<div class="prohead"><span class="tag">OverPRO</span><h2>OverPRO match analysis</h2><p>Built from every match both teams have played this season. Estimates are Overplay estimates.</p></div>${out.join("")}`;
 }
 function proPost(P) {
   const d = D, t = P.turns || [], K = { opener: "Opener", equaliser: "Equaliser", "go-ahead": "Go-ahead goal", winner: "Winning goal", "extends lead": "Extends the lead", "pulls one back": "Pulls one back" };
@@ -723,7 +723,7 @@ function proPost(P) {
     <div class="sth" style="margin-top:14px"><span>${CR(d.h)}${esc(d.h.n)}</span><span>${esc(d.a.n)}${CR(d.a)}</span></div>
     ${mirror("Goals", P.goals[0], P.goals[1])}${xg[0] != null ? mirror("Expected goals (xG)", xg[0], xg[1], v => Number(v).toFixed(2)) : ""}${P.tr && P.tr[0] != null ? mirror("Team rating", P.tr[0], P.tr[1], v => Number(v).toFixed(2)) : ""}
     ${P.verdict ? `<p class="txt">${V[P.verdict]}</p>` : ""}`;
-  return sec("What decided the game", inner, "Creator");
+  return sec("What decided the game", inner, "OverPRO");
 }
 
 </script>

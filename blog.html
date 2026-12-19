@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797711087">
-<link rel="stylesheet" href="games.css?v=1797711087">
+<link rel="stylesheet" href="site.css?v=1797711661">
+<link rel="stylesheet" href="games.css?v=1797711661">
 <style>
 a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;text-underline-offset:3px}
 .pimg{margin:12px 0 4px}.pimg img{display:block;width:100%;max-height:560px;object-fit:cover;border-radius:12px;background:#eee}
@@ -389,10 +389,10 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797711087"></script>
-<script src="acct.js?v=1797711087"></script>
-<script src="live.js?v=1797711087"></script>
-<script src="follow.js?v=1797711087"></script>
+<script src="games.js?v=1797711661"></script>
+<script src="acct.js?v=1797711661"></script>
+<script src="live.js?v=1797711661"></script>
+<script src="follow.js?v=1797711661"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -537,17 +537,17 @@ function cmini(p) {
 }
 function founding(compact) {
   const live = community && FL > 0, taken = (10 - FL) * 10;
-  const dest = S.user && S.profile?.is_creator ? ["studio.html", "Open creator studio"] : ["account.html", S.user ? "Become a creator" : "Create account"];
-  if (compact) return `<section class="mini"><span class="tg">Founding Creators</span><h3 class="hd">Write for Overplay</h3><p>${live ? `<b>${FL} of 10 free places left.</b> ` : "The first 10 creators join free. "}Get featured on our Instagram and TikTok, build graphics in the creator studio and win Article of the month.</p><a class="wbtn l" href="${dest[0]}">${dest[1]}</a></section>`;
-  return `<section class="fd"><div class="fl"><span class="tg">Founding Creators</span><h2 class="hd">Write for <em>Overplay</em></h2><p>Publish analysis, scouting reports, rankings and polls next to our data stories. The first 10 creators join free and keep the Founding Creator badge for good.</p>
-  <ol><li><b data-n="01">Featured on our channels</b><span>Each week the best creator post becomes an Overplay graphic on Instagram and TikTok, credited to you.</span></li><li><b data-n="02">The creator studio</b><span>Build player comparisons, rating charts and league tables from Overplay data, ready to post.</span></li><li><b data-n="03">A permanent badge</b><span>Founding Creators keep the badge on every post and on their profile.</span></li><li><b data-n="04">Article of the month</b><span>The best piece each month wins a prize and the top of this page.</span></li></ol></div>
-  <div class="fr">${live ? `<div class="big">${FL}</div><p>of 10 free places left</p><div class="bar"><i style="width:${taken}%"></i></div>` : `<div class="big">10</div><p>free Founding Creator places</p>`}<div class="btns"><a class="wbtn l" href="${dest[0]}">${dest[1]}</a><a class="wbtn o" style="color:#fff;box-shadow:inset 0 0 0 2px #ffffff55" href="terms.html#posting">Guidelines</a></div></div></section>`;
+  const dest = S.user && S.profile?.is_creator ? ["studio.html", "Open OverPRO Studio"] : ["account.html", S.user ? "Get OverPRO" : "Create account"];
+  if (compact) return `<section class="mini"><span class="tg">Founding OverPRO members</span><h3 class="hd">Write for Overplay</h3><p>${live ? `<b>${FL} of 10 free places left.</b> ` : "The first 10 OverPRO members join free. "}Get featured on our Instagram and TikTok, build graphics in the OverPRO Studio and win Article of the month.</p><a class="wbtn l" href="${dest[0]}">${dest[1]}</a></section>`;
+  return `<section class="fd"><div class="fl"><span class="tg">Founding OverPRO members</span><h2 class="hd">Write for <em>Overplay</em></h2><p>Publish analysis, scouting reports, rankings and polls next to our data stories. The first 10 OverPRO members join free and keep the Founding OverPRO badge for good.</p>
+  <ol><li><b data-n="01">Featured on our channels</b><span>Each week the best OverPRO post becomes an Overplay graphic on Instagram and TikTok, credited to you.</span></li><li><b data-n="02">The OverPRO Studio</b><span>Build player comparisons, rating charts and league tables from Overplay data, ready to post.</span></li><li><b data-n="03">A permanent badge</b><span>Founding OverPRO members keep the badge on every post and on their profile.</span></li><li><b data-n="04">Article of the month</b><span>The best piece each month wins a prize and the top of this page.</span></li></ol></div>
+  <div class="fr">${live ? `<div class="big">${FL}</div><p>of 10 free places left</p><div class="bar"><i style="width:${taken}%"></i></div>` : `<div class="big">10</div><p>free Founding OverPRO places</p>`}<div class="btns"><a class="wbtn l" href="${dest[0]}">${dest[1]}</a><a class="wbtn o" style="color:#fff;box-shadow:inset 0 0 0 2px #ffffff55" href="terms.html#posting">Guidelines</a></div></div></section>`;
 }
 function spotlight() {
   const by = new Map();
   COM.filter(p => p.is_creator).forEach(p => { const o = by.get(p.username) || { u: p.username, f: p.founding, img: p.avatar_url, n: 0, s: 0 }; o.n++; o.s += (p.likes || 0) + (p.comments || 0) * 2; by.set(p.username, o); });
   const top = [...by.values()].sort((a, b) => b.s - a.s).slice(0, 6);
-  return top.length ? `<div class="spot">${top.map(o => `<a href="profile.html?u=${encodeURIComponent(o.u)}">${avatar(o.u, o.img)}<span><b>@${esc(o.u)}</b><small>${o.f ? "Founding Creator · " : ""}${o.n} post${o.n > 1 ? "s" : ""}</small></span></a>`).join("")}</div>` : "";
+  return top.length ? `<div class="spot">${top.map(o => `<a href="profile.html?u=${encodeURIComponent(o.u)}">${avatar(o.u, o.img)}<span><b>@${esc(o.u)}</b><small>${o.f ? "Founding OverPRO · " : ""}${o.n} post${o.n > 1 ? "s" : ""}</small></span></a>`).join("")}</div>` : "";
 }
 function aotm() { const p = COM.find(x => x.award); return p ? `<section class="note"><span class="tg g">Article of the month</span><p><a href="#p=${p.id}" style="color:var(--ink);font:400 20px/1.1 Anton,sans-serif;text-transform:uppercase;text-decoration:none">${esc(p.title || p.body.slice(0, 80))}</a></p><p>by <a href="profile.html?u=${encodeURIComponent(p.username)}">@${esc(p.username)}</a> · ${esc(p.award)}</p></section>` : ""; }
 const rules = () => `<section class="note"><span class="mt"><b>Guidelines</b></span><p>Name your sources. Opinion is fine, fake news isn't. No abuse. <a href="terms.html#posting">Read the rules</a></p>${S.profile?.is_moderator ? `<p style="margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)"><a href="mod.html" style="color:var(--mu);font-weight:600">Moderation</a></p>` : ""}</section>`;
@@ -571,7 +571,7 @@ function front() {
   if (rat.length) m += sh("Ratings", "ratings") + `<div class="rows">${rat.map(row).join("")}</div>`;
   if (PART.length) m += sh("Analysis", "articles") + `<div class="rows">${PART.slice(0, 2).map(prow).join("")}</div>`;  // approved partner pieces sit among our own stories
   const posts = COM.slice(0, 4);
-  m += sh("Community", "community", posts.length ? "" : community === false ? "Community posts are opening very soon." : "No community posts yet. Creators, be the first.");
+  m += sh("Community", "community", posts.length ? "" : community === false ? "Community posts are opening very soon." : "No community posts yet. OverPRO members, be the first.");
   if (posts.length) m += `<div class="g2">${posts.map(cmini).join("")}</div>` + spotlight();
   m += founding();
   const st = OFF.filter(a => a.tag === "Stats" && !used.has(a.slug)).map(u);
@@ -589,7 +589,7 @@ function section() {
   const items = [...(filt === "articles" ? PART.map(a => ({ part: true, ...a, t: a.date })) : []), ...OFF.filter(a => filt === "overplay" || filt === "articles" || a.tag === tagF).map(a => ({ off: true, ...a, t: a.date })),
     ...COM.filter(p => filt === "community" || (filt === "articles" && p.kind === "article") || (filt === "polls" && p.kind === "poll")).map(p => ({ off: false, ...p, t: p.created_at }))].sort((a, b) => b.t.localeCompare(a.t));
   const isCom = filt === "community" || filt === "polls";
-  const empty = isCom && !COM.filter(p => filt === "community" || p.kind === "poll").length ? `<div class="empty">${community === false ? "Community posts are opening very soon." : READY ? (filt === "polls" ? "No polls yet. Creators, start the first one." : "No community posts yet. Creators, be the first.") : "Loading community posts"}</div>` : "";
+  const empty = isCom && !COM.filter(p => filt === "community" || p.kind === "poll").length ? `<div class="empty">${community === false ? "Community posts are opening very soon." : READY ? (filt === "polls" ? "No polls yet. OverPRO members, start the first one." : "No community posts yet. OverPRO members, be the first.") : "Loading community posts"}</div>` : "";
   return sh(label, null, DESC[filt]) + `<div class="blay"><div class="rows">${items.map((x, i) => x.part ? prow(x) : x.off ? row(x, i) : postCard(x)).join("")}${empty}</div><aside class="side">${founding(true)}${aotm()}${filt === "community" || filt === "polls" ? "" : topList()}${rules()}</aside></div>`;
 }
 function feed() {
@@ -600,7 +600,7 @@ function feed() {
 function postCard(p, full) {
   const opts = p.poll_options || [];
   return `<article class="post${p.featured ? " feat" : ""}" data-id="${p.id}">${p.award ? `<div class="award">Article of the month · ${esc(p.award)}</div>` : p.featured ? `<div class="award f">Featured by Overplay</div>` : ""}
-    <div class="au">${avatar(p.username, p.avatar_url)}<a class="by" href="profile.html?u=${encodeURIComponent(p.username)}">@${esc(p.username)}</a>${p.is_creator ? `<span class="vf" title="Creator">${ICON.tick}</span>` : ""}${p.founding ? '<span class="fc">Founding Creator</span>' : ""}${own(p)}<span class="mt">${ago(p.created_at)}${p.views ? ` · ${p.views} views` : ""}</span></div>
+    <div class="au">${avatar(p.username, p.avatar_url)}<a class="by" href="profile.html?u=${encodeURIComponent(p.username)}">@${esc(p.username)}</a>${p.is_creator ? `<span class="vf" title="OverPRO">${ICON.tick}</span>` : ""}${p.founding ? '<span class="fc">Founding OverPRO</span>' : ""}${own(p)}<span class="mt">${ago(p.created_at)}${p.views ? ` · ${p.views} views` : ""}</span></div>
     <span class="kind">${KINDS[p.kind] || "Post"}</span>${p.title ? `<h3>${full ? esc(p.title) : `<a href="#p=${p.id}">${esc(p.title)}</a>`}</h3>` : ""}
     <div class="bd">${esc(full || p.body.length < 400 ? p.body : p.body.slice(0, 380) + "…")}</div>
     ${imgOk(p.image_url) ? `<figure class="pimg"><img src="${esc(p.image_url)}" alt="" loading="lazy">${p.image_credit ? `<figcaption>${esc(p.image_credit)}</figcaption>` : ""}</figure>` : ""}
@@ -670,7 +670,7 @@ function compose() {
   if (!READY) return toast("One moment, loading your account");
   if (!S.user) { toast("Create a free account first"); setTimeout(() => location.href = "account.html", 900); return; }
   if (!community) return toast("Community posting is opening soon");
-  if (!S.profile?.is_creator) { toast("Publishing is for creators. Upgrade on your profile."); setTimeout(() => location.href = "account.html", 1100); return; }
+  if (!S.profile?.is_creator) { toast("Publishing is for OverPRO members. Upgrade on your profile."); setTimeout(() => location.href = "account.html", 1100); return; }
   const d = document.createElement("div"); d.className = "compose";
   d.innerHTML = `<form class="box" id="cp"><h3>New post</h3><p class="sub">Publishing as @${esc(S.profile.username || "creator")}. Every post is checked before it goes live.</p>
     <label class="f">Type<select id="k">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>

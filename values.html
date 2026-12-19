@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <title>Overplay Value tracker · Overplay</title>
-<meta name="description" content="Overplay Value tracker for creators: estimated transfer values, risers and fallers, filters and followed players.">
+<meta name="description" content="Overplay Value tracker for OverPRO members: estimated transfer values, risers and fallers, filters and followed players.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Overplay Value tracker · Overplay">
-<meta property="og:description" content="Overplay Value tracker for creators: estimated transfer values, risers and fallers, filters and followed players.">
+<meta property="og:description" content="Overplay Value tracker for OverPRO members: estimated transfer values, risers and fallers, filters and followed players.">
 <meta property="og:url" content="https://overplay.info/values.html">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797711087">
-<link rel="stylesheet" href="games.css?v=1797711087">
+<link rel="stylesheet" href="site.css?v=1797711661">
+<link rel="stylesheet" href="games.css?v=1797711661">
 <style>
 
 /* page parts */
@@ -107,7 +107,7 @@
 <main>
   <div class="wrap">
     <div class="pro-head">
-      <div><span class="pro-chip">Creator</span><h1 class="gtitle">Overplay <em>Value</em> tracker</h1><p class="gsub">Every player with a solid Overplay estimate: what a club would pay today, from a model trained on real transfer fees. Risers and fallers after every update. Not an official market value.</p></div>
+      <div><span class="pro-chip">OverPRO</span><h1 class="gtitle">Overplay <em>Value</em> tracker</h1><p class="gsub">Every player with a solid Overplay estimate: what a club would pay today, from a model trained on real transfer fees. Risers and fallers after every update. Not an official market value.</p></div>
       <div class="cmp-actions" id="acts" hidden><button class="pro-btn sm" type="button" id="post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5L5 21"/></svg>Make a post</button></div>
     </div>
     <div id="out"><div class="pro-skel" aria-hidden="true"></div></div>
@@ -121,11 +121,11 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797711087"></script>
-<script src="acct.js?v=1797711087"></script>
-<script src="live.js?v=1797711087"></script>
-<script src="follow.js?v=1797711087"></script>
-<script src="pro.js?v=1797711087"></script>
+<script src="games.js?v=1797711661"></script>
+<script src="acct.js?v=1797711661"></script>
+<script src="live.js?v=1797711661"></script>
+<script src="follow.js?v=1797711661"></script>
+<script src="pro.js?v=1797711661"></script>
 <script>
 
 const $ = id => document.getElementById(id), esc = OP.esc, money = OP_PRO.money, STAR = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg>`;
@@ -157,7 +157,7 @@ function movers() {
 }
 function following() {
   const L = D.players.filter(p => FOL.has(p.id));
-  return `<section class="pro-card" style="margin-bottom:16px" id="folc"><div class="ch"><div><h2>Following</h2><p>${L.length ? `${L.length} player${L.length === 1 ? "" : "s"} · also on your creator hub` : "Tap the star next to a player to follow his value."}</p></div></div>${L.length ? `<ol class="mvl">${L.map(p => `<li>${plk(p)}<span class="num">${money(p.v)}</span><span class="num">${chg(p)}</span></li>`).join("")}</ol>` : ""}</section>`;
+  return `<section class="pro-card" style="margin-bottom:16px" id="folc"><div class="ch"><div><h2>Following</h2><p>${L.length ? `${L.length} player${L.length === 1 ? "" : "s"} · also on your OverPRO hub` : "Tap the star next to a player to follow his value."}</p></div></div>${L.length ? `<ol class="mvl">${L.map(p => `<li>${plk(p)}<span class="num">${money(p.v)}</span><span class="num">${chg(p)}</span></li>`).join("")}</ol>` : ""}</section>`;
 }
 function clubs() {
   const m = new Map(); D.players.filter(p => !F.lg || p.lg === F.lg).forEach(p => { if (p.ti && p.t) m.set(String(p.ti), p.t); });
@@ -201,7 +201,7 @@ $("post").addEventListener("click", () => {
 (async () => {
   const st = await OP_PRO.status();
   if (!st.creator) {
-    $("out").innerHTML = `<div class="prev">${OP_PRO.lock({ title: "The Value tracker is for creators", text: "See the Overplay estimate for every player with real minutes, its range, risers and fallers after every update, filters by league, club, position and age, and follow the players you post about.", signedIn: st.signedIn })}
+    $("out").innerHTML = `<div class="prev">${OP_PRO.lock({ title: "The Value tracker is for OverPRO members", text: "See the Overplay estimate for every player with real minutes, its range, risers and fallers after every update, filters by league, club, position and age, and follow the players you post about.", signedIn: st.signedIn })}
       <div class="pv"><div><b>Around 2,800 players</b>Valued by a model trained on real transfer fees, with a range for each.</div><div><b>Risers and fallers</b>Who moved since the last update, and by how much.</div><div><b>Follow and post</b>Track your players on your hub and turn any list into a post.</div></div></div>`;
     return;
   }

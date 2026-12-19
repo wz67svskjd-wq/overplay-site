@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797711087">
+<link rel="stylesheet" href="site.css?v=1797711661">
 <style>
 .hero{position:relative;overflow:hidden;display:flex;align-items:flex-start;height:calc(100svh - 68px);min-height:560px;max-height:1000px;padding-top:clamp(24px,6vh,72px);padding-bottom:0;background:var(--night);color:var(--w)}
 .earth{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;pointer-events:none}
@@ -153,7 +153,7 @@
       <a class="pillar alt" href="rating.html"><span class="k">02</span><h3>Overplay Rating</h3><p>Every player, every match, rated 0 to 10.</p><span class="go">Player ratings →</span></a>
       <a class="pillar" href="games.html"><span class="k">03</span><h3>Games</h3><p>Career mode, Higher or Lower, the Grid, Budget XI and more.</p><span class="go">Play now →</span></a>
       <a class="pillar" href="blog.html"><span class="k">04</span><h3>Blog</h3><p>Daily data stories and posts from our creators.</p><span class="go">Read the blog →</span></a>
-      <a class="pillar" href="studio.html"><span class="k">05</span><h3>Creator studio</h3><p>Turn our stats into graphics for your own channels.</p><span class="go">For creators →</span></a>
+      <a class="pillar" href="studio.html"><span class="k">05</span><h3>OverPRO Studio</h3><p>Turn our stats into graphics for your own channels.</p><span class="go">With OverPRO →</span></a>
       <a class="pillar" href="engine.html"><span class="k">06</span><h3>Refereeing</h3><p>Big calls, checked against the Laws of the Game.</p><span class="go">Overplay Engine →</span></a>
     </div>
   </div>
@@ -303,8 +303,8 @@ if (ch.length && $("reach")) $("reach").innerHTML = "Or send us a DM on " + ch.j
   fetch("data/games.json").then(r => r.json()).then(d => { const e = document.getElementById("lv1"); if (e) e.textContent = d.players.length.toLocaleString("en"); }).catch(() => {});
 })();
 </script>
-<script src="acct.js?v=1797711087"></script>
-<script src="live.js?v=1797711087"></script>
-<script src="follow.js?v=1797711087"></script>
+<script src="acct.js?v=1797711661"></script>
+<script src="live.js?v=1797711661"></script>
+<script src="follow.js?v=1797711661"></script>
 </body>
 </html>

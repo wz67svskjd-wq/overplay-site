@@ -104,7 +104,7 @@ window.OP_PRO = (() => {
   const match = id => /^\d{1,12}$/.test(String(id)) ? file(`mx/${id}.json`) : Promise.resolve(null);
   async function download(path, name) {
     const b = await file(path, "blob");
-    if (!b) { toast("This download is for creators"); return false; }
+    if (!b) { toast("This download is for OverPRO members"); return false; }
     const blob = new Blob([b], { type: path.endsWith(".csv") ? "text/csv" : "application/json" });
     save(blob, name || path.split("/").pop());
     return true;
@@ -119,7 +119,7 @@ window.OP_PRO = (() => {
   const LOCK_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
   function lock(o) {
     o = o || {};
-    return `<div class="pro-lock${o.compact ? " sm" : ""}"><span class="pro-lock-ic">${LOCK_IC}</span><div class="pro-lock-tx"><div class="pro-eyb">Creator</div><h3>${esc(o.title || "For creators")}</h3><p>${esc(o.text || "Creators get the full analysis, Overplay Value, scouting tools and post graphics.")}</p></div><div class="pro-lock-bt"><a class="pro-btn" href="account.html#upgrade">Become a creator</a>${o.signedIn === false ? `<a class="pro-btn ghost" href="account.html">Sign in</a>` : ""}</div></div>`;
+    return `<div class="pro-lock${o.compact ? " sm" : ""}"><span class="pro-lock-ic">${LOCK_IC}</span><div class="pro-lock-tx"><div class="pro-eyb">OverPRO</div><h3>${esc(o.title || "For OverPRO members")}</h3><p>${esc(o.text || "OverPRO members get the full analysis, Overplay Value, scouting tools and post graphics.")}</p></div><div class="pro-lock-bt"><a class="pro-btn" href="account.html#upgrade">Get OverPRO</a>${o.signedIn === false ? `<a class="pro-btn ghost" href="account.html">Sign in</a>` : ""}</div></div>`;
   }
 
   // ---------------- post graphics ----------------
@@ -128,7 +128,7 @@ window.OP_PRO = (() => {
   //  list: rows:[[rank, name, sub, value, crest]], ring index (default 0)
   //  big:  value, label, rows:[[label, value]]
   //  bars: items:[[label, pct 0-1]], ring index
-  const C = { bg: "#1D0F38", panel: "#2F1857", lav: "#C3B2FF", w: "#F4F2EE", mut: "#B9AED6", dim: "#4A3590" };
+  const C = { bg: "#1D0F38", panel: "#3a2370", lav: "#C3B2FF", w: "#F4F2EE", mut: "#B9AED6", dim: "#4A3590" };
   const imgCache = {};
   function img(src) {
     if (!src) return Promise.resolve(null);
@@ -189,7 +189,7 @@ window.OP_PRO = (() => {
     await fonts();
     const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1350;
     const x = cv.getContext("2d"), M = 72, IW = 1080 - 2 * M;
-    x.fillStyle = C.bg; x.fillRect(0, 0, 1080, 1350);
+    const bgG = x.createLinearGradient(0, 0, 270, 1350); bgG.addColorStop(0, "#2F1857"); bgG.addColorStop(1, "#1D0F38"); x.fillStyle = bgG; x.fillRect(0, 0, 1080, 1350); // Overplay purple, no logo
     if (brand.logo) { const lg = await img(brand.logo); if (lg) { const h = 64, w = Math.min(360, h * lg.width / lg.height); x.drawImage(lg, M, M - 12, w, w * lg.height / lg.width); } }
     // tag
     x.font = "800 26px Inter"; x.fillStyle = C.lav; x.textBaseline = "alphabetic";
@@ -324,8 +324,12 @@ window.OP_PRO = (() => {
       if (a.dataset.a === "dl") save(blob, name);
       if (a.dataset.a === "share") { try { await navigator.share({ files: [new File([blob], name, { type: "image/png" })] }); } catch (err) {} }
       if (a.dataset.a === "studio") {
-        try { sessionStorage.setItem("op.studio.import", cv.toDataURL("image/jpeg", .92)); sessionStorage.setItem("op.studio.import.name", name.replace(/\.png$/, ".jpg")); location.href = "studio.html"; }
-        catch (err) { toast("Too big to move to the studio: download it and upload it there"); }
+        // the studio rebuilds the post from its spec as editable layers (text, data blocks); the picture is only a fallback
+        try { sessionStorage.setItem("op.studio.spec", JSON.stringify(spec)); location.href = "studio.html"; }
+        catch (err) {
+          try { sessionStorage.setItem("op.studio.import", cv.toDataURL("image/jpeg", .92)); sessionStorage.setItem("op.studio.import.name", name.replace(/\.png$/, ".jpg")); location.href = "studio.html"; }
+          catch (err2) { toast("Too big to move to the studio: download it and upload it there"); }
+        }
       }
     });
     const redraw = async () => {
@@ -401,6 +405,6 @@ window.OP_PRO = (() => {
     }
   };
   // locked panel for the public match-analysis teaser
-  const matchLock = o => lock({ title: "Full match analysis", text: "Creators get the full analysis now: every turning point, the game changer, how the match was won and what our estimate said before kick-off.", signedIn: o && o.signedIn, compact: o && o.compact });
+  const matchLock = o => lock({ title: "Full match analysis", text: "OverPRO members get the full analysis now: every turning point, the game changer, how the match was won and what our estimate said before kick-off.", signedIn: o && o.signedIn, compact: o && o.compact });
   return { status, file, match, matchLock, download, lock, post, draw, money, esc, follows, searches, dev: () => DEV };
 })();
