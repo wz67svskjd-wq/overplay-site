@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797657359">
-<link rel="stylesheet" href="games.css?v=1797657359">
+<link rel="stylesheet" href="site.css?v=1797658265">
+<link rel="stylesheet" href="games.css?v=1797658265">
 <style>
 .cx{display:grid;grid-template-columns:minmax(0,760px) 230px;gap:18px;align-items:start}
 .cg{display:grid;gap:8px;--h:clamp(52px,calc((var(--fit,600px) - 80px) / 4 - 8px),96px)}
@@ -51,7 +51,7 @@
 @media(max-width:900px){
   .cx{grid-template-columns:1fr;gap:8px}
   .side{order:-1;padding:8px 12px;grid-template-columns:1fr auto;align-items:center}
-  .side .legend,.side .lbl{display:none}.side .stat b{font-size:22px}
+  .side .legend,.side .lbl{display:none}.side .stat b{font-size:22px}.side .stat div{display:flex;align-items:baseline;gap:8px}
   .cg{gap:6px;--h:clamp(48px,calc((var(--fit,560px) - 120px) / 4 - 6px),80px)}.tiles{gap:6px}.solved{gap:6px}
   .tiles button{font-size:12px;border-radius:10px;padding:4px}
   .acts .gbtn{min-height:42px;font-size:15px;padding:0 12px;flex:1}
@@ -102,8 +102,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797657359"></script>
-<script src="acct.js?v=1797657359"></script>
+<script src="games.js?v=1797658265"></script>
+<script src="acct.js?v=1797658265"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;

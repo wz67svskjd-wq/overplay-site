@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797657359">
-<link rel="stylesheet" href="games.css?v=1797657359">
+<link rel="stylesheet" href="site.css?v=1797658265">
+<link rel="stylesheet" href="games.css?v=1797658265">
 <style>
 .modes{display:flex;gap:8px}
 .modes button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #3a2766;background:transparent;color:#b9aed6;font:700 13px Inter,sans-serif;cursor:pointer}
@@ -112,8 +112,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797657359"></script>
-<script src="acct.js?v=1797657359"></script>
+<script src="games.js?v=1797658265"></script>
+<script src="acct.js?v=1797658265"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;
@@ -138,10 +138,10 @@ OP.diff("diff", "whoami", l => { lv = l; if (all.length) { makePool(); start(); 
 $("modes").onclick = e => { const b = e.target.closest("button"); if (!b || b.dataset.m === mode) return; mode = b.dataset.m; scrollTo({ top: 0, behavior: "smooth" }); $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); start(); };
 function start() {
   guesses = []; over = false; $("end").innerHTML = ""; $("in").disabled = false;
-  if (mode === "daily") { const r = seeded(today() * 7 + 3 + ["hard", "easy", "medium"].indexOf(lv) * 1000003); answer = pool[Math.floor(r() * pool.length)]; const s = store.get(dkey(), null); if (s && s.day === today()) { guesses = s.ids.map(id => all.find(p => p.id === id) || OP.histInfo(id)).filter(Boolean); if (guesses.length < s.ids.length && !histTried) { histTried = true; OP.history().then(() => { if (mode === "daily" && !over) start(); }); } } }
+  if (mode === "daily") { const r = seeded(today() * 7 + 3 + ["hard", "easy", "medium"].indexOf(lv) * 1000003); answer = pool[Math.floor(r() * pool.length)]; const s = store.get(dkey(), null); if (s && s.day === today() && (s.a == null || s.a === answer.id)) { guesses = s.ids.map(id => all.find(p => p.id === id) || OP.histInfo(id)).filter(Boolean); if (guesses.length < s.ids.length && !histTried) { histTried = true; OP.history().then(() => { if (mode === "daily" && !over) start(); }); } } }
   else answer = pool[Math.floor(Math.random() * pool.length)];
   render();
-  if (guesses.some(g => g.id === answer.id) || guesses.length >= MAX) finish();
+  if (guesses.some(g => g.id === answer.id) || guesses.length >= MAX) finish(true);
 }
 const dkey = () => lv === "hard" ? "who.daily" : "who.daily." + lv;
 const arrow = (a, b) => a == null || b == null || a === b ? "" : b > a ? " ↑" : " ↓";
@@ -160,7 +160,7 @@ function row(p) {
   const m = marks(p), A = answer;
   return `<div class="row"><div><b>${esc(p.full)}</b><small>${esc(p.team)}</small></div>
     <div class="${m.nat}">${flag(p.flag)}<small>${esc(p.nat)}</small></div>
-    <div class="${m.lg}"><small style="font-size:12px;font-weight:800">${esc(p.league)}</small></div>
+    <div class="${m.lg}"><small style="font-size:12px;font-weight:800">${esc(p.league).replace("Bundesliga", "Bundes&shy;liga")}</small></div>
     <div class="${m.club}">${crest(p.teamId)}</div>
     <div class="${m.pos}">${OP.SHORT[p.pos]}</div>
     <div class="${m.age}">${p.age ?? "–"}${arrow(p.age, A.age)}</div>
@@ -177,22 +177,22 @@ function guess(p) {
   if (over) return;
   if (guesses.some(g => g.id === p.id)) return toast("Already guessed");
   guesses.push(p);
-  if (mode === "daily") store.set(dkey(), { day: today(), ids: guesses.map(g => g.id) });
+  if (mode === "daily") store.set(dkey(), { day: today(), a: answer.id, ids: guesses.map(g => g.id) });
   render();
   if (p.id === answer.id || guesses.length >= MAX) setTimeout(finish, 700);
   else $("board").lastElementChild.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
-function finish() {
+function finish(restored) {
   over = true; $("in").disabled = true; $("board").querySelectorAll(".ph").forEach(x => x.remove());
   const won = guesses.some(g => g.id === answer.id);
-  window.ACCT && ACCT.report("whoami", { best: won ? 7 - guesses.length : 0, winBot: won });
+  if (!restored) window.ACCT && ACCT.report("whoami", { best: won ? 7 - guesses.length : 0, winBot: won });
   const sq = c => c === "gr" ? "■" : c === "y" ? "▣" : "□";
   const grid = guesses.map(p => { const m = marks(p); return [m.nat, m.lg, m.club, m.pos, m.age, m.no, m.r].map(sq).join(""); }).join("\n");
   const txt = `Overplay · Who Am I? ${mode === "daily" ? OP.dayLabel() : "Unlimited"} (${OP.LEVELS[lv][0]})\n${won ? guesses.length : "X"}/${MAX}\n${grid}\noverplay.info/whoami.html`;
   $("end").innerHTML = `<div class="gend pop"><span class="k">${won ? `Got it in ${guesses.length}` : "Out of guesses"} · ${OP.LEVELS[lv][0]}</span>
     <h2>${esc(answer.full)}</h2><div class="m"><span>${crest(answer.teamId)}${esc(answer.team)}</span><span>${flag(answer.flag)}${esc(answer.nat)}</span><span>#${answer.no} · ${answer.r.toFixed(1)}</span></div>
     <div class="gacts">${mode === "free" ? `<button class="gbtn" id="nx">Next player</button><button class="gbtn ghost" id="cp">Share</button>` : `<button class="gbtn" id="cp">Share result</button><button class="gbtn ghost" id="fr">Play unlimited</button>`}</div></div>`;
-  OP.reveal($("end").firstElementChild);
+  if (!restored) OP.reveal($("end").firstElementChild);
   if ($("nx")) $("nx").onclick = start;
   if ($("cp")) $("cp").onclick = () => OP.share(txt);
   if ($("fr")) $("fr").onclick = () => $("modes").querySelector('[data-m="free"]').click();

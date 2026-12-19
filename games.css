@@ -179,3 +179,5 @@ html.gsheet-open,html.gsheet-open body{overflow:hidden}
   .gp .diff button,.gp .gmodes button,.gp .opp button{padding:0 9px}
 }
 .gend .diff{justify-content:center;margin:4px 0 0}.gend .diff .pills{background:#2f185718;border-color:#2f185744}.gend .diff button{color:#3b2178}.gend .diff button[aria-checked=true]{background:var(--pd);color:var(--w)}.gend .diff .hint{display:none}
+.gback{gap:6px}
+@media(min-width:761px){.gp .ghead>div:first-child{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}.gp .ghead>div:first-child .howbtn{margin-top:4px}}
