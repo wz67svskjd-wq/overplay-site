@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>About Overplay</title>
+<meta name="claude:search" content="Home page of Overplay, an independent English-language football account. It shows what Overplay does (match coverage and league tables, the Overplay Rating for players, the Overplay Engine tool and refereeing explainers), the five co-founders, and a contact form for partnerships. Deep purple and lavender with a large white wordmark over a night view of Earth.">
+<meta name="description" content="Overplay is an independent football account in English: results and league tables, the Overplay Rating for every player, and refereeing explained.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overplay">
+<meta property="og:title" content="Overplay">
+<meta property="og:description" content="Overplay is an independent football account in English: results and league tables, the Overplay Rating for every player, and refereeing explained.">
+<meta property="og:url" content="https://overplay.info/about.html">
+<meta property="og:image" content="https://overplay.info/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Overplay">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1797707253">
+<style>
+.hero{position:relative;overflow:hidden;display:flex;align-items:flex-start;height:calc(100svh - 68px);min-height:560px;max-height:1000px;padding-top:clamp(24px,6vh,72px);padding-bottom:0;background:var(--night);color:var(--w)}
+.earth{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#07051ab3 0%,#07051a59 38%,transparent 62%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.net{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.live{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:#cfc4ec;font-weight:600;font-size:15px}
+.live b{color:var(--w);font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;margin-right:4px}
+.live span{display:inline-flex;align-items:baseline;background:#07051a80;backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;border:1px solid #c3b2ff22}
+.lock{width:min(100%,1000px,108vh)}
+.big{width:100%;height:auto}
+.fb{font-weight:900;text-transform:uppercase;color:var(--lav);font-size:clamp(20px,4.4vw,58px);letter-spacing:.5em;line-height:1;text-align:right;margin:.35em -.5em 0 0;text-shadow:0 2px 20px #07051acc}
+.chips{display:flex;gap:14px;flex-wrap:wrap;margin-top:clamp(20px,4vh,44px)}
+
+/* what we do */
+.do .head{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:end}
+.do .head p{max-width:46ch}
+.pillars{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:960px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pillars{grid-template-columns:1fr}}
+.pillar{display:flex;flex-direction:column;gap:10px;background:var(--pd);color:var(--w);border-radius:18px;padding:26px 24px;text-decoration:none;min-height:240px;position:relative;overflow:hidden;transition:transform .15s}
+.pillar:hover{transform:translateY(-3px)}
+.pillar .n{font-family:Anton,Impact,sans-serif;font-size:56px;line-height:1;color:var(--lav)}
+.pillar h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:30px;line-height:1;text-transform:uppercase;margin:0}
+.pillar p{color:#d9d0f2;font-size:15px}
+.pillar .go{margin-top:auto;font-weight:800;color:var(--lav)}
+.pillar.alt{background:var(--lav);color:var(--pd)}.pillar.alt p{color:#3a2766}.pillar.alt .n,.pillar.alt .go{color:var(--pd)}
+
+/* team */
+.team-band .head{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:end}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:28px}
+@media(max-width:900px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.team figure{margin:0}
+.ph{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--p)}
+.ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+.ph::after{content:"";position:absolute;inset:0;background:#4a2a8c;mix-blend-mode:multiply;opacity:.55}
+.team figcaption{margin-top:10px;font-weight:800;font-size:18px}
+.team figcaption span{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+
+/* collaborate */
+.col{background:var(--lav);color:var(--pd)}
+.chead{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:end}
+.chead p{max-width:44ch;font-size:17px;font-weight:500}
+.fmt{margin-top:clamp(28px,4vw,48px);border-top:3px solid var(--pd)}
+.fmt div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px 32px;align-items:center;padding:clamp(16px,2vw,24px) 0;border-bottom:1px solid #1d0f3840}
+.fmt h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(28px,4vw,48px);line-height:1;text-transform:uppercase;margin:0}
+.fmt p{font-size:17px}
+@media(max-width:640px){.fmt div{grid-template-columns:1fr}}
+.mail{margin-top:clamp(32px,5vw,64px);background:var(--pd);color:var(--w);border-radius:18px;padding:clamp(22px,3.5vw,48px);display:grid;gap:28px}
+.mtop{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline}
+.mail h3{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,5vw,60px);text-transform:uppercase;line-height:1;margin:0}
+.addr{font-weight:800;font-size:clamp(18px,2.2vw,26px);overflow-wrap:anywhere;color:var(--lav)}
+.topics{border:0;margin:0;padding:0}
+.topics legend{font-weight:700;margin-bottom:12px;padding:0}
+#topics{display:flex;flex-wrap:wrap;gap:10px}
+#topics label{position:relative}
+#topics input{position:absolute;opacity:0;width:1px;height:1px}
+#topics span{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;box-shadow:inset 0 0 0 2px #5b4593;font-weight:700;cursor:pointer}
+#topics input:checked+span{background:var(--lav);color:var(--pd);box-shadow:none}
+#topics input:focus-visible+span{outline:3px solid var(--lav);outline-offset:2px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px}
+.fields .wide{grid-column:1/-1}
+@media(max-width:760px){.fields{grid-template-columns:1fr}}
+.fields label{display:grid;gap:4px;font-weight:700;font-size:14px;color:#cfc4ec}
+.fields i{font-style:normal;font-weight:500;opacity:.7}
+.fields input,.fields textarea{font:17px/1.4 Inter,sans-serif;color:var(--w);background:transparent;border:0;border-bottom:2px solid #5b4593;border-radius:0;padding:10px 0;min-height:46px;width:100%}
+.fields textarea{resize:vertical;min-height:120px}
+.fields input:focus,.fields textarea:focus{outline:0;border-bottom-color:var(--lav)}
+.send{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+#fmsg{color:#ffb4b4;font-weight:600}
+.done{display:grid;gap:14px}
+.done pre{margin:0;white-space:pre-wrap;font:15px/1.5 Inter,sans-serif;background:var(--p);border-radius:12px;padding:18px;color:#e8e2f7}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.reach{margin-top:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:end}
+.say{font-weight:900;font-size:clamp(22px,3vw,34px);letter-spacing:-.02em;line-height:1.1}
+.small{font-size:14px;max-width:44ch;opacity:.8}
+.pillar .k{display:block;font:800 13px Inter,sans-serif;letter-spacing:.14em;color:var(--lav);opacity:.9;margin-bottom:28px}
+.pillar.alt .k{color:#2f1857}
+.pillar h3{margin-top:0}
+.pillar p{min-height:3em}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <div class="links" id="navlinks">
+      <a href="competition.html">Competitions</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html">Games</a>
+      <a href="blog.html">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="about.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <img class="earth" src="earth.webp" alt="" width="1774" height="887">
+  <canvas class="net" id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1 class="sr">Overplay Football</h1>
+    <div class="lock">
+      <img class="big" src="overplay-wordmark.png" alt="Overplay" width="1200" height="186">
+      <p class="fb">Football</p>
+    </div>
+    <div class="chips">
+      <a class="hb hb1" href="games.html">Play the games <span aria-hidden="true">→</span></a>
+      <a class="hb hb2" href="account.html">Join the community <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="live" id="live"><span><b id="lv1">2,157</b> players rated</span><span><b>8</b> leagues every day</span><span><b id="lv3">11</b> games</span><span><b id="lv2">20</b> data stories</span>
+    </div>
+  </div>
+</header>
+
+<section class="do band" id="what">
+  <div class="wrap">
+    <div class="head">
+      <h2>What we do</h2>
+      <p class="lead muted">Football data, games and a community. Eight leagues, every day. No club colours.</p>
+    </div>
+    <div class="pillars">
+      <a class="pillar" href="competition.html#table"><span class="k">01</span><h3>Results &amp; tables</h3><p>Every result and table from 13 competitions, updated each morning.</p><span class="go">League tables →</span></a>
+      <a class="pillar alt" href="rating.html"><span class="k">02</span><h3>Overplay Rating</h3><p>Every player, every match, rated 0 to 10.</p><span class="go">Player ratings →</span></a>
+      <a class="pillar" href="games.html"><span class="k">03</span><h3>Games</h3><p>Career mode, Higher or Lower, the Grid, Budget XI and more.</p><span class="go">Play now →</span></a>
+      <a class="pillar" href="blog.html"><span class="k">04</span><h3>Blog</h3><p>Daily data stories and posts from our creators.</p><span class="go">Read the blog →</span></a>
+      <a class="pillar" href="studio.html"><span class="k">05</span><h3>Creator studio</h3><p>Turn our stats into graphics for your own channels.</p><span class="go">For creators →</span></a>
+      <a class="pillar" href="engine.html"><span class="k">06</span><h3>Refereeing</h3><p>Big calls, checked against the Laws of the Game.</p><span class="go">Overplay Engine →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="team-band band" id="team-section">
+  <div class="wrap">
+    <div class="head"><h2>The team</h2><p class="muted">Five of us, based in the Netherlands.</p></div>
+    <div class="team" id="team"></div>
+  </div>
+</section>
+
+<section class="col band" id="collaborate">
+  <div class="wrap">
+    <div class="chead">
+      <h2>Work with us</h2>
+      <p>For partnerships, press or a correction, write to us below.</p>
+    </div>
+    <form class="mail" id="mf" novalidate>
+      <div class="mtop">
+        <h3>Email us</h3>
+        <p class="addr" id="addr">overplayteam@overplay.info</p>
+      </div>
+      <fieldset class="topics">
+        <legend>What's it about?</legend>
+        <div id="topics"></div>
+      </fieldset>
+      <div class="fields">
+        <label for="fn">Your name<input id="fn" autocomplete="name"></label>
+        <label for="fe">Your email<input id="fe" type="email" autocomplete="email"></label>
+        <label for="fo"><span>Company or channel <i>(optional)</i></span><input id="fo" autocomplete="organization"></label>
+        <label for="fm" class="wide">Your message<textarea id="fm" rows="5"></textarea></label>
+      </div>
+      <div class="send">
+        <button class="btn d" type="submit">Write the email</button>
+        <p id="fmsg" aria-live="polite"></p>
+      </div>
+      <div class="done" id="done" hidden>
+        <pre id="body"></pre>
+        <div class="acts">
+          <a class="btn d" id="open" href="#">Open in my email app</a>
+          <button class="btn o" type="button" id="cpy">Copy the message</button>
+        </div>
+      </div>
+    </form>
+    <div class="reach">
+      <p class="small">Paid posts are always marked as paid. Partners can't change our stats, ratings or refereeing posts.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="flinks"><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="legal">Overplay is independent and not affiliated with, endorsed by or sponsored by any club, league, federation, FIFA, UEFA, IFAB or data provider. Club names, crests and competition names belong to their owners and are used for identification and news reporting only.</p>
+  </div>
+</footer>
+
+<script>
+{
+const CONTACT = { instagram: "@overplayfootball", instagramUrl: "https://www.instagram.com/overplayfootball/", tiktok: "", email: "overplayteam@overplay.info" };
+const $ = id => document.getElementById(id);
+const team = [["Janpol","janpol"],["Anay","anay"],["Maxim","maxim"],["Arthur","arthur"],["Jaden","jaden"]];
+$("team").innerHTML = team.map(m => `<figure><div class="ph"><img src="team/${m[1]}.jpg" alt="${m[0]}" loading="lazy"></div><figcaption>${m[0]}<span>Co-founder</span></figcaption></figure>`).join("");
+const topics = [["Partnership","Partnership"],["Club or league","Club or league"],["Press","Press"],["Correction or image rights","Correction or image rights"],["Something else","Other"]];
+$("topics").innerHTML = topics.map((t, i) => `<label><input type="radio" name="topic" id="t${i}" value="${t[1]}"${i ? "" : " checked"}><span>${t[0]}</span></label>`).join("");
+const em = CONTACT.email;
+let mail = "";
+$("mf").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = k => $(k).value.trim(), topic = document.querySelector('input[name="topic"]:checked').value;
+  const miss = [!v("fn") && "your name", !/^\S+@\S+\.\S+$/.test(v("fe")) && "your email", !v("fm") && "a message"].filter(Boolean);
+  if (miss.length) { $("fmsg").textContent = "Add " + miss.join(", ") + "."; return }
+  $("fmsg").textContent = "";
+  const subject = `${topic}: ${v("fo") || v("fn")}`;
+  mail = `${v("fm")}\n\n${v("fn")}${v("fo") ? ", " + v("fo") : ""}\n${v("fe")}`;
+  $("body").textContent = `To: ${em}\nSubject: ${subject}\n\n` + mail;
+  $("done").hidden = false;
+  $("open").href = `mailto:${em}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mail)}`;
+});
+$("cpy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("body").textContent); $("cpy").textContent = "Copied" } catch { $("cpy").textContent = "Select the text to copy it" } });
+const ch = [CONTACT.instagram && `Instagram <a href="${CONTACT.instagramUrl}" target="_blank" rel="noopener" style="color:inherit"><b>${CONTACT.instagram}</b></a>`, CONTACT.tiktok && `TikTok <b>${CONTACT.tiktok}</b>`].filter(Boolean);
+if (ch.length && $("reach")) $("reach").innerHTML = "Or send us a DM on " + ch.join(", or ");
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>
+(() => {
+  const cv = document.getElementById("net"); if (!cv) return;
+  const c = cv.getContext("2d"), hero = cv.parentElement, img = hero.querySelector(".earth");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Points come from the photo itself: we sample earth.webp and keep only bright city-light pixels on land.
+  let W, H, nodes = [], links = [], mouse = null, SPOTS = [];
+  function findLights() {
+    const iw = 1774, ih = 887, sw = 444, sh = 222, k = document.createElement("canvas"); k.width = sw; k.height = sh;
+    const g = k.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0, sw, sh);
+    const d = g.getImageData(0, 0, sw, sh).data, cell = 14, best = new Map();
+    for (let y = Math.floor(sh * .42); y < sh - 2; y++) for (let x = 2; x < sw - 2; x++) {
+      const i = (y * sw + x) * 4, r = d[i], gg = d[i + 1], bb = d[i + 2], lum = .3 * r + .59 * gg + .11 * bb;
+      // city lights: bright and warm (yellow/white) or bright lilac dots; skip blue-white cloud and atmosphere glow
+      const warm = r > 150 && gg > 110 && r >= bb + 25, lilac = r > 170 && bb > 170 && gg < r - 25 && lum > 150;
+      if (!(warm || lilac) || lum < 140) continue;
+      const key = Math.floor(x / cell) + "," + Math.floor(y / cell), cur = best.get(key);
+      if (!cur || lum > cur.l) best.set(key, { x: x / sw, y: y / sh, l: lum });
+    }
+    SPOTS = [...best.values()].sort((a, b) => b.l - a.l).slice(0, 34).map(p => [p.x, p.y]);
+  }
+  function map() {
+    const r = hero.getBoundingClientRect(); W = cv.width = r.width * devicePixelRatio; H = cv.height = r.height * devicePixelRatio;
+    const iw = 1774, ih = 887, s = Math.max(W / iw, H / ih), dw = iw * s, dh = ih * s, ox = (W - dw) * .6, oy = (H - dh) * .55;
+    nodes = SPOTS.map(([x, y], i) => ({ x: ox + x * dw, y: oy + y * dh, p: Math.random() * 6.3, i })).filter(n => n.x > 0 && n.x < W && n.y > 0 && n.y < H);
+  }
+  function link(a, b) { if (a === b) return; links.push({ a, b, t: 0, life: 1, speed: .004 + Math.random() * .004, lift: .18 + Math.random() * .22 }); }
+  function spawn() { const a = nodes[Math.floor(Math.random() * nodes.length)], b = nodes[Math.floor(Math.random() * nodes.length)]; if (Math.hypot(a.x - b.x, a.y - b.y) > W * .08) link(a, b); }
+  function curve(a, b, k) { const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, d = Math.hypot(b.x - a.x, b.y - a.y); return [mx, my - d * k]; }
+  function pt(a, b, cx, cy, t) { const u = 1 - t; return [u * u * a.x + 2 * u * t * cx + t * t * b.x, u * u * a.y + 2 * u * t * cy + t * t * b.y]; }
+  function frame(now) {
+    c.clearRect(0, 0, W, H);
+    const dpr = devicePixelRatio;
+    for (const L of links) {
+      L.t = Math.min(1, L.t + L.speed); if (L.t >= 1) L.life -= .012;
+      const [cx, cy] = curve(L.a, L.b, L.lift);
+      c.beginPath(); c.moveTo(L.a.x, L.a.y);
+      const steps = 40, end = Math.floor(steps * L.t);
+      for (let s = 1; s <= end; s++) { const [x, y] = pt(L.a, L.b, cx, cy, s / steps); c.lineTo(x, y); }
+      c.shadowColor = "rgba(195,178,255,.9)"; c.shadowBlur = 10 * dpr; c.strokeStyle = `rgba(214,201,255,${.85 * L.life})`; c.lineWidth = 2 * dpr; c.stroke(); c.shadowBlur = 0;
+      if (L.t < 1) { const [hx, hy] = pt(L.a, L.b, cx, cy, L.t); const g = c.createRadialGradient(hx, hy, 0, hx, hy, 16 * dpr); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(195,178,255,0)"); c.fillStyle = g; c.beginPath(); c.arc(hx, hy, 16 * dpr, 0, 7); c.fill(); }
+    }
+    links = links.filter(L => L.life > 0);
+    for (const n of nodes) { const a = .45 + .35 * Math.sin(now / 700 + n.p); c.fillStyle = `rgba(232,224,255,${a})`; c.beginPath(); c.arc(n.x, n.y, 2.2 * dpr, 0, 7); c.fill(); c.strokeStyle = `rgba(195,178,255,${a * .5})`; c.beginPath(); c.arc(n.x, n.y, (5 + 3 * Math.sin(now / 700 + n.p)) * dpr, 0, 7); c.stroke(); }
+    if (mouse) { c.fillStyle = "rgba(255,255,255,.9)"; c.beginPath(); c.arc(mouse.x, mouse.y, 3 * dpr, 0, 7); c.fill(); }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  const start = () => { try { findLights(); } catch (e) { SPOTS = []; } map(); go(); };
+  addEventListener("resize", map);
+  hero.addEventListener("pointermove", e => {
+    const r = hero.getBoundingClientRect(); const m = { x: (e.clientX - r.left) * devicePixelRatio, y: (e.clientY - r.top) * devicePixelRatio };
+    if (!mouse || Math.hypot(m.x - mouse.x, m.y - mouse.y) > 60 * devicePixelRatio) { mouse = m; const near = nodes.slice().sort((a, b) => Math.hypot(a.x - m.x, a.y - m.y) - Math.hypot(b.x - m.x, b.y - m.y)).slice(0, 2); if (nodes.length) near.forEach(n => link({ x: m.x, y: m.y }, n)); }
+  });
+  hero.addEventListener("pointerleave", () => mouse = null);
+  function go() { if (!nodes.length) return; for (let i = 0; i < 6; i++) spawn(); if (!reduce) { setInterval(() => { if (links.length < 22) spawn(); }, 350); requestAnimationFrame(frame); } else frame(0); }
+  if (img.complete && img.naturalWidth) start(); else img.addEventListener("load", start, { once: true });
+  fetch("data/blog.json").then(r => r.json()).then(d => { const e = document.getElementById("lv2"); if (e) e.textContent = d.articles.length; }).catch(() => {});
+  fetch("games.html").then(r => r.text()).then(t => { const n = new DOMParser().parseFromString(t, "text/html").querySelectorAll("a.tile[href]").length, e = document.getElementById("lv3"); if (e && n) e.textContent = n; }).catch(() => {});
+  fetch("data/games.json").then(r => r.json()).then(d => { const e = document.getElementById("lv1"); if (e) e.textContent = d.players.length.toLocaleString("en"); }).catch(() => {});
+})();
+</script>
+<script src="acct.js?v=1797707253"></script>
+</body>
+</html>
