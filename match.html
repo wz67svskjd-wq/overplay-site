@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797713780">
-<link rel="stylesheet" href="games.css?v=1797713780">
+<link rel="stylesheet" href="site.css?v=1797716544">
+<link rel="stylesheet" href="games.css?v=1797716544">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.mp{padding:0 max(4vw,16px) 64px}
@@ -53,24 +53,146 @@ a.tm{color:#fff;text-decoration:none}
 .scr span{display:block}
 .scr em{font-style:normal;color:#b9aed6}
 @media(max-width:560px){.sb{gap:8px}.sb .tm img{width:46px;height:46px;border-radius:10px;padding:4px}.scr{gap:8px;font-size:12px}.scr .gap{width:64px}.mmeta{text-align:left}}
-.mtabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule);margin:18px 0 18px;position:sticky;top:78px;background:var(--paper);z-index:5}
+.stk{position:sticky;top:78px;z-index:5;background:var(--paper);margin:18px 0}
+.mtabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule)}
+.msb{display:none;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.stk.on .msb{display:grid}
+.msb .t{display:flex;align-items:center;gap:8px;min-width:0;justify-content:flex-end;font-weight:700;font-size:14px}
+.msb .t.a{justify-content:flex-start}
+.msb .t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msb img{width:22px;height:22px;object-fit:contain;flex:none}
+.msb .s{display:flex;align-items:center;gap:8px;font:800 18px/1 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.msb .s small{font:700 12px/1 Inter,sans-serif;color:var(--mute);display:inline-flex;align-items:center}
+.msb .s small.lv{color:light-dark(#c0392b,#ff8f9a)}
 .mtabs::-webkit-scrollbar{display:none}
 .mtabs button{flex:none;background:none;border:0;padding:12px 0 11px;font:600 15px Inter,sans-serif;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
 .mtabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
-.mtabs[hidden]+#body{padding-top:18px}
+
 .card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:16px}
-.card h2{font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.card h2{font:700 15px Inter,sans-serif;text-transform:none;color:var(--ink);margin:0 0 12px}
 .card .note{color:var(--mute);font-size:13px;margin-top:10px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
-.r{display:inline-block;min-width:38px;text-align:center;line-height:1.4;padding:2px 0;border-radius:6px;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}
-.r.t{background:var(--p);color:#fff}.r.g{background:#2fbf7124;color:light-dark(#1a7f4b,#5fd69a)}.r.m{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--ink)}.r.lo{background:#ff5c6c1f;color:light-dark(#b3303e,#ff8f9a)}
-:root[data-theme=dark] .r.t,:root:not([data-theme=light]) .r.t{background:light-dark(var(--p),#c3b2ff);color:light-dark(#fff,#1d0f38)}
-.r.big{font-size:22px;min-width:64px;padding:8px 0;border-radius:10px}
+/* rating badge: calm steps (under 6 orange, 6s yellow, 7s green, 8s violet, 9+ brand purple) */
+.r{display:inline-grid;place-items:center;flex:none;align-self:center;min-width:34px;height:22px;padding:0 5px;border-radius:5px;font:700 12.5px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.r.o{background:#f0a062;color:#2b1300}.r.y{background:#efc13f;color:#2b2100}.r.g{background:#1c9358;color:#fff}.r.e{background:#4b35c8;color:#fff}.r.x{background:#2f1857;color:#fff;box-shadow:inset 0 0 0 1.5px #c3b2ff}
+.r.n{background:color-mix(in srgb,var(--mute) 16%,transparent);color:var(--mute)}
+.r.big{height:32px;min-width:46px;font-size:17px;border-radius:6px}
+/* faces: Wikimedia Commons photo in a circle, initials when there is none */
+.fc{--s:32px;position:relative;flex:none;width:var(--s);height:var(--s);border-radius:50%;overflow:hidden;display:grid;place-items:center;background:light-dark(#e8e3f1,#33245e);color:light-dark(#4a3a72,#d8cdfa);font:700 calc(var(--s) * .34)/1 Inter,sans-serif;letter-spacing:.02em;user-select:none}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.fc.ph{background:light-dark(#e6e0f1,#33245e) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M7 64c1.6-11.5 11.3-18.6 25-18.6S55.4 52.5 57 64z' fill='%23a597c8'/><path d='M26.2 45.8 32 52.6l5.8-6.8z' fill='%23cbc1e2'/><rect x='27' y='35' width='10' height='11.5' rx='4' fill='%23b2a6d2'/><ellipse cx='32' cy='26.5' rx='10.6' ry='12.4' fill='%23bdb2da'/><path d='M21.3 25.6c-.6-9.4 4.2-13.6 10.7-13.6s11.4 4.2 10.7 13.6c-1.5-4.6-5.4-6.6-10.7-6.4-5.3-.2-9.2 1.8-10.7 6.4z' fill='%23998bc0'/></svg>") center/100% no-repeat}
+.pl .fc.ph{background-color:#e8e3f1}
 /* player of the match */
-.potm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--lav) 20%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lav) 80%,transparent);margin-bottom:16px}
-.potm small{display:block;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.potm b{display:block;font-size:16px}.potm p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.potm{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--card);margin-bottom:16px;border-left:3px solid var(--lav)}
+.potm .fc{--s:52px}
+.potm .tx{flex:1;min-width:0}
+.potm small{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mute)}
+.potm b{display:block;font-size:17px;line-height:1.25;margin-top:1px}
+.potm p{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.star{width:13px;height:13px;flex:none;color:#b79cff;vertical-align:-1px}
+/* event icons */
+.ei{display:inline-flex;align-items:center;gap:1px;font:700 11px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ei svg{width:14px;height:14px;flex:none;display:block}
+.ei.in{color:light-dark(#178048,#5fd69a)}.ei.out{color:light-dark(#c0392b,#ff8f9a)}
+.ei .cd{display:block;width:9px;height:12px;border-radius:1.5px;background:#f2c200;box-shadow:0 0 0 1px #0000001f}.ei .cd.rd{background:#d93025}
+.ei .cd.y2{background:linear-gradient(135deg,#f2c200 50%,#d93025 50%)}
+/* lineups */
+.lux{background:var(--card);border-radius:14px;overflow:hidden;margin-bottom:16px}
+.luh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:14px 18px}
+.luh .t{display:flex;align-items:center;gap:10px;min-width:0}
+.luh .t.a{flex-direction:row-reverse;text-align:right}
+.luh img{width:30px;height:30px;object-fit:contain;flex:none}
+.luh .nm{min-width:0}
+.luh .nm b{display:block;font-size:15px;line-height:1.25}
+.luh .nm small{display:flex;flex-wrap:wrap;gap:0 10px;font-size:12px;color:var(--mute);margin-top:1px}
+.luh .t.a .nm small{justify-content:flex-end}
+.luh .f{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:560px){.luh{padding:12px 14px;gap:10px}.luh img{width:24px;height:24px}.luh .t{align-items:flex-start}.luh .nm b{font-size:14px}}
+.pitch{position:relative;margin:0 10px;aspect-ratio:68/118;border-radius:10px;overflow:hidden;background:repeating-linear-gradient(180deg,#2a1452 0 8.333%,#2f185a 8.333% 16.666%)}
+.pitch svg.ln{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#ffffff2e;stroke-width:.35;pointer-events:none}
+.pitch svg.ln.h{display:none}
+.pl{position:absolute;left:calc(var(--c) * 1%);top:calc(var(--a) * 1%);transform:translate(-50%,-50%);width:68px;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff;border-radius:8px}
+.pl .fw{position:relative}
+.pl .fc{--s:36px;box-shadow:0 0 0 2px #ffffff40,0 2px 6px #0000004d;background-color:#e8e3f1;color:#3b2a63}
+.pl .r{position:absolute;top:-5px;left:calc(100% - 9px);height:17px;min-width:27px;padding:0 3px;font-size:10.5px;border-radius:4px;box-shadow:0 0 0 1.5px #2a1452}
+.pl .evs{position:absolute;bottom:-3px;right:calc(100% - 10px);display:flex;gap:1px}
+.pl .evs .ei{background:#fff;border-radius:7px;padding:1px;color:#1d0f38;box-shadow:0 0 0 1px #2a1452}
+.pl .evs .ei .cd{margin:1px 3px}
+.pl .so{position:absolute;bottom:-3px;left:calc(100% - 10px);background:#fff;color:#c0392b;border-radius:7px;padding:1px 4px 1px 1px;box-shadow:0 0 0 1px #2a1452}
+.pl .so svg{width:11px;height:11px}
+.pl .nm{margin-top:5px;max-width:100%;font:600 11px/1.2 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #0009}
+a.pl:hover .nm{text-decoration:underline;text-underline-offset:2px}
+@media(min-width:900px){
+.pitch{margin:0 18px;aspect-ratio:105/68;background:repeating-linear-gradient(90deg,#2a1452 0 8.333%,#2f185a 8.333% 16.666%)}
+.pitch svg.ln.v{display:none}.pitch svg.ln.h{display:block}
+.pl{left:calc(var(--a) * 1%);top:calc(var(--ch) * 1%);width:92px}
+.pl .fc{--s:46px}
+.pl .r{height:19px;min-width:31px;font-size:11.5px}
+.pl .nm{font-size:12.5px;margin-top:6px}
+}
+.bn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;padding:6px 18px 4px}
+@media(max-width:899px){.bn{grid-template-columns:1fr;padding:4px 16px}}
+.bn h3{font-size:14px;font-weight:700;margin:12px 0 2px;display:flex;align-items:center;gap:8px}
+.bn h3 img{width:18px;height:18px;object-fit:contain}
+.bn h4{font-size:12px;font-weight:600;color:var(--mute);margin:10px 0 0}
+.bn ul{list-style:none;margin:0;padding:0}
+.bn li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--rule);font-size:14px;min-height:48px}
+.bn li:first-child{border-top:0}
+.bn .who{flex:1;min-width:0;line-height:1.25}
+.bn .who b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn .who small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn .un{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 0 4px;font-size:13px;color:var(--mute)}
+.bn .un span{display:inline-flex;align-items:center;gap:6px}
+.bn .un .fc{--s:22px;font-size:8px}
+.bn .nosub{font-size:13px;color:var(--mute);padding:6px 0}
+.rl .ei,.tl .ei{--bf:var(--card)}
+.tl .ei.tg svg{width:17px;height:17px}.tl .ei small{font:700 9px Inter,sans-serif;margin-left:3px;color:var(--mute)}
+.pitch svg.ln *{vector-effect:non-scaling-stroke;stroke-width:1.5px}
+.lufoot{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;padding:10px 18px 14px;font-size:12px;color:var(--mute);border-top:1px solid var(--rule);margin-top:8px}
+.lufoot a{color:inherit}
+/* ratings */
+.rtg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.rtg{grid-template-columns:1fr}}
+.rtc{background:var(--card);border-radius:14px;padding:6px 0 4px;overflow:hidden}
+.rth{display:flex;align-items:center;gap:10px;padding:10px 16px 8px;font-size:15px}
+.rth img{width:24px;height:24px;object-fit:contain}
+.rth b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rth span{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{border-top:1px solid var(--rule)}
+.rl summary{list-style:none;display:flex;align-items:center;gap:10px;padding:8px 16px;min-height:52px;cursor:pointer}
+.rl summary::-webkit-details-marker{display:none}
+.rl summary:hover{background:color-mix(in srgb,var(--lav) 9%,transparent)}
+.rl .who{flex:1;min-width:0;line-height:1.25}
+.rl .who b{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:600;min-width:0}
+.rl .who b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl .who small{display:block;font-size:12px;color:var(--mute)}
+.rl .ch{display:flex;align-items:center;gap:6px;flex:none}
+.rl .cv{width:14px;height:14px;flex:none;color:var(--mute);transition:transform .15s}
+.rl details[open] .cv{transform:rotate(180deg)}
+.rl li.best summary{background:color-mix(in srgb,var(--lav) 12%,transparent)}
+.more{padding:2px 16px 14px 58px;font-size:13px}
+.more .why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;margin-bottom:10px}
+.more .why ul{list-style:none;margin:0;padding:0}
+.more .why li{border:0;padding:2px 0 2px 14px;position:relative;line-height:1.35}
+.more .why li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:2px;border-radius:1px;background:#1c9358}
+.more .why li::after{content:"";position:absolute;left:2.5px;top:calc(.6em - 2.5px);width:2px;height:7px;border-radius:1px;background:#1c9358}
+.more .why ul.mi li::before{background:#e0702b}.more .why ul.mi li::after{display:none}
+.more .why h5,.more dl h5{margin:0 0 2px;font-size:12px;font-weight:600;color:var(--mute)}
+.more dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;margin:0}
+.more dl div{background:color-mix(in srgb,var(--mute) 8%,transparent);border-radius:6px;padding:6px 8px}
+.more dt{font-size:11px;color:var(--mute)}.more dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.more .pg{display:inline-block;margin-top:10px;font-weight:600}
+@media(max-width:560px){.more{padding-left:16px}.more .why{grid-template-columns:1fr}.rl summary{padding:8px 12px;gap:8px}.rth{padding:10px 12px 8px}}
+.rtnote{color:var(--mute);font-size:12.5px;margin-top:12px;max-width:90ch}
+.rtnote a{color:var(--ink);font-weight:600}
+/* live: one quiet line above the tabs' content */
+.lvprov{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:0 0 14px;font-size:13px;color:var(--mute)}
+.lvprov b{display:inline-flex;align-items:center;gap:0;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.lvprov b.ft::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mute);margin-right:7px}
+.lvprov a{color:inherit;text-underline-offset:2px}
+@media(prefers-reduced-motion:reduce){.lvdot{animation:none}}
 /* timeline */
 .tl{list-style:none;margin:0;padding:0}
 .tl li{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--rule);font-size:14px}
@@ -80,7 +202,7 @@ a.tm{color:#fff;text-decoration:none}
 .tl .e.h{justify-content:flex-end;text-align:right}
 .tl .e span{min-width:0;line-height:1.3}
 .tl .e small{display:block;color:var(--mute);font-size:12px}
-.tl li.div{grid-template-columns:1fr;text-align:center;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:color-mix(in srgb,var(--mute) 8%,transparent);border-radius:8px;border-top:0;margin:6px 0;padding:7px}
+.tl li.div{grid-template-columns:1fr;text-align:center;font:600 12px Inter,sans-serif;color:var(--mute);background:color-mix(in srgb,var(--mute) 8%,transparent);border-radius:8px;border-top:0;margin:6px 0;padding:7px}
 .ic{flex:none;display:inline-grid;place-items:center;font:800 9px Inter,sans-serif;letter-spacing:.05em;border-radius:4px;min-width:30px;height:18px;padding:0 4px}
 .ic.g{background:var(--p);color:#fff}
 .ic.y{background:#f5c518;min-width:12px;width:12px;height:16px;border-radius:2px;padding:0}
@@ -103,36 +225,26 @@ a.tm{color:#fff;text-decoration:none}
 .sth span{display:flex;align-items:center;gap:8px;min-width:0}.sth span:last-child{justify-content:flex-end;text-align:right}
 .sth.one{grid-template-columns:1fr}.sth.one span{justify-content:flex-start!important;text-align:left!important}
 .sth img{width:22px;height:22px;object-fit:contain;flex:none}
-/* pitch */
-.lu{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:18px;align-items:start}
-@media(max-width:980px){.lu{grid-template-columns:1fr}}
-.pitch{position:relative;width:100%;aspect-ratio:68/104;background:#2f1857;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px #c3b2ff33}
-.pitch .ln{position:absolute;border:1.5px solid #c3b2ff40;pointer-events:none}
-.pitch .fm{position:absolute;left:12px;font:800 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#d8cdfa;display:flex;align-items:center;gap:8px}
-.pitch .fm img{width:20px;height:20px;object-fit:contain;background:#fff;border-radius:5px;padding:2px}
-.pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:84px;text-decoration:none;color:#fff}
-.pl .dot{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 13px Inter,sans-serif;font-variant-numeric:tabular-nums;background:#1d0f38;color:#fff;box-shadow:0 0 0 3px var(--tc,#c3b2ff),0 0 0 4.5px #ffffff59,0 2px 8px #0006}
-.pl .dot.t{background:#c3b2ff;color:#1d0f38}.pl .dot.g{background:#2fbf71;color:#08240f}.pl .dot.m{background:#5a4a8a}.pl .dot.lo{background:#ff5c6c;color:#2a0508}
-.pl .nm{margin-top:6px;font:700 11px/1.2 Inter,sans-serif;max-width:84px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px #000a}
-.pl .tags{position:absolute;top:-6px;right:12px;display:flex;gap:2px}
-.pl .tags i{font:800 9px/14px Inter,sans-serif;font-style:normal;min-width:14px;height:14px;border-radius:7px;background:#fff;color:#1d0f38;padding:0 3px;text-align:center}
-.pl .tags i.y{background:#f5c518;border-radius:2px;width:9px;min-width:9px;padding:0}.pl .tags i.rd{background:#e5293a;border-radius:2px;width:9px;min-width:9px;padding:0}
-.pl .so{position:absolute;bottom:-4px;left:2px;font:800 9px/14px Inter,sans-serif;background:#ff5c6c;color:#fff;border-radius:7px;padding:0 4px}
-@media(max-width:560px){.pl{width:62px}.pl .nm{max-width:62px;font-size:10px}.pl .dot{width:32px;height:32px;font-size:12px}.pl .tags{right:4px}}
-.bench h3{font:800 13px Inter,sans-serif;margin:0 0 6px;display:flex;align-items:center;gap:8px}
-.bench h3 img{width:20px;height:20px;object-fit:contain}
-.bench ul{list-style:none;margin:0 0 16px;padding:0}
-.bench li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--rule);font-size:14px}
-.bench li small{color:var(--mute);font-size:12px;margin-left:6px}
-.bench li.un{color:var(--mute)}
-/* ratings */
-.rl{list-style:none;margin:0;padding:0}
-.rl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
-.rl li:first-child{border-top:0}
-.rl b{font-size:15px}.rl .pm{color:var(--mute);font-size:12px;margin-left:6px;font-weight:600}
-.rl .why{font-size:13px;color:var(--mute);margin-top:2px}
-.rl .sx{font-size:12px;color:var(--mute);margin-top:2px}
-.rl li.best{background:color-mix(in srgb,var(--lav) 16%,transparent);border-radius:10px;padding:10px 8px;margin:0 -8px}
+/* stats: possession split, grouped rows, leader in the team colour */
+.poss{margin:4px 0 10px}
+.poss .ph{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mute)}
+.poss .ph b{font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pbar{display:flex;gap:3px;height:10px;margin-top:6px}
+.pbar i{border-radius:5px;min-width:6px}
+.sgh{font-size:13px;font-weight:700;margin:20px 0 2px;padding-top:12px;border-top:1px solid var(--rule)}
+.srw{padding:7px 0}
+.sv{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.sv span{text-align:center;font-size:13px;color:var(--ink)}
+.sv b{justify-self:start;min-width:32px;text-align:center;padding:2px 8px;border-radius:999px;font-weight:600;line-height:1.35}
+.sv b:last-child{justify-self:end}
+.sv b.ld{font-weight:700}
+.srw.big .sv b{font-size:17px;padding:3px 10px}
+.sb2{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:5px}
+.sb2 i{display:block;height:5px;border-radius:3px;background:light-dark(#ece8f3,#2c1d57);position:relative;overflow:hidden}
+.sb2 u{position:absolute;top:0;bottom:0;border-radius:3px}
+.sb2 i:first-child u{right:0}.sb2 i:last-child u{left:0}
+.tdot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.stc{max-width:760px;margin-left:auto;margin-right:auto}
 /* estimate */
 .prob{display:flex;height:40px;border-radius:10px;overflow:hidden;margin:6px 0 8px;font:800 14px Inter,sans-serif}
 .prob div{display:grid;place-items:center;min-width:0;color:#fff;white-space:nowrap}
@@ -236,12 +348,6 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
 .turns li:first-child{border-top:0}.turns .mn{font:800 13px Inter,sans-serif;color:var(--mute)}.turns small{display:block;color:var(--mute);font-size:12px}
 .h2h div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--rule);font-size:14px}
 .h2h div span:first-child{text-align:right}
-/* live report (live.js + live_details): same tabs as a finished match, marked provisional */
-.lvprov{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0 0 14px;font-size:13px;color:var(--mute)}
-.lvprov b{display:inline-flex;align-items:center;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#e5293a;border-radius:999px;padding:4px 10px}
-.lvprov b .lvdot{background:#fff;margin-right:6px}.lvprov b.ft{background:var(--p);color:#fff}
-:root:not([data-theme=light]) .lvprov b.ft{background:light-dark(var(--p),#c3b2ff);color:light-dark(#fff,#1d0f38)}
-.bench .coach{font-size:12px;color:var(--mute);margin:-2px 0 8px}
 
 </style>
 </head>
@@ -266,7 +372,7 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
   <div class="mtop"><a class="pback" id="back" href="competition.html#matches"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg><span>Matches</span></a><div class="mmeta" id="meta"></div></div>
   <div id="sb"></div>
 </div></header>
-<main class="mp"><div class="wrap"><div class="mtabs" id="tabs" role="group" aria-label="Match sections" hidden></div><div id="body"><div class="empty2">Loading match…</div></div></div></main>
+<main class="mp"><div class="wrap"><div class="stk" id="stk"><div class="msb" id="msb" aria-hidden="true"></div><div class="mtabs" id="tabs" role="group" aria-label="Match sections" hidden></div></div><div id="body"><div class="empty2">Loading match…</div></div></div></main>
 <footer class="band">
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
@@ -275,11 +381,11 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797713780"></script>
-<script src="acct.js?v=1797713780"></script>
-<script src="pro.js?v=1797713780"></script>
-<script src="live.js?v=1797713780"></script>
-<script src="follow.js?v=1797713780"></script>
+<script src="games.js?v=1797716544"></script>
+<script src="acct.js?v=1797716544"></script>
+<script src="pro.js?v=1797716544"></script>
+<script src="live.js?v=1797716544"></script>
+<script src="follow.js?v=1797716544"></script>
 <script>
 
 const { esc } = OP;
@@ -291,8 +397,8 @@ const POS = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
 const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
 const CRU = t => t.cr ? `crests/${Number(t.id)}.png` : `https://media.api-sports.io/football/teams/${Number(t.id)}.png`;
 const CR = t => `<img src="${CRU(t)}" alt="" loading="lazy">`;
-const rc = r => r >= 8 ? "t" : r >= 7 ? "g" : r >= 6 ? "m" : "lo";
-const R = (r, big) => r == null ? `<span class="r m${big ? " big" : ""}">–</span>` : `<span class="r ${rc(r)}${big ? " big" : ""}">${Number(r).toFixed(1)}</span>`;
+const rc = r => r >= 9 ? "x" : r >= 8 ? "e" : r >= 7 ? "g" : r >= 6 ? "y" : "o";
+const R = (r, big) => r == null ? `<span class="r n${big ? " big" : ""}">–</span>` : `<span class="r ${rc(r)}${big ? " big" : ""}">${Number(r).toFixed(1)}</span>`;
 const pct = p => Math.round(p * 100) + "%";
 const minute = x => { const m = Math.floor(x + 1e-6), e = Math.round((x - m) * 100); return e > 0 ? `${m}+${e}'` : `${m}'`; };
 const roundName = r => String(r || "").replace(/^Regular Season - /, "Round ").replace(/^League Stage - /, "League phase, matchday ");
@@ -384,10 +490,19 @@ function header() {
     const col = s => g[s].map(x => `<span>${esc(x.nm)} <em>${x.m.join(", ")}</em></span>`).join("") + red[s].map(x => `<span><i class="ic rd" style="display:inline-block;vertical-align:-3px;margin-right:6px"></i>${x}</span>`).join("");
     if (g[0].length || g[1].length || red[0].length || red[1].length) scr = `<div class="scr"><div>${col(0)}</div><div class="gap"></div><div>${col(1)}</div></div>`;
   }
+  const ms = done || live ? `${d.hg}–${d.ag}<small${live ? ' class="lv"' : ""}>${live ? '<span class="lvdot" aria-hidden="true"></span>' + (d.st === "HT" ? "HT" : d.lv ? OPLIVE.label(d.lv) : d.min ? d.min + "'" : "Live") : d.st === "AET" ? "AET" : d.st === "PEN" ? "Pens" : "FT"}</small>` : new Date(d.ts * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  $("msb").innerHTML = `<span class="t"><b>${esc(d.h.n)}</b>${CR(d.h)}</span><span class="s">${ms}</span><span class="t a">${CR(d.a)}<b>${esc(d.a.n)}</b></span>`;
+  stickyBar();
   const fs = t => window.OPFOLLOW ? OPFOLLOW.button(t.id, t.n, "sm") : "";
   $("sb").innerHTML = `<h1 class="sr">${esc(d.h.n)} v ${esc(d.a.n)}</h1><div class="sb"><div class="tmc"><a class="tm" href="club.html?id=${Number(d.h.id)}" title="${esc(d.h.n)} club page">${CR(d.h)}<b>${esc(d.h.n)}</b></a>${fs(d.h)}</div><div class="mid">${mid}</div><div class="tmc"><a class="tm" href="club.html?id=${Number(d.a.id)}" title="${esc(d.a.n)} club page">${CR(d.a)}<b>${esc(d.a.n)}</b></a>${fs(d.a)}</div></div>${scr}`;
 }
 
+let sbObs = null;
+function stickyBar() {  // compact score bar above the tabs once the big score has scrolled away
+  if (sbObs || !window.IntersectionObserver) return;
+  sbObs = new IntersectionObserver(es => es.forEach(e => $("stk").classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top < 100)), { rootMargin: "-78px 0px 0px 0px" });
+  sbObs.observe($("sb"));
+}
 function show(d) {
   D = d; pp = d.pp || {};
   header();
@@ -420,8 +535,8 @@ function draw(t) {
 function provLabel() {
   if (!D.prov) return "";
   const on = D.lv && OPLIVE.isLive(D.lv);
-  return on ? `<p class="lvprov" aria-live="polite"><b><span class="lvdot" aria-hidden="true"></span>Live · provisional</b>${esc(OPLIVE.label(D.lv))} · stats and Overplay ratings update by themselves</p>`
-    : `<p class="lvprov"><b class="ft">Full time · provisional</b>The final Overplay ratings replace these after our next update</p>`;
+  return on ? `<p class="lvprov" aria-live="polite"><b><span class="lvdot" aria-hidden="true"></span>Live · ${esc(OPLIVE.label(D.lv))}</b><span>Ratings are provisional until full time</span></p>`
+    : `<p class="lvprov"><b class="ft">Full time</b><span>Ratings are provisional until our next update</span></p>`;
 }
 /* ---------- finished ---------- */
 function potm() {
@@ -432,7 +547,11 @@ function potm() {
 function summary() {
   const d = D, best = potm(), team = s => s ? d.a : d.h;
   let h = "";
-  if (best) h += `<div class="potm">${R(best.r, true)}<div><small>${D.prov ? (D.lv && OPLIVE.isLive(D.lv) ? "Top rated so far · live Overplay Rating" : "Top rated · provisional Overplay Rating") : "Player of the match · Overplay Rating"}</small><b>${plink(best.id, esc(pn(best.id)))}</b><p>${esc(team(best.s).n)}${best.why.length ? " · " + best.why.map(w => esc(w.replace(/^[+−-]\s*/, ""))).join(" · ") : ""}</p></div></div>`;
+  if (best) {
+    const why = (best.why || []).map(t => fix(t).trim()).filter(t => /^\+/.test(t)).map(t => t.replace(/^\+\s*/, "")).slice(0, 3).join(", ");
+    const lab = D.prov ? (D.lv && OPLIVE.isLive(D.lv) ? "Top rated so far" : "Top rated, provisional") : "Player of the match";
+    h += `<div class="potm">${face(best.id, 52)}<div class="tx"><small>${SV.star}${lab}</small><b>${plink(best.id, esc(pn(best.id)))}</b><p>${esc(team(best.s).n)}${why ? ". " + esc(why.charAt(0).toUpperCase() + why.slice(1)) : ""}</p></div>${R(best.r, true)}</div>`;
+  }
   h += `<div id="pro"></div>`;
   const ev = (d.ev || []).slice().sort((a, b) => a[1] - b[1]);
   const rows = [];
@@ -443,7 +562,7 @@ function summary() {
     let ic = "", main = "", sub = "";
     if (e[0] === "g") {
       const miss = e[5].indexOf("Missed") >= 0;
-      ic = miss ? `<i class="ic mp">MISS</i>` : `<i class="ic g">${/Own/.test(e[5]) ? "OG" : /Penalty/.test(e[5]) ? "PEN" : "GOAL"}</i>`;
+      ic = miss ? `<i class="ic mp">MISS</i>` : `<span class="ei tg${/Own/.test(e[5]) ? " out" : ""}" role="img" aria-label="${/Own/.test(e[5]) ? "Own goal" : /Penalty/.test(e[5]) ? "Penalty goal" : "Goal"}">${SV.ball}${/Own/.test(e[5]) ? "<small>OG</small>" : /Penalty/.test(e[5]) ? "<small>PEN</small>" : ""}</span>`;
       main = `<b>${plink(e[3], esc(pn(e[3]) || "Goal"))}</b>`;
       sub = miss ? "Missed penalty" : (e[4] && pn(e[4]) ? "Assist " + plink(e[4], esc(pn(e[4]))) : /Own/.test(e[5]) ? "Own goal" : /Penalty/.test(e[5]) ? "Penalty" : "") + (miss ? "" : ` · ${sh}–${sa}`);
       sub = sub.replace(/^ · /, "");
@@ -466,7 +585,7 @@ function summary() {
   rows.push(`<li class="div">${on ? "Now · " + esc(OPLIVE.label(d.lv)) : d.st === "AET" ? "After extra time" : d.st === "PEN" ? "Penalties " + (d.pen ? d.pen[0] + "–" + d.pen[1] : "") : "Full time"} ${d.hg}–${d.ag}</li>`);
   if (on) rows.reverse();  // live: newest first
   h += `<div class="grid2"><section class="card"><h2>Timeline</h2>${ev.length || on ? `<ul class="tl">${rows.join("")}</ul>` : `<p class="note">No match events recorded.</p>`}</section><div>`;
-  h += `<section class="card"><h2>Key stats</h2>${statRows(["poss", "xg", "sh", "sot", "cor"])}<p class="note"><a class="plk" href="#stats" onclick="document.querySelector('[data-t=stats]').click();return false"><b>All stats →</b></a></p></section>`;
+  h += `<section class="card"><h2>Key stats</h2>${keyStats()}<p class="note"><a class="plk" href="#stats" onclick="document.querySelector('[data-t=stats]').click();return false"><b>All stats →</b></a></p></section>`;
   if (d.prov && d.pred) h += `<section class="card"><h2>Before kick-off <span class="tag">Overplay estimate</span></h2>${probBar(d.pred.p)}${d.line ? `<p class="txt">${esc(d.line)}</p>` : ""}<p class="note">Made before kick-off.</p></section>`;
   if (d.pre) {
     const p = d.pre.p, y = d.hg > d.ag ? 0 : d.hg === d.ag ? 1 : 2, names = [d.h.n, "a draw", d.a.n];
@@ -475,87 +594,185 @@ function summary() {
   }
   return h + `</div></div>`;
 }
+// team colours for the stats: each club's own colour when it reads on the page, never two alike
+let COLS = null;
+get("data/colors.json").then(c => { COLS = c; if (D && (CUR === "stats" || CUR === "sum") && !$("tabs").hidden) draw(CUR); });
+const rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const lum = h => { const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+const cdist = (x, y) => { const a = rgb(x), b = rgb(y); return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]); };
+function tcol() {
+  const pick = (t, avoid) => ((t.col || (COLS && COLS[t.id]) || []).filter(c => /^#[0-9a-f]{6}$/i.test(c))).find(c => lum(c) < .7 && lum(c) > .012 && (!avoid || cdist(c, avoid) > 150));
+  const h = pick(D.h) || "#2f1857", a = pick(D.a, h) || ["#1d8a9c", "#d9622b"].find(c => cdist(c, h) > 150);
+  return [h, a];
+}
+const ink = c => lum(c) > .36 ? "#1d0f38" : "#fff";
 const STL = [["poss", "Possession", "%"], ["xg", "Expected goals (xG)"], ["sh", "Total shots"], ["sot", "Shots on target"], ["shIn", "Shots inside the box"], ["shOut", "Shots outside the box"], ["blk", "Blocked shots"], ["cor", "Corners"], ["pas", "Passes"], ["pacc", "Accurate passes"], ["pacc%", "Pass accuracy", "%"], ["sv", "Goalkeeper saves"], ["fouls", "Fouls"], ["off", "Offsides"], ["yc", "Yellow cards"], ["rc", "Red cards"]];
-function statRows(keys) {
-  const s = D.stats || {};
+const LOW = { fouls: 1, off: 1, yc: 1, rc: 1 };  // fewer is better
+function statData() {
+  const s = Object.assign({}, D.stats || {});
   if (s.pas && s.pacc && s.pas[0] && s.pas[1]) s["pacc%"] = [Math.round(100 * s.pacc[0] / s.pas[0]), Math.round(100 * s.pacc[1] / s.pas[1])];
-  const out = STL.filter(x => (!keys || keys.indexOf(x[0]) >= 0) && s[x[0]] && (s[x[0]][0] != null || s[x[0]][1] != null)).map(x => {
-    const a = Number(s[x[0]][0] || 0), b = Number(s[x[0]][1] || 0), u = x[2] || "", mx = Math.max(a, b, x[0] === "poss" || u === "%" ? 0 : 0.0001);
-    const fa = x[0] === "xg" ? a.toFixed(2) : a, fb = x[0] === "xg" ? b.toFixed(2) : b;
-    const wa = mx ? (x[0] === "poss" ? a : 100 * a / mx) : 0, wb = mx ? (x[0] === "poss" ? b : 100 * b / mx) : 0;
-    return `<div class="srow"><div class="lab"><b>${fa}${u}</b><span>${x[1]}</span><b>${fb}${u}</b></div><div class="bars"><i><u class="${a > b ? "w" : ""}" style="width:${wa}%"></u></i><i><u class="${b > a ? "w" : ""}" style="width:${wb}%"></u></i></div></div>`;
-  });
-  return out.length ? out.join("") : `<p class="note">No team statistics for this match.</p>`;
+  return s;
 }
+const has = (s, k) => s[k] && (s[k][0] != null || s[k][1] != null);
+function possBar(s, C) {
+  if (!has(s, "poss")) return "";
+  const a = Number(s.poss[0] || 0), b = Number(s.poss[1] || 0);
+  return `<div class="poss"><div class="ph"><b>${a}%</b><span>Possession</span><b>${b}%</b></div><div class="pbar" role="img" aria-label="Possession ${a}% to ${b}%"><i style="flex:${a || 1};background:${C[0]}"></i><i style="flex:${b || 1};background:${C[1]}"></i></div></div>`;
+}
+function statRows(keys, C, big) {
+  const s = statData();
+  C = C || tcol();
+  const out = (keys || STL.map(x => x[0])).map(k => STL.find(x => x[0] === k)).filter(x => x && x[0] !== "poss" && has(s, x[0])).map(x => {
+    const k = x[0], a = Number(s[k][0] || 0), b = Number(s[k][1] || 0), u = x[2] || "", mx = Math.max(a, b);
+    const fa = k === "xg" ? a.toFixed(2) : a, fb = k === "xg" ? b.toFixed(2) : b;
+    const wa = mx ? (u === "%" ? a : 100 * a / mx) : 0, wb = mx ? (u === "%" ? b : 100 * b / mx) : 0;
+    const lead = a === b ? -1 : (LOW[k] ? a < b : a > b) ? 0 : 1;
+    const v = (val, side) => `<b${lead === side ? ` class="ld" style="background:${C[side]};color:${ink(C[side])}"` : ""}>${val}${u}</b>`;
+    const bar = (w, side) => `<i><u style="width:${w}%;background:${C[side]};opacity:${lead === side || lead < 0 ? 1 : .35}"></u></i>`;
+    return `<div class="srw${big && k === "xg" ? " big" : ""}"><div class="sv">${v(fa, 0)}<span>${x[1]}</span>${v(fb, 1)}</div><div class="sb2">${bar(wa, 0)}${bar(wb, 1)}</div></div>`;
+  });
+  return out.join("");
+}
+const SGR = [["Top stats", ["xg", "sh", "sot", "cor", "pacc%"]], ["Shots", ["sh", "sot", "shIn", "shOut", "blk"]], ["Passes", ["pas", "pacc", "pacc%"]], ["Defence and goalkeeping", ["sv", "off"]], ["Discipline", ["fouls", "yc", "rc"]]];
 function stats() {
-  return `<section class="card"><div class="sth"><span>${CR(D.h)}${esc(D.h.n)}</span><span>${esc(D.a.n)}${CR(D.a)}</span></div>${statRows(null)}<p class="note">${D.prov ? "Live match statistics from our licensed data provider, refreshed every minute." : "Match statistics from our licensed data provider. Offsides are counted from player statistics."}</p></section>`;
+  const s = statData(), C = tcol();
+  const groups = SGR.map(g => { const r = statRows(g[1], C, g[0] === "Top stats"); return r ? `<h3 class="sgh">${g[0]}</h3>${r}` : ""; }).join("");
+  const body = possBar(s, C) + groups;
+  return `<section class="card stc"><div class="sth"><span><i class="tdot" style="background:${C[0]}"></i>${CR(D.h)}${esc(D.h.n)}</span><span>${esc(D.a.n)}${CR(D.a)}<i class="tdot" style="background:${C[1]}"></i></span></div>${body || `<p class="note">No team statistics for this match.</p>`}<p class="note">${D.prov ? "Live match statistics from our licensed data provider, refreshed every minute." : "Match statistics from our licensed data provider. Offsides are counted from player statistics."}</p></section>`;
 }
-function hex2rgb(h) { const m = /^#?([0-9a-f]{6})$/i.exec(h || ""); if (!m) return null; const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
-function teamColours() {
-  const a = (D.h.col || ["#c3b2ff"])[0], b0 = D.a.col || ["#ffffff"];
-  let b = b0[0];
-  const x = hex2rgb(a), y = hex2rgb(b);
-  if (x && y && Math.abs(x[0] - y[0]) + Math.abs(x[1] - y[1]) + Math.abs(x[2] - y[2]) < 120) b = b0[1] || "#ffffff";
-  return [a, b];
+function keyStats() {
+  const s = statData(), C = tcol(), r = possBar(s, C) + statRows(["xg", "sh", "sot", "cor"], C, true);
+  return r || `<p class="note">No team statistics for this match.</p>`;
 }
-function lineups() {
-  const d = D, P = {}, cols = teamColours();
-  (d.pl || []).forEach(p => { P[p.id] = p; });
-  const goals = {}, assists = {}, cards = {}, offAt = {}, onAt = {};
-  (d.ev || []).forEach(e => {
-    if (e[0] === "g" && e[5].indexOf("Missed") < 0 && !/Own/.test(e[5])) { goals[e[3]] = (goals[e[3]] || 0) + 1; if (e[4]) assists[e[4]] = (assists[e[4]] || 0) + 1; }
-    if (e[0] === "c") cards[e[3]] = /Red|second yellow/i.test(e[5]) ? "rd" : (cards[e[3]] || "y");
-    if (e[0] === "s") { offAt[e[3]] = e[1]; onAt[e[4]] = e[1]; }
+/* ---------- players: faces, icons, events ---------- */
+// mojibake from older feeds ("‚Äì" for an en dash): repaired whenever text is shown
+const fix = s => String(s == null ? "" : s).replace(/‚Äì/g, "–").replace(/‚Äî/g, "—").replace(/‚Äô/g, "’").replace(/‚àí/g, "−");
+const SV = {
+  ball: `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.9" style="fill:var(--bf,#fff)" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.9l2.3 1.7-.9 2.7H6.6l-.9-2.7z" fill="currentColor"/><path d="M8 4.9V1.5M10.3 6.6l3.1-1M9.4 9.3l1.9 2.6M6.6 9.3l-1.9 2.6M5.7 6.6l-3.1-1" stroke="currentColor" stroke-width="1.1"/></svg>`,
+  boot: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.2h3.6l.7 3.4 4.4 1.6c1.3.5 2 1.4 2 2.6v.9H3z" fill="currentColor"/><path d="M3 13.2h10.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`,
+  up: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5V3M3.8 7.2 8 3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  down: `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5V13M3.8 8.8 8 13l4.2-4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  star: `<svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.3l2 4.3 4.7.6-3.5 3.2.9 4.7L8 11.8l-4.1 2.3.9-4.7-3.5-3.2 4.7-.6z" fill="currentColor"/></svg>`,
+  chev: `<svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+let FACES = null;
+get("data/faces.json").then(f => { if (f && f.p && Object.keys(f.p).length) { FACES = f; if (CUR && D && !$("tabs").hidden && CUR !== "stats") draw(CUR); } });
+document.addEventListener("error", e => { const t = e.target; if (t && t.tagName === "IMG" && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains("fc")) { t.parentNode.classList.add("ph"); t.remove(); } }, true);
+function ini(n) {
+  const w = fix(n).replace(/\./g, " ").split(/\s+/).filter(Boolean);
+  if (!w.length) return "";
+  return (w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[w.length - 1][0]).toUpperCase();
+}
+const WMC = "https://upload.wikimedia.org/wikipedia/commons/thumb/";
+function face(id, size) {
+  const f = FACES && FACES.p[id], st = size ? ` style="--s:${size}px"` : "", i = esc(ini(pn(id)));
+  if (!f) return `<span class="fc ph"${st} role="img" aria-label="${esc(pn(id) || "Player")}"></span>`;
+  const t = f[0], src = t[0] === "!" ? WMC + t.slice(1) : WMC + t + "/" + FACES.w + "px-" + t.split("/").pop();
+  return `<span class="fc"${st}><img src="${esc(src)}" alt="${esc(pn(id) || "Player")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" title="${esc(`Photo: ${f[2]}, ${FACES.lic[f[1]] || ""}, via Wikimedia Commons`)}"></span>`;
+}
+function evIndex() {
+  const X = { g: {}, a: {}, og: {}, c: {}, off: {}, on: {}, forr: {} };
+  (D.ev || []).forEach(e => {
+    if (e[0] === "g" && e[5].indexOf("Missed") < 0) {
+      if (/Own/.test(e[5])) X.og[e[3]] = (X.og[e[3]] || 0) + 1;
+      else { X.g[e[3]] = (X.g[e[3]] || 0) + 1; if (e[4]) X.a[e[4]] = (X.a[e[4]] || 0) + 1; }
+    }
+    if (e[0] === "c") X.c[e[3]] = /second yellow/i.test(e[5]) ? "y2" : /Red/i.test(e[5]) ? "rd" : (X.c[e[3]] || "y");
+    if (e[0] === "s") { X.off[e[3]] = e[1]; X.on[e[4]] = e[1]; X.forr[e[4]] = e[3]; }
   });
+  return X;
+}
+const plural = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
+// goals, assists, cards (and, with subs, the minute in / out) as small icons
+function chips(id, X, p, subs) {
+  const x = (p && p.x) || [], g = X.g[id] || x[0] || 0, a = X.a[id] || x[1] || 0, o = [];
+  const ic = (cls, lab, inner) => `<span class="ei${cls}" role="img" aria-label="${lab}" title="${lab}">${inner}</span>`;
+  if (g) o.push(ic("", plural(g, "goal"), SV.ball + (g > 1 ? g : "")));
+  if (X.og[id]) o.push(ic(" out", plural(X.og[id], "own goal"), SV.ball + (X.og[id] > 1 ? X.og[id] : "")));
+  if (a) o.push(ic("", plural(a, "assist"), SV.boot + (a > 1 ? a : "")));
+  const c = X.c[id] || (p && p.yc ? "y" : "");
+  if (c) o.push(ic("", c === "y" ? "Yellow card" : c === "y2" ? "Second yellow card, sent off" : "Red card", `<i class="cd${c === "y" ? "" : " " + c}"></i>`));
+  if (subs && X.on[id] != null) o.push(ic(" in", "On " + minute(X.on[id]), SV.up + minute(X.on[id])));
+  if (subs && X.off[id] != null) o.push(ic(" out", "Off " + minute(X.off[id]), SV.down + minute(X.off[id])));
+  return o.join("");
+}
+const PITCH_V = `<svg class="ln v" viewBox="0 0 68 118" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="64" height="114"/><path d="M2 59h64M13.85 2v18.5h40.3V2M24.85 2v6.2h18.3V2M13.85 116V97.5h40.3V116M24.85 116v-6.2h18.3V116"/><ellipse cx="34" cy="59" rx="9.15" ry="9.15"/></svg>`;
+const PITCH_H = `<svg class="ln h" viewBox="0 0 105 68" aria-hidden="true"><rect x="2" y="2" width="101" height="64"/><path d="M52.5 2v64M2 13.85h16.5v40.3H2M2 24.85h5.5v18.3H2M103 13.85H86.5v40.3H103M103 24.85h-5.5v18.3H103"/><circle cx="52.5" cy="34" r="9.15"/><path d="M18.5 26.7a9.15 9.15 0 0 1 0 14.6M86.5 26.7a9.15 9.15 0 0 0 0 14.6"/></svg>`;
+function lineups() {
+  const d = D, P = {}, X = evIndex();
+  (d.pl || []).forEach(p => { P[p.id] = p; });
   let dots = "";
   [0, 1].forEach(s => {
     const l = d.lu && d.lu[s]; if (!l) return;
-    const rows = {};
-    l.xi.forEach(x => { const g = String(x[2] || "").split(":"); const r = +g[0] || 0, c = +g[1] || 0; (rows[r] = rows[r] || []).push([x[0], c]); });
-    const rk = Object.keys(rows).map(Number).filter(r => r > 0).sort((a, b) => a - b), R0 = rk.length;
+    const rows = {}, grid = l.xi.every(x => /^\d+:\d+$/.test(String(x[2] || "")));
+    const ORD = { G: 1, D: 2, M: 3, F: 4 };
+    l.xi.forEach((x, i) => { const g = grid ? String(x[2]).split(":").map(Number) : [ORD[x[1]] || 3, i]; (rows[g[0]] = rows[g[0]] || []).push([x[0], g[1]]); });
+    const rk = Object.keys(rows).map(Number).sort((a, b) => a - b), R0 = rk.length;
     rk.forEach((r, ri) => {
       const list = rows[r].sort((a, b) => a[1] - b[1]), n = list.length;
       list.forEach((it, ci) => {
-        const id = it[0], p = P[id] || {};
-        let y = R0 > 1 ? 94 - ri * (36 / (R0 - 1)) : 94, x = (ci + 0.5) / n * 100;
-        x = 8 + x * 0.84;
-        if (s) { y = 100 - y; x = 100 - x; }
-        const tags = (goals[id] ? `<i>${goals[id] > 1 ? goals[id] + "G" : "G"}</i>` : "") + (assists[id] ? `<i>${assists[id] > 1 ? assists[id] + "A" : "A"}</i>` : "") + (cards[id] ? `<i class="${cards[id]}"></i>` : "");
-        const inner = `<span class="dot ${p.r != null ? rc(p.r) : ""}" style="--tc:${cols[s]}">${p.r != null ? Number(p.r).toFixed(1) : "–"}${tags ? `<span class="tags">${tags}</span>` : ""}${offAt[id] != null ? `<span class="so">${Math.floor(offAt[id])}'</span>` : ""}</span><span class="nm">${esc(short(pn(id)) || "–")}</span>`;
+        const id = it[0], p = P[id] || {}, x = 9 + (ci + 0.5) / n * 82;
+        let a = R0 > 1 ? 6.5 + ri * (37 / (R0 - 1)) : 6.5;
+        // home: top half (phone) / left half (desktop); away mirrored; each side keeps its left and right
+        const c = s ? x : 100 - x, ch = s ? 100 - x : x;
+        if (s) a = 100 - a;
+        const ev = chips(id, X, p, false);
+        const inner = `<span class="fw">${face(id)}${p.r != null ? R(p.r) : ""}${ev ? `<span class="evs">${ev}</span>` : ""}${X.off[id] != null ? `<span class="ei so" role="img" aria-label="Off ${minute(X.off[id])}" title="Off ${minute(X.off[id])}">${SV.down}${Math.floor(X.off[id])}'</span>` : ""}</span><span class="nm">${esc(short(pn(id)) || "–")}</span>`;
         const lab = `${pn(id)}${p.r != null ? ", rating " + Number(p.r).toFixed(1) : ""}`;
-        dots += pp[id] && pp[id][1] ? `<a class="pl" href="player.html?id=${Number(id)}" style="left:${x}%;top:${y}%" aria-label="${esc(lab)}">${inner}</a>` : `<span class="pl" style="left:${x}%;top:${y}%" aria-label="${esc(lab)}">${inner}</span>`;
+        const pos = `--a:${a.toFixed(2)};--c:${c.toFixed(2)};--ch:${ch.toFixed(2)}`;
+        dots += pp[id] && pp[id][1] ? `<a class="pl" href="player.html?id=${Number(id)}" style="${pos}" aria-label="${esc(lab)}">${inner}</a>` : `<span class="pl" style="${pos}" role="img" aria-label="${esc(lab)}">${inner}</span>`;
       });
     });
   });
-  const lines = `<span class="ln" style="left:4%;right:4%;top:3%;bottom:3%"></span><span class="ln" style="left:4%;right:4%;top:50%;height:0;border-width:1.5px 0 0"></span><span class="ln" style="left:50%;top:50%;width:26%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)"></span><span class="ln" style="left:22%;right:22%;top:3%;height:15%;border-top:0"></span><span class="ln" style="left:22%;right:22%;bottom:3%;height:15%;border-bottom:0"></span><span class="ln" style="left:37%;right:37%;top:3%;height:5.5%;border-top:0"></span><span class="ln" style="left:37%;right:37%;bottom:3%;height:5.5%;border-bottom:0"></span>`;
-  const fm = (s, pos) => d.lu && d.lu[s] ? `<span class="fm" style="${pos}">${CR(s ? d.a : d.h)}${esc(d.lu[s].f || "")}</span>` : "";
-  const pitch = `<div class="pitch" role="img" aria-label="Starting lineups">${lines}${fm(1, "top:8px")}${fm(0, "bottom:8px")}${dots}</div>`;
+  const th = s => {
+    const l = d.lu && d.lu[s], t = s ? d.a : d.h;
+    return `<div class="t${s ? " a" : ""}">${CR(t)}<span class="nm"><b>${esc(t.n)}</b><small>${l && l.f ? `<span class="f">${esc(l.f)}</span>` : ""}${l && l.coach ? `<span>Coach ${esc(fix(l.coach))}</span>` : ""}</small></span></div>`;
+  };
   const bench = [0, 1].map(s => {
     const l = d.lu && d.lu[s], t = s ? d.a : d.h; if (!l) return "";
-    const used = l.subs.filter(x => onAt[x[0]] != null).sort((a, b) => onAt[a[0]] - onAt[b[0]]), un = l.subs.filter(x => onAt[x[0]] == null && pn(x[0]));
-    return `<h3>${CR(t)}${esc(t.n)} · bench</h3>${l.coach ? `<p class="coach">Coach: ${esc(l.coach)}</p>` : ""}<ul>${used.map(x => { const p = P[x[0]] || {}; return `<li><span>${plink(x[0], esc(pn(x[0]) || "–"))}<small>${POS[x[1]] || ""} · on ${minute(onAt[x[0]])}${offAt[x[0]] != null ? `, off ${minute(offAt[x[0]])}` : ""}</small></span>${R(p.r)}</li>`; }).join("")}${un.map(x => `<li class="un"><span>${plink(x[0], esc(pn(x[0]) || "–"))}<small>${POS[x[1]] || ""} · unused</small></span><span></span></li>`).join("")}</ul>`;
+    const used = l.subs.filter(x => X.on[x[0]] != null).sort((a, b) => X.on[a[0]] - X.on[b[0]]), un = l.subs.filter(x => X.on[x[0]] == null);
+    const row = x => {
+      const id = x[0], p = P[id] || {}, f = X.forr[id];
+      return `<li>${face(id)}<span class="who"><b>${plink(id, esc(pn(id) || "–"))}</b><small>${POS[x[1]] || ""}${f != null && pn(f) ? ", for " + esc(short(pn(f))) : ""}</small></span><span class="ch">${chips(id, X, p, true)}</span>${R(p.r)}</li>`;
+    };
+    return `<div><h3>${CR(t)}${esc(t.n)} substitutes</h3>${used.length ? `<ul>${used.map(row).join("")}</ul>` : `<p class="nosub">No substitutions yet.</p>`}${un.length ? `<h4>${used.length ? "Not used" : "On the bench"}</h4><div class="un">${un.map(x => `<span>${face(x[0], 22)}${plink(x[0], esc(pn(x[0]) || "–"))}</span>`).join("")}</div>` : ""}</div>`;
   }).join("");
-  return `<div class="lu"><section class="card">${pitch}<p class="note">Circles show each starter's ${D.prov ? "live (provisional) " : ""}Overplay match rating; the red tag is the minute they were substituted. G goal, A assist.</p></section><section class="card bench">${bench}</section></div>`;
+  const pitch = `<div class="pitch" role="group" aria-label="Starting lineups">${PITCH_V}${PITCH_H}${dots}</div>`;
+  return `<section class="lux"><div class="luh">${th(0)}${th(1)}</div>${pitch}<div class="bn">${bench}</div><div class="lufoot"><span>${D.prov ? "Live Overplay ratings, provisional until full time." : "Overplay match ratings."} <a href="rating.html">How the rating works</a></span>${credit()}</div></section>`;
 }
-function statLine(x) {
-  const [g, a, sh, sot, kp, pas, pacc, tk, int, blk, duw, du, drs, dra, fd, fc, sv, gc] = x;
-  const o = [];
-  if (g) o.push(`${g} goal${g > 1 ? "s" : ""}`); if (a) o.push(`${a} assist${a > 1 ? "s" : ""}`);
-  if (sv) o.push(`${sv} save${sv > 1 ? "s" : ""}`);
-  if (sh) o.push(`${sh} shot${sh > 1 ? "s" : ""} (${sot} on target)`); if (kp) o.push(`${kp} key pass${kp > 1 ? "es" : ""}`);
-  if (pas) o.push(`${pacc}/${pas} passes`); if (tk) o.push(`${tk} tackle${tk > 1 ? "s" : ""}`); if (int) o.push(`${int} interception${int > 1 ? "s" : ""}`);
-  if (du) o.push(`${duw}/${du} duels won`); if (dra) o.push(`${drs}/${dra} dribbles`);
-  return o.join(" · ");
+const credit = () => FACES ? `<span>Photos: <a href="credits.html">Wikimedia Commons contributors</a></span>` : "";
+// the tap-to-open part of a ratings row: what moved the rating, then the numbers
+function more(p) {
+  const w = (p.why || []).map(t => fix(t).trim());
+  const plus = w.filter(t => /^\+/.test(t)).map(t => t.replace(/^\+\s*/, "")), minus = w.filter(t => /^[−–-]/.test(t)).map(t => t.replace(/^[−–-]\s*/, ""));
+  const [g, a, sh, sot, kp, pas, pacc, tk, int, blk, duw, du, drs, dra, fd, fc, sv, gc] = p.x || [];
+  const cells = [], c = (k, v) => cells.push(`<div><dt>${k}</dt><dd>${v}</dd></div>`);
+  if (p.min) c("Minutes", p.min);
+  if (g) c("Goals", g); if (a) c("Assists", a);
+  if (p.pos === "G") { c("Saves", sv || 0); if (gc != null) c("Conceded", gc); }
+  if (sh) c("Shots", `${sh} (${sot || 0} on target)`); if (kp) c("Key passes", kp);
+  if (pas) c("Passes", `${pacc || 0}/${pas}`); if (tk) c("Tackles", tk); if (int) c("Interceptions", int); if (blk) c("Blocks", blk);
+  if (du) c("Duels won", `${duw || 0}/${du}`); if (dra) c("Dribbles", `${drs || 0}/${dra}`); if (fd) c("Fouls won", fd); if (fc) c("Fouls", fc);
+  const li = a => a.map(t => `<li>${esc(t)}</li>`).join("");
+  const why = plus.length || minus.length ? `<div class="why"><div>${plus.length ? `<h5>Lifted the rating</h5><ul>${li(plus)}</ul>` : ""}</div><div>${minus.length ? `<h5>Held it back</h5><ul class="mi">${li(minus)}</ul>` : ""}</div></div>` : "";
+  return `<div class="more">${why}${cells.length ? `<dl>${cells.join("")}</dl>` : ""}${pp[p.id] && pp[p.id][1] ? `<a class="plk pg" href="player.html?id=${Number(p.id)}">Player page</a>` : ""}</div>`;
 }
+const OPEN = new Set();
+document.addEventListener("toggle", e => { const t = e.target; if (t && t.dataset && t.dataset.pid) { if (t.open) OPEN.add(t.dataset.pid); else OPEN.delete(t.dataset.pid); } }, true);
 function ratingsTab() {
-  const best = potm();
+  const best = potm(), X = evIndex(), lab = D.prov ? (D.lv && OPLIVE.isLive(D.lv) ? "Top rated so far" : "Top rated, provisional") : "Player of the match";
   const col = s => {
     const t = s ? D.a : D.h, ps = (D.pl || []).filter(p => p.s === s).sort((a, b) => (b.r == null ? -1 : b.r) - (a.r == null ? -1 : a.r) || b.min - a.min);
-    return `<section class="card"><div class="sth"><span>${CR(t)}${esc(t.n)}</span></div><ul class="rl">${ps.map(p => `<li${best && p.id === best.id ? ' class="best"' : ""}>${R(p.r)}<div><b>${plink(p.id, esc(pn(p.id) || "–"))}</b><span class="pm">${POS[p.pos] || ""} · ${p.min}'${p.sub ? " · sub" : ""}${best && p.id === best.id ? (D.prov ? " · top rated so far" : " · player of the match") : ""}</span>${p.why && p.why.length ? `<div class="why">${p.why.map(esc).join(" · ")}</div>` : ""}<div class="sx">${statLine(p.x || [])}</div></div></li>`).join("")}</ul></section>`;
+    const rt = ps.filter(p => p.r != null && p.min), mins = rt.reduce((x, p) => x + p.min, 0), avg = mins ? rt.reduce((x, p) => x + p.r * p.min, 0) / mins : null;
+    const row = p => {
+      const b = best && p.id === best.id;
+      return `<li${b ? ' class="best"' : ""}><details data-pid="${p.id}"${OPEN.has(String(p.id)) ? " open" : ""}><summary>${face(p.id)}<span class="who"><b><span>${esc(pn(p.id) || "–")}</span>${b ? `<i title="${lab}" style="display:inline-flex">${SV.star}</i><em class="sr">${lab}</em>` : ""}</b><small>${POS[p.pos] || ""}${p.min ? ` · ${p.min}'` : ""}</small></span><span class="ch">${chips(p.id, X, p, true)}</span>${R(p.r)}${SV.chev}</summary>${more(p)}</details></li>`;
+    };
+    return `<section class="rtc"><div class="rth">${CR(t)}<b>${esc(t.n)}</b>${avg != null ? `<span>Team rating ${R(avg)}</span>` : ""}</div><ul class="rl">${ps.map(row).join("")}</ul></section>`;
   };
-  const note = D.prov ? "Live Overplay Rating: the same formula as the final rating, on the match so far, so it is provisional (players need 10 minutes for a rating; under 30 minutes it is capped at 7.0). The final ratings replace these after our next update; the reasons are the biggest pluses and minuses so far."
-    : "Overplay Rating on a 0–10 scale from each player's full match statistics; the reasons are the biggest pluses and minuses.";
-  return `<div class="grid2">${col(0)}${col(1)}</div><p class="note" style="color:var(--mute);font-size:13px">${note} <a class="plk" href="rating.html"><b>How the rating works →</b></a></p>`;
+  const note = D.prov ? "Live ratings use the same formula as the final Overplay Rating, on the match so far. A player needs 10 minutes for a rating; under 30 minutes it is capped at 7.0. The final ratings replace these after our next update."
+    : "Overplay Rating, 0 to 10, from each player's full match statistics.";
+  return `<div class="rtg">${col(0)}${col(1)}</div><p class="rtnote">${note} Tap a player for what moved his rating and his full numbers. <a href="rating.html">How the rating works</a>${FACES ? `. Photos: <a href="credits.html">Wikimedia Commons contributors</a>` : ""}</p>`;
 }
 
 /* ---------- upcoming ---------- */

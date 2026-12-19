@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Photo credits · Overplay</title>
+<meta name="description" content="Authors and licences of the Wikimedia Commons player photos used on Overplay.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overplay">
+<meta property="og:title" content="Photo credits · Overplay">
+<meta property="og:description" content="Authors and licences of the Wikimedia Commons player photos used on Overplay.">
+<meta property="og:url" content="https://overplay.info/credits.html">
+<meta property="og:image" content="https://overplay.info/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Overplay">
+<meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1797716544">
+<link rel="stylesheet" href="games.css?v=1797716544">
+<style>
+body.g{background:var(--paper);color:var(--ink)}
+.g main.cr{padding:40px max(4vw,16px) 64px}
+.cr h1{font:800 clamp(26px,3.4vw,34px)/1.15 Inter,sans-serif;margin:0 0 10px}
+.cr .lead{color:var(--mute);font-size:15px;max-width:70ch;margin-bottom:6px}
+.cr .lead a,.cr td a{color:var(--ink)}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:20px 0 12px}
+.tools input{flex:1;max-width:340px;min-height:42px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:15px Inter,sans-serif;padding:0 12px}
+.tools span{font-size:13px;color:var(--mute)}
+.tw{background:var(--card);border-radius:12px;overflow-x:auto}
+table.pc{width:100%;border-collapse:collapse;font-size:14px}
+table.pc th{text-align:left;font-size:12px;font-weight:600;color:var(--mute);padding:10px 12px;border-bottom:1px solid var(--rule)}
+table.pc td{padding:8px 12px;border-top:1px solid var(--rule);vertical-align:middle}
+table.pc tr:first-child td{border-top:0}
+table.pc td.p{display:flex;align-items:center;gap:10px;font-weight:600}
+table.pc td small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.fc{width:36px;height:36px;border-radius:50%;overflow:hidden;flex:none;background:light-dark(#e8e3f1,#33245e)}
+.fc img{width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+@media(max-width:640px){table.pc .src{display:none}}
+.more{margin-top:14px}
+.more button{min-height:42px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;padding:0 16px;cursor:pointer}
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <div class="links" id="navlinks">
+      <a href="competition.html">Competitions</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html">Games</a>
+      <a href="blog.html">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="about.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+    </div>
+  </div>
+</nav>
+<main class="cr"><div class="wrap">
+<h1>Photo credits</h1>
+<p class="lead">Player photos on Overplay come from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, where photographers share their work under free licences (CC0, public domain, CC BY and CC BY-SA). We show each photo as a small round crop and credit it here. We do not use agency or club photos.</p>
+<p class="lead">Is one of these your photo and the credit is wrong? Write to <a href="mailto:overplayteam@overplay.info">overplayteam@overplay.info</a> and we will fix or remove it.</p>
+<div class="tools"><input id="q" type="search" placeholder="Find a player, club or author" aria-label="Find a player, club or author"><span id="n"></span></div>
+<div class="tw"><table class="pc"><thead><tr><th>Player</th><th>Photo by</th><th>Licence</th><th class="src">Source</th></tr></thead><tbody id="rows"><tr><td colspan="4">Loading credits…</td></tr></tbody></table></div>
+<div class="more" id="more" hidden><button type="button">Show more</button></div>
+</div></main>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js?v=1797716544"></script>
+<script src="acct.js?v=1797716544"></script>
+<script src="live.js?v=1797716544"></script>
+<script src="follow.js?v=1797716544"></script>
+<script>
+
+const { esc } = OP;
+const $ = id => document.getElementById(id);
+const WMC = "https://upload.wikimedia.org/wikipedia/commons/thumb/";
+let C = null, F = null, lim = 200;
+Promise.all([fetch("data/face_credits.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("data/faces.json").then(r => r.ok ? r.json() : null).catch(() => null)]).then(([c, f]) => {
+  C = c; F = f;
+  if (!C || !C.c || !C.c.length) { $("rows").innerHTML = `<tr><td colspan="4">No player photos are in use yet.</td></tr>`; return; }
+  draw();
+});
+const norm = s => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function src(id) { const f = F && F.p[id]; if (!f) return ""; const t = f[0]; return t[0] === "!" ? WMC + t.slice(1) : WMC + t + "/" + F.w + "px-" + t.split("/").pop(); }
+function draw() {
+  const q = norm($("q").value.trim());
+  const all = C.c.filter(r => !q || norm(r[1] + " " + r[2] + " " + r[3]).indexOf(q) >= 0);
+  $("n").textContent = `${all.length} photo${all.length === 1 ? "" : "s"}${C.at ? ", checked " + new Date(C.at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""}`;
+  $("rows").innerHTML = all.slice(0, lim).map(r => { const l = C.lic[r[4]] || ["", ""], s = src(r[0]);
+    return `<tr><td class="p"><span class="fc">${s ? `<img src="${esc(s)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</span><span><a href="player.html?id=${Number(r[0])}">${esc(r[1])}</a><small>${esc(r[2])}</small></span></td><td>${esc(r[3])}</td><td>${l[1] ? `<a href="${esc(l[1])}" rel="license noopener" target="_blank">${esc(l[0])}</a>` : esc(l[0])}</td><td class="src"><a href="${esc(r[5])}" target="_blank" rel="noopener">File page</a></td></tr>`; }).join("") || `<tr><td colspan="4">No photo matches that search.</td></tr>`;
+  $("more").hidden = all.length <= lim;
+}
+$("q").addEventListener("input", () => { lim = 200; draw(); });
+$("more").querySelector("button").onclick = () => { lim += 400; draw(); };
+
+</script>
+</body>
+</html>
