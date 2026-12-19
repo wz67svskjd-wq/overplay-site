@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797690301">
-<link rel="stylesheet" href="games.css?v=1797690301">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="games.css">
 <style>
 .ibx{display:flex;flex-direction:column;gap:0}
 .au-body:has(.ibx){justify-content:flex-start;padding-top:8px}
@@ -341,8 +341,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797690301"></script>
-<script src="acct.js?v=1797690301"></script>
+<script src="games.js"></script>
+<script src="acct.js"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -619,6 +619,20 @@ const BANNER = `<svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice"
 const BAN = ["purple", "night", "pitch", "gold", "lavender", "rings"];
 const TAG = { career: "A whole career in five minutes", "higher-lower": "Keep the streak going", whoami: "Six guesses, seven clues", grid: "Club meets country", blind: "Rank them before you see the next", budget: "Live auction, then kick-off" };
 async function profile(s, welcome) {
+  // back from Stripe (?paid=1): the webhook switches the creator badge on within seconds; re-check a few times
+  if (/[?&]paid=1/.test(location.search) && s.user && !(s.profile || {}).is_creator && !profile.waited) {
+    profile.waited = true;
+    const box = $("app") || document.body, note = document.createElement("p");
+    note.className = "op-paid"; note.style.cssText = "max-width:640px;margin:18px auto;padding:12px 16px;border:1.5px solid var(--lav,#c3b2ff);border-radius:12px;color:var(--lav,#c3b2ff);font-weight:700";
+    note.textContent = "Payment received. Switching on your creator badge…"; box.prepend(note);
+    for (let i = 0; i < 10; i++) {
+      await new Promise(r => setTimeout(r, 2000));
+      try { const { data } = await s.sb.from("profiles").select("*").eq("id", s.user.id).single(); if (data && data.is_creator) { s.profile = data; break; } } catch (e) {}
+    }
+    note.remove();
+    if (!(s.profile || {}).is_creator) { const n2 = document.createElement("p"); n2.className = "op-paid"; n2.style.cssText = note.style.cssText; n2.textContent = "Your payment is being processed. Refresh this page in a minute; if the badge is still missing, email overplayteam@overplay.info."; box.prepend(n2); }
+    history.replaceState(null, "", location.pathname);
+  }
   const p = s.profile || {}, u = s.user || {}, md = u.user_metadata || {};
   const uname = p.username || md.username || "player";
   const fmt = n => Number(n || 0).toLocaleString("en-GB");
@@ -641,7 +655,7 @@ async function profile(s, welcome) {
   const badges = (p.founding ? `<span class="bdg gold">${I.star}Founding Creator${fno ? ` #${esc(String(fno))}` : ""}</span>` : p.is_creator ? `<span class="bdg lav">${I.pen}Creator</span>` : `<span class="bdg">Fan</span>`)
     + (p.is_moderator ? `<span class="bdg">${I.shield}Moderator</span>` : "");
   const actions = p.is_creator
-    ? `<a class="btn pri" href="studio.html">${I.studio}Creator studio</a><a class="btn sec" href="${pub}">Public profile</a><a class="btn sec" href="blog.html#write">${I.pen}Write a post</a>${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`
+    ? `<a class="btn pri" href="creator.html">${I.star}Creator hub</a><a class="btn sec" href="studio.html">${I.studio}Creator studio</a><a class="btn sec" href="${pub}">Public profile</a><a class="btn sec" href="blog.html#write">${I.pen}Write a post</a>${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`
     : `${wants ? `<a class="btn gold" href="#upgrade">Finish creator setup</a>` : `<a class="btn pri" href="games.html">${I.games}Play games</a>`}<a class="btn sec" href="blog.html">Go to the blog</a>${p.is_moderator ? `<a class="btn sec" href="mod.html">${I.shield}Moderation</a>` : ""}${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`;
   const bioView = () => `${p.bio ? `<p class="ph-bio">${esc(p.bio)}</p>` : ""}${s.tables && !p.bio ? `<p class="ph-meta" style="margin-top:6px"><button class="lnk" id="bioEd" type="button">Add a bio</button></p>` : ""}`;
 

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Compare players · Overplay</title>
+<meta name="description" content="Compare any two footballers side by side: Overplay Rating, stats per 90, form, careers, percentiles and Overplay Value.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overplay">
+<meta property="og:title" content="Compare players · Overplay">
+<meta property="og:description" content="Compare any two footballers side by side: Overplay Rating, stats per 90, form, careers, percentiles and Overplay Value.">
+<meta property="og:url" content="https://overplay.info/compare.html">
+<meta property="og:image" content="https://overplay.info/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Overplay">
+<meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="games.css">
+<style>
+
+/* page parts */
+.pro-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.pro-head .gtitle{margin-top:8px}
+.pro-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#c3b2ff1a;color:var(--lav);font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pro-card{background:#120a2b;border:1px solid #2c1d57;border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+.pro-card h2{font:400 clamp(24px,3vw,32px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+.pro-card .ch{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pro-card .ch p{color:#b9aed6;font-size:14px;margin-top:4px}
+.pro-grid{display:grid;gap:16px}
+.pro-note{color:#9d90c6;font-size:13px;line-height:1.5}
+.pro-empty{color:#b9aed6;font-size:15px;padding:18px 0}
+.pro-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.pro-tbl th{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6;text-align:left;padding:8px 8px;border-bottom:1px solid #2c1d57;white-space:nowrap}
+.pro-tbl td{padding:10px 8px;border-bottom:1px solid #1f1442;vertical-align:middle}
+.pro-tbl tr:last-child td{border-bottom:0}
+.pro-tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pro-tbl th.num{text-align:right}
+.pro-tbl button.sort{all:unset;cursor:pointer}
+.pro-tbl button.sort:hover{color:var(--w)}
+.pro-tbl button.sort[aria-sort]{color:var(--lav)}
+.pro-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+.pro-pl{display:flex;align-items:center;gap:10px;min-width:0;color:var(--w);text-decoration:none}
+.pro-pl b{font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pro-pl small{display:block;color:#9d90c6;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pro-pl:hover b{text-decoration:underline}
+.pro-pl .crest{width:24px;height:24px}
+.up{color:#5fd69a}.dn{color:#ff8f9a}
+.pro-fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pro-fld>span{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6}
+.pro-fld select,.pro-fld input{width:100%;min-height:44px;font:600 16px Inter,sans-serif;padding:8px 12px;border-radius:10px;border:1.5px solid #2c1d57;background:#07051a;color:var(--w);outline:none;-webkit-appearance:none;appearance:none}
+.pro-fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239d90c6' stroke-width='2'/%3E%3C/svg%3E");background-position:calc(100% - 12px) 50%;background-repeat:no-repeat;padding-right:34px}
+.pro-fld select:focus,.pro-fld input:focus{border-color:var(--lav)}
+.pro-star{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;color:#6f60a6}
+.pro-star:hover{background:#ffffff0d;color:var(--w)}
+.pro-star[aria-pressed=true]{color:var(--lav)}
+.pro-star svg{width:20px;height:20px}
+.cmp-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.hint-empty{padding:34px 18px;text-align:center;color:#b9aed6}
+.pro-skel{height:120px;border-radius:12px;background:#ffffff08}
+@media(max-width:560px){.pro-tbl .pro-pl b,.pro-tbl .pro-pl small{white-space:normal;overflow-wrap:break-word}.pro-tbl th{white-space:normal}.pro-tbl td:has(.pro-pl){min-width:128px}.pro-tbl td,.pro-tbl th{padding-left:5px;padding-right:5px}.pro-tbl .pro-pl{gap:8px}}
+
+.cmp-pick{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start;margin-bottom:18px}
+.cmp-vs{font:400 34px/52px Anton,Impact,sans-serif;color:#6f60a6;text-align:center;padding-top:4px}
+.cmp-slot{min-width:0}
+.cmp-slot .find input{padding:13px 16px;font-size:16px}
+.pc{display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;background:#120a2b;border:1px solid #2c1d57;min-height:104px}
+.pc.b{flex-direction:row-reverse;text-align:right}
+.pc .face{flex:none;width:64px;height:64px;border-radius:50%;background:#1d1240;display:grid;place-items:center;overflow:hidden;font:400 28px Anton,Impact,sans-serif;color:var(--lav)}
+.pc .face img{width:100%;height:100%;object-fit:cover}
+.pc .nm{font:400 clamp(22px,2.6vw,30px)/1 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--w);text-decoration:none;display:block}
+.pc a.nm:hover{color:var(--lav)}
+.pc .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px;color:#b9aed6;font-size:13px}
+.pc.b .meta{justify-content:flex-end}
+.pc .meta .crest{width:20px;height:20px}.pc .meta .flag{width:20px;height:14px}
+.pc .role{margin-top:8px}
+.pc .chg{margin-left:auto;flex:none}
+.pc.b .chg{margin-left:0;margin-right:auto}
+.pc .chg button{all:unset;cursor:pointer;color:#9d90c6;font:700 13px Inter,sans-serif;padding:8px}
+.pc .chg button:hover{color:var(--w)}
+.cmp-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.rows{display:grid}
+.row{display:grid;grid-template-columns:1fr minmax(120px,220px) 1fr;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1f1442}
+.row:last-child{border-bottom:0}
+.row .l{text-align:center;color:#b9aed6;font-size:13px;font-weight:600;line-height:1.25}
+.row .va,.row .vb{font:400 24px/1 Anton,Impact,sans-serif;color:var(--w);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:10px}
+.row .vb{justify-content:flex-end}
+.row .win{color:var(--lav)}
+.row .bar{flex:1;height:6px;border-radius:3px;background:#1f1442;position:relative;overflow:hidden;max-width:160px}
+.row .bar i{position:absolute;top:0;bottom:0;border-radius:3px;background:#4a3590}
+.row .va .bar i{right:0}.row .vb .bar i{left:0}
+.row .win .bar i{background:var(--lav)}
+.row .pct{font:700 11px Inter,sans-serif;color:#9d90c6;min-width:28px}
+.row .va .pct{text-align:right}
+.sect{margin-top:16px}
+.verdict{font-size:clamp(16px,1.6vw,18px);line-height:1.6;color:#e9e4f7}
+.verdict b{color:var(--w)}
+.verdict mark{background:var(--lav);color:var(--pd);padding:0 5px;border-radius:3px;font-weight:800}
+.edges{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.edge{padding:14px 16px;border-radius:12px;background:#0c0620;border:1px solid #241850}
+.edge h4{margin:0 0 8px;font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6}
+.edge ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px}
+.edge li{display:flex;justify-content:space-between;gap:10px}
+.edge li span:last-child{color:var(--lav);font-weight:700;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.radar svg{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+.legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:8px;font-size:13px;color:#cfc4ec}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.form svg{width:100%;height:auto;display:block}
+.val{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vbox{padding:16px;border-radius:12px;background:#0c0620;border:1px solid #241850}
+.vbox .v{font:400 44px/1 Anton,Impact,sans-serif;color:var(--w);margin:6px 0}
+.vbox .rg{color:#b9aed6;font-size:13px}
+.vbox .rbar{position:relative;height:8px;border-radius:4px;background:#1f1442;margin:12px 0 4px}
+.vbox .rbar i{position:absolute;top:0;bottom:0;border-radius:4px;background:#4a3590}
+.vbox .rbar b{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:var(--lav)}
+.vbox.na .v{font-size:22px;color:#9d90c6}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sim ol{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.sim li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;background:#0c0620}
+.sim li .pct{color:var(--lav);font-weight:800;font-size:13px;white-space:nowrap}
+.sim li a.cmpw{color:#9d90c6;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.sim li a.cmpw:hover{color:var(--w)}
+.career{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.career ol{margin:8px 0 0;padding:0 0 0 2px;list-style:none;display:grid;gap:0;border-left:2px solid #2c1d57}
+.career li{padding:6px 0 6px 14px;position:relative;font-size:14px;color:#e9e4f7}
+.career li::before{content:"";position:absolute;left:-6px;top:13px;width:10px;height:10px;border-radius:50%;background:#2c1d57}
+.career li:first-child::before{background:var(--lav)}
+.career li small{display:block;color:#9d90c6;font-size:12px}
+.hint-empty{padding:34px 18px;text-align:center;color:#b9aed6}
+.hint-empty b{display:block;font:400 30px Anton,Impact,sans-serif;text-transform:uppercase;color:var(--w);margin-bottom:6px}
+.inc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.inc div{padding:12px 14px;border-radius:12px;background:#0c0620;border:1px solid #241850;font-size:14px;color:#cfc4ec}
+.inc b{display:block;color:var(--w);font-size:15px;margin-bottom:2px}
+@media(max-width:760px){
+.inc{grid-template-columns:1fr 1fr}
+.cmp-pick{grid-template-columns:1fr;gap:10px}.cmp-vs{display:none}
+.pc.b{flex-direction:row;text-align:left}.pc.b .meta{justify-content:flex-start}.pc.b .chg{margin-left:auto;margin-right:0}
+.row{grid-template-columns:1fr 92px 1fr;gap:6px}.row .bar{display:none}.row .va,.row .vb{font-size:20px}.row .l{font-size:12px}
+.edges,.two,.val,.sim,.career{grid-template-columns:1fr}
+.pc .face{width:52px;height:52px}
+}
+
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <div class="links" id="navlinks">
+      <a href="matches.html">Matches</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html">Games</a>
+      <a href="blog.html">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="pro-head">
+      <div><span class="pro-chip">Players</span><h1 class="gtitle">Compare <em>players</em></h1><p class="gsub">Any two players side by side: rating, stats per 90, form and careers. Creators also get percentiles, Overplay Value, form charts and a post graphic.</p></div>
+      <div class="cmp-actions" id="acts" hidden><button class="pro-btn ghost sm" type="button" id="swap">Swap</button><button class="pro-btn ghost sm" type="button" id="share">Copy link</button><button class="pro-btn sm" type="button" id="post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5L5 21"/></svg>Make a post</button></div>
+    </div>
+    <div class="cmp-pick">
+      <div class="cmp-slot" id="slotA"></div>
+      <div class="cmp-vs" aria-hidden="true">VS</div>
+      <div class="cmp-slot" id="slotB"></div>
+    </div>
+    <div id="out"></div>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="flinks"><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="index.html#collaborate">Work with us</a><a href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js"></script>
+<script src="acct.js"></script>
+<script src="pro.js"></script>
+<script>
+
+const $ = id => document.getElementById(id), esc = OP.esc, money = OP_PRO.money;
+const LG = { "eng.1": "Premier League", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "esp.2": "LaLiga Hypermotion" };
+const POSN = { G: "Goalkeeper", D: "Defender", M: "Midfielder", F: "Forward" };
+const AX = { G: ["sv", "gc", "cs", "pas", "pacc"], D: ["tk", "int", "blk", "duw", "dup", "pas", "pacc", "kp", "drs"], M: ["g", "a", "kp", "sh", "pas", "pacc", "drs", "tk", "int", "duw"], F: ["g", "sot", "conv", "a", "kp", "drs", "duw", "fd"] };
+const SL = { g: "Goals", a: "Assists", sh: "Shots", sot: "Shots on target", conv: "Shot conversion", kp: "Key passes", pas: "Passes", pacc: "Pass accuracy", drs: "Dribbles won", drp: "Dribble success", tk: "Tackles", int: "Interceptions", blk: "Blocks", duw: "Duels won", dup: "Duel success", fd: "Fouls drawn", fc: "Fouls committed", sv: "Saves", gc: "Goals conceded", cs: "Clean sheets" };
+const PCTK = new Set(["conv", "pacc", "drp", "dup"]), LOW = new Set(["fc", "gc"]);
+let ALL = [], BY = {}, ST = null, SC = null, A = null, B = null;
+const q = new URLSearchParams(location.search);
+const idOf = v => /^\d{1,9}$/.test(v || "") ? +v : null;
+const X = (p, k) => (p.x && p.x[k]) || 0;
+function p90(p, k) {
+  const m = p.min || 0; if (!m) return null;
+  if (k === "pacc") return X(p, "pas") >= 50 ? 100 * X(p, "pacc") / X(p, "pas") : null;
+  if (k === "dup") return X(p, "du") >= 10 ? 100 * X(p, "duw") / X(p, "du") : null;
+  if (k === "drp") return X(p, "dra") >= 5 ? 100 * X(p, "drs") / X(p, "dra") : null;
+  if (k === "conv") return X(p, "sh") >= 5 ? 100 * (p.g || 0) / X(p, "sh") : null;
+  if ((k === "sv" || k === "gc" || k === "cs") && p.pos !== "G") return null;
+  const v = k === "g" || k === "a" ? (p[k] || 0) : X(p, k);
+  return v * 90 / m;
+}
+const fmt = (k, v) => v == null ? "–" : PCTK.has(k) ? Math.round(v) + "%" : v.toFixed(2);
+async function fromPm(id) {
+  try {
+    const r = await fetch(`data/pm/${id}.json`); if (!r.ok) return null; const d = await r.json(); if (!d.p) return null;
+    const s = d.s || [], mins = s.reduce((t, x) => t + (x[2] || 0), 0), apps = s.reduce((t, x) => t + (x[1] || 0), 0);
+    const rr = mins ? Math.round(10 * s.reduce((t, x) => t + (x[3] || 0) * (x[2] || 0), 0) / mins) / 10 : null;
+    const m = d.m || [];
+    return { id, full: d.p.name, name: d.p.name, team: d.p.team, teamId: d.p.teamId, pos: d.p.pos || "M", apps, min: mins, r: rr, g: m.reduce((t, x) => t + (x[9] || 0), 0), a: m.reduce((t, x) => t + (x[10] || 0), 0), x: {}, lg: null, partial: true };
+  } catch (e) { return null; }
+}
+async function get(id) { return id == null ? null : BY[id] || await fromPm(id); }
+
+function slot(which) {
+  const el = $(which === "a" ? "slotA" : "slotB"), p = which === "a" ? A : B;
+  if (!p) {
+    el.innerHTML = `<div class="find"><label class="sr" for="in${which}">Player ${which === "a" ? "one" : "two"}</label><input id="in${which}" placeholder="${which === "a" ? "Search the first player" : "Search a player to compare"}"></div>`;
+    OP.search($("in" + which), () => ALL, pl => { if (which === "a") A = pl; else B = pl; go(); });
+    return;
+  }
+  const s = SC && SC[p.id];
+  el.innerHTML = `<div class="pc ${which}"><div class="face">${p.teamId ? `<img src="https://media.api-sports.io/football/teams/${Number(p.teamId)}.png" alt="" style="width:62%;height:62%;object-fit:contain">` : esc((p.full || p.name || "?").slice(0, 1))}</div><div style="min-width:0">
+    <a class="nm" href="player.html?id=${p.id}">${esc(p.full || p.name)}</a>
+    <div class="meta">${OP.crest(p.teamId)}<span>${esc(p.team || "")}</span>${p.flag ? OP.flag(p.flag) : ""}<span>${esc(POSN[p.pos] || "")}${p.age ? " · " + p.age : ""}</span></div>
+    ${s && s.role ? `<div class="role"><span class="pro-chip">${esc(s.role)}</span></div>` : ""}</div>
+    <div class="chg"><button type="button" data-chg="${which}">Change</button></div></div>`;
+}
+function url() {
+  const u = new URL(location.href); u.search = "";
+  if (A) u.searchParams.set("a", A.id); if (B) u.searchParams.set("b", B.id);
+  history.replaceState(null, "", u.pathname + u.search);
+  return u.href;
+}
+function row(label, va, vb, fa, fb, opt) {
+  opt = opt || {};
+  const better = va == null || vb == null || va === vb ? -1 : (opt.low ? (va < vb ? 0 : 1) : (va > vb ? 0 : 1));
+  return `<div class="row"><div class="va${better === 0 ? " win" : ""}">${fa}${opt.pa !== undefined ? `<span class="pct">${opt.pa == null ? "" : opt.pa}</span><span class="bar" aria-hidden="true"><i style="width:${Math.max(3, opt.pa || 0)}%"></i></span>` : ""}</div><div class="l">${esc(label)}${opt.note ? `<br><small style="color:#7d6db3;font-weight:600">${esc(opt.note)}</small>` : ""}</div><div class="vb${better === 1 ? " win" : ""}">${opt.pb !== undefined ? `<span class="bar" aria-hidden="true"><i style="width:${Math.max(3, opt.pb || 0)}%"></i></span><span class="pct">${opt.pb == null ? "" : opt.pb}</span>` : ""}${fb}</div></div>`;
+}
+function free() {
+  const r = (lbl, k, f) => row(lbl, f(A), f(B), fmtv(f(A), k), fmtv(f(B), k));
+  const fmtv = (v, k) => v == null ? "–" : k === "r" ? v.toFixed(1) : k === "int" ? String(Math.round(v)) : k === "p" ? Math.round(v) + "%" : v.toFixed(2);
+  const ga90 = p => p.min ? ((p.g || 0) + (p.a || 0)) * 90 / p.min : null;
+  const keys = A.pos === "G" && B.pos === "G" ? ["sv", "gc", "pacc", "pas"] : ["sh", "kp", "pacc", "drs", "tk", "int", "duw"];
+  return `<section class="pro-card"><div class="ch"><div><h2>Season</h2><p>Overplay Rating and stats per 90 minutes, all competitions in our data.</p></div></div><div class="rows">
+    ${r("Overplay Rating", "r", p => p.r ?? null)}
+    ${r("Appearances", "int", p => p.apps ?? null)}
+    ${r("Minutes", "int", p => p.min ?? null)}
+    ${r("Goals", "int", p => p.g ?? null)}
+    ${r("Assists", "int", p => p.a ?? null)}
+    ${r("Goals + assists per 90", "", ga90)}
+    ${keys.map(k => row(SL[k] + (PCTK.has(k) ? "" : " per 90"), p90(A, k), p90(B, k), fmt(k, p90(A, k)), fmt(k, p90(B, k)), { low: LOW.has(k) })).join("")}
+  </div></section>`;
+}
+function verdict(sa, sb) {
+  const ax = AX[A.pos] || AX.M, aw = [], bw = [];
+  for (const k of new Set([...ax, ...(AX[B.pos] || [])])) {
+    const pa = sa.pc[k], pb = sb.pc[k]; if (pa == null || pb == null) continue;
+    const d = pa - pb; if (d >= 8) aw.push([k, d, pa, pb]); else if (d <= -8) bw.push([k, -d, pa, pb]);
+  }
+  aw.sort((x, y) => y[1] - x[1]); bw.sort((x, y) => y[1] - x[1]);
+  const an = esc(A.full), bn = esc(B.full);
+  const s = [];
+  if (A.r && B.r) {
+    if (Math.abs(A.r - B.r) < .05) s.push(`<b>${an}</b> and <b>${bn}</b> have the same Overplay Rating this season (${A.r.toFixed(1)}).`);
+    else { const [w, l, wr, lr] = A.r > B.r ? [an, bn, A.r, B.r] : [bn, an, B.r, A.r]; s.push(`<b>${w}</b> rates higher this season: <mark>${wr.toFixed(1)}</mark> against ${lr.toFixed(1)} for ${l}.`); }
+  }
+  const tot = aw.length + bw.length;
+  if (tot) s.push(`Against players in their own position, ${an} is clearly ahead in ${aw.length} of the ${tot} areas where they differ, ${bn} in ${bw.length}.`);
+  const fa = sa.f || {}, fb = sb.f || {};
+  if (fa.trend != null && fb.trend != null) {
+    const hot = fa.trend > fb.trend ? [an, fa.trend] : [bn, fb.trend];
+    if (Math.abs(hot[1]) >= .15) s.push(`${hot[0]} is the one ${hot[1] > 0 ? "in better form" : "dipping less"}: last five matches ${hot[1] > 0 ? "+" : ""}${hot[1].toFixed(2)} against his season average.`);
+  }
+  if (fa.sd != null && fb.sd != null && Math.abs(fa.sd - fb.sd) >= .12) {
+    const [c, o] = fa.sd < fb.sd ? [an, bn] : [bn, an];
+    s.push(`${c} is the more consistent of the two (smaller swing between his good and bad matches than ${o}).`);
+  }
+  if (fa.big != null && fb.big != null) {
+    const [w, wv, l, lv] = fa.big >= fb.big ? [an, fa.big, bn, fb.big] : [bn, fb.big, an, fa.big];
+    s.push(`Against the top third of their leagues, ${w} averages ${wv.toFixed(1)} and ${l} ${lv.toFixed(1)}.`);
+  }
+  if (sa.v && sb.v) {
+    const ra = sa.v[0] / sb.v[0];
+    if (ra >= 1.25 || ra <= .8) { const [hi, lo, x] = ra > 1 ? [an, bn, ra] : [bn, an, 1 / ra]; s.push(`The Overplay estimate puts ${hi} at about ${x.toFixed(1)} times the value of ${lo}.`); }
+    else s.push(`Their Overplay estimates are close: ${money(sa.v[0])} and ${money(sb.v[0])}.`);
+  }
+  const li = (arr, who) => arr.slice(0, 4).map(([k, d, pa, pb]) => `<li><span>${esc(SL[k])}</span><span>${who === "a" ? pa : pb} vs ${who === "a" ? pb : pa}</span></li>`).join("") || `<li><span style="color:#9d90c6">No clear edge</span><span></span></li>`;
+  return `<section class="pro-card sect"><div class="ch"><div><span class="pro-eyb">Creator</span><h2>The Overplay verdict</h2><p>Written from the numbers below. Percentiles: 100 = best in his position in our leagues (min. ${ST.pool} minutes).</p></div></div>
+    <p class="verdict">${s.join(" ")}</p>
+    <div class="edges"><div class="edge"><h4>Where ${an} is ahead (percentile)</h4><ul>${li(aw, "a")}</ul></div><div class="edge"><h4>Where ${bn} is ahead (percentile)</h4><ul>${li(bw, "b")}</ul></div></div></section>`;
+}
+function radar(sa, sb) {
+  const ax = AX[A.pos === B.pos ? A.pos : A.pos] || AX.M, n = ax.length, cx = 260, cy = 235, R = 150;
+  const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * R * v / 100, cy + Math.sin(a) * R * v / 100]; };
+  let g = "";
+  [25, 50, 75, 100].forEach(l => { g += `<polygon points="${ax.map((_, i) => pt(i, l).join(",")).join(" ")}" fill="none" stroke="#2c1d57" stroke-width="1"/>`; });
+  ax.forEach((k, i) => { const [x, y] = pt(i, 100), [lx, ly] = pt(i, 122); g += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#2c1d57"/><text x="${lx}" y="${ly}" fill="#b9aed6" font-size="19" font-weight="700" font-family="Inter,sans-serif" text-anchor="${Math.abs(lx - cx) < 8 ? "middle" : lx > cx ? "start" : "end"}" dominant-baseline="middle">${esc(SL[k])}</text>`; });
+  const poly = (s, st) => `<polygon points="${ax.map((k, i) => pt(i, s.pc[k] ?? 0).join(",")).join(" ")}" ${st}/>`;
+  g += poly(sb, `fill="#f4f2ee14" stroke="#f4f2ee" stroke-width="2" stroke-dasharray="6 5"`) + poly(sa, `fill="#c3b2ff38" stroke="#c3b2ff" stroke-width="3"`);
+  const note = A.pos !== B.pos ? `<p class="pro-note" style="text-align:center;margin-top:6px">Different positions: each player is measured against his own position.</p>` : "";
+  return `<div class="pro-card radar"><div class="ch"><div><h2>Profile</h2><p>Percentile vs same position</p></div></div><svg viewBox="-80 -6 680 482" role="img" aria-label="Percentile profile of both players">${g}</svg>
+    <div class="legend"><span><i style="background:#c3b2ff"></i>${esc(A.full)}</span><span><i style="background:#f4f2ee"></i>${esc(B.full)}</span></div>${note}</div>`;
+}
+function formChart(da, db) {
+  const sa = (da && da.d && da.d.ser) || [], sb = (db && db.d && db.d.ser) || [];
+  if (!sa.length && !sb.length) return `<div class="pro-card form"><div class="ch"><div><h2>Form</h2></div></div><p class="pro-empty">No rated matches yet.</p></div>`;
+  const W = 560, H = 270, L = 38, Rr = 12, T = 14, Bt = 30, n = 15;
+  const xs = i => L + (W - L - Rr) * i / (n - 1), ys = v => T + (H - T - Bt) * (1 - (Math.max(4.5, Math.min(10, v)) - 4.5) / 5.5);
+  let g = "";
+  [5, 6, 7, 8, 9, 10].forEach(v => { g += `<line x1="${L}" x2="${W - Rr}" y1="${ys(v)}" y2="${ys(v)}" stroke="${v === 7 ? "#4a3590" : "#1f1442"}" ${v === 7 ? 'stroke-dasharray="4 4"' : ""}/><text x="${L - 8}" y="${ys(v)}" fill="#7d6db3" font-size="14" font-family="Inter,sans-serif" text-anchor="end" dominant-baseline="middle">${v}</text>`; });
+  const line = (s, col, w, dash) => { const off = n - s.length; const pts = s.map((m, i) => [xs(off + i), ys(m[1])]); return `<polyline points="${pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" ${dash ? 'stroke-dasharray="6 5"' : ""} stroke-linejoin="round"/>` + pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${w + 1.5}" fill="${col}"><title>${esc(s[i][0])} vs ${esc(s[i][2])}: ${s[i][1]}</title></circle>`).join(""); };
+  g += line(sb, "#f4f2ee", 2, true) + line(sa, "#c3b2ff", 3, false);
+  g += `<text x="${L}" y="${H - 8}" fill="#7d6db3" font-size="14" font-family="Inter,sans-serif">15 matches ago</text><text x="${W - Rr}" y="${H - 8}" fill="#7d6db3" font-size="14" font-family="Inter,sans-serif" text-anchor="end">latest</text>`;
+  return `<div class="pro-card form"><div class="ch"><div><h2>Form</h2><p>Match ratings, last 15 matches (30+ minutes)</p></div></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Match ratings of both players over their last 15 matches">${g}</svg>
+    <div class="legend"><span><i style="background:#c3b2ff"></i>${esc(A.full)}</span><span><i style="background:#f4f2ee"></i>${esc(B.full)}</span></div></div>`;
+}
+function vbox(p, s) {
+  if (!s || !s.v) return `<div class="vbox na"><span class="pro-eyb">${esc(p.full)}</span><div class="v">Not enough data</div><div class="rg">Too few minutes in our leagues for a solid estimate.</div></div>`;
+  const [v, lo, hi, c] = s.v, mx = hi * 1.1;
+  return `<div class="vbox"><span class="pro-eyb">${esc(p.full)}</span><div class="v">${money(v)}</div><div class="rbar" aria-hidden="true"><i style="left:${100 * lo / mx}%;right:${100 - 100 * hi / mx}%"></i><b style="left:calc(${100 * v / mx}% - 2px)"></b></div><div class="rg">Range ${money(lo)} – ${money(hi)} · confidence ${c === "high" ? "high" : "medium"}</div></div>`;
+}
+function deepRows(sa, sb) {
+  const fa = sa.f || {}, fb = sb.f || {}, rk = s => s.rk ? `${s.rk[0]} / ${s.rk[1]}` : "–";
+  const o = (l, a, b, f, low, note) => row(l, a, b, a == null ? "–" : f(a), b == null ? "–" : f(b), { low, note });
+  const f1 = v => v.toFixed(2), pc = v => v + "%";
+  return `<div class="pro-card"><div class="ch"><div><span class="pro-eyb">Creator</span><h2>Deep numbers</h2><p>From every rated match this season</p></div></div><div class="rows">
+    ${row("Rank in league, position", sa.rk ? sa.rk[0] : null, sb.rk ? sb.rk[0] : null, rk(sa), rk(sb), { low: true, note: "by Overplay Rating" })}
+    ${o("Last 5 matches", fa.l5, fb.l5, f1)}
+    ${o("Form vs season", fa.trend, fb.trend, v => (v > 0 ? "+" : "") + v.toFixed(2))}
+    ${o("Matches rated 7.0+", fa.g7, fb.g7, pc)}
+    ${o("Rating swing", fa.sd, fb.sd, f1, true, "lower = more consistent")}
+    ${o("Vs top third of the league", fa.big, fb.big, f1)}
+  </div></div>`;
+}
+function pctRows(sa, sb) {
+  const ks = [...new Set([...(AX[A.pos] || []), ...(AX[B.pos] || []), "g", "a", "sh", "kp", "pacc", "drs", "tk", "int", "duw", "dup", "fd", "fc"])];
+  return `<div class="pro-card"><div class="ch"><div><span class="pro-eyb">Creator</span><h2>Per 90 with percentiles</h2><p>Small number = percentile in his position</p></div></div><div class="rows">
+    ${ks.filter(k => sa.p90[k] != null || sb.p90[k] != null).map(k => row(SL[k] + (PCTK.has(k) ? "" : " /90"), sa.p90[k], sb.p90[k], fmt(k, sa.p90[k]), fmt(k, sb.p90[k]), { low: LOW.has(k), pa: sa.pc[k] ?? null, pb: sb.pc[k] ?? null })).join("")}
+  </div></div>`;
+}
+function simList(p, d) {
+  const L = (d && d.sim) || [];
+  if (!L.length) return `<div><span class="pro-eyb">Most similar to ${esc(p.full)}</span><p class="pro-empty">Not enough minutes for a profile.</p></div>`;
+  return `<div><span class="pro-eyb">Most similar to ${esc(p.full)}</span><ol>${L.map(([id, s]) => { const q = BY[id]; if (!q) return ""; return `<li><a class="pro-pl" href="player.html?id=${id}">${OP.crest(q.teamId)}<span><b>${esc(q.full)}</b><small>${esc(q.team)}</small></span></a><span class="pct" title="Profile match">${s}%</span><a class="cmpw" href="compare.html?a=${p.id}&b=${id}">Compare</a></li>`; }).join("")}</ol></div>`;
+}
+let TR = null;
+function careers() {
+  const one = p => {
+    const L = (TR && TR[p.id]) || [], seen = new Set(), out = [];
+    for (const t of L) { const k = t.date.slice(0, 7) + t.to; if (seen.has(k)) continue; seen.add(k); out.push(t); }
+    return `<div><span class="pro-eyb">${esc(p.full)}</span>${out.length ? `<ol>${out.slice(0, 8).map(t => `<li>${esc(t.to)}<small>${esc(t.date.slice(0, 4))} · from ${esc(t.from)}${t.type ? " · " + esc(t.type) : ""}</small></li>`).join("")}</ol>` : `<p class="pro-empty">No moves in our records.</p>`}</div>`;
+  };
+  return `<section class="pro-card sect"><div class="ch"><div><h2>Careers</h2><p>Latest moves first</p></div></div><div class="career">${one(A)}${one(B)}</div></section>`;
+}
+async function go() {
+  slot("a"); slot("b"); url();
+  const out = $("out");
+  $("acts").hidden = !(A && B);
+  if (!A || !B) { out.innerHTML = `<div class="pro-card hint-empty"><b>${A ? "Pick a second player" : "Pick two players"}</b>Search by name. Share the page link to show the comparison to anyone.</div>`; return; }
+  document.title = `${A.full} vs ${B.full} · Compare · Overplay`;
+  const st = await OP_PRO.status();
+  let html = free();
+  if (st.creator) {
+    out.innerHTML = html + `<div class="pro-skel sect" aria-hidden="true"></div>`;
+    const sc = await OP_PRO.file("scout/players.json");
+    if (sc) { ST = sc; SC = {}; sc.players.forEach(p => SC[p.id] = p); slot("a"); slot("b"); }
+    const sa = SC && SC[A.id], sb = SC && SC[B.id];
+    if (!sa || !sb) {
+      html += `<section class="pro-card sect"><p class="pro-empty">${!sc ? "Creator data could not be loaded right now. Try again in a minute." : `Full profile not available for ${esc((!sa ? A : B).full)}: he has no minutes in our eight leagues this season.`}</p></section>`;
+    } else {
+      const [da, db] = await Promise.all([OP_PRO.file(`compare/deep-${sa.lg}.json`), OP_PRO.file(`compare/deep-${sb.lg}.json`)]);
+      const xa = da && da.players[A.id], xb = db && db.players[B.id];
+      html += verdict(sa, sb) + `<div class="two sect">${radar(sa, sb)}${formChart(xa, xb)}</div>`
+        + `<div class="two sect">${pctRows(sa, sb)}${deepRows(sa, sb)}</div>`
+        + `<section class="pro-card sect"><div class="ch"><div><span class="pro-eyb">Creator</span><h2>Overplay Value</h2><p>Overplay estimate: what a club would pay today, from a model trained on real transfer fees. Not an official market value.</p></div></div><div class="val">${vbox(A, sa)}${vbox(B, sb)}</div></section>`
+        + `<section class="pro-card sect"><div class="ch"><div><span class="pro-eyb">Creator</span><h2>Similar players</h2><p>Closest statistical profiles in the same position (percentage = how close the profile is)</p></div></div><div class="sim">${simList(A, xa)}${simList(B, xb)}</div></section>`;
+    }
+  } else {
+    html += `<section class="sect">${OP_PRO.lock({ title: "The full comparison is for creators", text: "Unlock the Overplay verdict, percentile profiles, form charts, deep numbers, Overplay Value, similar players and a ready-to-post graphic.", signedIn: st.signedIn })}
+      <div class="inc"><div><b>The Overplay verdict</b>Who is ahead, where and by how much</div><div><b>Percentile radar</b>Each stat vs his own position</div><div><b>Form chart</b>Last 15 match ratings</div><div><b>Overplay Value</b>Estimate with its range</div><div><b>Similar players</b>Closest profiles in our leagues</div><div><b>Make a post</b>1080 × 1350 graphic in one click</div></div></section>`;
+  }
+  out.innerHTML = html + `<div id="car"></div>`;
+  if (!TR) { try { const r = await fetch("data/transfers.json"); TR = r.ok ? await r.json() : {}; } catch (e) { TR = {}; } }
+  const car = $("car"); if (car) car.outerHTML = careers();
+}
+function postSpec() {
+  const sa = SC && SC[A.id], sb = SC && SC[B.id];
+  const ring = (A.r || 0) >= (B.r || 0) ? "a" : "b";
+  const last = s => s.trim().split(/\s+/).slice(-1)[0];
+  const w = ring === "a" ? A : B, l = ring === "a" ? B : A;
+  const keys = (AX[A.pos] || AX.M).slice(0, 5);
+  const rows = [["Goals + assists", (A.g || 0) + (A.a || 0), (B.g || 0) + (B.a || 0), (A.g || 0) + (A.a || 0) === (B.g || 0) + (B.a || 0) ? -1 : (A.g || 0) + (A.a || 0) > (B.g || 0) + (B.a || 0) ? 0 : 1]];
+  keys.forEach(k => { const va = sa ? sa.p90[k] : p90(A, k), vb = sb ? sb.p90[k] : p90(B, k); if (va == null && vb == null) return; rows.push([SL[k] + (PCTK.has(k) ? "" : " per 90"), fmt(k, va), fmt(k, vb), va == null || vb == null || va === vb ? -1 : (LOW.has(k) ? (va < vb ? 0 : 1) : (va > vb ? 0 : 1))]); });
+  if (sa && sb && sa.v && sb.v) rows.push(["Overplay estimate", money(sa.v[0]), money(sb.v[0]), sa.v[0] === sb.v[0] ? -1 : sa.v[0] > sb.v[0] ? 0 : 1]);
+  return { tag: "Comparison", head: `${last(w.full)} [${Math.abs((A.r || 0) - (B.r || 0)) < .05 ? "level with" : "rates above"}] ${last(l.full)}`, sub: `Overplay Rating this season · ${A.lg && A.lg === B.lg ? LG[A.lg] : `${LG[A.lg] || A.team} vs ${LG[B.lg] || B.team}`}`, kind: "duel",
+    a: { name: A.full, sub: A.team, big: A.r != null ? A.r.toFixed(1) : "–", crest: `crests/${A.teamId}.png` }, b: { name: B.full, sub: B.team, big: B.r != null ? B.r.toFixed(1) : "–", crest: `crests/${B.teamId}.png` },
+    bigLabel: "Overplay Rating", ring, rows, file: `${A.full}-vs-${B.full}` };
+}
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-chg]"); if (c) { if (c.dataset.chg === "a") A = null; else B = null; go().then(() => { const i = $("in" + c.dataset.chg); if (i) i.focus(); }); }
+});
+$("swap").addEventListener("click", () => { [A, B] = [B, A]; go(); });
+$("share").addEventListener("click", async () => { const u = url(); try { await navigator.clipboard.writeText(u); OP.toast("Link copied"); } catch (e) { prompt("Copy this link", u); } });
+$("post").addEventListener("click", async () => { const st = await OP_PRO.status(); if (!st.creator) { location.href = "account.html#upgrade"; return; } OP_PRO.post(postSpec()); });
+OP.load().then(async ps => {
+  ALL = ps; ps.forEach(p => BY[p.id] = p);
+  [A, B] = await Promise.all([get(idOf(q.get("a"))), get(idOf(q.get("b")))]);
+  if (A && B && A.id === B.id) B = null;
+  go();
+}).catch(() => { $("out").innerHTML = `<div class="pro-card hint-empty"><b>Could not load players</b>Check your connection and reload the page.</div>`; });
+
+</script>
+</body>
+</html>

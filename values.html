@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Overplay Value tracker · Overplay</title>
+<meta name="description" content="Overplay Value tracker for creators: estimated transfer values, risers and fallers, filters and followed players.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overplay">
+<meta property="og:title" content="Overplay Value tracker · Overplay">
+<meta property="og:description" content="Overplay Value tracker for creators: estimated transfer values, risers and fallers, filters and followed players.">
+<meta property="og:url" content="https://overplay.info/values.html">
+<meta property="og:image" content="https://overplay.info/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Overplay">
+<meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="games.css">
+<style>
+
+/* page parts */
+.pro-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.pro-head .gtitle{margin-top:8px}
+.pro-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#c3b2ff1a;color:var(--lav);font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pro-card{background:#120a2b;border:1px solid #2c1d57;border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+.pro-card h2{font:400 clamp(24px,3vw,32px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+.pro-card .ch{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pro-card .ch p{color:#b9aed6;font-size:14px;margin-top:4px}
+.pro-grid{display:grid;gap:16px}
+.pro-note{color:#9d90c6;font-size:13px;line-height:1.5}
+.pro-empty{color:#b9aed6;font-size:15px;padding:18px 0}
+.pro-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.pro-tbl th{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6;text-align:left;padding:8px 8px;border-bottom:1px solid #2c1d57;white-space:nowrap}
+.pro-tbl td{padding:10px 8px;border-bottom:1px solid #1f1442;vertical-align:middle}
+.pro-tbl tr:last-child td{border-bottom:0}
+.pro-tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pro-tbl th.num{text-align:right}
+.pro-tbl button.sort{all:unset;cursor:pointer}
+.pro-tbl button.sort:hover{color:var(--w)}
+.pro-tbl button.sort[aria-sort]{color:var(--lav)}
+.pro-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+.pro-pl{display:flex;align-items:center;gap:10px;min-width:0;color:var(--w);text-decoration:none}
+.pro-pl b{font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pro-pl small{display:block;color:#9d90c6;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pro-pl:hover b{text-decoration:underline}
+.pro-pl .crest{width:24px;height:24px}
+.up{color:#5fd69a}.dn{color:#ff8f9a}
+.pro-fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pro-fld>span{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6}
+.pro-fld select,.pro-fld input{width:100%;min-height:44px;font:600 16px Inter,sans-serif;padding:8px 12px;border-radius:10px;border:1.5px solid #2c1d57;background:#07051a;color:var(--w);outline:none;-webkit-appearance:none;appearance:none}
+.pro-fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239d90c6' stroke-width='2'/%3E%3C/svg%3E");background-position:calc(100% - 12px) 50%;background-repeat:no-repeat;padding-right:34px}
+.pro-fld select:focus,.pro-fld input:focus{border-color:var(--lav)}
+.pro-star{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;color:#6f60a6}
+.pro-star:hover{background:#ffffff0d;color:var(--w)}
+.pro-star[aria-pressed=true]{color:var(--lav)}
+.pro-star svg{width:20px;height:20px}
+.cmp-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.hint-empty{padding:34px 18px;text-align:center;color:#b9aed6}
+.pro-skel{height:120px;border-radius:12px;background:#ffffff08}
+@media(max-width:560px){.pro-tbl .pro-pl b,.pro-tbl .pro-pl small{white-space:normal;overflow-wrap:break-word}.pro-tbl th{white-space:normal}.pro-tbl td:has(.pro-pl){min-width:128px}.pro-tbl td,.pro-tbl th{padding-left:5px;padding-right:5px}.pro-tbl .pro-pl{gap:8px}}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.tile{padding:16px;border-radius:14px;background:#120a2b;border:1px solid #2c1d57}
+.tile b{display:block;font:400 34px/1 Anton,Impact,sans-serif;color:var(--w);margin-top:6px}
+.tile small{color:#9d90c6;font-size:12px}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.mvl{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.mvl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:9px 10px;border-radius:10px;background:#0c0620}
+.mvl .num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.flt{display:grid;grid-template-columns:2fr repeat(5,1fr);gap:10px;margin-bottom:14px}
+.agef{display:flex;gap:6px}
+.vtbl td.v{font:400 20px Anton,Impact,sans-serif;letter-spacing:.01em}
+.vtbl .rg{color:#9d90c6;font:600 12px Inter,sans-serif;white-space:nowrap}
+.more{display:flex;justify-content:center;margin-top:14px}
+.cnt{color:#9d90c6;font-size:13px}
+.prev .pv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.prev .pv div{padding:16px;border-radius:12px;background:#0c0620;border:1px solid #241850;color:#cfc4ec;font-size:14px}
+.prev .pv b{display:block;color:var(--w);font-size:16px;margin-bottom:4px}
+@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}.flt{grid-template-columns:1fr 1fr}.flt .q{grid-column:1/-1}.mv{grid-template-columns:1fr}.prev .pv{grid-template-columns:1fr}}
+.show-s{display:none}@media(max-width:560px){.vtbl .hide-s{display:none}.vtbl .show-s{display:inline}.vtbl .rg{display:none}}
+
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <div class="links" id="navlinks">
+      <a href="matches.html">Matches</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html">Games</a>
+      <a href="blog.html">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="pro-head">
+      <div><span class="pro-chip">Creator</span><h1 class="gtitle">Overplay <em>Value</em> tracker</h1><p class="gsub">Every player with a solid Overplay estimate: what a club would pay today, from a model trained on real transfer fees. Risers and fallers after every update. Not an official market value.</p></div>
+      <div class="cmp-actions" id="acts" hidden><button class="pro-btn sm" type="button" id="post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5L5 21"/></svg>Make a post</button></div>
+    </div>
+    <div id="out"><div class="pro-skel" aria-hidden="true"></div></div>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="flinks"><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="index.html#collaborate">Work with us</a><a href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js"></script>
+<script src="acct.js"></script>
+<script src="pro.js"></script>
+<script>
+
+const $ = id => document.getElementById(id), esc = OP.esc, money = OP_PRO.money, STAR = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg>`;
+const POSN = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
+let D = null, FOL = new Set(), shown = 50, sortK = "v", sortD = -1;
+const F = { q: "", lg: "", pos: "", club: "", amin: "", amax: "" };
+function filtered() {
+  const q = OP.norm(F.q.trim());
+  return D.players.filter(p => (!F.lg || p.lg === F.lg) && (!F.pos || p.pos === F.pos) && (!F.club || String(p.ti) === F.club)
+    && (!F.amin || (p.age && p.age >= +F.amin)) && (!F.amax || (p.age && p.age <= +F.amax)) && (!q || OP.norm(p.n).includes(q) || OP.norm(p.t || "").includes(q)))
+    .sort((a, b) => { const x = a[sortK] ?? (sortD < 0 ? -1e12 : 1e12), y = b[sortK] ?? (sortD < 0 ? -1e12 : 1e12); return sortD * (x > y ? 1 : x < y ? -1 : 0) || b.v - a.v; });
+}
+const chg = p => p.dv == null || p.dv === 0 ? `<span class="pro-note">–</span>` : `<span class="${p.dv > 0 ? "up" : "dn"}">${p.dv > 0 ? "+" : "−"}${money(Math.abs(p.dv))}</span>`;
+const plk = p => `<a class="pro-pl" href="player.html?id=${p.id}">${OP.crest(p.ti)}<span><b>${esc(p.n)}</b><small>${esc(p.t || "")}${p.lg && D.lgs[p.lg] ? " · " + esc(D.lgs[p.lg]) : ""}</small></span></a>`;
+const star = p => `<button class="pro-star" type="button" data-fol="${p.id}" aria-pressed="${FOL.has(p.id)}" aria-label="${FOL.has(p.id) ? "Unfollow" : "Follow"} ${esc(p.n)}">${STAR}</button>`;
+function table() {
+  const L = filtered(), th = (k, l, cls) => `<th class="${cls || ""}"><button class="sort" type="button" data-sort="${k}"${sortK === k ? ` aria-sort="${sortD < 0 ? "descending" : "ascending"}"` : ""}>${l}${sortK === k ? (sortD < 0 ? " ↓" : " ↑") : ""}</button></th>`;
+  $("tb").innerHTML = `<div class="pro-scroll"><table class="pro-tbl vtbl"><thead><tr><th></th><th>Player</th>${th("pos", "Pos", "hide-s")}${th("age", "Age", "num hide-s")}${th("r", "Rating", "num hide-s")}${th("v", `<span class="hide-s">Overplay estimate</span><span class="show-s">Value</span>`, "num")}${th("dv", "Change", "num")}</tr></thead><tbody>
+    ${L.slice(0, shown).map(p => `<tr><td style="width:40px">${star(p)}</td><td>${plk(p)}</td><td class="hide-s">${POSN[p.pos] || ""}</td><td class="num hide-s">${p.age ?? "–"}</td><td class="num hide-s">${p.r != null ? p.r.toFixed(1) : "–"}</td><td class="num v">${money(p.v)}<div class="rg">${money(p.lo)} – ${money(p.hi)}</div></td><td class="num">${chg(p)}</td></tr>`).join("") || `<tr><td colspan="7" class="pro-empty">No players match these filters.</td></tr>`}
+  </tbody></table></div>${L.length > shown ? `<div class="more"><button class="pro-btn ghost" type="button" id="more">Show more (${L.length - shown} left)</button></div>` : ""}`;
+  $("cnt").textContent = `${L.length.toLocaleString("en-GB")} player${L.length === 1 ? "" : "s"}`;
+}
+function movers() {
+  const ch = D.players.filter(p => p.dv);
+  if (!ch.length) return `<section class="pro-card" style="margin-bottom:16px"><div class="ch"><div><h2>Risers and fallers</h2><p>${D.prev ? "No value changed since " + esc(D.prev) + "." : `Tracking starts with this update (${esc(D.updated)}). Risers and fallers appear after the next daily update.`}</p></div></div></section>`;
+  const up = ch.filter(p => p.dv > 0).sort((a, b) => b.dv - a.dv).slice(0, 8), dn = ch.filter(p => p.dv < 0).sort((a, b) => a.dv - b.dv).slice(0, 8);
+  const li = p => `<li>${plk(p)}<span class="num">${money(p.v)}</span><span class="num ${p.dv > 0 ? "up" : "dn"}">${p.dv > 0 ? "+" : "−"}${money(Math.abs(p.dv))}${p.dp != null ? ` (${p.dp > 0 ? "+" : ""}${p.dp}%)` : ""}</span></li>`;
+  return `<div class="mv"><section class="pro-card"><div class="ch"><div><h2>Risers</h2><p>Since ${esc(D.prev)}</p></div></div><ol class="mvl">${up.map(li).join("") || `<li class="pro-note">None</li>`}</ol></section><section class="pro-card"><div class="ch"><div><h2>Fallers</h2><p>Since ${esc(D.prev)}</p></div></div><ol class="mvl">${dn.map(li).join("") || `<li class="pro-note">None</li>`}</ol></section></div>`;
+}
+function following() {
+  const L = D.players.filter(p => FOL.has(p.id));
+  return `<section class="pro-card" style="margin-bottom:16px" id="folc"><div class="ch"><div><h2>Following</h2><p>${L.length ? `${L.length} player${L.length === 1 ? "" : "s"} · also on your creator hub` : "Tap the star next to a player to follow his value."}</p></div></div>${L.length ? `<ol class="mvl">${L.map(p => `<li>${plk(p)}<span class="num">${money(p.v)}</span><span class="num">${chg(p)}</span></li>`).join("")}</ol>` : ""}</section>`;
+}
+function clubs() {
+  const m = new Map(); D.players.filter(p => !F.lg || p.lg === F.lg).forEach(p => { if (p.ti && p.t) m.set(String(p.ti), p.t); });
+  return [...m].sort((a, b) => a[1].localeCompare(b[1]));
+}
+function render() {
+  const tot = D.players.reduce((t, p) => t + p.v, 0), up = D.players.filter(p => p.dv > 0).length, dn = D.players.filter(p => p.dv < 0).length;
+  $("out").innerHTML = `<div class="tiles"><div class="tile"><small>Players valued</small><b>${D.players.length.toLocaleString("en-GB")}</b></div><div class="tile"><small>Combined estimate</small><b>${money(tot)}</b></div><div class="tile"><small>Up / down since last update</small><b>${up} / ${dn}</b></div><div class="tile"><small>Updated</small><b>${esc(new Date(D.updated + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }))}</b></div></div>
+    ${movers()}<div id="fol">${following()}</div>
+    <section class="pro-card"><div class="ch"><div><h2>All players</h2><p class="cnt" id="cnt"></p></div></div>
+    <div class="flt">
+      <label class="pro-fld q"><span>Search</span><input id="fq" type="search" placeholder="Player or club" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <label class="pro-fld"><span>League</span><select id="flg"><option value="">All leagues</option>${Object.entries(D.lgs).filter(([k]) => !k.startsWith("uefa")).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select></label>
+      <label class="pro-fld"><span>Club</span><select id="fclub"></select></label>
+      <label class="pro-fld"><span>Position</span><select id="fpos"><option value="">All</option><option value="G">Goalkeepers</option><option value="D">Defenders</option><option value="M">Midfielders</option><option value="F">Forwards</option></select></label>
+      <label class="pro-fld"><span>Min age</span><input id="famin" type="number" inputmode="numeric" min="15" max="45" placeholder="Any"></label>
+      <label class="pro-fld"><span>Max age</span><input id="famax" type="number" inputmode="numeric" min="15" max="45" placeholder="Any"></label>
+    </div><div id="tb"></div><p class="pro-note" style="margin-top:12px">${esc(D.note)} Shown only when the estimate is solid (enough minutes this season or last); ranges show the likely band.</p></section>`;
+  fillClubs(); table();
+  $("fq").addEventListener("input", e => { F.q = e.target.value; shown = 50; table(); });
+  $("flg").addEventListener("change", e => { F.lg = e.target.value; F.club = ""; fillClubs(); shown = 50; table(); });
+  $("fclub").addEventListener("change", e => { F.club = e.target.value; shown = 50; table(); });
+  $("fpos").addEventListener("change", e => { F.pos = e.target.value; shown = 50; table(); });
+  $("famin").addEventListener("input", e => { F.amin = e.target.value; shown = 50; table(); });
+  $("famax").addEventListener("input", e => { F.amax = e.target.value; shown = 50; table(); });
+}
+function fillClubs() { $("fclub").innerHTML = `<option value="">All clubs</option>` + clubs().map(([id, n]) => `<option value="${id}"${F.club === id ? " selected" : ""}>${esc(n)}</option>`).join(""); }
+document.addEventListener("click", async e => {
+  const s = e.target.closest("[data-sort]"); if (s) { const k = s.dataset.sort; if (sortK === k) sortD = -sortD; else { sortK = k; sortD = k === "age" ? 1 : -1; } table(); return; }
+  if (e.target.id === "more") { shown += 100; table(); return; }
+  const f = e.target.closest("[data-fol]");
+  if (f) { const on = await OP_PRO.follows.toggle(+f.dataset.fol); document.querySelectorAll(`[data-fol="${f.dataset.fol}"]`).forEach(b => b.setAttribute("aria-pressed", String(on))); $("fol").innerHTML = following(); OP.toast(on ? "Following" : "Unfollowed"); }
+});
+$("post").addEventListener("click", () => {
+  const byChange = sortK === "dv";
+  const L = (byChange ? filtered() : filtered().sort((a, b) => b.v - a.v)).slice(0, 6); if (!L.length) return OP.toast("No players to post");
+  const scope = [F.club ? clubs().find(c => c[0] === F.club)?.[1] : D.lgs[F.lg], F.pos ? { G: "goalkeepers", D: "defenders", M: "midfielders", F: "forwards" }[F.pos] : "players"].filter(Boolean).join(" ");
+  OP_PRO.post({ tag: "Overplay Value", head: byChange ? `The [biggest ${sortD < 0 ? "risers" : "fallers"}] in Overplay Value` : `The most valuable [${scope || "players"}]`, sub: `Overplay estimate · ${new Date(D.updated + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`, kind: "list",
+    rows: L.map((p, i) => [i + 1, p.n, `${p.t || ""}${p.age ? " · " + p.age : ""}`, byChange && p.dv ? (p.dv > 0 ? "+" : "−") + money(Math.abs(p.dv)) : money(p.v), p.ti ? `crests/${p.ti}.png` : null]), ring: 0, file: "overplay-value" });
+});
+(async () => {
+  const st = await OP_PRO.status();
+  if (!st.creator) {
+    $("out").innerHTML = `<div class="prev">${OP_PRO.lock({ title: "The Value tracker is for creators", text: "See the Overplay estimate for every player with real minutes, its range, risers and fallers after every update, filters by league, club, position and age, and follow the players you post about.", signedIn: st.signedIn })}
+      <div class="pv"><div><b>Around 2,800 players</b>Valued by a model trained on real transfer fees, with a range for each.</div><div><b>Risers and fallers</b>Who moved since the last update, and by how much.</div><div><b>Follow and post</b>Track your players on your hub and turn any list into a post.</div></div></div>`;
+    return;
+  }
+  const [d, fol] = await Promise.all([OP_PRO.file("values/latest.json"), OP_PRO.follows.list()]);
+  if (!d) { $("out").innerHTML = `<div class="pro-card hint-empty"><p class="pro-empty">The Value tracker could not be loaded right now. Try again in a minute.</p></div>`; return; }
+  D = d; FOL = fol; $("acts").hidden = false; render();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Predictions and track record · Overplay</title>
+<meta name="description" content="How often the Overplay match estimate picks the winner, and the creators' prediction game with weekly and season leaderboards.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overplay">
+<meta property="og:title" content="Predictions and track record · Overplay">
+<meta property="og:description" content="How often the Overplay match estimate picks the winner, and the creators' prediction game with weekly and season leaderboards.">
+<meta property="og:url" content="https://overplay.info/predictions.html">
+<meta property="og:image" content="https://overplay.info/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Overplay">
+<meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="games.css">
+<style>
+
+/* page parts */
+.pro-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.pro-head .gtitle{margin-top:8px}
+.pro-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#c3b2ff1a;color:var(--lav);font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pro-card{background:#120a2b;border:1px solid #2c1d57;border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+.pro-card h2{font:400 clamp(24px,3vw,32px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+.pro-card .ch{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pro-card .ch p{color:#b9aed6;font-size:14px;margin-top:4px}
+.pro-grid{display:grid;gap:16px}
+.pro-note{color:#9d90c6;font-size:13px;line-height:1.5}
+.pro-empty{color:#b9aed6;font-size:15px;padding:18px 0}
+.pro-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.pro-tbl th{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6;text-align:left;padding:8px 8px;border-bottom:1px solid #2c1d57;white-space:nowrap}
+.pro-tbl td{padding:10px 8px;border-bottom:1px solid #1f1442;vertical-align:middle}
+.pro-tbl tr:last-child td{border-bottom:0}
+.pro-tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pro-tbl th.num{text-align:right}
+.pro-tbl button.sort{all:unset;cursor:pointer}
+.pro-tbl button.sort:hover{color:var(--w)}
+.pro-tbl button.sort[aria-sort]{color:var(--lav)}
+.pro-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+.pro-pl{display:flex;align-items:center;gap:10px;min-width:0;color:var(--w);text-decoration:none}
+.pro-pl b{font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pro-pl small{display:block;color:#9d90c6;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pro-pl:hover b{text-decoration:underline}
+.pro-pl .crest{width:24px;height:24px}
+.up{color:#5fd69a}.dn{color:#ff8f9a}
+.pro-fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pro-fld>span{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6}
+.pro-fld select,.pro-fld input{width:100%;min-height:44px;font:600 16px Inter,sans-serif;padding:8px 12px;border-radius:10px;border:1.5px solid #2c1d57;background:#07051a;color:var(--w);outline:none;-webkit-appearance:none;appearance:none}
+.pro-fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239d90c6' stroke-width='2'/%3E%3C/svg%3E");background-position:calc(100% - 12px) 50%;background-repeat:no-repeat;padding-right:34px}
+.pro-fld select:focus,.pro-fld input:focus{border-color:var(--lav)}
+.pro-star{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;color:#6f60a6}
+.pro-star:hover{background:#ffffff0d;color:var(--w)}
+.pro-star[aria-pressed=true]{color:var(--lav)}
+.pro-star svg{width:20px;height:20px}
+.cmp-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.hint-empty{padding:34px 18px;text-align:center;color:#b9aed6}
+.pro-skel{height:120px;border-radius:12px;background:#ffffff08}
+@media(max-width:560px){.pro-tbl .pro-pl b,.pro-tbl .pro-pl small{white-space:normal;overflow-wrap:break-word}.pro-tbl th{white-space:normal}.pro-tbl td:has(.pro-pl){min-width:128px}.pro-tbl td,.pro-tbl th{padding-left:5px;padding-right:5px}.pro-tbl .pro-pl{gap:8px}}
+
+.rec{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
+.big{padding:20px;border-radius:16px;background:#120a2b;border:1px solid #2c1d57}
+.big b{display:block;font:400 clamp(48px,6vw,72px)/1 Anton,Impact,sans-serif;color:var(--w);margin:8px 0 6px}
+.big p{color:#b9aed6;font-size:14px;line-height:1.45}
+.big.key b{display:inline-block;padding:6px 18px;border-radius:999px;box-shadow:inset 0 0 0 3px var(--lav)}
+.cbar{display:grid;gap:8px}
+.cbar div{display:grid;grid-template-columns:minmax(0,170px) 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.cbar .t{height:10px;border-radius:5px;background:#1f1442;position:relative;overflow:hidden}
+.cbar .t i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#4a3590}
+.cbar .t i.hi{background:var(--lav)}
+.cbar .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.lst{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.lst li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#0c0620;font-size:14px}
+.lst a{color:var(--w);text-decoration:none}.lst a:hover{text-decoration:underline}
+.lst small{display:block;color:#9d90c6;font-size:12px;margin-top:2px}
+.ok{color:#5fd69a;font-weight:800}.no{color:#ff8f9a;font-weight:800}
+.gm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border-radius:12px;background:#0c0620}
+.gm .tm{font-weight:700;color:var(--w);line-height:1.35}
+.gm small{display:block;color:#9d90c6;font-size:12px;margin-top:3px}
+.hda{display:flex;gap:6px}
+.hda button{all:unset;cursor:pointer;min-width:54px;height:48px;border-radius:10px;display:grid;place-items:center;background:#ffffff08;box-shadow:inset 0 0 0 1.5px #3a2766;color:#e9e4f7;font:800 14px Inter,sans-serif;text-align:center;line-height:1.1}
+.hda button small{display:block;font-size:10px;font-weight:700;color:#9d90c6;margin:0}
+.hda button:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--lav)}
+.hda button[aria-pressed=true]{background:var(--lav);color:var(--pd);box-shadow:none}
+.hda button[aria-pressed=true] small{color:var(--pd)}
+.hda button:disabled{cursor:default;opacity:.55}
+.games{display:grid;gap:8px}
+.lb{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:l}
+.lb li{counter-increment:l;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;background:#0c0620;font-size:14px}
+.lb li::before{content:counter(l);font:400 20px Anton,Impact,sans-serif;color:#9d90c6;text-align:center}
+.lb li:first-child::before{color:var(--lav)}
+.lb b{color:var(--w)}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#0c0620}
+.tabs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:9px;font:800 13px Inter,sans-serif;color:#b9aed6}
+.tabs button[aria-selected=true]{background:#2a1a5a;color:var(--w)}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
+.cols>div{display:grid;gap:16px;min-width:0}
+@media(max-width:900px){.rec{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
+@media(max-width:480px){.gm{grid-template-columns:1fr}.hda button{flex:1}}
+
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <div class="links" id="navlinks">
+      <a href="matches.html">Matches</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html">Games</a>
+      <a href="blog.html">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="pro-head">
+      <div><span class="pro-chip">Predictions</span><h1 class="gtitle">Who will <em>win</em>?</h1><p class="gsub">The Overplay estimate gives every match a chance for a home win, a draw and an away win, made only from earlier matches. Here is how often it gets it right, and the creators' prediction game.</p></div>
+    </div>
+    <section id="rec"><div class="pro-skel" aria-hidden="true"></div></section>
+    <div class="cols"><div id="left"></div><div id="right"></div></div>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="flinks"><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="index.html#collaborate">Work with us</a><a href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js"></script>
+<script src="acct.js"></script>
+<script src="pro.js"></script>
+<script>
+
+const $ = id => document.getElementById(id), esc = OP.esc;
+const LGN = { "eng.1": "Premier League", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
+const pc = x => Math.round(x * 100) + "%";
+const when = ts => new Date(ts * 1000).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+let ST = null, PICKS = {}, scope = "week";
+function record(R) {
+  const a = R.all, s = R.strong, bt = (R.backtest || {}).All;
+  const comps = Object.entries(R.comps).filter(([, v]) => v.n >= 20).sort((x, y) => y[1].acc - x[1].acc);
+  $("rec").innerHTML = `<div class="rec">
+    <div class="big key"><span class="pro-eyb">Track record · this season</span><b>${pc(a.acc)}</b><p>Our favourite won ${a.hits.toLocaleString("en-GB")} of ${a.n.toLocaleString("en-GB")} matches, every estimate made before kick-off.${bt ? ` Always backing the home side would win about ${pc(bt.base_acc)}.` : ""}</p></div>
+    <div class="big"><span class="pro-eyb">When we were confident</span><b>${s.n ? pc(s.acc) : "–"}</b><p>Matches where the favourite had 60% or more: ${s.hits} of ${s.n} won.</p></div>
+    <div class="big"><span class="pro-eyb">Accuracy score</span><b>${a.brier != null ? a.brier.toFixed(3) : "–"}</b><p>Brier score of every estimate (0 is perfect, lower is better)${bt ? `; a no-skill estimate scores ${bt.base_brier.toFixed(3)}` : ""}.</p></div>
+  </div>
+  <div class="cols" style="margin-top:16px"><div><section class="pro-card"><div class="ch"><div><h2>By competition</h2><p>How often the favourite won (20+ matches)</p></div></div><div class="cbar">${comps.map(([c, v], i) => `<div><span>${esc(LGN[c] || R.names[c] || c)}</span><span class="t"><i class="${i === 0 ? "hi" : ""}" style="width:${Math.round(v.acc * 100)}%"></i></span><span class="num">${pc(v.acc)}</span></div>`).join("")}</div></section></div>
+  <div><section class="pro-card"><div class="ch"><div><h2>Latest calls</h2><p>Favourite before kick-off and the result</p></div></div><ul class="lst">${R.last.map(m => `<li><a href="match.html?id=${m.id}">${esc(m.h)} ${m.sc[0]}–${m.sc[1]} ${esc(m.a)}<small>${esc(LGN[m.lg] || "")} · favourite: ${m.fav === 1 ? "draw" : esc(m.fav === 0 ? m.h : m.a)} ${pc(m.p[m.fav])}</small></a><span class="${m.hit ? "ok" : "no"}">${m.hit ? "Right" : "Wrong"}</span></li>`).join("")}</ul></section></div></div>`;
+}
+async function upcoming() {
+  let m; try { m = await (await fetch("data/matches.json")).json(); } catch (e) { m = { comps: [] }; }
+  const now = Date.now() / 1000;
+  const L = m.comps.flatMap(c => c.matches.map(x => ({ ...x, c: c.code }))).filter(x => x.status === "NS" && x.ts > now && x.ts < now + 8 * 86400).sort((a, b) => a.ts - b.ts).slice(0, 30);
+  await Promise.all(L.map(async x => { try { const r = await fetch(`data/mx/${x.id}.json`); if (r.ok) { const d = await r.json(); x.p = d.pred && d.pred.p; } } catch (e) {} }));
+  return L;
+}
+function games(L) {
+  const can = ST.creator;
+  return `<section class="pro-card"><div class="ch"><div><span class="pro-eyb">Creator prediction game</span><h2>Your picks</h2><p>${can ? "Pick home, draw or away before kick-off. 1 point for every correct pick. You can change a pick until kick-off. Small numbers under each button: the Overplay estimate." : "Creators pick results before kick-off and climb the leaderboard."}</p></div></div>
+    ${can ? "" : `<div style="margin-bottom:14px">${OP_PRO.lock({ title: "Play against other creators", text: "Pick results before kick-off, collect points and see your name on the weekly and season leaderboard.", signedIn: ST.signedIn, compact: true })}</div>`}
+    ${L.length ? `<div class="games">${L.map(x => { const p = x.p, pk = PICKS[x.id]; const b = (k, i, lbl) => `<button type="button" data-pick="${k}" data-fx="${x.id}" aria-pressed="${pk === k}"${can ? "" : " disabled"} aria-label="${esc(lbl)}">${k === "H" ? "1" : k === "D" ? "X" : "2"}${p ? `<small>${pc(p[i])}</small>` : ""}</button>`;
+      return `<div class="gm"><div><div class="tm"><a href="match.html?id=${x.id}" style="color:inherit;text-decoration:none">${esc(x.h)} – ${esc(x.a)}</a></div><small>${esc(LGN[x.c] || "")} · ${esc(when(x.ts))}</small></div><div class="hda" role="group" aria-label="Your pick for ${esc(x.h)} against ${esc(x.a)}">${b("H", 0, x.h + " win")}${b("D", 1, "Draw")}${b("A", 2, x.a + " win")}</div></div>`; }).join("")}</div>` : `<p class="pro-empty">No matches in the next eight days. Check back soon.</p>`}</section>`;
+}
+async function board() {
+  const el = $("board"); if (!el) return;
+  let rows = null;
+  if (!OP_PRO.dev()) { try { const s = await ACCT.ready; if (s.sb) { const { data, error } = await s.sb.rpc("pro_leaderboard", { p_scope: scope }); rows = error ? null : data; } } catch (e) {} }
+  else rows = [];
+  el.innerHTML = rows == null ? `<p class="pro-empty">The leaderboard opens with the first scored picks.</p>` : rows.length ? `<ol class="lb">${rows.map(r => `<li><b>@${esc(r.username)}</b><span class="pro-note">${r.settled} settled</span><b>${r.points} pt${r.points === 1 ? "" : "s"}</b></li>`).join("")}</ol>` : `<p class="pro-empty">No scored picks ${scope === "week" ? "this week" : "this season"} yet. Be the first.</p>`;
+}
+async function loadPicks() {
+  if (!ST.creator) return;
+  if (OP_PRO.dev()) { try { PICKS = JSON.parse(localStorage.getItem("op.dev.picks") || "{}"); } catch (e) {} return; }
+  try { const s = await ACCT.ready; const { data } = await s.sb.from("pro_picks").select("fixture_id,pick"); (data || []).forEach(r => PICKS[r.fixture_id] = r.pick); } catch (e) {}
+}
+async function setPick(fx, k) {
+  const prev = PICKS[fx];
+  if (prev === k) return;
+  if (OP_PRO.dev()) { PICKS[fx] = k; localStorage.setItem("op.dev.picks", JSON.stringify(PICKS)); return true; }
+  const s = await ACCT.ready;
+  const r = prev ? await s.sb.from("pro_picks").update({ pick: k }).eq("fixture_id", fx).eq("user_id", s.user.id) : await s.sb.from("pro_picks").insert({ fixture_id: fx, pick: k });
+  if (r.error) { OP.toast(/row-level|policy|violates/i.test(r.error.message || "") ? "Picks close at kick-off" : "Could not save your pick"); return false; }
+  PICKS[fx] = k; return true;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-pick]");
+  if (b && !b.disabled) { const fx = +b.dataset.fx, k = b.dataset.pick; if (await setPick(fx, k)) { document.querySelectorAll(`[data-fx="${fx}"]`).forEach(x => x.setAttribute("aria-pressed", String(x.dataset.pick === k))); OP.toast("Pick saved"); } return; }
+  const t = e.target.closest("[data-scope]"); if (t) { scope = t.dataset.scope; document.querySelectorAll("[data-scope]").forEach(x => x.setAttribute("aria-selected", String(x === t))); board(); }
+});
+(async () => {
+  fetch("data/predrec.json").then(r => r.ok ? r.json() : null).then(R => { if (R && R.all && R.all.n) record(R); else $("rec").innerHTML = `<div class="pro-card"><p class="pro-empty">The track record appears after the first matches.</p></div>`; }).catch(() => { $("rec").innerHTML = ""; });
+  ST = await OP_PRO.status();
+  const [L] = await Promise.all([upcoming(), loadPicks()]);
+  $("left").innerHTML = games(L);
+  $("right").innerHTML = `<section class="pro-card"><div class="ch"><div><h2>Leaderboard</h2><p>Creators only · usernames and points</p></div><div class="tabs" role="tablist"><button type="button" role="tab" data-scope="week" aria-selected="true">This week</button><button type="button" role="tab" data-scope="season" aria-selected="false">Season</button></div></div><div id="board"><div class="pro-skel" style="height:80px"></div></div></section>
+    <section class="pro-card"><div class="ch"><div><h2>How it works</h2></div></div><p class="pro-note" style="font-size:14px">Picks are saved to your account and lock at kick-off. After the final whistle every correct pick scores 1 point. The weekly board runs Monday to Sunday (Amsterdam time); the season board since 1 July. The Overplay estimate is shown as a guide; it is not betting advice.</p></section>`;
+  board();
+})();
+
+</script>
+</body>
+</html>

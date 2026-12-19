@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797690301">
-<link rel="stylesheet" href="games.css?v=1797690301">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="games.css">
 <style>
 main{padding-top:14px}
 .wrap.sw{max-width:1760px;display:block}
@@ -300,8 +300,8 @@ kbd{font:700 11px Inter,sans-serif;background:#1c1240;border:1px solid #33235f;b
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797690301"></script>
-<script src="acct.js?v=1797690301"></script>
+<script src="games.js"></script>
+<script src="acct.js"></script>
 <script>
 
 const { esc, toast, load } = OP;
@@ -2237,6 +2237,16 @@ Promise.all([ACCT.ready, load(), fetch("data/tables.json").then(r => r.json())])
   else { const dr = getDraft(FK); if (dr && dr.j) { await loadJSON(dr.j); PRESET = dr.p || null; } else await applyPreset("leaders"); snap(true); projSave(); }
   left(); props(); layers(); bar(); zoomSync(); fit();
   setTimeout(thumbs, 300);
+  // a post graphic sent from a creator page ("Edit in studio"): added to your uploads and placed on the canvas
+  try {
+    const im = sessionStorage.getItem("op.studio.import");
+    if (im && im.startsWith("data:image/")) {
+      const nm = (sessionStorage.getItem("op.studio.import.name") || "overplay-post.jpg").replace(/[^\w.-]+/g, "-").slice(0, 60);
+      sessionStorage.removeItem("op.studio.import"); sessionStorage.removeItem("op.studio.import.name");
+      const bl = await (await fetch(im)).blob();
+      await uploadFiles([new File([bl], nm, { type: bl.type })], null);
+    }
+  } catch (e) { console.warn("post import skipped", e.message); }
 });
 
 
