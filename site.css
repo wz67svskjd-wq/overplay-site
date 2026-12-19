@@ -110,3 +110,10 @@ input.search,select.sel{font:16px Inter,sans-serif;min-height:46px;padding:0 14p
 
 .flogo{display:flex;align-items:center;gap:18px}
 footer .flogo .fopf{height:26px;width:auto}
+
+/* steady layout between pages: always reserve the scrollbar, keep the footer down while a page fills in, smooth page change */
+html{overflow-y:scroll;scrollbar-gutter:stable}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.15s}
+body>main,body>.sheet{min-height:calc(100vh - 78px)}
+#acctlink{max-width:170px;overflow:hidden;text-overflow:ellipsis}

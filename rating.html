@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=1797700700">
 <style>
 .top{padding:clamp(28px,4vw,48px) max(5vw,16px) 0}
 .top .wrap{border-bottom:1px solid var(--rule)}
@@ -93,8 +93,6 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
 <header class="top">
   <div class="wrap">
     <h1>Overplay Rating</h1>
-    <p>Every player, every match, rated 0 to 10.</p>
-    <div class="scale" id="scale"></div>
     <div class="tabs" id="tabs" role="group" aria-label="Competition"></div>
   </div>
 </header>
@@ -172,7 +170,6 @@ function show(d) {
   data = d;
   $("tabs").innerHTML = Object.entries(d.comps).map(([k, v]) => `<button type="button" data-c="${esc(k)}" aria-pressed="false">${esc(v)}</button>`).join("");
   const D = d.dist, f = x => x.toFixed(x < 1 ? 2 : 1) + "%";
-  $("scale").innerHTML = `<span>${R(6)} average game</span><span>${R(7)} or more in ${f(D.p7)} of games</span><span>${R(8)} or more in ${f(D.p8)}</span><span>${R(9)} or more in ${f(D.p9)}</span>`;
   drawTops();
   const want = (location.hash || "").slice(1).replace(/-/g, ".");
   if (d.comps[want]) filt.lg = want;

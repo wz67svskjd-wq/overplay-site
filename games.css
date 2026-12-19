@@ -64,7 +64,6 @@ body.g{background:var(--night);color:var(--w)}
 .gp .diff{margin-bottom:10px}
 @media(max-width:900px){
   .gp nav .wrap{flex-wrap:nowrap;padding:8px 0;justify-content:space-between}
-  .gp nav .home img{height:20px}
   .gp main{padding-top:8px}
   .gp .gtitle{font-size:28px}
   .gp .stat{gap:14px}.gp .stat b{font-size:24px}
@@ -133,16 +132,15 @@ html.gsheet-open,html.gsheet-open body{overflow:hidden}
 .cats{scroll-snap-type:x proximity;scroll-padding:0 16px}
 .cats button{scroll-snap-align:start}
 @media(max-width:900px){
-  .gp{--navh:56px}
+  .gp{--navh:64px}
   .gp nav{padding:0 max(16px,env(safe-area-inset-left,0px))}
-  .gp nav .wrap{min-height:56px;gap:8px;padding:0}
-  .gp nav .home img{height:18px}
+  .gp nav .wrap{min-height:64px;gap:8px;padding:0}
   .gp nav .gback{min-height:38px;padding:0 13px;border-width:1.5px;font-size:13px;gap:6px;margin-left:2px}
   .gp .menu-btn{min-height:38px;padding:0 11px;gap:8px;font-size:13px;border-width:1.5px}
   .gp .mb-ic{width:15px;gap:3px}
   .gp nav.open .mb-ic i:nth-child(1){transform:translateY(5px) rotate(45deg)}
   .gp nav.open .mb-ic i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
-  .gp nav .links{max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px)}
+  .gp nav .links{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px)}
   .gp nav.open .links{display:flex}
 }
 @media(max-width:760px){
