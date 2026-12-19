@@ -101,7 +101,7 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
 <main class="sheet" id="bank">
   <div class="wrap cols">
     <div>
-      <h2 id="title">Season ratings</h2>
+      <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><h2 id="title">Season ratings</h2><label class="sr" for="season">Season</label><select id="season" style="width:auto;min-height:40px;padding:6px 12px;border-radius:10px;font:inherit"><option value="">2026/27</option><option value="2025">2025/26</option><option value="2024">2024/25</option></select></div>
       <p class="sub" style="margin:4px 0 14px;color:var(--mute,#8a83a3)">A season rating is the average of a player's match ratings, weighted by minutes. Players need 40% of their team's minutes to appear.</p>
       <div class="bar">
         <label class="sr" for="q">Search players or clubs</label>
@@ -152,7 +152,7 @@ let data = null, filt = { q: "", lg: "eng.1", p: "" }, shown = 50;
 function draw() {
   const q = filt.q.toLowerCase();
   $("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === filt.lg));
-  $("title").textContent = (data.comps[filt.lg] || "") + " season ratings";
+  $("title").textContent = (data.comps[filt.lg] || "") + " season ratings" + (data.label ? " " + data.label : "");
   const base = data.players.filter(p => p[2] === filt.lg && (!filt.p || p[3] === filt.p));
   const rk = new Map(base.map((p, i) => [p, i + 1]));  // searching keeps each player's real rank
   const list = base.filter(p => !q || p[0].toLowerCase().includes(q) || p[1].toLowerCase().includes(q));
@@ -162,7 +162,13 @@ function draw() {
   try { history.replaceState(null, "", "#" + filt.lg.replace(/\./g, "-")); } catch (e) {}
 }
 
-fetch("data/ratings.json").then(r => r.json()).then(d => {
+let SEASON = "", CACHE = {};
+function load(yr) {
+  const url = yr ? `data/ratings-${yr}.json` : "data/ratings.json";
+  const got = CACHE[url] ? Promise.resolve(CACHE[url]) : fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  return got.then(d => { CACHE[url] = d; return d; });
+}
+function show(d) {
   data = d;
   $("tabs").innerHTML = Object.entries(d.comps).map(([k, v]) => `<button type="button" data-c="${esc(k)}" aria-pressed="false">${esc(v)}</button>`).join("");
   const D = d.dist, f = x => x.toFixed(x < 1 ? 2 : 1) + "%";
@@ -170,8 +176,12 @@ fetch("data/ratings.json").then(r => r.json()).then(d => {
   drawTops();
   const want = (location.hash || "").slice(1).replace(/-/g, ".");
   if (d.comps[want]) filt.lg = want;
+  if (!d.comps[filt.lg]) filt.lg = Object.keys(d.comps)[0];
   draw();
-}).catch(() => { $("rows").innerHTML = `<tr><td colspan="6" class="l">Ratings could not load. Try again later.</td></tr>`; });
+}
+const fail = () => { $("rows").innerHTML = `<tr><td colspan="6" class="l">Ratings could not load. Try again later.</td></tr>`; };
+load("").then(show).catch(fail);
+$("season").addEventListener("change", e => { SEASON = e.target.value; shown = 50; load(SEASON).then(show).catch(fail); });
 
 $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filt.lg = b.dataset.c; shown = 50; draw(); });
 $("q").addEventListener("input", e => { filt.q = e.target.value.trim(); shown = 50; draw(); });
