@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797638066">
-<link rel="stylesheet" href="games.css?v=1797638066">
+<link rel="stylesheet" href="site.css?v=1797639822">
+<link rel="stylesheet" href="games.css?v=1797639822">
 <style>
 a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;text-underline-offset:3px}
 .pimg{margin:12px 0 4px}.pimg img{display:block;width:100%;max-height:560px;object-fit:cover;border-radius:12px;background:#eee}
@@ -36,6 +36,8 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
 .ptile{position:relative;background:#f1ecfb;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;min-height:130px;height:100%;border-left:4px solid #1d0f38}
 .ptile span{font:800 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5b3fa0}
 .ptile b{font:400 26px/1 Anton,Impact,sans-serif;text-transform:uppercase;color:#1d0f38}
+.ptile.ph{background-size:cover;background-position:center;border-left-color:#c3b2ff}.ptile.ph span{color:#c3b2ff}.ptile.ph b{color:#fff}.ptile.ph small{color:#e6dfff}
+.pfig{margin:0 0 22px}.pfig img{display:block;width:100%;max-height:460px;object-fit:cover;border-radius:6px}.pfig figcaption{font:500 12px Inter,sans-serif;color:#6b5f8c;margin-top:6px}.pfig a{color:#5b3fa0}
 .ptile small{font:600 12px Inter,sans-serif;color:#6b5f8c}
 .cd .ptile{aspect-ratio:16/9;min-height:0}
 .pnote{background:#f6f2ff;border-left:4px solid #5b3fa0;padding:12px 16px;margin:18px 0;font:500 15px/1.5 Inter,sans-serif;color:#3a2f58}
@@ -364,8 +366,8 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797638066"></script>
-<script src="acct.js?v=1797638066"></script>
+<script src="games.js?v=1797639822"></script>
+<script src="acct.js?v=1797639822"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -460,8 +462,10 @@ const byline = a => `<span class="mt"><b>${esc(a.author || "Overplay")}</b> · $
 const card = a => `<a class="cd" href="#a=${a.slug}">${tile(a, "md")}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${byline(a)}</div></a>`;
 const row = a => `<a class="rw" href="#a=${a.slug}">${tile(a, "sm")}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${byline(a)}</div></a>`;
 
-const ptile = a => `<div class="ptile"><span>${esc(a.publisher)}</span><b>Analysis</b><small>${esc(a.author)}</small></div>`;
-const pby = a => `<span class="mt">${esc(a.author)} · ${esc((a.role || "").split(", ").slice(-1)[0])} · ${fdate(a.date, true)}</span>`;
+const okPhoto = ph => ph && typeof ph.src === "string" && /^https:\/\/upload\.wikimedia\.org\//.test(ph.src);
+const ptile = a => okPhoto(a.photo) ? `<div class="ptile ph" style="background-image:linear-gradient(180deg,#1d0f3800 30%,#1d0f38d9),url('${esc(a.photo.src)}')"><span>${esc(a.publisher)}</span><b>${a.translated_from ? "Match report" : "Analysis"}</b><small>${esc(a.author)}</small></div>` : `<div class="ptile"><span>${esc(a.publisher)}</span><b>${a.translated_from ? "Match report" : "Analysis"}</b><small>${esc(a.author)}</small></div>`;
+const photoCredit = ph => `Photo: <a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.artist || "Wikimedia Commons")}</a>, ${ph.licence_url ? `<a href="${esc(ph.licence_url)}" target="_blank" rel="noopener">${esc(ph.licence)}</a>` : esc(ph.licence)}, via Wikimedia Commons`;
+const pby = a => `<span class="mt">${[esc(a.author), esc((a.role || "").split(", ").slice(-1)[0]), fdate(a.date, true)].filter(Boolean).join(" · ")}</span>`;
 const prow = a => `<a class="rw" href="#c=${a.id}">${ptile(a)}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${pby(a)}</div></a>`;
 const pcard = a => `<a class="cd" href="#c=${a.id}">${ptile(a)}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${pby(a)}</div></a>`;
 function partnerArticle(id) {
@@ -471,10 +475,11 @@ function partnerArticle(id) {
   const words = a.html.replace(/<[^>]+>/g, " ").split(/\s+/).length;
   app.innerHTML = `<article class="art"><header class="ahd"><div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="articles">From ${esc(a.publisher)}</a></div>
   <h1 class="hd">${esc(a.title)}</h1><p class="dek">${esc(a.dek)}</p>
-  <div class="byl"><span class="who"><span class="mt">By <b>${esc(a.author)}</b>, ${esc(a.role)}</span><span class="mt">${fdate(a.date, true)} · ${Math.max(1, Math.round(words / 230))} min read</span></span></div></header>
-  <p class="pnote">This article is republished from <a href="${esc(a.publisher_url || "https://theconversation.com")}" target="_blank" rel="noopener">${esc(a.publisher)}</a> ${/^CC /.test(a.licence) ? `under a <a href="${esc(a.licence_url)}" target="_blank" rel="noopener">Creative Commons licence (${esc(a.licence)})</a>` : `under its <a href="${esc(a.licence_url)}" target="_blank" rel="noopener">free reproduction policy</a>`}. <a href="${esc(a.url)}" target="_blank" rel="noopener">Read the original article</a>.</p>
+  <div class="byl"><span class="who"><span class="mt">By <b>${esc(a.author)}</b>${a.role ? ", " + esc(a.role) : ""}</span><span class="mt">${fdate(a.date, true)} · ${Math.max(1, Math.round(words / 230))} min read</span></span></div></header>
+  ${okPhoto(a.photo) ? `<figure class="pfig"><img src="${esc(a.photo.src)}" alt="" loading="lazy"><figcaption>${photoCredit(a.photo)}. Illustrative photo chosen by Overplay.</figcaption></figure>` : ""}
+  <p class="pnote">${a.translated_from ? `Translated from ${esc(a.translated_from)} by Overplay and lightly edited (embedded social posts removed). Original: <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.original_title || "article")}</a>. This translation is also published under <a href="${esc(a.licence_url)}" target="_blank" rel="noopener">${esc(a.licence)}</a>.<br>` : ""}This article is republished from <a href="${esc(a.publisher_url || "https://theconversation.com")}" target="_blank" rel="noopener">${esc(a.publisher)}</a> ${/^CC /.test(a.licence) ? `under a <a href="${esc(a.licence_url)}" target="_blank" rel="noopener">Creative Commons licence (${esc(a.licence)})</a>` : `under its <a href="${esc(a.licence_url)}" target="_blank" rel="noopener">free reproduction policy</a>`}. <a href="${esc(a.url)}" target="_blank" rel="noopener">Read the original article</a>.</p>
   <div class="abody pbody">${a.html}</div>${a.pixel && /^https:\/\/counter\.theconversation\.com\//.test(a.pixel) ? `<img src="${esc(a.pixel)}" alt="The Conversation" width="1" height="1" referrerpolicy="no-referrer-when-downgrade" style="border:0">` : ""}
-  <p class="srcl">Republished from <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.publisher)}</a> (${esc(a.licence)}). Overplay has not edited this article. Opinions are the author's own.</p><div class="arep"><button class="rep" id="arep">Report this article</button></div>
+  <p class="srcl">Republished from <a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.publisher)}</a> (${esc(a.licence)}). ${a.translated_from ? "Translated and lightly edited by Overplay." : "Overplay has not edited this article."} Opinions are the author's own.</p><div class="arep"><button class="rep" id="arep">Report this article</button></div>
   ${rel.length ? sh("More from " + a.publisher) + `<div class="g3">${rel.map(pcard).join("")}</div>` : ""}</article>`;
   scrollTo({ top: 0 }); $("arep").onclick = () => reportIt({ target: "c:" + a.id }, "article");
 }
