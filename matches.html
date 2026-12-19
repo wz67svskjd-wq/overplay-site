@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797690301">
-<link rel="stylesheet" href="games.css?v=1797690301">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="games.css">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .mt-top{padding-top:8px}
@@ -39,6 +39,7 @@ body.g{background:var(--paper);color:var(--ink)}
 .day h3{margin:0;padding:12px 16px;font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--rule)}
 .mrow{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--rule)}
 .mrow:last-child{border-bottom:0}
+a.mrow{text-decoration:none;color:inherit;transition:background .12s}a.mrow:hover{background:color-mix(in srgb,var(--lav) 14%,transparent)}
 .mrow .tm{display:flex;align-items:center;gap:10px;font-weight:700;min-width:0}
 .mrow .tm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mrow .tm.h{justify-content:flex-end;text-align:right}
@@ -92,8 +93,8 @@ body.g{background:var(--paper);color:var(--ink)}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797690301"></script>
-<script src="acct.js?v=1797690301"></script>
+<script src="games.js"></script>
+<script src="acct.js"></script>
 <script>
 
 const { esc } = OP;
@@ -120,7 +121,7 @@ function draw() {
   const c = M.comps.find(x => x.code === code);
   const list = c.matches.filter(m => view === "res" ? (DONE.includes(m.status) || LIVE.includes(m.status) || OFF.includes(m.status) && m.ts * 1000 < Date.now()) : !DONE.includes(m.status) && !LIVE.includes(m.status) && !(OFF.includes(m.status) && m.ts * 1000 < Date.now()));
   if (view === "res") list.reverse();
-  const days = {}; list.forEach(m => { const d = new Date(m.ts * 1000).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }); (days[d] ||= []).push(m); });
+  const days = {}; list.forEach(m => { const d = new Date(m.ts * 1000).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }); (days[d] = days[d] || []).push(m); });
   $("list").innerHTML = Object.entries(days).map(([d, ms]) => `<section class="day"><h3>${d}</h3>${ms.map(row).join("")}</section>`).join("") || `<div class="empty2">${empty()}</div>`;
   $("list").querySelectorAll(".mrow").forEach(r => { r.onmouseenter = () => { hl = [+r.dataset.h, +r.dataset.a]; table(); }; r.onmouseleave = () => { hl = null; table(); }; });
   table();
@@ -135,7 +136,7 @@ function row(m) {
   const stale = STALE(m), done = DONE.includes(m.status), live = !stale && LIVE.includes(m.status), off = OFF.includes(m.status);
   const hw = done && m.hg > m.ag, aw = done && m.ag > m.hg;
   const mid = stale ? `<span class="tt">Result pending</span>` : off ? `<span class="tt">${m.status === "PST" ? "Postponed" : "Off"}</span>` : done || live ? `<span class="sc">${m.hg}–${m.ag}</span><span class="st${live ? " live" : ""}">${live ? (m.status === "HT" ? "Half time" : (m.min || "") + "'") : m.status === "FT" ? "Full time" : m.status}</span>` : `<span class="tt">${t}</span><span class="st">${esc(m.round.replace(/^Regular Season - /, "Round "))}</span>`;
-  return `<div class="mrow" data-h="${m.hid}" data-a="${m.aid}"><div class="tm h ${done ? (hw ? "w" : "l") : ""}"><span>${esc(m.h)}</span>${CR(m.hid)}</div><div class="mid">${mid}</div><div class="tm ${done ? (aw ? "w" : "l") : ""}">${CR(m.aid)}<span>${esc(m.a)}</span></div></div>`;
+  return `<a class="mrow" href="match.html?id=${Number(m.id)}" data-h="${m.hid}" data-a="${m.aid}"><div class="tm h ${done ? (hw ? "w" : "l") : ""}"><span>${esc(m.h)}</span>${CR(m.hid)}</div><div class="mid">${mid}</div><div class="tm ${done ? (aw ? "w" : "l") : ""}">${CR(m.aid)}<span>${esc(m.a)}</span></div></a>`;
 }
 function table() {
   const t = T.comps.find(x => x.code === code); if (!t) { $("tbl").innerHTML = ""; return; }
