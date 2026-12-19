@@ -117,3 +117,17 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.15s}
 body>main,body>.sheet{min-height:calc(100vh - 78px)}
 #acctlink{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+
+/* competition picker (Tables, Rating): pills that wrap on desktop, one swipeable row on phones; leagues, then a gap, then the European cups */
+body .tabs{flex-wrap:wrap;gap:8px;padding:2px 0 4px;margin-top:10px;border-bottom:0;overflow:visible}
+body .tabs button{padding:9px 16px;margin:0;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px #2f18571f;color:#2f1857;font:600 14px Inter,sans-serif;line-height:1.2;transition:background .15s,color .15s,box-shadow .15s}
+body .tabs button:hover{box-shadow:inset 0 0 0 1.5px #2f185766;color:#2f1857}
+body .tabs button[aria-pressed=true]{background:#2f1857;color:#fff;box-shadow:none}
+body .tabs::before{content:"";flex-basis:100%;height:0;order:1}
+body .tabs button:nth-child(n+9){order:2}
+@media(max-width:760px){
+  body .tabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 16px 6px;margin-left:-16px;margin-right:-16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 28px),transparent)}
+  body .tabs button{scroll-snap-align:start;padding:8px 14px;font-size:13.5px}
+  body .tabs::before{display:none}
+  body .tabs button:nth-child(9){margin-left:14px}
+}
