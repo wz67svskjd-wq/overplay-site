@@ -81,3 +81,31 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
+
+// Visit counting: no cookies, nothing stored in the browser, no IP address saved. Skipped when "Do Not Track" is on.
+(function () {
+  try {
+    if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:") return;
+    if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+    if (navigator.webdriver) return;
+    var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : null;
+    if (!id) return;
+    var t0 = Date.now(), shown = 0, last = document.visibilityState === "visible" ? t0 : 0, sent = false;
+    function call(fn, body) {
+      var c = window.OP_MP || {};
+      if (!c.url || !c.key) return;
+      fetch(c.url + "/rest/v1/rpc/" + fn, { method: "POST", keepalive: true, headers: { apikey: c.key, Authorization: "Bearer " + c.key, "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(function () {});
+    }
+    function start() { call("track_view", { p_id: id, p_path: location.pathname.slice(0, 120) || "/", p_ref: document.referrer ? document.referrer.slice(0, 200) : null, p_w: window.innerWidth || null }); }
+    var tries = 0; (function wait() { if (window.OP_MP) start(); else if (tries++ < 40) setTimeout(wait, 150); })();
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") last = Date.now();
+      else if (last) { shown += Date.now() - last; last = 0; }
+    });
+    addEventListener("pagehide", function () {
+      if (sent) return; sent = true;
+      if (last) shown += Date.now() - last;
+      call("track_time", { p_id: id, p_secs: Math.round(shown / 1000) });
+    });
+  } catch (e) {}
+})();
