@@ -27,7 +27,8 @@ window.OP_PRO = (() => {
   try {
     if (!document.getElementById("pro-css")) {
       const st = document.createElement("style"); st.id = "pro-css";
-      st.textContent = `.pro-eyb{font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lav)}
+      st.textContent = `.pro-brand{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0 4px}.pro-brand label{display:flex;flex-direction:column;gap:4px;font:700 12px Inter,sans-serif;color:var(--mute,#a99bd0);flex:1;min-width:160px}.pro-brand input[type=text]{font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:1.5px solid #ffffff2a;background:#ffffff0d;color:inherit}.pro-brand input[type=file]{font-size:13px;color:inherit}
+.pro-eyb{font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lav)}
 .pro-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--lav);color:var(--pd);font:800 15px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s}
 .pro-btn:hover{background:#d6c9ff}
 .pro-btn.ghost{background:transparent;color:var(--w);box-shadow:inset 0 0 0 1.5px #4a3590}
@@ -182,17 +183,18 @@ window.OP_PRO = (() => {
     });
     return Y + lines.length * lh + 8;
   }
-  async function draw(spec, user) {
+  // brand: the creator's own optional handle and logo. Templates are blank by default (no Overplay or Instagram branding).
+  async function draw(spec, brand) {
+    brand = brand || {};
     await fonts();
     const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1350;
     const x = cv.getContext("2d"), M = 72, IW = 1080 - 2 * M;
     x.fillStyle = C.bg; x.fillRect(0, 0, 1080, 1350);
-    const wm = await img("overplay-wordmark.png");
-    if (wm) { const h = 40, w = h * wm.width / wm.height; x.drawImage(wm, M, M, w, h); }
+    if (brand.logo) { const lg = await img(brand.logo); if (lg) { const h = 64, w = Math.min(360, h * lg.width / lg.height); x.drawImage(lg, M, M - 12, w, w * lg.height / lg.width); } }
     // tag
     x.font = "800 26px Inter"; x.fillStyle = C.lav; x.textBaseline = "alphabetic";
     if (x.letterSpacing !== undefined) x.letterSpacing = "3px";
-    x.fillText("● " + String(spec.tag || "OVERPLAY").toUpperCase(), M, 196);
+    x.fillText("● " + String(spec.tag || "STATS").toUpperCase(), M, 196);
     if (x.letterSpacing !== undefined) x.letterSpacing = "0px";
     let y = headline(x, spec.head, M, 226, IW);
     if (spec.sub) { x.font = "600 30px Inter"; x.fillStyle = C.mut; x.fillText(ellip(x, spec.sub, IW), M, y + 30); y += 56; }
@@ -203,7 +205,8 @@ window.OP_PRO = (() => {
     else if (kind === "list") await list(x, spec, M, y, IW, bottom);
     else if (kind === "bars") bars(x, spec, M, y, IW, bottom);
     else big(x, spec, M, y, IW, bottom);
-    if (user) { x.font = "600 26px Inter"; x.fillStyle = C.mut; x.textBaseline = "alphabetic"; x.fillText("via @" + user, M, 1350 - M); }
+    const handle = String(brand.handle || "").replace(/^@+/, "").replace(/[^\w.]/g, "").slice(0, 30);
+    if (handle) { x.font = "600 26px Inter"; x.fillStyle = C.mut; x.textBaseline = "alphabetic"; x.fillText("@" + handle, M, 1350 - M); }
     return cv;
   }
   async function duel(x, s, X, Y, W, B) {
@@ -295,18 +298,21 @@ window.OP_PRO = (() => {
   async function post(spec) {
     const st = await status();
     if (!st.creator) { location.href = "account.html#upgrade"; return; }
-    const cv = await draw(spec, st.username);
-    const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+    let brand = {};
+    try { brand = JSON.parse(localStorage.getItem("op.brand") || "{}") || {}; } catch (e) { brand = {}; }
+    let cv = await draw(spec, brand);
+    let blob = await new Promise(r => cv.toBlob(r, "image/png"));
     if (!blob) { toast("Could not make the image"); return; }
-    const name = (spec.file || "overplay-post").replace(/[^a-z0-9-]+/gi, "-").toLowerCase().slice(0, 60) + ".png";
-    const url = URL.createObjectURL(blob);
+    const name = (spec.file || "post").replace(/[^a-z0-9-]+/gi, "-").toLowerCase().slice(0, 60) + ".png";
+    let url = URL.createObjectURL(blob);
     if (modal) modal.remove();
     modal = document.createElement("div");
     modal.className = "pro-modal"; modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); modal.setAttribute("aria-label", "Your post");
     const canShare = navigator.canShare && navigator.canShare({ files: [new File([blob], name, { type: "image/png" })] });
     modal.innerHTML = `<div class="pro-modal-box"><div class="pro-modal-hd"><div><div class="pro-eyb">Make a post</div><h3>Ready for Instagram</h3></div><button type="button" class="pro-x" aria-label="Close">×</button></div>
       <img class="pro-modal-img" alt="Post preview" src="${url}">
-      <p class="pro-modal-note">1080 × 1350 PNG. Put the data source in your caption. Tag @overplayfootball to get featured.</p>
+      <div class="pro-brand"><label>Your handle <input type="text" data-b="handle" maxlength="30" placeholder="@yourname (optional)" value="${esc(brand.handle || "")}"></label><label>Your logo <input type="file" data-b="logo" accept="image/png,image/jpeg,image/webp"></label>${brand.logo ? `<button type="button" class="pro-btn ghost" data-a="nologo">Remove logo</button>` : ""}</div>
+      <p class="pro-modal-note">1080 × 1350 PNG, blank template: add your own handle and logo if you like (saved on this device). Put the data source in your caption.</p>
       <div class="pro-modal-bt"><button type="button" class="pro-btn" data-a="dl">Download PNG</button>${canShare ? `<button type="button" class="pro-btn ghost" data-a="share">Share</button>` : ""}<button type="button" class="pro-btn ghost" data-a="studio">Edit in studio</button></div></div>`;
     document.body.append(modal);
     const close = () => { modal && modal.remove(); modal = null; URL.revokeObjectURL(url); document.removeEventListener("keydown", onKey); };
@@ -322,6 +328,24 @@ window.OP_PRO = (() => {
         catch (err) { toast("Too big to move to the studio: download it and upload it there"); }
       }
     });
+    const redraw = async () => {
+      try { localStorage.setItem("op.brand", JSON.stringify(brand)); } catch (e) {}
+      cv = await draw(spec, brand);
+      const b2 = await new Promise(r => cv.toBlob(r, "image/png")); if (!b2) return;
+      URL.revokeObjectURL(url); blob = b2; url = URL.createObjectURL(blob);
+      modal.querySelector(".pro-modal-img").src = url;
+      const nl = modal.querySelector('[data-a="nologo"]'); if (nl) nl.hidden = !brand.logo;
+    };
+    const hIn = modal.querySelector('[data-b="handle"]');
+    let ht; hIn.addEventListener("input", () => { clearTimeout(ht); ht = setTimeout(() => { brand.handle = hIn.value; redraw(); }, 300); });
+    modal.querySelector('[data-b="logo"]').addEventListener("change", e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      if (f.size > 1500000) { toast("Logo too big: use an image under 1.5 MB"); return; }
+      const rd = new FileReader();
+      rd.onload = () => { brand.logo = String(rd.result); redraw(); };
+      rd.readAsDataURL(f);
+    });
+    modal.addEventListener("click", e => { if (e.target.closest('[data-a="nologo"]')) { delete brand.logo; redraw(); } });
     modal.querySelector(".pro-x").focus();
   }
   // ---------------- shared formatting ----------------

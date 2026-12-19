@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797700700">
-<link rel="stylesheet" href="games.css?v=1797700700">
+<link rel="stylesheet" href="site.css?v=1797701755">
+<link rel="stylesheet" href="games.css?v=1797701755">
 <style>
 .ibx{display:flex;flex-direction:column;gap:0}
 .au-body:has(.ibx){justify-content:flex-start;padding-top:8px}
@@ -342,7 +342,7 @@
   </div>
 </footer>
 <script src="games.js"></script>
-<script src="acct.js"></script>
+<script src="acct.js?v=1797701755"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -464,7 +464,7 @@ function signup() {
     <form id="f" novalidate>
       <fieldset class="atype"><legend>Account type</legend>
         <label><input type="radio" name="atype" value="fan" ${F.atype === "fan" ? "checked" : ""}><i class="dot"></i><b>Fan</b><span class="pr">Free</span><p>Play, save your records, like, comment and vote.</p></label>
-        <label><input type="radio" name="atype" value="creator" ${F.atype === "creator" ? "checked" : ""}><i class="dot"></i><b>Creator</b><span class="pr gold" id="crPr">${FL > 0 ? `Free · ${FL} of 10 left` : FL === 0 ? "€4.99 one-time" : "Free for the first 10"}</span><p>Everything in Fan, plus publish posts and use the studio.</p></label>
+        <label><input type="radio" name="atype" value="creator" ${F.atype === "creator" ? "checked" : ""}><i class="dot"></i><b>Creator</b><span class="pr gold" id="crPr">${FL > 0 ? `Free · ${FL} of 10 left` : FL === 0 ? "€9.99 one-time" : "Free for the first 10"}</span><p>Everything in Fan, plus publish posts and use the studio.</p></label>
       </fieldset>
       <label class="fld"><span>Username</span><input id="un" name="username" autocomplete="username" maxlength="20" required spellcheck="false" autocapitalize="off" placeholder="e.g. tikitaka_10" value="${esc(F.username)}" aria-describedby="unH"><small id="unH">3–20 letters, numbers or _. Shown on your posts.</small></label>
       <label class="fld"><span>Email</span><input id="em" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" value="${esc(F.email)}"></label>
@@ -475,7 +475,7 @@ function signup() {
     </form><p class="au-foot">Already have an account? <button class="ln" type="button" data-go="signin">Sign in</button></p>`, () => go("welcome"));
   bindEyes(); tsMount($("ts"));
   app.querySelectorAll('input[name="atype"]').forEach(r => r.onchange = () => { F.atype = r.value; });
-  if (FL == null) S.sb.rpc("founding_left").then(r => { if (r.error) return; FL = Math.min(10, +r.data || 0); if ($("crPr")) $("crPr").textContent = FL > 0 ? `Free · ${FL} of 10 left` : "€4.99 one-time"; }, () => {});
+  if (FL == null) S.sb.rpc("founding_left").then(r => { if (r.error) return; FL = Math.min(10, +r.data || 0); if ($("crPr")) $("crPr").textContent = FL > 0 ? `Free · ${FL} of 10 left` : "€9.99 one-time"; }, () => {});
   let unT = null, unOK = null;
   const unH = (t, c) => { if (!$("unH")) return; $("unH").textContent = t; $("unH").className = c || ""; $("un").setAttribute("aria-invalid", c === "err"); };
   $("un").oninput = () => {
@@ -677,7 +677,7 @@ async function profile(s, welcome) {
   const ql = (href, ic, b, t) => `<a class="ql" href="${href}"><i>${ic}</i><span><b>${b}</b><span>${t}</span></span></a>`;
   const offer = FL > 0
     ? `<div class="offer"><div class="eyb" style="color:#e8b931">Founding Creator</div><div class="amt">Free</div><div class="left">${FL} of 10 places left</div><div class="bar"><i style="width:${Math.max(4, (10 - FL) * 10)}%"></i></div><button class="btn gold" id="claim" type="button">Claim my Founding place</button><p>Permanent Founding Creator badge on your profile and posts.</p></div>`
-    : `<div class="offer"><div class="eyb" style="color:#e8b931">Creator</div><div class="amt">€4.99<small>one-time</small></div><div class="left" style="color:var(--mut)">All 10 Founding places are taken</div>${link ? `<a class="btn gold" href="${esc(link)}?client_reference_id=${u.id}&prefilled_email=${encodeURIComponent(u.email || "")}">Become a creator</a><p>Your creator badge is switched on after payment.</p>` : `<button class="btn gold" type="button" disabled>Payments open soon</button><p>Creator payments are opening shortly.</p>`}</div>`;
+    : `<div class="offer"><div class="eyb" style="color:#e8b931">Creator</div><div class="amt">€9.99<small>one-time</small></div><div class="left" style="color:var(--mut)">All 10 Founding places are taken</div>${link ? `<a class="btn gold" href="${esc(link)}?client_reference_id=${u.id}&prefilled_email=${encodeURIComponent(u.email || "")}">Become a creator</a><p>Your creator badge is switched on after payment.</p>` : `<button class="btn gold" type="button" disabled>Payments open soon</button><p>Creator payments are opening shortly.</p>`}</div>`;
   const upCard = big => `<section class="card pad up${big ? " big" : ""}" id="upgrade"><div class="up-g"><div><div class="eyb">${big ? "One step left" : "Creator"}</div><h3>${big ? "Finish becoming a creator" : "Become a creator"}</h3><p class="lead">${big ? (FL > 0 ? "You chose a creator account when you signed up. Claim your Founding place to unlock publishing and the studio." : "You chose a creator account when you signed up. Complete the one-time payment to unlock publishing and the studio.") : "Publish on Overplay and make graphics from licensed stats for your own channels."}</p>${perkList(big ? PERKS : PERKS.slice(0, 4))}</div>${offer}</div></section>`;
   const creatorCard = `<section class="card pad"><div class="ct"><div><div class="eyb">Creator</div><h3>Creator dashboard</h3></div></div>
     <div class="qls">${ql("studio.html", I.studio, "Creator studio", "Graphics from licensed stats")}${ql("blog.html#write", I.pen, "Write a post", "Posts, articles, polls, scouting")}${ql(pub, I.user, "Public profile", "Followers, views and likes")}${p.is_moderator ? ql("mod.html", I.shield, "Moderation", "Review reported posts") : ql("blog.html", I.blog, "The blog", "Read the latest posts")}</div>
