@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Overplay AI · Overplay</title>
+<meta name="description" content="Overplay AI for creators: deep match previews, post-match breakdowns, scouting reports, comparisons and an AI post creator, built on Overplay's own football data.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overplay">
+<meta property="og:title" content="Overplay AI · Overplay">
+<meta property="og:description" content="Overplay AI for creators: deep match previews, post-match breakdowns, scouting reports, comparisons and an AI post creator, built on Overplay's own football data.">
+<meta property="og:url" content="https://overplay.info/ai.html">
+<meta property="og:image" content="https://overplay.info/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Overplay">
+<meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1797703971">
+<link rel="stylesheet" href="games.css?v=1797703971">
+<style>
+
+/* page parts */
+.pro-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.pro-head .gtitle{margin-top:8px}
+.pro-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#c3b2ff1a;color:var(--lav);font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pro-card{background:#120a2b;border:1px solid #2c1d57;border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+.pro-card h2{font:400 clamp(24px,3vw,32px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+.pro-card .ch{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pro-card .ch p{color:#b9aed6;font-size:14px;margin-top:4px}
+.pro-grid{display:grid;gap:16px}
+.pro-note{color:#9d90c6;font-size:13px;line-height:1.5}
+.pro-empty{color:#b9aed6;font-size:15px;padding:18px 0}
+.pro-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.pro-tbl th{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6;text-align:left;padding:8px 8px;border-bottom:1px solid #2c1d57;white-space:nowrap}
+.pro-tbl td{padding:10px 8px;border-bottom:1px solid #1f1442;vertical-align:middle}
+.pro-tbl tr:last-child td{border-bottom:0}
+.pro-tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pro-tbl th.num{text-align:right}
+.pro-tbl button.sort{all:unset;cursor:pointer}
+.pro-tbl button.sort:hover{color:var(--w)}
+.pro-tbl button.sort[aria-sort]{color:var(--lav)}
+.pro-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+.pro-pl{display:flex;align-items:center;gap:10px;min-width:0;color:var(--w);text-decoration:none}
+.pro-pl b{font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pro-pl small{display:block;color:#9d90c6;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pro-pl:hover b{text-decoration:underline}
+.pro-pl .crest{width:24px;height:24px}
+.up{color:#5fd69a}.dn{color:#ff8f9a}
+.pro-fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pro-fld>span{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6}
+.pro-fld select,.pro-fld input{width:100%;min-height:44px;font:600 16px Inter,sans-serif;padding:8px 12px;border-radius:10px;border:1.5px solid #2c1d57;background:#07051a;color:var(--w);outline:none;-webkit-appearance:none;appearance:none}
+.pro-fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239d90c6' stroke-width='2'/%3E%3C/svg%3E");background-position:calc(100% - 12px) 50%;background-repeat:no-repeat;padding-right:34px}
+.pro-fld select:focus,.pro-fld input:focus{border-color:var(--lav)}
+.pro-star{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;color:#6f60a6}
+.pro-star:hover{background:#ffffff0d;color:var(--w)}
+.pro-star[aria-pressed=true]{color:var(--lav)}
+.pro-star svg{width:20px;height:20px}
+.cmp-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.hint-empty{padding:34px 18px;text-align:center;color:#b9aed6}
+.pro-skel{height:120px;border-radius:12px;background:#ffffff08}
+@media(max-width:560px){.pro-tbl .pro-pl b,.pro-tbl .pro-pl small{white-space:normal;overflow-wrap:break-word}.pro-tbl th{white-space:normal}.pro-tbl td:has(.pro-pl){min-width:128px}.pro-tbl td,.pro-tbl th{padding-left:5px;padding-right:5px}.pro-tbl .pro-pl{gap:8px}}
+
+.ai-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.ai-bal{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 18px;border-radius:14px;background:#120a2b;border:1px solid #2c1d57}
+.ai-bal b{font:400 34px/1 Anton,Impact,sans-serif;color:var(--w);font-variant-numeric:tabular-nums}
+.ai-bal small{display:block;color:#9d90c6;font-size:12px;line-height:1.35}
+.ai-wf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ai-wf button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:9px 14px 9px 10px;border-radius:12px;background:#120a2b;border:1px solid #2c1d57;color:var(--w);min-height:46px;font:700 14px Inter,sans-serif;white-space:nowrap}
+.ai-wf button:hover{border-color:#5a46a0}
+.ai-wf button[aria-pressed=true]{border-color:var(--lav);box-shadow:inset 0 0 0 1px var(--lav);background:#170e36}
+.ai-wf button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+.ai-wf i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#c3b2ff1a;color:var(--lav);flex:none}
+.ai-wf i svg{width:16px;height:16px}
+.ai-wf em{font-style:normal;color:#9d90c6;font-weight:600;font-size:12px}
+.ai-lockwf{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:16px 0}
+.ai-lockwf div{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:12px 14px;border-radius:12px;background:#120a2b;border:1px solid #2c1d57}
+.ai-lockwf i{grid-row:span 2;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#c3b2ff1a;color:var(--lav)}
+.ai-lockwf i svg{width:16px;height:16px}
+.ai-lockwf b{font:800 14px Inter,sans-serif;color:var(--w)}
+.ai-lockwf span{color:#b9aed6;font-size:13px;line-height:1.35}
+.ai-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.ai-main>div{display:grid;gap:16px;min-width:0}
+.ai-form{display:grid;gap:14px}
+.ai-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pro-fld textarea{width:100%;min-height:110px;font:500 16px/1.45 Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid #2c1d57;background:#07051a;color:var(--w);outline:none;resize:vertical}
+.pro-fld textarea:focus{border-color:var(--lav)}
+.ai-pick{position:relative}
+.ai-sug{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);list-style:none;margin:0;padding:6px;border-radius:12px;background:#0d0724;border:1px solid #3a2766;max-height:320px;overflow:auto;box-shadow:0 18px 40px #0008}
+.ai-sug li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14px;min-height:44px;box-sizing:border-box}
+.ai-sug li[aria-selected=true],.ai-sug li:hover{background:#ffffff10}
+.ai-sug li small{display:block;color:#9d90c6;font-size:12px}
+.ai-sug .crest{width:22px;height:22px;flex:none}
+.ai-chosen{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#1b1140;border:1px solid #3a2766;font-size:15px}
+.ai-chosen .crest{width:22px;height:22px}
+.ai-chosen button{all:unset;cursor:pointer;margin-left:auto;color:#9d90c6;font-size:13px;padding:6px 8px;border-radius:6px}
+.ai-chosen button:hover{color:var(--w);background:#ffffff10}
+.ai-mode{display:inline-flex;background:#07051a;border:1px solid #2c1d57;border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.ai-mode button{all:unset;cursor:pointer;padding:9px 14px;border-radius:9px;color:#b9aed6;font:700 14px Inter,sans-serif;min-height:24px}
+.ai-mode button small{display:block;font-weight:500;font-size:11.5px;color:#7f72a8}
+.ai-mode button[aria-pressed=true]{background:#2c1c58;color:var(--w)}
+.ai-mode button[aria-pressed=true] small{color:var(--lav)}
+.ai-go{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.ai-est{color:#b9aed6;font-size:13.5px;line-height:1.45}
+.ai-est b{color:var(--w)}
+.ai-out{min-height:120px}
+.ai-status{display:flex;align-items:center;gap:10px;color:#cfc4ec;font-size:14px;margin-bottom:12px}
+.ai-spin{width:16px;height:16px;border-radius:50%;border:2.5px solid #c3b2ff33;border-top-color:var(--lav);animation:aispin 1s linear infinite;flex:none}
+@keyframes aispin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ai-spin{animation-duration:3s}}
+.ai-note{color:#9d90c6;font-size:13px;margin:0 0 10px;padding-left:12px;border-left:2px solid #3a2766}
+.md{color:#e9e4f7;font-size:15.5px;line-height:1.6;overflow-wrap:break-word}
+.md h2{font:400 clamp(22px,2.6vw,28px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:26px 0 10px;color:var(--w)}
+.md h2:first-child{margin-top:0}
+.md h3{font:800 16px Inter,sans-serif;margin:18px 0 6px;color:var(--w)}
+.md p{margin:0 0 12px}
+.md ul,.md ol{margin:0 0 14px;padding-left:22px}
+.md li{margin:4px 0}
+.md strong{color:var(--w)}
+.md em{color:#cfc4ec}
+.md code{font-size:.92em;background:#ffffff12;padding:1px 5px;border-radius:5px}
+.md pre{background:#07051a;border:1px solid #2c1d57;border-radius:10px;padding:12px;overflow:auto;font-size:13px;white-space:pre-wrap}
+.md .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px}
+.md table{border-collapse:collapse;font-size:14px;min-width:100%}
+.md th{font:800 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9d90c6;text-align:left;padding:8px;border-bottom:1px solid #2c1d57;white-space:nowrap}
+.md td{padding:8px;border-bottom:1px solid #1f1442;font-variant-numeric:tabular-nums}
+.md .chart{margin:6px 0 16px;padding:14px;border-radius:12px;background:#0c0620;border:1px solid #241850}
+.md .chart h4{margin:0 0 10px;font:800 13px Inter,sans-serif;color:#cfc4ec}
+.md .chart svg{width:100%;max-width:640px;height:auto;display:block}
+.md .pcard{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;margin:8px 0 14px;padding:12px;border-radius:12px;background:#0c0620;border:1px solid #2c1d57}
+.md .pcard .th{aspect-ratio:1080/1350;border-radius:8px;background:#1d0f38;display:block;width:96px;height:auto}
+.md .pcard b{display:block;font:400 18px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--w)}
+.md .pcard b mark{background:var(--lav);color:var(--pd);padding:0 4px}
+.md .pcard small{display:block;color:#9d90c6;font-size:12.5px;margin:4px 0 10px}
+.md .cap{margin:6px 0 16px;padding:14px;border-radius:12px;background:#0c0620;border:1px dashed #4a3590;white-space:pre-wrap;font-size:14.5px;line-height:1.5}
+.md .cap .pro-btn{margin-top:10px}
+.ai-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #2c1d57}
+.ai-meta{color:#9d90c6;font-size:13px;margin-top:10px}
+.ai-hist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ai-hist button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:10px 12px;border-radius:10px;background:#0c0620;font-size:14px;min-height:44px}
+.ai-hist button:hover,.ai-hist button[aria-current=true]{background:#1b1140}
+.ai-hist b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-hist small{color:#9d90c6;font-size:12px}
+.ai-follow{display:flex;gap:8px;margin-top:14px}
+.ai-follow input{flex:1;min-width:0;min-height:46px;font:500 16px Inter,sans-serif;padding:8px 12px;border-radius:10px;border:1.5px solid #2c1d57;background:#07051a;color:var(--w);outline:none}
+.ai-follow input:focus{border-color:var(--lav)}
+.ai-q{margin:18px 0 8px;padding:10px 12px;border-radius:10px;background:#1b1140;color:#cfc4ec;font-size:14px}
+.ai-sample{position:relative}
+.ai-sample .lbl{display:inline-block;margin-bottom:12px;padding:4px 10px;border-radius:999px;background:#ffffff12;color:#cfc4ec;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.ai-packs{display:grid;gap:8px;margin-top:6px}
+.ai-plan{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#0c0620;border:1px solid #2c1d57;color:var(--w);text-decoration:none;min-height:56px;box-sizing:border-box}
+a.ai-plan:hover{border-color:var(--lav)}
+.ai-plan.cur{border-color:var(--lav);box-shadow:inset 0 0 0 1px var(--lav)}
+.ai-plan b{display:block;font:400 22px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
+.ai-plan small{display:block;color:#9d90c6;font-size:12.5px;font-weight:500}
+.ai-plan .pr{font:800 18px Inter,sans-serif;text-align:right;white-space:nowrap}
+.ai-off{padding:14px 16px;border-radius:12px;background:#2a1430;border:1px solid #5a2a50;color:#f3d6e6;font-size:14px;margin-bottom:14px}
+.ai-err{padding:12px 14px;border-radius:12px;background:#2a1430;border:1px solid #5a2a50;color:#f3d6e6;font-size:14px}
+@media(max-width:980px){.ai-main{grid-template-columns:1fr}}
+@media(max-width:600px){.ai-row{grid-template-columns:1fr}.ai-wf{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px 14px;padding:2px 14px 6px;scrollbar-width:none}.ai-wf::-webkit-scrollbar{display:none}.ai-wf em{display:none}#bal{width:100%}.ai-bal{width:100%;box-sizing:border-box;justify-content:space-between}.md .pcard{grid-template-columns:72px 1fr}.md .pcard .th{width:72px}.ai-go .pro-btn{width:100%}}
+
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <div class="links" id="navlinks">
+      <a href="matches.html">Matches</a>
+      <a href="tables.html">Tables</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html">Games</a>
+      <a href="blog.html">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="index.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <div class="ai-top">
+      <div><span class="pro-chip" id="chip">Creator · AI</span><h1 class="gtitle">Overplay <em>AI</em></h1><p class="gsub" id="sub">A football analyst that works on Overplay's own data: match previews, post-match breakdowns, scouting reports, comparisons, answers and ready-made posts.</p></div>
+      <div id="bal"></div>
+    </div>
+    <div id="out"><div class="pro-skel" aria-hidden="true"></div></div>
+  </div>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="flinks"><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="index.html#collaborate">Work with us</a><a href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+  </div>
+</footer>
+<script src="games.js?v=1797703971"></script>
+<script src="acct.js?v=1797703971"></script>
+<script src="pro.js?v=1797703971"></script>
+<script>
+
+const $ = id => document.getElementById(id), esc = OP.esc, POST = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5L5 21"/></svg>`;
+const IC = {"preview": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M12 5v14\"/><circle cx=\"12\" cy=\"12\" r=\"2.4\"/><path d=\"M3 9.5h2.5v5H3M21 9.5h-2.5v5H21\"/></svg>", "post": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 19V9M10 19V5M16 19v-7M22 19H2\"/></svg>", "scout": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-3.5-3.5\"/><circle cx=\"11\" cy=\"9.5\" r=\"2\"/><path d=\"M7.8 14.6c.8-1.3 1.9-2 3.2-2s2.4.7 3.2 2\"/></svg>", "compare": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"8\" r=\"3\"/><path d=\"M2 20c.6-3 2.6-5 5-5s4.4 2 5 5M12 20c.6-3 2.6-5 5-5s4.4 2 5 5\"/></svg>", "ask": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z\"/><path d=\"M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.6-2.2 1.9-2.2 3.2M12 16.4h.01\"/></svg>", "creator": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"3\"/><path d=\"M7.5 9h9M7.5 12.5h6\"/><path d=\"M15.5 15.5l1 2.2 2.2 1-2.2 1-1 2.2\"/></svg>", "thread": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 6h14M5 10.5h14M5 15h9\"/><path d=\"M15 19l2 2 4-4\"/></svg>"};
+const WF = [
+  { k: "preview", t: "Match preview", d: "Deep preview of an upcoming match: key battles, likely XIs, scenarios, players to watch" },
+  { k: "post", t: "Post-match", d: "Turning points, who won the matchups, ratings explained, stat cards" },
+  { k: "scout", t: "Scouting report", d: "Strengths and weaknesses by percentile, form, value, similar players, fit" },
+  { k: "compare", t: "Compare", d: "Player vs player or team vs team, with the numbers" },
+  { k: "ask", t: "Ask anything", d: "Any football question, answered from our data, with follow-ups" },
+  { k: "creator", t: "AI post creator", d: "Describe a post: it finds the numbers and designs it, with a caption" },
+  { k: "thread", t: "Captions", d: "Turn any report into an Instagram caption or an X thread" },
+];
+const LGN = { "eng.1": "Premier League", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
+const norm = s => OP.norm(String(s || "")).replace(/[^a-z0-9 ]+/g, " ").trim();
+const DEV = OP_PRO.dev();
+const FN = DEV ? "/dev-ai" : (window.OP_MP && OP_MP.url ? OP_MP.url.replace(/\/$/, "") + "/functions/v1/" + ((window.OP_MP.aiFunction || "overplay-ai").replace(/[^a-z0-9_-]/gi, "")) : null);
+let ST = null, W = null, USER = null, K = "preview", MODE = "pro", SEL = {}, RUN = null, CUR = null, HIST = [];
+
+// ---------------- data for the pickers (public files) ----------------
+let FX = null, PIDX = null, TEAMS = null;
+const getJ = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+async function fixtures() {
+  if (FX) return FX;
+  const m = await getJ("data/matches.json"); FX = [];
+  (m && m.comps || []).forEach(c => (c.matches || []).forEach(x => FX.push({ ...x, comp: c.code, cn: c.name })));
+  return FX;
+}
+async function teams() {
+  if (TEAMS) return TEAMS;
+  const t = await getJ("data/tables.json"); const seen = new Map();
+  (t && t.comps || []).forEach(c => (c.rows || []).forEach(r => { const id = Number((String(r.logo || "").match(/teams\/(\d+)\.png/) || [])[1]) || 0; if (!seen.has(r.team)) seen.set(r.team, { n: r.team, id, lg: c.name }); }));
+  TEAMS = [...seen.values()];
+  return TEAMS;
+}
+async function players() {
+  if (PIDX) return PIDX;
+  const [p, tm] = await Promise.all([getJ("data/pidx.json"), teams()]);
+  const tn = new Map(tm.map(t => [t.id, t.n]));
+  PIDX = Object.entries((p && p.names) || {}).map(([k, id]) => { const i = k.lastIndexOf("|"), tid = Number(k.slice(i + 1)); return { id, n: k.slice(0, i), tid, t: tn.get(tid) || "", q: norm(k.slice(0, i)) }; });
+  return PIDX;
+}
+const day = ts => new Date(ts * 1000).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+
+// ---------------- pickers ----------------
+function picker(id, label, kind, ph) {
+  const v = SEL[id];
+  if (v) return `<div class="pro-fld"><span>${esc(label)}</span><div class="ai-chosen">${v.tid || v.hid ? OP.crest(v.tid || v.hid) : ""}<span>${esc(v.label)}</span><button type="button" data-clear="${id}" aria-label="Change ${esc(label)}">Change</button></div></div>`;
+  return `<label class="pro-fld ai-pick"><span>${esc(label)}</span><input type="text" data-pick="${id}" data-kind="${kind}" placeholder="${esc(ph)}" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="sug-${id}"><ul class="ai-sug" id="sug-${id}" role="listbox" hidden></ul></label>`;
+}
+async function suggest(inp) {
+  const id = inp.dataset.pick, kind = inp.dataset.kind, q = norm(inp.value), ul = $("sug-" + id);
+  let rows = [];
+  if (kind === "fx-up" || kind === "fx-done") {
+    const all = await fixtures(), up = kind === "fx-up";
+    rows = all.filter(m => (up ? m.status === "NS" : m.status !== "NS") && (!q || q.split(" ").every(w => norm(m.h + " " + m.a).includes(w))))
+      .sort((a, b) => up ? a.ts - b.ts : b.ts - a.ts).slice(0, 12)
+      .map(m => ({ v: { id: m.id, hid: m.hid, label: `${m.h} ${up ? "vs" : m.hg + "–" + m.ag} ${m.a}` }, h: `${OP.crest(m.hid)}<span><b>${esc(m.h)} ${up ? "vs" : `${m.hg}–${m.ag}`} ${esc(m.a)}</b><small>${esc(m.cn)} · ${esc(day(m.ts))}</small></span>` }));
+  } else if (kind === "player") {
+    if (q.length < 2) { ul.hidden = true; inp.setAttribute("aria-expanded", "false"); return; }
+    const all = await players(), ws = q.split(" ");
+    rows = all.filter(p => ws.every(w => p.q.includes(w))).sort((a, b) => (a.q.startsWith(q) ? 0 : 1) - (b.q.startsWith(q) ? 0 : 1) || a.n.length - b.n.length).slice(0, 10)
+      .map(p => ({ v: { id: p.id, tid: p.tid, label: p.n + (p.t ? " · " + p.t : "") }, h: `${OP.crest(p.tid)}<span><b>${esc(p.n)}</b><small>${esc(p.t || "")}</small></span>` }));
+  } else if (kind === "team") {
+    const all = await teams();
+    rows = all.filter(t => !q || norm(t.n).includes(q)).slice(0, 10).map(t => ({ v: { id: t.id, tid: t.id, name: t.n, label: t.n }, h: `${OP.crest(t.id)}<span><b>${esc(t.n)}</b><small>${esc(t.lg)}</small></span>` }));
+  }
+  ul._rows = rows; ul._sel = 0;
+  ul.innerHTML = rows.length ? rows.map((r, i) => `<li role="option" id="sug-${id}-${i}" data-i="${i}" aria-selected="${i === 0}">${r.h}</li>`).join("") : `<li aria-disabled="true"><span><small>Nothing found</small></span></li>`;
+  ul.hidden = false; inp.setAttribute("aria-expanded", "true");
+}
+function choose(id, row) { SEL[id] = row.v; form(); est(); }
+document.addEventListener("input", e => { const inp = e.target.closest("[data-pick]"); if (inp) suggest(inp); if (e.target.closest(".ai-form")) est(); });
+document.addEventListener("focusin", e => { const inp = e.target.closest("[data-pick]"); if (inp && inp.dataset.kind !== "player") suggest(inp); });
+document.addEventListener("keydown", e => {
+  const inp = e.target.closest("[data-pick]"); if (!inp) return;
+  const ul = $("sug-" + inp.dataset.pick); if (!ul || ul.hidden || !ul._rows || !ul._rows.length) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); ul._sel = (ul._sel + (e.key === "ArrowDown" ? 1 : -1) + ul._rows.length) % ul._rows.length; [...ul.children].forEach((li, i) => li.setAttribute("aria-selected", String(i === ul._sel))); inp.setAttribute("aria-activedescendant", `sug-${inp.dataset.pick}-${ul._sel}`); }
+  if (e.key === "Enter") { e.preventDefault(); choose(inp.dataset.pick, ul._rows[ul._sel]); }
+  if (e.key === "Escape") { ul.hidden = true; inp.setAttribute("aria-expanded", "false"); }
+});
+document.addEventListener("mousedown", e => { const li = e.target.closest(".ai-sug li[data-i]"); if (li) { e.preventDefault(); const ul = li.parentElement; choose(ul.id.slice(4), ul._rows[Number(li.dataset.i)]); } });
+document.addEventListener("click", e => { if (!e.target.closest(".ai-pick")) document.querySelectorAll(".ai-sug").forEach(u => { u.hidden = true; }); });
+
+// ---------------- the form ----------------
+function form() {
+  const f = $("form"); if (!f) return;
+  const fields = {
+    preview: () => picker("match", "Upcoming match", "fx-up", "Search a team, e.g. Arsenal") + `<label class="pro-fld"><span>Focus (optional)</span><input type="text" id="focus" maxlength="300" placeholder="e.g. the battle on the flanks"></label>`,
+    post: () => picker("match", "Finished match", "fx-done", "Search a team, e.g. Barcelona") + `<label class="pro-fld"><span>Focus (optional)</span><input type="text" id="focus" maxlength="300" placeholder="e.g. why the favourite lost"></label>`,
+    scout: () => picker("player", "Player", "player", "Search a player") + `<label class="pro-fld"><span>Fit for a club or style (optional)</span><input type="text" id="style" maxlength="300" placeholder="e.g. a possession side that presses high"></label>`,
+    compare: () => `<div class="ai-mode" role="group" aria-label="Compare what"><button type="button" data-cmp="p" aria-pressed="${!SEL.teams}">Players</button><button type="button" data-cmp="t" aria-pressed="${!!SEL.teams}">Teams</button></div>`
+      + (SEL.teams ? `<div class="ai-row">${picker("ta", "Team A", "team", "Search a team")}${picker("tb", "Team B", "team", "Search a team")}</div>` : `<div class="ai-row">${picker("a", "Player A", "player", "Search a player")}${picker("b", "Player B", "player", "Search a player")}</div>`)
+      + `<label class="pro-fld"><span>Focus (optional)</span><input type="text" id="focus" maxlength="300" placeholder="e.g. who is the better buy"></label>`,
+    ask: () => `<label class="pro-fld"><span>Your question</span><textarea id="question" maxlength="2000" placeholder="e.g. Which under-21 midfielders in LaLiga have the best Overplay Rating, and what are they worth?"></textarea></label>`,
+    creator: () => `<label class="pro-fld"><span>Describe the post</span><textarea id="prompt" maxlength="600" placeholder="e.g. Yamal vs Olise this season, punchy"></textarea></label><p class="pro-note">You get an editable post graphic (blank template: add your own handle and logo if you like) and a caption.</p>`,
+    thread: () => `<label class="pro-fld"><span>Text to turn into captions</span><textarea id="source" maxlength="24000" placeholder="Paste a report, or open one of your results and press Captions">${esc(SEL.source || "")}</textarea></label><div class="ai-row"><label class="pro-fld"><span>Format</span><select id="format"><option value="caption">Instagram caption</option><option value="thread">X thread</option><option value="both">Both</option></select></label><label class="pro-fld"><span>Tone (optional)</span><input type="text" id="tone" maxlength="200" placeholder="e.g. punchy, analytical, funny"></label></div>`,
+  };
+  const w = W && W.workflows && W.workflows[K];
+  const modeBtn = (m, t, s) => `<button type="button" data-mode="${m}" aria-pressed="${MODE === m}">${t}<small>${s}</small></button>`;
+  f.innerHTML = `<div><h2>${esc(WF.find(x => x.k === K).t)}</h2><p class="pro-note" style="margin-top:6px;font-size:14px">${esc(WF.find(x => x.k === K).d)}</p></div>
+    ${fields[K]()}
+    <div class="ai-mode" role="group" aria-label="Depth">${modeBtn("pro", "Pro", K === "thread" ? "best writing" : "deepest analysis")}${modeBtn("quick", "Quick", "faster, fewer credits")}</div>
+    <div class="ai-go"><p class="ai-est" id="est"></p><button class="pro-btn" type="button" id="run">Run</button></div>`;
+}
+function input() {
+  const v = id => { const el = $(id); return el ? el.value.trim() : ""; };
+  const o = {};
+  if (K === "preview" || K === "post") { if (SEL.match) o.match = SEL.match.id; if (v("focus")) o.focus = v("focus"); }
+  if (K === "scout") { if (SEL.player) o.player = SEL.player.id; if (v("style")) o.style = v("style"); }
+  if (K === "compare") { if (SEL.teams) { if (SEL.ta) o.ta = SEL.ta.name; if (SEL.tb) o.tb = SEL.tb.name; } else { if (SEL.a) o.a = SEL.a.id; if (SEL.b) o.b = SEL.b.id; } if (v("focus")) o.focus = v("focus"); }
+  if (K === "ask") o.question = v("question");
+  if (K === "creator") o.prompt = v("prompt");
+  if (K === "thread") { o.source = v("source"); o.format = v("format") || "caption"; if (v("tone")) o.tone = v("tone"); }
+  return o;
+}
+function ready(o) {
+  if (K === "preview" || K === "post") return !!o.match;
+  if (K === "scout") return !!o.player;
+  if (K === "compare") return SEL.teams ? !!(o.ta && o.tb && o.ta !== o.tb) : !!(o.a && o.b && o.a !== o.b);
+  if (K === "ask") return o.question.length > 3;
+  if (K === "creator") return o.prompt.length > 3;
+  if (K === "thread") return o.source.length > 20;
+}
+function est() {
+  const e = $("est"), b = $("run"); if (!e || !b) return;
+  const w = W && W.workflows && W.workflows[K] && W.workflows[K][MODE];
+  const ok = ready(input());
+  e.innerHTML = w ? `About <b>${w.est} credits</b> · at most ${w.max}, the rest is refunded${W.balance != null ? ` · you have ${W.balance}` : ""}` : "";
+  b.disabled = !ok || !!RUN || !W || !W.configured || (W.balance != null && w && W.balance < w.max);
+  b.textContent = RUN ? "Running…" : W && w && W.balance < w.max ? "Not enough credits" : "Run";
+}
+document.addEventListener("click", e => {
+  const wf = e.target.closest("[data-wf]"); if (wf) { K = wf.dataset.wf; document.querySelectorAll("[data-wf]").forEach(x => x.setAttribute("aria-pressed", String(x === wf))); form(); est(); return; }
+  const m = e.target.closest("[data-mode]"); if (m) { MODE = m.dataset.mode; document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", String(x === m))); est(); return; }
+  const c = e.target.closest("[data-cmp]"); if (c) { SEL.teams = c.dataset.cmp === "t"; form(); est(); return; }
+  const cl = e.target.closest("[data-clear]"); if (cl) { delete SEL[cl.dataset.clear]; form(); est(); const i = document.querySelector(`[data-pick="${cl.dataset.clear}"]`); if (i) i.focus(); return; }
+  if (e.target.closest("#run")) { const o = input(); if (ready(o)) run(K, MODE, o, null); return; }
+  if (e.target.closest("[data-buy]")) { packsModal(); return; }
+});
+
+// ---------------- markdown, charts and post cards (all text escaped first) ----------------
+const inl = s => esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>").replace(/`([^`]+)`/g, "<code>$1</code>");
+const cut = (v, n) => String(v == null ? "" : v).slice(0, n);
+const num = v => (typeof v === "number" && isFinite(v) ? Math.round(v * 100) / 100 : cut(v, 16));
+const crestP = v => (Number.isInteger(v) && v > 0 && v < 1e7) ? `crests/${v}.png` : (typeof v === "string" && /^crests\/\d{1,7}\.png$/.test(v) ? v : null);
+function cleanPost(o) {
+  if (!o || typeof o !== "object" || !["duel", "list", "big", "bars"].includes(o.kind)) return null;
+  let head = cut(o.head, 90), n = 0; head = head.replace(/\[([^\]]*)\]/g, (m0, t) => (n++ ? t : m0));
+  const s = { kind: o.kind, tag: cut(o.tag, 28), head, sub: cut(o.sub, 90), file: "post-" + cut(o.tag || o.kind, 30).toLowerCase().replace(/[^a-z0-9]+/g, "-") };
+  const rows = Array.isArray(o.rows) ? o.rows : [];
+  if (o.kind === "duel") { const side = p => ({ name: cut(p && p.name, 24), sub: cut(p && p.sub, 32), big: cut(p && p.big, 6), crest: crestP(p && p.crest) }); Object.assign(s, { a: side(o.a), b: side(o.b), bigLabel: cut(o.bigLabel, 32), ring: o.ring === "b" ? "b" : "a", rows: rows.slice(0, 7).map(r => [cut(r && r[0], 28), num(r && r[1]), num(r && r[2]), [0, 1].includes(r && r[3]) ? r[3] : -1]) }); }
+  else if (o.kind === "list") Object.assign(s, { rows: rows.slice(0, 7).map((r, i) => [cut(r && r[0] != null ? r[0] : i + 1, 3), cut(r && r[1], 28), cut(r && r[2], 40), num(r && r[3]), crestP(r && r[4])]), ring: Number.isInteger(o.ring) && o.ring >= 0 && o.ring < 7 ? o.ring : 0 });
+  else if (o.kind === "big") Object.assign(s, { value: cut(o.value, 8), label: cut(o.label, 36), rows: rows.slice(0, 5).map(r => [cut(r && r[0], 32), num(r && r[1])]) });
+  else Object.assign(s, { items: (Array.isArray(o.items) ? o.items : []).slice(0, 4).map(r => [cut(r && r[0], 28), Math.max(0, Math.min(1, Number(r && r[1]) || 0))]), ring: Number.isInteger(o.ring) && o.ring >= 0 && o.ring < 4 ? o.ring : 0 });
+  if (o.caption) s.caption = cut(o.caption, 300);
+  return s;
+}
+let POSTS = [];
+function chartSvg(c) {
+  if (!c || typeof c !== "object") return "";
+  const W2 = 640, rowH = 34;
+  if (c.type === "bars" && Array.isArray(c.items)) {
+    const it = c.items.slice(0, 10).filter(r => isFinite(Number(r && r[1]))), max = Math.max(...it.map(r => Math.abs(Number(r[1]))), 1e-9), top = it.reduce((a, r, i) => Number(r[1]) > Number(it[a][1]) ? i : a, 0);
+    if (!it.length) return "";
+    const h = it.length * rowH + 6;
+    return `<div class="chart">${c.title ? `<h4>${esc(cut(c.title, 80))}</h4>` : ""}<svg viewBox="0 0 ${W2} ${h}" role="img" aria-label="${esc(cut(c.title || "Chart", 80))}">${it.map((r, i) => { const w = Math.max(3, (Math.abs(Number(r[1])) / max) * (W2 - 250)), y = i * rowH + 4; return `<text x="0" y="${y + 21}" fill="#cfc4ec" font-size="14" font-family="Inter,sans-serif">${esc(cut(r[0], 26))}</text><rect x="180" y="${y + 6}" width="${w}" height="20" rx="3" fill="${i === top ? "#C3B2FF" : "#4A3590"}"/><text x="${186 + w}" y="${y + 21}" fill="#F4F2EE" font-size="14" font-weight="700" font-family="Inter,sans-serif">${esc(String(num(Number(r[1]))) + cut(c.unit || "", 8))}</text>`; }).join("")}</svg></div>`;
+  }
+  if (c.type === "duel" && Array.isArray(c.rows)) {
+    const rs = c.rows.slice(0, 10).filter(r => isFinite(Number(r && r[1])) && isFinite(Number(r && r[2])));
+    if (!rs.length) return "";
+    const h = rs.length * rowH + 30, mid = W2 / 2, half = mid - 120;
+    return `<div class="chart">${c.title ? `<h4>${esc(cut(c.title, 80))}</h4>` : ""}<svg viewBox="0 0 ${W2} ${h}" role="img" aria-label="${esc(cut(c.title || "Comparison", 80))}"><text x="0" y="14" fill="#C3B2FF" font-size="13" font-weight="800" font-family="Inter,sans-serif">${esc(cut(c.a, 24))}</text><text x="${W2}" y="14" text-anchor="end" fill="#F4F2EE" font-size="13" font-weight="800" font-family="Inter,sans-serif">${esc(cut(c.b, 24))}</text>${rs.map((r, i) => { const a = Number(r[1]), b = Number(r[2]), m = Math.max(Math.abs(a), Math.abs(b), 1e-9), y = 26 + i * rowH, wa = Math.abs(a) / m * half, wb = Math.abs(b) / m * half; return `<rect x="${mid - 60 - wa}" y="${y + 6}" width="${wa}" height="18" rx="3" fill="${a >= b ? "#C3B2FF" : "#4A3590"}"/><rect x="${mid + 60}" y="${y + 6}" width="${wb}" height="18" rx="3" fill="${b > a ? "#C3B2FF" : "#4A3590"}"/><text x="${mid}" y="${y + 20}" text-anchor="middle" fill="#cfc4ec" font-size="12" font-family="Inter,sans-serif">${esc(cut(r[0], 18))}</text><text x="${mid - 66 - wa}" y="${y + 20}" text-anchor="end" fill="#F4F2EE" font-size="13" font-weight="700" font-family="Inter,sans-serif">${esc(String(num(a)))}</text><text x="${mid + 66 + wb}" y="${y + 20}" fill="#F4F2EE" font-size="13" font-weight="700" font-family="Inter,sans-serif">${esc(String(num(b)))}</text>`; }).join("")}</svg></div>`;
+  }
+  return "";
+}
+function postCard(s) {
+  const i = POSTS.push(s) - 1;
+  const head = esc(s.head).replace(/\[([^\]]*)\]/, "<mark>$1</mark>");
+  return `<div class="pcard"><canvas class="th" width="216" height="270" data-thumb="${i}" aria-hidden="true"></canvas><div><span class="pro-eyb">${esc(s.tag || "Post")} · ${esc(s.kind)}</span><b>${head}</b><small>${esc(s.sub || "")}</small><button class="pro-btn sm" type="button" data-mkpost="${i}">${POST}Make this post</button></div></div>`;
+}
+function md(src, live) {
+  const out = []; const lines = String(src || "").replace(/\r/g, "").split("\n");
+  let i = 0, para = [], list = null;
+  const flushP = () => { if (para.length) { out.push(`<p>${inl(para.join(" "))}</p>`); para = []; } };
+  const flushL = () => { if (list) { out.push(`<${list.t}>${list.items.map(x => `<li>${inl(x)}</li>`).join("")}</${list.t}>`); list = null; } };
+  while (i < lines.length) {
+    const l = lines[i];
+    const fence = l.match(/^```\s*([a-z]*)/);
+    if (fence) {
+      flushP(); flushL();
+      const lang = fence[1]; const body = []; i++;
+      while (i < lines.length && !/^```/.test(lines[i])) body.push(lines[i++]);
+      const closed = i < lines.length; i++;
+      if (!closed && live) { out.push(`<p class="ai-note">${lang === "post" ? "Designing a post…" : lang === "chart" ? "Drawing a chart…" : "Writing…"}</p>`); break; }
+      const txt = body.join("\n");
+      if (lang === "chart") { try { out.push(chartSvg(JSON.parse(txt))); } catch (e) {} }
+      else if (lang === "post") { try { const s = cleanPost(JSON.parse(txt)); if (s) out.push(postCard(s)); } catch (e) {} }
+      else if (lang === "caption") out.push(`<div class="cap">${esc(txt)}<br><button class="pro-btn ghost sm" type="button" data-copy="${esc(encodeURIComponent(txt))}">Copy caption</button></div>`);
+      else out.push(`<pre>${esc(txt)}</pre>`);
+      continue;
+    }
+    let m;
+    if ((m = l.match(/^(#{2,4})\s+(.*)/))) { flushP(); flushL(); out.push(m[1].length === 2 ? `<h2>${inl(m[2])}</h2>` : `<h3>${inl(m[2])}</h3>`); i++; continue; }
+    if (/^\s*\|.*\|\s*$/.test(l)) {
+      flushP(); flushL(); const rows = [];
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) rows.push(lines[i++]);
+      const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const body = rows.filter(r => !/^\s*\|[\s:|-]+\|\s*$/.test(r)).map(cells);
+      if (body.length) out.push(`<div class="tw"><table><thead><tr>${body[0].map(c => `<th>${inl(c)}</th>`).join("")}</tr></thead><tbody>${body.slice(1).map(r => `<tr>${r.map(c => `<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+      continue;
+    }
+    if ((m = l.match(/^\s*[-*]\s+(.*)/))) { flushP(); if (!list || list.t !== "ul") { flushL(); list = { t: "ul", items: [] }; } list.items.push(m[1]); i++; continue; }
+    if ((m = l.match(/^\s*\d+[.)]\s+(.*)/))) { flushP(); if (!list || list.t !== "ol") { flushL(); list = { t: "ol", items: [] }; } list.items.push(m[1]); i++; continue; }
+    if (!l.trim()) { flushP(); flushL(); i++; continue; }
+    flushL(); para.push(l.trim()); i++;
+  }
+  flushP(); flushL();
+  return out.join("");
+}
+async function thumbs(root) {
+  for (const c of root.querySelectorAll("canvas[data-thumb]")) {
+    const s = POSTS[Number(c.dataset.thumb)]; if (!s || c._done) continue; c._done = 1;
+    try { const big = await OP_PRO.draw(s, {}); c.getContext("2d").drawImage(big, 0, 0, c.width, c.height); } catch (e) {}
+  }
+}
+
+// ---------------- running a workflow (Server-Sent Events over fetch) ----------------
+async function token() {
+  if (DEV) return "dev";
+  const s = await window.ACCT.ready; if (!s.sb) return null;
+  const { data } = await s.sb.auth.getSession();
+  return data && data.session ? data.session.access_token : null;
+}
+async function api(method, body, query) {
+  const t = await token(); if (!t || !FN) throw new Error("Sign in again to use Overplay AI.");
+  const headers = { authorization: "Bearer " + t };
+  if (!DEV && window.OP_MP && OP_MP.key) headers.apikey = OP_MP.key;
+  if (body) headers["content-type"] = "application/json";
+  return fetch(FN + (query || ""), { method, headers, body: body ? JSON.stringify(body) : undefined });
+}
+function resultShell(title, sub) {
+  $("res").innerHTML = `<section class="pro-card ai-out" aria-live="polite"><div class="ch"><div><span class="pro-eyb">${esc(sub)}</span><h2 style="margin-top:6px">${esc(title)}</h2></div></div><div id="rstatus"></div><div id="rnotes"></div><div class="md" id="rtext"></div><div id="racts"></div></section>`;
+}
+function setStatus(t, spin) { const s = $("rstatus"); if (s) s.innerHTML = t ? `<div class="ai-status">${spin ? '<span class="ai-spin" aria-hidden="true"></span>' : ""}<span>${esc(t)}</span></div>` : ""; }
+async function run(kind, mode, inp, parent, prevThread) {
+  if (RUN) return;
+  RUN = { kind, text: "", turns: {}, turn: 0, hist: kind === "ask" && parent && CUR ? CUR.history || [] : [] }; est();
+  POSTS = [];
+  const wfT = WF.find(x => x.k === kind).t;
+  resultShell(prevThread ? "Follow-up" : "Working on it", wfT + (mode === "quick" ? " · Quick" : " · Pro"));
+  if (prevThread) $("rnotes").innerHTML = prevThread;
+  setStatus("Starting", true);
+  $("res").scrollIntoView({ behavior: "smooth", block: "start" });
+  let res;
+  try { res = await api("POST", { action: "run", kind, mode, input: inp, parent: parent || undefined }); }
+  catch (e) { return fail(e.message); }
+  if (!res.ok || !(res.headers.get("content-type") || "").includes("text/event-stream")) {
+    let j = {}; try { j = await res.json(); } catch (e) {}
+    wallet(j);
+    return fail(j.error || "Could not start the run.", j.code === "insufficient");
+  }
+  const rd = res.body.getReader(), dec = new TextDecoder(); let buf = "", finished = false, raf = 0;
+  const paint = () => { raf = 0; if (!RUN) return; const t = Object.keys(RUN.turns).sort((a, b) => a - b).map(k => RUN.turns[k]).join(""); $("rtext").innerHTML = md(t, true); };
+  const onEvent = (ev, d) => {
+    if (ev === "start") { CUR = { id: d.job, kind, title: d.title, input: inp, history: RUN.hist }; const h = document.querySelector("#res h2"); if (h) h.textContent = d.title; }
+    else if (ev === "status") setStatus(d.text, true);
+    else if (ev === "delta") { RUN.turns[d.turn] = (RUN.turns[d.turn] || "") + d.t; if (!raf) raf = requestAnimationFrame(paint); }
+    else if (ev === "turn_end") { if (d.tools) { delete RUN.turns[d.turn]; if (!raf) raf = requestAnimationFrame(paint); } }
+    else if (ev === "note") { const n = $("rnotes"); if (n && n.children.length < 4) n.insertAdjacentHTML("beforeend", `<p class="ai-note">${esc(d.t)}</p>`); }
+    else if (ev === "cost") setStatus(`Working · ${d.credits} credits so far`, true);
+    else if (ev === "done") { finished = true; done(d, kind, inp); }
+    else if (ev === "error") { finished = true; wallet(d); fail(d.message + (d.charged ? ` (${d.charged} credits used)` : "")); }
+  };
+  try {
+    for (;;) {
+      const { value, done: end } = await rd.read(); if (end) break;
+      buf += dec.decode(value, { stream: true });
+      let k;
+      while ((k = buf.indexOf("\n\n")) >= 0) {
+        const block = buf.slice(0, k); buf = buf.slice(k + 2);
+        let ev = "message", data = "";
+        block.split("\n").forEach(l => { if (l.startsWith("event:")) ev = l.slice(6).trim(); else if (l.startsWith("data:")) data += l.slice(5).trim(); });
+        if (data) { try { onEvent(ev, JSON.parse(data)); } catch (e) {} }
+      }
+    }
+  } catch (e) { if (!finished) return fail("The connection dropped. Unused credits are refunded automatically; check your history in a minute."); }
+  if (!finished) fail("The run stopped before it finished. Unused credits are refunded automatically.");
+}
+function fail(msg, buy) {
+  RUN = null; est(); setStatus("");
+  const r = $("rtext"); if (!r) return;
+  r.innerHTML = `<div class="ai-err" role="alert">${esc(msg)}</div>${buy ? `<p style="margin-top:12px"><button class="pro-btn" type="button" data-buy>See AI plans</button></p>` : ""}`;
+}
+function done(d, kind, inp) {
+  const hist = kind === "ask" ? (RUN && RUN.hist || []).concat([{ q: inp.question, a: d.text }]) : null;
+  RUN = null;
+  wallet(d);
+  est(); setStatus("");
+  const j = { id: d.job, kind, title: d.title, status: "done", result: d.text, meta: d.meta, charged: d.charged, input: inp, history: hist, created_at: new Date().toISOString() };
+  if (DEV) { try { const L = JSON.parse(sessionStorage.getItem("op.dev.ai") || "[]"); L.unshift({ id: j.id, kind, title: j.title, status: "done", charged: j.charged, created_at: j.created_at }); sessionStorage.setItem("op.dev.ai", JSON.stringify(L.slice(0, 30))); sessionStorage.setItem("op.dev.ai.job." + j.id, JSON.stringify(j)); } catch (e) {} }
+  show(j);
+  loadHistory();
+}
+function show(j) {
+  CUR = j; POSTS = [];
+  const wfT = (WF.find(x => x.k === j.kind) || {}).t || "Result";
+  resultShell(j.title || wfT, wfT);
+  let thread = "";
+  if (j.kind === "ask" && Array.isArray(j.history) && j.history.length > 1) thread = j.history.slice(0, -1).map(h => `<div class="ai-q">${esc(h.q)}</div><div class="md">${md(h.a)}</div>`).join("") + `<div class="ai-q">${esc(j.history[j.history.length - 1].q)}</div>`;
+  else if (j.kind === "ask" && j.input && j.input.question) thread = `<div class="ai-q">${esc(j.input.question)}</div>`;
+  $("rnotes").innerHTML = thread;
+  $("rtext").innerHTML = md(j.result || "");
+  thumbs($("rtext"));
+  const note = j.meta && j.meta.note ? `<p class="ai-note">${esc(j.meta.note)}</p>` : "";
+  $("racts").innerHTML = `${note}<div class="ai-acts"><button class="pro-btn ghost sm" type="button" data-act="copy">Copy text</button>${navigator.share ? `<button class="pro-btn ghost sm" type="button" data-act="share">Share</button>` : ""}${j.kind !== "thread" ? `<button class="pro-btn ghost sm" type="button" data-act="captions">Captions from this</button>` : ""}${POSTS.length ? "" : `<button class="pro-btn ghost sm" type="button" data-act="studio">Open the studio</button>`}</div>
+    ${j.kind === "ask" ? `<form class="ai-follow" id="follow"><input type="text" id="fq" maxlength="2000" placeholder="Ask a follow-up" aria-label="Follow-up question"><button class="pro-btn" type="submit">Ask</button></form>` : ""}
+    <p class="ai-meta">${j.charged != null ? `${j.charged} credits used · ` : ""}AI analysis of Overplay data: check it before you publish.</p>`;
+}
+document.addEventListener("click", async e => {
+  const mk = e.target.closest("[data-mkpost]"); if (mk) { const s = POSTS[Number(mk.dataset.mkpost)]; if (s) OP_PRO.post(s); return; }
+  const cp = e.target.closest("[data-copy]"); if (cp) { copy(decodeURIComponent(cp.dataset.copy)); return; }
+  const a = e.target.closest("[data-act]"); if (!a || !CUR) return;
+  if (a.dataset.act === "copy") copy(CUR.result || "");
+  if (a.dataset.act === "share") { try { await navigator.share({ title: CUR.title || "Overplay AI", text: (CUR.result || "").slice(0, 8000) }); } catch (err) {} }
+  if (a.dataset.act === "captions") { SEL.source = (CUR.result || "").replace(/```(post|chart)[\s\S]*?```/g, "").slice(0, 24000); K = "thread"; document.querySelectorAll("[data-wf]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.wf === "thread"))); form(); est(); $("form").scrollIntoView({ behavior: "smooth" }); }
+  if (a.dataset.act === "studio") location.href = "studio.html";
+  const h = e.target.closest("[data-job]"); if (h) openJob(h.dataset.job);
+});
+document.addEventListener("submit", e => {
+  if (e.target.id !== "follow") return; e.preventDefault();
+  const q = $("fq").value.trim(); if (q.length < 3 || !CUR || RUN) return;
+  const prev = $("rnotes").innerHTML + `<div class="md">${md(CUR.result)}</div><div class="ai-q">${esc(q)}</div>`;
+  const hist = CUR.history || [{ q: (CUR.input && CUR.input.question) || CUR.title, a: CUR.result }];
+  const parent = CUR.id;
+  CUR = { ...CUR, history: hist };
+  run("ask", MODE, { question: q }, parent, prev);
+});
+async function copy(t) { try { await navigator.clipboard.writeText(t); OP.toast("Copied"); } catch (e) { OP.toast("Couldn't copy"); } }
+
+// ---------------- history ----------------
+async function loadHistory() {
+  const box = $("hist"); if (!box) return;
+  if (DEV) { try { HIST = JSON.parse(sessionStorage.getItem("op.dev.ai") || "[]"); } catch (e) { HIST = []; } }
+  else {
+    const s = await window.ACCT.ready;
+    const { data, error } = await s.sb.from("ai_jobs").select("id,kind,mode,title,status,charged,created_at").order("created_at", { ascending: false }).limit(30);
+    HIST = error ? [] : data;
+  }
+  const d = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  box.innerHTML = HIST.length ? `<ul class="ai-hist">${HIST.map(j => `<li><button type="button" data-job="${esc(j.id)}" aria-current="${CUR && CUR.id === j.id}"><b>${esc(j.title || (WF.find(x => x.k === j.kind) || {}).t)}</b><small>${esc((WF.find(x => x.k === j.kind) || {}).t || "")} · ${esc(d(j.created_at))} · ${j.status === "done" ? `${j.charged} credits` : j.status === "running" ? "running" : "not charged"}</small></button></li>`).join("")}</ul>` : `<p class="pro-note">Your runs appear here.</p>`;
+}
+async function openJob(id) {
+  if (RUN) return;
+  let j = null;
+  if (DEV) { try { j = JSON.parse(sessionStorage.getItem("op.dev.ai.job." + id) || "null"); } catch (e) {} }
+  else { const s = await window.ACCT.ready; const r = await s.sb.from("ai_jobs").select("id,kind,title,status,result,meta,history,charged,input,error").eq("id", id).maybeSingle(); j = r.data; }
+  if (!j) return;
+  if (j.status !== "done") { resultShell(j.title || "Run", "History"); fail(j.error || (j.status === "running" ? "Still running." : "This run didn't finish. Nothing was charged for the unused part.")); return; }
+  show(j); loadHistory(); $("res").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// ---------------- balance and subscription ----------------
+const dLong = t => t ? new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+function wallet(d) { if (!W || !d || d.balance == null) return; W.balance = d.balance; if (d.welcome != null) W.welcome = d.welcome; if (d.period != null) W.period = d.period; balance(); est(); }
+function balance() {
+  if (!W) return;
+  const sub = W.subscription && ["active", "trialing", "past_due"].includes(W.subscription.status) ? W.subscription : null;
+  const parts = [];
+  if (W.period) parts.push(`${W.period} monthly${W.period_end ? " · until " + dLong(W.period_end) : ""}`);
+  if (W.welcome != null) parts.push(`${W.welcome} welcome`);
+  $("bal").innerHTML = `<div class="ai-bal"><div><b>${W.balance ?? "–"}</b><small>credits${parts.length ? "<br>" + esc(parts.join(" · ")) : ""}${sub ? `<br>${esc(sub.plan || "AI plan")}` : ""}</small></div><button class="pro-btn ghost sm" type="button" data-buy>${sub ? "Plan" : "Get credits"}</button></div>`;
+}
+function packsModal() {
+  const list = (W && W.plans) || [];
+  const sub = W && W.subscription && ["active", "trialing", "past_due"].includes(W.subscription.status) ? W.subscription : null;
+  const m = document.createElement("div"); m.className = "pro-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "AI plans");
+  const link = p => p.url + (p.url.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(USER || "");
+  const row = p => { const cur = sub && sub.plan === p.name; return `<${sub ? "div" : `a href="${esc(link(p))}" target="_blank" rel="noopener"`} class="ai-plan${cur ? " cur" : ""}"><span><b>${esc(p.name)}</b><small>${p.credits.toLocaleString("en-GB")} credits every month${cur ? " · your plan" : ""}</small></span><span class="pr">€${p.eur.toFixed(2)}<small>/month</small></span></${sub ? "div" : "a"}>`; };
+  m.innerHTML = `<div class="pro-modal-box"><div class="pro-modal-hd"><div><div class="pro-eyb">Overplay AI</div><h3>${sub ? "Your plan" : "AI plans"}</h3></div><button type="button" class="pro-x" aria-label="Close">×</button></div>
+    ${sub ? `<p class="pro-modal-note" style="margin-top:0">${esc(sub.plan || "AI plan")} · ${sub.cancel_at_period_end ? "ends" : "renews"} on ${esc(dLong(sub.current_period_end))}${sub.status === "past_due" ? " · payment due: update your card" : ""}.</p>` : `<p class="pro-modal-note" style="margin-top:0">Every creator gets ${W && W.welcome_grant ? W.welcome_grant : 300} welcome credits once. For more, pick a monthly plan. Monthly credits renew with each payment and don't roll over; welcome credits never expire. You only pay what a run really uses.</p>`}
+    ${list.length ? `<div class="ai-packs">${list.map(row).join("")}</div>` : `<p class="pro-modal-note">Plans are coming soon.</p>`}
+    ${sub ? (W.portal ? `<p style="margin-top:14px"><a class="pro-btn" href="${esc(W.portal)}" target="_blank" rel="noopener">Manage subscription</a></p><p class="pro-modal-note">Change plan, update your card or cancel in Stripe's secure portal. A new plan's credits start at your next renewal.</p>` : `<p class="pro-modal-note">To change or cancel your plan, email overplayteam@overplay.info.</p>`)
+      : list.length && USER ? `<p class="pro-modal-note">Secure payment by Stripe. Credits arrive within a minute: reload this page. Cancel any time.</p>` : ""}</div>`;
+  document.body.append(m);
+  const close = () => { m.remove(); document.removeEventListener("keydown", onKey); };
+  const onKey = e => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  m.addEventListener("click", e => { if (e.target === m || e.target.closest(".pro-x")) close(); });
+  m.querySelector(".pro-x").focus();
+}
+
+// ---------------- locked preview (static example, clearly labelled) ----------------
+const SAMPLE = `## The verdict
+Bayer Leverkusen go in as clear favourites: the Overplay estimate gives them **70%** to win, 17% for a draw and 14% for Eintracht Frankfurt (match estimate). They are 3rd on 28 points with five straight wins; Frankfurt are 6th on 20 (league table).
+
+## Key battles
+- **Leverkusen's right side.** The full analysis shows where each team attacks and concedes, and which players face each other there.
+- **Midfield control.** Possession, passing and duel numbers for both sides, with the players behind them.
+
+| | Leverkusen | Frankfurt |
+|---|---|---|
+| Win chance (estimate) | 70% | 14% |
+| Table | 3rd, 28 pts | 6th, 20 pts |
+
+\`\`\`chart
+{"type":"bars","title":"Match estimate (%)","items":[["Leverkusen win",70],["Draw",17],["Frankfurt win",14]]}
+\`\`\`
+
+## Three scenarios
+The full report adds three scenarios from the 10,000-match simulation, players to watch, what would change the prediction, and three ready-to-post graphics.`;
+function locked(st) {
+  $("bal").innerHTML = "";
+  $("out").innerHTML = OP_PRO.lock({ title: st.signedIn ? "Overplay AI is for creators" : "Sign in as a creator", text: "Creators get Overplay AI: deep match previews, post-match breakdowns, scouting reports, comparisons, answers to any football question and an AI post creator, all built on Overplay's own data. Becoming a creator includes 300 welcome credits; monthly AI plans add more.", signedIn: st.signedIn })
+    + `<div class="ai-lockwf">${WF.map(w => `<div><i>${IC[w.k]}</i><b>${esc(w.t)}</b><span>${esc(w.d)}</span></div>`).join("")}</div>
+    <section class="pro-card ai-sample"><span class="lbl">Example output · shortened</span><h2 style="margin-bottom:14px">Bayer Leverkusen vs Eintracht Frankfurt</h2><div class="md">${md(SAMPLE)}</div></section>`;
+}
+
+// ---------------- start ----------------
+(async () => {
+  ST = await OP_PRO.status();
+  if (!ST.creator) return locked(ST);
+  $("chip").textContent = DEV ? "Creator · AI · local test" : "Creator · AI";
+  if (!DEV) { const s = await window.ACCT.ready; USER = s.user && s.user.id; } else USER = "00000000-0000-0000-0000-000000000000";
+  try { const r = await api("GET", null, "?action=wallet"); W = r.ok ? await r.json() : null; } catch (e) { W = null; }
+  const q = new URLSearchParams(location.search);
+  if (WF.some(w => w.k === q.get("kind"))) K = q.get("kind");
+  const qm = Number(q.get("match"));
+  if (qm > 0 && (K === "preview" || K === "post")) { const m = (await fixtures()).find(x => x.id === qm); if (m) SEL.match = { id: m.id, hid: m.hid, label: `${m.h} ${m.status === "NS" ? "vs" : m.hg + "–" + m.ag} ${m.a}` }; }
+  const qp = Number(q.get("player"));
+  if (qp > 0 && K === "scout") { const p = (await players()).find(x => x.id === qp); if (p) SEL.player = { id: p.id, tid: p.tid, label: p.n + (p.t ? " · " + p.t : "") }; }
+  const off = !W ? `<div class="ai-off" role="status">Overplay AI can't be reached right now. Try again in a minute.</div>` : !W.configured ? `<div class="ai-off" role="status">Overplay AI is being switched on. You can look around; runs open soon.</div>` : "";
+  $("out").innerHTML = `${off}<div class="ai-wf" role="group" aria-label="Workflows">${WF.map(w => { const e2 = W && W.workflows && W.workflows[w.k]; return `<button type="button" data-wf="${w.k}" aria-pressed="${w.k === K}"><i>${IC[w.k]}</i>${esc(w.t)}${e2 ? ` <em>~${e2.pro.est}</em>` : ""}</button>`; }).join("")}</div>
+    <div class="ai-main"><div><section class="pro-card ai-form" id="form"></section><div id="res"></div></div>
+    <div><section class="pro-card"><div class="ch" style="margin-bottom:10px"><h2 style="font-size:22px">Your runs</h2></div><div id="hist"><div class="pro-skel" style="height:60px"></div></div></section>
+    <section class="pro-card"><h2 style="font-size:22px;margin-bottom:8px">How credits work</h2><p class="pro-note">Each run shows an estimate first. Credits for the most it can cost are held while it runs; you pay only what it really used and the rest comes straight back. If nothing is produced, nothing is charged. Monthly plan credits are used first; welcome credits never expire.</p><p style="margin-top:10px"><button class="pro-btn ghost sm" type="button" data-buy>See AI plans</button></p></section></div></div>`;
+  balance(); form(); est(); loadHistory();
+})();
+
+</script>
+</body>
+</html>

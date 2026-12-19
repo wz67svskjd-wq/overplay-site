@@ -52,7 +52,7 @@ window.OP_PRO = (() => {
 .pro-x:hover{background:#ffffff1a}
 .pro-modal-img{width:100%;height:auto;border-radius:10px;aspect-ratio:1080/1350;background:#1d0f38}
 .pro-modal-note{color:#b9aed6;font-size:13px;line-height:1.45;margin:12px 0 14px}
-.pro-modal-bt{display:flex;gap:10px;flex-wrap:wrap}.pro-modal-bt .pro-btn{flex:1}`;
+.pro-modal-bt{display:flex;gap:10px;flex-wrap:wrap}.pro-modal-bt .pro-btn{flex:1 1 130px;padding:0 12px}`;
       document.head.append(st);
     }
   } catch (e) {}
