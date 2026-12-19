@@ -118,16 +118,29 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 body>main,body>.sheet{min-height:calc(100vh - 78px)}
 #acctlink{max-width:170px;overflow:hidden;text-overflow:ellipsis}
 
-/* competition picker (Tables, Rating): pills that wrap on desktop, one swipeable row on phones; leagues, then a gap, then the European cups */
-body .tabs{flex-wrap:wrap;gap:8px;padding:2px 0 4px;margin-top:10px;border-bottom:0;overflow:visible}
-body .tabs button{padding:9px 16px;margin:0;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px #2f18571f;color:#2f1857;font:600 14px Inter,sans-serif;line-height:1.2;transition:background .15s,color .15s,box-shadow .15s}
-body .tabs button:hover{box-shadow:inset 0 0 0 1.5px #2f185766;color:#2f1857}
-body .tabs button[aria-pressed=true]{background:#2f1857;color:#fff;box-shadow:none}
-body .tabs::before{content:"";flex-basis:100%;height:0;order:1}
-body .tabs button:nth-child(n+9){order:2}
+/* competition picker (Matches, Tables, Rating): one compact row of league logos with short names; the selected one sits on a white tile.
+   League logos are shown for identification only (see footer). */
+body .tabs{display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:12px;padding:0 0 2px;border-bottom:1px solid #2f18571a}
+body .tabs::-webkit-scrollbar{display:none}
+body .tabs button{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:76px;padding:8px 8px 9px;margin:0 0 -1px;border:0;border-bottom:2px solid transparent;border-radius:10px 10px 0 0;background:none;box-shadow:none;color:#6b6189;font:600 12px/1.15 Inter,sans-serif;text-align:center;white-space:nowrap;cursor:pointer;transition:color .15s,background .15s}
+body .tabs button::before{content:"";width:26px;height:26px;background:var(--lg) center/contain no-repeat;opacity:.55;filter:grayscale(1);transition:opacity .15s,filter .15s}
+body .tabs button:hover{color:#2f1857;box-shadow:none}
+body .tabs button:hover::before{opacity:.9;filter:none}
+body .tabs button[aria-pressed=true]{color:#2f1857;background:#fff;border-bottom-color:#2f1857}
+body .tabs button[aria-pressed=true]::before{opacity:1;filter:none}
+body .tabs button[data-c="uefa.champions"]{margin-left:14px}
+body .tabs button[data-c="eng.1"]{--lg:url(https://media.api-sports.io/football/leagues/39.png)}
+body .tabs button[data-c="esp.1"]{--lg:url(https://media.api-sports.io/football/leagues/140.png)}
+body .tabs button[data-c="ita.1"]{--lg:url(https://media.api-sports.io/football/leagues/135.png)}
+body .tabs button[data-c="ger.1"]{--lg:url(https://media.api-sports.io/football/leagues/78.png)}
+body .tabs button[data-c="fra.1"]{--lg:url(https://media.api-sports.io/football/leagues/61.png)}
+body .tabs button[data-c="ned.1"]{--lg:url(https://media.api-sports.io/football/leagues/88.png)}
+body .tabs button[data-c="por.1"]{--lg:url(https://media.api-sports.io/football/leagues/94.png)}
+body .tabs button[data-c="esp.2"]{--lg:url(https://media.api-sports.io/football/leagues/141.png)}
+body .tabs button[data-c="uefa.champions"]{--lg:url(https://media.api-sports.io/football/leagues/2.png)}
+body .tabs button[data-c="uefa.europa"]{--lg:url(https://media.api-sports.io/football/leagues/3.png)}
+body .tabs button[data-c="uefa.europa.conf"]{--lg:url(https://media.api-sports.io/football/leagues/848.png)}
 @media(max-width:760px){
-  body .tabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 16px 6px;margin-left:-16px;margin-right:-16px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
-  body .tabs button{scroll-snap-align:start;padding:8px 14px;font-size:13.5px}
-  body .tabs::before{display:none}
-  body .tabs button:nth-child(9){margin-left:14px}
+  body .tabs{margin-left:-16px;margin-right:-16px;padding:0 16px 2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  body .tabs button{min-width:68px;font-size:11.5px}
 }

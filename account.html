@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797702111">
-<link rel="stylesheet" href="games.css?v=1797701755">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="games.css">
 <style>
 .ibx{display:flex;flex-direction:column;gap:0}
 .au-body:has(.ibx){justify-content:flex-start;padding-top:8px}
@@ -338,11 +338,11 @@
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
     <p class="flinks"><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="index.html#collaborate">Work with us</a><a href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener">Instagram</a></p>
-    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
 <script src="games.js"></script>
-<script src="acct.js?v=1797701755"></script>
+<script src="acct.js?v=1797703147"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -592,6 +592,7 @@ function wait({ title = "One moment" }) { shell(`<h1>${esc(title)}</h1><p class=
 
 ACCT.ready.then(async s => {
   S = s;
+  if (s.closed) { app.innerHTML = `<div style="max-width:560px;margin:40px auto;text-align:center"><p style="font:800 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a99bd0">Accounts</p><h1 style="margin:6px 0 10px">Opening soon</h1><p style="color:#b9aed6">Sign-up and sign-in are closed while we finish the last pieces. Everything else on Overplay works without an account: matches, tables, ratings and games.</p><p><a class="btn sec" href="index.html" style="display:inline-block;margin-top:10px">Back to Overplay</a></p></div>`; return; }
   const fromLink = !!(LINK.token || LINK.code || LINK.err);
   if (!s.user && s.sb && (LINK.token || LINK.code)) { // came from an email link: wait for supabase-js to sign in
     go("wait", { title: LINK.type === "recovery" ? "Opening your reset link" : "Signing you in" });
@@ -655,7 +656,7 @@ async function profile(s, welcome) {
   const badges = (p.founding ? `<span class="bdg gold">${I.star}Founding Creator${fno ? ` #${esc(String(fno))}` : ""}</span>` : p.is_creator ? `<span class="bdg lav">${I.pen}Creator</span>` : `<span class="bdg">Fan</span>`)
     + (p.is_moderator ? `<span class="bdg">${I.shield}Moderator</span>` : "");
   const actions = p.is_creator
-    ? `<a class="btn pri" href="creator.html">${I.star}Creator hub</a><a class="btn sec" href="studio.html">${I.studio}Creator studio</a><a class="btn sec" href="${pub}">Public profile</a><a class="btn sec" href="blog.html#write">${I.pen}Write a post</a>${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`
+    ? `<a class="btn pri" href="creator.html">${I.star}Creator hub</a><a class="btn sec" href="studio.html">${I.studio}Creator studio</a><a class="btn sec" href="ai.html">Overplay AI</a><a class="btn sec" href="${pub}">Public profile</a><a class="btn sec" href="blog.html#write">${I.pen}Write a post</a>${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`
     : `${wants ? `<a class="btn gold" href="#upgrade">Finish creator setup</a>` : `<a class="btn pri" href="games.html">${I.games}Play games</a>`}<a class="btn sec" href="blog.html">Go to the blog</a>${p.is_moderator ? `<a class="btn sec" href="mod.html">${I.shield}Moderation</a>` : ""}${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`;
   const bioView = () => `${p.bio ? `<p class="ph-bio">${esc(p.bio)}</p>` : ""}${s.tables && !p.bio ? `<p class="ph-meta" style="margin-top:6px"><button class="lnk" id="bioEd" type="button">Add a bio</button></p>` : ""}`;
 

@@ -1,5 +1,8 @@
 // Overplay accounts: Supabase auth (Overplay project only), nav state, and game records.
 (function () {
+  // Accounts closed until launch (founder, 19 Dec 2026). Set to true to open sign-up and sign-in again.
+  // The team can still sign in on their own device by opening account.html?team=1 once (account.html?team=0 undoes it).
+  const ACCOUNTS_OPEN = false;
   const CFG = window.OP_MP || {};
   let resolveReady; const ready = new Promise(r => (resolveReady = r));
   const state = { sb: null, user: null, profile: null, tables: null };
@@ -9,6 +12,15 @@
       if (!window.OP_MP) await load("mp-config.js?v=" + Date.now().toString(36).slice(0, 5));
       const c = window.OP_MP || {};
       if (!c.url || !c.key) return resolveReady(state);
+      // accounts closed until launch: no sign-in for visitors; the team can open account.html?team=1 once on their own device
+      let team = false;
+      try { if (/[?&]team=1/.test(location.search)) localStorage.setItem("op.team", "1"); if (/[?&]team=0/.test(location.search)) localStorage.removeItem("op.team"); team = localStorage.getItem("op.team") === "1"; } catch (e) {}
+      if (!ACCOUNTS_OPEN && !team) {
+        state.closed = true;
+        try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token$/.test(k) || k === "op.me").forEach(k => localStorage.removeItem(k)); } catch (e) {}
+        const a = document.getElementById("acctlink"); if (a) { a.textContent = "Accounts soon"; a.classList.remove("on"); a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.style.opacity = ".6"; a.style.pointerEvents = "none"; }
+        return resolveReady(state);
+      }
       if (!window.supabase) await load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js");
       state.sb = window.supabase.createClient(c.url, c.key, { auth: { persistSession: true, autoRefreshToken: true } });
       const { data } = await state.sb.auth.getSession();
@@ -39,7 +51,10 @@
     a.append(av, nm); a.href = "account.html"; a.classList.add("on"); a.setAttribute("aria-label", "Your account, @" + u);
   }
   function unpaint() { const a = document.getElementById("acctlink"); if (!a || !a.classList.contains("on")) return; a.textContent = "Sign in"; a.classList.remove("on"); a.removeAttribute("aria-label"); }
-  try { const c = JSON.parse(localStorage.getItem(ME) || "null"); if (c && c.u) paint(c.u, c.pic); } catch (e) {}
+  const CLOSED = (() => { try { return !ACCOUNTS_OPEN && localStorage.getItem("op.team") !== "1" && !/[?&]team=1/.test(location.search); } catch (e) { return false; } })();
+  const closedLink = () => { const a = document.getElementById("acctlink"); if (a) { a.textContent = "Accounts soon"; a.classList.remove("on"); a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.style.opacity = ".6"; a.style.pointerEvents = "none"; } };
+  if (CLOSED) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", closedLink); else closedLink(); }
+  else { try { const c = JSON.parse(localStorage.getItem(ME) || "null"); if (c && c.u) paint(c.u, c.pic); } catch (e) {} }
   function nav() {
     if (state.user) {
       const u = state.profile?.username || "me", pic = state.profile?.avatar_url || null;
