@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797713987">
-<link rel="stylesheet" href="games.css?v=1797713987">
+<link rel="stylesheet" href="site.css?v=1797714896">
+<link rel="stylesheet" href="games.css?v=1797714896">
 <style>
 /* Overplay creator studio. Spacing scale: 4 8 12 16 24. One accent (lavender), deep purple surfaces. */
 .g main{padding:10px max(1vw,8px) 0;display:block}
@@ -448,6 +448,7 @@ h3.k{color:#5b5670}
 .sty-purple{background:#2F1857;box-shadow:inset 0 -8px 0 #C3B2FF}.sty-night{background:#0d0824;box-shadow:inset 0 -8px 0 #C3B2FF}.sty-light{background:#F4F2EE;box-shadow:inset 0 -8px 0 #2F1857,inset 0 0 0 1px #d9dce3}.sty-bold{background:#C3B2FF;box-shadow:inset 0 -8px 0 #1D0F38}.sty-minimal{background:#fff;box-shadow:inset 0 -8px 0 #121016,inset 0 0 0 1px #d9dce3}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px;mask-image:linear-gradient(90deg,#000 88%,transparent)}.chips.scroll::-webkit-scrollbar{display:none}.chips.scroll button{flex:none}
 .tip{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#f4f2fb;border:1px solid #e5e7eb;font:500 12.5px/1.45 Inter,sans-serif;color:#3b3550}.tip b{color:#1f1a2e}.tip button{flex:none;border:0;background:transparent;color:#5b5670;cursor:pointer;padding:2px}.tip svg{width:14px;height:14px}
+.cutbox{width:min(860px,100%)}.cut-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cut-stage{display:grid;place-items:center;background:repeating-conic-gradient(#e9e8ef 0 25%,#fff 0 50%) 0 0/18px 18px;border-radius:12px;border:1px solid #e5e7eb;padding:8px}.cut-stage canvas{max-width:100%;max-height:55vh;touch-action:none;cursor:crosshair}
 /* laptop */
 @media(max-width:1320px){.stu{grid-template-columns:70px 300px minmax(0,1fr) 292px}.stu.lp-shut{grid-template-columns:70px 0 minmax(0,1fr) 292px}.pname input{width:150px}.fmtsel select{max-width:150px}}
 @media(max-width:1100px){.dims{display:none}}
@@ -510,11 +511,11 @@ h3.k{color:#5b5670}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797713987"></script>
-<script src="acct.js?v=1797713987"></script>
-<script src="live.js?v=1797713987"></script>
-<script src="follow.js?v=1797713987"></script>
-<script src="pro.js?v=1797713987"></script>
+<script src="games.js?v=1797714896"></script>
+<script src="acct.js?v=1797714896"></script>
+<script src="live.js?v=1797714896"></script>
+<script src="follow.js?v=1797714896"></script>
+<script src="pro.js?v=1797714896"></script>
 <script>
 
 (() => {
@@ -1697,7 +1698,7 @@ function decorate(o) {
   if (!o.op) o.op = {};
   if (isBg(o)) { o.set({ selectable: false, evented: false, hoverCursor: "default" }); return; }
   if (isBlock(o) && ["logo", "opf", "crest", "sticker", "curve"].includes(o.op.k)) o.setControlsVisibility({ mt: false, mb: false, ml: false, mr: false });
-  if (isBlock(o) && o.op.k === "arrow") o.setControlsVisibility({ mt: false, mb: false, tl: false, tr: false, bl: false, br: false });
+  if (isBlock(o) && o.op.k === "arrow" && window.fabric && fabric.Control) o.controls = lineControls();
   if (isText(o)) o.setControlsVisibility({ mt: false, mb: false });
   if (o.type === "group") { o.set({ subTargetCheck: true }); o.objectCaching = false; kids(o).forEach(decorate); }
   if (o.op.hl) o.objectCaching = false;
@@ -1706,6 +1707,27 @@ function decorate(o) {
   if (o.op.lock) lockObj(o, true);
 }
 function lockObj(o, v) { o.op.lock = v ? 1 : 0; o.set({ lockMovementX: v, lockMovementY: v, lockScalingX: v, lockScalingY: v, lockRotation: v, hasControls: !v }); if (isText(o)) o.set("editable", !v); }
+
+/* lines and arrows: drag either end, like Canva (the other end stays put) */
+let LINECTL = null;
+function lineControls() {
+  if (LINECTL) return LINECTL;
+  const end = side => new fabric.Control({
+    x: side * .5, y: 0, cursorStyle: "crosshair", sizeX: 18, sizeY: 18, touchSizeX: 40, touchSizeY: 40,
+    actionHandler: (e, tr, x, y) => {
+      const o = tr.target, a = o.angle * Math.PI / 180, c = o.getCenterPoint(), half = o.width * o.scaleX / 2;
+      const fixed = { x: c.x - side * Math.cos(a) * half, y: c.y - side * Math.sin(a) * half };
+      if (!o._fix) o._fix = fixed; const f = o._fix;
+      const dx = (x - f.x) * side, dy = (y - f.y) * side; let len = Math.hypot(dx, dy); if (len < 20) return false;
+      let ang = Math.atan2(dy, dx) * 180 / Math.PI; if (e.shiftKey) ang = Math.round(ang / 15) * 15; const ar = ang * Math.PI / 180;
+      o.set({ width: len / o.scaleX, angle: ang }); o.setPositionByOrigin(new fabric.Point(f.x + side * Math.cos(ar) * len / 2, f.y + side * Math.sin(ar) * len / 2), "center", "center"); o.setCoords(); return true;
+    },
+    mouseUpHandler: (e, tr) => { const o = tr.target; o._fix = null; paint(o); snap(); return true; },
+    render: (ctx, left, top) => { ctx.save(); ctx.fillStyle = "#fff"; ctx.strokeStyle = "#5b3fd1"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(left, top, 7, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  });
+  LINECTL = { p1: end(-1), p2: end(1) };
+  return LINECTL;
+}
 
 /* ---- 20-objects.js ---- */
 /* =====================================================================================================
@@ -2149,6 +2171,8 @@ const DG = {
 /* the data block group: an invisible frame fixes its box, op.q is the live query, op.a the snapshot */
 function mkDG(kind, a, x, y, w, h, q, extra) {
   const objsL = DG[kind].build(a, w, h);
+  // the box hugs what is drawn (a result card in a tall box should not claim the empty space under it)
+  const fr = objsL.find(o => o.op && o.op.frame); if (fr) { let mb = 0; objsL.forEach(o => { if (o === fr) return; o.setCoords(); const r = o.getBoundingRect(true, true); mb = Math.max(mb, r.top + r.height); }); if (mb > 0 && mb < h - 2) fr.set("height", Math.ceil(mb + 2)); }
   const g = new fabric.Group(objsL, { left: x, top: y, subTargetCheck: true, objectCaching: false, name: DG[kind].n });
   g.op = Object.assign({ dg: kind, a: clone(a), w, h, q: q ? clone(q) : null, src: 1 }, extra || {}); g.set({ left: x, top: y }); g.setCoords();
   return g;
@@ -2809,7 +2833,55 @@ async function buildTemplate(id, ent, fk = FK) {
   const D = await entData(e), X = tctx(W, H, fk, D); X.ent = e;
   await loadFont(S.fh); await loadFont(S.fb);
   await t.build(X);
-  return { list: X.out.filter(Boolean), ent: e };
+  const list = X.out.filter(Boolean); reflow(list, W, H, FMT[fk]);
+  return { list, ent: e };
+}
+
+/* smart re-flow: when a template leaves empty space at the bottom (tall formats), the most flexible element
+   (data block, chart, photo, pitch) grows into it and everything under it moves down; otherwise the gaps between
+   elements share the space, so nothing floats at the top of a story or a poster */
+function reflow(list, W, H, f) {
+  const items = list.filter(o => !isBg(o) && o.visible !== false);
+  if (!items.length) return;
+  const rect = o => { o.setCoords(); return o.getBoundingRect(true, true); };
+  const bottomLimit = H - f.bot * (H / W > 1.2 ? .85 : 1);
+  // full-height elements (side photos, halves) do not count as content
+  const content = items.filter(o => { const r = rect(o); return r.height < H * .9 && r.top + r.height <= H + 1; });
+  if (!content.length) return;
+  const maxB = Math.max(...content.map(o => { const r = rect(o); return r.top + r.height; }));
+  let extra = bottomLimit - maxB; if (extra < H * .05) { if (H / W > 1.3) balanceGaps(content, H, rect); return; }
+  if (extra > H * .25 && H / W > 1.5) { // tall and sparse: let the headline and big numbers breathe first
+    content.filter(o => isText(o) && (o.op.role === "title" || o.fontSize >= 140 * Math.min(W, H) / 1080)).forEach(o => { const before = o.height; o.set("fontSize", Math.round(o.fontSize * 1.25)); o.initDimensions(); const d = o.height - before; content.forEach(x => { if (x !== o && rect(x).top > o.top + before - 2) x.set("top", x.top + d); }); });
+    extra = bottomLimit - Math.max(...content.map(o => { const r = rect(o); return r.top + r.height; })); if (extra < H * .05) return;
+  }
+  const flex = content.filter(o => (isDG(o) && ["list", "table", "pitch", "mstats", "season", "compBars", "chart", "pctBars"].includes(o.op.dg)) || isLive(o) || (isImg(o) && o.op.ph === "player") || (isBlock(o) && o.op.k === "pitchel")).map(o => ({ o, r: rect(o) })).filter(x => x.r.width > W * .45).sort((a, b) => b.r.width * b.r.height - a.r.width * a.r.height);
+  balanceGaps(content, H, rect);
+  if (flex.length) {
+    const F = flex[0], cut = F.r.top + F.r.height - 1, grow = Math.min(extra, F.r.height * 1.2, H * .4);
+    if (isDG(F.o)) { const ng = mkDG(F.o.op.dg, F.o.op.a, F.o.left, F.o.top, F.o.op.w, F.o.op.h + grow, F.o.op.q, { b: F.o.op.b }); ng.name = F.o.name; list[list.indexOf(F.o)] = ng; }
+    else { F.o.set("height", F.o.height + grow); if (isBlock(F.o)) paint(F.o); }
+    content.forEach(o => { if (o === F.o) return; const r = rect(o); if (r.top >= cut) o.set("top", o.top + grow); });
+    extra -= grow; if (extra < H * .05) return;
+  }
+  // share what is left between the gaps (capped so blocks stay together)
+  const rows = content.map(o => ({ o, r: rect(o) })).sort((a, b) => a.r.top - b.r.top);
+  const groups = []; for (const x of rows) { const g = groups[groups.length - 1]; if (g && x.r.top < g.bottom + 8) { g.items.push(x); g.bottom = Math.max(g.bottom, x.r.top + x.r.height); } else groups.push({ items: [x], bottom: x.r.top + x.r.height }); }
+  let used = 0;
+  if (groups.length > 1) { const step = Math.min(extra / (groups.length - 1), H * .09); groups.forEach((g, i) => { if (i) g.items.forEach(x => x.o.set("top", x.o.top + step * i)); }); used = step * (groups.length - 1); }
+  const left = extra - used; // still sparse: sit the whole composition in the optical centre
+  if (left > H * .06) content.forEach(o => o.set("top", o.top + left * .5));
+  list.forEach(o => o.setCoords && o.setCoords());
+}
+
+/* a big hole in the middle (headline at the top, a badge at the very bottom): the upper part moves down so the
+   composition sits together instead of hugging the top edge */
+function balanceGaps(content, H, rect) {
+  const rows = content.map(o => ({ o, r: rect(o) })).sort((a, b) => a.r.top - b.r.top), groups = [];
+  for (const x of rows) { const g = groups[groups.length - 1]; if (g && x.r.top < g.bottom + 8) { g.items.push(x); g.bottom = Math.max(g.bottom, x.r.top + x.r.height); } else groups.push({ items: [x], top: x.r.top, bottom: x.r.top + x.r.height }); }
+  let gi = -1, gap = 0; for (let i = 1; i < groups.length; i++) { const d = groups[i].top - groups[i - 1].bottom; if (d > gap) { gap = d; gi = i; } }
+  if (gi < 1 || gap < H * .16) return;
+  const shift = (gap - H * .05) * .5;
+  for (let i = 0; i < gi; i++) groups[i].items.forEach(x => { x.o.set("top", x.o.top + shift); x.o.setCoords(); });
 }
 
 /* ---- 45-templates2.js ---- */
@@ -3804,6 +3876,8 @@ async function exportRun(o) { // o: { what: "page"|"pages"|"formats", type: "png
   try {
     if (o.type === "pdf") {
       const list = o.what === "page" ? [PAGES[PG]] : PAGES, out = [];
+      try { const vb = await vectorPDF(list, W, H, o, plan && plan.wmm ? plan : null); LAST_PDF = "vector"; return finish(vb, `${fileBase()}.pdf`, o.share); }
+      catch (e) { console.warn("vector pdf, using the picture pdf", e && e.message); LAST_PDF = "raster"; }
       for (let i = 0; i < list.length; i++) { setBusy(`Exporting page ${i + 1} of ${list.length}…`); const bl = await renderJSON(list[i].j, W, H, { type: "jpg", q: .93, mult: o.mult, bleed: o.bleed }), bm = await createImageBitmap(bl); out.push({ blob: bl, w: bm.width, h: bm.height }); }
       const b = await pdf(out, plan && plan.wmm ? { wmm: plan.wmm, hmm: plan.hmm, bleedmm: plan.bleedmm, marks: !!o.marks, shape: plan.shape } : null); return finish(b, `${fileBase()}.pdf`, o.share);
     }
@@ -3833,8 +3907,84 @@ function finish(blob, name, share) {
   if (share && canShareFiles([{ blob, name }])) return shareFiles([{ blob, name }]);
   saveBlob(blob, name); toast(`Downloaded ${name}`); LAST_EXPORT = { name, size: blob.size, type: blob.type };
 }
-let LAST_EXPORT = null;
+let LAST_EXPORT = null, LAST_PDF = "";
 const download = () => exportRun({ what: "page", type: "png" });
+
+/* ---- 72-pdfvector.js ---- */
+/* =====================================================================================================
+   VECTOR PDF: real, selectable text with the fonts embedded (subset), marker highlights as vector boxes, the rest
+   of the page as a full-resolution picture underneath. Print sizes keep physical size, bleed, crop marks, cut lines.
+   Libraries (MIT, jsdelivr, pinned, loaded only for PDF export): pdf-lib 1.17.1, @pdf-lib/fontkit 1.1.1.
+   Fonts: the same Google Fonts (SIL OFL) as static files from @fontsource 5.1.0 on jsdelivr.
+   If anything is missing (offline, a font that cannot be fetched) that text simply stays in the picture.
+   ===================================================================================================== */
+const PDFLIB_URL = "https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js", FONTKIT_URL = "https://cdn.jsdelivr.net/npm/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"; // MIT
+const loadScript = u => new Promise((ok, ko) => { if ([...document.scripts].some(s => s.src === u)) return ok(); const s = document.createElement("script"); s.src = u; s.crossOrigin = "anonymous"; s.onload = ok; s.onerror = () => ko(new Error(u)); document.head.append(s); });
+const FBYTES = new Map();
+function fontFileURL(fam, w, it) {
+  const ws = FONTW[fam] || [400]; const near = ws.reduce((a, b) => Math.abs(b - w) < Math.abs(a - w) ? b : a, ws[0]);
+  return `https://cdn.jsdelivr.net/npm/@fontsource/${fam.toLowerCase().replace(/ /g, "-")}@5.1.0/files/${fam.toLowerCase().replace(/ /g, "-")}-latin-${near}-${it ? "italic" : "normal"}.woff`;
+}
+async function fontBytes(fam, w, it) {
+  const tries = [fontFileURL(fam, w, it)]; if (it) tries.push(fontFileURL(fam, w, false));
+  for (const u of tries) { if (FBYTES.has(u)) return FBYTES.get(u); try { const r = await fetch(u); if (r.ok) { const b = await r.arrayBuffer(); FBYTES.set(u, b); return b; } } catch (e) {} }
+  return null;
+}
+async function vectorPDF(pages, W, H, o, plan) {
+  await loadScript(PDFLIB_URL); await loadScript(FONTKIT_URL);
+  const { PDFDocument, rgb, degrees } = window.PDFLib, doc = await PDFDocument.create(); doc.registerFontkit(window.fontkit);
+  doc.setTitle(PRJ.title || "Design"); doc.setCreator("OverPRO Studio");
+  const embedded = new Map();
+  const pt = mm => mm * 72 / 25.4;
+  for (let pi = 0; pi < pages.length; pi++) {
+    setBusy(`Building PDF page ${pi + 1} of ${pages.length}…`);
+    const sc = offCanvas(W, H); await loadJSON(sc, pages[pi].j);
+    // which texts can be real text: solid colour, no blur shadow, no gradient
+    const texts = []; walk(sc.getObjects(), x => { if (isText(x) && x.visible !== false && typeof x.fill === "string" && !(x.shadow && x.shadow.blur > 2) && !(x.op && x.op.fx === "ghost")) texts.push(x); });
+    const fonts = new Map();
+    for (const t of texts) { const key = `${t.fontFamily}|${+t.fontWeight >= 600 ? Math.max(600, +t.fontWeight) : +t.fontWeight}|${t.fontStyle === "italic" ? 1 : 0}`; if (fonts.has(key)) continue;
+      let f = embedded.get(key); if (!f) { const b = await fontBytes(t.fontFamily, +t.fontWeight, t.fontStyle === "italic"); if (b) { try { f = await doc.embedFont(b, { subset: true }); embedded.set(key, f); } catch (e) { f = null; } } } fonts.set(key, f || null); }
+    const vec = texts.filter(t => fonts.get(`${t.fontFamily}|${+t.fontWeight >= 600 ? Math.max(600, +t.fontWeight) : +t.fontWeight}|${t.fontStyle === "italic" ? 1 : 0}`));
+    vec.forEach(t => t.visible = false); const picJ = JSON.stringify(sc.toJSON(PROPS)); vec.forEach(t => t.visible = true);
+    const blob = await renderJSON(picJ, W, H, { type: "jpg", q: .94, mult: o.mult || Math.max(1, 2400 / Math.max(W, H)), bleed: o.bleed || 0 });
+    const imgB = await doc.embedJpg(await blob.arrayBuffer());
+    const bl = plan ? plan.bleedmm || 0 : 0, mk = plan && o.marks ? 8 : 0;
+    const PW = plan ? pt(plan.wmm + 2 * bl + 2 * mk) : W * .75, PH = plan ? pt(plan.hmm + 2 * bl + 2 * mk) : H * .75, off = plan ? pt(mk + bl) : 0, s = plan ? pt(plan.wmm) / W : .75;
+    const page = doc.addPage([PW, PH]);
+    page.drawImage(imgB, { x: plan ? pt(mk) : 0, y: plan ? pt(mk) : 0, width: plan ? pt(plan.wmm + 2 * bl) : PW, height: plan ? pt(plan.hmm + 2 * bl) : PH });
+    if (plan) page.setTrimBox(off, off, pt(plan.wmm), pt(plan.hmm));
+    const X = x => off + x * s, Y = y => PH - (off + y * s);
+    for (const t of vec) {
+      const font = fonts.get(`${t.fontFamily}|${+t.fontWeight >= 600 ? Math.max(600, +t.fontWeight) : +t.fontWeight}|${t.fontStyle === "italic" ? 1 : 0}`), m = t.calcTransformMatrix(), d = fabric.util.qrDecompose(m), k = Math.abs(d.scaleX) || 1;
+      const op = (t.opacity ?? 1) * (t.group ? t.group.opacity ?? 1 : 1), rot = degrees(-(d.angle || 0));
+      const left = -t.width / 2, top = -t.height / 2; let cum = 0;
+      t._textLines.forEach((line, li) => {
+        const hl = t.getHeightOfLine(li), maxH = hl / t.lineHeight, lo = t._getLineLeftOffset(li), base = top + cum + maxH * (1 - t._fontSizeFraction), bounds = t.__charBounds[li] || [];
+        // per character: position from fabric's own layout (kerning, letter spacing, alignment all included)
+        line.forEach((ch, ci) => {
+          if (!ch.trim()) return; const bd = bounds[ci]; if (!bd) return;
+          const st = t._getStyleDeclaration ? (t._getStyleDeclaration(li, ci) || {}) : {}, fsz = (st.fontSize || t.fontSize);
+          if (st.textBackgroundColor && /^#|^rgb/.test(st.textBackgroundColor)) { // marker box (vector)
+            const p0 = fabric.util.transformPoint({ x: left + lo + bd.left - fsz * .06, y: base - fsz * (capH(meas, `${t.fontWeight} 100px "${t.fontFamily}"`) / 100) - fsz * .1 }, m);
+            page.drawRectangle({ x: X(p0.x), y: Y(p0.y) - (fsz * ((capH(meas, `${t.fontWeight} 100px "${t.fontFamily}"`) / 100) + .2)) * s * k, width: (bd.kernedWidth + fsz * .12) * s * k, height: (fsz * ((capH(meas, `${t.fontWeight} 100px "${t.fontFamily}"`) / 100) + .2)) * s * k, color: rgbOf(st.textBackgroundColor), opacity: op, rotate: rot });
+          }
+          const p = fabric.util.transformPoint({ x: left + lo + bd.left, y: base }, m);
+          try { page.drawText(ch, { x: X(p.x), y: Y(p.y), size: fsz * s * k, font, color: rgbOf(st.fill || t.fill), opacity: op, rotate: rot }); } catch (e) {}
+        });
+        cum += hl;
+      });
+    }
+    if (plan && o.marks) { // crop marks + cut line (vector)
+      const x0 = off, y0 = off, x1 = off + pt(plan.wmm), y1 = off + pt(plan.hmm), g = pt(bl + 1), L = pt(5), K = rgb(0, 0, 0);
+      for (const [x, dx] of [[x0, -1], [x1, 1]]) for (const [y, dy] of [[y0, -1], [y1, 1]]) { page.drawLine({ start: { x, y: y + dy * g }, end: { x, y: y + dy * (g + L) }, thickness: .25, color: K }); page.drawLine({ start: { x: x + dx * g, y }, end: { x: x + dx * (g + L), y }, thickness: .25, color: K }); }
+      if (plan.shape === "round") page.drawEllipse({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, xScale: pt(plan.wmm) / 2, yScale: pt(plan.hmm) / 2, borderColor: rgb(1, 0, 1), borderWidth: .5, borderDashArray: [3, 2] });
+      if (plan.shape === "rect") page.drawRectangle({ x: x0, y: y0, width: pt(plan.wmm), height: pt(plan.hmm), borderColor: rgb(1, 0, 1), borderWidth: .5, borderDashArray: [3, 2] });
+    }
+    sc.dispose();
+  }
+  return new Blob([await doc.save({ useObjectStreams: false })], { type: "application/pdf" });
+}
+function rgbOf(c) { const h = toHex(c); const n = parseInt(h.slice(1), 16); return window.PDFLib.rgb((n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); }
 
 /* ---- 80-canvas.js ---- */
 /* =====================================================================================================
@@ -4063,6 +4213,7 @@ function act(a) {
   else if (a === "refresh" && (isDG(o) || isLive(o))) { refreshData(o); return; }
   else if (a === "cover" && isImg(o)) { const [W, H] = WH(); o.set({ left: 0, top: 0, width: W, height: H, angle: 0 }); paint(o); keepBgBottom(); C.moveTo(o, 1); }
   else if (a === "fitimg" && isImg(o)) { const u = UP.get(o.op.up); if (u) { o.set("height", o.width * u.h / u.w); paint(o); } }
+  else if (a === "cutout" && isImg(o)) { cutout(o); return; }
   else if (a === "replace" && isImg(o)) { REPLACE = o; tab = "up"; left(); openSheet("lp"); toast("Pick or upload the new picture"); return; }
   else if (a === "stkfit" && isBlock(o) && o.op.k === "sticker") { if (!round(o.op)) o.set("width", stkW(o.op, o.height)); paint(o); }
   else if (a === "center") { alignTo(o, "ch"); alignTo(o, "cv"); }
@@ -4303,7 +4454,7 @@ function objMenuItems() {
     ["Bring to front", () => act("top"), MOD + " Alt ]"], ["Bring forward", () => act("front"), MOD + " ]"], ["Send backward", () => act("back"), MOD + " ["], ["Send to back", () => act("bottom"), MOD + " Alt ["], "-",
     multi ? ["Group", () => act("group"), MOD + " G"] : o.type === "group" ? ["Ungroup", () => act("ungroup"), MOD + " Shift G"] : null,
     [lk ? "Unlock" : "Lock", () => act("lock"), MOD + " L"], ["Flip horizontal", () => act("flipx"), "Shift H"], ["Flip vertical", () => act("flipy"), "Shift V"], ["Centre on page", () => act("center")],
-    isImg(o) ? ["Crop", () => act("crop")] : null, isImg(o) ? ["Replace picture", () => act("replace")] : null, (isDG(o) || isLive(o)) ? ["Update from data", () => act("refresh")] : null
+    isImg(o) ? ["Crop", () => act("crop")] : null, isImg(o) ? ["Replace picture", () => act("replace")] : null, isImg(o) && o.op.up ? ["Cut out (remove background)", () => act("cutout")] : null, (isDG(o) || isLive(o)) ? ["Update from data", () => act("refresh")] : null
   ].filter(Boolean);
 }
 function ctxMenu(e) {
@@ -4325,7 +4476,7 @@ function ctxPos() {
   else {
     if (mob()) h += `<button type="button" data-ca="edit" class="txt">${IC.sliders}<span>Edit</span></button>`;
     if (isText(o) && !lk) h += btn("edittext", IC.edit, "Edit text (Enter)");
-    if (isImg(o) && !lk) h += btn("crop", IC.crop, "Crop (double click)");
+    if (isImg(o) && !lk) h += btn("crop", IC.crop, "Crop (double click)") + (o.op.up ? `<button type="button" data-ca="cutout" class="txt" title="Remove the background">Cut out</button>` : "");
     if ((isDG(o) || isLive(o))) h += btn("refresh", IC.refresh, "Update from Overplay data");
     if (multi) h += `<button type="button" data-ca="group" class="txt">Group</button>`;
     if (o.type === "group" && !multi) h += `<button type="button" data-ca="ungroup" class="txt" title="Edit the parts (double click)">Edit parts</button>`;
@@ -4740,6 +4891,64 @@ async function dataAdd(k) {
   await addDG(Q[0], Q[1]);
 }
 
+/* ---- 86-cutout.js ---- */
+/* =====================================================================================================
+   CUT OUT: remove a photo's background in the browser, no model and no upload to anyone.
+   Auto (removes the colour that touches the edges), magic wand (tap an area), brush erase / restore,
+   soft edges (feather), undo. The result is saved as a new transparent PNG in the creator's uploads.
+   ===================================================================================================== */
+async function cutout(o) {
+  if (!isImg(o) || !o.op.up || !UP.get(o.op.up)) { toast("Add a photo first"); return; }
+  const url = await assetURL(o.op.up), im = url ? await img(url) : null; if (!im) { toast("Could not open this photo"); return; }
+  const k = Math.min(1, 1600 / Math.max(im.width, im.height)), W = Math.round(im.width * k), H = Math.round(im.height * k);
+  const src = document.createElement("canvas"); src.width = W; src.height = H; const sx = src.getContext("2d", { willReadFrequently: true }); sx.drawImage(im, 0, 0, W, H);
+  const px = sx.getImageData(0, 0, W, H).data, mask = new Uint8ClampedArray(W * H).fill(255), undoS = [];
+  let tool = "wand", tol = 32, brush = 40, feather = 2, restore = false;
+  const d = modal(`<h3>Cut out</h3><p>Tap the background with the magic wand, or press Auto. Paint with the brush to fine-tune. Everything happens on this device.</p>
+    <div class="cut-tools"><div class="seg full" data-cs="tool"><button type="button" data-v="wand" aria-pressed="true">Magic wand</button><button type="button" data-v="brush" aria-pressed="false">Brush</button></div>
+      <div class="seg full" data-cs="mode"><button type="button" data-v="erase" aria-pressed="true">Erase</button><button type="button" data-v="restore" aria-pressed="false">Restore</button></div></div>
+    <div class="cut-stage"><canvas id="cutCv" width="${W}" height="${H}"></canvas></div>
+    <div class="row3"><label class="fld rng"><span>Tolerance<em id="cTol">${tol}</em></span><input type="range" id="cutTol" min="4" max="120" value="${tol}"></label><label class="fld rng"><span>Brush<em id="cBr">${brush}</em></span><input type="range" id="cutBr" min="6" max="200" value="${brush}"></label><label class="fld rng"><span>Soft edge<em id="cFe">${feather}</em></span><input type="range" id="cutFe" min="0" max="12" value="${feather}"></label></div>
+    <div class="row4"><button class="btn" type="button" data-c="auto">Auto</button><button class="btn" type="button" data-c="undo">Undo</button><button class="btn" type="button" data-c="x">Cancel</button><button class="btn pri" type="button" data-c="ok">Apply</button></div>`, "wide cutbox");
+  const cv = d.querySelector("#cutCv"), cx = cv.getContext("2d"), out = cx.createImageData(W, H);
+  const draw = () => { const o2 = out.data; for (let i = 0, j = 0; i < mask.length; i++, j += 4) { o2[j] = px[j]; o2[j + 1] = px[j + 1]; o2[j + 2] = px[j + 2]; o2[j + 3] = mask[i]; } cx.clearRect(0, 0, W, H); cx.putImageData(out, 0, 0); };
+  const push = () => { undoS.push(mask.slice()); if (undoS.length > 30) undoS.shift(); };
+  const fill = (x0, y0, seeds) => { // contiguous flood; every pixel is compared with the colour where its flood started (no creeping through soft edges)
+    const vis = new Uint8Array(W * H), from = new Int32Array(W * H), stack = seeds ? seeds.slice() : [y0 * W + x0], val = restore ? 255 : 0, t2 = tol * tol * 3;
+    stack.forEach(p => from[p] = p);
+    while (stack.length) { const p = stack.pop(); if (vis[p]) continue; vis[p] = 1; mask[p] = val; const rj = from[p] * 4;
+      const near = q => { if (vis[q]) return; const m = q * 4, dr = px[m] - px[rj], dg = px[m + 1] - px[rj + 1], db = px[m + 2] - px[rj + 2]; if (dr * dr + dg * dg + db * db <= t2) { from[q] = from[p]; stack.push(q); } };
+      const x = p % W, y = (p / W) | 0; if (x > 0) near(p - 1); if (x < W - 1) near(p + 1); if (y > 0) near(p - W); if (y < H - 1) near(p + W); }
+  };
+  const pos = e => { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) / r.width * W), Math.round((e.clientY - r.top) / r.height * H)]; };
+  const dab = (x, y) => { const rad = brush * W / cv.getBoundingClientRect().width / 2, val = restore ? 255 : 0; for (let yy = Math.max(0, y - rad | 0); yy <= Math.min(H - 1, y + rad); yy++) for (let xx = Math.max(0, x - rad | 0); xx <= Math.min(W - 1, x + rad); xx++) if ((xx - x) ** 2 + (yy - y) ** 2 <= rad * rad) mask[yy * W + xx] = val; };
+  let down = false, last = null;
+  cv.addEventListener("pointerdown", e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); const [x, y] = pos(e); push(); if (tool === "wand") { fill(x, y); draw(); return; } down = true; last = [x, y]; dab(x, y); draw(); });
+  cv.addEventListener("pointermove", e => { if (!down) return; const [x, y] = pos(e), n = Math.max(1, Math.hypot(x - last[0], y - last[1]) / 4); for (let i = 1; i <= n; i++) dab(last[0] + (x - last[0]) * i / n, last[1] + (y - last[1]) * i / n); last = [x, y]; cancelAnimationFrame(cv._r); cv._r = requestAnimationFrame(draw); });
+  cv.addEventListener("pointerup", () => { down = false; });
+  const close = () => d.remove();
+  d.addEventListener("input", e => { const t = e.target; if (t.id === "cutTol") { tol = +t.value; d.querySelector("#cTol").textContent = tol; } if (t.id === "cutBr") { brush = +t.value; d.querySelector("#cBr").textContent = brush; } if (t.id === "cutFe") { feather = +t.value; d.querySelector("#cFe").textContent = feather; } });
+  d.addEventListener("click", async e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.closest(".seg")) { const g = b.parentNode.dataset.cs; [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x === b)); if (g === "tool") tool = b.dataset.v; else restore = b.dataset.v === "restore"; return; }
+    const c = b.dataset.c;
+    if (c === "x") return close();
+    if (c === "undo") { const m = undoS.pop(); if (m) { mask.set(m); draw(); } return; }
+    if (c === "auto") { push(); const seeds = []; for (let x = 0; x < W; x += 2) seeds.push(x, (H - 1) * W + x); for (let y = 0; y < H; y += 2) seeds.push(y * W, y * W + W - 1); const keep = restore; restore = false; fill(0, 0, seeds); restore = keep; draw(); return; }
+    if (c === "ok") {
+      b.disabled = true; b.textContent = "Saving…";
+      const fw = Math.round(im.width * Math.min(1, 2400 / Math.max(im.width, im.height))), fh = Math.round(im.height * fw / im.width);
+      const mc = document.createElement("canvas"); mc.width = W; mc.height = H; const mx = mc.getContext("2d"), md = mx.createImageData(W, H); for (let i = 0; i < mask.length; i++) md.data[i * 4 + 3] = mask[i]; mx.putImageData(md, 0, 0);
+      const oc = document.createElement("canvas"); oc.width = fw; oc.height = fh; const ox = oc.getContext("2d"); ox.drawImage(im, 0, 0, fw, fh); ox.globalCompositeOperation = "destination-in";
+      if (feather) { const t = document.createElement("canvas"), kf = 1 / (1 + feather * .6); t.width = Math.max(1, Math.round(W * kf)); t.height = Math.max(1, Math.round(H * kf)); const tx = t.getContext("2d"); tx.imageSmoothingQuality = "high"; tx.drawImage(mc, 0, 0, t.width, t.height); ox.imageSmoothingQuality = "high"; ox.drawImage(t, 0, 0, fw, fh); } else ox.drawImage(mc, 0, 0, fw, fh);
+      const blob = await new Promise(r => oc.toBlob(r, "image/png")); const nm = (UP.get(o.op.up).name || "photo").replace(/\.[a-z0-9]+$/i, "") + "-cut-out.png";
+      const a = await uploadFiles([new File([blob], nm, { type: "image/png" })], null, { skipLic: true, noPlace: true }); close();
+      if (a) { o.op.up = a.id; o.op.fit = "contain"; o.name = "Cut-out photo"; paint(o).then(() => { C.requestRenderAll(); snap(); props(); }); toast("Background removed. The original stays in your uploads"); }
+    }
+  });
+  draw();
+}
+
 /* ---- 87-present.js ---- */
 /* =====================================================================================================
    SLIDES + FILE MENU: speaker notes, rehearsal timer, full-screen present mode (arrows, tap, timer, notes),
@@ -4792,17 +5001,50 @@ async function present() {
 /* ---------- PowerPoint ---------- */
 let pptP = null;
 const loadPPTX = () => window.PptxGenJS ? Promise.resolve() : (pptP || (pptP = new Promise((ok, ko) => { const s = document.createElement("script"); s.src = PPTX_URL; s.crossOrigin = "anonymous"; s.onload = ok; s.onerror = () => { pptP = null; ko(new Error("pptx")); }; document.head.append(s); })));
+/* editable PowerPoint: texts become real text boxes (font, size, colour, bold, italic, highlight), rectangles and
+   ellipses become real shapes, everything else (photos, badges, icons, charts, effects) a picture in its place */
+const hx = c => { const h = toHex(c || "#000000"); return h.slice(1).toUpperCase(); };
+const alpha = c => { const m = String(c || "").match(/rgba\([^)]*,\s*([\d.]+)\)/); return m ? +m[1] : 1; };
+function absBox(o) { const m = o.calcTransformMatrix(), w = o.width, h = o.height, pts = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([x, y]) => fabric.util.transformPoint({ x, y }, m)); const xs = pts.map(p => p.x), ys = pts.map(p => p.y); const d = fabric.util.qrDecompose(m); return { l: Math.min(...xs), t: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys), cx: d.translateX, cy: d.translateY, sw: w * Math.abs(d.scaleX), sh: h * Math.abs(d.scaleY), angle: d.angle }; }
+async function pptSlide(pp, j, W, H, notes) {
+  const sc = offCanvas(W, H); await loadJSON(sc, j); exporting = true;
+  const sl = pp.addSlide(), k = 13.333 / W, IN = v => +(v * k).toFixed(3), PT = v => +(v * k * 72).toFixed(1);
+  try {
+    const bg = sc.getObjects().find(isBg); if (bg && bg._cache) sl.background = { data: bg._cache.toDataURL("image/png") };
+    const leaves = []; walk(sc.getObjects(), o => { if (isBg(o) || o.visible === false || (o.op && o.op.frame)) return; if (o.type === "group") return; leaves.push(o); });
+    for (const o of leaves) {
+      const b = absBox(o), op = Math.min(1, (o.opacity ?? 1) * (o.group ? (o.group.opacity ?? 1) : 1));
+      if (isText(o) && !(o.shadow && o.shadow.blur > 4) && typeof o.fill === "string") {
+        const lines = String(o.text).split("\n"), runs = [];
+        lines.forEach((ln, li) => { const st = (o.styles || {})[li] || {}; let cur = null;
+          [...ln].forEach((ch, ci) => { const s2 = st[ci] || {}, key = JSON.stringify([s2.textBackgroundColor, s2.fill, s2.fontWeight, s2.fontStyle]);
+            if (!cur || cur.key !== key) { cur = { key, text: "", options: { color: hx(s2.fill || o.fill), bold: +(s2.fontWeight || o.fontWeight) >= 600, italic: (s2.fontStyle || o.fontStyle) === "italic", underline: o.underline ? { style: "sng" } : undefined, highlight: s2.textBackgroundColor ? hx(s2.textBackgroundColor) : undefined } }; runs.push(cur); }
+            cur.text += ch; });
+          if (li < lines.length - 1) { if (!runs.length) runs.push({ key: "", text: "", options: {} }); runs[runs.length - 1].options.breakLine = true; } });
+        const box = { x: IN(b.cx - b.sw / 2), y: IN(b.cy - b.sh / 2), w: IN(b.sw), h: IN(b.sh) };
+        sl.addText(runs.map(r => ({ text: r.text, options: r.options })), Object.assign(box, { fontFace: o.fontFamily, fontSize: PT(o.fontSize * (b.sw / o.width)), align: o.textAlign === "justify" ? "justify" : o.textAlign, valign: "top", margin: 0, rotate: Math.round(b.angle) || 0, charSpacing: o.charSpacing ? PT(o.charSpacing / 1000 * o.fontSize) : undefined, lineSpacingMultiple: o.lineHeight ? +Math.max(.7, o.lineHeight).toFixed(2) : undefined, transparency: op < 1 ? Math.round((1 - op) * 100) : undefined, outline: o.strokeWidth && o.stroke ? { color: hx(o.stroke), size: PT(o.strokeWidth) } : undefined, fit: "none", wrap: true }));
+        continue;
+      }
+      const solid = typeof o.fill === "string" && !(o.op && o.op.g);
+      if ((o.type === "rect" || o.type === "ellipse" || o.type === "circle") && solid && !o.shadow) {
+        const fa = alpha(o.fill) * op, shape = o.type === "rect" ? (o.rx ? pp.ShapeType.roundRect : pp.ShapeType.rect) : pp.ShapeType.ellipse, noFill = /rgba\([^)]*,\s*0\)/.test(o.fill) || o.fill === "transparent" || o.fill === "";
+        sl.addShape(shape, { x: IN(b.cx - b.sw / 2), y: IN(b.cy - b.sh / 2), w: IN(b.sw), h: IN(b.sh), rotate: Math.round(b.angle) || 0, fill: noFill ? { type: "none" } : { color: hx(o.fill), transparency: fa < 1 ? Math.round((1 - fa) * 100) : 0 }, line: o.strokeWidth && o.stroke ? { color: hx(o.stroke), width: PT(o.strokeWidth), dashType: o.strokeDashArray ? "dash" : "solid" } : { type: "none" }, rectRadius: o.rx ? +Math.min(.5, o.rx / Math.min(o.width, o.height)).toFixed(3) : undefined });
+        continue;
+      }
+      // picture fallback, placed on its box (badges, photos, icons, charts, effects)
+      let data = null; try { data = o.toDataURL({ format: "png", multiplier: Math.min(3, 2400 / Math.max(b.w, b.h, 1)) }); } catch (e) {}
+      if (data) sl.addImage({ data, x: IN(b.l), y: IN(b.t), w: IN(b.w), h: IN(b.h), transparency: op < 1 ? Math.round((1 - op) * 100) : undefined });
+    }
+    if (notes) sl.addNotes(notes);
+  } finally { exporting = false; sc.dispose(); }
+}
 async function exportPPTX() {
   curPageJSON(); setBusy("Building the PowerPoint file…");
   try {
     await loadPPTX(); const [W, H] = WH(), pp = new window.PptxGenJS(), wIn = 13.333, hIn = wIn * H / W;
     pp.defineLayout({ name: "OP", width: wIn, height: +hIn.toFixed(3) }); pp.layout = "OP"; pp.title = PRJ.title;
-    for (let i = 0; i < PAGES.length; i++) {
-      setBusy(`Building slide ${i + 1} of ${PAGES.length}…`);
-      const b = await renderJSON(PAGES[i].j, W, H, { type: "jpg", q: .92 }), data = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
-      const sl = pp.addSlide(); sl.addImage({ data, x: 0, y: 0, w: wIn, h: +hIn.toFixed(3) }); if (PAGES[i].notes) sl.addNotes(PAGES[i].notes);
-    }
-    const blob = await pp.write({ outputType: "blob" }); saveBlob(blob, `${fileBase()}.pptx`); toast(`Downloaded ${fileBase()}.pptx`); LAST_EXPORT = { name: fileBase() + ".pptx", size: blob.size, type: "pptx" };
+    for (let i = 0; i < PAGES.length; i++) { setBusy(`Building slide ${i + 1} of ${PAGES.length}…`); await pptSlide(pp, PAGES[i].j, W, H, PAGES[i].notes); }
+    const blob = await pp.write({ outputType: "blob" }); saveBlob(blob, `${fileBase()}.pptx`); toast(`Downloaded ${fileBase()}.pptx: texts and shapes stay editable`); LAST_EXPORT = { name: fileBase() + ".pptx", size: blob.size, type: "pptx" };
   } catch (e) { console.warn(e); toast("PowerPoint export needs a connection. PDF works offline"); }
   setBusy("");
 }
@@ -4874,7 +5116,7 @@ function textSecs(o) {
 }
 function imageSecs(o) {
   const op = o.op, crop = CROP === o, mk = op.circle ? "circle" : op.mask || (op.rad ? "rounded" : "");
-  const pic = sec("Picture", `${btnRow([["crop", crop ? "Done cropping" : "Crop", "Double click the picture", crop], ["replace", "Replace", "Keep size and place"], ["fitimg", "Original shape", ""]])}
+  const pic = sec("Picture", `${btnRow([["crop", crop ? "Done cropping" : "Crop", "Double click the picture", crop], ["replace", "Replace", "Keep size and place"], ["cutout", "Cut out", "Remove the background"]])}
     ${dfld("Fit", seg("i:fit", [["cover", "Fill the frame"], ["contain", "Whole picture"]], op.fit || "cover", "full"))}
     ${op.fit !== "contain" ? `<div class="fld"><span>Crop to</span><div class="row6 txt">${[["free", "Free"], ["1:1", "1:1"], ["4:5", "4:5"], ["3:4", "3:4"], ["16:9", "16:9"], ["9:16", "9:16"]].map(([k, l]) => `<button class="btn sm" type="button" data-asp="${k}">${l}</button>`).join("")}</div></div>${rng("Zoom", "zoom", 100, 400, Math.round((op.zoom || 1) * 100), 1, "op", "%")}` : ""}
     <div class="fld"><span>Frame shape</span><div class="masks">${MASKS.map(([k, l]) => `<button type="button" data-mask="${k}" aria-pressed="${mk === k}" title="${l}" aria-label="${l}"><i class="m-${k || "none"}"></i></button>`).join("")}</div></div>
@@ -4885,7 +5127,7 @@ function imageSecs(o) {
     <label class="tog">Duotone in your colours<input type="checkbox" data-opc="duo"${op.duo ? " checked" : ""}></label>
     ${op.duo ? `<div class="row2">${colBtn("d1", op.d1 || "tok:bgc", "Shadows")}${colBtn("d2", op.d2 || "tok:acc", "Highlights")}</div>` : ""}
     <div class="row2"><button class="btn sm" type="button" data-a="cover">Fill the page</button><button class="btn sm" type="button" data-adjreset="1">Reset adjustments</button></div>
-    <p class="hint">Background remover: not included yet. The free in-browser models we checked are either not licensed for commercial use or only work for people.</p>`, "adj", false);
+    <p class="hint">Cut out removes the background on this device: Auto, magic wand and brush.</p>`, "adj", false);
   return pic + adj;
 }
 function shapeSecs(o) {
@@ -5411,7 +5653,7 @@ async function boot() {
   addEventListener("beforeunload", () => { try { localStorage.setItem("op.studio.v3.fk", FK); } catch (e) {} });
   // local test mode only (localhost + ?pro=1): a handle for the automated editor tests
   if (OP_PRO.dev()) window.__studio = { get C() { return C; }, get PAGES() { return PAGES; }, get PG() { return PG; }, get FK() { return FK; }, get S() { return S; }, get hist() { return hist; }, get hpos() { return hpos; }, get BK() { return BK; }, set BK(v) { BK = v; },
-    TP, TPBY, useTemplate, fillPage, setFormat, addPage, delPage, gotoPage, movePage, undo, redo, renderJSON, zip, pdf, exportRun, applyKit, kitSave, act, place, TXT, SHP, mkIcon, mkLine, stickerBlock, addDG, addLive, openSpec, thumbOne, curJSON, objs, allObjs, props, left, setTab: t => { tab = t; left(); openSheet("lp"); }, refreshData, uploadFiles, addImage, UP, copyStyle, pasteStyle, cropBegin, cropEnd, PL, CLUBS, MATCHES, projSave, projList, verList, openDesigns, openExport, openVersions, aiRun, docOut, setPageBg, BGS, printPlan, present, exportPPTX, startDeck, get LAST_EXPORT() { return LAST_EXPORT; }, FMT, addLineup, mkQR, mkKit, COACH, mkDeco, mkPhotoPH, replaceImage, get REPLACE() { return REPLACE; }, pageBg, isSlides };
+    TP, TPBY, useTemplate, fillPage, setFormat, addPage, delPage, gotoPage, movePage, undo, redo, renderJSON, zip, pdf, exportRun, applyKit, kitSave, act, place, TXT, SHP, mkIcon, mkLine, stickerBlock, addDG, addLive, openSpec, thumbOne, curJSON, objs, allObjs, props, left, setTab: t => { tab = t; left(); openSheet("lp"); }, refreshData, uploadFiles, addImage, UP, copyStyle, pasteStyle, cropBegin, cropEnd, PL, CLUBS, MATCHES, projSave, projList, verList, openDesigns, openExport, openVersions, aiRun, docOut, setPageBg, BGS, printPlan, present, exportPPTX, startDeck, get LAST_EXPORT() { return LAST_EXPORT; }, get LAST_PDF() { return LAST_PDF; }, vectorPDF, cutout, pptSlide, FMT, addLineup, mkQR, mkKit, COACH, mkDeco, mkPhotoPH, replaceImage, get REPLACE() { return REPLACE; }, pageBg, isSlides };
 }
 boot();
 
