@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797704867">
-<link rel="stylesheet" href="games.css?v=1797704867">
+<link rel="stylesheet" href="site.css?v=1797706738">
+<link rel="stylesheet" href="games.css?v=1797706738">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.mp{padding:0 max(4vw,16px) 64px}
@@ -266,16 +266,16 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797704867"></script>
-<script src="acct.js?v=1797704867"></script>
-<script src="pro.js?v=1797704867"></script>
+<script src="games.js?v=1797706738"></script>
+<script src="acct.js?v=1797706738"></script>
+<script src="pro.js?v=1797706738"></script>
 <script>
 
 const { esc } = OP;
 const $ = id => document.getElementById(id);
 const ID = +(new URLSearchParams(location.search).get("id") || 0);
 const DONE = ["FT", "AET", "PEN"], LIVE = ["1H", "HT", "2H", "ET", "BT", "P", "LIVE", "INT"], OFF = ["PST", "CANC", "ABD", "SUSP", "AWD", "WO"];
-const CSH = { "eng.1": "Premier League", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
+const CSH = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
 const POS = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
 const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
 const CRU = t => t.cr ? `crests/${Number(t.id)}.png` : `https://media.api-sports.io/football/teams/${Number(t.id)}.png`;
