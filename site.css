@@ -126,7 +126,7 @@ body .tabs button[aria-pressed=true]{background:#2f1857;color:#fff;box-shadow:no
 body .tabs::before{content:"";flex-basis:100%;height:0;order:1}
 body .tabs button:nth-child(n+9){order:2}
 @media(max-width:760px){
-  body .tabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 16px 6px;margin-left:-16px;margin-right:-16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 28px),transparent)}
+  body .tabs{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 16px 6px;margin-left:-16px;margin-right:-16px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
   body .tabs button{scroll-snap-align:start;padding:8px 14px;font-size:13.5px}
   body .tabs::before{display:none}
   body .tabs button:nth-child(9){margin-left:14px}
