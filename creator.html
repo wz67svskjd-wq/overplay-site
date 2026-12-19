@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797711829">
-<link rel="stylesheet" href="games.css?v=1797711829">
+<link rel="stylesheet" href="site.css?v=1797712589">
+<link rel="stylesheet" href="games.css?v=1797712589">
 <style>
 
 /* page parts */
@@ -150,11 +150,11 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797711829"></script>
-<script src="acct.js?v=1797711829"></script>
-<script src="live.js?v=1797711829"></script>
-<script src="follow.js?v=1797711829"></script>
-<script src="pro.js?v=1797711829"></script>
+<script src="games.js?v=1797712589"></script>
+<script src="acct.js?v=1797712589"></script>
+<script src="live.js?v=1797712589"></script>
+<script src="follow.js?v=1797712589"></script>
+<script src="pro.js?v=1797712589"></script>
 <script>
 
 const $ = id => document.getElementById(id), esc = OP.esc, money = OP_PRO.money, POST = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5L5 21"/></svg>`, DL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>`;
@@ -207,7 +207,7 @@ document.addEventListener("click", async e => {
 (async () => {
   const st = await OP_PRO.status();
   if (!st.creator) {
-    $("out").innerHTML = OP_PRO.lock({ title: st.signedIn ? "Get OverPRO to open your hub" : "Sign in for OverPRO", text: "OverPRO members get a weekly report every Monday, the full match analysis as soon as it's built, player comparisons with the Overplay verdict, Overplay Value, scouting lists, the prediction leaderboard, data downloads and one-click post graphics.", signedIn: st.signedIn })
+    $("out").innerHTML = OP_PRO.lock({ title: st.signedIn ? "Get OverPRO to open your hub" : "Sign in for OverPRO", text: "OverPRO members get a weekly report every Monday, the full match analysis as soon as it's built, player comparisons with the Overplay verdict, Overplay Value, scouting lists, the prediction leaderboard, data downloads and one-click post graphics. OverPRO is €9.99 / month, cancel any time.", signedIn: st.signedIn })
       + `<div class="feat"><div><b>Weekly report</b>Top 10 performances with reasons, surprises against our estimate, players in form, value movers and five stat facts.</div><div><b>Early match analysis</b>The full OverPRO analysis on every match page as soon as it's built. Everyone else sees a teaser.</div><div><b>Post graphics</b>Every list and comparison turns into a 1080 × 1350 post in Overplay's style, with your name on it.</div></div>`;
     return;
   }

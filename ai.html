@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797711829">
-<link rel="stylesheet" href="games.css?v=1797711829">
+<link rel="stylesheet" href="site.css?v=1797712589">
+<link rel="stylesheet" href="games.css?v=1797712589">
 <style>
 
 /* page parts */
@@ -225,11 +225,11 @@ a.ai-plan:hover{border-color:var(--lav)}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797711829"></script>
-<script src="acct.js?v=1797711829"></script>
-<script src="live.js?v=1797711829"></script>
-<script src="follow.js?v=1797711829"></script>
-<script src="pro.js?v=1797711829"></script>
+<script src="games.js?v=1797712589"></script>
+<script src="acct.js?v=1797712589"></script>
+<script src="live.js?v=1797712589"></script>
+<script src="follow.js?v=1797712589"></script>
+<script src="pro.js?v=1797712589"></script>
 <script>
 
 const $ = id => document.getElementById(id), esc = OP.esc, POST = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5L5 21"/></svg>`;
@@ -675,7 +675,7 @@ Bayer Leverkusen go in as clear favourites: the Overplay estimate gives them **7
 The full report adds three scenarios from the 10,000-match simulation, players to watch, what would change the prediction, and three ready-to-post graphics.`;
 function locked(st) {
   $("bal").innerHTML = "";
-  $("out").innerHTML = OP_PRO.lock({ title: st.signedIn ? "Overa is for OverPRO members" : "Sign in for OverPRO", text: "OverPRO members get Overa: a team of specialist AI analysts (planner, data analyst, tactician, scout, historian, fact-checker, lead analyst, editor) that turns Overplay's own data into deep match previews, post-match breakdowns, scouting reports, team analyses, comparisons, answers to any football question and ready-made posts. Every number is checked against the data before it reaches you. Getting OverPRO includes 300 welcome credits; monthly AI plans add more.", signedIn: st.signedIn })
+  $("out").innerHTML = OP_PRO.lock({ title: st.signedIn ? "Overa is for OverPRO members" : "Sign in for OverPRO", text: "OverPRO members get Overa: a team of specialist AI analysts (planner, data analyst, tactician, scout, historian, fact-checker, lead analyst, editor) that turns Overplay's own data into deep match previews, post-match breakdowns, scouting reports, team analyses, comparisons, answers to any football question and ready-made posts. Every number is checked against the data before it reaches you. OverPRO is €9.99 / month, cancel any time, and includes 300 welcome credits once; monthly AI plans add more.", signedIn: st.signedIn })
     + `<div class="ai-lockwf">${WF.map(w => `<div><i>${IC[w.k]}</i><b>${esc(w.t)}</b><span>${esc(w.d)}</span></div>`).join("")}</div>
     <section class="pro-card ai-sample"><span class="lbl">Example output · shortened</span><h2 style="margin-bottom:14px">Bayer Leverkusen vs Eintracht Frankfurt</h2><div class="md">${md(SAMPLE)}</div></section>`;
 }
