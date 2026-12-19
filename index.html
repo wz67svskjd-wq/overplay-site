@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797689560">
+<link rel="stylesheet" href="site.css?v=1797690301">
 <style>
 .hero{position:relative;overflow:hidden;display:flex;align-items:flex-start;height:calc(100svh - 68px);min-height:560px;max-height:1000px;padding-top:clamp(24px,6vh,72px);padding-bottom:0;background:var(--night);color:var(--w)}
 .earth{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;pointer-events:none}
@@ -210,14 +210,14 @@
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
-    <p class="flinks"><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="index.html#collaborate">Work with us</a></p>
+    <p class="flinks"><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="index.html#collaborate">Work with us</a><a href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener">Instagram</a></p>
     <p class="legal">Overplay is independent and not affiliated with, endorsed by or sponsored by any club, league, federation, FIFA, UEFA, IFAB or data provider. Club names, crests and competition names belong to their owners and are used for identification and news reporting only.</p>
   </div>
 </footer>
 
 <script>
 {
-const CONTACT = { instagram: "", tiktok: "", email: "overplayteam@overplay.info" };
+const CONTACT = { instagram: "@overplayfootball", instagramUrl: "https://www.instagram.com/overplayfootball/", tiktok: "", email: "overplayteam@overplay.info" };
 const $ = id => document.getElementById(id);
 const team = [["Janpol","janpol"],["Anay","anay"],["Maxim","maxim"],["Arthur","arthur"],["Jaden","jaden"]];
 $("team").innerHTML = team.map(m => `<figure><div class="ph"><img src="team/${m[1]}.jpg" alt="${m[0]}" loading="lazy"></div><figcaption>${m[0]}<span>Co-founder</span></figcaption></figure>`).join("");
@@ -238,7 +238,7 @@ $("mf").addEventListener("submit", e => {
   $("open").href = `mailto:${em}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mail)}`;
 });
 $("cpy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("body").textContent); $("cpy").textContent = "Copied" } catch { $("cpy").textContent = "Select the text to copy it" } });
-const ch = [CONTACT.instagram && `Instagram <b>${CONTACT.instagram}</b>`, CONTACT.tiktok && `TikTok <b>${CONTACT.tiktok}</b>`].filter(Boolean);
+const ch = [CONTACT.instagram && `Instagram <a href="${CONTACT.instagramUrl}" target="_blank" rel="noopener" style="color:inherit"><b>${CONTACT.instagram}</b></a>`, CONTACT.tiktok && `TikTok <b>${CONTACT.tiktok}</b>`].filter(Boolean);
 if (ch.length && $("reach")) $("reach").innerHTML = "Or send us a DM on " + ch.join(", or ");
 }
 </script>
@@ -304,6 +304,6 @@ if (ch.length && $("reach")) $("reach").innerHTML = "Or send us a DM on " + ch.j
   fetch("data/games.json").then(r => r.json()).then(d => { const e = document.getElementById("lv1"); if (e) e.textContent = d.players.length.toLocaleString("en"); }).catch(() => {});
 })();
 </script>
-<script src="acct.js?v=1797689560"></script>
+<script src="acct.js?v=1797690301"></script>
 </body>
 </html>
