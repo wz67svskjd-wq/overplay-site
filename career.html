@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797658265">
-<link rel="stylesheet" href="games.css?v=1797658265">
+<link rel="stylesheet" href="site.css?v=1797659093">
+<link rel="stylesheet" href="games.css?v=1797659093">
 <style>
 .start{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;min-height:62vh}
 @media(max-width:860px){.start{grid-template-columns:1fr;min-height:0}}
@@ -264,6 +264,28 @@
 .story{min-height:min(640px,calc(100svh - 110px))}.stage2{min-height:min(540px,calc(100svh - 250px))}
 @media(max-width:980px){.idgrid{padding:12px;gap:12px}.nats{max-height:260px}.ppitch{max-height:330px}}
 @media(max-width:860px){.offers{gap:8px}.offers button{grid-template-columns:auto 1fr;justify-items:start;text-align:left;padding:10px 12px}.offers .shirt{display:none}.offers .oc{grid-row:span 4;margin:0}.faces{max-height:300px}.maker .preview .pcard{max-width:170px}.opts>div:has(#go){flex-wrap:nowrap!important}.opts>div:has(#go) .gbtn{min-height:48px;font-size:17px;padding:0 10px;flex:1;white-space:nowrap}.faces{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}}
+/* trophies (art from trophies.js) */
+.crow .ctr svg{width:14px;height:19px}
+@media(max-width:760px){.crow{grid-template-columns:minmax(0,1fr) repeat(3,44px);gap:8px}.crow>.shirt{display:none}.crow .ctr span{font-size:11px}}
+.won{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.won div{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:14px;background:radial-gradient(90% 120% at 22% 30%,#4a2b8a,#2F1857 55%,#1D0F38);box-shadow:inset 0 1px 0 #c3b2ff33,0 8px 18px #2f185744;animation:pop .45s both}
+.won svg{width:48px;height:64px;flex:none;filter:drop-shadow(0 4px 6px #0009)}
+.won span{font:800 15px Inter,sans-serif;color:#fff;max-width:16ch;line-height:1.15}
+.won span::before{content:"Won";display:block;font:800 10px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lav)}
+.s-cab h3{margin-bottom:10px;font-size:clamp(34px,4.6vw,58px)}
+.cabinet{max-width:920px;margin:0 auto;padding:16px clamp(8px,2vw,22px) 4px;border-radius:20px;background:radial-gradient(70% 50% at 50% 0%,#c3b2ff1f,transparent 70%),linear-gradient(180deg,#22124a,#0c0620 85%);border:1px solid #c3b2ff40;box-shadow:inset 0 1px 0 #c3b2ff33,inset 0 0 70px #000b,0 24px 60px #000a;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:6px 26px;max-height:max(300px,calc(100svh - 360px));overflow:auto;text-align:left}
+.shelf{padding:0 2px 10px;flex:0 1 auto;max-width:100%}
+.sh-l{display:block;font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9d90c6;margin:0 0 2px 6px}
+.sh-row{display:flex;flex-wrap:wrap;justify-content:center;row-gap:10px}
+.tro{position:relative;width:136px;display:grid;justify-items:center;align-content:start;animation:pop .5s both}
+.tro .ts{position:relative;width:100%;display:grid;justify-items:center;padding-top:8px}
+.tro .ts::before{content:"";position:absolute;left:50%;top:0;width:150px;height:140px;transform:translateX(-50%);background:radial-gradient(closest-side,#c3b2ff38,transparent);pointer-events:none}
+.tro .ts::after{content:"";display:block;width:100%;height:8px;margin-top:-3px;background:linear-gradient(180deg,#e6dcff88,#c3b2ff30 35%,#2F1857 60%,#0c0620);box-shadow:0 8px 14px #000a}
+.tro svg{position:relative;width:93px;height:124px;filter:drop-shadow(0 8px 8px #000a)}
+.tro span{font:700 13px Inter,sans-serif;color:#e6dcff;text-align:center;line-height:1.2;margin-top:7px;padding:0 4px;min-height:2.4em}
+.tro em{position:absolute;top:4px;right:8px;z-index:2;font-style:normal;font:900 15px Inter,sans-serif;line-height:1.4;background:var(--lav);color:var(--pd);border-radius:999px;padding:1px 9px;box-shadow:0 3px 8px #0009}
+.cabinet.dense .tro{width:112px}.cabinet.dense .tro svg{width:66px;height:88px}.cabinet.dense .tro .ts::before{width:110px;height:100px}.cabinet.dense .shelf{padding-bottom:4px}.cabinet.dense .tro span{min-height:0}
+@media(max-width:760px){.tro,.cabinet.dense .tro{width:86px}.cabinet.dense .tro svg,.tro svg{width:54px;height:72px}.tro .ts::before{width:90px;height:84px}.tro span{font-size:11px}.tro em{font-size:13px;right:2px}.won span{font-size:14px}.won svg{width:36px;height:48px}}
 
 </style>
 </head>
@@ -285,6 +307,7 @@
     </div>
   </div>
 </nav>
+<script src="trophies.js?v=802c5edc"></script>
 <main>
   <div class="wrap" id="app"></div>
 </main>
@@ -296,8 +319,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797658265"></script>
-<script src="acct.js?v=1797658265"></script>
+<script src="games.js?v=1797659093"></script>
+<script src="acct.js?v=1797659093"></script>
 <script>
 const FACES = [{"f":"p01","skin":1,"hair":"Fade","beard":"Stubble","age":20},{"f":"p02","skin":5,"hair":"Curls","beard":"Full","age":26},{"f":"p03","skin":2,"hair":"Man bun","beard":"Short","age":29},{"f":"p04","skin":1,"hair":"Quiff","beard":"None","age":23},{"f":"p05","skin":0,"hair":"Quiff","beard":"None","age":19},{"f":"p06","skin":0,"hair":"Fade","beard":"Stubble","age":24},{"f":"p07","skin":0,"hair":"Buzz","beard":"Short","age":30},{"f":"p08","skin":0,"hair":"Long","beard":"Full","age":32},{"f":"p09","skin":0,"hair":"Slick back","beard":"Stubble","age":27},{"f":"p10","skin":1,"hair":"Fade","beard":"None","age":21},{"f":"p11","skin":1,"hair":"Quiff","beard":"Short","age":26},{"f":"p12","skin":1,"hair":"Man bun","beard":"Full","age":29},{"f":"p13","skin":1,"hair":"Slick back","beard":"Goatee","age":33},{"f":"p14","skin":1,"hair":"Curls","beard":"Stubble","age":23},{"f":"p15","skin":2,"hair":"Long","beard":"Short","age":28},{"f":"p16","skin":2,"hair":"Fade","beard":"Moustache","age":25},{"f":"p17","skin":2,"hair":"Buzz","beard":"Full","age":31},{"f":"p18","skin":2,"hair":"Curls","beard":"None","age":18},{"f":"p19","skin":2,"hair":"Bald","beard":"Full","age":34},{"f":"p20","skin":2,"hair":"Curls","beard":"Stubble","age":22},{"f":"p21","skin":2,"hair":"Mohawk","beard":"None","age":20},{"f":"p22","skin":2,"hair":"Slick back","beard":"Short","age":29},{"f":"p23","skin":2,"hair":"Long","beard":"Goatee","age":27},{"f":"p24","skin":3,"hair":"Fade","beard":"Short","age":26},{"f":"p25","skin":3,"hair":"Buzz","beard":"Stubble","age":24},{"f":"p26","skin":3,"hair":"Curls","beard":"Full","age":30},{"f":"p27","skin":3,"hair":"Bald","beard":"Goatee","age":33},{"f":"p28","skin":3,"hair":"Quiff","beard":"None","age":21},{"f":"p29","skin":3,"hair":"Slick back","beard":"Full","age":28},{"f":"p30","skin":3,"hair":"Fade","beard":"Stubble","age":25},{"f":"p31","skin":4,"hair":"Afro","beard":"None","age":20},{"f":"p32","skin":4,"hair":"Braids","beard":"Short","age":25},{"f":"p33","skin":4,"hair":"Fade","beard":"Moustache","age":27},{"f":"p34","skin":4,"hair":"Bald","beard":"Full","age":32},{"f":"p35","skin":4,"hair":"Curls","beard":"Stubble","age":23},{"f":"p36","skin":4,"hair":"Mohawk","beard":"Goatee","age":26},{"f":"p37","skin":5,"hair":"Afro","beard":"Short","age":24},{"f":"p38","skin":5,"hair":"Buzz","beard":"None","age":19},{"f":"p39","skin":5,"hair":"Braids","beard":"Full","age":29},{"f":"p40","skin":5,"hair":"Bald","beard":"Stubble","age":31},{"f":"p41","skin":5,"hair":"Fade","beard":"Goatee","age":27},{"f":"p42","skin":1,"hair":"Quiff","beard":"None","age":22},{"f":"p43","skin":1,"hair":"Fade","beard":"None","age":26},{"f":"p44","skin":1,"hair":"Long","beard":"Stubble","age":28},{"f":"p45","skin":4,"hair":"Curls","beard":"None","age":21},{"f":"p46","skin":4,"hair":"Afro","beard":"Stubble","age":24},{"f":"p47","skin":4,"hair":"Braids","beard":"None","age":20},{"f":"p48","skin":4,"hair":"Fade","beard":"Short","age":29},{"f":"p49","skin":0,"hair":"Fade","beard":"Stubble","age":25},{"f":"p50","skin":1,"hair":"Buzz","beard":"Full","age":35}];
 const KITS = {"Arsenal":["#d81f26","#ffffff"],"Manchester City":["#6cabdd","#ffffff"],"Brighton":["#0057b8","#ffffff"],"Liverpool":["#c8102e","#ffffff"],"Brentford":["#e30613","#ffffff"],"Hull City":["#f5a12d","#111111"],"Leeds":["#ffffff","#1d428a"],"Chelsea":["#034694","#ffffff"],"Aston Villa":["#670e36","#95bfe5"],"Newcastle":["#111111","#ffffff"],"Bournemouth":["#b50e12","#111111"],"Tottenham":["#ffffff","#132257"],"Everton":["#003399","#ffffff"],"Nottingham Forest":["#dd0000","#ffffff"],"Coventry":["#59cbe8","#ffffff"],"Fulham":["#ffffff","#111111"],"Sunderland":["#eb172b","#ffffff"],"Ipswich":["#0033a0","#ffffff"],"Manchester United":["#da291c","#ffffff"],"Crystal Palace":["#1b458f","#c4122e"],"Barcelona":["#a50044","#004d98"],"Real Madrid":["#ffffff","#febe10"],"Atletico Madrid":["#cb3524","#ffffff"],"Real Betis":["#00954c","#ffffff"],"Sevilla":["#ffffff","#d81920"],"Real Sociedad":["#0067b1","#ffffff"],"Athletic Club":["#ee2523","#ffffff"],"Villarreal":["#ffe667","#005187"],"Alaves":["#0761af","#ffffff"],"Racing Santander":["#ffffff","#00a14b"],"Deportivo La Coruna":["#0057a0","#ffffff"],"Osasuna":["#d91a21","#0a346f"],"Espanyol":["#007fc8","#ffffff"],"Rayo Vallecano":["#ffffff","#e53027"],"Valencia":["#ffffff","#111111"],"Celta Vigo":["#8ac3ee","#ffffff"],"Levante":["#004d98","#b4053f"],"Getafe":["#005999","#ffffff"],"Elche":["#ffffff","#05642c"],"Malaga":["#87ceeb","#ffffff"],"Lazio":["#87d8f7","#ffffff"],"Inter":["#0068a8","#111111"],"AC Milan":["#fb090b","#111111"],"AS Roma":["#8e1f2f","#f0bc42"],"Como":["#003da5","#ffffff"],"Frosinone":["#ffd700","#0047ab"],"Juventus":["#ffffff","#111111"],"Bologna":["#1a2f48","#a21c26"],"Atalanta":["#1e71b8","#111111"],"Napoli":["#12a0d7","#ffffff"],"Genoa":["#a81c2a","#002f6c"],"Cagliari":["#a01f2d","#002350"],"Torino":["#8b1e2f","#ffffff"],"Monza":["#e41b23","#ffffff"],"Lecce":["#ffd700","#e30613"],"Fiorentina":["#482e92","#ffffff"],"Sassuolo":["#00a752","#111111"],"Parma":["#ffffff","#ffd200"],"Venezia":["#111111","#f68b1f"],"Udinese":["#ffffff","#111111"],"Borussia Dortmund":["#fde100","#111111"],"Bayer Leverkusen":["#e32221","#111111"],"SC Freiburg":["#e2001a","#111111"],"Bayern München":["#dc052d","#ffffff"],"RB Leipzig":["#ffffff","#dd0741"],"Eintracht Frankfurt":["#111111","#e1000f"],"Werder Bremen":["#1d9053","#ffffff"],"SV Elversberg":["#111111","#ffffff"],"FC Augsburg":["#ba3733","#46714d"],"VfB Stuttgart":["#ffffff","#e32219"],"1. FC Köln":["#ffffff","#ed1c24"],"FSV Mainz 05":["#c3141e","#ffffff"],"1899 Hoffenheim":["#1961b5","#ffffff"],"Hamburger SV":["#ffffff","#0a3c8c"],"SC Paderborn 07":["#005ca9","#111111"],"FC Schalke 04":["#004d9d","#ffffff"],"Union Berlin":["#eb1923","#ffffff"],"Borussia Mönchengladbach":["#ffffff","#111111"],"Paris Saint Germain":["#004170","#da291c"],"Marseille":["#ffffff","#2faee0"],"Paris FC":["#1b2a4a","#ffffff"],"Lyon":["#ffffff","#da0812"],"Monaco":["#e51b22","#ffffff"],"Rennes":["#e13327","#111111"],"Lille":["#e01e13","#20325f"],"Lorient":["#f58113","#111111"],"Stade Brestois 29":["#e30613","#ffffff"],"Lens":["#ffe500","#e30613"],"Nice":["#c8102e","#111111"],"Toulouse":["#6a2c91","#ffffff"],"Le Mans":["#e30613","#f7d117"],"Estac Troyes":["#0057b8","#ffffff"],"Strasbourg":["#009fe3","#ffffff"],"Auxerre":["#ffffff","#0055a4"],"Angers":["#111111","#ffffff"],"Le Havre":["#7ab8e0","#002f6c"],"PSV Eindhoven":["#ed1c24","#ffffff"],"Ajax":["#ffffff","#d2122e"],"Heerenveen":["#0054a6","#ffffff"],"Twente":["#e2001a","#ffffff"],"AZ Alkmaar":["#e30613","#ffffff"],"Feyenoord":["#e30613","#ffffff"],"Fortuna Sittard":["#ffe500","#00873f"],"Excelsior":["#e30613","#111111"],"Groningen":["#00a650","#ffffff"],"NEC Nijmegen":["#e30613","#00843d"],"GO Ahead Eagles":["#e30613","#ffd700"],"Cambuur":["#ffd700","#0057b8"],"Utrecht":["#e30613","#ffffff"],"PEC Zwolle":["#0054a6","#ffffff"],"Sparta Rotterdam":["#e30613","#ffffff"],"Telstar":["#ffffff","#e30613"],"ADO Den Haag":["#ffd700","#00843d"],"Willem II":["#e30613","#ffffff"],"FC Porto":["#003893","#ffffff"],"Benfica":["#e20e17","#ffffff"],"Sporting CP":["#00843d","#ffffff"],"Santa Clara":["#e30613","#ffffff"],"Arouca":["#ffd700","#0057b8"],"SC Braga":["#e30613","#ffffff"],"GIL Vicente":["#e30613","#0057b8"],"Academico Viseu":["#111111","#ffffff"],"Alverca":["#e30613","#ffffff"],"Famalicao":["#ffffff","#0057b8"],"Nacional":["#111111","#ffffff"],"Moreirense":["#00843d","#ffffff"],"Vitória SC":["#ffffff","#111111"],"Estrela":["#e30613","#00843d"],"Rio Ave":["#00843d","#ffffff"],"Casa Pia":["#111111","#ffffff"],"Maritimo":["#e30613","#00843d"],"Estoril":["#ffd700","#0057b8"],"Castellón":["#111111","#ffffff"],"Almeria":["#e30613","#ffffff"],"Granada CF":["#e30613","#ffffff"],"Girona":["#e30613","#ffffff"],"Mallorca":["#e30613","#111111"],"Burgos":["#ffffff","#111111"],"Eibar":["#7f1734","#0057b8"],"Cordoba":["#ffffff","#00843d"],"Las Palmas":["#ffd700","#0057b8"],"Valladolid":["#6a2c91","#ffffff"],"Oviedo":["#0057b8","#ffffff"],"Sporting Gijon":["#e30613","#ffffff"],"Tenerife":["#ffffff","#0057b8"],"Sabadell":["#0057b8","#ffffff"],"Eldense":["#e30613","#0057b8"],"FC Andorra":["#003b7a","#ffd700"],"Leganes":["#ffffff","#0057b8"],"Albacete":["#ffffff","#111111"],"Celta de Vigo II":["#8ac3ee","#ffffff"],"Real Sociedad II":["#0067b1","#ffffff"],"Cadiz":["#ffd700","#0057b8"],"AD Ceuta FC":["#ffffff","#111111"]};
@@ -319,16 +342,8 @@ let CLUBS = [], S;
 
 
 /* ---------- trophies ---------- */
-const GOLD = "#e8b931", GD = "#b8891a";
-function tIcon(kind) {
-  if (kind === "league") return `<svg viewBox="0 0 48 48"><path d="M10 6h28v18a14 14 0 0 1-28 0z" fill="${GOLD}"/><path d="M16 12h16v10a8 8 0 0 1-16 0z" fill="${GD}"/><rect x="19" y="38" width="10" height="4" fill="${GOLD}"/><rect x="14" y="42" width="20" height="4" rx="1" fill="${GD}"/></svg>`;
-  if (kind === "cup") return `<svg viewBox="0 0 48 48"><path d="M14 6h20v12a10 10 0 0 1-20 0z" fill="${GOLD}"/><path d="M14 9H7a6 6 0 0 0 7 10M34 9h7a6 6 0 0 1-7 10" fill="none" stroke="${GOLD}" stroke-width="3"/><rect x="21" y="28" width="6" height="8" fill="${GD}"/><rect x="15" y="36" width="18" height="6" rx="1" fill="${GOLD}"/></svg>`;
-  if (kind === "ucl") return `<svg viewBox="0 0 48 48"><path d="M16 4h16v16a8 8 0 0 1-16 0z" fill="#d9d4cc"/><path d="M16 8C4 6 4 26 17 24M32 8c12-2 12 18-1 16" fill="none" stroke="#d9d4cc" stroke-width="3.4"/><rect x="21" y="28" width="6" height="9" fill="#a9a3b8"/><rect x="14" y="37" width="20" height="7" rx="1" fill="#d9d4cc"/></svg>`;
-  if (kind === "uel") return `<svg viewBox="0 0 48 48"><path d="M17 4h14l3 22a10 10 0 0 1-20 0z" fill="#d9d4cc"/><path d="M20 10h8l2 15a6 6 0 0 1-12 0z" fill="#a9a3b8"/><rect x="21" y="34" width="6" height="4" fill="#a9a3b8"/><rect x="15" y="38" width="18" height="6" rx="1" fill="#d9d4cc"/></svg>`;
-  if (kind === "intl") return `<svg viewBox="0 0 48 48"><path d="M24 4a10 10 0 0 1 10 10c0 8-6 10-6 18h-8c0-8-6-10-6-18A10 10 0 0 1 24 4z" fill="${GOLD}"/><circle cx="24" cy="14" r="5" fill="${GD}"/><rect x="16" y="34" width="16" height="4" fill="#2fbf71"/><rect x="14" y="38" width="20" height="6" rx="1" fill="${GOLD}"/></svg>`;
-  if (kind === "boot") return `<svg viewBox="0 0 48 48"><path d="M8 30c0-4 2-6 6-6l6-14h10l-2 12 12 4c3 1 4 4 4 8v4H8z" fill="${GOLD}"/><rect x="8" y="38" width="36" height="4" rx="2" fill="${GD}"/></svg>`;
-  return `<svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="12" fill="${GOLD}"/><path d="M24 10l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="${GD}"/><path d="M16 28l-4 16 8-4 4 6 4-6 8 4-4-16" fill="#c3b2ff"/></svg>`;
-}
+// trophy art lives in trophies.js (window.TROPHY), shared by the games
+const tIcon = (t, size) => TROPHY(TROPHY.id(t.name, t.kind), { title: t.name, size });
 const T = (name, kind) => ({ name, kind });
 
 /* ---------- data ---------- */
@@ -336,7 +351,7 @@ fetch("data/tables.json").then(r => r.json()).then(d => {
   for (const c of d.comps) {
     if (!LG[c.code]) continue;
     const n = c.rows.length;
-    for (const r of c.rows) CLUBS.push({ id: r.logo.match(/teams\/(\d+)/)?.[1], name: r.team, lg: c.code, str: Math.round(LG[c.code][1] + 8 - 18 * (r.rank - 1) / (n - 1)) });
+    for (const r of c.rows) CLUBS.push({ id: (r.logo.match(/teams\/(\d+)/) || [])[1], name: r.team, lg: c.code, str: Math.round(LG[c.code][1] + 8 - 18 * (r.rank - 1) / (n - 1)) });
   }
   creator();
 });
@@ -574,12 +589,19 @@ function play() {
   const eff = str + (S.ovr - need) / 6 * share;
   if (apps >= 10 && Math.random() < 1 / (1 + Math.exp(-(eff - 98.5) / 1.6))) tr.push(T(LG[lgc][0], "league"));
   if (apps >= 5 && Math.random() < .06 + C((str - 70) / 260, 0, .14)) tr.push(T(CUP[lgc], "cup"));
-  if (apps >= 8 && LG[lgc][1] >= 83) {
-    if (eff >= 95 && Math.random() < .05 + (eff - 95) * .025) tr.push(T("Champions League", "ucl"));
-    else if (eff >= 86 && eff < 97 && Math.random() < .07) tr.push(T("Europa League", "uel"));
+  if (S.superCup === club.id && apps >= 3 && Math.random() < .5) tr.push(T("Super Cup", "usc"));
+  S.superCup = null;
+  if (apps >= 8 && LG[lgc][1] >= 73) {
+    const big = LG[lgc][1] >= 83;
+    if (big && eff >= 95 && Math.random() < .05 + (eff - 95) * .025) { tr.push(T("Champions League", "ucl")); S.superCup = club.id; }
+    else if (big && eff >= 86 && eff < 97 && Math.random() < .07) { tr.push(T("Europa League", "uel")); S.superCup = club.id; }
+    else if (eff >= (big ? 80 : 76) && eff < (big ? 90 : 97) && Math.random() < .06) tr.push(T("Conference League", "uecl"));
   }
   if (S.pos === "F" && g >= 24 && LG[lgc][1] >= 83 && Math.random() < .5) tr.push(T("Golden Boot", "boot"));
   if (S.ovr >= 86 && r >= 8.0 && apps >= 25 && Math.random() < .55) tr.push(T("Player of the Year", "award"));
+  else if (r >= 7.8 && apps >= 26 && Math.random() < .35) tr.push(T("Player of the Season", "pots"));
+  if (r >= 7.4 && apps >= 24 && Math.random() < .5) tr.push(T("Team of the Season", "tots"));
+  if (S.age <= 21 && r >= 7.1 && apps >= 20 && Math.random() < .5) tr.push(T("Best Young Player", "young"));
   // national team
   const yEnd = S.year + 1;
   if (S.ovr >= capsNeed() && apps >= 12) {
@@ -610,14 +632,23 @@ function play() {
     <h2>${apps === 0 ? "A lost season" : r >= 8 ? "A season to remember" : r >= 7 ? "A strong season" : r >= 6.2 ? "A solid season" : "A tough season"}</h2>
     <div class="who">${crest(club.id).replace('class="crest"', "")}<span>${esc(club.name)}${S.loan === null && club !== S.club ? " (loan)" : ""}</span></div>
     <div class="res"><div><b data-n="${apps}">0</b><span>Apps</span></div>${S.pos === "G" ? `<div><b data-n="${cs}">0</b><span>Clean sheets</span></div>` : `<div><b data-n="${g}">0</b><span>Goals</span></div><div><b data-n="${a}">0</b><span>Assists</span></div>`}<div><b>${apps ? r.toFixed(1) : "–"}</b><span>Rating</span></div></div>
-    <div class="tags">${tr.map(t => `<i>${tIcon(t.kind)}${esc(t.name)}</i>`).join("")}${tags.map(t => `<i${t[1] ? ' class="bad"' : ""}>${esc(t[0])}</i>`).join("")}<i>OVR ${delta >= 0 ? "+" : ""}${delta}</i></div>
+    ${tr.length ? `<div class="won">${tr.map((t, i) => `<div style="animation-delay:${.15 + i * .18}s">${tIcon(t)}<span>${esc(t.name)}</span></div>`).join("")}</div>` : ""}
+    <div class="tags">${tags.map(t => `<i${t[1] ? ' class="bad"' : ""}>${esc(t[0])}</i>`).join("")}<i>OVR ${delta >= 0 ? "+" : ""}${delta}</i></div>
     <div class="choices"><button id="nx"><span>${S.done ? "See your career" : "Next season →"}</span><small>${S.done ? "Time to hang up the boots" : ""}</small></button></div></section>`);
   app.querySelectorAll("[data-n]").forEach(el => { const n = +el.dataset.n, t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 600); el.textContent = Math.round(n * k); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
   $("nx").onclick = () => S.done ? finish() : season();
 }
 
+// the end-of-career cabinet: one glass shelf per kind of trophy, biggest honours first
+function cabinet(list) {
+  const order = ["europe", "league", "intl", "cup", "award"], rank = { eu1: 0, eusuper: 3, eu2: 1, eu3: 2, wc: 0, cont: 1, ball: 0, boot: 1, pots: 2, young: 3, tots: 4 };
+  const shelves = {};
+  list.forEach(t => { const id = TROPHY.id(t.name, t.kind), g = TROPHY.group(id); (shelves[g] = shelves[g] || []).push({ t, id }); });
+  let k = 0;
+  return `<div class="cabinet${list.length > 6 ? " dense" : ""}">${order.filter(g => shelves[g]).map(g => `<div class="shelf"><span class="sh-l">${TROPHY.groupName(g)}</span><div class="sh-row">${shelves[g].sort((a, b) => (rank[a.id] || 0) - (rank[b.id] || 0) || b.t.n - a.t.n).map(x => `<div class="tro" style="animation-delay:${(.2 + Math.min(k++, 12) * .12).toFixed(2)}s">${x.t.n > 1 ? `<em>×${x.t.n}</em>` : ""}<div class="ts">${tIcon(x.t)}</div><span>${esc(x.t.name)}</span></div>`).join("")}</div></div>`).join("")}</div>`;
+}
 function finish(abroad) {
-  const w = { league: 30, cup: 15, ucl: 60, uel: 30, intl: 70, boot: 25, award: 60 };
+  const w = { league: 30, cup: 15, ucl: 60, uel: 30, uecl: 20, usc: 12, intl: 70, boot: 25, award: 60, pots: 18, tots: 8, young: 12 };
   const score = Math.round(S.peak * 2 + S.apps * .3 + (S.pos === "G" ? S.cs * .8 : S.g * 1.2 + S.a * .6) + S.trophies.reduce((t, x) => t + w[x.kind], 0) + S.caps * .5 + S.fame * 4 + (S.captain ? 15 : 0));
   const verdict = score >= 950 ? "All-time great" : score >= 680 ? "Club legend" : score >= 460 ? "Top-flight star" : score >= 300 ? "Solid pro" : score >= 180 ? "Journeyman" : "What could have been";
   const best = store.get("career.best", null);
@@ -637,9 +668,9 @@ function finish(abroad) {
     `<div class="sl s-intro"><span class="lbl">The career of</span><div class="bigface">${kitted(S.face, last)}</div><h2>${esc(S.name)}</h2><p>${flag(S.nat[1])} ${esc(S.nat[0])} · ${POSN[S.pos]} · ${y0}–${y1}${abroad ? " · finished abroad" : ""}</p></div>`,
     `<div class="sl s-road"><span class="lbl">The journey</span><h3>${spells.filter(p => !p.loan).length} ${spells.filter(p => !p.loan).length === 1 ? "club" : "clubs"}${spells.some(p => p.loan) ? ` + ${spells.filter(p => p.loan).length} loan${spells.filter(p => p.loan).length > 1 ? "s" : ""}` : ""}</h3><div class="road">${spells.map((p, i) => `<div class="stop" style="animation-delay:${i * .25}s">${crest(p.club.id).replace('class="crest"', "")}<b>${esc(p.club.name)}</b><small>20${p.from.slice(0, 2)}–20${p.to.slice(3)}${p.loan ? " · loan" : ""}</small><small>${p.apps} app${p.apps === 1 ? "" : "s"}${S.pos === "G" ? "" : ` · ${p.g} goal${p.g === 1 ? "" : "s"}`}</small></div>`).join('<i class="arr">→</i>')}</div></div>`,
     `<div class="sl s-nums"><span class="lbl">The numbers</span><div class="nums3"><div><b data-n="${S.apps}">0</b><span>Appearances</span></div><div><b data-n="${goalsN}">0</b><span>${goalsLbl}</span></div><div><b data-n="${S.pos === "G" ? S.caps : S.a}">0</b><span>${S.pos === "G" ? "Caps" : "Assists"}</span></div><div><b data-n="${S.peak}">0</b><span>Peak OVR</span></div></div>${S.caps && S.pos !== "G" ? `<p>${S.caps} caps for ${esc(S.nat[0])}</p>` : ""}</div>`,
-    `<div class="sl s-cab"><span class="lbl">The trophy cabinet</span>${list.length ? `<div class="cab2">${list.map((t, i) => `<div style="animation-delay:${.3 + i * .35}s">${tIcon(t.kind)}<b>${t.n}×</b><span>${esc(t.name)}</span></div>`).join("")}</div>` : `<h3>Empty</h3><p>No trophies. Football can be cruel.</p>`}</div>`,
+    `<div class="sl s-cab"><span class="lbl">The trophy cabinet</span>${list.length ? `<h3>${S.trophies.length} ${S.trophies.length === 1 ? "trophy" : "trophies"}</h3>${cabinet(list)}` : `<h3>Empty</h3><p>No trophies. Football can be cruel.</p>`}</div>`,
     bestS ? `<div class="sl s-best"><span class="lbl">Best season</span><h3>20${bestS.yr.slice(0, 2)}/${bestS.yr.slice(3)}</h3><div class="bs">${crest(bestS.club.id).replace('class="crest"', "")}<div><b>${esc(bestS.club.name)}</b><span>${bestS.apps} apps · ${S.pos === "G" ? bestS.cs + " clean sheets" : bestS.g + " goals · " + bestS.a + " assists"}</span></div><em>${bestS.r.toFixed(1)}</em></div>${bestS.tr.length ? `<p>Won: ${bestS.tr.map(t => esc(t.name)).join(", ")}</p>` : ""}</div>` : "",
-    `<div class="sl s-clubs"><span class="lbl">Club by club</span><div class="ctab">${spells.map(p => `<div class="crow">${shirt(S.name, S.num, p.club)}<div class="cn">${crest(p.club.id).replace('class="crest"', '')}<span><b>${esc(p.club.name)}${p.loan ? ' <i>loan</i>' : ''}</b><small>20${p.from.slice(0, 2)}–20${p.to.slice(3)}</small></span></div><div class="cs"><b>${p.apps}</b><small>Apps</small></div><div class="cs"><b>${S.pos === 'G' ? p.cs : p.g}</b><small>${S.pos === 'G' ? 'Clean sh.' : 'Goals'}</small></div><div class="cs"><b>${S.pos === 'G' ? '–' : p.a}</b><small>Assists</small></div><div class="ctr">${p.trn.length ? [...new Set(p.trn.map(t => t.name))].map(n => `<span>${tIcon(p.trn.find(t => t.name === n).kind)}${p.trn.filter(t => t.name === n).length}× ${esc(n)}</span>`).join('') : '<small>No trophies</small>'}</div></div>`).join('')}</div></div>`,
+    `<div class="sl s-clubs"><span class="lbl">Club by club</span><div class="ctab">${spells.map(p => `<div class="crow">${shirt(S.name, S.num, p.club)}<div class="cn">${crest(p.club.id).replace('class="crest"', '')}<span><b>${esc(p.club.name)}${p.loan ? ' <i>loan</i>' : ''}</b><small>20${p.from.slice(0, 2)}–20${p.to.slice(3)}</small></span></div><div class="cs"><b>${p.apps}</b><small>Apps</small></div><div class="cs"><b>${S.pos === 'G' ? p.cs : p.g}</b><small>${S.pos === 'G' ? 'Clean sh.' : 'Goals'}</small></div><div class="cs"><b>${S.pos === 'G' ? '–' : p.a}</b><small>Assists</small></div><div class="ctr">${p.trn.length ? [...new Set(p.trn.map(t => t.name))].map(n => `<span>${tIcon(p.trn.find(t => t.name === n))}${p.trn.filter(t => t.name === n).length}× ${esc(n)}</span>`).join('') : '<small>No trophies</small>'}</div></div>`).join('')}</div></div>`,
     `<div class="sl s-final"><span class="lbl">Verdict</span><h2 class="vd">${verdict}</h2><div class="fin">${card({ ...S, ovr: S.peak, club: last })}<div class="finr"><p>${S.apps} apps · ${goalsN} ${goalsLbl.toLowerCase()} · ${S.trophies.length} trophies · ${spells.filter(p => !p.loan).length} clubs${spells.some(p => p.loan) ? ` + ${spells.filter(p => p.loan).length} loans` : ""}</p><div class="acts"><button class="gbtn" id="again">Play again</button><button class="gbtn ghost" id="cp">Copy result</button><button class="gbtn ghost" id="rw">Watch again</button></div></div></div></div>`
   ].filter(Boolean);
   let i = 0, timer;
@@ -651,7 +682,7 @@ function finish(abroad) {
     app.querySelectorAll(".bars i").forEach((b, k) => b.className = k < i ? "done" : k === i ? "on" : "");
     app.querySelectorAll("[data-n]").forEach(el => { const n = +el.dataset.n, t0 = performance.now(); const f = t => { const q = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(n * (1 - (1 - q) ** 3)); if (q < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
     clearTimeout(timer);
-    if (i < slides.length - 1) timer = setTimeout(() => show(i + 1), i === 1 ? 5200 : 4200);
+    if (i < slides.length - 1) timer = setTimeout(() => show(i + 1), i === 1 ? 5200 : slides[i].indexOf("s-cab") > -1 && list.length > 3 ? 6800 : 4200);
     else {
       $("again").onclick = () => { clearTimeout(timer); creator(); };
       $("cp").onclick = () => OP.share(text, "Copied. Paste it anywhere.");
