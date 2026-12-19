@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797712589">
-<link rel="stylesheet" href="games.css?v=1797712589">
+<link rel="stylesheet" href="site.css?v=1797719048">
+<link rel="stylesheet" href="games.css?v=1797719048">
 <style>
 a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;text-underline-offset:3px}
 .pimg{margin:12px 0 4px}.pimg img{display:block;width:100%;max-height:560px;object-fit:cover;border-radius:12px;background:#eee}
@@ -153,6 +153,17 @@ a.cd:hover .hd{color:var(--pu)}
 .sq.v-mini{padding:8%}.sq.v-mini .wm{width:max(46px,44cqw)}.sq.v-mini .pb{gap:4cqw}.sq.v-mini .hud{font-size:max(8px,4.6cqw);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sq.v-mini .hud::before{display:inline-block;margin-right:.6em}
 .sq.v-mini .rl{font-size:max(8.5px,5.8cqw)}.sq.v-mini .rl li{padding:.4em .55em;gap:.5em;grid-template-columns:1em 1.9em minmax(0,1fr) auto}.sq.v-mini .rl small{display:none}.sq.v-mini .rl .cr{width:1.9em;height:1.9em}
 .nod{width:30%;opacity:.9;margin-top:auto}
+/* newsroom stories: no table, so a clean text card (kind + headline + club crest) instead of a data visual */
+.v-news .ncr{width:22cqw;height:22cqw;flex:none;display:grid;place-items:center}.v-news .ncr img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 10px #0007)}
+.v-news .nk{font:400 15cqw/.9 Anton,Impact,sans-serif;text-transform:uppercase;color:#c3b2ff;margin-top:auto}.w169.v-news .nk{font-size:11cqw;margin:0;overflow-wrap:anywhere}.w169.v-news .hud{white-space:nowrap}
+.w169.v-news{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:5cqw}
+.w169.v-news .wm{grid-column:1;width:max(64px,18cqw)}.w169.v-news .pb{grid-column:1;grid-row:2;align-self:end;gap:2.4cqw}
+.w169.v-news .ncr{grid-column:2;grid-row:1/3;align-self:center;width:28cqw;height:28cqw}
+.sq.v-news{padding:9%}.sq.v-news .wm{width:max(46px,44cqw)}.sq.v-news .pb{gap:5cqw}.sq.v-news .ncr{width:44cqw;height:44cqw}.sq.v-news .hud{font-size:max(8px,5cqw)}
+.nsrc{max-width:700px;margin:6px auto 0;padding:14px 0 4px;border-top:1px solid var(--ln)}
+.nsrc h2{font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin:0 0 8px}
+.nsrc ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px}
+.nsrc a{font:600 14px Inter,sans-serif;color:#5b3fa0;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 /* lead + feature: the post next to the headline */
 .lead{background:var(--card);box-shadow:var(--sh);text-decoration:none;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center}
 .lead .lt{min-width:0}
@@ -385,21 +396,21 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
-    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a></p>
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797712589"></script>
-<script src="acct.js?v=1797712589"></script>
-<script src="live.js?v=1797712589"></script>
-<script src="follow.js?v=1797712589"></script>
+<script src="games.js?v=1797719048"></script>
+<script src="acct.js?v=1797719048"></script>
+<script src="live.js?v=1797719048"></script>
+<script src="follow.js?v=1797719048"></script>
 <script>
 
 const { esc, toast } = OP;
 const $ = id => document.getElementById(id), app = $("app");
 const KINDS = { post: "Post", article: "Article", tactics: "Tactical analysis", poll: "Poll", scouting: "Scouting report", ranking: "Ranking" };
-const FILTERS = [["all", "Front page"], ["ratings", "Ratings"], ["stats", "Stats"], ["tables", "Tables"], ["community", "Community"], ["polls", "Polls"], ["articles", "Articles"], ["overplay", "Overplay"]];
-const DESC = { ratings: "Who the Overplay Rating rates highest, from single games to whole seasons.", stats: "The leaders in every category across Europe's leagues.", tables: "Where every league stands this morning.", community: "Posts, analysis, polls and scouting reports from Overplay creators.", polls: "Vote on the questions our creators are asking.", articles: "Long reads from Overplay and our creators.", partners: "Analysis and news from openly licensed publishers such as The Conversation and Agência Brasil, republished unedited with full credit.", overplay: "Every data story from Overplay, rebuilt from match data each morning." };
+const FILTERS = [["all", "Front page"], ["news", "News"], ["ratings", "Ratings"], ["stats", "Stats"], ["tables", "Tables"], ["community", "Community"], ["polls", "Polls"], ["articles", "Articles"], ["overplay", "Overplay"]];
+const DESC = { news: "Football news checked by the Overplay Newsroom, with every source linked.", ratings: "Who the Overplay Rating rates highest, from single games to whole seasons.", stats: "The leaders in every category across Europe's leagues.", tables: "Where every league stands this morning.", community: "Posts, analysis, polls and scouting reports from Overplay creators.", polls: "Vote on the questions our creators are asking.", articles: "Long reads from Overplay and our creators.", partners: "Analysis and news from openly licensed publishers such as The Conversation and Agência Brasil, republished unedited with full credit.", overplay: "Every data story from Overplay, rebuilt from match data each morning." };
 const ICON = {
   heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.2 4 4 7.3 4c2 0 3.6 1.1 4.7 2.8C13.1 5.1 14.7 4 16.7 4 20 4 22.4 7.2 21.2 10.7 19.5 15.4 12 20 12 20z"/></svg>',
   chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
@@ -412,7 +423,7 @@ const ICON = {
 const ago = d => { const s = (Date.now() - new Date(d)) / 1000; return s < 3600 ? Math.max(1, Math.round(s / 60)) + " min ago" : s < 86400 ? Math.round(s / 3600) + " h ago" : new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
 const fdate = (d, long) => new Date(d + "T12:00:00").toLocaleDateString("en-GB", long ? { weekday: "long", day: "numeric", month: "long", year: "numeric" } : { day: "numeric", month: "short", year: "numeric" });
 const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-let PART = [], OFF = [], COM = [], UPD = "", S = { sb: null, user: null, profile: null }, filt = "all", community = null, FL = 0, READY = false, GL = false;
+let PART = [], OFF = [], NEWS = [], COM = [], UPD = "", S = { sb: null, user: null, profile: null }, filt = "all", community = null, FL = 0, READY = false, GL = false;
 const TEAM = new Map(), PLAYER = new Map();
 
 /* ---------- data: chart model from an article's table ---------- */
@@ -473,7 +484,12 @@ const rlist = (m, n) => `<ol class="rl">${m.rows.slice(0, n).map((r, i) => `<li$
 const first = s => String(s || "").split(" · ")[0];
 const gapN = g => { const x = /\+(\d+)/.exec(g || ""); return x ? +x[1] : -1; };
 // one post per story; v = rank | stat | pod | grid, shape = p45 | w169 | sq
+const isNews = a => /^news-/.test(a.slug || "");
+const ntile = (a, shape) => { const cr = a.crest ? `<span class="ncr">${crestImg(a.crest)}</span>` : "";
+  if (shape === "sq") return `<div class="ps sq v-news">${WM}<div class="pb">${cr || `<b class="nk">${esc(a.tag)}</b>`}${hud(a.tag)}</div></div>`;
+  return `<div class="ps ${shape} v-news">${WM}<div class="pb">${hud("Overplay Newsroom")}<b class="nk">${esc(a.tag)}</b></div>${cr}</div>`; };
 function post(a, v, shape) {
+  if (isNews(a)) return ntile(a, shape);
   const m = model(a);
   if (!m) return `<div class="ps ${shape}">${WM}<img class="nod" src="opf.png" alt=""></div>`;
   const t = m.rows[0], L = esc(m.label);
@@ -566,7 +582,9 @@ function mast() {
 function front() {
   const used = new Set(), u = a => (used.add(a.slug), a);
   const L = u(OFF[0]), sec = OFF.slice(1, 3).map(u);
-  let m = lead(L) + `<div class="g2 top2">${sec.map(card).join("")}</div>` + numbers(used);
+  let m = lead(L) + `<div class="g2 top2">${sec.map(card).join("")}</div>`;
+  if (NEWS.length) m += sh("News", "news", "Checked by the Overplay Newsroom, sources linked in every story.") + `<div class="g2">${NEWS.slice(0, 2).map(card).join("")}</div>${NEWS.length > 2 ? `<div class="rows top2">${NEWS.slice(2, 6).map(row).join("")}</div>` : ""}`;
+  m += numbers(used);
   const rat = OFF.filter(a => a.tag === "Ratings" && !used.has(a.slug)).map(u);
   if (rat.length) m += sh("Ratings", "ratings") + `<div class="rows">${rat.map(row).join("")}</div>`;
   if (PART.length) m += sh("Analysis", "articles") + `<div class="rows">${PART.slice(0, 2).map(prow).join("")}</div>`;  // approved partner pieces sit among our own stories
@@ -586,7 +604,7 @@ function front() {
 function section() {
   const [, label] = FILTERS.find(f => f[0] === filt) || FILTERS[0];
   const tagF = { ratings: "Ratings", stats: "Stats", tables: "Tables" }[filt];
-  const items = [...(filt === "articles" ? PART.map(a => ({ part: true, ...a, t: a.date })) : []), ...OFF.filter(a => filt === "overplay" || filt === "articles" || a.tag === tagF).map(a => ({ off: true, ...a, t: a.date })),
+  const items = filt === "news" ? NEWS.map(a => ({ off: true, ...a, t: a.date })) : [...(filt === "articles" ? PART.map(a => ({ part: true, ...a, t: a.date })) : []), ...OFF.filter(a => filt === "overplay" || filt === "articles" || a.tag === tagF).map(a => ({ off: true, ...a, t: a.date })),
     ...COM.filter(p => filt === "community" || (filt === "articles" && p.kind === "article") || (filt === "polls" && p.kind === "poll")).map(p => ({ off: false, ...p, t: p.created_at }))].sort((a, b) => b.t.localeCompare(a.t));
   const isCom = filt === "community" || filt === "polls";
   const empty = isCom && !COM.filter(p => filt === "community" || p.kind === "poll").length ? `<div class="empty">${community === false ? "Community posts are opening very soon." : READY ? (filt === "polls" ? "No polls yet. OverPRO members, start the first one." : "No community posts yet. OverPRO members, be the first.") : "Loading community posts"}</div>` : "";
@@ -623,21 +641,25 @@ function table(t) {
   const clubC = H.map(h => h === "Club" || h === "Leader"), hiC = m ? H.findIndex(h => m.label === h || (PREF.includes(h) && m.rows[0].raw === String(t.rows[0][H.indexOf(h)]))) : -1;
   return `<div class="tw" tabindex="0"><table class="rt"><thead><tr>${H.map((h, i) => `<th class="${numC[i] ? "nu" : ""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => `<td class="${numC[i] ? "nu" : ""}${i === hiC ? " hi" : ""}">${clubC[i] ? `<span class="cl">${cslot({ team: String(c) })}${esc(c)}</span>` : esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
+function srcList(a) {
+  const L = ((a.sections.find(s => s.src) || {}).src || []).filter(x => Array.isArray(x) && /^https:\/\/[^\s"'<>]+$/.test(String(x[1])));
+  return L.length ? `<aside class="nsrc"><h2>Sources</h2><ul>${L.map(([d, u]) => `<li><a href="${esc(u)}" target="_blank" rel="nofollow noopener">${esc(d)}</a></li>`).join("")}</ul></aside>` : "";
+}
 function shareBar(a) {
   const url = location.href.split("#")[0] + "#a=" + a.slug, txt = a.title + " | Overplay";
   return `<div class="share"><button data-copy="${esc(url)}">${ICON.link}<span>Copy link</span></button><a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(url)}" target="_blank" rel="noopener" aria-label="Share on X">${ICON.x}</a><a href="https://wa.me/?text=${encodeURIComponent(txt + " " + url)}" target="_blank" rel="noopener" aria-label="Share on WhatsApp">${ICON.wa}<span>WhatsApp</span></a></div>`;
 }
 function article(slug) {
-  const a = OFF.find(x => x.slug === slug); if (!a) return feed();
+  const a = OFF.find(x => x.slug === slug) || NEWS.find(x => x.slug === slug); if (!a) return feed();
   document.title = a.title + " · Overplay";
-  const m = model(a), firstP = a.sections.findIndex(s => s.p);
-  const rel = [...OFF.filter(x => x.tag === a.tag && x.slug !== a.slug), ...OFF.filter(x => x.tag !== a.tag)].slice(0, 3);
-  app.innerHTML = `<article class="art"><header class="ahd"><div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="${a.tag.toLowerCase()}">${esc(a.tag)}</a></div>
-  <h1 class="hd">${esc(a.title)}</h1><p class="dek">${esc(a.dek)}</p>
+  const nw = isNews(a), m = nw ? null : model(a), firstP = a.sections.findIndex(s => s.p);
+  const rel = nw ? [...NEWS.filter(x => x.slug !== a.slug), ...OFF].slice(0, 3) : [...OFF.filter(x => x.tag === a.tag && x.slug !== a.slug), ...OFF.filter(x => x.tag !== a.tag)].slice(0, 3);
+  app.innerHTML = `<article class="art"><header class="ahd"><div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="${nw ? "news" : a.tag.toLowerCase()}">${esc(a.tag)}</a></div>
+  <h1 class="hd">${esc(a.title)}</h1>${nw ? "" : `<p class="dek">${esc(a.dek)}</p>`}
   <div class="byl"><span class="ow"><img src="favicon.png" alt=""></span><span class="who"><span class="mt">By <b>${esc(a.author || "Overplay")}</b></span><span class="mt">${fdate(a.date, true)} · ${readMins(a)} min read</span></span>${shareBar(a)}</div></header>
   ${m ? `<figure class="afig"><div class="ps">${WM}<div class="fh"><div>${hud(a.tag)}<h2 class="ph" style="margin-top:12px">Top ${Math.min(10, m.rows.length)} <em>${esc(m.label)}</em></h2></div></div>${rlist(m, 10)}</div><figcaption class="cap">Chart: Overplay · Data: licensed match data${m.inv ? " · Lower is better" : ""}</figcaption></figure>` : ""}
   <div class="abody">${a.sections.map((s, i) => s.p ? `<p${i === firstP ? ' class="lede"' : ""}>${esc(s.p)}</p>` : s.table ? table(s.table) : "").join("")}</div>
-  <p class="srcl"><b>Data:</b> Overplay, licensed match data. Updated every morning.</p>
+  ${nw ? srcList(a) + `<p class="srcl"><b>Overplay Newsroom:</b> written from the reports linked above; each fact is attributed to its source.</p>` : `<p class="srcl"><b>Data:</b> Overplay, licensed match data. Updated every morning.</p>`}
   <div class="endsh"><span class="mt">Share this story</span>${shareBar(a)}</div><div class="arep"><button class="rep" id="arep">Report this article</button></div>
   ${sh("Related stories")}<div class="g3">${rel.map(card).join("")}</div></article>`;
   fillCrests(app); scrollTo({ top: 0 }); $("arep").onclick = () => reportIt({ target: "a:" + a.slug }, "article");
@@ -747,7 +769,7 @@ app.addEventListener("click", e => {
 });
 Promise.all([fetch("data/blog.json").then(r => r.json()), fetch("data/tables.json").then(r => r.json()).catch(() => null), fetch("data/partners.json").then(r => r.json()).catch(() => ({ articles: [] }))]).then(([b, t, pa]) => {
   PART = pa.articles || [];
-  OFF = b.articles; UPD = b.updated;
+  NEWS = b.articles.filter(isNews); OFF = b.articles.filter(a => !isNews(a)); UPD = b.updated;
   if (t) t.comps.forEach(c => c.rows.forEach(r => { const m = /teams\/(\d+)/.exec(r.logo || ""); if (m && !TEAM.has(norm(r.team))) TEAM.set(norm(r.team), +m[1]); }));
   route(); addEventListener("hashchange", route);
   fetch("data/games.json").then(r => r.json()).then(g => { g.players.forEach(p => { if (!p.teamId) return; if (!TEAM.has(norm(p.team))) TEAM.set(norm(p.team), p.teamId); PLAYER.set(norm(p.full), p.teamId); if (!PLAYER.has(norm(p.name))) PLAYER.set(norm(p.name), p.teamId); }); }).catch(() => {}).finally(() => { GL = true; fillCrests(app); });

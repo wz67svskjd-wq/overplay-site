@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797716820">
-<link rel="stylesheet" href="games.css?v=1797716820">
+<link rel="stylesheet" href="site.css?v=1797719048">
+<link rel="stylesheet" href="games.css?v=1797719048">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.hm{padding:0 max(4vw,16px) 56px}
@@ -180,14 +180,14 @@ ol.ll{list-style:none;margin:0;padding:0}
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
-    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a></p>
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797716820"></script>
-<script src="acct.js?v=1797716820"></script>
-<script src="live.js?v=1797716820"></script>
-<script src="follow.js?v=1797716820"></script>
+<script src="games.js?v=1797719048"></script>
+<script src="acct.js?v=1797719048"></script>
+<script src="live.js?v=1797719048"></script>
+<script src="follow.js?v=1797719048"></script>
 <script>
 
 const { esc } = OP;
@@ -353,8 +353,9 @@ function weekCard() {
 function newsCard() {
   const A = (BLOG && BLOG.articles) || [];
   if (!A.length) { show("news", ""); return; }
-  const mine = signed ? A.filter(a => MY.includes(Number(a.crest))) : [];
-  const list = (mine.length ? mine : A).slice(0, 4);
+  const isN = a => /^news-/.test(a.slug || ""), N = A.filter(isN), D = A.filter(a => !isN(a));  // newsroom stories lead, then data stories
+  const mine = signed ? [...N, ...D].filter(a => MY.includes(Number(a.crest))) : [];
+  const list = (mine.length ? mine : [...N.slice(0, 2), ...D]).slice(0, 4);
   show("news", card(mine.length ? "News about your teams" : "From the blog", list.map(a => `<a href="blog.html#a=${encodeURIComponent(a.slug)}"><small>${esc(a.tag || "Overplay")}</small><b>${esc(a.title)}</b><span>${esc(a.dek || "")}</span></a>`).join(""), `<a href="blog.html">Blog</a>`));
 }
 function liveParts() { mergeLive(); header(); liveCard(); days(); mineCard(); }
