@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <title>Competitions · Overplay</title>
-<meta name="description" content="Results, fixtures, tables, player and team stats and history since 2010 for the Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, LaLiga 2 and the European cups.">
+<meta name="description" content="Results, fixtures, tables, player and team stats and history back to each competition's first season for the Premier League, Championship, LaLiga, LaLiga 2, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Belgian Pro League and the European cups.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Competitions · Overplay">
-<meta property="og:description" content="Results, fixtures, tables, player and team stats and history since 2010 for the Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, LaLiga 2 and the European cups.">
+<meta property="og:description" content="Results, fixtures, tables, player and team stats and history back to each competition's first season for the Premier League, Championship, LaLiga, LaLiga 2, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Belgian Pro League and the European cups.">
 <meta property="og:url" content="https://overplay.info/competition.html">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797707253">
-<link rel="stylesheet" href="games.css?v=1797707253">
+<link rel="stylesheet" href="site.css?v=1797711087">
+<link rel="stylesheet" href="games.css?v=1797711087">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.cx{padding:0 max(4vw,16px) 56px}
@@ -88,7 +88,9 @@ table.lt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric
 .lt tbody tr:hover td{background:color-mix(in srgb,var(--lav) 10%,var(--card))}
 .lt tr.cut td{border-bottom:1px dashed color-mix(in srgb,var(--mute) 60%,transparent)}
 .lt tr.more td{text-align:center;color:var(--mute);font-size:12px;height:28px}
-@media(max-width:640px){.lt .tm div{max-width:132px}.lt td,.lt th{padding:0 5px}.lt th{padding:8px 5px}.lt .tm{box-shadow:6px 0 6px -6px #1d0f3833}}
+.lt .tm .fstar{margin-left:auto}
+.mr.on{background:color-mix(in srgb,#e5293a 5%,transparent)}
+@media(max-width:640px){.lt .tm div{max-width:156px}.lt td,.lt th{padding:0 5px}.lt th{padding:8px 5px}.lt .tm{box-shadow:6px 0 6px -6px #1d0f3833}}
 .fm{display:inline-flex;gap:3px;vertical-align:middle}
 .fm i{width:16px;height:16px;border-radius:4px;font:800 9px/16px Inter,sans-serif;font-style:normal;color:#fff;text-align:center;background:#9b8fc4}
 .fm i.W{background:#2fbf71}.fm i.L{background:#ff5c6c}
@@ -173,8 +175,10 @@ table.ht{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797707253"></script>
-<script src="acct.js?v=1797707253"></script>
+<script src="games.js?v=1797711087"></script>
+<script src="acct.js?v=1797711087"></script>
+<script src="live.js?v=1797711087"></script>
+<script src="follow.js?v=1797711087"></script>
 <script>
 
 const { esc } = OP;
@@ -190,6 +194,8 @@ const ZL = d => d.replace(/^Promotion\s*-\s*/i, "");
 const SEASON = s => s ? `${s}/${String(s + 1).slice(2)}` : "";
 let code, tab, C = null, H = null, CLUBS = new Set(), RI = null, TV = "all", SV = "players", ATK = "g", busy = 0;
 const open = {};  // "show more" state per card
+const LV = new Map();  // live rows (live.js / Supabase) for this competition, by fixture id
+const SEEN = new Map();  // last score shown per live match, to flash a row when it changes
 
 // ---------- helpers
 const LC = new Set();  // teams with a local crest file; the rest load from the data provider
@@ -200,25 +206,29 @@ const player = (id, name, pg) => pg ? `<a class="pl" href="player.html?id=${Numb
 const hm = ts => new Date(ts * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 const dayName = ts => new Date(ts * 1000).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
 const dayKey = ts => new Date(ts * 1000).toDateString();
-const stale = m => LIVE.includes(m[2]) && Date.now() - m[1] * 1000 > 3 * 3600 * 1000;
+const stale = m => !LV.has(m[0]) && LIVE.includes(m[2]) && ((window.OPLIVE && OPLIVE.ok()) || Date.now() - m[1] * 1000 > 3 * 3600 * 1000);  // live feed running: a "live" status from the daily data is old
 const card = (title, inner, right = "", cls = "") => `<section class="cc ${cls}"><div class="ch"><h2>${title}</h2>${right}</div>${inner}</section>`;
 const tlink = (t, label) => `<a href="#${t}">${label}</a>`;
 const cname = () => (COMPS.find(c => c[0] === code) || [])[4] || "";
 
 // ---------- match rows
 function mrow(m) {
+  const L = LV.get(m[0]);
+  if (L) m = [m[0], m[1], L.status, m[3], m[4], L.home_goals, L.away_goals, m[7], L.elapsed];
   const [id, ts, st, hid, aid, hg, ag, pg, min] = m;
   const done = DONE.includes(st), sl = stale(m), live = !sl && LIVE.includes(st), off = OFF.includes(st);
   let mid;
   if (done) mid = `<b>${hg}–${ag}</b>${st !== "FT" ? `<small>${st === "PEN" ? "Pens" : "AET"}</small>` : ""}`;
-  else if (live) mid = `<b class="lv">${hg ?? 0}–${ag ?? 0}</b><small class="lv">${st === "HT" ? "HT" : (min ? min + "'" : "Live")}</small>`;
+  else if (live) mid = `<b class="lv">${hg ?? 0}–${ag ?? 0}</b><small class="lv">${L ? esc(OPLIVE.label(L)) : st === "HT" ? "HT" : (min ? min + "'" : "Live")}</small>`;
   else if (off) mid = `<small>${st === "PST" ? "Postponed" : st === "CANC" ? "Cancelled" : "Off"}</small>`;
   else if (sl || ts * 1000 < Date.now()) mid = `<span class="k" style="color:var(--mute)">${hm(ts)}</span><small>Result due</small>`;
   else mid = `<span class="k">${hm(ts)}</span>`;
-  if (pg) mid = `<a class="ml" href="match.html?id=${Number(id)}" aria-label="${esc(TN(hid))} v ${esc(TN(aid))}">${mid}</a>`;
+  if (pg || L) mid = `<a class="ml" href="match.html?id=${Number(id)}" aria-label="${esc(TN(hid))} v ${esc(TN(aid))}">${mid}</a>`;
   const hw = done && hg > ag, aw = done && ag > hg;
-  return `<div class="mr"><div class="t h${done && !hw ? " lo" : ""}">${club(hid)}${CR(hid)}</div><div class="m">${mid}</div><div class="t${done && !aw ? " lo" : ""}">${CR(aid)}${club(aid)}</div></div>`;
+  const rd = L ? OPLIVE.reds(L) : [0, 0];
+  return `<div class="mr${live ? " on" : ""}" data-id="${Number(id)}"><div class="t h${done && !hw ? " lo" : ""}">${OPLIVE_R(rd[0])}${club(hid)}${CR(hid)}</div><div class="m">${mid}</div><div class="t${done && !aw ? " lo" : ""}">${CR(aid)}${club(aid)}${OPLIVE_R(rd[1])}</div></div>`;
 }
+const OPLIVE_R = n => n && window.OPLIVE ? OPLIVE.redIcons(n) : "";
 function byDay(ms) {
   let out = "", last = "";
   ms.forEach(m => { const k = dayKey(m[1]); if (k !== last) { out += `<div class="dh">${dayName(m[1])}</div>`; last = k; } out += mrow(m); });
@@ -234,7 +244,7 @@ function trow(r, view, i, rows) {
   const next = rows[i + 1], cut = view === "all" && next && next[11] !== r[11];
   const form = view === "form" ? (r[14] && r[14][7]) || "" : r[10] || "";
   const cells = { p, w, d: dd, l, gf, ga, gd: (gd > 0 ? "+" : "") + gd, pts, form: `<span class="fm">${[...form].map(f => `<i class="${esc(f)}">${esc(f)}</i>`).join("")}</span>` };
-  return `<tr${cut ? ' class="cut"' : ""}><td class="rk"${zone ? ` style="--z:${ZC(zone)}" title="${esc(ZL(zone))}"` : ""}>${rk}</td><td class="tm"><div>${CR(tid)}${club(tid)}</div></td>${COLS().map(c => `<td${c === "pts" ? ' class="pt"' : ""}>${cells[c]}</td>`).join("")}</tr>`;
+  return `<tr${cut ? ' class="cut"' : ""}><td class="rk"${zone ? ` style="--z:${ZC(zone)}" title="${esc(ZL(zone))}"` : ""}>${rk}</td><td class="tm"><div>${CR(tid)}${club(tid)}${window.OPFOLLOW ? OPFOLLOW.button(tid, TN(tid), "sm") : ""}</div></td>${COLS().map(c => `<td${c === "pts" ? ' class="pt"' : ""}>${cells[c]}</td>`).join("")}</tr>`;
 }
 const PHONE = matchMedia("(max-width:640px)");
 const COLS = () => PHONE.matches ? ["p", "gd", "pts", "w", "d", "l", "gf", "ga", "form"] : ["p", "w", "d", "l", "gf", "ga", "gd", "pts", "form"];
@@ -315,19 +325,20 @@ function teamCards() {
 
 // ---------- history
 function hseasonRows(limit) {
-  const L = H.seasons.slice(0, limit || 99), cup = CUP(code);
+  const L = limit ? H.seasons.slice(0, limit) : H.seasons.slice(0, open["hs"] ? H.seasons.length : 40), cup = CUP(code);
   const one = (L, sh) => L && L.length ? `${player(L[0][0], L[0][1], L[0][4])}<small>${L[0][3]}${L.length > 1 && !sh ? ` · shared with ${esc(L[1][1])}` : ""}</small>` : "–";
   const sc = r => one(r.ts), as = r => one(r.ta);
   const head = limit ? `<tr><th>Season</th><th>${cup ? "Winner" : "Champion"}</th><th class="hs">Top scorer</th></tr>`
     : `<tr><th>Season</th><th>${cup ? "Winner" : "Champion"}</th><th class="hs">${cup ? "Final" : "Pts"}</th><th class="hs">Runner-up</th><th>Top scorer</th><th class="hs">Top assists</th></tr>`;
   const body = L.map(r => {
-    const ch = r.ch ? `<div class="c">${CR(r.ch[0])}${club(r.ch[0], r.ch[1])}</div>` : "–";
+    const ch = r.ch ? `<div class="c">${CR(r.ch[0])}${club(r.ch[0], r.ch[1])}</div>` : (r.void ? `<small style="color:var(--mute)">${esc(r.void)}</small>` : "–");
+    const sn = `${SEASON(r.s)}${r.lg ? `<small style="display:block;font-weight:500;color:var(--mute);font-size:11px">${esc(r.lg)}</small>` : ""}`;
     if (limit) return `<tr><td class="s">${SEASON(r.s)}</td><td class="ch1">${ch}</td><td class="hs">${one(r.ts, 1)}</td></tr>`;
     const ru = r.ru ? `<div class="c">${CR(r.ru[0])}${club(r.ru[0], r.ru[1])}</div>` : "–";
     const x = cup ? (r.fs ? esc(r.fs) : "–") : (r.ch ? r.ch[2] : "–");
-    return `<tr><td class="s">${SEASON(r.s)}</td><td class="ch1">${ch}</td><td class="hs">${x}</td><td class="hs">${ru}</td><td>${sc(r)}</td><td class="hs">${as(r)}</td></tr>`;
+    return `<tr><td class="s">${sn}</td><td class="ch1">${ch}</td><td class="hs">${x}</td><td class="hs">${ru}</td><td>${sc(r)}</td><td class="hs">${as(r)}</td></tr>`;
   }).join("");
-  return `<div class="tw"><table class="ht"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="tw"><table class="ht"><thead>${head}</thead><tbody>${body}</tbody></table></div>${!limit && H.seasons.length > 40 ? `<div class="cf"><button type="button" data-more="hs">${open["hs"] ? "Show fewer" : `Show all ${H.seasons.length} seasons`}</button></div>` : ""}${!limit && H.credits ? `<p class="note">${esc(H.credits)}</p>` : ""}`;
 }
 function atList() {
   const L = (H.at[ATK] || []);
@@ -336,7 +347,7 @@ function atList() {
   const segs = [["g", "Goals"], ["a", "Assists"]].concat(H.at.apps && H.at.apps.length ? [["apps", "Appearances"]] : []);
   const seg = `<div class="seg" id="atseg">${segs.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${ATK === k}">${t}</button>`).join("")}</div>`;
   const li = L.slice(0, n).map((o, i) => `<li${i === 0 ? ' class="top"' : ""}><span class="n">${i + 1}</span>${CR(o[2])}<span class="w"><b>${player(o[0], o[1], o[5])}</b><small>${o[4]} season${o[4] === 1 ? "" : "s"}</small></span><span class="v">${o[3]}</span></li>`).join("");
-  return card(`All-time leaders`, `<ol class="ll">${li || '<li style="display:block;color:var(--mute)">No data</li>'}</ol>${L.length > 10 ? `<div class="cf"><button type="button" data-more="at">${open["at"] ? "Show fewer" : "Show more"}</button></div>` : ""}<p class="note">${esc(cname())} ${H.since ? `${SEASON(H.since)} to ${SEASON(H.seasons[0].s)}` : ""}${H.atNote === "every player" ? ", every player's totals added up." : ", from each season's top scorer and assist lists."}${ATK === "a" && H.aSince && H.aSince > H.since ? ` Assists are recorded from ${SEASON(H.aSince)}.` : ""}</p>`, seg);
+  return card(`All-time leaders`, `<ol class="ll">${li || '<li style="display:block;color:var(--mute)">No data</li>'}</ol>${L.length > 10 ? `<div class="cf"><button type="button" data-more="at">${open["at"] ? "Show fewer" : "Show more"}</button></div>` : ""}<p class="note">${esc(cname())} ${(H.atSince || H.since) ? `${SEASON(H.atSince || H.since)} to ${SEASON(H.seasons[0].s)}` : ""}${H.atNote === "every player" ? ", every player's totals added up." : ", from each season's top scorer and assist lists."}${ATK === "a" && H.aSince && H.aSince > (H.atSince || H.since) ? ` Assists are recorded from ${SEASON(H.aSince)}.` : ""}</p>`, seg);
 }
 function recList(title, L, unit) {
   if (!L || !L.length) return "";
@@ -448,7 +459,7 @@ function loadComp(c) {
   const my = ++busy;
   header();
   $("view").innerHTML = `<div class="sk"></div>`;
-  return get(`data/comp/${code}.json`).then(d => { if (my !== busy) return; C = d; if (C) (C.lc || []).forEach(i => LC.add(i)); header(); render(); });
+  return get(`data/comp/${code}.json`).then(d => { if (my !== busy) return; C = d; if (C) (C.lc || []).forEach(i => LC.add(i)); if (window.OPLIVE) { LV.clear(); OPLIVE.rows().forEach(r => { if (r.comp === code) LV.set(r.fixture_id, r); }); } header(); render(); });
 }
 function readUrl() {
   const q = new URLSearchParams(location.search), h = (location.hash || "").slice(1);
@@ -473,6 +484,26 @@ $("view").addEventListener("click", e => {
 $("view").addEventListener("change", e => { if (e.target.id === "rsel") { RI = +e.target.value; render(); } });
 PHONE.addEventListener ? PHONE.addEventListener("change", () => { if (tab === "table" && C) render(); }) : PHONE.addListener(() => { if (tab === "table" && C) render(); });
 addEventListener("popstate", () => { const [c, t] = readUrl(); tab = t; if (c !== code) loadComp(c); else render(); });
+// ---------- live scores (live.js): patch scores in place, re-render only when a shown match changes
+let liveFirst = true;
+function liveSync(rows, changed) {
+  const first = liveFirst; liveFirst = false;
+  LV.clear();
+  rows.forEach(r => { if (r.comp === code) LV.set(r.fixture_id, r); });
+  if (!C || !(tab === "overview" || tab === "matches")) return;
+  const shown = new Set([...document.querySelectorAll("#view .mr[data-id]")].map(e => Number(e.dataset.id)));
+  const hit = (changed || []).filter(id => shown.has(Number(id)));
+  if (!hit.length && !first) return;
+  const y = scrollY, sel = document.activeElement && document.activeElement.id === "rsel";
+  if (sel) return;  // don't close the round picker under the user's finger; next update catches up
+  render(); scrollTo(0, y);
+  hit.forEach(id => {
+    const r = LV.get(Number(id)), k = r ? `${r.home_goals}-${r.away_goals}-${OPLIVE.reds(r).join("")}` : "";
+    if (SEEN.has(id) && SEEN.get(id) !== k) document.querySelectorAll(`#view .mr[data-id="${Number(id)}"]`).forEach(e => e.classList.add("lv-flash"));
+    SEEN.set(id, k);
+  });
+}
+if (window.OPLIVE) { OPLIVE.realtime(); OPLIVE.on(liveSync); }
 Promise.all([get("data/clubs.json"), get("data/comp/index.json")]).then(([l, ix]) => {
   CLUBS = new Set((l || []).map(x => x[0]));
   COMPS = ix && ix.comps && ix.comps.length ? ix.comps.map(c => [c.code, c.short || c.name, c.lid, c.country || "", c.name, c.type || "league", c.hist ? 1 : 0]) : FALLBACK;

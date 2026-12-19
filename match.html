@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797707253">
-<link rel="stylesheet" href="games.css?v=1797707253">
+<link rel="stylesheet" href="site.css?v=1797711087">
+<link rel="stylesheet" href="games.css?v=1797711087">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.mp{padding:0 max(4vw,16px) 64px}
@@ -37,7 +37,10 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
 .sb .tm{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;min-width:0}
 .sb .tm img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:14px;padding:6px}
 .sb .tm b{font:800 clamp(15px,2.2vw,22px)/1.2 Inter,sans-serif;overflow-wrap:anywhere}
-a.tm{color:#fff;text-decoration:none}a.tm:hover b{text-decoration:underline;text-underline-offset:3px}
+a.tm{color:#fff;text-decoration:none}
+.sb .tmc{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.mh .fstar{color:#cfc4ec;margin:0}.mh .fstar:hover{color:#fff;background:#ffffff1a}.mh .fstar[aria-pressed=true]{color:#c3b2ff}
+.lvdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5293a;margin-right:7px;vertical-align:1px;animation:lvp 1.6s ease-in-out infinite}a.tm:hover b{text-decoration:underline;text-underline-offset:3px}
 .sb .mid{text-align:center;padding-top:6px}
 .sb .sc{font-family:Anton,Impact,sans-serif;font-size:clamp(48px,8vw,84px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .sb .ko{font-family:Anton,Impact,sans-serif;font-size:clamp(34px,6vw,56px);line-height:1}
@@ -266,9 +269,11 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797707253"></script>
-<script src="acct.js?v=1797707253"></script>
-<script src="pro.js?v=1797707253"></script>
+<script src="games.js?v=1797711087"></script>
+<script src="acct.js?v=1797711087"></script>
+<script src="pro.js?v=1797711087"></script>
+<script src="live.js?v=1797711087"></script>
+<script src="follow.js?v=1797711087"></script>
 <script>
 
 const { esc } = OP;
@@ -313,9 +318,11 @@ else get("data/mxi.json").then(ids => {
 
 // a match without a page file (live, just finished, or outside our window): show what matches.json has
 function basic() {
-  return get("data/matches.json").then(M => {
+  return Promise.all([get("data/matches.json"), window.OPLIVE ? OPLIVE.ready : null]).then(([M]) => {
     let m = null, c = null;
     ((M && M.comps) || []).forEach(cc => cc.matches.forEach(x => { if (x.id === ID) { m = x; c = cc; } }));
+    const L = window.OPLIVE && OPLIVE.get(ID);
+    if (!m && L) { m = { id: ID, ts: Date.parse(L.kickoff) / 1000, status: L.status, min: L.elapsed, round: L.round, venue: L.venue, h: L.home_name, hid: L.home_id, a: L.away_name, aid: L.away_id, hg: L.home_goals, ag: L.away_goals }; c = { code: L.comp, name: CSH[L.comp] || "" }; }
     if (!m) return notFound("We have no details for this match.");
     D = { id: m.id, c: c.code, cn: c.name, r: m.round, ts: m.ts, st: m.status, v: m.venue, h: { id: m.hid, n: m.h, cr: 1 }, a: { id: m.aid, n: m.a, cr: 1 }, hg: m.hg, ag: m.ag, min: m.min };
     header();
@@ -326,23 +333,37 @@ function basic() {
       : m.ts * 1000 < Date.now() ? "The result is not in yet. The full report appears here after our next update."
       : "The Overplay estimate for this match appears here closer to kick-off.";
     $("body").innerHTML = `<div class="empty2">${msg} <a href="competition.html?c=${c.code}#matches">All ${esc(c.name)} matches</a></div>`;
+    if (L) applyLive(L);
   });
 }
 
 function header() {
-  const d = D, done = DONE.indexOf(d.st) >= 0, stale = LIVE.indexOf(d.st) >= 0 && Date.now() - d.ts * 1000 > 3 * 3600 * 1000, live = !stale && LIVE.indexOf(d.st) >= 0;
+  const d = D, done = DONE.indexOf(d.st) >= 0, stale = d.lv ? !OPLIVE.isLive(d.lv) && LIVE.indexOf(d.st) >= 0 : LIVE.indexOf(d.st) >= 0 && ((window.OPLIVE && OPLIVE.ok()) || Date.now() - d.ts * 1000 > 3 * 3600 * 1000), live = !stale && LIVE.indexOf(d.st) >= 0;
   const off = OFF.indexOf(d.st) >= 0, started = d.ts * 1000 < Date.now();
   document.title = (done || live ? `${d.h.n} ${d.hg}–${d.ag} ${d.a.n}` : `${d.h.n} v ${d.a.n}`) + " · Overplay";
   $("meta").innerHTML = `<b>${esc(d.cn)}</b> · ${esc(roundName(d.r))}<br>${when(d.ts, true)}${d.v ? " · " + esc(d.v) : ""}`;
   $("back").href = "competition.html?c=" + d.c + "#matches";
   let mid;
   if (done || live) {
-    const lab = live ? (d.st === "HT" ? "Half time" : (d.min ? d.min + "'" : "Live")) : d.st === "AET" ? "After extra time" : d.st === "PEN" ? "Penalties" : "Full time";
+    const lab = live ? (d.st === "HT" ? "Half time" : d.lv ? OPLIVE.label(d.lv) : (d.min ? d.min + "'" : "Live")) : d.st === "AET" ? "After extra time" : d.st === "PEN" ? "Penalties" : "Full time";
     const sub = [d.ht && done ? `Half time ${d.ht[0]}–${d.ht[1]}` : "", d.pen ? `Penalties ${d.pen[0]}–${d.pen[1]}` : ""].filter(Boolean).join(" · ");
     mid = `<div class="sc">${d.hg}–${d.ag}</div><span class="st${live ? " live" : ""}">${lab}</span>${sub ? `<span class="sub">${sub}</span>` : ""}`;
   } else if (off) mid = `<div class="ko">–</div><span class="st">${d.st === "PST" ? "Postponed" : d.st === "CANC" ? "Cancelled" : "Not played"}</span>`;
   else mid = `<div class="ko">${new Date(d.ts * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</div><span class="st">${stale || started ? "Result pending" : "Kick-off"}</span><span class="sub">${new Date(d.ts * 1000).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}</span>`;
   let scr = "";
+  if (d.lv && !d.ev) {  // live: scorers and red cards straight from the live feed
+    const g = [[], []], red = [[], []];
+    (d.lv.events || []).slice().sort((a, b) => (a.m || 0) + (a.x || 0) / 100 - (b.m || 0) - (b.x || 0) / 100).forEach(e => {
+      if (e.t === "goal" && !/missed/i.test(e.d)) {
+        const og = /own/i.test(e.d), m = OPLIVE.minute(e) + (/penalty/i.test(e.d) ? " pen" : og ? " og" : "");
+        const k = g[e.s].find(x => x.p === e.p && x.og === og);
+        if (k) k.m.push(m); else g[e.s].push({ p: e.p, nm: short(e.p || "Goal"), og, m: [m] });
+      }
+      if (e.t === "card" && /red|second yellow/i.test(e.d)) red[e.s].push(`${esc(short(e.p || "Red card"))} ${OPLIVE.minute(e)}`);
+    });
+    const col = s => g[s].map(x => `<span>${esc(x.nm)} <em>${x.m.join(", ")}</em></span>`).join("") + red[s].map(x => `<span><i class="ic rd" style="display:inline-block;vertical-align:-3px;margin-right:6px"></i>${x}</span>`).join("");
+    if (g[0].length || g[1].length || red[0].length || red[1].length) scr = `<div class="scr"><div>${col(0)}</div><div class="gap"></div><div>${col(1)}</div></div>`;
+  }
   if (d.ev) {
     const g = [[], []], red = [[], []];
     d.ev.forEach(e => {
@@ -357,13 +378,14 @@ function header() {
     const col = s => g[s].map(x => `<span>${esc(x.nm)} <em>${x.m.join(", ")}</em></span>`).join("") + red[s].map(x => `<span><i class="ic rd" style="display:inline-block;vertical-align:-3px;margin-right:6px"></i>${x}</span>`).join("");
     if (g[0].length || g[1].length || red[0].length || red[1].length) scr = `<div class="scr"><div>${col(0)}</div><div class="gap"></div><div>${col(1)}</div></div>`;
   }
-  $("sb").innerHTML = `<h1 class="sr">${esc(d.h.n)} v ${esc(d.a.n)}</h1><div class="sb"><a class="tm" href="club.html?id=${Number(d.h.id)}" title="${esc(d.h.n)} club page">${CR(d.h)}<b>${esc(d.h.n)}</b></a><div class="mid">${mid}</div><a class="tm" href="club.html?id=${Number(d.a.id)}" title="${esc(d.a.n)} club page">${CR(d.a)}<b>${esc(d.a.n)}</b></a></div>${scr}`;
+  const fs = t => window.OPFOLLOW ? OPFOLLOW.button(t.id, t.n, "sm") : "";
+  $("sb").innerHTML = `<h1 class="sr">${esc(d.h.n)} v ${esc(d.a.n)}</h1><div class="sb"><div class="tmc"><a class="tm" href="club.html?id=${Number(d.h.id)}" title="${esc(d.h.n)} club page">${CR(d.h)}<b>${esc(d.h.n)}</b></a>${fs(d.h)}</div><div class="mid">${mid}</div><div class="tmc"><a class="tm" href="club.html?id=${Number(d.a.id)}" title="${esc(d.a.n)} club page">${CR(d.a)}<b>${esc(d.a.n)}</b></a>${fs(d.a)}</div></div>${scr}`;
 }
 
 function show(d) {
   D = d; pp = d.pp || {};
   header();
-  if (d.pred) { upcomingPage(); return; }
+  if (d.pred) { upcomingPage(); if (window.OPLIVE && OPLIVE.get(ID)) applyLive(OPLIVE.get(ID)); return; }
   const tabs = [["sum", "Summary"], ["stats", "Stats"], ["lu", "Lineups"], ["rat", "Ratings"]];
   if (!(d.lu && (d.lu[0] || d.lu[1]))) tabs.splice(2, 1);
   if (!(d.pl && d.pl.length)) tabs.splice(tabs.findIndex(t => t[0] === "rat"), 1);
@@ -557,6 +579,28 @@ function upcomingPage() {
   <details class="how"><summary>How the estimate works</summary><p>Our own model, built only from match data: each team's attack and defence this season (a blend of goals and expected goals, compared with the league average), last season's level as a starting point, and home advantage. It is an estimate, not a certainty: football is low scoring and one moment can change a match.</p><p id="trk">${track()}</p></details></section><div id="pro"></div>`;
   loadPro();
 }
+
+/* ---------- live (live.js / Supabase): header + timeline card until the full report is published ---------- */
+function applyLive(L) {
+  if (!D || !L) return;
+  if (D.ev && D.pl && DONE.indexOf(D.st) >= 0) return;  // the full report is here: it is the better source
+  D.lv = L; D.st = L.status; D.hg = L.home_goals; D.ag = L.away_goals; D.min = L.elapsed;
+  if (L.score && L.score.ht) D.ht = L.score.ht;
+  if (L.score && L.score.pen) D.pen = L.score.pen;
+  header(); liveCard();
+}
+function liveCard() {
+  const L = D.lv; if (!L) return;
+  const on = OPLIVE.isLive(L), fin = OPLIVE.isDone(L);
+  if (!on && !fin) { const old = $("livecard"); if (old) old.remove(); return; }
+  const tl = OPLIVE.timeline(L, { newestFirst: on });
+  const html = `<h2>${on ? '<span class="lvdot" aria-hidden="true"></span>Live' : "Full time"} · ${esc(OPLIVE.label(L))}</h2>${tl || `<p class="note" style="margin-top:0">No goals or cards yet.</p>`}<p class="note">${on ? "Updates by itself, no need to reload. " : ""}The full report, with lineups, statistics and Overplay ratings, follows after our next update.</p>`;
+  let el = $("livecard");
+  if (!el) { el = document.createElement("section"); el.className = "card"; el.id = "livecard"; el.setAttribute("aria-live", "polite"); $("body").prepend(el); }
+  el.innerHTML = html;
+  const msg = document.querySelector("#body > .empty2"); if (msg) msg.style.display = "none";  // the live card says it all (and stays right after the final whistle)
+}
+if (window.OPLIVE) { OPLIVE.realtime(); let first = true; OPLIVE.on((rows, ch) => { const L = rows.get(ID); if (L && D && (!ch || ch.indexOf(ID) >= 0 || !D.lv)) applyLive(L); else if (first && D && !L) header(); first = false; }); }
 
 /* ---------- creator renderers ---------- */
 const TN = s => s ? D.a.n : D.h.n;
