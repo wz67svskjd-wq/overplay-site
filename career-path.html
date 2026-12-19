@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797640499">
-<link rel="stylesheet" href="games.css?v=1797640499">
+<link rel="stylesheet" href="site.css?v=1797657359">
+<link rel="stylesheet" href="games.css?v=1797657359">
 <style>
 .cp{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
 .path{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:0;padding:clamp(18px,4vh,40px) 14px;align-items:start}
@@ -106,13 +106,13 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797640499"></script>
-<script src="acct.js?v=1797640499"></script>
+<script src="games.js?v=1797657359"></script>
+<script src="acct.js?v=1797657359"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;
 const MAX = 5;
-let all = [], byId = {}, cands = [], lv = OP.level("careerpath"), mode = "daily", ans, path, tries, over;
+let histTried = false, all = [], byId = {}, cands = [], lv = OP.level("careerpath"), mode = "daily", ans, path, tries, over;
 const $ = id => document.getElementById(id);
 Promise.all([load(), fetch("data/transfers.json").then(r => r.json())]).then(([ps, tr]) => {
   all = ps; ps.forEach(p => byId[p.id] = p);
@@ -133,7 +133,7 @@ Promise.all([load(), fetch("data/transfers.json").then(r => r.json())]).then(([p
     p.path = st; cands.push(p);
   });
   cands.sort((a, b) => a.id - b.id);
-  OP.search($("in"), () => all, guess);
+  OP.search($("in"), () => all, guess, { history: true });  // former players and full current squads too
   start();
 });
 const dkey = () => "cpath.daily." + lv;
@@ -141,7 +141,7 @@ function start() {
   const pl = OP.pool(cands, lv);
   ans = mode === "daily" ? pl[Math.floor(seeded(OP.daySeed("careerpath", lv))() * pl.length)] : pl[Math.floor(Math.random() * pl.length)];
   path = ans.path; tries = []; over = false; $("end").innerHTML = ""; $("in").disabled = false; $("in").value = ""; document.querySelector(".ask").hidden = false;
-  if (mode === "daily") { const s = store.get(dkey(), null); if (s && s.day === today() && s.a === ans.id) tries = s.t.map(id => byId[id]).filter(Boolean); }
+  if (mode === "daily") { const s = store.get(dkey(), null); if (s && s.day === today() && s.a === ans.id) { tries = s.t.map(id => byId[id] || OP.histInfo(id)).filter(Boolean); if (tries.length < s.t.length && !histTried) { histTried = true; OP.history().then(() => { if (mode === "daily" && !over) start(); }); } } }
   render();
   if (tries.some(p => p.id === ans.id) || tries.length >= MAX) finish(true);
 }
@@ -176,9 +176,10 @@ function finish(restored) {
   if (!restored) OP.record("careerpath", { best: won ? MAX + 1 - tries.length : 0 });
   const txt = `Overplay Career Path${mode === "daily" ? " " + OP.dayLabel() : ""} (${OP.LEVELS[lv][0]}) ${won ? tries.length : "X"}/${MAX}\n${tries.map(p => p.id === ans.id ? "■" : "□").join("")}\noverplay.info/career-path.html`;
   $("end").innerHTML = `<div class="gend pop"><span class="k">${won ? `Got him in ${tries.length}` : "Out of guesses"} · ${OP.LEVELS[lv][0]}</span><h2>${esc(ans.full)}</h2>
-    <div class="m"><span>${crest(ans.teamId)}${esc(ans.team)}</span>·<span>${flag(ans.flag)}${esc(ans.nat)}</span>·<span>${OP.SHORT[ans.pos]}</span>·<span>Age ${ans.age}</span></div>
+    <div class="m"><span>${crest(ans.teamId)}${esc(ans.team)}</span><span>${flag(ans.flag)}${esc(ans.nat)}</span><span>${OP.SHORT[ans.pos]}</span><span>Age ${ans.age}</span></div>
     <div class="row">${mode === "daily" ? `<button class="gbtn" id="cp">Copy result</button><button class="gbtn ghost" id="fr">Play unlimited</button>` : `<button class="gbtn" id="nx">Next player</button><button class="gbtn ghost" id="cp">Copy result</button>`}</div></div>`;
   $("cp").onclick = () => OP.share(txt);
+  if (!restored) OP.reveal($("end"));
   if ($("nx")) $("nx").onclick = start;
   if ($("fr")) $("fr").onclick = () => setMode("free");
 }

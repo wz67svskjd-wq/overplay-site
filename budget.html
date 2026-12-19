@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797640499">
-<link rel="stylesheet" href="games.css?v=1797640499">
+<link rel="stylesheet" href="site.css?v=1797657359">
+<link rel="stylesheet" href="games.css?v=1797657359">
 <style>
 .bx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;margin-top:8px;align-items:start}
 @media(max-width:900px){.bx{grid-template-columns:1fr}}
@@ -173,9 +173,8 @@
 </nav>
 <main>
   <div class="wrap">
-    <div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Budget <em>XI</em></h1><p class="gsub">An auction. Players appear one at a time and you bid against your opponent: €1, €2, €3… whoever stops loses him. €20 for five players or €100 for an XI. Then your teams play.</p>
-      <div class="modes2" id="opp"><button data-o="bot" aria-pressed="true">vs Bot</button><button data-o="friend" aria-pressed="false">Play a friend</button><button data-o="quick" aria-pressed="false">Quick match</button></div></div>
-      <div class="stat" id="wstat"><div><b id="wins">0</b><span>Wins vs bot</span></div></div></div>
+    <div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Budget <em>XI</em></h1><p class="gsub">An auction. Players appear one at a time and you bid against your opponent: €1, €2, €3… whoever stops loses him. €20 for five players or €100 for an XI. Then your teams play.</p></div></div>
+    <div class="gbar"><div class="gmodes" id="opp" role="group" aria-label="Opponent"><button data-o="bot" aria-pressed="true">vs Bot</button><button data-o="friend" aria-pressed="false">Friend</button><button data-o="quick" aria-pressed="false">Quick match</button></div><div class="gpill" id="wstat"><div><b id="wins">0</b><span>Wins vs bot</span></div></div></div>
     <div id="app"></div>
   </div>
 </main>
@@ -187,8 +186,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797640499"></script>
-<script src="acct.js?v=1797640499"></script>
+<script src="games.js?v=1797657359"></script>
+<script src="acct.js?v=1797657359"></script>
 <script>
 
 const { esc, crest, flag, store, load, toast, shuffle } = OP;
@@ -269,7 +268,7 @@ function friendRoom(modeKey) {
   const code = Math.random().toString(36).slice(2, 6).toUpperCase();
   const link = `${location.origin}${location.pathname}#room=${code}`;
   waitScreen("Room " + code, `Send this to your friend. ${OP.LEVELS[LV][0]} difficulty. The auction starts as soon as they join.`, `<div class="code">${code}</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="gbtn" id="cpl">Copy invite link</button></div><p style="color:#9d90c6;margin:8px 0 0">Got a code from a friend?</p><div style="display:flex;gap:8px"><input id="jc" maxlength="4" placeholder="CODE"><button class="gbtn ghost" id="jb">Join</button></div>`);
-  $("cpl").onclick = () => navigator.clipboard?.writeText(link).then(() => toast("Invite link copied"));
+  $("cpl").onclick = () => OP.share(link, "Invite link copied");
   $("jb").onclick = () => { const c = $("jc").value.trim().toUpperCase(); if (c.length !== 4) return toast("Codes have 4 characters"); leaveMP(); waitScreen("Joining " + c, "Connecting to your friend's room…"); joinRoom(c, false, modeKey); };
   joinRoom(code, true, modeKey);
 }
@@ -457,10 +456,10 @@ function end(a, b) {
   if (a > b && !window.MP) { wins++; store.set("bxi.wins", wins); $("wins").textContent = wins; }
   window.ACCT && ACCT.report("budget", { winBot: a > b && !window.MP, winPlayer: a > b && !!window.MP });
   const txt = `Overplay · Budget XI (${MODE.name}, €${MODE.budget}, ${OP.LEVELS[LV][0]})\nMy team ${a}–${b} the bot (${res.toLowerCase()})\n${team.map(s => surname(s.p)).join(", ")}\noverplay.info/budget.html`;
-  setTimeout(() => $("end").scrollIntoView({ block: "nearest", behavior: "smooth" }), 50);
+  OP.reveal($("end"));
   $("end").innerHTML = `<div class="verdict pop"><h3>${res}</h3><p style="color:#b9aed6">${a > b ? "Smart spending." : a < b ? (window.MP ? OPP() : "The bot") + " spent better this time." : "Honours even."}</p><button class="gbtn" id="again">New draft</button> <button class="gbtn ghost" id="cp">Copy result</button></div>`;
   $("again").onclick = () => { menu(); window.scrollTo({ top: 0 }); };
-  $("cp").onclick = () => navigator.clipboard?.writeText(txt).then(() => toast("Copied"), () => toast("Couldn't copy"));
+  $("cp").onclick = () => OP.share(txt);
 }
 
 </script>

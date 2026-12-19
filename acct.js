@@ -26,16 +26,28 @@
     } catch (e) { console.warn("accounts unavailable", e.message); }
     nav(); resolveReady(state);
   }
-  function nav() {
+  // The menu shows your name straight away from a small local copy (no "Sign in" flash on every page),
+  // then confirms with the server and corrects it if needed.
+  const ME = "op.me";
+  function paint(u, pic) {
     const a = document.getElementById("acctlink"); if (!a) return;
+    const okPic = typeof pic === "string" && /^https:\/\/zhmbfmjtagdrknilepqm\.supabase\.co\/storage\/v1\/object\/public\/avatars\//.test(pic);
+    a.textContent = "";
+    const av = document.createElement("span"); av.className = "acct-av";
+    if (okPic) { const im = document.createElement("img"); im.src = pic; im.alt = ""; av.append(im); } else av.textContent = (u || "?").slice(0, 1).toUpperCase();
+    const nm = document.createElement("span"); nm.className = "acct-nm"; nm.textContent = u;
+    a.append(av, nm); a.href = "account.html"; a.classList.add("on"); a.setAttribute("aria-label", "Your account, @" + u);
+  }
+  function unpaint() { const a = document.getElementById("acctlink"); if (!a || !a.classList.contains("on")) return; a.textContent = "Sign in"; a.classList.remove("on"); a.removeAttribute("aria-label"); }
+  try { const c = JSON.parse(localStorage.getItem(ME) || "null"); if (c && c.u) paint(c.u, c.pic); } catch (e) {}
+  function nav() {
     if (state.user) {
-      const u = state.profile?.username || "me", pic = state.profile?.avatar_url;
-      const okPic = typeof pic === "string" && /^https:\/\/zhmbfmjtagdrknilepqm\.supabase\.co\/storage\/v1\/object\/public\/avatars\//.test(pic);
-      a.textContent = "";
-      const av = document.createElement("span"); av.className = "acct-av";
-      if (okPic) { const im = document.createElement("img"); im.src = pic; im.alt = ""; av.append(im); } else av.textContent = u.slice(0, 1).toUpperCase();
-      const nm = document.createElement("span"); nm.className = "acct-nm"; nm.textContent = u;
-      a.append(av, nm); a.href = "account.html"; a.classList.add("on"); a.setAttribute("aria-label", "Your account, @" + u);
+      const u = state.profile?.username || "me", pic = state.profile?.avatar_url || null;
+      paint(u, pic);
+      try { localStorage.setItem(ME, JSON.stringify({ u, pic })); } catch (e) {}
+    } else if (state.sb) {  // only when the server really says "not signed in" (not when offline)
+      try { localStorage.removeItem(ME); } catch (e) {}
+      unpaint();
     }
   }
   // records: always kept on this device; synced to the account when signed in

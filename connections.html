@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797640499">
-<link rel="stylesheet" href="games.css?v=1797640499">
+<link rel="stylesheet" href="site.css?v=1797657359">
+<link rel="stylesheet" href="games.css?v=1797657359">
 <style>
 .cx{display:grid;grid-template-columns:minmax(0,760px) 230px;gap:18px;align-items:start}
 .cg{display:grid;gap:8px;--h:clamp(52px,calc((var(--fit,600px) - 80px) / 4 - 8px),96px)}
@@ -29,7 +29,7 @@
 .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tiles button{height:var(--h);border-radius:12px;border:0;background:#1c1240;color:var(--w);font:800 clamp(12px,1.5vw,16px)/1.15 Inter,sans-serif;padding:6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;overflow-wrap:anywhere;touch-action:manipulation;transition:background .12s,transform .08s}
 .tiles button small{font-weight:600;font-size:.78em;color:#9d90c6}
-.tiles button:hover{background:#2a1a5a}
+@media(hover:hover){.tiles button:hover:not([aria-pressed=true]){background:#2a1a5a}}
 .tiles button[aria-pressed=true]{background:var(--w);color:var(--pd)}
 .tiles button[aria-pressed=true] small{color:#5b3fa0}
 .tiles button:active{transform:scale(.97)}
@@ -102,8 +102,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797640499"></script>
-<script src="acct.js?v=1797640499"></script>
+<script src="games.js?v=1797657359"></script>
+<script src="acct.js?v=1797657359"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;
@@ -121,7 +121,7 @@ const STATS = [
 load().then(ps => { all = ps.filter(p => p.min >= 450); start(); });
 // categories of four kinds; a puzzle uses one of each, and every shown player fits exactly one of the four
 function cats(pl) {
-  const by = (f) => { const m = {}; pl.forEach(p => (m[f(p)] ||= []).push(p)); return m; };
+  const by = (f) => { const m = {}; pl.forEach(p => (m[f(p)] = m[f(p)] || []).push(p)); return m; };
   const clubs = Object.entries(by(p => p.teamId)).filter(([, v]) => v.length >= 5).map(([id, v]) => ({ kind: 0, k: "c" + id, html: `${crest(+id)}${esc(v[0].team)}`, text: v[0].team, t: p => p.teamId === +id }));
   const nats = Object.entries(by(p => p.nat)).filter(([, v]) => v.length >= 5).map(([n, v]) => ({ kind: 1, k: "n" + n, html: `${flag(v[0].flag)}${esc(n)}`, text: n, t: p => p.nat === n }));
   const pls = Object.entries(by(p => p.lg + "|" + p.pos)).filter(([, v]) => v.length >= 5).map(([k, v]) => ({ kind: 2, k: "p" + k, html: `${esc(v[0].league)} ${PL[v[0].pos]}`, text: `${v[0].league} ${PL[v[0].pos]}`, t: p => p.lg === v[0].lg && p.pos === v[0].pos }));

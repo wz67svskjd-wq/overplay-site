@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797640499">
-<link rel="stylesheet" href="games.css?v=1797640499">
+<link rel="stylesheet" href="site.css?v=1797657359">
+<link rel="stylesheet" href="games.css?v=1797657359">
 <style>
 .modes{display:flex;gap:8px}
 .modes button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #3a2766;background:transparent;color:#b9aed6;font:700 13px Inter,sans-serif;cursor:pointer}
@@ -48,6 +48,11 @@
 .done h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,6vw,72px);line-height:.9;margin:6px 0}
 .done .who{display:inline-flex;align-items:center;gap:10px;font-weight:800;margin:6px 0 14px}
 .key{display:flex;gap:16px;flex-wrap:wrap;color:#9d90c6;font-size:13px;margin-top:12px}
+.key .kx{flex-basis:100%;font-size:12px}
+#end .gend{margin-top:12px}
+.row.ph>div{background:transparent;border:1.5px dashed #2c1d57;animation:none}
+.row.ph>div:first-child{background:transparent;border:1.5px dashed #2c1d57}
+@media(max-width:760px){.row.ph>div:first-child{display:none}}
 .key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
 /* fit one screen: search sits inside the mystery bar, the six rows share the height left */
 .hright{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;justify-content:flex-end}
@@ -65,7 +70,7 @@
   .mystery{padding:8px 10px;gap:10px}.mystery .q,.mystery .mt{display:none}.mystery .left span{font-size:11px}.mystery .left b{font-size:26px}
   .mystery .find input{padding:11px 12px;font-size:16px}
   .row>div{min-height:40px;font-size:12px;padding:3px;border-radius:9px}.row{gap:4px}.board{gap:5px}.row>div:first-child{padding:1px 8px;flex-direction:row;gap:8px;align-items:center;background:none;border:0}.row>div:first-child b{font-size:12px}
-  .row>div:first-child small{font-size:11px}.row>div small{font-size:9px}
+  .row>div:first-child small{font-size:11px}.row>div small{font-size:9px}.row>div small[style]{font-size:10px!important;letter-spacing:-.01em;line-height:1.1}.row>div{overflow:hidden;overflow-wrap:anywhere}
 }
 </style>
 </head>
@@ -90,13 +95,13 @@
 <main>
   <div class="wrap">
     <div class="ghead">
-      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Who Am <em>I?</em></h1><p class="gsub">A mystery player from the top five leagues. Six guesses. Green is a match, yellow is close, red is wrong, arrows point to the answer.</p></div>
-      <div class="hright"><div id="diff"></div><div class="modes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button></div></div>
+      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Who Am <em>I?</em></h1><p class="gsub">A mystery player from the top five leagues. Six guesses. Green is a match. Yellow is close: same continent, the next position, age or shirt number within 2, rating within 0.3. Red is wrong. Arrows point towards the answer. Rating is the Overplay Rating this season. Daily is the same player for everyone today; Unlimited deals a new one each time.</p></div>
+      <div class="hright"><div id="diff"></div><div class="gmodes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button></div></div>
     </div>
     <div class="panel mystery"><div class="q">?</div><div class="mt"><b>Who is it?</b><br><span id="hint">Type any player to start</span></div><div class="find"><input id="in" placeholder="Search a player" aria-label="Search a player"></div><div class="left"><b class="stat" id="lft" style="display:block;font-family:Anton,Impact,sans-serif">6</b><span>guesses left</span></div></div>
     <div class="board" id="board" data-fit><div class="hdr"><span>Player</span><span>Nation</span><span>League</span><span>Club</span><span>Pos</span><span>Age</span><span>Shirt</span><span>Rating</span></div></div>
     <div id="end"></div>
-    <div class="key"><span><i style="background:#2fbf71"></i>Match</span><span><i style="background:#e8b931"></i>Close: same continent, next position, age or shirt ±2, rating ±0.3</span><span><i style="background:#c2414f"></i>Wrong</span><span>Rating is the Overplay Rating this season</span></div>
+    <div class="key"><span><i style="background:#2fbf71"></i>Match</span><span><i style="background:#e8b931"></i>Close</span><span><i style="background:#c2414f"></i>Wrong</span><span class="kx">Close: same continent, next position, age or shirt ±2, rating ±0.3</span></div>
   </div>
 </main>
 <footer class="band">
@@ -107,21 +112,21 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797640499"></script>
-<script src="acct.js?v=1797640499"></script>
+<script src="games.js?v=1797657359"></script>
+<script src="acct.js?v=1797657359"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;
 const MAX = 6, TOP = ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1"];
 const CONT = {}; [["es fr gb-eng de pt nl it be hr dk ch no se at rs pl tr gb-sct gb-wls gb-nir ie gr ua cz sk si hu ro bg al xk ba mk me is fi ge am lu ee lv lt by md cy mt ad", "EU"], ["br ar uy co cl py ec pe ve bo", "SA"], ["ma sn ng ci gh dz cm eg tn ml gn bf cd cg ga zm za ao mz gw cv gq cf sl gm tg bj ke tz ug zw mg km mr ly sd et", "AF"], ["jp kr au ir sa qa ae iq uz cn", "AS"], ["us mx ca cr jm pa hn sv gt ht cw sr tt pr mq gp", "NA"]].forEach(([l, c]) => l.split(" ").forEach(f => CONT[f] = c));
 const ADJ = { G: [], D: ["M"], M: ["D", "F"], F: ["M"] };
-let all = [], pool = [], lv = OP.level("whoami"), answer, guesses = [], mode = "daily", over = false;
+let histTried = false, all = [], pool = [], lv = OP.level("whoami"), answer, guesses = [], mode = "daily", over = false;
 const $ = id => document.getElementById(id);
 const HDR = `<div class="hdr"><span>Player</span><span>Nation</span><span>League</span><span>Club</span><span>Pos</span><span>Age</span><span>Shirt</span><span>Rating</span></div>`;
 load().then(ps => {
   all = ps.filter(p => TOP.includes(p.lg));
   makePool();
-  OP.search($("in"), () => all, guess);
+  OP.search($("in"), () => all, guess, { history: "current" });  // every current squad player can be guessed
   start();
 });
 // answer pool by difficulty (the search list stays all players)
@@ -130,10 +135,10 @@ function makePool() {
   pool = (lv === "easy" ? OP.pool(ok, "easy") : OP.pool(ok.filter(p => p.g + p.a >= 4 || p.r >= 7.2), lv)).sort((a, b) => a.id - b.id);
 }
 OP.diff("diff", "whoami", l => { lv = l; if (all.length) { makePool(); start(); } });
-$("modes").onclick = e => { const b = e.target.closest("button"); if (!b) return; mode = b.dataset.m; $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); start(); };
+$("modes").onclick = e => { const b = e.target.closest("button"); if (!b || b.dataset.m === mode) return; mode = b.dataset.m; scrollTo({ top: 0, behavior: "smooth" }); $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); start(); };
 function start() {
   guesses = []; over = false; $("end").innerHTML = ""; $("in").disabled = false;
-  if (mode === "daily") { const r = seeded(today() * 7 + 3 + ["hard", "easy", "medium"].indexOf(lv) * 1000003); answer = pool[Math.floor(r() * pool.length)]; const s = store.get(dkey(), null); if (s && s.day === today()) guesses = s.ids.map(id => all.find(p => p.id === id)).filter(Boolean); }
+  if (mode === "daily") { const r = seeded(today() * 7 + 3 + ["hard", "easy", "medium"].indexOf(lv) * 1000003); answer = pool[Math.floor(r() * pool.length)]; const s = store.get(dkey(), null); if (s && s.day === today()) { guesses = s.ids.map(id => all.find(p => p.id === id) || OP.histInfo(id)).filter(Boolean); if (guesses.length < s.ids.length && !histTried) { histTried = true; OP.history().then(() => { if (mode === "daily" && !over) start(); }); } } }
   else answer = pool[Math.floor(Math.random() * pool.length)];
   render();
   if (guesses.some(g => g.id === answer.id) || guesses.length >= MAX) finish();
@@ -158,12 +163,13 @@ function row(p) {
     <div class="${m.lg}"><small style="font-size:12px;font-weight:800">${esc(p.league)}</small></div>
     <div class="${m.club}">${crest(p.teamId)}</div>
     <div class="${m.pos}">${OP.SHORT[p.pos]}</div>
-    <div class="${m.age}">${p.age}${arrow(p.age, A.age)}</div>
+    <div class="${m.age}">${p.age ?? "–"}${arrow(p.age, A.age)}</div>
     <div class="${m.no}">${p.no ?? "–"}${arrow(p.no, A.no)}</div>
     <div class="${m.r}">${p.r != null ? p.r.toFixed(1) : "–"}${p.r != null ? arrow(+p.r.toFixed(1), +A.r.toFixed(1)) : ""}</div></div>`;
 }
 function render() {
-  $("board").innerHTML = HDR + guesses.map(row).join("");
+  const ph = `<div class="row ph" aria-hidden="true">${"<div></div>".repeat(8)}</div>`;
+  $("board").innerHTML = HDR + guesses.map(row).join("") + (over ? "" : ph.repeat(MAX - guesses.length));
   $("lft").textContent = MAX - guesses.length;
   $("hint").textContent = guesses.length ? `${guesses.length} guess${guesses.length > 1 ? "es" : ""} so far` : "Type any player to start";
 }
@@ -177,18 +183,18 @@ function guess(p) {
   else $("board").lastElementChild.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 function finish() {
-  over = true; $("in").disabled = true;
+  over = true; $("in").disabled = true; $("board").querySelectorAll(".ph").forEach(x => x.remove());
   const won = guesses.some(g => g.id === answer.id);
   window.ACCT && ACCT.report("whoami", { best: won ? 7 - guesses.length : 0, winBot: won });
   const sq = c => c === "gr" ? "■" : c === "y" ? "▣" : "□";
   const grid = guesses.map(p => { const m = marks(p); return [m.nat, m.lg, m.club, m.pos, m.age, m.no, m.r].map(sq).join(""); }).join("\n");
-  const txt = `Overplay · Who Am I? ${mode === "daily" ? today() : ""} (${OP.LEVELS[lv][0]})\n${won ? guesses.length : "X"}/${MAX}\n${grid}\noverplay.info/whoami.html`;
-  $("end").innerHTML = `<div class="done pop"><span style="font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase">${won ? `Got it in ${guesses.length}` : "Out of guesses"} · ${OP.LEVELS[lv][0]}</span>
-    <h2>${esc(answer.full)}</h2><div class="who">${crest(answer.teamId)}${esc(answer.team)} · ${flag(answer.flag)} ${esc(answer.nat)} · #${answer.no} · ${answer.r.toFixed(1)}</div><br>
-    ${mode === "free" ? `<button class="gbtn" style="background:var(--pd);color:var(--w)" id="nx">Next player</button>` : `<button class="gbtn" style="background:var(--pd);color:var(--w)" id="cp">Copy result</button> <button class="gbtn" style="background:transparent;color:var(--pd);box-shadow:inset 0 0 0 2px var(--pd)" id="fr">Play unlimited</button>`}</div>`;
-  $("end").firstElementChild.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  const txt = `Overplay · Who Am I? ${mode === "daily" ? OP.dayLabel() : "Unlimited"} (${OP.LEVELS[lv][0]})\n${won ? guesses.length : "X"}/${MAX}\n${grid}\noverplay.info/whoami.html`;
+  $("end").innerHTML = `<div class="gend pop"><span class="k">${won ? `Got it in ${guesses.length}` : "Out of guesses"} · ${OP.LEVELS[lv][0]}</span>
+    <h2>${esc(answer.full)}</h2><div class="m"><span>${crest(answer.teamId)}${esc(answer.team)}</span><span>${flag(answer.flag)}${esc(answer.nat)}</span><span>#${answer.no} · ${answer.r.toFixed(1)}</span></div>
+    <div class="gacts">${mode === "free" ? `<button class="gbtn" id="nx">Next player</button><button class="gbtn ghost" id="cp">Share</button>` : `<button class="gbtn" id="cp">Share result</button><button class="gbtn ghost" id="fr">Play unlimited</button>`}</div></div>`;
+  OP.reveal($("end").firstElementChild);
   if ($("nx")) $("nx").onclick = start;
-  if ($("cp")) $("cp").onclick = () => navigator.clipboard?.writeText(txt).then(() => toast("Copied"), () => toast("Couldn't copy"));
+  if ($("cp")) $("cp").onclick = () => OP.share(txt);
   if ($("fr")) $("fr").onclick = () => $("modes").querySelector('[data-m="free"]').click();
 }
 

@@ -26,18 +26,34 @@ window.OP = (() => {
     const t = document.createElement("div"); t.className = "toast pop"; t.setAttribute("role", "status"); t.textContent = msg; document.body.append(t);
     setTimeout(() => t.remove(), 1800);
   }
-  // autocomplete over a player list; onPick(player)
-  function search(input, list, onPick) {
+  // autocomplete over a player list; onPick(player). opts.history: true adds former players and the full current squads
+  // from data/history.json (loaded on the first search), "current" adds only this season's squad players
+  function search(input, list, onPick, opts) {
+    opts = opts || {};
     const ul = document.createElement("ul"); ul.hidden = true; ul.setAttribute("role", "listbox"); input.parentNode.append(ul);
     input.setAttribute("role", "combobox"); input.setAttribute("aria-autocomplete", "list"); input.autocomplete = "off";
+    // phones: no auto-capitals or autocorrect ("yamal" must not become "Jamal"), and a Search key on the keyboard
+    input.setAttribute("autocapitalize", "off"); input.setAttribute("autocorrect", "off"); input.setAttribute("spellcheck", "false"); input.setAttribute("enterkeyhint", "search");
     let hits = [], sel = 0;
     const draw = () => {
-      ul.innerHTML = hits.map((p, i) => `<li role="option" data-i="${i}" aria-selected="${i === sel}">${crest(p.teamId)}<span><b>${esc(p.full)}</b><small>${esc(p.team)} · ${SHORT[p.pos]}</small></span></li>`).join("");
+      ul.innerHTML = hits.map((p, i) => `<li role="option" data-i="${i}" aria-selected="${i === sel}">${crest(p.teamId)}<span><b>${esc(p.full)}</b><small>${p.former ? `${esc(p.team)} · former · ${esc(p.former)}` : `${esc(p.team)} · ${SHORT[p.pos]}`}</small></span></li>`).join("");
       ul.hidden = !hits.length;
     };
     input.addEventListener("input", () => {
       const q = norm(input.value.trim()); sel = 0;
-      hits = q.length < 2 ? [] : list().filter(p => norm(p.full).includes(q) || norm(p.name).includes(q)).slice(0, 8);
+      // best matches first: whole name, then a word that starts with what was typed, then anything containing it
+      const rank = p => { const f = norm(p.full), n = norm(p.name); if (f === q || n === q) return 0; if ((" " + f).includes(" " + q) || (" " + n).includes(" " + q)) return 1; return f.includes(q) || n.includes(q) ? 2 : 9; };
+      hits = q.length < 2 ? [] : list().map(p => [rank(p), p]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]);
+      // former players (data/history.json): loaded on the first search, listed after current players with the same rank
+      if (opts.history && q.length >= 2) {
+        if (!HIST) history().then(h => { if (h && input.isConnected && input.value.trim()) input.dispatchEvent(new Event("input")); });
+        else {
+          const cur = list(), ids = new Set(cur.map(p => p.id));
+          const more = histFind(q).filter(p => !ids.has(p.id) && (opts.history !== "current" || !p.former)).map(p => [rank(p), p]);
+          const mine = cur.map(p => [rank(p), p]).filter(x => x[0] < 9);
+          hits = mine.concat(more).sort((a, b) => a[0] - b[0] || !!a[1].former - !!b[1].former || (b[1].apps || 0) - (a[1].apps || 0)).slice(0, 8).map(x => x[1]);
+        }
+      }
       draw();
     });
     input.addEventListener("keydown", e => {
@@ -51,6 +67,29 @@ window.OP = (() => {
     input.addEventListener("blur", () => setTimeout(() => ul.hidden = true, 120));
     function choose(i) { const p = hits[i]; if (!p) return; input.value = ""; hits = []; ul.hidden = true; onPick(p); }
   }
+  // ---- former players: data/history.json (every league appearance in our 8 leagues since 2015), loaded lazily
+  // player: { id, full, name, flag, pos (main), born, teams: [club ids, latest first], last (season start year), apps, teamId, team, former }
+  let HIST = null, histP = null;
+  function history() {
+    return histP || (histP = Promise.all([fetch("data/history.json").then(r => r.ok ? r.json() : null), load().catch(() => [])]).then(([d, cur]) => {
+      if (!d) return null;
+      const FN = {}, TL = {}, yr = new Date().getFullYear();  // nation names and leagues from this season's players
+      (cur || []).forEach(p => { if (p.flag) FN[p.flag] = p.nat; TL[p.teamId] = [p.lg, p.league]; });
+      const byId = {}, idx = {}, curS = Math.max(0, ...Object.values(d.seasons || {}).flat());
+      for (const id in d.players) {
+        const [full, fl, pos, born, teams, last, apps] = d.players[id];
+        const p = { id: +id, full, name: full, nf: norm(full), flag: fl, pos, born, teams, last, apps, teamId: teams[0], team: d.clubs[teams[0]] || "", former: last < curS ? `${last}/${String(last + 1).slice(2)}` : "", nat: FN[fl] || "", g: 0, a: 0, min: 0, r: null, no: null };
+        if (!p.former) { const t = TL[p.teamId] || []; p.lg = t[0] || ""; p.league = t[1] || ""; p.age = born ? yr - born : null; }
+        byId[id] = p;
+        new Set(p.nf.split(" ").map(w => w.slice(0, 2))).forEach(k => k.length === 2 && (idx[k] = idx[k] || []).push(p));
+      }
+      return HIST = { byId, idx, clubs: d.clubs, season: curS };
+    }).catch(() => null));
+  }
+  // players with a name word that starts with the query (indexed by its first two letters)
+  const histFind = q => HIST ? (HIST.idx[q.slice(0, 2)] || []).filter(p => (" " + p.nf).includes(" " + q)) : [];
+  // did this player play for this club in our leagues (this season or earlier)? false until history has loaded
+  const playedFor = (id, team) => !!(HIST && HIST.byId[id] && HIST.byId[id].teams.includes(team));
   // ---- difficulty: easy = famous (f 1), medium = plus regular starters (f <= 2), hard = everyone
   const LEVELS = { easy: ["Easy", "Easy: famous players from the big clubs"], medium: ["Medium", "Medium: plus regular starters"], hard: ["Hard", "Hard: every player, deep cuts included"] };
   const level = game => { const v = store.get("lvl." + game, "medium"); return LEVELS[v] ? v : "medium"; };
@@ -71,7 +110,7 @@ window.OP = (() => {
       (pickers[game] = (pickers[game] || []).filter(x => x.isConnected)).forEach(draw);
       onChange && onChange(n);
     };
-    (pickers[game] ||= []).push(el); draw(el);
+    (pickers[game] = pickers[game] || []).push(el); draw(el);
     el.onclick = e => { const b = e.target.closest("button[data-l]"); if (b && b.dataset.l !== level(game)) set(b.dataset.l); };
     el.onkeydown = e => {
       if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
@@ -83,22 +122,52 @@ window.OP = (() => {
   const best = (game, lv) => store.get(`best.${game}.${lv}`, 0);
   const setBest = (game, lv, v) => { if (v > best(game, lv)) { store.set(`best.${game}.${lv}`, v); return true; } return false; };
   // ---- game pages: a back button in the sticky nav (always reachable) and a compact header
+  // bottom sheet (phones) / centred card (desktop); returns a close function
+  function sheet(title, html, opts) {
+    opts = opts || {};
+    document.querySelectorAll(".gsheet-wrap").forEach(x => x.remove());
+    const w = document.createElement("div"); w.className = "gsheet-wrap";
+    w.innerHTML = `<div class="gsheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="gsheet-grip" aria-hidden="true"></div><h2>${esc(title)}</h2><div class="gsheet-body">${html}</div><button type="button" class="gbtn gsheet-ok">${esc(opts.ok || "Got it")}</button></div>`;
+    const last = document.activeElement;
+    const close = () => { w.classList.remove("on"); document.documentElement.classList.remove("gsheet-open"); setTimeout(() => w.remove(), 200); try { last && last.focus && last.focus({ preventScroll: true }); } catch (e) {} };
+    w.addEventListener("click", e => { if (e.target === w || e.target.closest(".gsheet-ok")) close(); });
+    w.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+    document.body.append(w); document.documentElement.classList.add("gsheet-open");
+    requestAnimationFrame(() => { w.classList.add("on"); const b = w.querySelector(".gsheet-ok"); try { b.focus({ preventScroll: true }); } catch (e) {} });
+    return close;
+  }
   function backBar() {
-    const GAME_PAGES = /(^|\/)(career|higher-lower|whoami|guess|grid|blind|budget|wordle|connections|tictactoe|career-path|missing-xi)\.html$/;  // only real game pages get the back button
+    const GAME_PAGES = /(^|\/)(career|higher-lower|whoami|guess|grid|blind|budget|wordle|connections|tictactoe|career-path|missing-xi)(\.html)?$/;  // only real game pages get the back button
     if (!document.body.classList.contains("g") || !GAME_PAGES.test(location.pathname) || document.querySelector(".gback")) return;
     document.body.classList.add("gp");
     const home = document.querySelector("nav .home"); if (!home) return;
-    const a = document.createElement("a"); a.className = "gback"; a.href = "games.html"; a.textContent = "← All games";
+    const a = document.createElement("a"); a.className = "gback"; a.href = "games.html"; a.innerHTML = '<span aria-hidden="true">←</span> All games';
     home.after(a);
     a.addEventListener("click", () => { try { window.dispatchEvent(new Event("op:leave")); } catch (e) {} });
-    // long descriptions fold into a "How to play" toggle so the board fits on one screen
+    // long descriptions become a "How to play" button that opens a bottom sheet, so the board fits on one screen
     const fold = () => document.querySelectorAll(".ghead .gsub").forEach(p => {
-      const d = document.createElement("details"); d.className = "howto";
-      d.innerHTML = `<summary>How to play</summary><p>${p.innerHTML}</p>`; p.replaceWith(d);
+      const head = p.closest(".ghead"), text = p.innerHTML;
+      const b = document.createElement("button"); b.type = "button"; b.className = "howbtn"; b.textContent = "How to play";
+      b.addEventListener("click", () => {
+        const lv = head && document.querySelector(".diff .pills") ? `<ul class="gsheet-lv">${Object.keys(LEVELS).map(k => `<li><b>${LEVELS[k][0]}</b>${esc(LEVELS[k][1].split(": ")[1] || "")}</li>`).join("")}</ul>` : "";
+        sheet("How to play", `<p>${text}</p>${lv}`);
+      });
+      p.replaceWith(b);
     });
     fold();
+    scrollRows();
     const main = document.querySelector("main");
-    if (main && window.MutationObserver) new MutationObserver(() => { if (main.querySelector(".ghead .gsub")) fold(); fit(); }).observe(main, { childList: true, subtree: true });
+    if (main && window.MutationObserver) new MutationObserver(() => { if (main.querySelector(".ghead .gsub")) fold(); scrollRows(); fit(); }).observe(main, { childList: true, subtree: true });
+  }
+  // horizontally scrolling rows (stat chips, control bars): fade the edge that has more to show
+  function scrollRows() {
+    document.querySelectorAll(".cats,.gbar,.hright,.opp").forEach(el => {
+      if (el.dataset.sr) return; el.dataset.sr = "1";
+      const upd = () => { const max = el.scrollWidth - el.clientWidth; el.classList.toggle("fade-r", max > 2 && el.scrollLeft < max - 2); el.classList.toggle("fade-l", el.scrollLeft > 2); };
+      el.addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); setTimeout(upd, 50); setTimeout(upd, 600);
+      // keep the chosen chip in view
+      el.addEventListener("click", e => { const b = e.target.closest("button"); if (b && el.scrollWidth > el.clientWidth) { const r = b.getBoundingClientRect(), R = el.getBoundingClientRect(); if (r.left < R.left + 24 || r.right > R.right - 24) el.scrollBy({ left: r.left - R.left - (R.width - r.width) / 2, behavior: "smooth" }); } setTimeout(upd, 350); });
+    });
   }
   // bring the game area to the top of the screen (under the sticky nav)
   function focusGame(el) {
@@ -106,6 +175,18 @@ window.OP = (() => {
     const nav = document.querySelector("nav"); if (!el) return;
     const y = el.getBoundingClientRect().top + scrollY - (nav ? nav.offsetHeight : 0) - 8;
     if (Math.abs(scrollY - y) > 4 && y > 0) scrollTo({ top: y, behavior: "smooth" });
+  }
+  // scroll so an element (a result card) is fully visible above the phone's bottom toolbar and below the sticky nav
+  function reveal(el) {
+    if (typeof el === "string") el = document.getElementById(el);
+    if (!el) return;
+    setTimeout(() => {
+      const r = el.getBoundingClientRect(), nav = document.querySelector("nav"), top = (nav ? nav.offsetHeight : 0) + 8, bottom = innerHeight - (innerWidth <= 760 ? 84 : 16);
+      let dy = 0;
+      if (r.bottom > bottom) dy = r.bottom - bottom;
+      if (r.top - dy < top) dy = r.top - top;
+      if (Math.abs(dy) > 2) scrollBy({ top: dy, behavior: "smooth" });
+    }, 60);
   }
   // [data-fit] elements get --fit: the screen height left below their top edge (page scrolled to the top)
   function fit() {
@@ -116,17 +197,21 @@ window.OP = (() => {
   }
   addEventListener("resize", fit); addEventListener("load", fit);
   if (window.ResizeObserver) document.addEventListener("DOMContentLoaded", () => { const h = document.querySelector(".ghead"); if (h) new ResizeObserver(fit).observe(h); });
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", backBar); else backBar();
-  // copy a result to the clipboard (falls back to the share sheet, then a toast)
-  function share(text) {
-    const done = () => toast("Result copied");
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(done, () => fallback());
+  const safeBar = () => { try { backBar(); } catch (e) { console.warn("game chrome", e); } };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", safeBar); else safeBar();
+  // copy a result to the clipboard (falls back to the share sheet, then a hidden textarea)
+  function share(text, msg) {
+    const done = () => toast(msg || "Result copied");
+    const fallback = () => {
+      const t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px"; document.body.append(t);
+      t.select(); try { t.setSelectionRange(0, text.length); } catch (e) {}
+      let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove();
+      if (ok) return done();
+      if (navigator.share) return void navigator.share({ text }).catch(() => {});
+      toast("Couldn't copy");
+    };
+    try { if (navigator.clipboard && window.isSecureContext) return void navigator.clipboard.writeText(text).then(done, fallback); } catch (e) {}
     fallback();
-    function fallback() {
-      if (navigator.share) { navigator.share({ text }).catch(() => {}); return; }
-      const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0"; document.body.append(t); t.select();
-      try { document.execCommand("copy"); done(); } catch (e) { toast("Couldn't copy"); } t.remove();
-    }
   }
   // records for games the account server doesn't track yet: kept on this device in the same shape as ACCT.local
   const SERVER_GAMES = ["career", "higher-lower", "whoami", "grid", "blind", "budget"];
@@ -141,5 +226,5 @@ window.OP = (() => {
   }
   // daily seed: same puzzle for everyone on a given day and difficulty
   const daySeed = (game, lv) => { let h = 2166136261; for (const c of game + lv) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (today() * 31 + (h >>> 0)) | 0; };
-  return { share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, load, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
+  return { history, playedFor, histInfo: id => HIST && HIST.byId[id] || null, reveal, sheet, share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, load, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
 })();

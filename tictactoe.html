@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797640499">
-<link rel="stylesheet" href="games.css?v=1797640499">
+<link rel="stylesheet" href="site.css?v=1797657359">
+<link rel="stylesheet" href="games.css?v=1797657359">
 <style>
 .tt{display:grid;grid-template-columns:auto 280px;justify-content:start;gap:18px;align-items:start}
 .opp{display:inline-flex;padding:4px;border-radius:999px;background:#0c0620;border:1.5px solid #3a2766;flex-wrap:wrap}
@@ -35,7 +35,7 @@
 .bd .corner{background:#120a2b;border:1px solid #2c1d57;border-radius:14px;color:#9d90c6;font-size:clamp(14px,1.6vw,20px)}
 .bd .corner b{font-weight:400;color:var(--w);font-size:1.6em}
 .bd button.cell{aspect-ratio:1;border-radius:14px;border:2px dashed #3a2766;background:#120a2b;color:#7d6db3;font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;position:relative;transition:border-color .15s,background .15s}
-.bd button.cell:hover:not(:disabled){border-color:var(--lav);color:var(--w)}
+@media(hover:hover){.bd button.cell:hover:not(:disabled){border-color:var(--lav);color:var(--w)}}
 .bd button.cell:disabled{cursor:default}
 .bd button.cell.X,.bd button.cell.O{border:0;text-transform:none;letter-spacing:0}
 .bd button.cell.new{animation:pop .35s both}
@@ -52,6 +52,7 @@
 .pl span{font-size:12px;color:#9d90c6;font-weight:700}
 .pl.on{border-color:var(--w)}
 .turn{font-weight:800;font-size:15px;min-height:22px}
+.turn.end{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;line-height:1;text-transform:uppercase;color:var(--lav)}.turn.end small{font-family:Inter,sans-serif;text-transform:none}
 .turn small{display:block;color:#9d90c6;font-weight:600;font-size:13px;margin-top:4px;min-height:17px}
 .timer{height:6px;border-radius:999px;background:#2c1d57;overflow:hidden}.timer i{display:block;height:100%;background:var(--lav);transition:width 1s linear}
 .side .gbtn{min-height:46px;font-size:17px;padding:0 10px;white-space:nowrap}
@@ -79,6 +80,7 @@
   .timer{grid-column:1/-1}.side .row2{grid-template-columns:auto auto}.side .gbtn{min-height:38px;font-size:14px;padding:0 12px}
   .room{padding:16px}.room h2{font-size:30px}.room .code{font-size:48px}
 }
+@media(max-width:760px){.gp .hright{flex-wrap:wrap;overflow:visible}.gp .hright .opp{width:100%}.gp .hright .opp button{flex:1;padding:0 6px}}
 </style>
 </head>
 <body class="g">
@@ -102,8 +104,8 @@
 <main>
   <div class="wrap">
     <div class="ghead">
-      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Football <em>Tic-Tac-Toe</em></h1><p class="gsub">Take turns claiming a square by naming a player who fits its club and its column this season. A wrong name loses your turn. Three in a row wins. Each player can be used once per game. Stuck? Pass; two passes in a row end the game in a draw. Online, each turn has 45 seconds.</p></div>
-      <div class="hright"><div id="diff"></div><div class="opp" id="opp" role="group" aria-label="Opponent"><button data-o="bot" aria-pressed="true">vs Bot</button><button data-o="local" aria-pressed="false">2 players</button><button data-o="friend" aria-pressed="false">Play a friend</button><button data-o="quick" aria-pressed="false">Quick match</button></div></div>
+      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Football <em>Tic-Tac-Toe</em></h1><p class="gsub">Take turns claiming a square by naming a player who fits its club and its column. With a country or a position, anyone who played for that club in our leagues since 2015 counts, former players too; age, stat and rating columns use this season only (the player must be at that club now). A wrong name loses your turn. Three in a row wins. Each player can be used once per game. Stuck? Pass; two passes in a row end the game in a draw. Online, each turn has 45 seconds.</p></div>
+      <div class="hright"><div id="diff"></div><div class="opp" id="opp" role="group" aria-label="Opponent"><button data-o="bot" aria-pressed="true">vs Bot</button><button data-o="local" aria-pressed="false">2 players</button><button data-o="friend" aria-pressed="false">Friend</button><button data-o="quick" aria-pressed="false">Quick match</button></div></div>
     </div>
     <div id="app" data-fit></div>
   </div>
@@ -116,8 +118,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797640499"></script>
-<script src="acct.js?v=1797640499"></script>
+<script src="games.js?v=1797657359"></script>
+<script src="acct.js?v=1797657359"></script>
 <script>
 
 const { esc, crest, flag, load, seeded, toast } = OP;
@@ -130,8 +132,8 @@ const app = $("app");
 load().then(ps => {
   all = ps.filter(p => TOP.includes(p.lg)); all.forEach(p => byId[p.id] = p);
   const nats = {}; all.forEach(p => nats[p.nat] = (nats[p.nat] || 0) + 1);
-  Object.entries(nats).filter(([, n]) => n >= 25).sort((a, b) => a[0].localeCompare(b[0])).forEach(([n]) => { const f = all.find(p => p.nat === n).flag; COND.push({ k: "nat:" + n, html: `${flag(f)}<span>${esc(n)}</span>`, text: n, t: p => p.nat === n }); });
-  [["G", "Goalkeeper"], ["D", "Defender"], ["M", "Midfielder"], ["F", "Forward"]].forEach(([c, n]) => COND.push({ k: "pos:" + c, html: `<span class="big">${OP.SHORT[c]}</span><span>${n}</span>`, text: n, t: p => p.pos === c }));
+  Object.entries(nats).filter(([, n]) => n >= 25).sort((a, b) => a[0].localeCompare(b[0])).forEach(([n]) => { const f = all.find(p => p.nat === n).flag; COND.push({ k: "nat:" + n, html: `${flag(f)}<span>${esc(n)}</span>`, text: n, t: p => p.nat === n, h: p => !!f && p.flag === f }); });
+  [["G", "Goalkeeper"], ["D", "Defender"], ["M", "Midfielder"], ["F", "Forward"]].forEach(([c, n]) => COND.push({ k: "pos:" + c, html: `<span class="big">${OP.SHORT[c]}</span><span>${n}</span>`, text: n, t: p => p.pos === c, h: p => p.pos === c }));
   COND.push({ k: "g5", html: `<span class="big">5+</span><span>League goals</span>`, text: "5+ league goals", t: p => p.g >= 5 });
   COND.push({ k: "a3", html: `<span class="big">3+</span><span>Assists</span>`, text: "3+ assists", t: p => p.a >= 3 });
   COND.push({ k: "u23", html: `<span class="big">U23</span><span>Under 23</span>`, text: "Under 23", t: p => p.age < 23 });
@@ -141,13 +143,14 @@ load().then(ps => {
   if (m) { setOpp("friend", true); waitScreen("Joining " + m[1].toUpperCase(), "Connecting to your friend's room…"); joinRoom(m[1].toUpperCase(), false); }
   else newGame();
 });
-const fits = (p, r, c) => p.teamId === r.id && c.t(p);
+// this season at the club, or (country / position columns only) any season at the club since 2015 from data/history.json
+const fits = (p, r, c) => p.teamId === r.id && c.t(p) || !!c.h && c.h(p) && OP.playedFor(p.id, r.id);
 const answers = (k, pool) => pool.filter(p => fits(p, G.R[Math.floor(k / 3)], G.C[k % 3]));
 // same rules as the Football Grid: rows are clubs, columns a nation, a position or a stat; every square needs
 // at least two answers from the chosen difficulty (so both players have a chance) and three overall
 function make(rand, level) {
   const sol = OP.pool(all, level);
-  const clubs = {}; all.forEach(p => { (clubs[p.teamId] ||= { id: p.teamId, name: p.team, n: 0, s: 0 }).n++; });
+  const clubs = {}; all.forEach(p => { (clubs[p.teamId] = clubs[p.teamId] || { id: p.teamId, name: p.team, n: 0, s: 0 }).n++; });
   sol.forEach(p => clubs[p.teamId].s++);
   const need = level === "easy" ? 6 : level === "medium" ? 10 : 0;
   const cl = Object.values(clubs).filter(c => c.n >= 16 && c.s >= need).sort((a, b) => a.id - b.id);
@@ -202,7 +205,7 @@ function render() {
   const pl = m => `<div class="pl ${m}${!G.over && G.turn === m ? " on" : ""}"><span class="mk">${m}</span><b>${esc(names[m])}</b><span>${series[m]} win${series[m] === 1 ? "" : "s"}</span></div>`;
   app.innerHTML = `<div class="tt"><div class="bd" id="bd" data-fit>${h}</div><aside class="panel side">
     <div class="vs">${pl("X")}${pl("O")}</div>
-    <div class="turn" aria-live="polite">${who}<small>${esc(G.msg)}</small></div>
+    <div class="turn${G.over ? " end" : ""}" aria-live="polite">${who}<small>${esc(G.msg)}</small></div>
     ${OPPM === "friend" || OPPM === "quick" ? `<div class="timer" aria-hidden="true"><i id="tb" style="width:100%"></i></div>` : ""}
     <div class="row2">${G.over ? `<button class="gbtn" id="again">Rematch</button>` : `<button class="gbtn ghost" id="pass" ${myTurn() ? "" : "disabled"}>Pass</button>`}${OPPM === "friend" || OPPM === "quick" ? `<button class="gbtn ghost" id="quit">Leave</button>` : `<button class="gbtn ghost" id="reset">New board</button>`}</div>
   </aside></div>`;
@@ -222,9 +225,11 @@ function ask(k) {
   dlg.innerHTML = `<div class="panel box" role="dialog" aria-label="Name a player"><button class="x" type="button">Close</button><h3>${esc(r.name)} and ${esc(c.text)}</h3><div class="find"><input placeholder="Search a player" aria-label="Search a player"></div></div>`;
   document.body.append(dlg);
   const inp = dlg.querySelector("input"); inp.focus();
+  OP.history();  // former players: start loading as soon as a search opens
   dlg.querySelector(".x").onclick = closeDlg; dlg.onclick = e => { if (e.target === dlg) closeDlg(); };
   inp.addEventListener("keydown", e => { if (e.key === "Escape") closeDlg(); });
-  OP.search(inp, () => all, p => { if (G.used.has(p.id)) return toast("Already used this game"); closeDlg(); local({ t: "move", k, pid: p.id }); });
+  const box = dlg;
+  OP.search(inp, () => all, p => OP.history().then(() => { if (dlg !== box || !G || G.over) return; if (G.used.has(p.id)) return toast("Already used this game"); closeDlg(); local({ t: "move", k, pid: p.id }); }), { history: true });
 }
 // a move made on this device: apply it, and send it to the other player when online
 function local(mv) {
@@ -239,7 +244,7 @@ function apply(m, mv) {
   const who = names[m];
   if (mv.t === "pass") { G.passes++; G.msg = mv.timeout ? `${who} ran out of time` : `${who} passed`; }
   else {
-    const p = byId[mv.pid], k = mv.k, r = G.R[Math.floor(k / 3)], c = G.C[k % 3];
+    const p = byId[mv.pid] || OP.histInfo(mv.pid), k = mv.k, r = G.R[Math.floor(k / 3)], c = G.C[k % 3];
     if (p && !G.board[k] && !G.used.has(p.id) && fits(p, r, c)) { G.board[k] = { m, p }; G.last = k; G.used.add(p.id); G.passes = 0; G.msg = `${who}: ${p.full}`; }
     else { G.passes = 0; G.msg = p ? `${who}: ${p.full} doesn't fit ${r.name} and ${c.text}` : `${who} missed`; }
   }
@@ -321,7 +326,7 @@ async function joinRoom(code, host) {
   const ch = sb.channel("ttt-" + code, { config: { broadcast: { self: false }, presence: { key: UID } } });
   window.MP = { sb, ch, code, host, ready: false, opp: "Guest" };
   ch.on("broadcast", { event: "start" }, ({ payload }) => { if (!host && window.MP === MP) beginMP(payload); })
-    .on("broadcast", { event: "mv" }, ({ payload }) => { if (G && window.MP && MP.ready) apply(G.turn, payload); })
+    .on("broadcast", { event: "mv" }, ({ payload }) => { OP.history().then(() => { if (G && window.MP && MP.ready) apply(G.turn, payload); }); })
     .on("broadcast", { event: "again" }, () => { if (host && G && G.over) rematch(); })
     .on("presence", { event: "sync" }, () => {
       const ps = ch.presenceState(), n = Object.keys(ps).length;
