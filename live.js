@@ -1,6 +1,7 @@
 // Overplay live scores for every page: reads public.live_matches (Supabase, filled once a minute by the
 // "live-scores" Edge Function), keeps it fresh with Realtime (pages that show scores call OPLIVE.realtime()),
 // falls back to polling, and shows a "Live" badge in the nav while any of our matches is being played.
+// OPLIVE.details(id): one match's live stats, lineups and ratings (public.live_details), for the match page only.
 // Read-only: the publishable key can only SELECT this table. Never breaks a page: every failure is silent.
 (function () {
   const LIVE = ["1H", "HT", "2H", "ET", "BT", "P", "LIVE", "INT", "SUSP"], DONE = ["FT", "AET", "PEN"], OFF = ["PST", "CANC", "ABD", "AWD", "WO"];
@@ -146,13 +147,29 @@ ol.lvtl{list-style:none;margin:0;padding:0}
       sb.channel("op-live").on("postgres_changes", { event: "*", schema: "public", table: "live_matches" }, p => {
         if (p.eventType === "DELETE") { const id = p.old && p.old.fixture_id; if (id != null && rows.delete(id)) emit([id]); return; }
         const x = p.new; if (!x || x.fixture_id == null) return;
-        rows.set(x.fixture_id, x); emit([x.fixture_id]);
+        // a large unchanged value (e.g. a long event list) can be left out of a Realtime message: keep the one we have
+        const o = rows.get(x.fixture_id), y = Object.assign({}, x);
+        if (o) Object.keys(o).forEach(k => { if (y[k] === undefined) y[k] = o[k]; });
+        rows.set(x.fixture_id, y); emit([x.fixture_id]);
       }).subscribe(st => {
         const was = rtOk; rtOk = st === "SUBSCRIBED";
         if (rtOk && !was) fetchAll();  // catch anything missed while connecting
         if (was !== rtOk) schedule();
       });
     } catch (e) { rtStarted = false; rtOk = false; }
+  }
+
+  // one match's live details (019 live_details: team stats, lineups, player stats, live ratings), fetched by the match page
+  // when its live_matches row says they changed (details_at). Resolves to the row or null; never throws.
+  async function details(id) {
+    await ready;
+    if (!cfg) return null;
+    try {
+      const r = await fetch(cfg.url + "/rest/v1/live_details?select=fixture_id,stats,lineups,players,rated,updated_at&fixture_id=eq." + Number(id), { headers: { apikey: cfg.key, Authorization: "Bearer " + cfg.key }, cache: "no-store" });
+      if (!r.ok) return null;
+      const list = await r.json();
+      return Array.isArray(list) && list[0] && typeof list[0] === "object" ? list[0] : null;
+    } catch (e) { return null; }
   }
 
   async function boot() {
@@ -168,7 +185,7 @@ ol.lvtl{list-style:none;margin:0;padding:0}
     ready, rows: () => rows, get: id => rows.get(Number(id)), ok: () => ok,
     on(fn) { subs.push(fn); if (loaded) { try { fn(rows, [...rows.keys()]); } catch (e) {} } },
     realtime() { wantRT = true; if (loaded && busy()) startRT(); if (loaded) schedule(); },
-    isLive, isDone, label, reds, redIcons, timeline, minute, cardIc, LIVE, DONE, OFF, esc,
+    details, isLive, isDone, label, reds, redIcons, timeline, minute, cardIc, LIVE, DONE, OFF, esc,
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
