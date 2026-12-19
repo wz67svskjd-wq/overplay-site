@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797703058">
-<link rel="stylesheet" href="games.css?v=1797700700">
+<link rel="stylesheet" href="site.css?v=1797703314">
+<link rel="stylesheet" href="games.css?v=1797703314">
 <style>
 .modes{display:flex;gap:8px}
 .modes button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #3a2766;background:transparent;color:#b9aed6;font:700 13px Inter,sans-serif;cursor:pointer}
@@ -95,13 +95,14 @@
 <main>
   <div class="wrap">
     <div class="ghead">
-      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Who Am <em>I?</em></h1><p class="gsub">A mystery player from the top five leagues. Six guesses. Green is a match. Yellow is close: same continent, the next position, age or shirt number within 2, rating within 0.3. Red is wrong. Arrows point towards the answer. Rating is the Overplay Rating this season. Daily is the same player for everyone today; Unlimited deals a new one each time.</p></div>
-      <div class="hright"><div id="diff"></div><div class="gmodes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button></div></div>
+      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Who Am <em>I?</em></h1><p class="gsub">A mystery player from the top five leagues. Six guesses. Green is a match. Yellow is close: same continent, the next position, age or shirt number within 2, rating within 0.3. Red is wrong. Arrows point towards the answer. Rating is the Overplay Rating this season. Daily is the same player for everyone today; Unlimited deals a new one each time. Legends: a star of any era since the 1950s, with clues from nationality, position, birth year and clubs.</p></div>
+      <div class="hright"><div id="diff"></div><div class="gmodes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button><button data-m="legends" aria-pressed="false">Legends</button></div></div>
     </div>
     <div class="panel mystery"><div class="q">?</div><div class="mt"><b>Who is it?</b><br><span id="hint">Type any player to start</span></div><div class="find"><input id="in" placeholder="Search a player" aria-label="Search a player"></div><div class="left"><b class="stat" id="lft" style="display:block;font-family:Anton,Impact,sans-serif">6</b><span>guesses left</span></div></div>
     <div class="board" id="board" data-fit><div class="hdr"><span>Player</span><span>Nation</span><span>League</span><span>Club</span><span>Pos</span><span>Age</span><span>Shirt</span><span>Rating</span></div></div>
     <div id="end"></div>
-    <div class="key"><span><i style="background:#2fbf71"></i>Match</span><span><i style="background:#e8b931"></i>Close</span><span><i style="background:#c2414f"></i>Wrong</span><span class="kx">Close: same continent, next position, age or shirt ±2, rating ±0.3</span></div>
+    <div class="key"><span><i style="background:#2fbf71"></i>Match</span><span><i style="background:#e8b931"></i>Close</span><span><i style="background:#c2414f"></i>Wrong</span><span class="kx" id="kx">Close: same continent, next position, age or shirt ±2, rating ±0.3</span></div>
+    <p class="src" style="color:#7d6db3;font-size:12px;margin-top:10px">Historical player data: Wikidata (CC0).</p>
   </div>
 </main>
 <footer class="band">
@@ -112,31 +113,34 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797690301"></script>
-<script src="acct.js?v=1797703147"></script>
+<script src="games.js?v=1797703314"></script>
+<script src="acct.js?v=1797703314"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;
 const MAX = 6, TOP = ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1"];
 const CONT = {}; [["es fr gb-eng de pt nl it be hr dk ch no se at rs pl tr gb-sct gb-wls gb-nir ie gr ua cz sk si hu ro bg al xk ba mk me is fi ge am lu ee lv lt by md cy mt ad", "EU"], ["br ar uy co cl py ec pe ve bo", "SA"], ["ma sn ng ci gh dz cm eg tn ml gn bf cd cg ga zm za ao mz gw cv gq cf sl gm tg bj ke tz ug zw mg km mr ly sd et", "AF"], ["jp kr au ir sa qa ae iq uz cn", "AS"], ["us mx ca cr jm pa hn sv gt ht cw sr tt pr mq gp", "NA"]].forEach(([l, c]) => l.split(" ").forEach(f => CONT[f] = c));
 const ADJ = { G: [], D: ["M"], M: ["D", "F"], F: ["M"] };
+const SOPT = { history: "current" };  // Legends mode searches every era
 let histTried = false, all = [], pool = [], lv = OP.level("whoami"), answer, guesses = [], mode = "daily", over = false;
 const $ = id => document.getElementById(id);
 const HDR = `<div class="hdr"><span>Player</span><span>Nation</span><span>League</span><span>Club</span><span>Pos</span><span>Age</span><span>Shirt</span><span>Rating</span></div>`;
 load().then(ps => {
   all = ps.filter(p => TOP.includes(p.lg));
   makePool();
-  OP.search($("in"), () => all, guess, { history: "current" });  // every current squad player can be guessed
+  OP.search($("in"), () => all, guess, SOPT);  // every current squad player can be guessed
   start();
 });
 // answer pool by difficulty (the search list stays all players)
 function makePool() {
+  if (mode === "legends") return legendPool();
   const ok = all.filter(p => p.min >= 900 && p.r && p.no != null);
   pool = (lv === "easy" ? OP.pool(ok, "easy") : OP.pool(ok.filter(p => p.g + p.a >= 4 || p.r >= 7.2), lv)).sort((a, b) => a.id - b.id);
 }
-OP.diff("diff", "whoami", l => { lv = l; if (all.length) { makePool(); start(); } });
-$("modes").onclick = e => { const b = e.target.closest("button"); if (!b || b.dataset.m === mode) return; mode = b.dataset.m; scrollTo({ top: 0, behavior: "smooth" }); $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); start(); };
+OP.diff("diff", "whoami", l => { lv = l; if (!all.length) return; if (mode === "legends") legendPool().then(startLegend); else { makePool(); start(); } });
+$("modes").onclick = e => { const b = e.target.closest("button"); if (!b || b.dataset.m === mode) return; const was = mode; mode = b.dataset.m; if ((was === "legends") !== (mode === "legends")) return legendsSwitch(b); scrollTo({ top: 0, behavior: "smooth" }); $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); start(); };
 function start() {
+  if (mode === "legends") return startLegend();
   guesses = []; over = false; $("end").innerHTML = ""; $("in").disabled = false;
   if (mode === "daily") { const r = seeded(today() * 7 + 3 + ["hard", "easy", "medium"].indexOf(lv) * 1000003); answer = pool[Math.floor(r() * pool.length)]; const s = store.get(dkey(), null); if (s && s.day === today() && (s.a == null || s.a === answer.id)) { guesses = s.ids.map(id => all.find(p => p.id === id) || OP.histInfo(id)).filter(Boolean); if (guesses.length < s.ids.length && !histTried) { histTried = true; OP.history().then(() => { if (mode === "daily" && !over) start(); }); } } }
   else answer = pool[Math.floor(Math.random() * pool.length)];
@@ -174,13 +178,14 @@ function render() {
   $("hint").textContent = guesses.length ? `${guesses.length} guess${guesses.length > 1 ? "es" : ""} so far` : "Type any player to start";
 }
 function guess(p) {
+  if (mode === "legends") return guessLegend(p);
   if (over) return;
   if (guesses.some(g => g.id === p.id)) return toast("Already guessed");
   guesses.push(p);
   if (mode === "daily") store.set(dkey(), { day: today(), a: answer.id, ids: guesses.map(g => g.id) });
   render();
   if (p.id === answer.id || guesses.length >= MAX) setTimeout(finish, 700);
-  else $("board").lastElementChild.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  else { toast(`Not ${p.full}. Green and yellow squares are clues. ${MAX - guesses.length} guess${MAX - guesses.length === 1 ? "" : "es"} left`, 2600); OP.missFlash(guesses.length ? $("board").querySelectorAll(".row:not(.ph)")[guesses.length - 1] : null); $("board").lastElementChild.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
 }
 function finish(restored) {
   over = true; $("in").disabled = true; $("board").querySelectorAll(".ph").forEach(x => x.remove());
@@ -197,6 +202,85 @@ function finish(restored) {
   if ($("cp")) $("cp").onclick = () => OP.share(txt);
   if ($("fr")) $("fr").onclick = () => $("modes").querySelector('[data-m="free"]').click();
 }
+
+// ---- Legends mode: a star of any era (data/legends.json from Wikidata + former players from data/history.json)
+const LHDR = `<div class="hdr"><span>Player</span><span>Nation</span><span>Pos</span><span>Born</span><span>Last club</span><span>Shared</span><span>Clubs</span><span>Last yr</span></div>`;
+let lpool = [];
+const by = p => typeof p.born === "string" ? +p.born.slice(0, 4) : p.born || null;
+const teamsOf = p => (OP.histInfo(p.id) || p).teams || [p.teamId];
+const lastOf = p => p.legend || p.former ? p.last : (OP.histInfo(p.id) || {}).last || new Date().getFullYear();
+function legendPool() {
+  return OP.history().then(H => {
+    const L = Object.values(H ? H.byId : {}).filter(p => (p.legend || (p.car && p.former)) && p.born && p.flag && p.teams.length >= 2);
+    lpool = L.filter(p => lv === "easy" ? p.f === 1 : lv === "medium" ? p.f === 1 || p.sl >= 40 || (!p.legend && p.f <= 2) : true).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  });
+}
+function legendsSwitch(b) {
+  SOPT.history = mode === "legends" ? true : "current";
+  $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("kx").textContent = mode === "legends" ? "Close: same continent, next position, born or last year ±3, one club in common" : "Close: same continent, next position, age or shirt ±2, rating ±0.3";
+  if (mode === "legends") { $("board").innerHTML = LHDR; $("hint").textContent = "Loading legends…"; legendPool().then(startLegend); }
+  else { makePool(); start(); }
+}
+const lkey = () => "who.legend." + lv;
+function startLegend() {
+  if (!lpool.length) return legendPool().then(() => lpool.length && startLegend());
+  guesses = []; over = false; $("end").innerHTML = ""; $("in").disabled = false;
+  const r = seeded(today() * 13 + 5 + ["hard", "easy", "medium"].indexOf(lv) * 1000003);
+  answer = lpool[Math.floor(r() * lpool.length)];
+  const s = store.get(lkey(), null);
+  if (s && s.day === today() && s.a === answer.id) guesses = s.ids.map(id => OP.histInfo(id) || all.find(p => p.id === id)).filter(Boolean);
+  renderLegend();
+  if (guesses.some(g => g.id === answer.id) || guesses.length >= MAX) finishLegend(true);
+}
+function lmarks(p) {
+  const A = answer, sh = teamsOf(p).filter(t => A.teams.includes(t)).length, b = by(p), la = lastOf(p), n = teamsOf(p).length;
+  return {
+    nat: p.nat === A.nat || p.flag === A.flag ? "gr" : CONT[p.flag] && CONT[p.flag] === CONT[A.flag] ? "y" : "",
+    pos: p.pos === A.pos ? "gr" : (ADJ[p.pos] || []).includes(A.pos) ? "y" : "",
+    born: b === A.born ? "gr" : b && Math.abs(b - A.born) <= 3 ? "y" : "", club: p.teamId === A.teamId ? "gr" : A.teams.includes(p.teamId) ? "y" : "",
+    sh: sh >= 2 || (sh && sh === A.teams.length) ? "gr" : sh ? "y" : "", n: n === A.teams.length ? "gr" : Math.abs(n - A.teams.length) <= 1 ? "y" : "",
+    last: la === A.last ? "gr" : Math.abs(la - A.last) <= 3 ? "y" : "", shN: sh, b, la, cnt: n };
+}
+function lrow(p) {
+  const m = lmarks(p), A = answer;
+  return `<div class="row"><div><b>${esc(p.full)}</b><small>${esc(p.team)}</small></div>
+    <div class="${m.nat}">${flag(p.flag)}<small>${esc(p.nat)}</small></div><div class="${m.pos}">${OP.SHORT[p.pos] || "–"}</div>
+    <div class="${m.born}">${m.b ?? "–"}${arrow(m.b, A.born)}</div><div class="${m.club}">${crest(p.teamId)}<small>${esc(p.team)}</small></div>
+    <div class="${m.sh}">${m.shN}</div><div class="${m.n}">${m.cnt}${arrow(m.cnt, A.teams.length)}</div><div class="${m.last}">${m.la}${arrow(m.la, A.last)}</div></div>`;
+}
+function renderLegend() {
+  const ph = `<div class="row ph" aria-hidden="true">${"<div></div>".repeat(8)}</div>`;
+  $("board").innerHTML = LHDR + guesses.map(lrow).join("") + (over ? "" : ph.repeat(MAX - guesses.length));
+  $("lft").textContent = MAX - guesses.length;
+  $("hint").textContent = guesses.length ? `${guesses.length} guess${guesses.length > 1 ? "es" : ""} so far` : "A legend of the game: type any player";
+}
+function guessLegend(p) {
+  if (over) return;
+  OP.history().then(() => {
+    if (guesses.some(g => g.id === p.id)) return toast("Already guessed");
+    guesses.push(p); store.set(lkey(), { day: today(), a: answer.id, ids: guesses.map(g => g.id) });
+    renderLegend();
+    if (p.id === answer.id || guesses.length >= MAX) setTimeout(finishLegend, 700);
+    else toast(`Not ${p.full}. ${MAX - guesses.length} guess${MAX - guesses.length === 1 ? "" : "es"} left`, 2600);
+  });
+}
+function finishLegend(restored) {
+  over = true; $("in").disabled = true; $("board").querySelectorAll(".ph").forEach(x => x.remove());
+  const won = guesses.some(g => g.id === answer.id), A = answer;
+  const sq = c => c === "gr" ? "■" : c === "y" ? "▣" : "□";
+  const grid = guesses.map(p => { const m = lmarks(p); return [m.nat, m.pos, m.born, m.club, m.sh, m.n, m.last].map(sq).join(""); }).join("\n");
+  const txt = `Overplay · Who Am I? Legends ${OP.dayLabel()} (${OP.LEVELS[lv][0]})\n${won ? guesses.length : "X"}/${MAX}\n${grid}\noverplay.info/whoami.html`;
+  const clubs = A.teams.slice().reverse().map(t => (OP.histInfo(A.id) && HISTCLUB(t)) || "").filter(Boolean).join(" → ");
+  $("end").innerHTML = `<div class="gend pop"><span class="k">${won ? `Got it in ${guesses.length}` : "Out of guesses"} · Legends · ${OP.LEVELS[lv][0]}</span>
+    <h2>${esc(A.full)}</h2><div class="m"><span>${flag(A.flag)}${esc(A.nat)}</span><span>${OP.SHORT[A.pos] || ""} · born ${A.born}</span><span>${esc(A.former)}</span></div><p class="m" style="margin-top:6px">${esc(clubs)}</p>
+    <div class="gacts"><button class="gbtn" id="nx">Another legend</button><button class="gbtn ghost" id="cp">Share</button></div></div>`;
+  if (!restored) OP.reveal($("end").firstElementChild);
+  OP.mgrLine(A.id).then(t => { if (t && $("end").firstElementChild) $("end").firstElementChild.querySelector("p.m").insertAdjacentHTML("afterend", `<p class="m" style="margin-top:4px">${esc(t)}</p>`); });
+  $("nx").onclick = () => { store.set(lkey(), null); answer = lpool[Math.floor(Math.random() * lpool.length)]; guesses = []; over = false; $("end").innerHTML = ""; $("in").disabled = false; renderLegend(); };
+  $("cp").onclick = () => OP.share(txt);
+}
+const HISTCLUB = t => (OP.histClubs && OP.histClubs()[t]) || "";
 
 </script>
 </body>

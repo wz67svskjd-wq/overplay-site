@@ -1,7 +1,7 @@
 // Overplay games: shared helpers (data, crests, flags, player search, storage).
 window.OP = (() => {
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const crest = id => id ? `<img class="crest" src="https://media.api-sports.io/football/teams/${Number(id)}.png" alt="" loading="lazy">` : "";
+  const crest = id => id > 0 ? `<img class="crest" src="https://media.api-sports.io/football/teams/${Number(id)}.png" alt="" loading="lazy">` : "";
   const flag = code => code ? `<img class="flag" src="https://flagcdn.com/${esc(code)}.svg" alt="" loading="lazy">` : "";
   // search-friendly form: no accents, letters that don't decompose spelled out (Ødegaard = odegaard, Groß = gross), curly quotes and hyphens evened out
   const LETTER = { "ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ı": "i", "’": "'", "‘": "'", "`": "'", "-": " " };
@@ -21,10 +21,10 @@ window.OP = (() => {
   const seeded = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const dayLabel = () => new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   const today = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
-  function toast(msg) {
+  function toast(msg, ms) {
     document.querySelectorAll("body > .toast").forEach(x => x.remove());  // one message at a time, newest wins
     const t = document.createElement("div"); t.className = "toast pop"; t.setAttribute("role", "status"); t.textContent = msg; document.body.append(t);
-    setTimeout(() => t.remove(), 1800);
+    setTimeout(() => t.remove(), ms || 1800);
   }
   // autocomplete over a player list; onPick(player). opts.history: true adds former players and the full current squads
   // from data/history.json (loaded on the first search), "current" adds only this season's squad players
@@ -36,7 +36,7 @@ window.OP = (() => {
     input.setAttribute("autocapitalize", "off"); input.setAttribute("autocorrect", "off"); input.setAttribute("spellcheck", "false"); input.setAttribute("enterkeyhint", "search");
     let hits = [], sel = 0;
     const draw = () => {
-      ul.innerHTML = hits.map((p, i) => `<li role="option" data-i="${i}" aria-selected="${i === sel}">${crest(p.teamId)}<span><b>${esc(p.full)}</b><small>${p.former ? `${esc(p.team)} · former · ${esc(p.former)}` : `${esc(p.team)} · ${SHORT[p.pos]}`}</small></span></li>`).join("");
+      ul.innerHTML = hits.map((p, i) => `<li role="option" data-i="${i}" aria-selected="${i === sel}">${crest(p.teamId)}<span><b>${esc(p.full)}</b><small>${p.former ? `${esc(p.team)} · ${p.legend ? "legend" : "former"} · ${esc(p.former)}` : `${esc(p.team)} · ${SHORT[p.pos]}`}</small></span></li>`).join("");
       ul.hidden = !hits.length;
     };
     input.addEventListener("input", () => {
@@ -51,7 +51,7 @@ window.OP = (() => {
           const cur = list(), ids = new Set(cur.map(p => p.id));
           const more = histFind(q).filter(p => !ids.has(p.id) && (opts.history !== "current" || !p.former)).map(p => [rank(p), p]);
           const mine = cur.map(p => [rank(p), p]).filter(x => x[0] < 9);
-          hits = mine.concat(more).sort((a, b) => a[0] - b[0] || !!a[1].former - !!b[1].former || (b[1].apps || 0) - (a[1].apps || 0)).slice(0, 8).map(x => x[1]);
+          hits = mine.concat(more).sort((a, b) => a[0] - b[0] || !!a[1].former - !!b[1].former || (a[1].f || 3) - (b[1].f || 3) || (b[1].apps || 0) - (a[1].apps || 0)).slice(0, 8).map(x => x[1]);
         }
       }
       draw();
@@ -67,25 +67,60 @@ window.OP = (() => {
     input.addEventListener("blur", () => setTimeout(() => ul.hidden = true, 120));
     function choose(i) { const p = hits[i]; if (!p) return; input.value = ""; hits = []; ul.hidden = true; onPick(p); }
   }
-  // ---- former players: data/history.json (every league appearance in our 8 leagues since 2015), loaded lazily
-  // player: { id, full, name, flag, pos (main), born, teams: [club ids, latest first], last (season start year), apps, teamId, team, former }
+  // ---- former players: data/history.json (every league appearance in our 8 leagues since 2010) + data/legends.json, loaded lazily
+  // player: { id, full, name, flag, pos (main), born, teams: [club ids, latest first], last (season start year), apps, f (fame 1-3), teamId, team, former }
   let HIST = null, histP = null;
   function history() {
-    return histP || (histP = Promise.all([fetch("data/history.json").then(r => r.ok ? r.json() : null), load().catch(() => [])]).then(([d, cur]) => {
+    return histP || (histP = Promise.all([fetch("data/history.json").then(r => r.ok ? r.json() : null), load().catch(() => []), legends()]).then(([d, cur, L]) => {
       if (!d) return null;
       const FN = {}, TL = {}, yr = new Date().getFullYear();  // nation names and leagues from this season's players
       (cur || []).forEach(p => { if (p.flag) FN[p.flag] = p.nat; TL[p.teamId] = [p.lg, p.league]; });
       const byId = {}, idx = {}, curS = Math.max(0, ...Object.values(d.seasons || {}).flat());
       for (const id in d.players) {
-        const [full, fl, pos, born, teams, last, apps] = d.players[id];
-        const p = { id: +id, full, name: full, nf: norm(full), flag: fl, pos, born, teams, last, apps, teamId: teams[0], team: d.clubs[teams[0]] || "", former: last < curS ? `${last}/${String(last + 1).slice(2)}` : "", nat: FN[fl] || "", g: 0, a: 0, min: 0, r: null, no: null };
+        const [full, fl, pos, born, teams, last, apps, f] = d.players[id];
+        const p = { id: +id, full, name: full, nf: norm(full), flag: fl, pos, born, teams, last, apps, f: f || 3, teamId: teams[0], team: d.clubs[teams[0]] || "", former: last < curS ? `${last}/${String(last + 1).slice(2)}` : "", nat: FN[fl] || "", g: 0, a: 0, min: 0, r: null, no: null };
         if (!p.former) { const t = TL[p.teamId] || []; p.lg = t[0] || ""; p.league = t[1] || ""; p.age = born ? yr - born : null; }
         byId[id] = p;
         new Set(p.nf.split(" ").map(w => w.slice(0, 2))).forEach(k => k.length === 2 && (idx[k] = idx[k] || []).push(p));
       }
+      // legends (data/legends.json, from Wikidata): earlier eras, ids "w<number>", careers with years in p.car
+      if (L) {
+        Object.assign(d.clubs, L.clubs);
+        // full careers for players we already have from the API: older clubs are added after the API ones, nothing is replaced
+        for (const id in L.ext || {}) { const p = byId[id]; if (!p) continue; p.car = L.ext[id]; if (L.extf && L.extf[id]) p.f = Math.min(p.f || 3, L.extf[id]); L.ext[id].forEach(c => c[0] > 0 && !p.teams.includes(c[0]) && p.teams.push(c[0])); }
+        for (const id in L.players) {
+          const [full, fl, pos, born, teams, last, apps, f, car, nt, nat, sl] = L.players[id];
+          const y0 = Math.min(...car.map(c => c[1] || 9999)), p = { id, legend: true, full, name: full, nf: norm(full), flag: fl, pos, born, teams, last, apps, f, car, nt, teamId: teams[0], team: d.clubs[teams[0]] || "", former: y0 < 9999 ? `${y0}–${last || ""}` : "legend", sl: sl || 0, nat: nat || FN[fl] || "", g: 0, a: 0, min: 0, r: null, no: null };
+          byId[id] = p;
+          new Set(p.nf.split(" ").map(w => w.slice(0, 2))).forEach(k => k.length === 2 && (idx[k] = idx[k] || []).push(p));
+        }
+      }
       return HIST = { byId, idx, clubs: d.clubs, season: curS };
     }).catch(() => null));
   }
+  // legends and managers (Wikidata, CC0): separate files, loaded only with history / by the games that use them
+  let legP = null, mgrP = null;
+  const legends = () => legP || (legP = fetch("data/legends.json").then(r => r.ok ? r.json() : null).catch(() => null));
+  const managers = () => mgrP || (mgrP = fetch("data/managers.json").then(r => r.ok ? r.json() : null).catch(() => null));
+  // "Manager: Ajax (1985–88), Barcelona (1988–96)" for a player who became a head coach, or "" (managers.json, Wikidata)
+  const mgrLine = id => managers().then(M => {
+    if (!M) return "";
+    const m = Object.values(M.managers).find(x => String(x[6]) === String(id));
+    if (!m || !m[4].length) return "";
+    const yy = j => j[1] ? ` (${j[1]}${j[2] && j[2] !== j[1] ? "–" + String(j[2]).slice(2) : j[2] ? "" : "–"})` : "";
+    return "Manager: " + m[4].map(j => (j[0] ? M.clubs[j[0]] || "" : j[3] || "") + yy(j)).filter(x => x && !x.startsWith(" ")).slice(-6).join(", ");
+  });
+  // why a player does not fit a club x condition square (Grid, Tic-Tac-Toe): "Yan Couto never played for Como"
+  function whyNot(p, r, c) {
+    const atClub = p.teamId === r.id || playedFor(p.id, r.id);
+    if (!atClub) return `Not a match: ${p.full} never played for ${r.name}`;
+    const label = c.text || c.name || "";
+    if (p.teamId !== r.id && !c.h) return `Not a match: ${p.full} is not at ${r.name} this season (${label} counts this season only)`;
+    if (/^Played for /.test(label)) return `Not a match: ${p.full} never ${label.charAt(0).toLowerCase() + label.slice(1)}`;
+    return `Not a match: ${p.full} played for ${r.name}, but not ${label}`;
+  }
+  // flash a square red and shake it
+  const missFlash = el => { if (!el) return; el.classList.remove("missflash"); void el.offsetWidth; el.classList.add("missflash"); setTimeout(() => el.classList.remove("missflash"), 900); };
   // players with a name word that starts with the query (indexed by its first two letters)
   const histFind = q => HIST ? (HIST.idx[q.slice(0, 2)] || []).filter(p => (" " + p.nf).includes(" " + q)) : [];
   // did this player play for this club in our leagues (this season or earlier)? false until history has loaded
@@ -226,5 +261,5 @@ window.OP = (() => {
   }
   // daily seed: same puzzle for everyone on a given day and difficulty
   const daySeed = (game, lv) => { let h = 2166136261; for (const c of game + lv) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (today() * 31 + (h >>> 0)) | 0; };
-  return { history, playedFor, histInfo: id => HIST && HIST.byId[id] || null, reveal, sheet, share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, load, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
+  return { history, legends, managers, histClubs: () => HIST ? HIST.clubs : {}, histAll: () => HIST ? HIST.byId : {}, mgrLine, whyNot, missFlash, playedFor, histInfo: id => HIST && HIST.byId[id] || null, reveal, sheet, share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, load, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
 })();

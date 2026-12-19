@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797703058">
+<link rel="stylesheet" href="site.css?v=1797703314">
 <style>
 .top{padding:clamp(28px,4vw,48px) max(5vw,16px) 0}
 .top .wrap{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:0}
@@ -97,6 +97,9 @@ table.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;f
 .sq td.l b{display:block}.sq td.l small{color:#8a82a3}
 a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;text-underline-offset:3px}
 .tsec{font:800 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b6480;margin:6px 0 10px}
+a.clk{color:inherit;text-decoration:none}a.clk:hover{text-decoration:underline;text-underline-offset:3px}
+.th a.tcl{display:inline-flex;align-items:center;min-height:36px;margin-top:10px;padding:0 14px;border-radius:999px;background:#c3b2ff;color:#1d0f38;font:800 13px Inter,sans-serif;text-decoration:none}
+.th a.tcl:hover{background:#d6c9ff}
 </style>
 </head>
 <body>
@@ -156,7 +159,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ZC = d => /relegation/i.test(d) ? (/play/i.test(d) ? "#ff8f9a" : "#ff5c6c") : /1\/8|round of 16/i.test(d) ? "#5b8cff" : /play.?off/i.test(d) ? "#ff9f43" : /champions league/i.test(d) ? "#5b8cff" : /europa league/i.test(d) ? "#ff9f43" : /conference/i.test(d) ? "#2fbf71" : /promotion|1\/8|round of 16/i.test(d) ? "#5b8cff" : "#9b8fc4";
 const ZL = d => d.replace(/^Promotion\s*-\s*/i, "");
-let data;
+let data, CLUBS = new Set();
 function show(code) {
   const c = data.comps.find(x => x.code === code) || data.comps[0];
   $("tabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c.code));
@@ -165,7 +168,7 @@ function show(code) {
     const next = c.rows[i + 1], cut = next && next.zone !== r.zone;
     const tid = (/teams\/(\d+)/.exec(r.logo || "") || [])[1];
     return `<tr${cut ? ' class="cut"' : ""}${tid ? ` data-tid="${tid}" tabindex="0" title="See ${esc(r.team)} stats"` : ""}><td class="l rk"${r.zone ? ` style="--z:${ZC(r.zone)}" title="${esc(ZL(r.zone))}"` : ""}>${r.rank}</td>`
-      + `<td class="l tm"><span>${r.logo ? `<img src="${esc(r.logo)}" alt="" loading="lazy" width="22" height="22">` : ""}${esc(r.team)}</span></td>`
+      + `<td class="l tm"><span>${r.logo ? `<img src="${esc(r.logo)}" alt="" loading="lazy" width="22" height="22">` : ""}${tid && CLUBS.has(+tid) ? `<a class="clk" href="club.html?id=${Number(tid)}">${esc(r.team)}</a>` : esc(r.team)}</span></td>`
       + `<td>${r.p}</td><td class="hide-s">${r.w}</td><td class="hide-s">${r.d}</td><td class="hide-s">${r.l}</td><td class="hide-s">${r.gf}</td><td class="hide-s">${r.ga}</td>`
       + `<td>${r.gd > 0 ? "+" : ""}${r.gd}</td><td class="pt">${r.pts}</td>`
       + `<td class="hide-s"><span class="fm" title="${esc(r.form || "")}">${[...(r.form || "")].map(f => `<i class="${esc(f)}"></i>`).join("")}</span></td></tr>`;
@@ -220,7 +223,7 @@ async function teamSheet(tid) {
   const el = document.createElement("div"); el.className = "tsheet";
   const rowsHtml = list => list.map(p => `<tr><td class="l"><b>${PL(p)}</b><small>${esc(({ G: "GK", D: "DEF", M: "MID", F: "FWD" })[p.pos] || p.pos || "")}${p.no ? " · #" + p.no : ""}</small></td><td>${p.apps}</td><td>${(p.min || 0).toLocaleString("en")}</td><td>${p.g}</td><td>${p.a}</td><td>${p.r ? p.r.toFixed(1) : "–"}</td></tr>`).join("");
   let sortK = "min";
-  el.innerHTML = `<div class="in" role="dialog" aria-label="${esc(r.team)} stats"><div class="th"><img src="crests/${Number(tid)}.png" alt="" onerror="this.src='${esc(r.logo)}'"><div><h2>${esc(r.team)}</h2><p>${esc(c.name)} · ${r.rank}${["th","st","nd","rd"][(r.rank % 100 > 10 && r.rank % 100 < 14) ? 0 : (r.rank % 10 < 4 ? r.rank % 10 : 0)]} · ${r.pts} pts</p></div><button type="button" id="tsx">Close</button></div>
+  el.innerHTML = `<div class="in" role="dialog" aria-label="${esc(r.team)} stats"><div class="th"><img src="crests/${Number(tid)}.png" alt="" onerror="this.src='${esc(r.logo)}'"><div><h2>${esc(r.team)}</h2><p>${esc(c.name)} · ${r.rank}${["th","st","nd","rd"][(r.rank % 100 > 10 && r.rank % 100 < 14) ? 0 : (r.rank % 10 < 4 ? r.rank % 10 : 0)]} · ${r.pts} pts</p>${CLUBS.has(+tid) ? `<a class="tcl" href="club.html?id=${Number(tid)}">Club page</a>` : ""}</div><button type="button" id="tsx">Close</button></div>
     <div class="tb"><div class="tnums"><div><b>${r.w}-${r.d}-${r.l}</b><span>Won-drawn-lost</span></div><div><b>${r.gf}</b><span>Goals for</span></div><div><b>${r.ga}</b><span>Goals against</span></div><div><b><span class="fm" style="display:inline-flex">${[...(r.form || "")].map(f => `<i class="${esc(f)}"></i>`).join("")}</span></b><span>Last 5</span></div></div>
     ${ps.length ? `<p class="tsec">Team leaders</p><div class="tcards">${[["Goals", p => p.g, v => v], ["Assists", p => p.a, v => v], ["Overplay Rating", p => p.min >= 450 ? p.r : null, v => v.toFixed(1)], ["Minutes", p => p.min, v => v.toLocaleString("en")]].map(([t, f, fm]) => { const tp = topN(ps, f, 3); return tp.length ? card(t, tp, fm, false) : ""; }).join("")}</div>
     <p class="tsec">Squad (${ps.length} players with 450+ minutes) · ${sum("g")} goals, ${sum("a")} assists</p>
@@ -233,9 +236,10 @@ async function teamSheet(tid) {
   el.querySelectorAll(".sq th").forEach(th => th.onclick = () => { sortK = th.dataset.k; draw(); });
   draw(); el.querySelector("#tsx").focus();
 }
-document.addEventListener("click", e => { const tr = e.target.closest("tr[data-tid]"); if (tr) teamSheet(tr.dataset.tid); });
-document.addEventListener("keydown", e => { if (e.key === "Enter") { const tr = e.target.closest && e.target.closest("tr[data-tid]"); if (tr) teamSheet(tr.dataset.tid); } });
-fetch("data/tables.json").then(r => r.json()).then(d => {
+document.addEventListener("click", e => { if (e.target.closest("a")) return; const tr = e.target.closest("tr[data-tid]"); if (tr) teamSheet(tr.dataset.tid); });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && !(e.target.closest && e.target.closest("a"))) { const tr = e.target.closest && e.target.closest("tr[data-tid]"); if (tr) teamSheet(tr.dataset.tid); } });
+const clubsP = fetch("data/clubs.json").then(r => r.ok ? r.json() : []).then(l => { CLUBS = new Set((l || []).map(x => x[0])); }).catch(() => {});
+fetch("data/tables.json").then(r => r.json()).then(d => clubsP.then(() => d)).then(d => {
   data = d;
   if (d.updated) { $("upd").textContent = "Updated " + d.updated; $("upd").hidden = false; }
   $("tabs").innerHTML = d.comps.map(c => `<button type="button" data-c="${esc(c.code)}" aria-pressed="false">${esc(c.name)}</button>`).join("");
@@ -245,6 +249,6 @@ fetch("data/tables.json").then(r => r.json()).then(d => {
 }).catch(() => { $("title").textContent = "Tables could not load. Try again later."; });
 }
 </script>
-<script src="acct.js?v=1797703147"></script>
+<script src="acct.js?v=1797703314"></script>
 </body>
 </html>

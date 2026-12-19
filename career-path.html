@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797703058">
-<link rel="stylesheet" href="games.css?v=1797700700">
+<link rel="stylesheet" href="site.css?v=1797703314">
+<link rel="stylesheet" href="games.css?v=1797703314">
 <style>
 .cp{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
 .path{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:0;padding:clamp(18px,4vh,40px) 14px;align-items:start}
@@ -84,8 +84,8 @@
 <main>
   <div class="wrap">
     <div class="ghead">
-      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Career <em>Path</em></h1><p class="gsub">These are the clubs one current player has moved between, oldest first, with the year of each move. His current club is hidden. Name him in five guesses. Every miss unlocks a clue: position, nation, age, then the current club. Fees are shown at the end.</p></div>
-      <div class="hright"><div id="diff"></div><div class="gmodes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button></div></div>
+      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Career <em>Path</em></h1><p class="gsub">These are the clubs one current player has moved between, oldest first, with the year of each move. His current club is hidden. Name him in five guesses. Every miss unlocks a clue: position, nation, age, then the current club. Fees are shown at the end. Legends: the clubs of a star from any era, with the years he played there.</p></div>
+      <div class="hright"><div id="diff"></div><div class="gmodes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button><button data-m="legends" aria-pressed="false">Legends</button></div></div>
     </div>
     <div class="cp" data-fit>
       <div>
@@ -94,7 +94,7 @@
         <div class="tries" id="tries"></div>
         <div id="end"></div>
       </div>
-      <aside class="panel side"><h3>Clues</h3><div id="hints" style="display:contents"></div></aside>
+      <aside class="panel side"><h3>Clues</h3><div id="hints" style="display:contents"></div><p class="src" style="color:#7d6db3;font-size:12px;margin:8px 0 0">Historical player data: Wikidata (CC0).</p></aside>
     </div>
   </div>
 </main>
@@ -103,11 +103,11 @@
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
     <p class="flinks"><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="index.html#collaborate">Work with us</a><a href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener">Instagram</a></p>
-    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797690301"></script>
-<script src="acct.js?v=1797703147"></script>
+<script src="games.js?v=1797703314"></script>
+<script src="acct.js?v=1797703314"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;
@@ -136,12 +136,23 @@ Promise.all([load(), fetch("data/transfers.json").then(r => r.json())]).then(([p
   OP.search($("in"), () => all, guess, { history: true });  // former players and full current squads too
   start();
 });
-const dkey = () => "cpath.daily." + lv;
+const dkey = () => (mode === "legends" ? "cpath.legend." : "cpath.daily.") + lv;
+let lcands = null;
+// Legends: careers from data/legends.json (Wikidata), clubs with the years he played there
+function legendCands() {
+  return lcands ? Promise.resolve(lcands) : OP.history().then(H => {
+    lcands = Object.values(H ? H.byId : {}).filter(p => (p.legend || p.former) && p.car && new Set(p.car.map(c => c[0])).size >= 3 && p.car.length <= 8 && p.car.every(c => c[1]))
+      .map(p => Object.assign(p, { legend: p.legend || "api", path: p.car.map(c => ({ id: c[0], name: H.clubs[c[0]] || "", y: c[1], y1: c[2] })) }))
+      .filter(p => p.path.every(s => s.name)).sort((a, b) => String(a.id).localeCompare(String(b.id)));
+    return lcands;
+  });
+}
 function start() {
-  const pl = OP.pool(cands, lv);
-  ans = mode === "daily" ? pl[Math.floor(seeded(OP.daySeed("careerpath", lv))() * pl.length)] : pl[Math.floor(Math.random() * pl.length)];
+  if (mode === "legends" && !lcands) return legendCands().then(() => mode === "legends" && start());
+  const pl = mode === "legends" ? lcands.filter(p => lv === "easy" ? p.f === 1 : lv === "medium" ? p.f === 1 || p.sl >= 40 || (!p.legend && p.f <= 2) : true) : OP.pool(cands, lv);
+  ans = mode === "daily" || mode === "legends" ? pl[Math.floor(seeded(OP.daySeed("careerpath", lv))() * pl.length)] : pl[Math.floor(Math.random() * pl.length)];
   path = ans.path; tries = []; over = false; $("end").innerHTML = ""; $("in").disabled = false; $("in").value = ""; document.querySelector(".ask").hidden = false;
-  if (mode === "daily") { const s = store.get(dkey(), null); if (s && s.day === today() && s.a === ans.id) { tries = s.t.map(id => byId[id] || OP.histInfo(id)).filter(Boolean); if (tries.length < s.t.length && !histTried) { histTried = true; OP.history().then(() => { if (mode === "daily" && !over) start(); }); } } }
+  if (mode !== "free") { const s = store.get(dkey(), null); if (s && s.day === today() && s.a === ans.id) { tries = s.t.map(id => byId[id] || OP.histInfo(id)).filter(Boolean); if (tries.length < s.t.length && !histTried) { histTried = true; OP.history().then(() => { if (mode === "daily" && !over) start(); }); } } }
   render();
   if (tries.some(p => p.id === ans.id) || tries.length >= MAX) finish(true);
 }
@@ -152,12 +163,13 @@ function render() {
   $("path").style.setProperty("--n", n); $("path").style.setProperty("--m", Math.min(4, n)); $("path").classList.toggle("many", n >= 7);
   $("path").innerHTML = path.map((s, i) => {
     const last = i === n - 1, hide = last && !showCur;
-    const yrs = i === 0 ? `until ${path[1].y}` : last ? `${s.y} to now` : s.y === path[i + 1].y ? `${s.y}` : `${s.y} to ${path[i + 1].y}`;
+    const yrs = ans.legend ? `${s.y}${s.y1 && s.y1 !== s.y ? "–" + s.y1 : s.y1 ? "" : "–"}` : i === 0 ? `until ${path[1].y}` : last ? `${s.y} to now` : s.y === path[i + 1].y ? `${s.y}` : `${s.y} to ${path[i + 1].y}`;
     const fee = over && i > 0 ? feeText(s.fee) : "";
-    return `<div class="stop${s.loan ? " loan" : ""}${hide ? " q" : ""}"><div class="dot">${hide ? "?" : crest(s.id)}</div><b>${hide ? "Current club" : esc(s.name)}</b><span>${yrs}</span>${s.loan ? "<em>Loan</em>" : ""}${fee && !s.loan ? `<i class="fee" style="font-style:normal">${esc(fee)}</i>` : ""}</div>`;
+    return `<div class="stop${s.loan ? " loan" : ""}${hide ? " q" : ""}"><div class="dot">${hide ? "?" : crest(s.id)}</div><b>${hide ? (ans.legend ? "Last club" : "Current club") : esc(s.name)}</b><span>${yrs}</span>${s.loan ? "<em>Loan</em>" : ""}${fee && !s.loan ? `<i class="fee" style="font-style:normal">${esc(fee)}</i>` : ""}</div>`;
   }).join("");
   const m = misses(), A = ans;
-  const H = [["Position", OP.POS[A.pos], ""], ["Nation", esc(A.nat), flag(A.flag)], ["Age", A.age, ""], ["Current club", esc(A.team), crest(A.teamId)]];
+  const H = A.legend ? [["Position", OP.POS[A.pos], ""], ["Nation", esc(A.nat), flag(A.flag)], ["Born", A.born, ""], ["Last club", esc(A.team), crest(A.teamId)]]
+    : [["Position", OP.POS[A.pos], ""], ["Nation", esc(A.nat), flag(A.flag)], ["Age", A.age, ""], ["Current club", esc(A.team), crest(A.teamId)]];
   $("hints").innerHTML = H.map(([k, v, ic], i) => over || m > i ? `<div class="clu">${ic}<span><small>${k}</small>${v}</span></div>` : `<div class="clu lock"><span><small>${k}</small>After miss ${i + 1}</span></div>`).join("");
   $("tries").innerHTML = tries.filter(p => p.id !== ans.id).map(p => `<span>${esc(p.full)}</span>`).join("");
   $("lft").textContent = MAX - tries.length;
@@ -166,20 +178,21 @@ function guess(p) {
   if (over) return;
   if (tries.some(t => t.id === p.id)) return toast("Already guessed");
   tries.push(p);
-  if (mode === "daily") store.set(dkey(), { day: today(), a: ans.id, t: tries.map(t => t.id) });
+  if (mode !== "free") store.set(dkey(), { day: today(), a: ans.id, t: tries.map(t => t.id) });
   if (p.id === ans.id || tries.length >= MAX) return finish(false);
-  toast("Not him"); render();
+  const m = misses(); toast(`Not ${p.full}. ${MAX - tries.length} guess${MAX - tries.length === 1 ? "" : "es"} left${m <= 4 ? " · new clue unlocked" : ""}`, 2600); render(); OP.missFlash($("tries").lastElementChild);
 }
 function finish(restored) {
   over = true; $("in").disabled = true; document.querySelector(".ask").hidden = true; render();
   const won = tries.some(p => p.id === ans.id);
   if (!restored) OP.record("careerpath", { best: won ? MAX + 1 - tries.length : 0 });
-  const txt = `Overplay Career Path${mode === "daily" ? " " + OP.dayLabel() : ""} (${OP.LEVELS[lv][0]}) ${won ? tries.length : "X"}/${MAX}\n${tries.map(p => p.id === ans.id ? "■" : "□").join("")}\noverplay.info/career-path.html`;
+  const txt = `Overplay Career Path${mode === "legends" ? " Legends" : ""}${mode !== "free" ? " " + OP.dayLabel() : ""} (${OP.LEVELS[lv][0]}) ${won ? tries.length : "X"}/${MAX}\n${tries.map(p => p.id === ans.id ? "■" : "□").join("")}\noverplay.info/career-path.html`;
   $("end").innerHTML = `<div class="gend pop"><span class="k">${won ? `Got him in ${tries.length}` : "Out of guesses"} · ${OP.LEVELS[lv][0]}</span><h2>${esc(ans.full)}</h2>
-    <div class="m"><span>${crest(ans.teamId)}${esc(ans.team)}</span><span>${flag(ans.flag)}${esc(ans.nat)}</span><span>${OP.SHORT[ans.pos]}</span><span>Age ${ans.age}</span></div>
-    <div class="row">${mode === "daily" ? `<button class="gbtn" id="cp">Copy result</button><button class="gbtn ghost" id="fr">Play unlimited</button>` : `<button class="gbtn" id="nx">Next player</button><button class="gbtn ghost" id="cp">Copy result</button>`}</div></div>`;
+    <div class="m"><span>${crest(ans.teamId)}${esc(ans.team)}</span><span>${flag(ans.flag)}${esc(ans.nat)}</span><span>${OP.SHORT[ans.pos]}</span><span>${ans.legend ? "Born " + ans.born : "Age " + ans.age}</span></div>
+    <div class="row">${mode !== "free" ? `<button class="gbtn" id="cp">Copy result</button><button class="gbtn ghost" id="fr">Play unlimited</button>` : `<button class="gbtn" id="nx">Next player</button><button class="gbtn ghost" id="cp">Copy result</button>`}</div></div>`;
   $("cp").onclick = () => OP.share(txt);
   if (!restored) OP.reveal($("end"));
+  if (ans.legend) OP.mgrLine(ans.id).then(t => { const m = $("end").querySelector(".m"); if (t && m) m.insertAdjacentHTML("afterend", `<p class="m" style="margin-top:4px">${esc(t)}</p>`); });
   if ($("nx")) $("nx").onclick = start;
   if ($("fr")) $("fr").onclick = () => setMode("free");
 }
