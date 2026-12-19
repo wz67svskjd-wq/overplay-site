@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797638066">
-<link rel="stylesheet" href="games.css?v=1797638066">
+<link rel="stylesheet" href="site.css?v=1797640499">
+<link rel="stylesheet" href="games.css?v=1797640499">
 <style>
 .cx{display:grid;grid-template-columns:minmax(0,760px) 230px;gap:18px;align-items:start}
 .cg{display:grid;gap:8px;--h:clamp(52px,calc((var(--fit,600px) - 80px) / 4 - 8px),96px)}
@@ -47,7 +47,7 @@
 .legend span{display:flex;align-items:center;gap:8px}.legend i{width:14px;height:14px;border-radius:4px}
 #end:empty{display:none}
 .cg.done{--h:clamp(44px,calc((var(--fit,600px) - 150px) / 4 - 8px),84px)}
-.cg.done .gend{padding:12px 16px}.cg.done .gend h2{font-size:clamp(26px,3vw,36px)}
+.cg.done .gend{padding:12px 16px;background:var(--w)}.cg.done .gend h2{font-size:clamp(26px,3vw,36px)}
 @media(max-width:900px){
   .cx{grid-template-columns:1fr;gap:8px}
   .side{order:-1;padding:8px 12px;grid-template-columns:1fr auto;align-items:center}
@@ -80,7 +80,7 @@
 <main>
   <div class="wrap">
     <div class="ghead">
-      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Football <em>Connections</em></h1><p class="gsub">Sixteen players hide four groups of four: teammates, compatriots, a position in one league, or a stat from this season. Pick four and submit. Four mistakes and it's over. Every player belongs to exactly one group. Colours run from easiest (yellow) to hardest (lavender).</p></div>
+      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Football <em>Connections</em></h1><p class="gsub">Sixteen players hide four groups of four: teammates, compatriots, a position in one league, or a stat from this season. Pick four and submit. Four mistakes and it's over. Every player belongs to exactly one group, and each colour stands for one kind of link.</p></div>
       <div class="hright"><div id="diff"></div><div class="gmodes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button></div></div>
     </div>
     <div class="cx" data-fit>
@@ -102,8 +102,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797638066"></script>
-<script src="acct.js?v=1797638066"></script>
+<script src="games.js?v=1797640499"></script>
+<script src="acct.js?v=1797640499"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;
@@ -221,15 +221,15 @@ function finish(restored) {
   render(); $("acts").hidden = true; $("tiles").innerHTML = ""; document.querySelector(".cg").classList.add("done");
   if (!restored) OP.record("connections", { best: won ? 4 - mist + 1 : 0 });
   const L = "ABCD";
-  const txt = `Overplay Connections${mode === "daily" ? " " + today() : ""} (${OP.LEVELS[lv][0]})\n${won ? `Solved with ${mist} mistake${mist === 1 ? "" : "s"}` : "Not solved"}\n${hist.map(h => h.map(id => L[groups[groupOf(id)].kind]).join("")).join("\n")}\noverplay.info/connections.html`;
-  $("end").innerHTML = `<div class="gend pop"><span class="k">${OP.LEVELS[lv][0]}</span><h2>${won ? (mist ? `Solved, ${mist} mistake${mist > 1 ? "s" : ""}` : "Perfect") : "Out of mistakes"}</h2>
+  const txt = `Overplay Connections${mode === "daily" ? " " + OP.dayLabel() : ""} (${OP.LEVELS[lv][0]})\n${won ? `Solved with ${mist} mistake${mist === 1 ? "" : "s"}` : "Not solved"}\n${hist.map(h => h.map(id => L[groups[groupOf(id)].kind]).join("")).join("\n")}\noverplay.info/connections.html`;
+  $("end").innerHTML = `<div class="gend pop"><span class="k">${won ? "Solved" : "Not solved"} · ${OP.LEVELS[lv][0]}</span><h2>${won ? (mist ? `Solved, ${mist} mistake${mist > 1 ? "s" : ""}` : "Perfect") : "Out of mistakes"}</h2>
     <div class="row">${mode === "daily" ? `<button class="gbtn" id="cp">Copy result</button><button class="gbtn ghost" id="fr">Play unlimited</button>` : `<button class="gbtn" id="nx">New puzzle</button><button class="gbtn ghost" id="cp">Copy result</button>`}</div></div>`;
   $("cp").onclick = () => OP.share(txt);
   if ($("nx")) $("nx").onclick = start;
   if ($("fr")) $("fr").onclick = () => setMode("free");
 }
 function setMode(m) { mode = m; $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === m)); if (all.length) start(); }
-$("modes").onclick = e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); };
+$("modes").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.m !== mode) setMode(b.dataset.m); };  // the active mode again would throw away the game in progress
 OP.diff("diff", "connections", l => { lv = l; if (all.length) start(); });
 
 </script>

@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797638066">
-<link rel="stylesheet" href="games.css?v=1797638066">
+<link rel="stylesheet" href="site.css?v=1797640499">
+<link rel="stylesheet" href="games.css?v=1797640499">
 <style>
 .tt{display:grid;grid-template-columns:auto 280px;justify-content:start;gap:18px;align-items:start}
 .opp{display:inline-flex;padding:4px;border-radius:999px;background:#0c0620;border:1.5px solid #3a2766;flex-wrap:wrap}
@@ -37,7 +37,8 @@
 .bd button.cell{aspect-ratio:1;border-radius:14px;border:2px dashed #3a2766;background:#120a2b;color:#7d6db3;font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;position:relative;transition:border-color .15s,background .15s}
 .bd button.cell:hover:not(:disabled){border-color:var(--lav);color:var(--w)}
 .bd button.cell:disabled{cursor:default}
-.bd button.cell.X,.bd button.cell.O{border:0;text-transform:none;letter-spacing:0;animation:pop .35s both}
+.bd button.cell.X,.bd button.cell.O{border:0;text-transform:none;letter-spacing:0}
+.bd button.cell.new{animation:pop .35s both}
 .bd button.cell.X{background:var(--lav);color:var(--pd)}.bd button.cell.O{background:#ff9f43;color:#2a1300}
 .bd button.cell .mk{font-family:Anton,Impact,sans-serif;font-size:clamp(34px,4.6vw,60px);line-height:.9}
 .bd button.cell .nm{font-size:clamp(10px,1.2vw,13px);font-weight:800;line-height:1.1;overflow-wrap:anywhere}
@@ -70,7 +71,7 @@
 @media(max-width:900px){
   .tt{grid-template-columns:1fr;gap:8px}
   .opp button{min-height:34px;padding:0 10px;font-size:12px}
-  .bd{width:min(100%,calc((var(--fit,700px) - 150px) / 3.6 * 4 + 24px));gap:5px;margin:0 auto}
+  .bd{width:min(100%,calc((var(--fit,560px) - 16px) / 3.6 * 4 + 16px));gap:5px;margin:0 auto}
   .bd .lbl{font-size:11px;gap:3px;padding:3px}.bd .lbl img.crest{width:28px;height:28px}.bd .lbl img.flag{width:28px;height:20px}.bd .lbl .big{font-size:20px}
   .bd .corner{font-size:11px}.bd button.cell{font-size:10px;padding:3px;border-radius:10px}.bd button.cell .nm{font-size:9px}.bd button.cell .mk{font-size:30px}
   .side{order:-1;padding:8px;gap:6px;grid-template-columns:1fr auto}.vs{gap:6px;grid-column:1/-1}.pl{padding:5px 8px;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}.pl .mk{font-size:22px;grid-row:span 2}.pl b{font-size:12px}.pl span{font-size:11px}
@@ -101,7 +102,7 @@
 <main>
   <div class="wrap">
     <div class="ghead">
-      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Football <em>Tic-Tac-Toe</em></h1><p class="gsub">Take turns claiming a square by naming a player who fits its club and its column this season. A wrong name loses your turn. Three in a row wins. Each player can be used once per game.</p></div>
+      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Football <em>Tic-Tac-Toe</em></h1><p class="gsub">Take turns claiming a square by naming a player who fits its club and its column this season. A wrong name loses your turn. Three in a row wins. Each player can be used once per game. Stuck? Pass; two passes in a row end the game in a draw. Online, each turn has 45 seconds.</p></div>
       <div class="hright"><div id="diff"></div><div class="opp" id="opp" role="group" aria-label="Opponent"><button data-o="bot" aria-pressed="true">vs Bot</button><button data-o="local" aria-pressed="false">2 players</button><button data-o="friend" aria-pressed="false">Play a friend</button><button data-o="quick" aria-pressed="false">Quick match</button></div></div>
     </div>
     <div id="app" data-fit></div>
@@ -115,8 +116,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797638066"></script>
-<script src="acct.js?v=1797638066"></script>
+<script src="games.js?v=1797640499"></script>
+<script src="acct.js?v=1797640499"></script>
 <script>
 
 const { esc, crest, flag, load, seeded, toast } = OP;
@@ -168,7 +169,7 @@ function make(rand, level) {
 function stopTimers() { clearTimeout(botT); clearInterval(clock); botT = clock = null; }
 // start a game; seed and first player come from the host when playing online
 function newGame(seed, first) {
-  stopTimers(); closeDlg();
+  stopTimers(); closeDlg(); document.body.classList.toggle("lv-hard", lv === "hard");
   const rand = seed != null ? seeded(seed) : Math.random;
   const g = make(rand, lv);
   if (!g) { app.innerHTML = `<div class="panel room"><p>Couldn't build a board for this difficulty.</p></div>`; return; }
@@ -186,18 +187,20 @@ const myTurn = () => !G.over && (OPPM === "local" || G.turn === mine());
 function render() {
   if (!G) return;
   const winSet = new Set(G.win || []);
-  let h = `<div class="lbl corner"><b>${G.turn === "X" ? "X" : "O"}</b><span>to play</span></div>` + G.C.map(c => `<div class="lbl">${c.html}</div>`).join("");
+  const wm = G.win ? G.board[G.win[0]].m : null;
+  let h = `<div class="lbl corner">${G.over ? (wm ? `<b>${wm}</b><span>wins</span>` : `<b>=</b><span>draw</span>`) : `<b>${G.turn}</b><span>to play</span>`}</div>` + G.C.map(c => `<div class="lbl">${c.html}</div>`).join("");
   G.R.forEach((r, i) => {
     h += `<div class="lbl">${crest(r.id)}<span>${esc(r.name)}</span></div>`;
     G.C.forEach((c, j) => {
       const k = i * 3 + j, v = G.board[k];
-      h += v ? `<button class="cell ${v.m}${winSet.has(k) ? " win" : ""}" disabled aria-label="${v.m}: ${esc(v.p.full)}"><span class="mk">${v.m}</span><span class="nm">${esc(v.p.full)}</span></button>`
+      h += v ? `<button class="cell ${v.m}${winSet.has(k) ? " win" : ""}${k === G.last ? " new" : ""}" disabled aria-label="${v.m}: ${esc(v.p.full)}"><span class="mk">${v.m}</span><span class="nm">${esc(v.p.full)}</span></button>`
         : `<button class="cell" data-k="${k}" ${myTurn() ? "" : "disabled"} aria-label="Claim ${esc(r.name)} and ${esc(c.text)}">+<span>Claim</span></button>`;
     });
   });
-  const who = G.over ? (G.win ? (names[G.board[G.win[0]].m] === "You" ? "You win" : `${esc(names[G.board[G.win[0]].m])} wins`) : "Draw") : OPPM === "local" ? `${esc(names[G.turn])} (${G.turn}) to play` : myTurn() ? "Your turn" : `${esc(names[G.turn])} is thinking…`;
+  const who = G.over ? (wm ? (OPPM === "local" ? `${esc(names[wm])} wins` : wm === mine() ? "You win" : `${esc(names[wm])} wins`) : "Draw") : OPPM === "local" ? `${esc(names[G.turn])} (${G.turn}) to play` : myTurn() ? "Your turn" : `${esc(names[G.turn])} is thinking…`;
+  G.last = -1;  // the pop animation plays once, on the square just claimed
   const pl = m => `<div class="pl ${m}${!G.over && G.turn === m ? " on" : ""}"><span class="mk">${m}</span><b>${esc(names[m])}</b><span>${series[m]} win${series[m] === 1 ? "" : "s"}</span></div>`;
-  app.innerHTML = `<div class="tt"><div class="bd" id="bd">${h}</div><aside class="panel side">
+  app.innerHTML = `<div class="tt"><div class="bd" id="bd" data-fit>${h}</div><aside class="panel side">
     <div class="vs">${pl("X")}${pl("O")}</div>
     <div class="turn" aria-live="polite">${who}<small>${esc(G.msg)}</small></div>
     ${OPPM === "friend" || OPPM === "quick" ? `<div class="timer" aria-hidden="true"><i id="tb" style="width:100%"></i></div>` : ""}
@@ -237,7 +240,7 @@ function apply(m, mv) {
   if (mv.t === "pass") { G.passes++; G.msg = mv.timeout ? `${who} ran out of time` : `${who} passed`; }
   else {
     const p = byId[mv.pid], k = mv.k, r = G.R[Math.floor(k / 3)], c = G.C[k % 3];
-    if (p && !G.board[k] && !G.used.has(p.id) && fits(p, r, c)) { G.board[k] = { m, p }; G.used.add(p.id); G.passes = 0; G.msg = `${who}: ${p.full}`; }
+    if (p && !G.board[k] && !G.used.has(p.id) && fits(p, r, c)) { G.board[k] = { m, p }; G.last = k; G.used.add(p.id); G.passes = 0; G.msg = `${who}: ${p.full}`; }
     else { G.passes = 0; G.msg = p ? `${who}: ${p.full} doesn't fit ${r.name} and ${c.text}` : `${who} missed`; }
   }
   const line = LINES.find(l => l.every(i => G.board[i] && G.board[i].m === m));
@@ -296,8 +299,9 @@ function setOpp(o, quiet) {
   leaveMP(); series = { X: 0, O: 0, D: 0 }; lastFirst = "O";
   if (o === "bot" || o === "local") newGame(); else if (o === "friend") friendRoom(); else quickMatch();
 }
-$("opp").onclick = e => { const b = e.target.closest("button"); if (b && all.length) setOpp(b.dataset.o); };
-OP.diff("diff", "tictactoe", l => { lv = l; if (!all.length) return; if (OPPM === "bot" || OPPM === "local") { series = { X: 0, O: 0, D: 0 }; newGame(); } else setOpp(OPPM); });
+$("opp").onclick = e => { const b = e.target.closest("button"); if (b && all.length && b.dataset.o !== OPPM) setOpp(b.dataset.o); };
+const picker = () => OP.diff("diff", "tictactoe", l => { lv = l; if (!all.length) return; if (OPPM === "bot" || OPPM === "local") { series = { X: 0, O: 0, D: 0 }; newGame(); } else setOpp(OPPM); });
+picker();
 /* ---------- online (Supabase Realtime, Overplay project), same approach as Budget XI ---------- */
 const UID = Math.random().toString(36).slice(2, 10);
 async function client() { const s = await ACCT.ready; if (!s.sb) throw new Error("offline"); return s.sb; }
@@ -329,14 +333,14 @@ async function joinRoom(code, host) {
 }
 async function beginMP(p) {
   MP.ready = true;
-  if (p.lv && OP.LEVELS[p.lv] && p.lv !== lv) { lv = p.lv; }
+  if (p.lv && OP.LEVELS[p.lv] && p.lv !== lv) { lv = p.lv; OP.store.set("lvl.tictactoe", lv); picker(); }
   const me = await myName();
   names = MP.host ? { X: me, O: MP.opp } : { X: MP.opp, O: me };
   newGame(p.seed, p.first);
 }
 addEventListener("op:leave", leaveMP); addEventListener("pagehide", leaveMP);
 function friendRoom() {
-  const code = Math.random().toString(36).slice(2, 6).toUpperCase().replace(/[^A-Z0-9]/g, "X").padEnd(4, "X");
+  const AB = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", code = Array.from({ length: 4 }, () => AB[Math.floor(Math.random() * AB.length)]).join("");
   const link = `${location.origin}${location.pathname}#room=${code}`;
   waitScreen("Room " + code, `Send this to your friend. ${OP.LEVELS[lv][0]} board. You are X and start; the game begins when they join.`, `<div class="code">${code}</div><button class="gbtn" id="cpl">Copy invite link</button><p style="color:#9d90c6">Got a code from a friend?</p><div style="display:flex;gap:8px"><input id="jc" maxlength="4" placeholder="CODE" aria-label="Room code"><button class="gbtn ghost" id="jb">Join</button></div>`);
   $("cpl").onclick = () => OP.share(link);

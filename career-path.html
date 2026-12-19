@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797638066">
-<link rel="stylesheet" href="games.css?v=1797638066">
+<link rel="stylesheet" href="site.css?v=1797640499">
+<link rel="stylesheet" href="games.css?v=1797640499">
 <style>
 .cp{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
 .path{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:0;padding:clamp(18px,4vh,40px) 14px;align-items:start}
@@ -36,6 +36,8 @@
 .stop span{font:700 12px Inter,sans-serif;color:#9d90c6}
 .stop em{font-style:normal;font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c3b2ff;border:1px solid #4a3590;border-radius:999px;padding:2px 7px}
 .stop .fee{font:800 11px Inter,sans-serif;color:var(--pd);background:var(--lav);border-radius:6px;padding:2px 6px}
+.stop b{hyphens:auto}
+.path.many .stop .dot{width:62px;height:62px}.path.many .stop .dot img{width:40px;height:40px}.path.many .stop::before{top:30px}.path.many .stop b{font-size:12px}.path.many .stop.q .dot{font-size:32px}
 .ask{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-top:12px}
 .ask .find{flex:1}
 .ask .left{text-align:right}.ask .left b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:32px;line-height:1}.ask .left span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6}
@@ -54,6 +56,7 @@
   .path{grid-template-columns:repeat(var(--m,4),minmax(0,1fr));row-gap:10px;padding:10px 6px}
   .stop::before{top:23px}.stop:nth-child(4n+1)::before{display:none}
   .stop .dot{width:48px;height:48px}.stop .dot img{width:32px;height:32px}.stop.q .dot{font-size:24px}
+  .path.many .stop .dot{width:48px;height:48px}.path.many .stop .dot img{width:32px;height:32px}.path.many .stop::before{top:23px}.path.many .stop b{font-size:11px}.path.many .stop.q .dot{font-size:24px}
   .stop b{font-size:11px}.stop span{font-size:10px}.stop em{font-size:8px;padding:1px 5px}
   .ask{padding:8px 10px;margin-top:8px}.ask .left b{font-size:24px}.ask .find input{padding:11px 12px;font-size:16px}
   .tries{margin-top:6px;min-height:0}
@@ -103,8 +106,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797638066"></script>
-<script src="acct.js?v=1797638066"></script>
+<script src="games.js?v=1797640499"></script>
+<script src="acct.js?v=1797640499"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;
@@ -121,7 +124,8 @@ Promise.all([load(), fetch("data/transfers.json").then(r => r.json())]).then(([p
     const st = [{ id: t[0].fromId, name: t[0].from, y: null }];
     for (const x of t) {
       const last = st[st.length - 1];
-      if (x.toId === last.id) { if (x.type && !last.fee) last.fee = x.type; continue; }
+      // a second record for the same move: a loan made permanent drops the loan tag and keeps the fee
+      if (x.toId === last.id) { if (last.loan && x.type && !/loan/i.test(x.type)) { last.loan = false; last.fee = x.type; } else if (x.type && !last.fee) last.fee = x.type; continue; }
       if (x.fromId !== last.id) return;
       st.push({ id: x.toId, name: x.to, y: +x.date.slice(0, 4), loan: /loan/i.test(x.type) && !/back|return/i.test(x.type), fee: x.type || "" });
     }
@@ -142,10 +146,10 @@ function start() {
   if (tries.some(p => p.id === ans.id) || tries.length >= MAX) finish(true);
 }
 const misses = () => tries.filter(p => p.id !== ans.id).length;
-function feeText(f) { return /€|\d/.test(f) ? f.replace(/\s+/g, "") : /free/i.test(f) ? "Free" : /loan/i.test(f) && !/back|return/i.test(f) ? "Loan" : ""; }
+function feeText(f) { return /free/i.test(f) ? "Free" : /\d/.test(f) ? f.replace(/\s+/g, "") : /loan/i.test(f) && !/back|return/i.test(f) ? "Loan" : ""; }
 function render() {
   const showCur = over || misses() >= 4, n = path.length;
-  $("path").style.setProperty("--n", n); $("path").style.setProperty("--m", Math.min(4, n));
+  $("path").style.setProperty("--n", n); $("path").style.setProperty("--m", Math.min(4, n)); $("path").classList.toggle("many", n >= 7);
   $("path").innerHTML = path.map((s, i) => {
     const last = i === n - 1, hide = last && !showCur;
     const yrs = i === 0 ? `until ${path[1].y}` : last ? `${s.y} to now` : s.y === path[i + 1].y ? `${s.y}` : `${s.y} to ${path[i + 1].y}`;
@@ -170,16 +174,16 @@ function finish(restored) {
   over = true; $("in").disabled = true; document.querySelector(".ask").hidden = true; render();
   const won = tries.some(p => p.id === ans.id);
   if (!restored) OP.record("careerpath", { best: won ? MAX + 1 - tries.length : 0 });
-  const txt = `Overplay Career Path${mode === "daily" ? " " + today() : ""} (${OP.LEVELS[lv][0]}) ${won ? tries.length : "X"}/${MAX}\n${tries.map(p => p.id === ans.id ? "■" : "□").join("")}\noverplay.info/career-path.html`;
+  const txt = `Overplay Career Path${mode === "daily" ? " " + OP.dayLabel() : ""} (${OP.LEVELS[lv][0]}) ${won ? tries.length : "X"}/${MAX}\n${tries.map(p => p.id === ans.id ? "■" : "□").join("")}\noverplay.info/career-path.html`;
   $("end").innerHTML = `<div class="gend pop"><span class="k">${won ? `Got him in ${tries.length}` : "Out of guesses"} · ${OP.LEVELS[lv][0]}</span><h2>${esc(ans.full)}</h2>
-    <div class="m">${crest(ans.teamId)}${esc(ans.team)} · ${flag(ans.flag)}${esc(ans.nat)} · ${OP.SHORT[ans.pos]} · ${ans.age}</div>
+    <div class="m"><span>${crest(ans.teamId)}${esc(ans.team)}</span>·<span>${flag(ans.flag)}${esc(ans.nat)}</span>·<span>${OP.SHORT[ans.pos]}</span>·<span>Age ${ans.age}</span></div>
     <div class="row">${mode === "daily" ? `<button class="gbtn" id="cp">Copy result</button><button class="gbtn ghost" id="fr">Play unlimited</button>` : `<button class="gbtn" id="nx">Next player</button><button class="gbtn ghost" id="cp">Copy result</button>`}</div></div>`;
   $("cp").onclick = () => OP.share(txt);
   if ($("nx")) $("nx").onclick = start;
   if ($("fr")) $("fr").onclick = () => setMode("free");
 }
 function setMode(m) { mode = m; $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === m)); if (cands.length) start(); }
-$("modes").onclick = e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); };
+$("modes").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.m !== mode) setMode(b.dataset.m); };  // the active mode again would throw away the game in progress
 OP.diff("diff", "careerpath", l => { lv = l; if (cands.length) start(); });
 
 </script>

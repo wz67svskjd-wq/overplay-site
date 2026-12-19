@@ -3,7 +3,9 @@ window.OP = (() => {
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const crest = id => id ? `<img class="crest" src="https://media.api-sports.io/football/teams/${Number(id)}.png" alt="" loading="lazy">` : "";
   const flag = code => code ? `<img class="flag" src="https://flagcdn.com/${esc(code)}.svg" alt="" loading="lazy">` : "";
-  const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  // search-friendly form: no accents, letters that don't decompose spelled out (Ødegaard = odegaard, Groß = gross), curly quotes and hyphens evened out
+  const LETTER = { "ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ı": "i", "’": "'", "‘": "'", "`": "'", "-": " " };
+  const norm = s => String(s).toLowerCase().replace(/[øæœßłđðþı’‘`-]/g, c => LETTER[c]).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ");
   const POS = { G: "Goalkeeper", D: "Defender", M: "Midfielder", F: "Forward" };
   const SHORT = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
   let cache;
@@ -17,9 +19,11 @@ window.OP = (() => {
   };
   // seeded random for daily puzzles
   const seeded = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const dayLabel = () => new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   const today = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
   function toast(msg) {
-    const t = document.createElement("div"); t.className = "toast pop"; t.textContent = msg; document.body.append(t);
+    document.querySelectorAll("body > .toast").forEach(x => x.remove());  // one message at a time, newest wins
+    const t = document.createElement("div"); t.className = "toast pop"; t.setAttribute("role", "status"); t.textContent = msg; document.body.append(t);
     setTimeout(() => t.remove(), 1800);
   }
   // autocomplete over a player list; onPick(player)
@@ -137,5 +141,5 @@ window.OP = (() => {
   }
   // daily seed: same puzzle for everyone on a given day and difficulty
   const daySeed = (game, lv) => { let h = 2166136261; for (const c of game + lv) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (today() * 31 + (h >>> 0)) | 0; };
-  return { share, record, daySeed, esc, crest, flag, norm, POS, SHORT, load, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
+  return { share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, load, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
 })();

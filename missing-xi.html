@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797638066">
-<link rel="stylesheet" href="games.css?v=1797638066">
+<link rel="stylesheet" href="site.css?v=1797640499">
+<link rel="stylesheet" href="games.css?v=1797640499">
 <style>
 .mx{display:grid;grid-template-columns:auto minmax(0,340px);justify-content:start;gap:18px;align-items:start}
 .pitch{position:relative;height:var(--fit,620px);max-height:640px;aspect-ratio:68/80;border-radius:18px;overflow:hidden;background:repeating-linear-gradient(0deg,#1b1040 0 10%,#1f1349 10% 20%);border:2px solid #3a2766}
@@ -106,8 +106,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797638066"></script>
-<script src="acct.js?v=1797638066"></script>
+<script src="games.js?v=1797640499"></script>
+<script src="acct.js?v=1797640499"></script>
 <script>
 
 const { esc, crest, store, load, seeded, today, toast } = OP;
@@ -172,15 +172,15 @@ function finish(restored) {
   over = true; $("in").disabled = true; $("in").closest(".find").hidden = true; document.querySelector(".side").classList.add("over"); render();
   const won = found.size === hidden.size, m = cur.m, team = cur.s === "h" ? m.h : m.a;
   if (!restored) OP.record("missingxi", { best: found.size });
-  const txt = `Overplay Missing XI${mode === "daily" ? " " + today() : ""} (${OP.LEVELS[lv][0]})\n${m.h} ${m.hg}-${m.ag} ${m.a}, ${team} XI\nFound ${found.size}/${hidden.size}, ${wrong.length} wrong\noverplay.info/missing-xi.html`;
-  $("end").innerHTML = `<div class="gend pop"><span class="k">${OP.LEVELS[lv][0]}</span><h2>${won ? (wrong.length ? "Full sheet" : "Perfect sheet") : `${found.size} of ${hidden.size}`}</h2>
+  const txt = `Overplay Missing XI${mode === "daily" ? " " + OP.dayLabel() : ""} (${OP.LEVELS[lv][0]})\n${m.h} ${m.hg}-${m.ag} ${m.a}, ${team} XI\nFound ${found.size}/${hidden.size}, ${wrong.length} wrong\noverplay.info/missing-xi.html`;
+  $("end").innerHTML = `<div class="gend pop"><span class="k">${won ? "All found" : "Sheet revealed"} · ${OP.LEVELS[lv][0]}</span><h2>${won ? (wrong.length ? "Full sheet" : "Perfect sheet") : `${found.size} of ${hidden.size} found`}</h2>
     <div class="row">${mode === "daily" ? `<button class="gbtn" id="cp">Copy result</button><button class="gbtn ghost" id="fr">Play unlimited</button>` : `<button class="gbtn" id="nx">Next line-up</button><button class="gbtn ghost" id="cp">Copy result</button>`}</div></div>`;
   $("cp").onclick = () => OP.share(txt);
   if ($("nx")) $("nx").onclick = start;
   if ($("fr")) $("fr").onclick = () => setMode("free");
 }
 function setMode(m) { mode = m; $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === m)); if (D) start(); }
-$("modes").onclick = e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); };
+$("modes").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.m !== mode) setMode(b.dataset.m); };  // the active mode again would throw away the game in progress
 OP.diff("diff", "missingxi", l => { lv = l; if (D) start(); });
 
 </script>
