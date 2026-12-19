@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797716544">
-<link rel="stylesheet" href="games.css?v=1797716544">
+<link rel="stylesheet" href="site.css?v=1797716755">
+<link rel="stylesheet" href="games.css?v=1797716755">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.mp{padding:0 max(4vw,16px) 64px}
@@ -381,11 +381,11 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797716544"></script>
-<script src="acct.js?v=1797716544"></script>
-<script src="pro.js?v=1797716544"></script>
-<script src="live.js?v=1797716544"></script>
-<script src="follow.js?v=1797716544"></script>
+<script src="games.js?v=1797716755"></script>
+<script src="acct.js?v=1797716755"></script>
+<script src="pro.js?v=1797716755"></script>
+<script src="live.js?v=1797716755"></script>
+<script src="follow.js?v=1797716755"></script>
 <script>
 
 const { esc } = OP;
@@ -596,12 +596,13 @@ function summary() {
 }
 // team colours for the stats: each club's own colour when it reads on the page, never two alike
 let COLS = null;
-get("data/colors.json").then(c => { COLS = c; if (D && (CUR === "stats" || CUR === "sum") && !$("tabs").hidden) draw(CUR); });
+let KITS = null;
+Promise.all([get("data/kit_colors.json"), get("data/colors.json")]).then(([k, c]) => { KITS = k; COLS = c; if (D && (CUR === "stats" || CUR === "sum") && !$("tabs").hidden) draw(CUR); });
 const rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
 const lum = h => { const [r, g, b] = rgb(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
 const cdist = (x, y) => { const a = rgb(x), b = rgb(y); return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]); };
 function tcol() {
-  const pick = (t, avoid) => ((t.col || (COLS && COLS[t.id]) || []).filter(c => /^#[0-9a-f]{6}$/i.test(c))).find(c => lum(c) < .7 && lum(c) > .012 && (!avoid || cdist(c, avoid) > 150));
+  const pick = (t, avoid) => ((KITS && KITS[t.id]) || t.col || (COLS && COLS[t.id]) || []).filter(c => /^#[0-9a-f]{6}$/i.test(c)).find(c => lum(c) < .7 && (!avoid || cdist(c, avoid) > 150));
   const h = pick(D.h) || "#2f1857", a = pick(D.a, h) || ["#1d8a9c", "#d9622b"].find(c => cdist(c, h) > 150);
   return [h, a];
 }
@@ -633,7 +634,7 @@ function statRows(keys, C, big) {
   });
   return out.join("");
 }
-const SGR = [["Top stats", ["xg", "sh", "sot", "cor", "pacc%"]], ["Shots", ["sh", "sot", "shIn", "shOut", "blk"]], ["Passes", ["pas", "pacc", "pacc%"]], ["Defence and goalkeeping", ["sv", "off"]], ["Discipline", ["fouls", "yc", "rc"]]];
+const SGR = [["Top stats", ["xg", "sh", "sot", "cor"]], ["Shots", ["shIn", "shOut", "blk"]], ["Passes", ["pas", "pacc", "pacc%"]], ["Defence and goalkeeping", ["sv", "off"]], ["Discipline", ["fouls", "yc", "rc"]]];
 function stats() {
   const s = statData(), C = tcol();
   const groups = SGR.map(g => { const r = statRows(g[1], C, g[0] === "Top stats"); return r ? `<h3 class="sgh">${g[0]}</h3>${r}` : ""; }).join("");
