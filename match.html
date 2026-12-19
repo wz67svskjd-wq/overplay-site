@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797703314">
-<link rel="stylesheet" href="games.css?v=1797703314">
+<link rel="stylesheet" href="site.css?v=1797704867">
+<link rel="stylesheet" href="games.css?v=1797704867">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.mp{padding:0 max(4vw,16px) 64px}
@@ -242,8 +242,7 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
-      <a href="matches.html" aria-current="page">Matches</a>
-      <a href="tables.html">Tables</a>
+      <a href="competition.html">Matches</a>
       <a href="rating.html">Rating</a>
       <a href="games.html">Games</a>
       <a href="blog.html">Blog</a>
@@ -255,7 +254,7 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
   </div>
 </nav>
 <header class="mh"><div class="wrap">
-  <div class="mtop"><a class="pback" id="back" href="matches.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg><span>Matches</span></a><div class="mmeta" id="meta"></div></div>
+  <div class="mtop"><a class="pback" id="back" href="competition.html#matches"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg><span>Matches</span></a><div class="mmeta" id="meta"></div></div>
   <div id="sb"></div>
 </div></header>
 <main class="mp"><div class="wrap"><div class="mtabs" id="tabs" role="group" aria-label="Match sections" hidden></div><div id="body"><div class="empty2">Loading match…</div></div></div></main>
@@ -264,12 +263,12 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
     <p class="flinks"><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="index.html#collaborate">Work with us</a><a href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener">Instagram</a></p>
-    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797703314"></script>
-<script src="acct.js?v=1797703314"></script>
-<script src="pro.js?v=1797703314"></script>
+<script src="games.js?v=1797704867"></script>
+<script src="acct.js?v=1797704867"></script>
+<script src="pro.js?v=1797704867"></script>
 <script>
 
 const { esc } = OP;
@@ -300,11 +299,11 @@ function when(ts, long) {
   const d = new Date(ts * 1000);
   return d.toLocaleDateString("en-GB", long ? { weekday: "long", day: "numeric", month: "long", year: "numeric" } : { weekday: "short", day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 }
-$("back").onclick = e => { try { if (document.referrer && new URL(document.referrer).origin === location.origin && /matches\.html/.test(document.referrer) && history.length > 1) { e.preventDefault(); history.back(); } } catch (er) {} };
+$("back").onclick = e => { try { if (document.referrer && new URL(document.referrer).origin === location.origin && /(matches|competition)\.html/.test(document.referrer) && history.length > 1) { e.preventDefault(); history.back(); } } catch (er) {} };
 
 function notFound(msg) {
   $("sb").innerHTML = `<h1 class="sr">Match</h1>`;
-  $("body").innerHTML = `<div class="empty2">${msg} <a href="matches.html">See all matches</a></div>`;
+  $("body").innerHTML = `<div class="empty2">${msg} <a href="competition.html#matches">See all matches</a></div>`;
 }
 if (!ID) notFound("No match was chosen.");
 else get("data/mxi.json").then(ids => {
@@ -326,7 +325,7 @@ function basic() {
       : OFF.indexOf(m.status) >= 0 ? "This match is not being played as scheduled."
       : m.ts * 1000 < Date.now() ? "The result is not in yet. The full report appears here after our next update."
       : "The Overplay estimate for this match appears here closer to kick-off.";
-    $("body").innerHTML = `<div class="empty2">${msg} <a href="matches.html#${c.code.replace(/\./g, "-")}">All ${esc(c.name)} matches</a></div>`;
+    $("body").innerHTML = `<div class="empty2">${msg} <a href="competition.html?c=${c.code}#matches">All ${esc(c.name)} matches</a></div>`;
   });
 }
 
@@ -335,7 +334,7 @@ function header() {
   const off = OFF.indexOf(d.st) >= 0, started = d.ts * 1000 < Date.now();
   document.title = (done || live ? `${d.h.n} ${d.hg}–${d.ag} ${d.a.n}` : `${d.h.n} v ${d.a.n}`) + " · Overplay";
   $("meta").innerHTML = `<b>${esc(d.cn)}</b> · ${esc(roundName(d.r))}<br>${when(d.ts, true)}${d.v ? " · " + esc(d.v) : ""}`;
-  $("back").href = "matches.html#" + d.c.replace(/\./g, "-");
+  $("back").href = "competition.html?c=" + d.c + "#matches";
   let mid;
   if (done || live) {
     const lab = live ? (d.st === "HT" ? "Half time" : (d.min ? d.min + "'" : "Live")) : d.st === "AET" ? "After extra time" : d.st === "PEN" ? "Penalties" : "Full time";

@@ -67,7 +67,7 @@ window.OP = (() => {
     input.addEventListener("blur", () => setTimeout(() => ul.hidden = true, 120));
     function choose(i) { const p = hits[i]; if (!p) return; input.value = ""; hits = []; ul.hidden = true; onPick(p); }
   }
-  // ---- former players: data/history.json (every league appearance in our 8 leagues since 2010) + data/legends.json, loaded lazily
+  // ---- former players: data/history.json (every league appearance in our 10 leagues since 2010) + data/legends.json, loaded lazily
   // player: { id, full, name, flag, pos (main), born, teams: [club ids, latest first], last (season start year), apps, f (fame 1-3), teamId, team, former }
   let HIST = null, histP = null;
   function history() {

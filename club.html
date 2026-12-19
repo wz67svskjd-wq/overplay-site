@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797703314">
-<link rel="stylesheet" href="games.css?v=1797703314">
+<link rel="stylesheet" href="site.css?v=1797704867">
+<link rel="stylesheet" href="games.css?v=1797704867">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.cp{padding:0 max(4vw,16px) 64px}
@@ -70,6 +70,7 @@ table.t .l{text-align:left}table.t td.l{white-space:normal;min-width:120px}
 table.t td small{color:var(--mute);font-size:12px}
 table.t tr.sub td{padding-top:14px;font:800 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-top:0}
 table.t td b{font-weight:700}
+@media(max-width:560px){table.rec .gx{display:none}table.rec td.l{min-width:0;white-space:normal;max-width:110px}table.rec th,table.rec td{padding-left:4px;padding-right:4px}}
 .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .kv.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .kv.two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -184,8 +185,7 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
-      <a href="matches.html">Matches</a>
-      <a href="tables.html" aria-current="page">Tables</a>
+      <a href="competition.html">Matches</a>
       <a href="rating.html">Rating</a>
       <a href="games.html">Games</a>
       <a href="blog.html">Blog</a>
@@ -197,7 +197,7 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
   </div>
 </nav>
 <header class="mh"><div class="wrap">
-  <div class="mtop"><a class="pback" id="back" href="tables.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg><span>Tables</span></a><div class="mmeta" id="meta"></div></div>
+  <div class="mtop"><a class="pback" id="back" href="competition.html#table"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg><span>Tables</span></a><div class="mmeta" id="meta"></div></div>
   <div id="hd"></div>
 </div></header>
 <main class="cp"><div class="wrap"><div class="mtabs" id="tabs" role="group" aria-label="Club sections" hidden></div><div id="body"><div class="empty2">Loading club…</div></div></div></main>
@@ -209,9 +209,9 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797703314"></script>
-<script src="acct.js?v=1797703314"></script>
-<script src="pro.js?v=1797703314"></script>
+<script src="games.js?v=1797704867"></script>
+<script src="acct.js?v=1797704867"></script>
+<script src="pro.js?v=1797704867"></script>
 <script>
 
 const { esc } = OP;
@@ -242,7 +242,7 @@ else get("data/clubs.json").then(l => Array.isArray(l) && !l.some(x => x[0] === 
 
 function none() {
   $("tabs").hidden = true; $("hd").innerHTML = ""; $("meta").textContent = "";
-  $("body").innerHTML = `<div class="empty2">We have no page for this club. Clubs from the leagues and European cups we cover are on the <a href="tables.html">tables</a> and <a href="matches.html">matches</a> pages.</div>`;
+  $("body").innerHTML = `<div class="empty2">We have no page for this club. Clubs from the leagues and European cups we cover are on the <a href="competition.html#table">tables</a> and <a href="competition.html#matches">matches</a> pages.</div>`;
   document.title = "Club · Overplay";
 }
 
@@ -250,7 +250,7 @@ function show(d) {
   D = d;
   const t = d.t, tab = d.tab, lgc = d.lg || (d.cups[0] && d.cups[0].c) || "";
   document.title = `${t.n} · Overplay`;
-  $("back").href = lgc ? `tables.html#${lgc.replace(/\./g, "-")}` : "tables.html";
+  $("back").href = lgc ? `competition.html?c=${lgc}#table` : "competition.html#table";
   $("meta").innerHTML = `<b>${esc(CSH[lgc] || "")}</b>${CSH[lgc] ? " · " : ""}Season ${d.season}/${String(d.season + 1).slice(2)}`;
   const posLine = tab ? `<b>${ordn(tab.rk)}</b> in the ${esc(CSH[tab.c])} · ${plur(tab.pts, "point")}` : d.cups.length ? d.cups.map(c => c.rk ? `<b>${ordn(c.rk)}</b> in the ${esc(CSH[c.c])} table` : esc(CSH[c.c])).join(" · ") : "";
   const rec = (d.rec.lg || d.rec.all);
@@ -288,16 +288,16 @@ function mrow(f, done) {
 }
 function recTable() {
   const r = D.rec, rows = [];
-  const line = (l, x) => x ? `<tr><td class="l">${l}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.gf}</td><td>${x.ga}</td><td>${x.gf - x.ga > 0 ? "+" : ""}${x.gf - x.ga}</td><td><b>${x.pts}</b></td><td>${x.p ? (x.pts / x.p).toFixed(2) : "–"}</td></tr>` : "";
+  const line = (l, x) => x ? `<tr><td class="l">${l}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td class="gx">${x.gf}</td><td class="gx">${x.ga}</td><td>${x.gf - x.ga > 0 ? "+" : ""}${x.gf - x.ga}</td><td><b>${x.pts}</b></td><td>${x.p ? (x.pts / x.p).toFixed(2) : "–"}</td></tr>` : "";
   if (r.lg) rows.push(line(esc(CSH[D.lg]), r.lg), line("Home", r.home), line("Away", r.away));
   rows.push(line(r.lg ? "All competitions" : "All matches", r.all));
-  return `<div class="tbl"><table class="t"><thead><tr><th class="l"></th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th><th>Pts/m</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+  return `<div class="tbl"><table class="t rec"><thead><tr><th class="l"></th><th>P</th><th>W</th><th>D</th><th>L</th><th class="gx">GF</th><th class="gx">GA</th><th>GD</th><th>Pts</th><th title="Points a match">Pts/m</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 }
 function overview() {
   const d = D, out = [];
   const tab = d.tab;
   let pos = "";
-  if (tab) pos = `<p class="note" style="margin-top:0">${ordn(tab.rk)} of ${tab.n} in the ${esc(CSH[tab.c])}${tab.zone ? ` · ${esc(tab.zone.replace(/^Promotion\s*-\s*/i, ""))}` : ""}. <a class="plk" href="tables.html#${tab.c.replace(/\./g, "-")}"><b>Full table</b></a></p>`;
+  if (tab) pos = `<p class="note" style="margin-top:0">${ordn(tab.rk)} of ${tab.n} in the ${esc(CSH[tab.c])}${tab.zone ? ` · ${esc(tab.zone.replace(/^Promotion\s*-\s*/i, ""))}` : ""}. <a class="plk" href="competition.html?c=${tab.c}#table"><b>Full table</b></a></p>`;
   const cups = d.cups.filter(c => c.rk).map(c => `<div><small>${esc(CSH[c.c])}</small><b>${ordn(c.rk)}${c.n ? ` <span style="display:inline;font-size:13px">of ${c.n}</span>` : ""}</b><span>${plur(c.pts || 0, "point")}${c.zone ? " · " + esc(c.zone.replace(/^Promotion\s*-\s*/i, "")) : ""}</span></div>`).join("");
   out.push(`<section class="card"><h2>Record</h2>${pos}${recTable()}${cups ? `<div class="kv three" style="margin-top:12px">${cups}</div>` : ""}</section>`);
   const last = d.res.slice(-10).reverse();

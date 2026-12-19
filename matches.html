@@ -1,149 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Matches · Overplay</title>
-<meta name="description" content="Results and fixtures for the Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, LaLiga 2 and the European cups, with the table alongside.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Overplay">
-<meta property="og:title" content="Matches · Overplay">
-<meta property="og:description" content="Results and fixtures for the Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, LaLiga 2 and the European cups, with the table alongside.">
-<meta property="og:url" content="https://overplay.info/matches.html">
-<meta property="og:image" content="https://overplay.info/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Overplay">
-<meta name="twitter:card" content="summary_large_image">
 <meta charset="utf-8">
-<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
-<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>Matches · Overplay</title>
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797703314">
-<link rel="stylesheet" href="games.css?v=1797703314">
-<style>
-body.g{background:var(--paper);color:var(--ink)}
-.mt-top{padding-top:8px}
-.mt-top h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(40px,6vw,64px);line-height:1;margin:0 0 12px}
-.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule)}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;background:none;border:0;padding:12px 0 11px;font:600 15px Inter,sans-serif;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
-.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
-.mlay{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;margin-top:20px;align-items:start}
-@media(max-width:980px){.mlay{grid-template-columns:1fr}}
-.seg3{display:inline-flex;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:3px;margin-bottom:12px}
-.seg3 button{background:none;border:0;font:700 13px Inter,sans-serif;color:var(--mute);padding:8px 14px;border-radius:7px;cursor:pointer}
-.seg3 button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.day{margin-bottom:16px;background:var(--card);border-radius:14px;overflow:hidden}
-.day h3{margin:0;padding:12px 16px;font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--rule)}
-.mrow{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--rule)}
-.mrow:last-child{border-bottom:0}
-a.mrow{text-decoration:none;color:inherit;transition:background .12s}a.mrow:hover{background:color-mix(in srgb,var(--lav) 14%,transparent)}
-.mrow .tm{display:flex;align-items:center;gap:10px;font-weight:700;min-width:0}
-.mrow .tm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mrow .tm.h{justify-content:flex-end;text-align:right}
-.mrow img{width:26px;height:26px;object-fit:contain;flex:none}
-.mrow .mid{text-align:center}
-.mrow .sc{font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
-.mrow .tt{display:inline-block;font:800 15px Inter,sans-serif;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:6px 10px}
-.mrow .st{display:block;font:800 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-top:4px}
-.mrow .st.live{color:#e5293a}
-.mrow .w{color:var(--ink)}.mrow .l{color:var(--mute);font-weight:600}
-@media(max-width:560px){.mrow{grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);padding:10px}.mrow .tm{gap:6px;font-size:14px}.mrow img{width:22px;height:22px}}
-.tbl2{background:var(--card);border-radius:14px;overflow:hidden;position:sticky;top:96px}
-@media(max-width:980px){.tbl2{position:static}}
-.tbl2 h3{margin:0;padding:12px 16px;font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--rule);display:flex;justify-content:space-between}
-.tbl2 h3 a{color:var(--ink);text-transform:none;letter-spacing:0}
-.tbl2 table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-.tbl2 th{font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:right;padding:8px 10px}
-.tbl2 td{padding:0 10px;height:36px;text-align:right;border-top:1px solid var(--rule);color:var(--mute)}
-.tbl2 .l{text-align:left}.tbl2 td.rk{box-shadow:inset 3px 0 0 var(--z,transparent);color:var(--ink);font-weight:700;width:34px}
-.tbl2 td.tn{color:var(--ink);font-weight:700}.tbl2 td.tn span,.tbl2 td.tn a{display:flex;gap:8px;align-items:center}.tbl2 td.tn a{color:inherit;text-decoration:none}.tbl2 td.tn a:hover{text-decoration:underline;text-underline-offset:3px}.tbl2 td.tn img{width:18px;height:18px}
-.tbl2 td.pt{color:var(--ink);font-weight:800}
-.tbl2 tr.hl td{background:color-mix(in srgb,var(--lav) 22%,transparent)}
-.upd{color:var(--mute);font-size:14px;margin:-6px 0 14px}
-.empty2{background:var(--card);border-radius:14px;padding:24px;color:var(--mute)}
-</style>
-</head>
-<body class="g">
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
-    <div class="links" id="navlinks">
-      <a href="matches.html" aria-current="page">Matches</a>
-      <a href="tables.html">Tables</a>
-      <a href="rating.html">Rating</a>
-      <a href="games.html">Games</a>
-      <a href="blog.html">Blog</a>
-      <a href="engine.html">Engine</a>
-      <a class="acct" href="account.html" id="acctlink">Sign in</a>
-      <a class="cta" href="index.html#collaborate">Work with us</a>
-      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-    </div>
-  </div>
-</nav>
-<main><div class="wrap"><div class="mt-top"><div><h1>Matches</h1><p class="upd" id="upd"></p></div><div class="tabs" id="tabs" role="group" aria-label="Competition"></div></div><div class="mlay"><div><div class="seg3" id="seg"><button data-v="res" aria-pressed="true">Results</button><button data-v="fix" aria-pressed="false">Fixtures</button></div><div id="list"></div></div><aside id="tbl"></aside></div></div></main>
-<footer class="band">
-  <div class="wrap">
-    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
-    <p>overplay.info · © 2026 Overplay</p>
-    <p class="flinks"><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="index.html#collaborate">Work with us</a><a href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener">Instagram</a></p>
-    <p class="legal">Player stats use licensed data from a third-party sports data provider. Club names and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
-  </div>
-</footer>
-<script src="games.js?v=1797703314"></script>
-<script src="acct.js?v=1797703314"></script>
+<link rel="canonical" href="https://overplay.info/competition.html">
 <script>
-
-const { esc } = OP;
-const $ = id => document.getElementById(id);
-const CR = id => `<img src="crests/${Number(id)}.png" onerror="this.src='https://media.api-sports.io/football/teams/${Number(id)}.png'" alt="" loading="lazy">`;
-const ZC = d => /relegation/i.test(d) ? (/play/i.test(d) ? "#ff8f9a" : "#ff5c6c") : /1\/8|round of 16/i.test(d) ? "#5b8cff" : /play.?off/i.test(d) ? "#ff9f43" : /champions league/i.test(d) ? "#5b8cff" : /europa league/i.test(d) ? "#ff9f43" : /conference/i.test(d) ? "#2fbf71" : /promotion/i.test(d) ? "#5b8cff" : "#9b8fc4";
-const DONE = ["FT", "AET", "PEN"], LIVE = ["1H", "HT", "2H", "ET", "BT", "P", "LIVE"], OFF = ["PST", "CANC", "ABD", "SUSP", "AWD", "WO"];
-let M, T, code, view = "res", hl = null;
-const STALE = m => LIVE.includes(m.status) && Date.now() - m.ts * 1000 > 3 * 3600 * 1000;  // a "live" match that kicked off 3+ hours ago: the snapshot is old, the result is not in yet
-const upAt = () => { const u = new Date((M.updated || "").replace(" ", "T")); return isNaN(u) ? new Date() : u; };
-const dm = d => d.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
-Promise.all([fetch("data/matches.json").then(r => r.json()), fetch("data/tables.json").then(r => r.json())]).then(([m, t]) => {
-  M = m; T = t;
-  if (M.updated) { const u = upAt(); $("upd").textContent = "Updated " + u.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + ", " + u.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); }
-  const want = (location.hash || "").slice(1).replace(/-/g, ".");
-  code = M.comps.some(c => c.code === want) ? want : M.comps[0].code;
-  $("tabs").innerHTML = M.comps.map(c => `<button data-c="${c.code}" aria-pressed="${c.code === code}">${esc(c.name)}</button>`).join("");
-  $("tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; code = b.dataset.c; $("tabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); history.replaceState(null, "", "#" + code.replace(/\./g, "-")); draw(); };
-  $("seg").onclick = e => { const b = e.target.closest("button"); if (!b) return; view = b.dataset.v; $("seg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); };
-  const c0 = M.comps.find(c => c.code === code); if (c0 && !c0.matches.some(m => DONE.includes(m.status))) { view = "fix"; $("seg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === "fix")); }
-  draw();
-});
-function draw() {
-  const c = M.comps.find(x => x.code === code);
-  const list = c.matches.filter(m => view === "res" ? (DONE.includes(m.status) || LIVE.includes(m.status) || OFF.includes(m.status) && m.ts * 1000 < Date.now()) : !DONE.includes(m.status) && !LIVE.includes(m.status) && !(OFF.includes(m.status) && m.ts * 1000 < Date.now()));
-  if (view === "res") list.reverse();
-  const days = {}; list.forEach(m => { const d = new Date(m.ts * 1000).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }); (days[d] = days[d] || []).push(m); });
-  $("list").innerHTML = Object.entries(days).map(([d, ms]) => `<section class="day"><h3>${d}</h3>${ms.map(row).join("")}</section>`).join("") || `<div class="empty2">${empty()}</div>`;
-  $("list").querySelectorAll(".mrow").forEach(r => { r.onmouseenter = () => { hl = [+r.dataset.h, +r.dataset.a]; table(); }; r.onmouseleave = () => { hl = null; table(); }; });
-  table();
-}
-function empty() {
-  const u = upAt(), day = 864e5, a = view === "res" ? new Date(u - 8 * day) : u, b = view === "res" ? u : new Date(+u + 8 * day);
-  return `No ${c0name()} matches between ${dm(a)} and ${dm(b)}.`;
-}
-const c0name = () => esc((M.comps.find(x => x.code === code) || {}).name || "");
-function row(m) {
-  const t = new Date(m.ts * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  const stale = STALE(m), done = DONE.includes(m.status), live = !stale && LIVE.includes(m.status), off = OFF.includes(m.status);
-  const hw = done && m.hg > m.ag, aw = done && m.ag > m.hg;
-  const mid = stale ? `<span class="tt">Result pending</span>` : off ? `<span class="tt">${m.status === "PST" ? "Postponed" : "Off"}</span>` : done || live ? `<span class="sc">${m.hg}–${m.ag}</span><span class="st${live ? " live" : ""}">${live ? (m.status === "HT" ? "Half time" : (m.min || "") + "'") : m.status === "FT" ? "Full time" : m.status}</span>` : `<span class="tt">${t}</span><span class="st">${esc(m.round.replace(/^Regular Season - /, "Round "))}</span>`;
-  return `<a class="mrow" href="match.html?id=${Number(m.id)}" data-h="${m.hid}" data-a="${m.aid}"><div class="tm h ${done ? (hw ? "w" : "l") : ""}"><span>${esc(m.h)}</span>${CR(m.hid)}</div><div class="mid">${mid}</div><div class="tm ${done ? (aw ? "w" : "l") : ""}">${CR(m.aid)}<span>${esc(m.a)}</span></div></a>`;
-}
-function table() {
-  const t = T.comps.find(x => x.code === code); if (!t) { $("tbl").innerHTML = ""; return; }
-  const idOf = r => +r.logo.split("/").pop().split(".")[0];
-  $("tbl").innerHTML = `<div class="tbl2"><h3><span>Table</span><a href="tables.html#${code.replace(/\./g, "-")}">Full table →</a></h3><table><thead><tr><th class="l">#</th><th class="l">Club</th><th>P</th><th>GD</th><th>Pts</th></tr></thead><tbody>${t.rows.map(r => `<tr class="${hl && hl.includes(idOf(r)) ? "hl" : ""}"><td class="l rk"${r.zone ? ` style="--z:${ZC(r.zone)}"` : ""}>${r.rank}</td><td class="l tn"><a href="club.html?id=${Number(idOf(r))}">${CR(idOf(r))}${esc(r.team)}</a></td><td>${r.p}</td><td>${r.gd > 0 ? "+" : ""}${r.gd}</td><td class="pt">${r.pts}</td></tr>`).join("")}</tbody></table></div>`;
-}
-
+// Matches now live in the competition hub: keep old links and bookmarks (#eng-1) working
+(function () {
+  var h = (location.hash || "").slice(1).replace(/-/g, "."), ok = /^[a-z]{2,6}(\.[a-z0-9]+)*$/;
+  location.replace("competition.html" + (ok.test(h) ? "?c=" + encodeURIComponent(h) : "") + "#matches");
+})();
 </script>
+<noscript><meta http-equiv="refresh" content="0;url=competition.html#matches"></noscript>
+</head>
+<body style="font:16px system-ui,sans-serif;background:#f4f2ee;color:#1d0f38;padding:24px">
+<p><a href="competition.html#matches">Go to matches</a></p>
 </body>
 </html>
