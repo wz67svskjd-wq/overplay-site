@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797711661">
-<link rel="stylesheet" href="games.css?v=1797711661">
+<link rel="stylesheet" href="site.css?v=1797711829">
+<link rel="stylesheet" href="games.css?v=1797711829">
 <style>
 .ibx{display:flex;flex-direction:column;gap:0}
 .au-body:has(.ibx){justify-content:flex-start;padding-top:8px}
@@ -340,10 +340,10 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797711661"></script>
-<script src="acct.js?v=1797711661"></script>
-<script src="live.js?v=1797711661"></script>
-<script src="follow.js?v=1797711661"></script>
+<script src="games.js?v=1797711829"></script>
+<script src="acct.js?v=1797711829"></script>
+<script src="live.js?v=1797711829"></script>
+<script src="follow.js?v=1797711829"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -657,7 +657,7 @@ async function profile(s, welcome) {
   const badges = (p.founding ? `<span class="bdg gold">${I.star}Founding OverPRO${fno ? ` #${esc(String(fno))}` : ""}</span>` : p.is_creator ? `<span class="bdg lav">${I.pen}OverPRO</span>` : `<span class="bdg">Fan</span>`)
     + (p.is_moderator ? `<span class="bdg">${I.shield}Moderator</span>` : "");
   const actions = p.is_creator
-    ? `<a class="btn pri" href="creator.html">${I.star}OverPRO hub</a><a class="btn sec" href="studio.html">${I.studio}OverPRO Studio</a><a class="btn sec" href="ai.html">Overplay AI</a><a class="btn sec" href="${pub}">Public profile</a><a class="btn sec" href="blog.html#write">${I.pen}Write a post</a>${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`
+    ? `<a class="btn pri" href="creator.html">${I.star}OverPRO hub</a><a class="btn sec" href="studio.html">${I.studio}OverPRO Studio</a><a class="btn sec" href="ai.html">Overa</a><a class="btn sec" href="${pub}">Public profile</a><a class="btn sec" href="blog.html#write">${I.pen}Write a post</a>${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`
     : `${wants ? `<a class="btn gold" href="#upgrade">Finish OverPRO setup</a>` : `<a class="btn pri" href="games.html">${I.games}Play games</a>`}<a class="btn sec" href="blog.html">Go to the blog</a>${p.is_moderator ? `<a class="btn sec" href="mod.html">${I.shield}Moderation</a>` : ""}${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`;
   const bioView = () => `${p.bio ? `<p class="ph-bio">${esc(p.bio)}</p>` : ""}${s.tables && !p.bio ? `<p class="ph-meta" style="margin-top:6px"><button class="lnk" id="bioEd" type="button">Add a bio</button></p>` : ""}`;
 

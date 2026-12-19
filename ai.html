@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Overplay AI · Overplay</title>
-<meta name="description" content="Overplay AI for OverPRO members: deep match previews, post-match breakdowns, scouting reports, comparisons and an AI post creator, built on Overplay's own football data.">
+<title>Overa · Overplay AI</title>
+<meta name="description" content="Overa, the Overplay AI for OverPRO members: deep match previews, post-match breakdowns, scouting reports, comparisons and an AI post creator, built on Overplay's own football data.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
-<meta property="og:title" content="Overplay AI · Overplay">
-<meta property="og:description" content="Overplay AI for OverPRO members: deep match previews, post-match breakdowns, scouting reports, comparisons and an AI post creator, built on Overplay's own football data.">
+<meta property="og:title" content="Overa · Overplay AI">
+<meta property="og:description" content="Overa, the Overplay AI for OverPRO members: deep match previews, post-match breakdowns, scouting reports, comparisons and an AI post creator, built on Overplay's own football data.">
 <meta property="og:url" content="https://overplay.info/ai.html">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797711661">
-<link rel="stylesheet" href="games.css?v=1797711661">
+<link rel="stylesheet" href="site.css?v=1797711829">
+<link rel="stylesheet" href="games.css?v=1797711829">
 <style>
 
 /* page parts */
@@ -211,7 +211,7 @@ a.ai-plan:hover{border-color:var(--lav)}
 <main>
   <div class="wrap">
     <div class="ai-top">
-      <div><span class="pro-chip" id="chip">OverPRO · AI</span><h1 class="gtitle">Overplay <em>AI</em></h1><p class="gsub" id="sub">A team of specialist AI analysts working on Overplay's own data: match previews, post-match breakdowns, scouting reports, team analyses, comparisons, answers and ready-made posts. Every number is checked against the data before you see it.</p></div>
+      <div><span class="pro-chip" id="chip">OverPRO · AI</span><h1 class="gtitle">Over<em>a</em></h1><p class="gsub" id="sub">A team of specialist AI analysts working on Overplay's own data: match previews, post-match breakdowns, scouting reports, team analyses, comparisons, answers and ready-made posts. Every number is checked against the data before you see it.</p></div>
       <div id="bal"></div>
     </div>
     <div id="out"><div class="pro-skel" aria-hidden="true"></div></div>
@@ -225,11 +225,11 @@ a.ai-plan:hover{border-color:var(--lav)}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797711661"></script>
-<script src="acct.js?v=1797711661"></script>
-<script src="live.js?v=1797711661"></script>
-<script src="follow.js?v=1797711661"></script>
-<script src="pro.js?v=1797711661"></script>
+<script src="games.js?v=1797711829"></script>
+<script src="acct.js?v=1797711829"></script>
+<script src="live.js?v=1797711829"></script>
+<script src="follow.js?v=1797711829"></script>
+<script src="pro.js?v=1797711829"></script>
 <script>
 
 const $ = id => document.getElementById(id), esc = OP.esc, POST = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5L5 21"/></svg>`;
@@ -469,7 +469,7 @@ async function token() {
   return data && data.session ? data.session.access_token : null;
 }
 async function api(method, body, query) {
-  const t = await token(); if (!t || !FN) throw new Error("Sign in again to use Overplay AI.");
+  const t = await token(); if (!t || !FN) throw new Error("Sign in again to use Overa.");
   const headers = { authorization: "Bearer " + t };
   if (!DEV && window.OP_MP && OP_MP.key) headers.apikey = OP_MP.key;
   if (body) headers["content-type"] = "application/json";
@@ -586,7 +586,7 @@ document.addEventListener("click", async e => {
   const cp = e.target.closest("[data-copy]"); if (cp) { copy(decodeURIComponent(cp.dataset.copy)); return; }
   const a = e.target.closest("[data-act]"); if (!a || !CUR) return;
   if (a.dataset.act === "copy") copy(CUR.result || "");
-  if (a.dataset.act === "share") { try { await navigator.share({ title: CUR.title || "Overplay AI", text: (CUR.result || "").slice(0, 8000) }); } catch (err) {} }
+  if (a.dataset.act === "share") { try { await navigator.share({ title: CUR.title || "Overa", text: (CUR.result || "").slice(0, 8000) }); } catch (err) {} }
   if (a.dataset.act === "captions") { SEL.source = (CUR.result || "").replace(/```(post|chart)[\s\S]*?```/g, "").split(/\n## (?:Post ideas|Post|Captions|Data used|Confidence notes)\n/)[0].slice(0, 24000); K = "thread"; document.querySelectorAll("[data-wf]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.wf === "thread"))); form(); est(); $("form").scrollIntoView({ behavior: "smooth" }); }
   if (a.dataset.act === "studio") location.href = "studio.html";
   const h = e.target.closest("[data-job]"); if (h) openJob(h.dataset.job);
@@ -641,7 +641,7 @@ function packsModal() {
   const m = document.createElement("div"); m.className = "pro-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "AI plans");
   const link = p => p.url + (p.url.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(USER || "");
   const row = p => { const cur = sub && sub.plan === p.name; return `<${sub ? "div" : `a href="${esc(link(p))}" target="_blank" rel="noopener"`} class="ai-plan${cur ? " cur" : ""}"><span><b>${esc(p.name)}</b><small>${p.credits.toLocaleString("en-GB")} credits every month${cur ? " · your plan" : ""}</small></span><span class="pr">€${p.eur.toFixed(2)}<small>/month</small></span></${sub ? "div" : "a"}>`; };
-  m.innerHTML = `<div class="pro-modal-box"><div class="pro-modal-hd"><div><div class="pro-eyb">Overplay AI</div><h3>${sub ? "Your plan" : "AI plans"}</h3></div><button type="button" class="pro-x" aria-label="Close">×</button></div>
+  m.innerHTML = `<div class="pro-modal-box"><div class="pro-modal-hd"><div><div class="pro-eyb">Overa</div><h3>${sub ? "Your plan" : "AI plans"}</h3></div><button type="button" class="pro-x" aria-label="Close">×</button></div>
     ${sub ? `<p class="pro-modal-note" style="margin-top:0">${esc(sub.plan || "AI plan")} · ${sub.cancel_at_period_end ? "ends" : "renews"} on ${esc(dLong(sub.current_period_end))}${sub.status === "past_due" ? " · payment due: update your card" : ""}.</p>` : `<p class="pro-modal-note" style="margin-top:0">Every OverPRO member gets ${W && W.welcome_grant ? W.welcome_grant : 300} welcome credits once. For more, pick a monthly plan. Monthly credits renew with each payment and don't roll over; welcome credits never expire. You only pay what a run really uses.</p>`}
     ${list.length ? `<div class="ai-packs">${list.map(row).join("")}</div>` : `<p class="pro-modal-note">Plans are coming soon.</p>`}
     ${sub ? (W.portal ? `<p style="margin-top:14px"><a class="pro-btn" href="${esc(W.portal)}" target="_blank" rel="noopener">Manage subscription</a></p><p class="pro-modal-note">Change plan, update your card or cancel in Stripe's secure portal. A new plan's credits start at your next renewal.</p>` : `<p class="pro-modal-note">To change or cancel your plan, email overplayteam@overplay.info.</p>`)
@@ -675,7 +675,7 @@ Bayer Leverkusen go in as clear favourites: the Overplay estimate gives them **7
 The full report adds three scenarios from the 10,000-match simulation, players to watch, what would change the prediction, and three ready-to-post graphics.`;
 function locked(st) {
   $("bal").innerHTML = "";
-  $("out").innerHTML = OP_PRO.lock({ title: st.signedIn ? "Overplay AI is for OverPRO members" : "Sign in for OverPRO", text: "OverPRO members get Overplay AI: a team of specialist AI analysts (planner, data analyst, tactician, scout, historian, fact-checker, lead analyst, editor) that turns Overplay's own data into deep match previews, post-match breakdowns, scouting reports, team analyses, comparisons, answers to any football question and ready-made posts. Every number is checked against the data before it reaches you. Getting OverPRO includes 300 welcome credits; monthly AI plans add more.", signedIn: st.signedIn })
+  $("out").innerHTML = OP_PRO.lock({ title: st.signedIn ? "Overa is for OverPRO members" : "Sign in for OverPRO", text: "OverPRO members get Overa: a team of specialist AI analysts (planner, data analyst, tactician, scout, historian, fact-checker, lead analyst, editor) that turns Overplay's own data into deep match previews, post-match breakdowns, scouting reports, team analyses, comparisons, answers to any football question and ready-made posts. Every number is checked against the data before it reaches you. Getting OverPRO includes 300 welcome credits; monthly AI plans add more.", signedIn: st.signedIn })
     + `<div class="ai-lockwf">${WF.map(w => `<div><i>${IC[w.k]}</i><b>${esc(w.t)}</b><span>${esc(w.d)}</span></div>`).join("")}</div>
     <section class="pro-card ai-sample"><span class="lbl">Example output · shortened</span><h2 style="margin-bottom:14px">Bayer Leverkusen vs Eintracht Frankfurt</h2><div class="md">${md(SAMPLE)}</div></section>`;
 }
@@ -693,7 +693,7 @@ function locked(st) {
   if (qm > 0 && (K === "preview" || K === "post")) { const m = (await fixtures()).find(x => x.id === qm); if (m) SEL.match = { id: m.id, hid: m.hid, label: `${m.h} ${m.status === "NS" ? "vs" : m.hg + "–" + m.ag} ${m.a}` }; }
   const qp = Number(q.get("player"));
   if (qp > 0 && K === "scout") { const p = (await players()).find(x => x.id === qp); if (p) SEL.player = { id: p.id, tid: p.tid, label: p.n + (p.t ? " · " + p.t : "") }; }
-  const off = !W ? `<div class="ai-off" role="status">Overplay AI can't be reached right now. Try again in a minute.</div>` : !W.configured ? `<div class="ai-off" role="status">Overplay AI is being switched on. You can look around; runs open soon.</div>` : "";
+  const off = !W ? `<div class="ai-off" role="status">Overa can't be reached right now. Try again in a minute.</div>` : !W.configured ? `<div class="ai-off" role="status">Overa is being switched on. You can look around; runs open soon.</div>` : "";
   $("out").innerHTML = `${off}<div class="ai-wf" role="group" aria-label="Workflows">${WF.map(w => { const e2 = W && W.workflows && W.workflows[w.k]; return `<button type="button" data-wf="${w.k}" aria-pressed="${w.k === K}"><i>${IC[w.k]}</i>${esc(w.t)}${e2 ? ` <em>~${e2.pro.est}</em>` : ""}</button>`; }).join("")}</div>
     <div class="ai-main"><div><section class="pro-card ai-form" id="form"></section><div id="res"></div></div>
     <div><section class="pro-card"><div class="ch" style="margin-bottom:10px"><h2 style="font-size:22px">Your runs</h2></div><div id="hist"><div class="pro-skel" style="height:60px"></div></div></section>
