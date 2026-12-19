@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797716755">
-<link rel="stylesheet" href="games.css?v=1797716755">
+<link rel="stylesheet" href="site.css?v=1797717342">
+<link rel="stylesheet" href="games.css?v=1797717342">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.mp{padding:0 max(4vw,16px) 64px}
@@ -381,11 +381,11 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797716755"></script>
-<script src="acct.js?v=1797716755"></script>
-<script src="pro.js?v=1797716755"></script>
-<script src="live.js?v=1797716755"></script>
-<script src="follow.js?v=1797716755"></script>
+<script src="games.js?v=1797717342"></script>
+<script src="acct.js?v=1797717342"></script>
+<script src="pro.js?v=1797717342"></script>
+<script src="live.js?v=1797717342"></script>
+<script src="follow.js?v=1797717342"></script>
 <script>
 
 const { esc } = OP;
@@ -592,7 +592,7 @@ function summary() {
     const fav = p.indexOf(Math.max(p[0], p[1], p[2]));
     h += `<section class="card"><h2>Before kick-off <span class="tag">Overplay estimate</span></h2>${probBar(p)}<p class="note">From the matches each team had played before this one (expected goals ${d.pre.xg[0].toFixed(1)}–${d.pre.xg[1].toFixed(1)}). The estimate leaned to ${esc(names[fav])}${fav === y ? ", and that is how it ended." : "; the result went another way."}</p></section>`;
   }
-  return h + `</div></div>`;
+  return h + `<div id="prolock"></div></div></div>`;
 }
 // team colours for the stats: each club's own colour when it reads on the page, never two alike
 let COLS = null;
@@ -664,12 +664,11 @@ function ini(n) {
   if (!w.length) return "";
   return (w.length === 1 ? w[0].slice(0, 2) : w[0][0] + w[w.length - 1][0]).toUpperCase();
 }
-const WMC = "https://upload.wikimedia.org/wikipedia/commons/thumb/";
 function face(id, size) {
   const f = FACES && FACES.p[id], st = size ? ` style="--s:${size}px"` : "", i = esc(ini(pn(id)));
   if (!f) return `<span class="fc ph"${st} role="img" aria-label="${esc(pn(id) || "Player")}"></span>`;
-  const t = f[0], src = t[0] === "!" ? WMC + t.slice(1) : WMC + t + "/" + FACES.w + "px-" + t.split("/").pop();
-  return `<span class="fc"${st}><img src="${esc(src)}" alt="${esc(pn(id) || "Player")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" title="${esc(`Photo: ${f[2]}, ${FACES.lic[f[1]] || ""}, via Wikimedia Commons`)}"></span>`;
+  const src = `pf/${Number(id)}.jpg?${f[2] || FACES.v || ""}`;  // our own 160 px face crop of a Wikimedia Commons photo
+  return `<span class="fc"${st}><img src="${esc(src)}" alt="${esc(pn(id) || "Player")}" loading="lazy" decoding="async" title="${esc(`Photo: ${f[1]}, ${FACES.lic[f[0]] || ""}, Wikimedia Commons (cropped)`)}"></span>`;
 }
 function evIndex() {
   const X = { g: {}, a: {}, og: {}, c: {}, off: {}, on: {}, forr: {} };
@@ -801,7 +800,12 @@ function loadPro() {
 }
 function fillPro() {
   const el = $("pro"); if (!el) return;
-  try { el.innerHTML = PRO ? (PRO.kind === "post" ? proPost(PRO) : proPre(PRO)) : locked(); }
+  const side = $("prolock");  // locked teaser sits in the summary's right column; the full analysis keeps the full width
+  try {
+    if (PRO) { el.innerHTML = PRO.kind === "post" ? proPost(PRO) : proPre(PRO); if (side) side.innerHTML = ""; }
+    else if (side) { el.innerHTML = ""; side.innerHTML = locked(); }
+    else el.innerHTML = locked();
+  }
   catch (e) { el.innerHTML = `<div class="empty2">The OverPRO analysis could not be shown.</div>`; }
 }
 function locked() {
