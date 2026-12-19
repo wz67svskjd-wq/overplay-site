@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797708632">
-<link rel="stylesheet" href="games.css?v=1797708632">
+<link rel="stylesheet" href="site.css?v=1797711414">
+<link rel="stylesheet" href="games.css?v=1797711414">
 <style>
 .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:10px;align-items:start}
 @media(max-width:820px){.br{grid-template-columns:1fr}}
@@ -102,14 +102,15 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797708632"></script>
-<script src="acct.js?v=1797708632"></script>
-<script src="live.js"></script>
-<script src="follow.js"></script>
+<script src="games.js?v=1797711414"></script>
+<script src="acct.js?v=1797711414"></script>
+<script src="live.js?v=1797711414"></script>
+<script src="follow.js?v=1797711414"></script>
 <script>
 
 const { esc, crest, flag, pick, shuffle, store, load, toast } = OP;
-const CATS = { g: ["League goals", p => p.g, "most goals"], a: ["Assists", p => p.a, "most assists"], r: ["Overplay Rating", p => p.r, "highest rating"], min: ["Minutes", p => p.min, "most minutes"], age: ["Age", p => p.age, "oldest"] };
+// all this season, league games only; ratings compared as shown (one decimal) so two players shown at 7.2 count as level
+const CATS = { g: ["League goals", p => p.g, "most league goals this season"], a: ["League assists", p => p.a, "most league assists this season"], r: ["Overplay Rating", p => Math.round(p.r * 10) / 10, "highest Overplay Rating this season"], min: ["League minutes", p => p.min, "most league minutes this season"], age: ["Age", p => p.age, "oldest"] };
 let base = [], pool = [], lv = OP.level("blind"), cat = "g", five = [], placed = [], i = 0, best;
 const bestFor = l => Math.max(OP.best("blind", l), l === "hard" ? store.get("blind.best", 0) : 0);
 best = bestFor(lv);
@@ -129,7 +130,7 @@ function start() {
 }
 function draw() {
   const p = five[i];
-  $("now").innerHTML = p ? `<span class="k">Player ${i + 1} of 5 · rank by ${CATS[cat][0].toLowerCase()}</span>${crest(p.teamId).replace('class="crest"', 'class="big"')}<h2>${esc(p.full)}</h2><div class="m">${flag(p.flag)}${esc(p.team)} · ${OP.SHORT[p.pos]}</div><p class="hint">Where does he go? 1 = ${CATS[cat][2]}</p>`
+  $("now").innerHTML = p ? `<span class="k">Player ${i + 1} of 5 · rank by ${CATS[cat][0].toLowerCase()}</span>${crest(p.teamId).replace('class="crest"', 'class="big"')}<h2>${esc(p.full)}</h2><div class="m">${flag(p.flag)}${esc(p.team)} · ${OP.roleShort(p)}</div><p class="hint">Where does he go? 1 = ${CATS[cat][2]}</p>`
     : `<span class="k">All placed</span><h2>The real order</h2><p class="hint">Green: right spot. Yellow: one off.</p>`;
   $("slots").innerHTML = placed.map((q, k) => q ? `<div class="slot full ${q.mark || ""}"><span class="n">${k + 1}</span><span class="who">${crest(q.teamId)}<span><b>${esc(q.full)}</b><small>${esc(q.team)}${q.real ? ` · ${q.real}` : ""}</small></span></span><span class="v">${q.mark ? fmt(val(q)) : ""}</span></div>`
     : `<button class="slot" data-k="${k}" ${p ? "" : "disabled"}><span class="n">${k + 1}</span><span>Put him here</span><span></span></button>`).join("");

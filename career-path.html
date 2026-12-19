@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797708632">
-<link rel="stylesheet" href="games.css?v=1797708632">
+<link rel="stylesheet" href="site.css?v=1797711414">
+<link rel="stylesheet" href="games.css?v=1797711414">
 <style>
 .cp{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
 .path{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:0;padding:clamp(18px,4vh,40px) 14px;align-items:start}
@@ -105,10 +105,10 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797708632"></script>
-<script src="acct.js?v=1797708632"></script>
-<script src="live.js"></script>
-<script src="follow.js"></script>
+<script src="games.js?v=1797711414"></script>
+<script src="acct.js?v=1797711414"></script>
+<script src="live.js?v=1797711414"></script>
+<script src="follow.js?v=1797711414"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;
@@ -117,6 +117,26 @@ let histTried = false, all = [], byId = {}, cands = [], lv = OP.level("careerpat
 const $ = id => document.getElementById(id);
 Promise.all([load(), fetch("data/transfers.json").then(r => r.json())]).then(([ps, tr]) => {
   all = ps; ps.forEach(p => byId[p.id] = p);
+  cands = buildCands(byId, tr);
+  OP.search($("in"), () => all, guess, { history: true });  // former players and full current squads too
+  start();
+});
+/*GEN*/
+// clean a path: reserve/youth sides count as the club itself ("Manchester City U21" = Manchester City), a loan that was
+// extended (A > B loan > A > B loan in the same year) is one loan, and a loan is not a loan any more once he moved on from
+// that club to a third club (Mbappé: Monaco > PSG 2017 > Real Madrid) or, at his current club, when it began 2+ seasons ago
+const SEASON = new Date().getMonth() >= 6 ? new Date().getFullYear() : new Date().getFullYear() - 1;
+const baseName = n => String(n || "").replace(/\s+(U\d{2}|II|B|Reserves|Youth|Res\.)$/i, "").trim();
+function tidy(st) {
+  st.forEach(s => { const b = baseName(s.name); if (b !== s.name) { const same = st.find(o => o.name === b); s.name = b; if (same) s.id = same.id; } });
+  for (let i = 1; i < st.length; i++) if (st[i].name === st[i - 1].name) { st.splice(i, 1); i--; }
+  // back from a loan and straight to the same club again in the same year: one stint (an extended loan, or a loan made permanent: Tonali, Højlund)
+  for (let i = 1; i + 2 < st.length; i++) if (st[i].loan && st[i + 2].id === st[i].id && st[i + 1].id === st[i - 1].id && st[i + 2].y - st[i + 1].y <= 0) { if (!st[i + 2].loan) { st[i].loan = false; st[i].fee = st[i + 2].fee; } st.splice(i + 1, 2); i--; }
+  for (let i = 1; i < st.length; i++) if (st[i].loan && (i + 1 < st.length ? st[i + 1].id !== st[i - 1].id : st[i].y < SEASON - 1)) st[i].loan = false;
+  return st;
+}
+function buildCands(byId, tr) {
+  const cands = [];
   // only careers that look complete: every move joins on to the last one, it ends at his current club, 3+ different clubs
   Object.entries(tr).forEach(([id, list]) => {
     const p = byId[id]; if (!p || !Array.isArray(list) || !list.length) return;
@@ -130,20 +150,20 @@ Promise.all([load(), fetch("data/transfers.json").then(r => r.json())]).then(([p
       if (x.fromId !== last.id) return;
       st.push({ id: x.toId, name: x.to, y: +x.date.slice(0, 4), loan: /loan/i.test(x.type) && !/back|return/i.test(x.type), fee: x.type || "" });
     }
+    tidy(st);
     if (st[st.length - 1].id !== p.teamId || new Set(st.map(s => s.id)).size < 3 || st.length > 8) return;
     p.path = st; cands.push(p);
   });
-  cands.sort((a, b) => a.id - b.id);
-  OP.search($("in"), () => all, guess, { history: true });  // former players and full current squads too
-  start();
-});
+  return cands.sort((a, b) => a.id - b.id);
+}
+/*ENDGEN*/
 const dkey = () => (mode === "legends" ? "cpath.legend." : "cpath.daily.") + lv;
 let lcands = null;
 // Legends: careers from data/legends.json (Wikidata), clubs with the years he played there
 function legendCands() {
   return lcands ? Promise.resolve(lcands) : OP.history().then(H => {
     lcands = Object.values(H ? H.byId : {}).filter(p => (p.legend || p.former) && p.car && new Set(p.car.map(c => c[0])).size >= 3 && p.car.length <= 8 && p.car.every(c => c[1]))
-      .map(p => Object.assign(p, { legend: p.legend || "api", path: p.car.map(c => ({ id: c[0], name: H.clubs[c[0]] || "", y: c[1], y1: c[2] })) }))
+      .map(p => Object.assign(p, { legend: p.legend || "api", path: p.car.map(c => ({ id: c[0], name: H.clubs[c[0]] || "", y: c[1], y1: c[2] })).reduce((a, s) => { const l = a[a.length - 1]; if (l && l.id === s.id) l.y1 = Math.max(l.y1 || 0, s.y1 || 0) || l.y1; else a.push(s); return a; }, []) }))
       .filter(p => p.path.every(s => s.name)).sort((a, b) => String(a.id).localeCompare(String(b.id)));
     return lcands;
   });
@@ -170,7 +190,7 @@ function render() {
   }).join("");
   const m = misses(), A = ans;
   const H = A.legend ? [["Position", OP.POS[A.pos], ""], ["Nation", esc(A.nat), flag(A.flag)], ["Born", A.born, ""], ["Last club", esc(A.team), crest(A.teamId)]]
-    : [["Position", OP.POS[A.pos], ""], ["Nation", esc(A.nat), flag(A.flag)], ["Age", A.age, ""], ["Current club", esc(A.team), crest(A.teamId)]];
+    : [["Position", OP.roleName(A), ""], ["Nation", esc(A.nat), flag(A.flag)], ["Age", A.age, ""], ["Current club", esc(A.team), crest(A.teamId)]];
   $("hints").innerHTML = H.map(([k, v, ic], i) => over || m > i ? `<div class="clu">${ic}<span><small>${k}</small>${v}</span></div>` : `<div class="clu lock"><span><small>${k}</small>After miss ${i + 1}</span></div>`).join("");
   $("tries").innerHTML = tries.filter(p => p.id !== ans.id).map(p => `<span>${esc(p.full)}</span>`).join("");
   $("lft").textContent = MAX - tries.length;
@@ -189,7 +209,7 @@ function finish(restored) {
   if (!restored) OP.record("careerpath", { best: won ? MAX + 1 - tries.length : 0 });
   const txt = `Overplay Career Path${mode === "legends" ? " Legends" : ""}${mode !== "free" ? " " + OP.dayLabel() : ""} (${OP.LEVELS[lv][0]}) ${won ? tries.length : "X"}/${MAX}\n${tries.map(p => p.id === ans.id ? "■" : "□").join("")}\noverplay.info/career-path.html`;
   $("end").innerHTML = `<div class="gend pop"><span class="k">${won ? `Got him in ${tries.length}` : "Out of guesses"} · ${OP.LEVELS[lv][0]}</span><h2>${esc(ans.full)}</h2>
-    <div class="m"><span>${crest(ans.teamId)}${esc(ans.team)}</span><span>${flag(ans.flag)}${esc(ans.nat)}</span><span>${OP.SHORT[ans.pos]}</span><span>${ans.legend ? "Born " + ans.born : "Age " + ans.age}</span></div>
+    <div class="m"><span>${crest(ans.teamId)}${esc(ans.team)}</span><span>${flag(ans.flag)}${esc(ans.nat)}</span><span>${OP.roleShort(ans)}</span><span>${ans.legend ? "Born " + ans.born : "Age " + ans.age}</span></div>
     <div class="row">${mode !== "free" ? `<button class="gbtn" id="cp">Copy result</button><button class="gbtn ghost" id="fr">Play unlimited</button>` : `<button class="gbtn" id="nx">Next player</button><button class="gbtn ghost" id="cp">Copy result</button>`}</div></div>`;
   $("cp").onclick = () => OP.share(txt);
   if (!restored) OP.reveal($("end"));

@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797708632">
-<link rel="stylesheet" href="games.css?v=1797708632">
+<link rel="stylesheet" href="site.css?v=1797711414">
+<link rel="stylesheet" href="games.css?v=1797711414">
 <style>
 .cx{display:grid;grid-template-columns:minmax(0,760px) 230px;gap:18px;align-items:start}
 .cg{display:grid;gap:8px;--h:clamp(52px,calc((var(--fit,600px) - 80px) / 4 - 8px),96px)}
@@ -79,7 +79,7 @@
 <main>
   <div class="wrap">
     <div class="ghead">
-      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Football <em>Connections</em></h1><p class="gsub">Sixteen players hide four groups of four: teammates, compatriots, a position in one league, or a stat from this season. Pick four and submit. Four mistakes and it's over. Every player belongs to exactly one group, and each colour stands for one kind of link.</p></div>
+      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Football <em>Connections</em></h1><p class="gsub">Sixteen players hide four groups of four, one of each kind: teammates at the same club now (e.g. Inter teammates), the same nationality (Players from France), the same position in one league (Goalkeepers in LaLiga), or a stat this season (5+ league assists). Pick four and submit; three right gives “One away”. Four mistakes and it's over. Each puzzle has exactly one answer: every player fits only his own group's rule.</p></div>
       <div class="hright"><div id="diff"></div><div class="gmodes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button></div></div>
     </div>
     <div class="cx" data-fit>
@@ -88,7 +88,7 @@
       <aside class="panel side">
         <div class="stat"><div><b id="ml">4</b><span>Mistakes left</span></div></div>
         <div class="lives" id="lives" aria-hidden="true"></div>
-        <div class="legend"><span><i class="c0"></i>Teammates</span><span><i class="c1"></i>Same nation</span><span><i class="c2"></i>Position in one league</span><span><i class="c3"></i>A stat this season</span></div>
+        <div class="legend"><span><i class="c0"></i>Club teammates now</span><span><i class="c1"></i>Same nationality</span><span><i class="c2"></i>Same position, same league</span><span><i class="c3"></i>A stat this season (goals, assists, age…)</span></div>
       </aside>
     </div>
   </div>
@@ -101,39 +101,83 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797708632"></script>
-<script src="acct.js?v=1797708632"></script>
-<script src="live.js"></script>
-<script src="follow.js"></script>
+<script src="games.js?v=1797711414"></script>
+<script src="acct.js?v=1797711414"></script>
+<script src="live.js?v=1797711414"></script>
+<script src="follow.js?v=1797711414"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;
 let all = [], lv = OP.level("connections"), mode = "daily", groups, tiles, sel, found, mist, over, hist;
 const $ = id => document.getElementById(id);
-const PL = { G: "goalkeepers", D: "defenders", M: "midfielders", F: "forwards" };
+/*GEN*/
+// Groups have four kinds, one of each per puzzle: club teammates, one nationality, one position in one league, a stat this season.
+// Every rule is exact and checkable. A board is only used when (1) each of the sixteen fits exactly one of the four rules,
+// (2) no other clear rule (a club, a nation, a position in a league, goalkeepers, a listed stat) covers four of the sixteen
+// unless it is the same four as an answer, and (3) a solver finds exactly one way to split the sixteen into four groups of four,
+// also counting looser themes (same league, same position).
+const PLN = { G: "Goalkeepers", D: "Defenders", M: "Midfielders", F: "Forwards" };
+const THE = { "Premier League": "the Premier League", "Championship": "the Championship", "Eredivisie": "the Eredivisie", "Pro League": "the Belgian Pro League", "Jupiler Pro League": "the Belgian Pro League" };
+const inLg = l => THE[l] || l;
+const NTHE = new Set(["Netherlands", "USA", "Republic of Ireland", "Czech Republic", "Central African Republic", "Dominican Republic", "Philippines", "Congo DR", "Korea Republic"]);
+const fromN = n => NTHE.has(n) ? "the " + n : n;
 const STATS = [
-  { k: "g6", label: "6+ league goals", t: p => p.g >= 6 },
-  { k: "a5", label: "5+ league assists", t: p => p.a >= 5 },
-  { k: "u21", label: "Aged 21 or under", t: p => p.age <= 21 },
-  { k: "o33", label: "Aged 33 or over", t: p => p.age >= 33 },
-  { k: "r75", label: "Overplay Rating 7.5+", t: p => (p.r || 0) >= 7.5 },
-  { k: "cs5", label: "Keepers, 5+ clean sheets", t: p => p.pos === "G" && ((p.x && p.x.cs) || 0) >= 5 }
+  { k: "g6", label: "6+ league goals this season", lv: 1, t: p => p.g >= 6 },
+  { k: "a5", label: "5+ league assists this season", lv: 1, t: p => p.a >= 5 },
+  { k: "cs5", label: "Keepers with 5+ clean sheets", lv: 1, t: p => p.pos === "G" && ((p.x && p.x.cs) || 0) >= 5 },
+  { k: "u21", label: "Aged 21 or under", lv: 2, t: p => p.age <= 21 },
+  { k: "o33", label: "Aged 33 or over", lv: 2, t: p => p.age >= 33 },
+  { k: "r75", label: "Overplay Rating 7.5+ this season", lv: 3, t: p => (p.r || 0) >= 7.5 }
 ];
-load().then(ps => { all = ps.filter(p => p.min >= 450); start(); });
-// categories of four kinds; a puzzle uses one of each, and every shown player fits exactly one of the four
-function cats(pl) {
-  const by = (f) => { const m = {}; pl.forEach(p => (m[f(p)] = m[f(p)] || []).push(p)); return m; };
-  const clubs = Object.entries(by(p => p.teamId)).filter(([, v]) => v.length >= 5).map(([id, v]) => ({ kind: 0, k: "c" + id, html: `${crest(+id)}${esc(v[0].team)}`, text: v[0].team, t: p => p.teamId === +id }));
-  const nats = Object.entries(by(p => p.nat)).filter(([, v]) => v.length >= 5).map(([n, v]) => ({ kind: 1, k: "n" + n, html: `${flag(v[0].flag)}${esc(n)}`, text: n, t: p => p.nat === n }));
-  const pls = Object.entries(by(p => p.lg + "|" + p.pos)).filter(([, v]) => v.length >= 5).map(([k, v]) => ({ kind: 2, k: "p" + k, html: `${esc(v[0].league)} ${PL[v[0].pos]}`, text: `${v[0].league} ${PL[v[0].pos]}`, t: p => p.lg === v[0].lg && p.pos === v[0].pos }));
-  const sts = STATS.map(s => ({ kind: 3, k: s.k, html: esc(s.label), text: s.label, t: s.t })).filter(c => pl.filter(c.t).length >= 5);
+const LVN = { easy: 1, medium: 2, hard: 3 };
+function cats(pl, level) {
+  const by = f => { const m = {}; pl.forEach(p => { const k = f(p); if (k != null) (m[k] = m[k] || []).push(p); }); return m; };
+  const min = level === "easy" ? 6 : 5;  // Easy: only clubs and nations with plenty of famous players
+  const clubs = Object.entries(by(p => p.teamId)).filter(([, v]) => v.length >= min).map(([id, v]) => ({ kind: 0, k: "c" + id, html: `${crest(+id)}${esc(v[0].team)} teammates`, text: `${v[0].team} teammates`, t: p => p.teamId === +id }));
+  const nats = Object.entries(by(p => p.nat)).filter(([, v]) => v.length >= min).map(([n, v]) => ({ kind: 1, k: "n" + n, html: `${flag(v[0].flag)}Players from ${esc(fromN(n))}`, text: `Players from ${fromN(n)}`, t: p => p.nat === n }));
+  const pls = Object.entries(by(p => p.lg + "|" + p.pos)).filter(([, v]) => v.length >= 5).map(([k, v]) => ({ kind: 2, k: "p" + k, html: `${PLN[v[0].pos]} in ${esc(inLg(v[0].league))}`, text: `${PLN[v[0].pos]} in ${inLg(v[0].league)}`, t: p => p.lg === v[0].lg && p.pos === v[0].pos }));
+  const sts = STATS.filter(s => s.lv <= LVN[level]).map(s => ({ kind: 3, k: s.k, html: esc(s.label), text: s.label, t: s.t })).filter(c => pl.filter(c.t).length >= 5);
   return [clubs, nats, pls, sts];
 }
-function make(rand, level) {
-  const pl = OP.pool(all, level).sort((a, b) => a.id - b.id);
-  const K = cats(pl);
+// every rule a solver (or a player) could use to form a group from the sixteen; strict ones must not cover four of them unless they are an answer
+function rules(ps, level) {
+  const R = [], seen = new Set(), add = (k, t, strict) => { if (!seen.has(k)) { seen.add(k); R.push({ k, t, strict }); } };
+  ps.forEach(p => { add("c" + p.teamId, q => q.teamId === p.teamId, true); add("n" + p.nat, q => q.nat === p.nat, true); add("p" + p.lg + "|" + p.pos, q => q.lg === p.lg && q.pos === p.pos, true); add("l" + p.lg, q => q.lg === p.lg, false); add("o" + p.pos, q => q.pos === p.pos, p.pos === "G"); });
+  STATS.forEach(s => add(s.k, s.t, s.lv <= LVN[level]));
+  return R;
+}
+const comb4 = a => { const o = []; for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) for (let k = j + 1; k < a.length; k++) for (let l = k + 1; l < a.length; l++) o.push([a[i], a[j], a[k], a[l]]); return o; };
+// number of ways to split the sixteen into four groups of four, each group sharing at least one rule (stops counting at 2)
+function partitions(ps, R) {
+  const idx = new Map(ps.map((p, i) => [p.id, i])), sets = new Map();
+  R.forEach(r => { const m = ps.filter(r.t).map(p => idx.get(p.id)); if (m.length >= 4) comb4(m).forEach(c => { const mask = c.reduce((a, i) => a | (1 << i), 0); sets.set(mask, 1); }); });
+  const byLow = Array.from({ length: 16 }, () => []);
+  for (const mask of sets.keys()) byLow[31 - Math.clz32(mask & -mask)].push(mask);
+  let n = 0;
+  const go = used => { if (n > 1) return; if (used === 0xffff) { n++; return; } let low = 0; while (used & (1 << low)) low++; for (const m of byLow[low]) if (!(m & used)) go(used | m); };
+  go(0);
+  return n;
+}
+// the full check on a finished board (also used by website/games_check.py): returns "" when fine, else the reason
+function boardProblem(G, level) {
+  const ps = G.flatMap(g => g.ps);
+  if (G.length !== 4 || ps.length !== 16 || new Set(ps.map(p => p.id)).size !== 16) return "not 16 different players";
+  if (new Set(G.map(g => g.kind)).size !== 4) return "group kinds repeat";
+  for (const g of G) for (const p of ps) { const own = g.ps.includes(p); if (g.t(p) !== own) return `${p.full} ${own ? "does not fit" : "also fits"} "${g.text}"`; }
+  const ans = new Set(G.map(g => g.ps.map(p => p.id).sort((a, b) => a - b).join()));
+  for (const r of rules(ps, level)) {
+    if (!r.strict) continue;
+    const m = ps.filter(r.t);
+    if (m.length >= 4 && !ans.has(m.map(p => p.id).sort((a, b) => a - b).join())) return `a second group: ${r.k} covers ${m.map(p => p.full).join(", ")}`;
+  }
+  const n = partitions(ps, rules(ps, level));
+  return n === 1 ? "" : n === 0 ? "solver found no split" : "solver found a second way to split the board";
+}
+function make(rand, level, pool0) {
+  const pl = OP.pool(pool0, level).sort((a, b) => a.id - b.id);
+  const K = cats(pl, level);
   const pick = a => a[Math.floor(rand() * a.length)];
-  for (let tries = 0; tries < 600; tries++) {
+  for (let tries = 0; tries < 1500; tries++) {
     const four = K.map(pick);
     if (four.some(c => !c)) break;
     const sets = four.map(c => pl.filter(p => c.t(p) && four.filter(d => d.t(p)).length === 1));
@@ -142,26 +186,18 @@ function make(rand, level) {
       const s = sets[i].slice(); for (let j = s.length - 1; j > 0; j--) { const r = Math.floor(rand() * (j + 1)); [s[j], s[r]] = [s[r], s[j]]; }
       return { ...c, ps: s.slice(0, 4) };
     });
-    const ids = G.flatMap(g => g.ps.map(p => p.id));
-    if (new Set(ids).size !== 16) continue;
-    // check: each of the sixteen satisfies exactly its own group's property
-    if (!G.every(g => g.ps.every(p => G.filter(h => h.t(p)).length === 1 && g.t(p)))) continue;
-    if (decoy(G)) continue;
+    if (boardProblem(G, level)) continue;
     return G;
   }
-  return level === "hard" ? null : make(rand, level === "easy" ? "medium" : "hard");
+  return null;
 }
-// no other four of the sixteen may share a club, a nation, a league position or a listed stat (that would be a second answer)
-function decoy(G) {
-  const ps = G.flatMap(g => g.ps), mine = new Set(G.map(g => g.k)), n = {};
-  ps.forEach(p => ["c" + p.teamId, "n" + p.nat, "p" + p.lg + "|" + p.pos].forEach(k => n[k] = (n[k] || 0) + 1));
-  STATS.forEach(s => n[s.k] = ps.filter(s.t).length);
-  return Object.entries(n).some(([k, v]) => v >= 4 && !mine.has(k));
-}
+/*ENDGEN*/
+load().then(ps => { all = ps.filter(p => p.min >= 450); start(); });
+
 const dkey = () => "conn.daily." + lv;
 function start() {
   const rand = mode === "daily" ? seeded(OP.daySeed("connections", lv)) : Math.random;
-  groups = make(rand, lv);
+  groups = make(rand, lv, all) || (lv !== "hard" ? make(rand, "hard", all) : null);
   if (!groups) { $("tiles").innerHTML = "<p>Couldn't build a puzzle. Try another difficulty.</p>"; return; }
   tiles = groups.flatMap(g => g.ps);
   for (let j = tiles.length - 1; j > 0; j--) { const r = Math.floor(rand() * (j + 1)); [tiles[j], tiles[r]] = [tiles[r], tiles[j]]; }
@@ -185,7 +221,8 @@ function apply(ids, quiet) {
   if (found.length === 4 || mist >= 4) over = true;
   return same;
 }
-function name(p) { const w = p.full.split(" "); return w.length > 1 ? `<small>${esc(w.slice(0, -1).join(" "))}</small>${esc(w[w.length - 1])}` : esc(p.full); }
+// first names small, the surname big; particles stay with the surname (Robin / Le Normand, Virgil / van Dijk)
+function name(p) { const w = p.full.split(" "); let k = w.length - 1; while (k > 1 && /^(le|la|de|da|di|du|del|della|van|von|der|den|ten|ter|dos|das|el|al|ben|mac|st\.?)$/i.test(w[k - 1])) k--; return w.length > 1 ? `<small>${esc(w.slice(0, k).join(" "))}</small>${esc(w.slice(k).join(" "))}` : esc(p.full); }
 function grpHtml(i) { const g = groups[i]; return `<div class="grp c${g.kind}"><b>${g.html}</b><span>${g.ps.map(p => esc(p.full)).join(", ")}</span></div>`; }
 function render() {
   $("solved").innerHTML = found.map(grpHtml).join("");

@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797708632">
-<link rel="stylesheet" href="games.css?v=1797708632">
+<link rel="stylesheet" href="site.css?v=1797711414">
+<link rel="stylesheet" href="games.css?v=1797711414">
 <style>
 .modes{display:flex;gap:8px}
 .modes button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #3a2766;background:transparent;color:#b9aed6;font:700 13px Inter,sans-serif;cursor:pointer}
@@ -94,13 +94,13 @@
 <main>
   <div class="wrap">
     <div class="ghead">
-      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Who Am <em>I?</em></h1><p class="gsub">A mystery player from the top five leagues. Six guesses. Green is a match. Yellow is close: same continent, the next position, age or shirt number within 2, rating within 0.3. Red is wrong. Arrows point towards the answer. Rating is the Overplay Rating this season. Daily is the same player for everyone today; Unlimited deals a new one each time. Legends: a star of any era since the 1950s, with clues from nationality, position, birth year and clubs.</p></div>
+      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Who Am <em>I?</em></h1><p class="gsub">A mystery player from the top five leagues. Six guesses. Green is a match. Yellow is close: same continent, same line (e.g. a centre-back when he is a right-back), age or shirt number within 2, rating within 0.3. Red is wrong. Arrows point towards the answer. Rating is the Overplay Rating this season. Daily is the same player for everyone today; Unlimited deals a new one each time. Legends: a star of any era since the 1950s, with clues from nationality, position, birth year and clubs.</p></div>
       <div class="hright"><div id="diff"></div><div class="gmodes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button><button data-m="legends" aria-pressed="false">Legends</button></div></div>
     </div>
     <div class="panel mystery"><div class="q">?</div><div class="mt"><b>Who is it?</b><br><span id="hint">Type any player to start</span></div><div class="find"><input id="in" placeholder="Search a player" aria-label="Search a player"></div><div class="left"><b class="stat" id="lft" style="display:block;font-family:Anton,Impact,sans-serif">6</b><span>guesses left</span></div></div>
     <div class="board" id="board" data-fit><div class="hdr"><span>Player</span><span>Nation</span><span>League</span><span>Club</span><span>Pos</span><span>Age</span><span>Shirt</span><span>Rating</span></div></div>
     <div id="end"></div>
-    <div class="key"><span><i style="background:#2fbf71"></i>Match</span><span><i style="background:#e8b931"></i>Close</span><span><i style="background:#c2414f"></i>Wrong</span><span class="kx" id="kx">Close: same continent, next position, age or shirt ±2, rating ±0.3</span></div>
+    <div class="key"><span><i style="background:#2fbf71"></i>Match</span><span><i style="background:#e8b931"></i>Close</span><span><i style="background:#c2414f"></i>Wrong</span><span class="kx" id="kx">Close: same continent, same line (CB/RB), age or shirt ±2, rating ±0.3</span></div>
     <p class="src" style="color:#7d6db3;font-size:12px;margin-top:10px">Historical player data: Wikidata (CC0).</p>
   </div>
 </main>
@@ -112,10 +112,10 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797708632"></script>
-<script src="acct.js?v=1797708632"></script>
-<script src="live.js"></script>
-<script src="follow.js"></script>
+<script src="games.js?v=1797711414"></script>
+<script src="acct.js?v=1797711414"></script>
+<script src="live.js?v=1797711414"></script>
+<script src="follow.js?v=1797711414"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;
@@ -155,7 +155,7 @@ function marks(p) {
   return {
     nat: p.nat === A.nat ? "gr" : CONT[p.flag] && CONT[p.flag] === CONT[A.flag] ? "y" : "",
     lg: p.lg === A.lg ? "gr" : "", club: p.teamId === A.teamId ? "gr" : "",
-    pos: p.pos === A.pos ? "gr" : ADJ[p.pos].includes(A.pos) ? "y" : "",
+    pos: p.role && A.role ? (OP.roleShort(p) === OP.roleShort(A) ? "gr" : p.pos === A.pos ? "y" : "") : p.pos === A.pos ? "gr" : (ADJ[p.pos] || []).includes(A.pos) ? "y" : "",
     age: p.age === A.age ? "gr" : Math.abs(p.age - A.age) <= 2 ? "y" : "",
     no: p.no != null && p.no === A.no ? "gr" : p.no != null && Math.abs(p.no - A.no) <= 2 ? "y" : "",
     r: p.r != null && p.r.toFixed(1) === A.r.toFixed(1) ? "gr" : p.r != null && Math.abs(p.r - A.r) <= .3 ? "y" : ""
@@ -167,7 +167,7 @@ function row(p) {
     <div class="${m.nat}">${flag(p.flag)}<small>${esc(p.nat)}</small></div>
     <div class="${m.lg}"><small style="font-size:12px;font-weight:800">${esc(p.league).replace("Bundesliga", "Bundes&shy;liga")}</small></div>
     <div class="${m.club}">${crest(p.teamId)}</div>
-    <div class="${m.pos}">${OP.SHORT[p.pos]}</div>
+    <div class="${m.pos}">${OP.roleShort(p)}</div>
     <div class="${m.age}">${p.age ?? "–"}${arrow(p.age, A.age)}</div>
     <div class="${m.no}">${p.no ?? "–"}${arrow(p.no, A.no)}</div>
     <div class="${m.r}">${p.r != null ? p.r.toFixed(1) : "–"}${p.r != null ? arrow(+p.r.toFixed(1), +A.r.toFixed(1)) : ""}</div></div>`;
@@ -219,7 +219,7 @@ function legendPool() {
 function legendsSwitch(b) {
   SOPT.history = mode === "legends" ? true : "current";
   $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-  $("kx").textContent = mode === "legends" ? "Close: same continent, next position, born or last year ±3, one club in common" : "Close: same continent, next position, age or shirt ±2, rating ±0.3";
+  $("kx").textContent = mode === "legends" ? "Close: same continent, next position, born or last year ±3, one club in common" : "Close: same continent, same line (CB/RB), age or shirt ±2, rating ±0.3";
   if (mode === "legends") { $("board").innerHTML = LHDR; $("hint").textContent = "Loading legends…"; legendPool().then(startLegend); }
   else { makePool(); start(); }
 }

@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797708632">
-<link rel="stylesheet" href="games.css?v=1797708632">
+<link rel="stylesheet" href="site.css?v=1797711414">
+<link rel="stylesheet" href="games.css?v=1797711414">
 <style>
 .mx{display:grid;grid-template-columns:auto minmax(0,340px);justify-content:start;gap:18px;align-items:start}
 .pitch{position:relative;height:var(--fit,620px);max-height:640px;aspect-ratio:68/80;border-radius:18px;overflow:hidden;background:repeating-linear-gradient(0deg,#1b1040 0 10%,#1f1349 10% 20%);border:2px solid #3a2766}
@@ -81,7 +81,7 @@
 <main>
   <div class="wrap">
     <div class="ghead">
-      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Missing <em>XI</em></h1><p class="gsub">A real starting line-up from a recent match, with gaps in it. Name the missing starters; the search only lists players who have played for that club this season. Three wrong names and the sheet is revealed. Lines are drawn from each player's listed position.</p></div>
+      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Missing <em>XI</em></h1><p class="gsub">A real starting line-up from a recent match, with gaps in it. Name the missing starters; the search only lists players who have played for that club this season. Three wrong names and the sheet is revealed. Players stand where they lined up in that match (the real formation).</p></div>
       <div class="hright"><div id="diff"></div><div class="gmodes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button></div></div>
     </div>
     <div class="mx" data-fit>
@@ -105,10 +105,10 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797708632"></script>
-<script src="acct.js?v=1797708632"></script>
-<script src="live.js"></script>
-<script src="follow.js"></script>
+<script src="games.js?v=1797711414"></script>
+<script src="acct.js?v=1797711414"></script>
+<script src="live.js?v=1797711414"></script>
+<script src="follow.js?v=1797711414"></script>
 <script>
 
 const { esc, crest, store, load, seeded, today, toast } = OP;
@@ -142,18 +142,29 @@ function start() {
 const surname = n => { const w = String(n).split(" "); return w.length > 1 ? w.slice(1).join(" ") : n; };
 function render() {
   const m = cur.m, me = cur.s, tid = me === "h" ? m.hid : m.aid;
-  const lines = { G: [], D: [], M: [], F: [] }; cur.xi.forEach(x => lines[x[2]].push(x));
-  const Y = { G: 88, D: 68, M: 45, F: 20 };
+  // the real shape: formation grid "row:col" from the match lineup (row 1 = keeper; columns left to right as the team attacks
+  // up the screen, so the left-back is on the left); old sheets without it fall back to the listed position lines
+  const hasGrid = cur.xi.every(x => typeof x[4] === "string" && x[4].includes(":"));
+  const spots = [];
+  if (hasGrid) {
+    const rows = {}; cur.xi.forEach(x => { const [r, c] = x[4].split(":").map(Number); (rows[r] = rows[r] || []).push([x, c]); });
+    const rk = Object.keys(rows).map(Number).sort((a, b) => a - b), n = rk.length;
+    rk.forEach((r, i) => { const xs = rows[r].sort((a, b) => a[1] - b[1]); xs.forEach(([x], j) => spots.push([x, (j + 1) / (xs.length + 1) * 100, n > 1 ? 88 - i * (72 / (n - 1)) : 50, Math.min(22, 100 / (xs.length + 1) + 1)])); });
+  } else {
+    const lines = { G: [], D: [], M: [], F: [] }; cur.xi.forEach(x => lines[x[2]].push(x));
+    const Y = { G: 88, D: 68, M: 45, F: 20 };
+    Object.entries(lines).forEach(([pos, xs]) => xs.forEach((x, i) => spots.push([x, (i + 1) / (xs.length + 1) * 100, Y[pos], Math.min(22, 100 / (xs.length + 1) + 1)])));
+  }
   let h = `<div class="mid"></div><div class="ring"></div>`;
-  Object.entries(lines).forEach(([pos, xs]) => xs.forEach((x, i) => {
-    const left = (i + 1) / (xs.length + 1) * 100, hid = hidden.has(x[0]), got = found.has(x[0]), show = !hid || got || over;
+  spots.forEach(([x, left, top, w]) => {
+    const pos = x[2], hid = hidden.has(x[0]), got = found.has(x[0]), show = !hid || got || over;
     const bp = byId[x[0]], no = bp && bp.teamId === tid ? bp.no : null;  // shirt number only when he's still at this club
     const cls = hid ? (got ? "got" : over ? "miss" : "hid") : "";
-    h += `<div class="spot ${cls}" style="left:${left}%;top:${Y[pos]}%"><div class="dot">${show ? (no != null ? no : OP.SHORT[pos][0]) : "?"}</div><b>${show ? esc(surname(x[1])) : OP.SHORT[pos]}</b></div>`;
-  }));
+    h += `<div class="spot ${cls}" style="left:${left}%;top:${top}%;width:${w}%"><div class="dot">${show ? (no != null ? no : OP.SHORT[pos][0]) : "?"}</div><b>${show ? esc(surname(x[1])) : OP.SHORT[pos]}</b></div>`;
+  });
   $("pitch").innerHTML = h;
   const d = new Date(m.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-  $("fx").innerHTML = `<div class="t ${me === "h" ? "me" : ""}">${crest(m.hid)}<span>${esc(m.h)}</span></div><div class="sc">${m.hg}–${m.ag}</div><div class="t ${me === "a" ? "me" : ""}">${crest(m.aid)}<span>${esc(m.a)}</span></div><small>${esc(m.comp)} · ${d}</small>`;
+  $("fx").innerHTML = `<div class="t ${me === "h" ? "me" : ""}">${crest(m.hid)}<span>${esc(m.h)}</span></div><div class="sc">${m.hg}–${m.ag}</div><div class="t ${me === "a" ? "me" : ""}">${crest(m.aid)}<span>${esc(m.a)}</span></div><small>${esc(m.comp)} · ${d}${m.form && m.form[me] ? ` · ${esc(m.form[me])}` : ""}</small>`;
   $("task").innerHTML = `Name the <span>${esc(me === "h" ? m.h : m.a)}</span> starters`;
   $("cnt").textContent = `${found.size} of ${hidden.size} found`;
   $("lives").innerHTML = Array.from({ length: LIVES }, (_, i) => `<i class="${i < LIVES - wrong.length ? "" : "off"}"></i>`).join("");

@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797708632">
-<link rel="stylesheet" href="games.css?v=1797708632">
+<link rel="stylesheet" href="site.css?v=1797711414">
+<link rel="stylesheet" href="games.css?v=1797711414">
 <style>
 .gridwrap{display:grid;grid-template-columns:minmax(0,640px) 260px;justify-content:start;gap:18px;align-items:start;margin-top:6px}
 @media(max-width:900px){.gridwrap{grid-template-columns:1fr}}
@@ -104,10 +104,10 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797708632"></script>
-<script src="acct.js?v=1797708632"></script>
-<script src="live.js"></script>
-<script src="follow.js"></script>
+<script src="games.js?v=1797711414"></script>
+<script src="acct.js?v=1797711414"></script>
+<script src="live.js?v=1797711414"></script>
+<script src="follow.js?v=1797711414"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast, shuffle } = OP;
@@ -120,12 +120,12 @@ load().then(ps => {
   all = ps.filter(p => TOP.includes(p.lg));
   const nats = {}; all.forEach(p => nats[p.nat] = (nats[p.nat] || 0) + 1);
   Object.entries(nats).filter(([, n]) => n >= 25).forEach(([n]) => { const f = all.find(p => p.nat === n).flag; COND.push({ k: "nat:" + n, name: n, html: `${flag(f)}<span>${esc(n)}</span>`, t: p => p.nat === n, h: p => !!f && p.flag === f }); });
-  [["G", "Goalkeeper"], ["D", "Defender"], ["M", "Midfielder"], ["F", "Forward"]].forEach(([c, n]) => COND.push({ k: "pos:" + c, name: n, html: `<span class="big">${OP.SHORT[c]}</span><span>${n}</span>`, t: p => p.pos === c, h: p => p.pos === c }));
-  COND.push({ k: "g5", name: "5+ league goals", html: `<span class="big">5+</span><span>League goals</span>`, t: p => p.g >= 5 });
-  COND.push({ k: "a3", name: "3+ assists", html: `<span class="big">3+</span><span>Assists</span>`, t: p => p.a >= 3 });
+  [["G", "Goalkeeper"], ["D", "Defender"], ["M", "Midfielder"], ["F", "Forward"]].forEach(([c, n]) => COND.push({ k: "pos:" + c, name: n, html: `<span class="big">${OP.SHORT[c]}</span><span>${n}</span>`, t: p => p.pos === c || p.pos0 === c, h: p => p.pos === c || p.pos0 === c }));
+  COND.push({ k: "g5", name: "5+ league goals this season", html: `<span class="big">5+</span><span>League goals this season</span>`, t: p => p.g >= 5 });
+  COND.push({ k: "a3", name: "3+ league assists this season", html: `<span class="big">3+</span><span>League assists this season</span>`, t: p => p.a >= 3 });
   COND.push({ k: "u23", name: "Under 23", html: `<span class="big">U23</span><span>Under 23</span>`, t: p => p.age < 23 });
   COND.push({ k: "o30", name: "Aged 30+", html: `<span class="big">30+</span><span>Aged 30+</span>`, t: p => p.age >= 30 });
-  COND.push({ k: "r7", name: "7.0+ Overplay Rating", html: `<span class="big">7.0+</span><span>Overplay Rating</span>`, t: p => (p.r || 0) >= 7 });
+  COND.push({ k: "r7", name: "7.0+ Overplay Rating this season", html: `<span class="big">7.0+</span><span>Overplay Rating this season</span>`, t: p => (p.r || 0) >= 7 });
 
   // former players and legends count too (data/history.json + data/legends.json); solvable squares precomputed at build time
   const HPI = lvl => lvl === "easy" ? 2 : lvl === "medium" ? 1 : 0, pk = (a, b) => a < b ? a + "-" + b : b + "-" + a, MG = new Set(HP.mgr);

@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797708632">
-<link rel="stylesheet" href="games.css?v=1797708632">
+<link rel="stylesheet" href="site.css?v=1797711414">
+<link rel="stylesheet" href="games.css?v=1797711414">
 <style>
 .bx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;margin-top:8px;align-items:start}
 @media(max-width:900px){.bx{grid-template-columns:1fr}}
@@ -122,6 +122,18 @@
 @keyframes pulse{from{opacity:.2}to{opacity:1}}
 .modes2 span{font:700 12px Inter,sans-serif;color:#9d90c6;border:1.5px dashed #3a2766;border-radius:999px;padding:8px 12px}
 .modes2 span.on{color:var(--pd);background:var(--lav);border:1.5px solid var(--lav)}
+/* pitch: four rows (attack, midfield, defence, keeper) about a quarter of the pitch apart; each spot is 24% wide so neighbours never touch */
+.pitch{aspect-ratio:3/3.9}
+.spot{width:24%;gap:2px}
+.spot b{max-width:100%}
+.spot small{line-height:1.15;white-space:nowrap}
+.pens{display:grid;gap:6px;margin:10px auto 0;max-width:320px}
+.pens div{display:flex;align-items:center;justify-content:space-between;gap:10px;font:800 13px Inter,sans-serif;color:#cfc4ec}
+.pens span{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.pens i{width:14px;height:14px;border-radius:50%;animation:pop .25s both}.pens i.ok{background:#2fbf71}.pens i.no{background:#ff5c6c}
+.verdict .how{font-family:Anton,Impact,sans-serif;font-size:22px;text-transform:uppercase;color:var(--lav);margin:6px 0 0}
+.verdict .why2{color:#cfc4ec;font-weight:700;margin:6px 0 12px}
+#wstat .vsb{font-style:normal}@media(max-width:430px){#wstat .vsb{display:none}}
 /* fit one screen: the auction scrolls to the top and the card is compact */
 .deal{min-height:0;padding:16px 20px;gap:4px}
 .deal img.big{width:clamp(48px,8vh,80px);height:clamp(48px,8vh,80px);margin-top:0}
@@ -134,9 +146,10 @@
 .pitches .pitch{max-height:calc(100svh - 230px);width:auto;max-width:100%}
 .match{margin-top:12px;padding:16px}.sb .score{font-size:56px}.feed{max-height:min(240px,calc(100svh - 420px));min-height:120px}
 .verdict{margin-top:10px}.verdict h3{font-size:42px}
-.mlay{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}.mlay .match{margin-top:0}
+.mlay{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:14px;align-items:start}.mlay .match{margin-top:0}
 .mlay .feed{max-height:calc(100svh - 430px)}
-.mp .pitch{max-height:calc(100svh - 190px)}
+.mp .pitch{max-height:calc(100svh - 150px)}
+.pitches .spot b{padding:2px 4px;letter-spacing:-.01em}
 @media(max-width:900px){.mlay{grid-template-columns:1fr}.mlay .feed{max-height:180px}}
 @media(max-width:900px){
   .bx{gap:10px}
@@ -146,7 +159,8 @@
   .bid b{font-size:40px}.chips{min-height:0}.chips i{font-size:11px;padding:4px 8px}
   .deal .acts{gap:6px}.deal .acts button{min-width:64px;min-height:46px;font-size:18px}
   .duo .side{padding:8px 12px;gap:8px}.duo .side b{font-size:22px}.duo .side small{font-size:11px}
-  .pitches .pitch{max-height:none;width:100%}.pitches .spot .dot{width:28px;height:28px}.pitches .spot.on .dot img{width:20px;height:20px}.pitches .spot b{font-size:9px;padding:1px 4px}.pitches .spot small{font-size:9px}
+  .pitches .pitch{max-height:none;width:100%}.pitches .spot .dot{width:28px;height:28px}.pitches .spot.on .dot img{width:20px;height:20px}.pitches .spot b{font-size:9px;padding:1px 4px}.pitches .spot small{font-size:9px}.bx .pitches .spot small{display:none}
+  .mp.pitches{grid-template-columns:1fr}.mp.pitches .pitch{max-width:360px}.mp.pitches .spot .dot{width:32px;height:32px}.mp.pitches .spot.on .dot img{width:24px;height:24px}.mp.pitches .spot b{font-size:11px}.mp.pitches .spot small{font-size:10px}
   .sb .t{font-size:18px}.sb .score{font-size:40px;min-width:110px;padding:4px 12px}
   .pick2 button{padding:18px}.pick2 .b{font-size:48px}
 }
@@ -173,7 +187,7 @@
 <main>
   <div class="wrap">
     <div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Budget <em>XI</em></h1><p class="gsub">An auction. Players appear one at a time and you bid against your opponent: €1, €2, €3… whoever stops loses him. €20 for five players or €100 for an XI. Then your teams play.</p></div></div>
-    <div class="gbar"><div class="gmodes" id="opp" role="group" aria-label="Opponent"><button data-o="bot" aria-pressed="true">vs Bot</button><button data-o="friend" aria-pressed="false">Friend</button><button data-o="quick" aria-pressed="false">Quick match</button></div><div class="gpill" id="wstat"><div><b id="wins">0</b><span>Wins vs bot</span></div></div></div>
+    <div class="gbar"><div class="gmodes" id="opp" role="group" aria-label="Opponent"><button data-o="bot" aria-pressed="true">vs Bot</button><button data-o="friend" aria-pressed="false">Friend</button><button data-o="quick" aria-pressed="false">Quick match</button></div><div class="gpill" id="wstat"><div><b id="wins">0</b><span>Wins<i class="vsb"> vs bot</i></span></div></div></div>
     <div id="app"></div>
   </div>
 </main>
@@ -185,16 +199,16 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797708632"></script>
-<script src="acct.js?v=1797708632"></script>
-<script src="live.js"></script>
-<script src="follow.js"></script>
+<script src="games.js?v=1797711414"></script>
+<script src="acct.js?v=1797711414"></script>
+<script src="live.js?v=1797711414"></script>
+<script src="follow.js?v=1797711414"></script>
 <script>
 
 const { esc, crest, flag, store, load, toast, shuffle } = OP;
 const MODES = {
-  five: { name: "5-a-side", budget: 20, cards: 14, base: 1, top: 9, shape: [["G", 50, 88, "GK"], ["D", 30, 66, "CB"], ["D", 70, 66, "CB"], ["M", 50, 46, "CM"], ["F", 50, 22, "ST"]] },
-  xi: { name: "Full XI · 4-3-3", budget: 100, cards: 26, base: 1, top: 30, shape: [["G", 50, 90, "GK"], ["D", 38, 74, "CB"], ["D", 62, 74, "CB"], ["D", 14, 70, "LB"], ["D", 86, 70, "RB"], ["M", 50, 54, "CM"], ["M", 26, 50, "CM"], ["M", 74, 50, "CM"], ["F", 50, 20, "ST"], ["F", 18, 26, "LW"], ["F", 82, 26, "RW"]] }
+  five: { name: "5-a-side", budget: 20, cards: 14, base: 1, top: 9, shape: [["G", 50, 86, "GK"], ["D", 28, 62, "DEF"], ["D", 72, 62, "DEF"], ["M", 50, 38, "MID"], ["F", 50, 14, "FWD"]] },
+  xi: { name: "Full XI · 4-3-3", budget: 100, cards: 26, base: 1, top: 30, shape: [["G", 50, 87, "GK"], ["D", 37, 65, "CB"], ["D", 63, 65, "CB"], ["D", 12, 60, "LB"], ["D", 88, 60, "RB"], ["M", 50, 40, "CM"], ["M", 21, 37, "CM"], ["M", 79, 37, "CM"], ["F", 50, 12, "ST"], ["F", 16, 16, "LW"], ["F", 84, 16, "RW"]] }
 };
 let MODE = MODES.five, SHAPE = MODE.shape, BUDGET = MODE.budget, CARDS = MODE.cards;
 let base = [], LV = OP.level("budget"), pool = [], qv = {}, price = {}, deck = [], k = 0, team, money, wins = store.get("bxi.wins", 0);
@@ -288,22 +302,29 @@ async function quickMatch(modeKey) {
 }
 addEventListener("load", () => { const m = location.hash.match(/room=([A-Z0-9]{4})/i); if (m) { OPPM = "friend"; $("wstat").hidden = true; document.querySelectorAll("#opp button").forEach(x => x.setAttribute("aria-pressed", x.dataset.o === "friend")); setTimeout(() => { waitScreen("Joining " + m[1].toUpperCase(), "Connecting to your friend's room…"); joinRoom(m[1].toUpperCase(), false, "five"); }, 300); } });
 const surname = p => { let n = String(p.name || "").replace(/^(?:\p{Lu}\.\s*)+/u, "").trim(); if (!n || n === p.name && n.split(" ").length > 2) n = String(p.full || p.name || "").split(" ").slice(-1)[0]; return n.charAt(0).toUpperCase() + n.slice(1); };  // "J. de Lange" -> "De Lange", "Vinícius Júnior" stays whole
+// pitch label: the shortest name fans use ("J. de Lange" -> De Lange, "Camilo Hernández" -> Hernández, "Vinícius Júnior" -> Vinícius)
+const pitchName = p => { if (p.youth) return "Academy"; const n = String(p.name || p.full || ""); if (/^(?:\p{Lu}\.\s*)+/u.test(n)) return surname(p); const w = n.trim().split(/\s+/); if (w.length < 2) return n; return /^(J[uú]nior|Neto|Filho|Jr\.?)$/i.test(w[w.length - 1]) ? w[0] : w[w.length - 1]; };
 function pitchHtml(t) {
-  return `<div class="pitch">${t.map(s => `<div class="spot ${s.p ? (s.p.youth ? "on yth" : "on") : ""}" style="left:${s.x}%;top:${s.y}%"><div class="dot">${s.p ? (s.p.youth ? "U19" : crest(s.p.teamId)) : s.lb}</div>${s.p ? `<b>${esc(surname(s.p))}</b><small>${s.lb} · ${s.p.youth ? "5.8" : s.p.r.toFixed(1)}</small>` : ""}</div>`).join("")}</div>`;
+  return `<div class="pitch">${t.map(s => `<div class="spot ${s.p ? (s.p.youth ? "on yth" : "on") : ""}" style="left:${s.x}%;top:${s.y}%"><div class="dot">${s.p ? (s.p.youth ? "U19" : crest(s.p.teamId)) : s.lb}</div>${s.p ? `<b title="${esc(s.p.full)}">${esc(pitchName(s.p))}</b><small>${roleLabel(s)} · ${s.p.youth ? "5.8" : s.p.r.toFixed(1)}</small>` : ""}</div>`).join("")}</div>`;
 }
 const slotsLeft = t => t.filter(s => !s.p).length;
 const reserve = side => Math.max(0, slotsLeft(side.team) - 1) * MODE.base;
 const maxBid = side => side.money - reserve(side);
-const hasSlot = (side, pos) => side.team.some(s => s.pos === pos && !s.p);
+// a player can only join a team with a free slot he really plays (a right-back takes the RB slot, never a centre-back or left-back slot)
+const fitsSlot = (p, x) => fitsLb(p, x.lb) && !(/^L/.test(x.lb) && p.side === "R") && !(/^R/.test(x.lb) && p.side === "L");
+const hasSlot = (side, p) => side.team.some(s => !s.p && s.pos === p.pos && fitsSlot(p, s));
 let me, bot, card, bid, leader, turn, log, opener = "me", seen = [];
 const OPP = () => window.MP ? (MP.oppName || "Guest") : "Bot";
 function dealCard() {
-  const need = [...new Set((!window.MP || MP.host ? [...me.team, ...bot.team] : [...bot.team, ...me.team]).filter(s => !s.p).map(s => s.pos))].sort();
-  const want = need[Math.floor(R() * need.length)];
+  // pick an open slot (both teams, canonical order), then a player who really plays that role this season
+  const open = (!window.MP || MP.host ? [...me.team, ...bot.team] : [...bot.team, ...me.team]).filter(s => !s.p);
+  const lbs = [...new Set(open.map(s => s.lb))].sort();
+  const lb = lbs[Math.floor(R() * lbs.length)], want = open.find(s => s.lb === lb).pos;
   const tier = R();
   const used = id => seen.includes(id);
-  const cand = pool.filter(p => p.pos === want && !used(p.id) && (tier < .4 ? qv[p.id] >= .8 : tier < .75 ? qv[p.id] >= .45 && qv[p.id] < .8 : qv[p.id] < .5));
-  return cand[Math.floor(R() * cand.length)] || pool.find(p => p.pos === want && !used(p.id));
+  const okp = p => p.pos === want && !used(p.id) && fitsSlot(p, { lb });
+  const cand = pool.filter(p => okp(p) && (tier < .4 ? qv[p.id] >= .8 : tier < .75 ? qv[p.id] >= .45 && qv[p.id] < .8 : qv[p.id] < .5));
+  return cand[Math.floor(R() * cand.length)] || pool.find(okp) || pool.find(p => p.pos === want && !used(p.id));
 }
 function start() {
   me = { money: BUDGET, team: SHAPE.map(([pos, x, y, lb]) => ({ pos, x, y, lb, p: null })) };
@@ -317,7 +338,7 @@ function nextCard() {
   card = dealCard(); if (!card) return finishDraft();
   seen.push(card.id); k++;
   bid = 0; leader = null; log = [];
-  const can = s => hasSlot(s, card.pos) && maxBid(s) >= MODE.base;
+  const can = s => hasSlot(s, card) && maxBid(s) >= MODE.base;
   if (!can(me) && !can(bot)) return nextCard();
   turn = can(opener === "me" ? me : bot) ? opener : (opener === "me" ? "bot" : "me");
   opener = opener === "me" ? "bot" : "me";
@@ -342,13 +363,13 @@ function act(side, amount) {
     if (!leader) {
       const other = side === "me" ? "bot" : "me";
       const o = other === "me" ? me : bot;
-      if (hasSlot(o, card.pos) && maxBid(o) >= MODE.base && !log.some(l => l[0] === other)) { turn = other; render(); if (turn === "bot" && !window.MP) setTimeout(botMove, 900); return; }
+      if (hasSlot(o, card) && maxBid(o) >= MODE.base && !log.some(l => l[0] === other)) { turn = other; render(); if (turn === "bot" && !window.MP) setTimeout(botMove, 900); return; }
       return setTimeout(nextCard, 700, render(`Nobody wanted ${card.full}`));
     }
   }
   bid = bid + amount; leader = side; log.push([side, bid]);
   const other = side === "me" ? "bot" : "me", o = other === "me" ? me : bot;
-  if (!hasSlot(o, card.pos) || maxBid(o) < bid + MODE.base) return win(side);
+  if (!hasSlot(o, card) || maxBid(o) < bid + MODE.base) return win(side);
   turn = other; render();
   if (turn === "bot" && !window.MP) setTimeout(botMove, 700 + Math.random() * 600);
 }
@@ -363,11 +384,8 @@ function botMove() {
 function win(side) {
   const s = side === "me" ? me : bot;
   // put the player where he really plays this season (role and side from his lineups), then any free slot of his line
-  const pref = card.role === "FB" ? (card.side === "L" ? ["LB", "RB"] : ["RB", "LB"]) : card.role === "W" ? (card.side === "L" ? ["LW", "RW"] : ["RW", "LW"])
-    : card.role === "CB" ? ["CB"] : card.role === "ST" ? ["ST"] : card.role === "GK" ? ["GK"] : ["CM"];
-  let slot = null;
-  for (const lb of pref) { slot = s.team.find(x => x.pos === card.pos && !x.p && x.lb === lb); if (slot) break; }
-  if (!slot) slot = s.team.find(x => x.pos === card.pos && !x.p);
+  const free = s.team.filter(x => x.pos === card.pos && !x.p), sideLb = { L: ["LB", "LW"], R: ["RB", "RW"] }[card.side] || [];
+  const slot = free.find(x => fitsSlot(card, x)) || free.find(x => fitsLb(card, x.lb)) || free[0];
   slot.p = card; s.money = Math.round((s.money - bid) * 10) / 10;
   render(`${side === "me" ? "You win" : OPP() + " wins"} ${card.full} for ${eur(bid)}`, side);
   setTimeout(nextCard, 1500);
@@ -379,13 +397,13 @@ function render(msg, who) {
       <div class="panel side ${turn === "me" && !msg ? "act" : ""}"><span>You</span><b>${eur(me.money)}</b><small>${SHAPE.length - slotsLeft(me.team)}/${SHAPE.length} signed</small></div>
       <div class="panel side ${turn === "bot" && !msg ? "act" : ""}"><span>${OPP()}</span><b>${eur(bot.money)}</b><small>${SHAPE.length - slotsLeft(bot.team)}/${SHAPE.length} signed</small></div></div>
   <div class="bx"><div class="deal pop">
-    <span class="k">Player ${k} · ${OP.POS[p.pos]}</span>${crest(p.teamId).replace('class="crest"', 'class="big"')}<h2>${esc(p.full)}</h2>
+    <span class="k">Player ${k} · ${OP.roleName(p)}</span>${crest(p.teamId).replace('class="crest"', 'class="big"')}<h2>${esc(p.full)}</h2>
     <div class="m">${flag(p.flag)}${esc(p.team)}</div>
     <div class="nums"><div><b>${p.r.toFixed(1)}</b><span>Rating</span></div><div><b>${p.pos === "G" ? p.apps : p.g}</b><span>${p.pos === "G" ? "Apps" : "Goals"}</span></div><div><b>${p.a}</b><span>Assists</span></div></div>
     <div class="bid"><span>${leader ? (leader === "me" ? "Your bid" : OPP() + "'s bid") : "No bids yet"}</span><b>${eur(bid)}</b></div>
     <div class="chips">${log.map(([s, v]) => `<i class="${s}">${s === "me" ? "You" : OPP()} ${v === "pass" ? "pass" : eur(v)}</i>`).join("")}</div>
-    ${msg ? `<div class="msg ${who || ""}">${esc(msg)}</div>` : myTurn ? `<div class="acts">${steps.map(st => `<button class="buy" data-a="${st}" ${bid + st > mb || !hasSlot(me, p.pos) ? "disabled" : ""}>+${eur(st)}</button>`).join("")}<button class="skip" data-a="0">Pass</button></div>
-      <div class="why">${!hasSlot(me, p.pos) ? `Your ${OP.POS[p.pos].toLowerCase()} spots are full` : bid + MODE.base > mb ? "You can't go higher: keep money for your other spots" : `You can bid up to ${eur(mb)}`}</div>`
+    ${msg ? `<div class="msg ${who || ""}">${esc(msg)}</div>` : myTurn ? `<div class="acts">${steps.map(st => `<button class="buy" data-a="${st}" ${bid + st > mb || !hasSlot(me, p) ? "disabled" : ""}>+${eur(st)}</button>`).join("")}<button class="skip" data-a="0">Pass</button></div>
+      <div class="why">${!hasSlot(me, p) ? `No free ${OP.roleName(p).toLowerCase()} spot in your team` : bid + MODE.base > mb ? "You can't go higher: keep money for your other spots" : `You can bid up to ${eur(mb)}`}</div>`
       : `<div class="msg">${window.MP ? "Waiting for your rival…" : "Bot is thinking…"}</div>`}
   </div>
   <div class="pitches"><div><p>Your team</p>${pitchHtml(me.team)}</div><div><p>${OPP()}</p>${pitchHtml(bot.team)}</div></div></div>`;
@@ -397,13 +415,104 @@ function finishDraft() {
   SPENT = [Math.round((BUDGET - me.money) * 10) / 10, Math.round((BUDGET - bot.money) * 10) / 10];
   play(me.team, bot.team);
 }
-function strength(t) {
-  const avg = pos => { const s = t.filter(x => x.pos === pos); return s.reduce((a, x) => a + Math.max(5.5, Math.min(8.5, x.p.r)), 0) / s.length; };
-  return { att: avg("F") * .55 + avg("M") * .45, def: avg("D") * .6 + avg("G") * .4, mid: avg("M") };
-}
 let R = Math.random, SPENT = [0, 0];
-function pickW(t, wf) { const w = t.map(wf); let r = R() * w.reduce((x, y) => x + y, 0), i = 0; while ((r -= w[i]) > 0 && i < w.length - 1) i++; return t[i]; }
-const goalW = s => s.p.youth ? .2 : s.pos === "F" ? 3 + s.p.g * .4 : s.pos === "M" ? 1 + s.p.g * .3 : s.pos === "D" ? .4 + s.p.g * .2 : 0;
+/*SIM*/
+// a player's real role (lineups this season); an academy kid plays the slot's own role
+const ROLE_OF_LB = { GK: "GK", CB: "CB", LB: "FB", RB: "FB", DEF: "CB", CM: "CM", MID: "CM", LW: "W", RW: "W", ST: "ST", FWD: "ST" };
+const POS_ROLE = { G: "GK", D: "CB", M: "CM", F: "ST" };
+const FITS = { GK: ["GK"], CB: ["CB"], LB: ["FB"], RB: ["FB"], CM: ["DM", "CM", "AM"], LW: ["W"], RW: ["W"], ST: ["ST"], DEF: ["CB", "FB"], MID: ["DM", "CM", "AM"], FWD: ["ST", "W", "AM"] };
+const roleP = p => p.role || POS_ROLE[p.pos] || "CM";
+const roleOf = s => s.p.youth ? ROLE_OF_LB[s.lb] || "CM" : roleP(s.p);
+const fitsLb = (p, lb) => (FITS[lb] || []).includes(roleP(p));
+const fits = s => s.p.youth || fitsLb(s.p, s.lb);
+// label shown under a player on the pitch: where he really plays (RB, LW, DM ...), not just the slot
+const roleLabel = s => { if (s.p.youth) return s.lb; const r = roleOf(s); return r === "FB" ? (s.p.side === "L" ? "LB" : "RB") : r === "W" ? (s.p.side === "L" ? "LW" : "RW") : r; };
+const eff = s => Math.max(5.5, Math.min(8.5, s.p.r)) - (fits(s) ? 0 : .25);  // out of position costs a little
+function pickW(t, wf, r) { const w = t.map(wf); let x = r() * w.reduce((a, b) => a + b, 0), i = 0; while ((x -= w[i]) > 0 && i < w.length - 1) i++; return t[i]; }
+function strength(t) {
+  const line = pos => { const s = t.filter(x => x.pos === pos); return s.length ? s.reduce((a, x) => a + eff(x), 0) / s.length : 6; };
+  const F = line("F"), M = line("M"), D = line("D"), G = line("G");
+  return { att: F * .6 + M * .4, mid: M, def: D * .75 + G * .25, gk: G };
+}
+const SCORE_W = { ST: 5, W: 3.2, AM: 2.6, CM: 1.2, DM: .6, FB: .45, CB: .5, GK: 0 };
+const ASSIST_W = { AM: 4, W: 3.6, CM: 2.6, ST: 2, FB: 2, DM: 1.1, CB: .5, GK: .05 };
+const scoreW = s => SCORE_W[roleOf(s)] * (1 + Math.min(s.p.g || 0, 25) * .1) * Math.exp(.8 * (eff(s) - 6.9));
+const assistW = s => ASSIST_W[roleOf(s)] * (1 + Math.min(s.p.a || 0, 15) * .12) * Math.exp(.6 * (eff(s) - 6.9));
+const cardW = s => ({ CB: 3, DM: 3, FB: 2.4, CM: 2, AM: 1.2, W: 1.1, ST: 1.2, GK: .25 })[roleOf(s)];
+const clip = (v, a, b) => Math.max(a, Math.min(b, v));
+// one whole match. A and B are the two line-ups (host first in multiplayer, so both screens see the same game); r is the shared random source.
+// Big chances come from expected goals (attack vs defence, midfield vs midfield); the keeper's rating moves each finish.
+// Level after 90: 30 minutes of extra time, then a shootout, so every match has a winner.
+function simMatch(A, B, r) {
+  const SA = strength(A), SB = strength(B);
+  const xg = (x, y) => clip(1.0 * Math.exp(1.25 * (x.att - y.def) + .7 * (x.mid - y.mid)), .4, 2.8);
+  const T = [{ t: A, k: 0, xg: xg(SA, SB), s: SA }, { t: B, k: 1, xg: xg(SB, SA), s: SB }];
+  T.forEach(x => { x.mult = 1; x.yel = new Set(); x.off = new Set(); x.g = 0; x.ch = 0; x.sv = 0; });
+  const ev = [], on = x => x.t.filter(s => !x.off.has(s)), gkOf = x => on(x).find(s => s.pos === "G");
+  const sendOff = (x, c) => { x.off.add(c); x.mult *= .75; T[1 - x.k].mult *= 1.15; };
+  const period = (from, to, pace) => { for (let m = from; m <= to; m++) for (const x of T) {
+    const o = T[1 - x.k], gk = gkOf(o), gkr = gk ? eff(gk) : 5.5, field = on(x).filter(s => s.pos !== "G");
+    if (!field.length) continue;
+    const conv = clip(.38 * Math.exp(-.9 * (gkr - 6.9)), .2, .6);
+    if (r() < x.xg * x.mult * pace / 90 / .38) {
+      x.ch++;
+      const who = pickW(field, scoreW, r);
+      if (r() < conv) {
+        if (r() < .05) ev.push({ m, side: x.k, k: "var", txt: `${who.p.full} scores, but VAR rules it out for offside` });
+        else { const mates = on(x).filter(s => s !== who), ast = r() < .72 && mates.length ? pickW(mates, assistW, r) : null; x.g++; ev.push({ m, side: x.k, k: "goal", goal: true, txt: who.p.full + (ast ? ` · assist ${ast.p.full}` : "") }); }
+      } else if (gk && r() < .55) { o.sv++; ev.push({ m, side: o.k, k: "save", txt: `Big save! ${gk.p.full} denies ${who.p.full}` }); }
+      else if (r() < .3) ev.push({ m, side: x.k, k: "post", txt: `${who.p.full} hits the post` });
+      else if (r() < .4) ev.push({ m, side: x.k, k: "miss", txt: `Big chance! ${who.p.full} fires wide` });
+    }
+    if (r() < .0015 * pace) {
+      const tk = field.slice().sort((a, b) => scoreW(b) - scoreW(a))[0];
+      if (r() < clip(.78 + .05 * (eff(tk) - 6.9) - .06 * (gkr - 6.9), .6, .9)) { x.g++; ev.push({ m, side: x.k, k: "pen", goal: true, txt: `Penalty! ${tk.p.full} scores` }); }
+      else { if (gk) o.sv++; ev.push({ m, side: x.k, k: "save", txt: `Penalty saved! ${gk ? gk.p.full + " stops " : ""}${tk.p.full}` }); }
+    }
+    if (r() < .0165 * x.t.length / 11) {  // about 3 yellows a match in all (fewer in 5-a-side: fewer players)
+      let c = pickW(on(x), cardW, r);
+      if (x.yel.has(c) && r() < .7) c = pickW(on(x), s => x.yel.has(s) ? 0 : cardW(s), r);  // a booked player is careful
+      if (!c) continue;
+      if (x.yel.has(c)) { sendOff(x, c); ev.push({ m, side: x.k, k: "red", txt: `Second yellow, ${c.p.full} is sent off` }); }
+      else { x.yel.add(c); ev.push({ m, side: x.k, k: "yel", txt: `Yellow card for ${c.p.full}` }); }
+    }
+    if (r() < .00022) { const c = pickW(on(x), cardW, r); sendOff(x, c); ev.push({ m, side: x.k, k: "red", txt: `Straight red! ${c.p.full} is off` }); }
+  } };
+  period(1, 90, 1);
+  const res = { ev, ft: [T[0].g, T[1].g], g: null, et: false, pens: null, kicks: [], ch: [T[0].ch, T[1].ch], sv: [T[0].sv, T[1].sv], st: [SA, SB], xg: [T[0].xg, T[1].xg] };
+  if (T[0].g === T[1].g) { res.et = true; period(91, 120, .22); }
+  res.g = [T[0].g, T[1].g];
+  if (T[0].g === T[1].g) {
+    // shootout: five each, in order of the best finishers (keeper last), then sudden death; keeper ratings matter
+    const order = T.map(x => on(x).slice().sort((a, b) => (a.pos === "G") - (b.pos === "G") || scoreW(b) - scoreW(a)));
+    const p = [0, 0], n = [0, 0];
+    const kick = k => { const tk = order[k][n[k] % order[k].length], gk = gkOf(T[1 - k]), pr = clip(.75 + .06 * (eff(tk) - 6.9) - .07 * ((gk ? eff(gk) : 5.5) - 6.9), .55, .9), ok = r() < pr; n[k]++; if (ok) p[k]++; res.kicks.push({ side: k, who: tk.p.full, ok, gk: gk ? gk.p.full : "", saved: !ok && !!gk && r() < .7 }); };
+    for (let i = 0; i < 5; i++) for (const k of [0, 1]) {
+      kick(k);
+      const left = [5 - n[0], 5 - n[1]];
+      if (p[0] + left[0] < p[1] || p[1] + left[1] < p[0]) { i = 5; break; }
+    }
+    while (p[0] === p[1]) { kick(0); kick(1); }
+    res.pens = p;
+  }
+  res.win = res.g[0] !== res.g[1] ? (res.g[0] > res.g[1] ? 0 : 1) : (res.pens[0] > res.pens[1] ? 0 : 1);
+  return res;
+}
+// one line on why the match went that way, from your side (k = your index)
+function explain(res, k, opp) {
+  const Opp = opp.charAt(0).toUpperCase() + opp.slice(1), o = 1 - k, tot = res.ch[0] + res.ch[1] || 1, pct = Math.round(res.ch[k] / tot * 100), won = res.win === k;
+  const midUp = res.st[k].mid > res.st[o].mid + .05, midDown = res.st[o].mid > res.st[k].mid + .05;
+  if (res.pens) return won ? `Level after 120 minutes${res.sv[k] >= 3 ? ` and ${res.sv[k]} big saves from your keeper` : ""}, then you held your nerve from the spot` : `Level after 120 minutes, then ${opp} came out on top from the spot`;
+  if (won) {
+    if (pct >= 55) return `${midUp ? "Your midfield controlled the game" : "Your attack kept coming"}: ${pct}% of the big chances`;
+    if (pct <= 45) return `Clinical: ${res.g[k]} from ${res.ch[k]} big chances${res.sv[k] >= 2 ? `, and your keeper made ${res.sv[k]} big saves` : ""}`;
+    return `A tight game, settled by finishing: ${res.g[k]} goals from ${res.ch[k]} big chances`;
+  }
+  if (pct <= 45) return `${midDown ? `${Opp}'s midfield controlled the game` : `${Opp} kept coming`}: ${100 - pct}% of the big chances went their way`;
+  if (pct >= 55) return `You had ${pct}% of the big chances, but ${res.sv[o] >= 2 ? `their keeper made ${res.sv[o]} big saves` : "your finishing let you down"}`;
+  return `A tight game, and ${opp} took their chances better`;
+}
+/*ENDSIM*/
 const SV = (b, w = 20) => `<svg class="evi" viewBox="0 0 24 24" width="${w}" height="${w}" aria-hidden="true">${b}</svg>`;
 const BALL = '<circle cx="12" cy="12" r="10" fill="#fff" stroke="#1d0f38" stroke-width="1.4"/><path d="M12 7.2l3.4 2.5-1.3 4h-4.2l-1.3-4z" fill="#1d0f38"/><path d="M12 2.2v5M15.4 9.7l4.6-1.6M14.1 13.7l2.9 4.2M9.9 13.7L7 17.9M8.6 9.7L4 8.1" stroke="#1d0f38" stroke-width="1.2"/>';
 const ICON = {
@@ -414,60 +523,59 @@ const ICON = {
   post: SV('<path d="M3 21V5h18v16" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M3 5l3 3h12l3-3" fill="none" stroke="#ffffff66" stroke-width="1"/><g transform="translate(13 11) scale(.42)">' + BALL + '</g>'),
   var: SV('<rect x="2" y="4" width="20" height="13" rx="2" fill="#5b8cff"/><path d="M9 20h6M12 17v3" stroke="#5b8cff" stroke-width="2"/><text x="12" y="13.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="900" font-size="7" fill="#fff">VAR</text>'),
   pen: SV('<circle cx="12" cy="12" r="10" fill="none" stroke="#c3b2ff" stroke-width="1.6" stroke-dasharray="2 2"/><g transform="translate(5.5 5.5) scale(.54)">' + BALL + '</g>'),
+  miss: SV('<circle cx="9" cy="14" r="6" fill="#fff" stroke="#1d0f38" stroke-width="1.2"/><path d="M14 9l7-6M17 3h4v4" fill="none" stroke="#c3b2ff" stroke-width="2" stroke-linecap="round"/>'),
   save: SV('<path d="M7 21v-8l-2-5a1.5 1.5 0 0 1 2.7-1.3L9 9V4.5a1.5 1.5 0 0 1 3 0V9V3.5a1.5 1.5 0 0 1 3 0V9V5a1.5 1.5 0 0 1 3 0v9a7 7 0 0 1-7 7z" fill="#2fbf71" stroke="#0b3d24" stroke-width="1"/>')
 };
 function play(me, bot) {
-  const A = strength(me), B = strength(bot);
-  const lam = (x, y, m1, m2) => .5 * Math.exp(Math.max(-1.6, Math.min(1.6, (x - y) * 2.2 + (m1 - m2) * .88)));
   // canonical order (host first) so both players see the same match in multiplayer
-  const hostFirst = !window.MP || MP.host;
-  const T = hostFirst ? [{ t: me, me: true, l: lam(A.att, B.def, A.mid, B.mid), gk: B }, { t: bot, me: false, l: lam(B.att, A.def, B.mid, A.mid) }] : [{ t: bot, me: false, l: lam(B.att, A.def, B.mid, A.mid) }, { t: me, me: true, l: lam(A.att, B.def, A.mid, B.mid) }];
-  T.forEach(x => { x.mult = 1; x.yel = {}; x.off = new Set(); });
-  const events = [];
-  const onPitch = x => x.t.filter(s => !x.off.has(s));
-  for (let m = 1; m <= 90; m++) for (const x of T) {
-    const opp = T.find(y => y !== x), lamNow = x.l * x.mult;
-    if (R() < lamNow / 90) {
-      const who = pickW(onPitch(x), goalW);
-      if (R() < .07) events.push({ m, me: x.me, k: "var", txt: `${who.p.full} scores, but VAR rules it out for offside` });
-      else events.push({ m, me: x.me, k: "goal", txt: who.p.full, goal: true });
-    } else if (R() < lamNow / 90 * .35) events.push({ m, me: x.me, k: "post", txt: `${pickW(onPitch(x), goalW).p.full} hits the post` });
-    if (R() < .003) {
-      const taker = pickW(onPitch(x), goalW);
-      if (R() < .77) events.push({ m, me: x.me, k: "pen", txt: `Penalty! ${taker.p.full} scores`, goal: true });
-      else events.push({ m, me: x.me, k: "save", txt: `Penalty saved! ${taker.p.full} is denied` });
-    }
-    if (R() < .022) {
-      const c = pickW(onPitch(x), s => s.pos === "D" ? 3 : s.pos === "M" ? 2 : s.pos === "F" ? 1 : .3);
-      if (x.yel[c.p.full]) { x.off.add(c); x.mult *= .8; opp.mult *= 1.12; events.push({ m, me: x.me, k: "red", txt: `Second yellow, ${c.p.full} is sent off` }); }
-      else { x.yel[c.p.full] = 1; events.push({ m, me: x.me, k: "yel", txt: `Yellow card for ${c.p.full}` }); }
-    }
-    if (R() < .0012) { const c = pickW(onPitch(x), () => 1); x.off.add(c); x.mult *= .78; opp.mult *= 1.12; events.push({ m, me: x.me, k: "red", txt: `Straight red! ${c.p.full} is off` }); }
-    if (R() < .0025) { const c = pickW(onPitch(x), s => s.p.youth ? 0 : 1); x.mult *= .94; events.push({ m, me: x.me, k: "inj", txt: `${c.p.full} goes off injured, an academy kid comes on` }); }
-  }
+  const hostFirst = !window.MP || MP.host, K = hostFirst ? 0 : 1;
+  const res = simMatch(hostFirst ? me : bot, hostFirst ? bot : me, R);
   const sum = t => t === me ? SPENT[0] : SPENT[1];
+  const avg = t => (t.reduce((a, s) => a + s.p.r, 0) / t.length).toFixed(2);
   // scoreboard and feed first, both line-ups beside it (below on phones), so the match fits one screen
-  app.innerHTML = `<div class="mlay"><div class="panel match"><div class="sb"><div class="t">Your team<small>${MODE.name}</small></div><div class="score" id="sc">0 – 0</div><div class="t">${OPP()}<small>${MODE.name}</small></div></div><div class="clock" id="clk">KICK-OFF</div><ul class="feed" id="feed"></ul><div id="end"></div></div>
-    <div class="mp pitches"><div><p>Your team · spent ${eur(sum(me))} · avg ${(me.reduce((a, s) => a + s.p.r, 0) / me.length).toFixed(2)}</p>${pitchHtml(me)}</div>
-    <div><p>${OPP()} · spent ${eur(sum(bot))} · avg ${(bot.reduce((a, s) => a + s.p.r, 0) / bot.length).toFixed(2)}</p>${pitchHtml(bot)}</div></div></div>`;
+  app.innerHTML = `<div class="mlay"><div class="panel match"><div class="sb"><div class="t">Your team<small>${MODE.name}</small></div><div class="score" id="sc">0 – 0</div><div class="t">${esc(OPP())}<small>${MODE.name}</small></div></div><div class="clock" id="clk">KICK-OFF</div><div class="pens" id="pens" hidden></div><ul class="feed" id="feed"></ul><div id="end"></div></div>
+    <div class="mp pitches"><div><p>Your team · spent ${eur(sum(me))} · avg ${avg(me)}</p>${pitchHtml(me)}</div>
+    <div><p>${esc(OPP())} · spent ${eur(sum(bot))} · avg ${avg(bot)}</p>${pitchHtml(bot)}</div></div></div>`;
   OP.focusGame("app");
-  let a = 0, b = 0, m = 0;
+  const g = [0, 0], last = res.et ? 120 : 90;
+  const score = () => { $("sc").textContent = `${g[K]} – ${g[1 - K]}`; $("sc").classList.remove("flash"); void $("sc").offsetWidth; $("sc").classList.add("flash"); };
+  const line = (cls, mn, html) => $("feed").insertAdjacentHTML("afterbegin", `<li class="${cls}"><span class="mn">${mn}</span><span>${html}</span></li>`);
+  let m = 0;
   const tick = setInterval(() => {
-    m += 1; $("clk").textContent = m === 45 ? "HALF TIME" : m >= 90 ? "FULL TIME" : m + "'";
-    events.filter(e => e.m === m).forEach(e => {
-      if (e.goal) { e.me ? a++ : b++; $("sc").textContent = `${a} – ${b}`; $("sc").classList.remove("flash"); void $("sc").offsetWidth; $("sc").classList.add("flash"); }
-      $("feed").insertAdjacentHTML("afterbegin", `<li class="${e.goal ? (e.me ? "me" : "op") : "nt"}"><span class="mn">${e.m}'</span><span>${ICON[e.k]} ${esc(e.txt)} · ${e.me ? "You" : OPP()}</span></li>`);
+    m += 1;
+    $("clk").textContent = m === 45 ? "HALF TIME" : m === 90 ? (res.et ? "90' · LEVEL, EXTRA TIME" : "FULL TIME") : m === 105 ? "EXTRA TIME · HALF TIME" : m === 120 ? (res.pens ? "120' · PENALTIES" : "FULL TIME (AET)") : (m > 90 ? "ET " : "") + m + "'";
+    if (m === 91) line("nt", "90'", `Still level: 30 minutes of extra time`);
+    res.ev.filter(e => e.m === m).forEach(e => {
+      if (e.goal) { g[e.side]++; score(); }
+      line(e.goal ? (e.side === K ? "me" : "op") : "nt", e.m + "'", `${ICON[e.k]} ${esc(e.txt)} · ${e.side === K ? "You" : esc(OPP())}`);
     });
-    if (m >= 90) { clearInterval(tick); end(a, b); }
+    if (m >= last) { clearInterval(tick); res.pens ? shootout(res, K) : end(res, K); }
   }, 90);
 }
-function end(a, b) {
-  const res = a > b ? "You win" : a < b ? "You lose" : "Draw";
-  if (a > b && !window.MP) { wins++; store.set("bxi.wins", wins); $("wins").textContent = wins; }
-  window.ACCT && ACCT.report("budget", { winBot: a > b && !window.MP, winPlayer: a > b && !!window.MP });
-  const txt = `Overplay · Budget XI (${MODE.name}, €${MODE.budget}, ${OP.LEVELS[LV][0]})\nMy team ${a}–${b} the bot (${res.toLowerCase()})\n${team.map(s => surname(s.p)).join(", ")}\noverplay.info/budget.html`;
+function shootout(res, K) {
+  const p = [0, 0], box = $("pens"); box.hidden = false;
+  $("feed").insertAdjacentHTML("afterbegin", `<li class="nt"><span class="mn">PEN</span><span>Still level after 120 minutes: penalties</span></li>`);
+  let i = 0;
+  const step = () => {
+    const x = res.kicks[i++];
+    if (x.ok) p[x.side]++;
+    box.innerHTML = [K, 1 - K].map(k => `<div><b>${k === K ? "You" : esc(OPP())}</b><span>${res.kicks.slice(0, i).filter(y => y.side === k).map(y => `<i class="${y.ok ? "ok" : "no"}" aria-label="${y.ok ? "scored" : "missed"}"></i>`).join("")}</span></div>`).join("");
+    $("clk").textContent = `PENALTIES ${p[K]} – ${p[1 - K]}`;
+    $("feed").insertAdjacentHTML("afterbegin", `<li class="${x.ok ? (x.side === K ? "me" : "op") : "nt"}"><span class="mn">PEN</span><span>${ICON[x.ok ? "pen" : x.saved ? "save" : "miss"]} ${esc(x.who)} ${x.ok ? "scores" : x.saved ? `is denied by ${esc(x.gk)}` : "misses the target"} · ${x.side === K ? "You" : esc(OPP())}</span></li>`);
+    if (i < res.kicks.length) setTimeout(step, 650); else setTimeout(() => end(res, K), 400);
+  };
+  setTimeout(step, 700);
+}
+function end(res, K) {
+  const won = res.win === K, a = res.g[K], b = res.g[1 - K];
+  const how = res.pens ? ` on penalties ${res.pens[K]}–${res.pens[1 - K]}` : res.et ? " after extra time" : "";
+  const res1 = (won ? "You win" : "You lose") + how;
+  if (won && !window.MP) { wins++; store.set("bxi.wins", wins); $("wins").textContent = wins; }
+  window.ACCT && ACCT.report("budget", { winBot: won && !window.MP, winPlayer: won && !!window.MP });
+  const opp = window.MP ? OPP() : "the bot", why = explain(res, K, window.MP ? OPP() : "the bot");
+  const txt = `Overplay · Budget XI (${MODE.name}, €${MODE.budget}, ${OP.LEVELS[LV][0]})\nMy team ${a}–${b} ${opp}${res.pens ? ` (${won ? "won" : "lost"} ${res.pens[K]}–${res.pens[1 - K]} on penalties)` : res.et ? ` (${won ? "won" : "lost"} after extra time)` : ` (${won ? "won" : "lost"})`}\n${team.map(s => surname(s.p)).join(", ")}\noverplay.info/budget.html`;
   OP.reveal($("end"));
-  $("end").innerHTML = `<div class="verdict pop"><h3>${res}</h3><p style="color:#b9aed6">${a > b ? "Smart spending." : a < b ? (window.MP ? OPP() : "The bot") + " spent better this time." : "Honours even."}</p><button class="gbtn" id="again">New draft</button> <button class="gbtn ghost" id="cp">Copy result</button></div>`;
+  $("end").innerHTML = `<div class="verdict pop"><h3>${won ? "You win" : "You lose"}</h3>${how ? `<p class="how">${a}–${b}${how}</p>` : ""}<p class="why2">${esc(why)}</p><button class="gbtn" id="again">New draft</button> <button class="gbtn ghost" id="cp">Copy result</button></div>`;
   $("again").onclick = () => { menu(); window.scrollTo({ top: 0 }); };
   $("cp").onclick = () => OP.share(txt);
 }

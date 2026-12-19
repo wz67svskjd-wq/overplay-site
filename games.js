@@ -8,6 +8,10 @@ window.OP = (() => {
   const norm = s => String(s).toLowerCase().replace(/[øæœßłđðþı’‘`-]/g, c => LETTER[c]).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ");
   const POS = { G: "Goalkeeper", D: "Defender", M: "Midfielder", F: "Forward" };
   const SHORT = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
+  // where he really plays this season (role and side from his lineups, website/roles_data.py): RB, LW, DM ... else DEF/MID/FWD
+  const roleShort = p => { const r = p && p.role; if (!r) return SHORT[p && p.pos] || ""; if (r === "FB") return p.side === "L" ? "LB" : p.side === "R" ? "RB" : "FB"; if (r === "W") return p.side === "L" ? "LW" : p.side === "R" ? "RW" : "W"; return r; };
+  const ROLE_NAME = { GK: "Goalkeeper", CB: "Centre-back", RB: "Right-back", LB: "Left-back", FB: "Full-back", DM: "Defensive midfielder", CM: "Central midfielder", AM: "Attacking midfielder", RW: "Right winger", LW: "Left winger", W: "Winger", ST: "Striker" };
+  const roleName = p => ROLE_NAME[roleShort(p)] || POS[p && p.pos] || "";
   let cache;
   const load = () => cache || (cache = fetch("data/games.json").then(r => r.json()).then(d => d.players));
   const rnd = n => Math.floor(Math.random() * n);
@@ -36,7 +40,7 @@ window.OP = (() => {
     input.setAttribute("autocapitalize", "off"); input.setAttribute("autocorrect", "off"); input.setAttribute("spellcheck", "false"); input.setAttribute("enterkeyhint", "search");
     let hits = [], sel = 0;
     const draw = () => {
-      ul.innerHTML = hits.map((p, i) => `<li role="option" data-i="${i}" aria-selected="${i === sel}">${crest(p.teamId)}<span><b>${esc(p.full)}</b><small>${p.former ? `${esc(p.team)} · ${p.legend ? "legend" : "former"} · ${esc(p.former)}` : `${esc(p.team)} · ${SHORT[p.pos]}`}</small></span></li>`).join("");
+      ul.innerHTML = hits.map((p, i) => `<li role="option" data-i="${i}" aria-selected="${i === sel}">${crest(p.teamId)}<span><b>${esc(p.full)}</b><small>${p.former ? `${esc(p.team)} · ${p.legend ? "legend" : "former"} · ${esc(p.former)}` : `${esc(p.team)} · ${roleShort(p)}`}</small></span></li>`).join("");
       ul.hidden = !hits.length;
     };
     input.addEventListener("input", () => {
@@ -261,5 +265,5 @@ window.OP = (() => {
   }
   // daily seed: same puzzle for everyone on a given day and difficulty
   const daySeed = (game, lv) => { let h = 2166136261; for (const c of game + lv) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (today() * 31 + (h >>> 0)) | 0; };
-  return { history, legends, managers, histClubs: () => HIST ? HIST.clubs : {}, histAll: () => HIST ? HIST.byId : {}, mgrLine, whyNot, missFlash, playedFor, histInfo: id => HIST && HIST.byId[id] || null, reveal, sheet, share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, load, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
+  return { history, legends, managers, histClubs: () => HIST ? HIST.clubs : {}, histAll: () => HIST ? HIST.byId : {}, mgrLine, whyNot, missFlash, playedFor, histInfo: id => HIST && HIST.byId[id] || null, reveal, sheet, share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, roleShort, roleName, load, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
 })();
