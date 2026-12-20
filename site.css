@@ -147,6 +147,49 @@ body .tabs button[data-c="mex.1"]{--lg:url(https://media.api-sports.io/football/
 body .tabs button[data-c="col.1"]{--lg:url(https://media.api-sports.io/football/leagues/239.png)}
 body .tabs button[data-c="uru.1"]{--lg:url(https://media.api-sports.io/football/leagues/268.png)}
 body .tabs button[data-c="ind.1"]{--lg:url(https://media.api-sports.io/football/leagues/323.png)}
+body .tabs button[data-c="cze.1"]{--lg:url(https://media.api-sports.io/football/leagues/345.png)}
+body .tabs button[data-c="nor.1"]{--lg:url(https://media.api-sports.io/football/leagues/103.png)}
+body .tabs button[data-c="pol.1"]{--lg:url(https://media.api-sports.io/football/leagues/106.png)}
+body .tabs button[data-c="den.1"]{--lg:url(https://media.api-sports.io/football/leagues/119.png)}
+body .tabs button[data-c="aut.1"]{--lg:url(https://media.api-sports.io/football/leagues/218.png)}
+body .tabs button[data-c="sui.1"]{--lg:url(https://media.api-sports.io/football/leagues/207.png)}
+body .tabs button[data-c="sco.1"]{--lg:url(https://media.api-sports.io/football/leagues/179.png)}
+body .tabs button[data-c="swe.1"]{--lg:url(https://media.api-sports.io/football/leagues/113.png)}
+body .tabs button[data-c="isr.1"]{--lg:url(https://media.api-sports.io/football/leagues/383.png)}
+body .tabs button[data-c="cyp.1"]{--lg:url(https://media.api-sports.io/football/leagues/318.png)}
+body .tabs button[data-c="cro.1"]{--lg:url(https://media.api-sports.io/football/leagues/210.png)}
+body .tabs button[data-c="srb.1"]{--lg:url(https://media.api-sports.io/football/leagues/286.png)}
+body .tabs button[data-c="hun.1"]{--lg:url(https://media.api-sports.io/football/leagues/271.png)}
+body .tabs button[data-c="ukr.1"]{--lg:url(https://media.api-sports.io/football/leagues/333.png)}
+body .tabs button[data-c="svn.1"]{--lg:url(https://media.api-sports.io/football/leagues/373.png)}
+body .tabs button[data-c="svk.1"]{--lg:url(https://media.api-sports.io/football/leagues/332.png)}
+body .tabs button[data-c="rou.1"]{--lg:url(https://media.api-sports.io/football/leagues/283.png)}
+body .tabs button[data-c="aze.1"]{--lg:url(https://media.api-sports.io/football/leagues/419.png)}
+body .tabs button[data-c="bul.1"]{--lg:url(https://media.api-sports.io/football/leagues/172.png)}
+body .tabs button[data-c="kaz.1"]{--lg:url(https://media.api-sports.io/football/leagues/389.png)}
+body .tabs button[data-c="bih.1"]{--lg:url(https://media.api-sports.io/football/leagues/315.png)}
+body .tabs button[data-c="arm.1"]{--lg:url(https://media.api-sports.io/football/leagues/342.png)}
+body .tabs button[data-c="lva.1"]{--lg:url(https://media.api-sports.io/football/leagues/365.png)}
+body .tabs button[data-c="alb.1"]{--lg:url(https://media.api-sports.io/football/leagues/310.png)}
+body .tabs button[data-c="ltu.1"]{--lg:url(https://media.api-sports.io/football/leagues/362.png)}
+body .tabs button[data-c="fin.1"]{--lg:url(https://media.api-sports.io/football/leagues/244.png)}
+body .tabs button[data-c="geo.1"]{--lg:url(https://media.api-sports.io/football/leagues/327.png)}
+body .tabs button[data-c="gib.1"]{--lg:url(https://media.api-sports.io/football/leagues/758.png)}
+body .tabs button[data-c="and.1"]{--lg:url(https://media.api-sports.io/football/leagues/312.png)}
+body .tabs button[data-c="blr.1"]{--lg:url(https://media.api-sports.io/football/leagues/116.png)}
+body .tabs button[data-c="est.1"]{--lg:url(https://media.api-sports.io/football/leagues/329.png)}
+body .tabs button[data-c="fro.1"]{--lg:url(https://media.api-sports.io/football/leagues/367.png)}
+body .tabs button[data-c="isl.1"]{--lg:url(https://media.api-sports.io/football/leagues/164.png)}
+body .tabs button[data-c="irl.1"]{--lg:url(https://media.api-sports.io/football/leagues/357.png)}
+body .tabs button[data-c="kos.1"]{--lg:url(https://media.api-sports.io/football/leagues/664.png)}
+body .tabs button[data-c="lux.1"]{--lg:url(https://media.api-sports.io/football/leagues/261.png)}
+body .tabs button[data-c="mkd.1"]{--lg:url(https://media.api-sports.io/football/leagues/371.png)}
+body .tabs button[data-c="mlt.1"]{--lg:url(https://media.api-sports.io/football/leagues/393.png)}
+body .tabs button[data-c="mda.1"]{--lg:url(https://media.api-sports.io/football/leagues/394.png)}
+body .tabs button[data-c="mne.1"]{--lg:url(https://media.api-sports.io/football/leagues/355.png)}
+body .tabs button[data-c="nir.1"]{--lg:url(https://media.api-sports.io/football/leagues/408.png)}
+body .tabs button[data-c="smr.1"]{--lg:url(https://media.api-sports.io/football/leagues/404.png)}
+body .tabs button[data-c="wal.1"]{--lg:url(https://media.api-sports.io/football/leagues/110.png)}
 body .tabs button[data-c="esp.2"]{--lg:url(https://media.api-sports.io/football/leagues/141.png)}
 body .tabs button[data-c="uefa.champions"]{--lg:url(https://media.api-sports.io/football/leagues/2.png)}
 body .tabs button[data-c="uefa.europa"]{--lg:url(https://media.api-sports.io/football/leagues/3.png)}
@@ -176,4 +219,15 @@ body{font-family:Inter,"Inter fb",system-ui,sans-serif}
   nav .links a.acct{width:196px;max-width:196px;justify-content:center;box-sizing:border-box}
   nav .links a.acct.on{justify-content:flex-start}
   nav .links a .lv-badge{position:absolute;top:1px;left:100%;margin:0;transform:translateX(-12px);padding:1px 6px 1px 5px;font-size:9px;line-height:1.35;pointer-events:none;box-shadow:0 0 0 2px #05030f}
+}
+/* the Live badge sits centred above "Competitions", clear of the neighbouring links; game pages add an "All games"
+   button to the bar, so there the links sit closer and the account slot is narrower, and nothing overlaps */
+@media(min-width:761px){
+  nav .links a .lv-badge{left:50%;top:-3px;transform:translateX(-50%)}
+  nav:has(.gback) .links{gap:18px}
+  nav:has(.gback) .links a.acct{width:160px;max-width:160px}
+  nav:has(.gback) .links a.acct .acct-nm{max-width:110px}
+}
+@media(min-width:761px) and (max-width:1360px){
+  nav:has(.gback) .links a.cta{display:none}
 }
