@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797764309">
-<link rel="stylesheet" href="games.css?v=1797764309">
+<link rel="stylesheet" href="site.css?v=1797767460">
+<link rel="stylesheet" href="games.css?v=1797767460">
 <style>
 
 /* page parts */
@@ -254,6 +254,45 @@ details.sec[open] summary::after{content:"\2212"}
 .dl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;max-height:420px;overflow:auto}
 .dl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:9px;background:#0c0620;font-size:14px}
 .dl small{color:#9d90c6}
+/* player insights */
+.ins{margin:16px 0}
+.ipk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.ipk .ws{flex:1 1 260px;max-width:360px;margin:0}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chip{all:unset;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px 0 4px;border-radius:18px;background:#0c0620;box-shadow:inset 0 0 0 1.5px #2c1d57;color:#cfc4ec;font:700 13px Inter,sans-serif;white-space:nowrap}
+.chip:hover{box-shadow:inset 0 0 0 1.5px #6f60a6;color:var(--w)}
+.chip[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--lav);color:var(--w);background:#1a0f3d}
+.chip:focus-visible,.icp:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+.iwho{display:flex;align-items:center;gap:12px;margin:0 0 14px;min-width:0}
+.iwho .nm b{font:400 24px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.iwho .nm small{font-size:13px;margin-top:3px;display:flex;align-items:center;gap:6px}
+.iwho .nm small img{width:16px;height:16px;flex:none}
+.iwho .lnk{margin-left:auto}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ic{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px;border-radius:12px;background:#0c0620;border:1px solid #241850;min-width:0}
+.ic-h{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#9d90c6;font:800 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.ic-v{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}
+.ic-v b{font:400 40px/1 Anton,Impact,sans-serif;color:var(--w);font-variant-numeric:tabular-nums}
+.ic-v span{color:#b9aed6;font-size:13px;line-height:1.3;display:inline-flex;align-items:center;gap:6px;min-width:0}
+.ic-v span img{width:18px;height:18px;flex:none}
+.ic p{color:#e9e4f7;font-size:14px;line-height:1.45;margin:0}
+.ic small{color:#8a7db6;font-size:12px;line-height:1.4}
+.ic .warn{align-self:flex-start;padding:3px 8px;border-radius:6px;background:#ffb4541a;color:#ffc27a;font-size:12px;font-weight:700}
+.icm{display:grid;grid-template-columns:minmax(0,max-content) minmax(48px,1fr) auto;gap:6px 10px;align-items:center;font-size:12px;color:#b9aed6}
+.icm div{display:contents}
+.icm div>span:first-child{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icm i{display:block;height:6px;border-radius:3px;background:#2c1d57;overflow:hidden}
+.icm i em{display:block;height:100%;background:#6f60a6;border-radius:3px}
+.icm .on i em{background:var(--lav)}
+.icm div b{color:var(--w);font-variant-numeric:tabular-nums;text-align:right}
+.icp{all:unset;cursor:pointer;margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:8px;color:#cfc4ec;font:700 12px Inter,sans-serif;box-shadow:inset 0 0 0 1.5px #2c1d57}
+.icp:hover{color:var(--w);box-shadow:inset 0 0 0 1.5px var(--lav)}
+.icp svg{width:14px;height:14px}
+.caps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px}
+.caps li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:#0c0620;border:1px solid #241850;font-size:14px;line-height:1.45;color:#e9e4f7}
+.caps .icp{margin:0;justify-self:start}
+.ins .note2 a{color:#cfc4ec}
 .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 .feat div{padding:16px;border-radius:12px;background:#0c0620;border:1px solid #241850;color:#cfc4ec;font-size:14px;line-height:1.45}
 .feat b{display:block;color:var(--w);font-size:16px;margin-bottom:4px}
@@ -277,6 +316,11 @@ details.sec[open] summary::after{content:"\2212"}
   .rhd .lnk{margin-left:0}
   .wl li{grid-template-columns:auto minmax(0,1fr) auto 30px;grid-template-areas:"f n r x" "f s r x";row-gap:4px}
   .wl li>.opf-fc{grid-area:f}.wl li>.nm{grid-area:n}.wl li>.spk{grid-area:s}.wl li>.rt{grid-area:r}.wl li>.wx{grid-area:x}
+  .ig{grid-template-columns:minmax(0,1fr)}
+  .ipk .ws{max-width:none;flex-basis:100%}
+  .chips{flex-basis:100%;margin:0 -16px;padding:0 16px}
+  .iwho .nm b{font-size:21px}
+  .caps li{grid-template-columns:minmax(0,1fr)}
 }
 
 </style>
@@ -296,6 +340,7 @@ details.sec[open] summary::after{content:"\2212"}
       <a class="acct" href="account.html" id="acctlink">Sign in</a>
       <a class="cta" href="about.html#collaborate">Work with us</a>
       <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+      <a class="ow" href="overworld.html" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
     </div>
   </div>
 </nav>
@@ -317,12 +362,12 @@ details.sec[open] summary::after{content:"\2212"}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797764309"></script>
-<script src="faces.js?v=1797764309"></script>
-<script src="acct.js?v=1797764309"></script>
-<script src="live.js?v=1797764309"></script>
-<script src="follow.js?v=1797764309"></script>
-<script src="pro.js?v=1797764309"></script>
+<script src="games.js?v=1797767460"></script>
+<script src="faces.js?v=1797767460"></script>
+<script src="acct.js?v=1797767460"></script>
+<script src="live.js?v=1797767460"></script>
+<script src="follow.js?v=1797767460"></script>
+<script src="pro.js?v=1797767460"></script>
 <script>
 
 const $ = id => document.getElementById(id), esc = OP.esc, money = OP_PRO.money, POST = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5L5 21"/></svg>`, DL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>`;
@@ -601,22 +646,105 @@ function downloads(ix) {
   return `<details class="sec" id="data" style="--o:9"><summary><h2>Data downloads</h2><small>${ix.files.length} CSV files · updated ${esc(dshort(ix.updated))}</small></summary><p class="note2">Credit Overplay when you publish.</p><ul class="dl">${ix.files.map(f => `<li><span>${esc(f.title)}<br><small>${Number(f.rows).toLocaleString("en-GB")} rows</small></span><button class="pro-btn ghost sm" type="button" data-dl="${esc(f.f)}" aria-label="Download ${esc(f.title)}">${DL}CSV</button></li>`).join("")}</ul></details>`;
 }
 
+/* ---------- player insights (compare/ins-t<club>.json, built daily by pro_insights.py) ---------- */
+const COPY_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>';
+const POSN = { G: "Goalkeeper", D: "Defender", M: "Midfielder", F: "Forward" };
+let INS = null, INSP = null, INSTOK = 0;
+const capOf = c => `${c.tk} (Data: Overplay)`;
+function insDefault() {
+  const q = Number(new URLSearchParams(location.search).get("p"));
+  if (q && SC[q]) return q;
+  const f = [...FOL].find(id => SC[id]); if (f) return f;
+  const L = SCL.filter(p => p.mi >= 600 && p.f && p.f.l5 != null).sort((a, b) => b.f.l5 - a.f.l5);
+  return L.length ? L[0].id : null;
+}
+function insChips() {
+  const ids = [...FOL].filter(id => SC[id]);
+  if (INSP && !ids.includes(INSP)) ids.unshift(INSP);
+  return ids.slice(0, 10).map(id => { const p = SC[id]; return `<button type="button" class="chip" data-ip="${id}" aria-pressed="${id === INSP}">${face(id, p.n, 28)}${esc(p.s || p.n)}</button>`; }).join("");
+}
+function insCard(c, i) {
+  if (c.k === "nx" && c.ts && c.ts * 1000 < Date.now() - 3 * 3600e3) return "";
+  const head = c.k === "nx" && c.ts ? `${esc(c.h)}<span>${new Date(c.ts * 1000).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}${c.c ? " · " + esc(c.c) : ""}</span>` : esc(c.h);
+  let cmp = "";
+  if (c.cmp && c.cmp.length) {
+    const b0 = Number(c.b) || 0, mx = c.pcbar ? 100 : Math.max(...c.cmp.map(r => Math.abs(Number(r[1]) || 0)), b0 + 0.0001);
+    const wd = v => Math.max(3, Math.min(100, Math.round((Math.abs(Number(v) || 0) - b0) / (mx - b0) * 100)));
+    cmp = `<div class="icm">${c.cmp.map(r => `<div class="${r[3] ? "on" : ""}"><span title="${esc(r[0])}">${esc(r[0])}</span><i><em style="width:${wd(r[1])}%"></em></i><b>${esc(r[2])}${c.pcbar ? `<span class="mut" style="font-weight:400">th</span>` : ""}</b></div>`).join("")}</div>`;
+  }
+  return `<article class="ic"><div class="ic-h">${head}</div>
+    <div class="ic-v"><b>${esc(c.v)}</b><span>${c.ti ? OP.crest(c.ti) : ""}${esc(c.vl || "")}</span></div>
+    <p>${esc(c.tk)}</p>${cmp}${c.note ? `<span class="warn">${esc(c.note)}</span>` : ""}${c.s ? `<small>${esc(c.s)}</small>` : ""}
+    <button type="button" class="icp" data-cp="${i}" aria-label="Copy caption: ${esc(c.h)}">${COPY_IC}Copy caption</button></article>`;
+}
+function insBody() {
+  const p = SC[INSP];
+  if (!p) return `<p class="pro-empty">Pick a player to see their insights.</p>`;
+  const who = `<div class="iwho">${face(p.id, p.n, 48)}<span class="nm"><b>${esc(p.n)}</b><small>${OP.crest(p.ti)} ${esc(p.t)} · ${esc(POSN[p.pos] || "")} · ${esc(LGN[p.lg] || "")}</small></span><a class="lnk" href="${PL(p.id)}">Player page</a></div>`;
+  if (INS === undefined) return who + `<div class="pro-skel" aria-hidden="true"></div>`;
+  const R = INS && INS.players ? INS.players[INSP] : null;
+  const cards = R ? R.c.map((c, i) => insCard(c, i)).filter(Boolean) : [];
+  if (!cards.length) return who + `<p class="pro-empty">Not enough matches this season for insights yet. They appear after three appearances.</p>`;
+  const caps = (R.cap || []).map(k => R.c.findIndex(c => c.k === k)).filter(i => i >= 0 && insCard(R.c[i], i));
+  return who + `<div class="ig">${cards.join("")}</div>
+    ${caps.length ? `<div class="h3" style="margin-top:20px"><h3>Ready-to-post lines</h3></div><ul class="caps">${caps.map(i => `<li><span>${esc(capOf(R.c[i]))}</span><button type="button" class="icp" data-cp="${i}" aria-label="Copy this line">${COPY_IC}Copy</button></li>`).join("")}</ul>` : ""}
+    <p class="note2">This season, all competitions unless a card says otherwise. Ratings count games of 30+ minutes. Updated ${esc(dshort(INS.updated))}.</p>`;
+}
+function insights() {
+  return `<section class="sec ins" id="ins"><div class="sh"><h2>Player insights</h2><p>The numbers behind a post: form, opponents, splits and role, from this season's matches.</p></div>
+    <div class="ipk"><div class="ws"><input id="iq" type="search" autocomplete="off" placeholder="Analyse any player" aria-label="Search a player to analyse" aria-controls="ires"><ul class="wres" id="ires" hidden></ul></div><div class="chips" id="ichips">${insChips()}</div></div>
+    <div id="ibody">${insBody()}</div></section>`;
+}
+async function pickIns(id, push) {
+  id = Number(id); if (!SC[id]) return;
+  INSP = id; INS = undefined; const tok = ++INSTOK;
+  if ($("ichips")) $("ichips").innerHTML = insChips();
+  if ($("ibody")) $("ibody").innerHTML = insBody();
+  if (push) { try { const u = new URL(location.href); u.searchParams.set("p", id); history.replaceState(null, "", u); } catch (e) {} }
+  const d = await OP_PRO.file(`compare/ins-t${Number(SC[id].ti)}.json`);
+  if (tok !== INSTOK) return;
+  INS = d || null;
+  if ($("ibody")) $("ibody").innerHTML = insBody();
+}
+function insSearch(q) {
+  const box = $("ires"); if (!box) return;
+  q = norm(q).trim(); if (q.length < 2) { box.hidden = true; box.innerHTML = ""; return; }
+  const L = SCL.filter(p => p._k.includes(q)).sort((a, b) => (b._k.startsWith(q) - a._k.startsWith(q)) || b.mi - a.mi).slice(0, 8);
+  box.innerHTML = L.length ? L.map(p => `<li><button type="button" data-ip="${p.id}">${face(p.id, p.n, 30)}<span class="nm"><b>${esc(p.n)}</b><small>${esc(p.t)} · ${esc(POSN[p.pos] || "")} · ${esc(LGN[p.lg] || "")}</small></span></button></li>`).join("") : `<li><p>No player found in our database.</p></li>`;
+  box.hidden = false;
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  try { const a = document.createElement("textarea"); a.value = t; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0"; document.body.append(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok; } catch (e) { return false; }
+}
+
 /* ---------- events ---------- */
 async function loadReport(date) { const r = await OP_PRO.file(`reports/${date}.json`); if (r) { REP = r; $("rep").outerHTML = report(); } }
 document.addEventListener("change", e => {
   if (e.target.id === "rsel") loadReport(e.target.value);
   if (e.target.id === "railMine") { railMine = e.target.checked; paintRail(); }
 });
-let qT; document.addEventListener("input", e => { if (e.target.id === "wq") { clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => search(v), 120); } });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && $("wres") && !$("wres").hidden) { $("wres").hidden = true; $("wq").focus(); } });
+let qT; document.addEventListener("input", e => {
+  if (e.target.id === "wq") { clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => search(v), 120); }
+  if (e.target.id === "iq") { clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => insSearch(v), 120); }
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && $("wres") && !$("wres").hidden) { $("wres").hidden = true; $("wq").focus(); }
+  if (e.key === "Escape" && $("ires") && !$("ires").hidden) { $("ires").hidden = true; $("iq").focus(); }
+});
 async function setFollow(id, on) {
   const now = FOL.has(id); if (now === on) return;
   const res = await OP_PRO.follows.toggle(id); FOL = await OP_PRO.follows.list();
-  clubs(); $("watch").outerHTML = watch(); fillWatch(); paintRail();
+  clubs(); $("watch").outerHTML = watch(); fillWatch(); paintRail(); if ($("ichips")) $("ichips").innerHTML = insChips();
   OP.toast(res ? `Following ${pinfo(id).n}` : `Stopped following ${pinfo(id).n}`);
 }
 document.addEventListener("click", async e => {
   if (!e.target.closest(".ws") && $("wres")) $("wres").hidden = true;
+  if (!e.target.closest(".ws") && $("ires")) $("ires").hidden = true;
+  const ip = e.target.closest("[data-ip]");
+  if (ip) { if ($("ires")) { $("ires").hidden = true; } if ($("iq")) $("iq").value = ""; await pickIns(ip.dataset.ip, true); if (ip.closest("#ires")) $("ins").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+  const cp = e.target.closest("[data-cp]");
+  if (cp) { const R = INS && INS.players && INS.players[INSP], c = R && R.c[+cp.dataset.cp]; if (c) OP.toast(await copyText(capOf(c)) ? "Caption copied" : "Could not copy: select the text instead"); return; }
   const t = e.target.closest("[data-rail],[data-rail-go],[data-mov],[data-fol],[data-unf],[data-mk],[data-design],[data-dl],[data-post],[data-wk]"); if (!t) return;
   const D = t.dataset;
   if (D.rail || D.railGo) { railTab = D.rail || D.railGo; paintRail(); if (D.railGo) { e.preventDefault(); $("rail").scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
@@ -659,10 +787,11 @@ document.addEventListener("click", async e => {
   clubs(); header();
   await makerSpecs();
   const [pd, ds] = await Promise.all([predData(), designList()]);
-  $("out").innerHTML = `<section id="rail" aria-label="Matches">${rail()}</section>
+  INSP = insDefault();
+  $("out").innerHTML = `<section id="rail" aria-label="Matches">${rail()}</section>${insights()}
     <div class="hubg"><div class="col">${standouts()}${makers()}${report()}</div>
     <div class="col">${watch()}${movers()}${preds(pd)}${designs(ds)}${downloads(csv)}</div></div>`;
-  fillWatch(); previews();
+  fillWatch(); previews(); if (INSP) pickIns(INSP, false);
   if (window.OPLIVE) { OPLIVE.realtime(); OPLIVE.on(() => { paintRail(); header(); }); }
   if (window.OPFOLLOW) OPFOLLOW.on(() => { clubs(); paintRail(); });
 })();
