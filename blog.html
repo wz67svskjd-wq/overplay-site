@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797732002">
-<link rel="stylesheet" href="games.css?v=1797732002">
+<link rel="stylesheet" href="site.css?v=1797732109">
+<link rel="stylesheet" href="games.css?v=1797732109">
 <style>
 a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;text-underline-offset:3px}
 .pimg{margin:12px 0 4px}.pimg img{display:block;width:100%;max-height:560px;object-fit:cover;border-radius:12px;background:#eee}
@@ -39,6 +39,7 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
 .ptile small{font:700 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e4ddfb}
 .ptile .hud{right:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ptile .hud::before{display:inline-block;margin-right:.6em}
 @media(max-width:560px){.rw .ptile{padding:12px 10px 10px}.rw .ptile .hud{left:10px;right:10px;top:10px;font-size:8.5px}.rw .ptile b{font-size:19px}.rw .ptile small{font-size:9px}}
+.ntags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.ntag{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:999px;background:color-mix(in srgb,var(--lav,#c3b2ff) 22%,transparent);color:inherit;text-decoration:none;font:600 13px Inter,sans-serif}.ntag img{width:18px;height:18px;object-fit:contain}.ntag.lg{padding-left:12px}.ntag:hover{background:color-mix(in srgb,var(--lav,#c3b2ff) 40%,transparent)}
 .pfig{margin:0 0 22px}.pfig img{display:block;width:100%;max-height:460px;object-fit:cover;border-radius:6px}.pfig figcaption{font:500 12px Inter,sans-serif;color:#6b5f8c;margin-top:6px}.pfig a{color:#5b3fa0}
 .cd .ptile{aspect-ratio:16/9;min-height:0;height:auto}
 .pnote{background:#f6f2ff;border-left:4px solid #5b3fa0;padding:12px 16px;margin:18px 0;font:500 15px/1.5 Inter,sans-serif;color:#3a2f58}
@@ -434,10 +435,10 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797732002"></script>
-<script src="acct.js?v=1797732002"></script>
-<script src="live.js?v=1797732002"></script>
-<script src="follow.js?v=1797732002"></script>
+<script src="games.js?v=1797732109"></script>
+<script src="acct.js?v=1797732109"></script>
+<script src="live.js?v=1797732109"></script>
+<script src="follow.js?v=1797732109"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -724,7 +725,7 @@ function article(slug) {
   const rel = nw ? [...NEWS.filter(x => x.slug !== a.slug), ...OFF].slice(0, 3) : [...OFF.filter(x => x.tag === a.tag && x.slug !== a.slug), ...OFF.filter(x => x.tag !== a.tag)].slice(0, 3);
   app.innerHTML = `<article class="art"><header class="ahd"><div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="${nw ? "news" : a.tag.toLowerCase()}">${esc(a.tag)}</a></div>
   <h1 class="hd">${esc(a.title)}</h1>${nw ? "" : `<p class="dek">${esc(a.dek)}</p>`}
-  <div class="byl"><span class="ow"><img src="favicon.png" alt=""></span><span class="who"><span class="mt">By <b>${esc(a.author || "Overplay")}</b></span><span class="mt">${fdate(a.date, true)} · ${readMins(a)} min read</span></span>${shareBar(a)}</div></header>
+  <div class="byl"><span class="ow"><img src="favicon.png" alt=""></span><span class="who"><span class="mt">By <b>${esc(a.author || "Overplay")}</b></span><span class="mt">${fdate(a.date, true)} · ${readMins(a)} min read</span></span>${shareBar(a)}</div>${nw && (a.tags || []).length ? `<div class="ntags" aria-label="Tags">${a.tags.map(t => t.t === "club" ? `<a class="ntag" href="club.html?id=${Number(t.id)}"><img src="crests/${Number(t.id)}.png" alt="" loading="lazy" onerror="this.remove()">${esc(t.n)}</a>` : t.code ? `<a class="ntag lg" href="competition.html?c=${encodeURIComponent(t.code)}">${esc(t.n)}</a>` : `<span class="ntag lg">${esc(t.n)}</span>`).join("")}</div>` : ""}</header>
   ${nw && okPhoto(a.photo) ? `<figure class="pfig" style="margin-top:22px"><img src="${esc(a.photo.src)}" alt="" loading="lazy"${phPos(a.photo)}><figcaption>${photoCredit(a.photo)}</figcaption></figure>` : ""}
   ${m ? `<figure class="afig"><div class="ps">${WM}<div class="fh"><div>${hud(a.tag)}<h2 class="ph" style="margin-top:12px">Top ${Math.min(10, m.rows.length)} <em>${esc(m.label)}</em></h2></div></div>${rlist(m, 10)}</div><figcaption class="cap">Chart: Overplay · Data: licensed match data${m.inv ? " · Lower is better" : ""}</figcaption></figure>` : ""}
   <div class="abody">${a.sections.map((s, i) => s.p ? `<p${i === firstP ? ' class="lede"' : ""}>${esc(s.p)}</p>` : s.table ? table(s.table) : "").join("")}</div>

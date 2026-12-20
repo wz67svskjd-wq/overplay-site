@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797727090">
-<link rel="stylesheet" href="games.css?v=1797727090">
+<link rel="stylesheet" href="site.css?v=1797732109">
+<link rel="stylesheet" href="games.css?v=1797732109">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.cp{padding:0 max(4vw,16px) 64px}
@@ -56,6 +56,7 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
 .note{color:var(--mute);font-size:13px;margin-top:10px;line-height:1.5}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 .grid2.in{margin-top:12px}
+.cnews{margin-top:16px}.nl{list-style:none;margin:0 0 10px;padding:0}.nl li{border-top:1px solid var(--rule)}.nl li:first-child{border-top:0}.nl a{display:block;padding:9px 0;color:inherit;text-decoration:none}.nl a:hover b{text-decoration:underline}.nl small{display:block;font:700 11px Inter,sans-serif;letter-spacing:.04em;color:var(--mute);text-transform:uppercase}.nl b{display:block;font-size:14px;line-height:1.35;margin-top:2px}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
 .r{display:inline-block;min-width:38px;text-align:center;line-height:1.4;padding:2px 0;border-radius:6px;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}
 .r.t{background:var(--p);color:#fff}.r.g{background:#2fbf7124;color:light-dark(#1a7f4b,#5fd69a)}.r.m{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--ink)}.r.lo{background:#ff5c6c1f;color:light-dark(#b3303e,#ff8f9a)}
@@ -210,11 +211,11 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797727090"></script>
-<script src="acct.js?v=1797727090"></script>
-<script src="pro.js?v=1797727090"></script>
-<script src="live.js?v=1797727090"></script>
-<script src="follow.js?v=1797727090"></script>
+<script src="games.js?v=1797732109"></script>
+<script src="acct.js?v=1797732109"></script>
+<script src="pro.js?v=1797732109"></script>
+<script src="live.js?v=1797732109"></script>
+<script src="follow.js?v=1797732109"></script>
 <script>
 
 const { esc } = OP;
@@ -249,7 +250,20 @@ function none() {
   document.title = "Club · Overplay";
 }
 
+// latest Overplay Newsroom stories tagged with this club (last 7 days, else the 3 most recent within 30 days)
+function clubNews(id) {
+  get("data/blog.json").then(b => {
+    const el = document.getElementById("cnews"); if (!el || !b || !b.articles) return;
+    const now = Date.now(), mine = b.articles.filter(a => (a.tags || []).some(t => t.t === "club" && t.id === id) && a.ts).sort((x, y) => y.ts - x.ts);
+    let L = mine.filter(a => now - a.ts < 7 * 864e5); if (!L.length) L = mine.filter(a => now - a.ts < 30 * 864e5).slice(0, 3);
+    if (!L.length) return;
+    const dd = ts => new Date(ts).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    el.innerHTML = `<h2>Latest news</h2><ul class="nl">${L.slice(0, 5).map(a => `<li><a href="blog.html#a=${encodeURIComponent(a.slug)}"><small>${esc(a.tag || "News")} · ${dd(a.ts)}</small><b>${esc(a.title)}</b></a></li>`).join("")}</ul><a class="plk" href="blog.html#news"><b>All news</b></a>`;
+    el.hidden = false;
+  });
+}
 function show(d) {
+  setTimeout(() => clubNews(d.id), 0);
   D = d;
   const t = d.t, tab = d.tab, lgc = d.lg || (d.cups[0] && d.cups[0].c) || "";
   document.title = `${t.n} · Overplay`;
@@ -306,7 +320,7 @@ function overview() {
   const last = d.res.slice(-10).reverse();
   const nxt = d.fx.slice(0, 3);
   out.push(`<div class="grid2"><section class="card"><h2>Form · last ${last.length}</h2>${last.length ? `<span class="frm">${last.slice().reverse().map(fchip).join("")}</span><ul class="ml" style="margin-top:10px">${last.slice(0, 5).map(f => mrow(f, true)).join("")}</ul>` : `<p class="note">No matches played yet this season.</p>`}</section>
-    <section class="card"><h2>Next matches</h2>${nxt.length ? `<ul class="ml">${nxt.map(f => mrow(f, false)).join("")}</ul>` : `<p class="note">No fixtures listed for the coming days.</p>`}</section></div>`);
+    <div><section class="card"><h2>Next matches</h2>${nxt.length ? `<ul class="ml">${nxt.map(f => mrow(f, false)).join("")}</ul>` : `<p class="note">No fixtures listed for the coming days.</p>`}</section><section class="card cnews" id="cnews" hidden></section></div></div>`);
   const top = d.top.map(id => d.sq.find(p => p[0] === id)).filter(Boolean);
   const a = d.avg;
   const av = a ? [["Possession", a.poss, v => Math.round(v) + "%"], ["xG for a match", a.xg, v => v.toFixed(2)], ["xG against a match", a.xga, v => v.toFixed(2)], ["Shots a match", a.sh, v => v.toFixed(1)], ["Shots conceded", a.sha, v => v.toFixed(1)], ["On target a match", a.sot, v => v.toFixed(1)], ["Pass accuracy", a.pacc, v => Math.round(v) + "%"], ["Clean sheets", a.cs, v => v]].filter(x => x[1] != null) : [];
