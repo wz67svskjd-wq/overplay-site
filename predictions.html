@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797727090">
-<link rel="stylesheet" href="games.css?v=1797727090">
+<link rel="stylesheet" href="site.css?v=1797750826">
+<link rel="stylesheet" href="games.css?v=1797750826">
 <style>
 
 /* page parts */
@@ -115,6 +115,7 @@
     <div class="links" id="navlinks">
       <a href="competition.html">Competitions</a>
       <a href="rating.html">Rating</a>
+      <a href="players.html">Players</a>
       <a href="games.html">Games</a>
       <a href="blog.html">Blog</a>
       <a href="engine.html">Engine</a>
@@ -141,15 +142,15 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797727090"></script>
-<script src="acct.js?v=1797727090"></script>
-<script src="live.js?v=1797727090"></script>
-<script src="follow.js?v=1797727090"></script>
-<script src="pro.js?v=1797727090"></script>
+<script src="games.js?v=1797750826"></script>
+<script src="acct.js?v=1797750826"></script>
+<script src="live.js?v=1797750826"></script>
+<script src="follow.js?v=1797750826"></script>
+<script src="pro.js?v=1797750826"></script>
 <script>
 
 const $ = id => document.getElementById(id), esc = OP.esc;
-const LGN = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
+const LGN = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "tur.1": "Süper Lig", "gre.1": "Super League Greece", "bra.1": "Brasileirão Série A", "arg.1": "Liga Profesional", "usa.1": "Major League Soccer", "mex.1": "Liga MX", "col.1": "Primera A", "uru.1": "Primera División Uruguay", "ind.1": "Indian Super League", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
 const pc = x => Math.round(x * 100) + "%";
 const when = ts => new Date(ts * 1000).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 let ST = null, PICKS = {}, scope = "week";

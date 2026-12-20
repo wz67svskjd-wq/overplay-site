@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797732109">
-<link rel="stylesheet" href="games.css?v=1797732109">
+<link rel="stylesheet" href="site.css?v=1797750826">
+<link rel="stylesheet" href="games.css?v=1797750826">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.cp{padding:0 max(4vw,16px) 64px}
@@ -189,6 +189,7 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <div class="links" id="navlinks">
       <a href="competition.html">Competitions</a>
       <a href="rating.html">Rating</a>
+      <a href="players.html">Players</a>
       <a href="games.html">Games</a>
       <a href="blog.html">Blog</a>
       <a href="engine.html">Engine</a>
@@ -211,18 +212,18 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797732109"></script>
-<script src="acct.js?v=1797732109"></script>
-<script src="pro.js?v=1797732109"></script>
-<script src="live.js?v=1797732109"></script>
-<script src="follow.js?v=1797732109"></script>
+<script src="games.js?v=1797750826"></script>
+<script src="acct.js?v=1797750826"></script>
+<script src="pro.js?v=1797750826"></script>
+<script src="live.js?v=1797750826"></script>
+<script src="follow.js?v=1797750826"></script>
 <script>
 
 const { esc } = OP;
 const $ = id => document.getElementById(id);
 const ID = +(new URLSearchParams(location.search).get("id") || 0);
-const CSH = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League", "uefa": "European cups" };
-const CAB = { "eng.1": "PL", "eng.2": "CH", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "BL", "fra.1": "L1", "ned.1": "ERE", "por.1": "LP", "bel.1": "JPL", "esp.2": "LL2", "uefa.champions": "UCL", "uefa.europa": "UEL", "uefa.europa.conf": "UECL" };
+const CSH = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "tur.1": "Süper Lig", "gre.1": "Super League Greece", "bra.1": "Brasileirão Série A", "arg.1": "Liga Profesional", "usa.1": "MLS", "mex.1": "Liga MX", "col.1": "Primera A", "uru.1": "Primera División Uruguay", "ind.1": "Indian Super League", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League", "uefa": "European cups" };
+const CAB = { "eng.1": "PL", "eng.2": "CH", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "BL", "fra.1": "L1", "ned.1": "ERE", "por.1": "LP", "bel.1": "JPL", "tur.1": "TSL", "gre.1": "SLG", "bra.1": "BSA", "arg.1": "LPF", "usa.1": "MLS", "mex.1": "LMX", "col.1": "COL", "uru.1": "URU", "ind.1": "ISL", "esp.2": "LL2", "uefa.champions": "UCL", "uefa.europa": "UEL", "uefa.europa.conf": "UECL" };
 const POS = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
 const POSL = { G: "Goalkeepers", D: "Defenders", M: "Midfielders", F: "Forwards" };
 const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -268,7 +269,7 @@ function show(d) {
   const t = d.t, tab = d.tab, lgc = d.lg || (d.cups[0] && d.cups[0].c) || "";
   document.title = `${t.n} · Overplay`;
   $("back").href = lgc ? `competition.html?c=${lgc}#table` : "competition.html#table";
-  $("meta").innerHTML = `<b>${esc(CSH[lgc] || "")}</b>${CSH[lgc] ? " · " : ""}Season ${d.season}/${String(d.season + 1).slice(2)}`;
+  $("meta").innerHTML = `<b>${esc(CSH[lgc] || "")}</b>${CSH[lgc] ? " · " : ""}Season ${d.cal ? d.season : `${d.season}/${String(d.season + 1).slice(2)}`}`;
   const posLine = tab ? `<b>${ordn(tab.rk)}</b> in the ${esc(CSH[tab.c])} · ${plur(tab.pts, "point")}` : d.cups.length ? d.cups.map(c => c.rk ? `<b>${ordn(c.rk)}</b> in the ${esc(CSH[c.c])} table` : esc(CSH[c.c])).join(" · ") : "";
   const rec = (d.rec.lg || d.rec.all);
   const form = d.res.slice(-5);  // oldest to newest, like the form card
@@ -314,7 +315,7 @@ function overview() {
   const d = D, out = [];
   const tab = d.tab;
   let pos = "";
-  if (tab) pos = `<p class="note" style="margin-top:0">${ordn(tab.rk)} of ${tab.n} in the ${esc(CSH[tab.c])}${tab.zone ? ` · ${esc(tab.zone.replace(/^Promotion\s*-\s*/i, ""))}` : ""}. <a class="plk" href="competition.html?c=${tab.c}#table"><b>Full table</b></a></p>`;
+  if (tab) pos = `<p class="note" style="margin-top:0">${ordn(tab.rk)} of ${tab.n} in the ${esc(CSH[tab.c])}${tab.grp ? ` (${esc(tab.grp.replace(/^.*?:\s*/, ""))})` : ""}${tab.zone ? ` · ${esc(tab.zone.replace(/^Promotion\s*-\s*/i, ""))}` : ""}. <a class="plk" href="competition.html?c=${tab.c}#table"><b>Full table</b></a></p>`;
   const cups = d.cups.filter(c => c.rk).map(c => `<div><small>${esc(CSH[c.c])}</small><b>${ordn(c.rk)}${c.n ? ` <span style="display:inline;font-size:13px">of ${c.n}</span>` : ""}</b><span>${plur(c.pts || 0, "point")}${c.zone ? " · " + esc(c.zone.replace(/^Promotion\s*-\s*/i, "")) : ""}</span></div>`).join("");
   out.push(`<section class="card"><h2>Record</h2>${pos}${recTable()}${cups ? `<div class="kv three" style="margin-top:12px">${cups}</div>` : ""}</section>`);
   const last = d.res.slice(-10).reverse();
@@ -599,7 +600,7 @@ function secPrev(P) {
   const x = P.prev; if (!x) return "";
   const out = [];
   const comp = x.comp === "uefa" ? "the European cups" : CSH[x.comp];
-  const kv = [`<div><small>${x.season}/${String(x.season + 1).slice(2)} · ${esc(comp)}</small><b>${x.ppg != null ? x.ppg.toFixed(2) : "–"}</b><span>points a match · ${x.rec.w}-${x.rec.d}-${x.rec.l}, ${x.rec.gf}:${x.rec.ga}</span></div>`];
+  const kv = [`<div><small>${x.cal ? x.season : `${x.season}/${String(x.season + 1).slice(2)}`} · ${esc(comp)}</small><b>${x.ppg != null ? x.ppg.toFixed(2) : "–"}</b><span>points a match · ${x.rec.w}-${x.rec.d}-${x.rec.l}, ${x.rec.gf}:${x.rec.ga}</span></div>`];
   if (x.ppg_now != null && x.now) kv.push(`<div><small>This season${x.same ? "" : " · " + esc(CSH[P.comp] || "")}</small><b class="${x.ppg_now >= x.ppg ? "up" : "dn"}">${x.ppg_now.toFixed(2)}</b><span>points a match · ${x.now.w}-${x.now.d}-${x.now.l}, ${x.now.gf}:${x.now.ga}</span></div>`);
   if (x.tr != null) kv.push(`<div><small>Team rating</small><b>${x.tr.toFixed(2)}${x.tr_now != null ? ` → <span class="${x.tr_now >= x.tr ? "up" : "dn"}" style="display:inline;font-size:20px;color:inherit">${x.tr_now.toFixed(2)}</span>` : ""}</b><span>last season → this season</span></div>`);
   if (x.fm || x.top) kv.push(`<div><small>Last season</small><b>${esc(x.fm || "–")}</b><span>most-used shape${x.top ? ` · top scorer ${esc(x.top.n)} (${x.top.g})` : ""}</span></div>`);

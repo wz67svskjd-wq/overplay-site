@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <title>Competitions · Overplay</title>
-<meta name="description" content="Results, fixtures, tables, player and team stats and history back to each competition's first season for the Premier League, Championship, LaLiga, LaLiga 2, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Belgian Pro League and the European cups.">
+<meta name="description" content="Results, fixtures, tables, player and team stats and history for Premier League, Championship, LaLiga, LaLiga 2, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Pro League, Süper Lig, Super League, Brasileirão, Liga Profesional, MLS, Liga MX, Primera A, Primera Uruguay, ISL and the European cups.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Competitions · Overplay">
-<meta property="og:description" content="Results, fixtures, tables, player and team stats and history back to each competition's first season for the Premier League, Championship, LaLiga, LaLiga 2, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Belgian Pro League and the European cups.">
+<meta property="og:description" content="Results, fixtures, tables, player and team stats and history for Premier League, Championship, LaLiga, LaLiga 2, Serie A, Bundesliga, Ligue 1, Eredivisie, Liga Portugal, Pro League, Süper Lig, Super League, Brasileirão, Liga Profesional, MLS, Liga MX, Primera A, Primera Uruguay, ISL and the European cups.">
 <meta property="og:url" content="https://overplay.info/competition.html">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797727090">
-<link rel="stylesheet" href="games.css?v=1797727090">
+<link rel="stylesheet" href="site.css?v=1797750826">
+<link rel="stylesheet" href="games.css?v=1797750826">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.cx{padding:0 max(4vw,16px) 56px}
@@ -152,6 +152,7 @@ table.ht{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric
     <div class="links" id="navlinks">
       <a href="competition.html" aria-current="page">Competitions</a>
       <a href="rating.html">Rating</a>
+      <a href="players.html">Players</a>
       <a href="games.html">Games</a>
       <a href="blog.html">Blog</a>
       <a href="engine.html">Engine</a>
@@ -175,10 +176,10 @@ table.ht{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797727090"></script>
-<script src="acct.js?v=1797727090"></script>
-<script src="live.js?v=1797727090"></script>
-<script src="follow.js?v=1797727090"></script>
+<script src="games.js?v=1797750826"></script>
+<script src="acct.js?v=1797750826"></script>
+<script src="live.js?v=1797750826"></script>
+<script src="follow.js?v=1797750826"></script>
 <script>
 
 const { esc } = OP;
@@ -191,7 +192,8 @@ const DONE = ["FT", "AET", "PEN"], LIVE = ["1H", "HT", "2H", "ET", "BT", "P", "L
 const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
 const ZC = d => /relegation/i.test(d) ? (/play/i.test(d) ? "#ff8f9a" : "#ff5c6c") : /1\/8|round of 16/i.test(d) ? "#5b8cff" : /play.?off/i.test(d) ? "#ff9f43" : /champions league/i.test(d) ? "#5b8cff" : /europa league/i.test(d) ? "#ff9f43" : /conference/i.test(d) ? "#2fbf71" : /promotion/i.test(d) ? "#5b8cff" : "#9b8fc4";
 const ZL = d => d.replace(/^Promotion\s*-\s*/i, "");
-const SEASON = s => s ? `${s}/${String(s + 1).slice(2)}` : "";
+const CAL = () => !!(COMPS.find(x => x[0] === code) || [])[7];  // calendar-year season (2026, not 2026/27)
+const SEASON = s => s ? (CAL() ? `${s}` : `${s}/${String(s + 1).slice(2)}`) : "";
 let code, tab, C = null, H = null, CLUBS = new Set(), RI = null, TV = "all", SV = "players", ATK = "g", busy = 0;
 const open = {};  // "show more" state per card
 const LV = new Map();  // live rows (live.js / Supabase) for this competition, by fixture id
@@ -329,16 +331,16 @@ function hseasonRows(limit) {
   const one = (L, sh) => L && L.length ? `${player(L[0][0], L[0][1], L[0][4])}<small>${L[0][3]}${L.length > 1 && !sh ? ` · shared with ${esc(L[1][1])}` : ""}</small>` : "–";
   const sc = r => one(r.ts), as = r => one(r.ta);
   const head = limit ? `<tr><th>Season</th><th>${cup ? "Winner" : "Champion"}</th><th class="hs">Top scorer</th></tr>`
-    : `<tr><th>Season</th><th>${cup ? "Winner" : "Champion"}</th><th class="hs">${cup ? "Final" : "Pts"}</th><th class="hs">Runner-up</th><th>Top scorer</th><th class="hs">Top assists</th></tr>`;
+    : `<tr><th>Season</th><th>${cup ? "Winner" : "Champion"}</th><th class="hs">${cup || H.po ? "Final" : "Pts"}</th><th class="hs">Runner-up</th><th>Top scorer</th><th class="hs">Top assists</th></tr>`;
   const body = L.map(r => {
     const ch = r.ch ? `<div class="c">${CR(r.ch[0])}${club(r.ch[0], r.ch[1])}</div>` : (r.void ? `<small style="color:var(--mute)">${esc(r.void)}</small>` : "–");
     const sn = `${SEASON(r.s)}${r.lg ? `<small style="display:block;font-weight:500;color:var(--mute);font-size:11px">${esc(r.lg)}</small>` : ""}`;
-    if (limit) return `<tr><td class="s">${SEASON(r.s)}</td><td class="ch1">${ch}</td><td class="hs">${one(r.ts, 1)}</td></tr>`;
+    if (limit) return `<tr><td class="s">${SEASON(r.s)}${r.lg && H.po ? `<small style="display:block;font-weight:500;color:var(--mute);font-size:11px">${esc(r.lg)}</small>` : ""}</td><td class="ch1">${ch}</td><td class="hs">${one(r.ts, 1)}</td></tr>`;
     const ru = r.ru ? `<div class="c">${CR(r.ru[0])}${club(r.ru[0], r.ru[1])}</div>` : "–";
-    const x = cup ? (r.fs ? esc(r.fs) : "–") : (r.ch ? r.ch[2] : "–");
+    const x = cup || r.fs ? (r.fs ? esc(r.fs) : "–") : (r.ch && r.ch[2] != null ? r.ch[2] : "–");
     return `<tr><td class="s">${sn}</td><td class="ch1">${ch}</td><td class="hs">${x}</td><td class="hs">${ru}</td><td>${sc(r)}</td><td class="hs">${as(r)}</td></tr>`;
   }).join("");
-  return `<div class="tw"><table class="ht"><thead>${head}</thead><tbody>${body}</tbody></table></div>${!limit && H.seasons.length > 40 ? `<div class="cf"><button type="button" data-more="hs">${open["hs"] ? "Show fewer" : `Show all ${H.seasons.length} seasons`}</button></div>` : ""}${!limit && H.credits ? `<p class="note">${esc(H.credits)}</p>` : ""}`;
+  return `<div class="tw"><table class="ht"><thead>${head}</thead><tbody>${body}</tbody></table></div>${!limit && H.seasons.length > 40 ? `<div class="cf"><button type="button" data-more="hs">${open["hs"] ? "Show fewer" : `Show all ${H.seasons.length} seasons`}</button></div>` : ""}${!limit && H.chNote ? `<p class="note">${esc(H.chNote)}</p>` : ""}${!limit && H.credits ? `<p class="note">${esc(H.credits)}</p>` : ""}`;
 }
 function atList() {
   const L = (H.at[ATK] || []);
@@ -429,8 +431,8 @@ function vHistory() {
 // ---------- page
 function header() {
   const c = COMPS.find(x => x[0] === code) || FALLBACK[0];
-  let meta = `${esc(c[3])} · ${SEASON(C && C.season)}`;
-  if (C && C.rounds.length) meta += ` · <b>${esc(C.rounds[curRoundIdx()][0])}</b>`;
+  let meta = `${esc(c[3])} · ${C && C.slabel ? esc(C.slabel) : SEASON(C && C.season)}`;
+  if (C && C.rounds.length && !/finished/.test(C.slabel || "")) meta += ` · <b>${esc(C.rounds[curRoundIdx()][0])}</b>`;
   const u = C && C.updated ? new Date(C.updated) : null;
   $("hd").innerHTML = `<div class="lg"><img src="https://media.api-sports.io/football/leagues/${c[2]}.png" alt="" width="34" height="34"></div><div><h1>${esc(c[4])}</h1><p>${meta}</p></div>${u && !isNaN(u) ? `<span class="upd">Updated ${u.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>` : ""}`;
   document.title = `${c[4]} · Matches, table, stats · Overplay`;
@@ -506,7 +508,7 @@ function liveSync(rows, changed) {
 if (window.OPLIVE) { OPLIVE.realtime(); OPLIVE.on(liveSync); }
 Promise.all([get("data/clubs.json"), get("data/comp/index.json")]).then(([l, ix]) => {
   CLUBS = new Set((l || []).map(x => x[0]));
-  COMPS = ix && ix.comps && ix.comps.length ? ix.comps.map(c => [c.code, c.short || c.name, c.lid, c.country || "", c.name, c.type || "league", c.hist ? 1 : 0]) : FALLBACK;
+  COMPS = ix && ix.comps && ix.comps.length ? ix.comps.map(c => [c.code, c.short || c.name, c.lid, c.country || "", c.name, c.type || "league", c.hist ? 1 : 0, c.cal ? 1 : 0]) : FALLBACK;
   const firstCup = (COMPS.find(c => c[5] === "cup") || [])[0];
   $("pick").innerHTML = COMPS.map(c => `<button type="button" data-c="${esc(c[0])}" aria-pressed="false"${c[0] === firstCup ? ' style="margin-left:14px"' : ""}>${esc(c[1])}</button>`).join("");
   const [c, t] = readUrl(); tab = t;
