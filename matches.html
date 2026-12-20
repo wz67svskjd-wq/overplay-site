@@ -5,17 +5,17 @@
 <title>Matches · Overplay</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="canonical" href="https://overplay.info/competition.html">
+<link rel="canonical" href="https://overplay.info/competition">
 <script>
 // Matches now live in the competition hub: keep old links and bookmarks (#eng-1) working
 (function () {
   var h = (location.hash || "").slice(1).replace(/-/g, "."), ok = /^[a-z]{2,6}(\.[a-z0-9]+)*$/;
-  location.replace("competition.html" + (ok.test(h) ? "?c=" + encodeURIComponent(h) : "") + "#matches");
+  location.replace("competition" + (ok.test(h) ? "?c=" + encodeURIComponent(h) : "") + "#matches");
 })();
 </script>
-<noscript><meta http-equiv="refresh" content="0;url=competition.html#matches"></noscript>
+<noscript><meta http-equiv="refresh" content="0;url=competition#matches"></noscript>
 </head>
 <body style="font:16px system-ui,sans-serif;background:#f4f2ee;color:#1d0f38;padding:24px">
-<p><a href="competition.html#matches">Go to matches</a></p>
+<p><a href="competition#matches">Go to matches</a></p>
 </body>
 </html>

@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <title>Football Wordle · Overplay Games</title>
 <meta name="description" content="Football Wordle: guess the footballer's surname in six tries. A new player every day, from this season's real squads.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Football Wordle · Overplay Games">
 <meta property="og:description" content="Football Wordle: guess the footballer's surname in six tries. A new player every day, from this season's real squads.">
-<meta property="og:url" content="https://overplay.info/wordle.html">
+<meta property="og:url" content="https://overplay.info/wordle">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797781076">
-<link rel="stylesheet" href="mobile.css?v=1797781076">
-<link rel="stylesheet" href="games.css?v=1797781076">
+<link rel="stylesheet" href="site.css?v=1797807858">
+<link rel="stylesheet" href="mobile.css?v=1797807858">
+<link rel="stylesheet" href="games.css?v=1797807858">
 <style>
 .wl{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}
 .wcol{display:grid;gap:12px;justify-items:center}
@@ -65,26 +66,26 @@
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
-      <a href="competition.html">Competitions</a>
-      <a href="rating.html">Rating</a>
-      <a href="players.html">Players</a>
-      <a href="games.html" aria-current="page">Games</a>
-      <a href="blog.html">Blog</a>
-      <a href="engine.html">Engine</a>
-      <a class="acct" href="account.html" id="acctlink">Sign in</a>
-      <a class="cta" href="about.html#collaborate">Work with us</a>
-      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld.html" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <a href="competition">Competitions</a>
+      <a href="rating">Rating</a>
+      <a href="players">Players</a>
+      <a href="games" aria-current="page">Games</a>
+      <a href="blog">Blog</a>
+      <a href="engine">Engine</a>
+      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a class="cta" href="about#collaborate">Work with us</a>
+      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
     </div>
   </div>
 </nav>
 <main>
   <div class="wrap">
     <div class="ghead">
-      <div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Football <em>Wordle</em></h1><p class="gsub">Guess the player's surname in six tries. Every guess must be a real player's surname (current or former players from our leagues); the answer is always a current player. Green: right letter, right spot. Yellow: in the name, wrong spot. Grey: not in it. Miss three times and the club is shown, miss four and you get the nation too. <small style="display:block;opacity:.75;margin-top:4px">Historical player data: Wikidata (CC0).</small></p></div>
+      <div><a class="back" href="games">← All games</a><h1 class="gtitle">Football <em>Wordle</em></h1><p class="gsub">Guess the player's surname in six tries. Every guess must be a real player's surname (current or former players from our leagues); the answer is always a current player. Green: right letter, right spot. Yellow: in the name, wrong spot. Grey: not in it. Miss three times and the club is shown, miss four and you get the nation too. <small style="display:block;opacity:.75;margin-top:4px">Historical player data: Wikidata (CC0).</small></p></div>
       <div class="hright"><div id="diff"></div><div class="gmodes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button></div></div>
     </div>
     <div class="wl" data-fit>
@@ -101,14 +102,14 @@
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
-    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
-    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
+    <p class="flinks"><a href="about">About</a><a href="terms">Terms of use</a><a href="terms#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797781076"></script>
-<script src="acct.js?v=1797781076"></script>
-<script src="live.js?v=1797781076"></script>
-<script src="follow.js?v=1797781076"></script>
+<script src="games.js?v=1797807858"></script>
+<script src="acct.js?v=1797807858"></script>
+<script src="live.js?v=1797807858"></script>
+<script src="follow.js?v=1797807858"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;
@@ -123,7 +124,7 @@ function surname(n) {
   const s = n.replace(/[ßøØæÆłŁđĐıœŒþð]/g, c => FIX[c]).normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase();
   return /^[A-Z]{5,8}$/.test(s) ? s : null;
 }
-let all = [], lv = OP.level("wordle"), mode = "daily", ans, word, rows, cur, over, playing = null;
+let all = [], lv = OP.level("wordle"), mode = "daily", ans, word, rows, cur, over, playing = null, began = false;
 const $ = id => document.getElementById(id);
 const KEYS = ["QWERTYUIOP", "ASDFGHJKL", "+ZXCVBNM-"];
 load().then(ps => {
@@ -149,7 +150,7 @@ function abandon() {
 }
 function start() {
   abandon();
-  const pl = pool(); over = false; playing = { mode, lv }; rows = []; cur = ""; $("end").innerHTML = "";
+  const pl = pool(); over = false; began = false; playing = { mode, lv }; rows = []; cur = ""; $("end").innerHTML = "";
   ans = mode === "daily" ? pl[Math.floor(seeded(OP.daySeed("wordle", lv))() * pl.length)] : pl[Math.floor(Math.random() * pl.length)];
   word = ans.sur;
   if (mode === "daily") { const s = store.get(dkey(), null); if (s && s.day === today() && s.w === word) rows = s.rows.slice(); }
@@ -203,6 +204,7 @@ function submit() {
   if (!DICT.has(cur)) { r && shake(r); return toast("Not a player surname we know"); }
   if (rows.includes(cur)) { r && shake(r); return toast("Already tried"); }
   rows.push(cur); cur = "";
+  if (!began) { began = true; window.opTrack && opTrack("game_start", { game: "wordle", val: mode + "-" + lv }); }
   if (mode === "daily") store.set(dkey(), { day: today(), w: word, rows });
   draw(true); keyboard();
   if (rows[rows.length - 1] === word || rows.length >= MAX) setTimeout(() => finish(false), 650);
@@ -214,16 +216,17 @@ function finish(restored) {
   if (!restored) {
     const s = stats(); s.st = won ? s.st + 1 : 0; s.wn += won ? 1 : 0; store.set("wordle.stats." + lv, s); stats();
     OP.record("wordle", { best: won ? MAX + 1 - rows.length : 0 });
+    window.opTrack && opTrack("game_end", { game: "wordle", val: won ? "won" : "lost" });
   }
   const sq = { g: "■", y: "▣", x: "□" };
-  const txt = `Overplay Wordle${mode === "daily" ? " " + OP.dayLabel() : ""} (${OP.LEVELS[lv][0]}) ${won ? rows.length : "X"}/${MAX}\n${rows.map(g => score(g).map(s => sq[s]).join("")).join("\n")}\noverplay.info/wordle.html`;
+  const txt = `Overplay Wordle${mode === "daily" ? " " + OP.dayLabel() : ""} (${OP.LEVELS[lv][0]}) ${won ? rows.length : "X"}/${MAX}\n${rows.map(g => score(g).map(s => sq[s]).join("")).join("\n")}\noverplay.info/wordle`;
   $("end").innerHTML = `<div class="gend pop"><span class="k">${won ? `Solved in ${rows.length}` : "Out of tries"} · ${OP.LEVELS[lv][0]}</span><h2>${esc(ans.full)}</h2>
     <div class="m"><span>${crest(ans.teamId)}${esc(ans.team)}</span><span>${flag(ans.flag)}${esc(ans.nat)}</span><span>${OP.roleShort(ans)}</span></div>
     <div class="row">${mode === "daily" ? `<button class="gbtn" id="cp">Copy result</button><button class="gbtn ghost" id="fr">Play unlimited</button>` : `<button class="gbtn" id="nx">Next name</button><button class="gbtn ghost" id="cp">Copy result</button>`}</div></div>`;
   $("kb").hidden = true;
   $("cp").onclick = () => OP.share(txt);
-  if ($("nx")) $("nx").onclick = () => { $("kb").hidden = false; start(); };
-  if ($("fr")) $("fr").onclick = () => setMode("free");
+  if ($("nx")) $("nx").onclick = () => { window.opTrack && opTrack("game_again", { game: "wordle", val: mode }); $("kb").hidden = false; start(); };
+  if ($("fr")) $("fr").onclick = () => { window.opTrack && opTrack("game_again", { game: "wordle", val: "free" }); setMode("free"); };
 }
 function setMode(m) { mode = m; $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.m === m)); $("kb").hidden = false; if (all.length) start(); }
 $("modes").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.m !== mode) setMode(b.dataset.m); };  // the active mode again would throw away the game in progress

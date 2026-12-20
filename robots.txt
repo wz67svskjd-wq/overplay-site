@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /mod.html
+Disallow: /mod
 
 Sitemap: https://overplay.info/sitemap.xml

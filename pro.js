@@ -116,10 +116,14 @@ window.OP_PRO = (() => {
   }
   function toast(m) { if (window.OP && OP.toast) OP.toast(m); }
 
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest(".pro-lock a"); if (a) window.opTrack && opTrack("cta", { game: page(), val: "pro-lock" }); });
   const LOCK_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+  let lockSeen = false;
+  const page = () => (location.pathname.split("/").pop() || "index").replace(/\.html$/, "").slice(0, 40);
   function lock(o) {
     o = o || {};
-    return `<div class="pro-lock${o.compact ? " sm" : ""}"><span class="pro-lock-ic">${LOCK_IC}</span><div class="pro-lock-tx"><div class="pro-eyb">OverPRO</div><h3>${esc(o.title || "For OverPRO members")}</h3><p>${esc(o.text || "OverPRO members get the full analysis, Overplay Value, scouting tools and post graphics.")}</p></div><div class="pro-lock-bt"><a class="pro-btn" href="account.html#upgrade">Get OverPRO</a>${o.signedIn === false ? `<a class="pro-btn ghost" href="account.html">Sign in</a>` : ""}</div></div>`;
+    if (!lockSeen) { lockSeen = true; window.opTrack && opTrack("pro_view", { game: page(), val: "lock" }); }
+    return `<div class="pro-lock${o.compact ? " sm" : ""}"><span class="pro-lock-ic">${LOCK_IC}</span><div class="pro-lock-tx"><div class="pro-eyb">OverPRO</div><h3>${esc(o.title || "For OverPRO members")}</h3><p>${esc(o.text || "OverPRO members get the full analysis, Overplay Value, scouting tools and post graphics.")}</p></div><div class="pro-lock-bt"><a class="pro-btn" href="account#upgrade">Get OverPRO</a>${o.signedIn === false ? `<a class="pro-btn ghost" href="account">Sign in</a>` : ""}</div></div>`;
   }
 
   // ---------------- post graphics ----------------
@@ -297,7 +301,7 @@ window.OP_PRO = (() => {
   let modal = null;
   async function post(spec) {
     const st = await status();
-    if (!st.creator) { location.href = "account.html#upgrade"; return; }
+    if (!st.creator) { location.href = "account#upgrade"; return; }
     let brand = {};
     try { brand = JSON.parse(localStorage.getItem("op.brand") || "{}") || {}; } catch (e) { brand = {}; }
     let cv = await draw(spec, brand);
@@ -325,9 +329,9 @@ window.OP_PRO = (() => {
       if (a.dataset.a === "share") { try { await navigator.share({ files: [new File([blob], name, { type: "image/png" })] }); } catch (err) {} }
       if (a.dataset.a === "studio") {
         // the studio rebuilds the post from its spec as editable layers (text, data blocks); the picture is only a fallback
-        try { sessionStorage.setItem("op.studio.spec", JSON.stringify(spec)); location.href = "studio.html"; }
+        try { sessionStorage.setItem("op.studio.spec", JSON.stringify(spec)); location.href = "studio"; }
         catch (err) {
-          try { sessionStorage.setItem("op.studio.import", cv.toDataURL("image/jpeg", .92)); sessionStorage.setItem("op.studio.import.name", name.replace(/\.png$/, ".jpg")); location.href = "studio.html"; }
+          try { sessionStorage.setItem("op.studio.import", cv.toDataURL("image/jpeg", .92)); sessionStorage.setItem("op.studio.import.name", name.replace(/\.png$/, ".jpg")); location.href = "studio"; }
           catch (err2) { toast("Too big to move to the studio: download it and upload it there"); }
         }
       }

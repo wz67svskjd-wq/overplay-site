@@ -78,7 +78,7 @@
       earlier = W.r.filter(r => { const m = String(r[0]).match(/^(\d{4})(?:–(\d{4})?)?$/); if (!m) return false; if (m[0].endsWith("–")) return false; const end = +(m[2] || m[1]); return end < since || (end === since && !firstCal); }).reverse();
     } else if (W && W.r && !since) earlier = W.r.slice().reverse();
     const rows = [];
-    const clubCell = (tid, nm, local) => CL.has(Number(tid)) ? `<a href="club.html?id=${Number(tid)}">${crest(tid, local)}<em>${esc(nm)}</em></a>` : `<span class="c">${crest(tid, local)}<em>${esc(nm)}</em></span>`;
+    const clubCell = (tid, nm, local) => CL.has(Number(tid)) ? `<a href="club?id=${Number(tid)}">${crest(tid, local)}<em>${esc(nm)}</em></a>` : `<span class="c">${crest(tid, local)}<em>${esc(nm)}</em></span>`;
     S.forEach(r => {
       const c = D.c[r[1]] || ["", 0];
       const nums = gk ? [r[3], r[6] == null ? "–" : r[6], r[7] == null ? "–" : r[7]] : [r[3], r[4], r[5] == null ? "–" : r[5]];
@@ -138,7 +138,7 @@
   // ------------------------------------------------------------------ club page
   function clubCard(D, M) {
     const lab = s => label(s, D.cal);
-    const list = (k, unit) => D[k] && D[k].length ? `<ol>${D[k].map((p, i) => `<li><i>${i + 1}</i><span>${p[3] ? `<a href="player.html?id=${Number(p[0])}">${esc(p[1])}</a>` : esc(p[1])}</span><b>${num(p[2])}</b></li>`).join("")}</ol>` : `<p class="note">None yet.</p>`;
+    const list = (k, unit) => D[k] && D[k].length ? `<ol>${D[k].map((p, i) => `<li><i>${i + 1}</i><span>${p[3] ? `<a href="player?id=${Number(p[0])}">${esc(p[1])}</a>` : esc(p[1])}</span><b>${num(p[2])}</b></li>`).join("")}</ol>` : `<p class="note">None yet.</p>`;
     return `<section class="card cr-club" id="career-club"><h2>All-time · ${lab(D.from)} to ${lab(D.to)}</h2>
       <div class="cr-lists"><div><h3>Top scorers</h3>${list("g")}</div><div><h3>Most appearances</h3>${list("p")}</div><div><h3>Most assists${D.af && D.af > D.from ? ` <span style="font-weight:600;letter-spacing:0;text-transform:none">from ${lab(D.af)}</span>` : ""}</h3>${list("a")}</div></div>
       <p class="cr-note">League games for this club in our data (${plur(D.n, "player")}). Cup games are not included.</p></section>`;

@@ -1,7 +1,7 @@
 // Overplay accounts: Supabase auth (Overplay project only), nav state, and game records.
 (function () {
   // Free accounts opened by the founder on 20 Dec 2026 (closed 19 Dec until launch). Set to false to close sign-up and sign-in again.
-  // The team can still sign in on their own device by opening account.html?team=1 once (account.html?team=0 undoes it).
+  // The team can still sign in on their own device by opening account?team=1 once (account?team=0 undoes it).
   const ACCOUNTS_OPEN = true;
   const CFG = window.OP_MP || {};
   let resolveReady; const ready = new Promise(r => (resolveReady = r));
@@ -12,7 +12,7 @@
       if (!window.OP_MP) await load("mp-config.js?v=" + Date.now().toString(36).slice(0, 5));
       const c = window.OP_MP || {};
       if (!c.url || !c.key) return resolveReady(state);
-      // accounts closed until launch: no sign-in for visitors; the team can open account.html?team=1 once on their own device
+      // accounts closed until launch: no sign-in for visitors; the team can open account?team=1 once on their own device
       let team = false;
       try { if (/[?&]team=1/.test(location.search)) localStorage.setItem("op.team", "1"); if (/[?&]team=0/.test(location.search)) localStorage.removeItem("op.team"); team = localStorage.getItem("op.team") === "1"; } catch (e) {}
       if (!ACCOUNTS_OPEN && !team) {
@@ -48,7 +48,7 @@
     const av = document.createElement("span"); av.className = "acct-av";
     if (okPic) { const im = document.createElement("img"); im.src = pic; im.alt = ""; av.append(im); } else av.textContent = (u || "?").slice(0, 1).toUpperCase();
     const nm = document.createElement("span"); nm.className = "acct-nm"; nm.textContent = u;
-    a.append(av, nm); a.href = "account.html"; a.classList.add("on"); a.setAttribute("aria-label", "Your account, @" + u);
+    a.append(av, nm); a.href = "account"; a.classList.add("on"); a.setAttribute("aria-label", "Your account, @" + u);
   }
   function unpaint() { const a = document.getElementById("acctlink"); if (!a || !a.classList.contains("on")) return; a.textContent = "Sign in"; a.classList.remove("on"); a.removeAttribute("aria-label"); }
   const CLOSED = (() => { try { return !ACCOUNTS_OPEN && localStorage.getItem("op.team") !== "1" && !/[?&]team=1/.test(location.search); } catch (e) { return false; } })();
@@ -97,8 +97,13 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
 
-// Visit counting: no cookies, nothing stored in the browser, no IP address saved. Skipped when "Do Not Track" is on.
+// Visit counting: no cookies, no IP address saved. Skipped when "Do Not Track" or Global Privacy Control is on.
+// The browser keeps one thing for statistics: the date of its first visit ("op.fv", a date only, no ID), so returning
+// visitors can be counted by start day. Signed-in visitors send their session so account retention can be counted;
+// the database keeps only a one-way code of the account. window.opTrack(name, {game, team, val}) records an action.
 (function () {
+  var Q = [];
+  window.opTrack = function (name, o) { try { Q.push([name, o || {}]); } catch (e) {} };   // replaced below once counting is allowed
   try {
     if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:") return;
     if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl) return;
@@ -106,12 +111,40 @@
     var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : null;
     if (!id) return;
     var t0 = Date.now(), shown = 0, last = document.visibilityState === "visible" ? t0 : 0, sent = false;
-    function call(fn, body) {
+    var today = (function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); })(new Date());
+    var fv = null;
+    try { fv = localStorage.getItem("op.fv"); if (!/^\d{4}-\d{2}-\d{2}$/.test(fv || "") || fv > today) { fv = today; localStorage.setItem("op.fv", fv); } } catch (e) {}
+    function token() {   // the signed-in user's access token, if there is a valid one; otherwise the public key
+      try {
+        var k = Object.keys(localStorage).find(function (x) { return /^sb-.*-auth-token$/.test(x); });
+        var s = k && JSON.parse(localStorage.getItem(k));
+        if (s && s.access_token && (!s.expires_at || s.expires_at * 1000 > Date.now() + 30000)) return s.access_token;
+      } catch (e) {}
+      return null;
+    }
+    function call(fn, body, retry, anon) {
       var c = window.OP_MP || {};
       if (!c.url || !c.key) return;
-      fetch(c.url + "/rest/v1/rpc/" + fn, { method: "POST", keepalive: true, headers: { apikey: c.key, Authorization: "Bearer " + c.key, "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(function () {});
+      var t = anon ? null : token();
+      fetch(c.url + "/rest/v1/rpc/" + fn, { method: "POST", keepalive: true, headers: { apikey: c.key, Authorization: "Bearer " + (t || c.key), "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { if (!r.ok && retry) retry(r.status); }).catch(function () {});
     }
-    function start() { call("track_view", { p_id: id, p_path: location.pathname.slice(0, 120) || "/", p_ref: document.referrer ? document.referrer.slice(0, 200) : null, p_w: window.innerWidth || null }); }
+    // one name per page: /blog and /blog.html count as the same page, /index and /index.html as "/"
+    function path() { var p = (location.pathname || "/").replace(/\.html$/, ""); if (p === "/index" || p === "") p = "/"; return p.slice(0, 120); }
+    function start() {
+      var b = { p_id: id, p_path: path(), p_ref: document.referrer ? document.referrer.slice(0, 200) : null, p_w: window.innerWidth || null };
+      if (fv) b.p_cohort = fv;
+      // until the database knows p_cohort (or if a stale session is refused), count the view the old way
+      call("track_view", b, function () { delete b.p_cohort; call("track_view", b, null, true); });
+      window.opTrack = function (name, o) {
+        try {
+          o = o || {};
+          call("track_event", { p_name: String(name).slice(0, 30), p_game: o.game ? String(o.game).slice(0, 40) : null, p_team: o.team ? String(o.team).slice(0, 60) : null,
+                                p_val: o.val != null ? String(o.val).slice(0, 40) : null, p_path: path(), p_w: window.innerWidth || null });
+        } catch (e) {}
+      };
+      Q.splice(0).forEach(function (q) { window.opTrack(q[0], q[1]); });
+    }
     var tries = 0; (function wait() { if (window.OP_MP) start(); else if (tries++ < 40) setTimeout(wait, 150); })();
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "visible") last = Date.now();

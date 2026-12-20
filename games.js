@@ -184,7 +184,7 @@ window.OP = (() => {
     if (!document.body.classList.contains("g") || !GAME_PAGES.test(location.pathname) || document.querySelector(".gback")) return;
     document.body.classList.add("gp");
     const home = document.querySelector("nav .home"); if (!home) return;
-    const a = document.createElement("a"); a.className = "gback"; a.href = "games.html"; a.innerHTML = '<span aria-hidden="true">←</span> All games';
+    const a = document.createElement("a"); a.className = "gback"; a.href = "games"; a.innerHTML = '<span aria-hidden="true">←</span> All games';
     home.after(a);
     a.addEventListener("click", () => { try { window.dispatchEvent(new Event("op:leave")); } catch (e) {} });
     // long descriptions become a "How to play" button that opens a bottom sheet, so the board fits on one screen
@@ -244,6 +244,7 @@ window.OP = (() => {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", safeBar); else safeBar();
   // copy a result to the clipboard (falls back to the share sheet, then a hidden textarea)
   function share(text, msg) {
+    window.opTrack && opTrack("share", { game: (location.pathname.split("/").pop() || "games").replace(/\.html$/, "").slice(0, 40), val: /#room=/.test(text) ? "invite" : "copy" });
     const done = () => toast(msg || "Result copied");
     const fallback = () => {
       const t = document.createElement("textarea"); t.value = text; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px"; document.body.append(t);

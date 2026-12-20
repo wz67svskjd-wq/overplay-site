@@ -1,21 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <meta charset="utf-8">
 <title>Tables · Overplay</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="canonical" href="https://overplay.info/competition.html">
+<link rel="canonical" href="https://overplay.info/competition">
 <script>
 // Tables now live in the competition hub: keep old links and bookmarks (#eng-1) working
 (function () {
   var h = (location.hash || "").slice(1).replace(/-/g, "."), ok = /^[a-z]{2,6}(\.[a-z0-9]+)*$/;
-  location.replace("competition.html" + (ok.test(h) ? "?c=" + encodeURIComponent(h) : "") + "#table");
+  location.replace("competition" + (ok.test(h) ? "?c=" + encodeURIComponent(h) : "") + "#table");
 })();
 </script>
-<noscript><meta http-equiv="refresh" content="0;url=competition.html#table"></noscript>
+<noscript><meta http-equiv="refresh" content="0;url=competition#table"></noscript>
 </head>
 <body style="font:16px system-ui,sans-serif;background:#f4f2ee;color:#1d0f38;padding:24px">
-<p><a href="competition.html#table">Go to tables</a></p>
+<p><a href="competition#table">Go to tables</a></p>
 </body>
 </html>

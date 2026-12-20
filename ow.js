@@ -1,7 +1,7 @@
 /* Overworld overlay: links marked data-ow="club:529" / "player:874" / "place:Q2807" / "country:es" open the football
-   map in a full-screen sheet over the current page (iframe: overworld.html?embed=1#...). The page underneath keeps its
+   map in a full-screen sheet over the current page (iframe: overworld?embed=1#...). The page underneath keeps its
    scroll position; Esc, the Close button and the browser / phone back gesture close it; focus returns to the link.
-   Without JavaScript (or with a modifier key) the link is a normal link to overworld.html#... */
+   Without JavaScript (or with a modifier key) the link is a normal link to overworld#... */
 (function () {
   "use strict";
   let dlg = null, frame = null, opener = null, pushed = false, scrollY = 0;
@@ -27,7 +27,7 @@ html.ow-lock,html.ow-lock body{overflow:hidden!important}
     opener = from || document.activeElement; scrollY = window.scrollY;
     // a fresh iframe each time: changing the src of a live iframe would add entries to the browser history
     frame = document.createElement("iframe"); frame.title = "Overworld: the football map of the world"; frame.setAttribute("allow", "fullscreen");
-    frame.src = "overworld.html?embed=1" + hashFor(spec);
+    frame.src = "overworld?embed=1" + hashFor(spec);
     dlg.appendChild(frame);
     document.documentElement.classList.add("ow-lock");
     dlg.classList.add("on"); requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add("in")));
@@ -71,7 +71,7 @@ html.ow-lock,html.ow-lock body{overflow:hidden!important}
   function pill(spec, label) {
     const a = document.createElement("a");
     const h = hashFor(spec);
-    a.href = "overworld.html" + h; a.setAttribute("data-ow", spec); a.className = "ow-on";
+    a.href = "overworld" + h; a.setAttribute("data-ow", spec); a.className = "ow-on";
     a.innerHTML = G + "<span>" + label + "</span>";
     if (!document.getElementById("ow-on-css")) {
       const st = document.createElement("style"); st.id = "ow-on-css";

@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <title>Football Grid · Overplay Games</title>
 <meta name="description" content="Football Grid: three clubs, three conditions, nine squares. Name a player who fits both, using this season's real stats.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Football Grid · Overplay Games">
 <meta property="og:description" content="Football Grid: three clubs, three conditions, nine squares. Name a player who fits both, using this season's real stats.">
-<meta property="og:url" content="https://overplay.info/grid.html">
+<meta property="og:url" content="https://overplay.info/grid">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797781076">
-<link rel="stylesheet" href="mobile.css?v=1797781076">
-<link rel="stylesheet" href="games.css?v=1797781076">
+<link rel="stylesheet" href="site.css?v=1797807858">
+<link rel="stylesheet" href="mobile.css?v=1797807858">
+<link rel="stylesheet" href="games.css?v=1797807858">
 <style>
 .gridwrap{display:grid;grid-template-columns:minmax(0,640px) 260px;justify-content:start;gap:18px;align-items:start;margin-top:6px}
 @media(max-width:900px){.gridwrap{grid-template-columns:1fr}}
@@ -68,25 +69,25 @@
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
-      <a href="competition.html">Competitions</a>
-      <a href="rating.html">Rating</a>
-      <a href="players.html">Players</a>
-      <a href="games.html" aria-current="page">Games</a>
-      <a href="blog.html">Blog</a>
-      <a href="engine.html">Engine</a>
-      <a class="acct" href="account.html" id="acctlink">Sign in</a>
-      <a class="cta" href="about.html#collaborate">Work with us</a>
-      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld.html" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <a href="competition">Competitions</a>
+      <a href="rating">Rating</a>
+      <a href="players">Players</a>
+      <a href="games" aria-current="page">Games</a>
+      <a href="blog">Blog</a>
+      <a href="engine">Engine</a>
+      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a class="cta" href="about#collaborate">Work with us</a>
+      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
     </div>
   </div>
 </nav>
 <main>
   <div class="wrap">
-    <div class="ghead"><div><a class="back" href="games.html">← All games</a><h1 class="gtitle">Football <em>Grid</em></h1><p class="gsub">Tap a square and name a player who fits its club (the row) and its column. With a country or a position, anyone who played for that club in our leagues since 2010 counts, former players too. Age, stat and rating columns use this season only, so the player must be at that club now. Stats count league games only. You have 12 guesses for 9 squares and each player can be used once. A new grid each day, or tap New grid for another. <small style="display:block;opacity:.75;margin-top:4px">Historical player data: Wikidata (CC0).</small></p></div><div id="diff"></div></div>
+    <div class="ghead"><div><a class="back" href="games">← All games</a><h1 class="gtitle">Football <em>Grid</em></h1><p class="gsub">Tap a square and name a player who fits its club (the row) and its column. With a country or a position, anyone who played for that club in our leagues since 2010 counts, former players too. Age, stat and rating columns use this season only, so the player must be at that club now. Stats count league games only. You have 12 guesses for 9 squares and each player can be used once. A new grid each day, or tap New grid for another. <small style="display:block;opacity:.75;margin-top:4px">Historical player data: Wikidata (CC0).</small></p></div><div id="diff"></div></div>
     <div class="gridwrap">
       <div class="gg" id="gg" data-fit></div>
       <aside class="panel side">
@@ -103,19 +104,19 @@
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
-    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
-    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
+    <p class="flinks"><a href="about">About</a><a href="terms">Terms of use</a><a href="terms#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797781076"></script>
-<script src="acct.js?v=1797781076"></script>
-<script src="live.js?v=1797781076"></script>
-<script src="follow.js?v=1797781076"></script>
+<script src="games.js?v=1797807858"></script>
+<script src="acct.js?v=1797807858"></script>
+<script src="live.js?v=1797807858"></script>
+<script src="follow.js?v=1797807858"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast, shuffle } = OP;
 const TOP = ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1"];
-let all = [], lv = OP.level("grid"), rows, cols, cells, left, score, used, rnd, daily0 = true;
+let all = [], lv = OP.level("grid"), rows, cols, cells, left, score, used, rnd, daily0 = true, began = false, ended = false;
 const $ = id => document.getElementById(id);
 const COND = [];
 const HP = {"pairs":{"530-536":[20,18,8],"533-543":[19,9,2],"540-727":[10,0,0],"543-727":[9,2,0],"505-530":[18,16,6],"505-533":[4,4,2],"530-533":[22,16,7],"497-530":[5,3,2],"492-499":[13,6,4],"499-530":[5,5,2],"172-530":[3,2,0],"50-530":[6,6,6],"499-505":[10,7,2],"499-523":[14,5,1],"505-523":[17,5,3],"536-540":[13,7,2],"95-536":[5,2,1],"538-727":[5,1,0],"34-538":[6,3,1],"538-540":[9,5,3],"492-530":[5,5,1],"505-536":[16,14,6],"533-536":[16,12,3],"50-505":[14,12,8],"50-536":[10,9,3],"505-529":[22,22,12],"505-538":[6,5,1],"529-538":[20,14,4],"492-536":[8,7,2],"50-497":[5,5,3],"497-505":[52,41,8],"497-536":[11,8,3],"529-543":[14,8,3],"492-497":[17,15,3],"497-499":[17,12,4],"499-536":[7,4,1],"497-523":[7,2,0],"492-523":[8,2,0],"497-529":[13,11,7],"492-746":[3,2,0],"108-505":[6,6,0],"492-505":[18,17,4],"505-540":[5,3,2],"492-533":[7,6,2],"497-548":[6,4,0],"505-746":[3,2,0],"492-540":[5,3,0],"529-536":[27,27,12],"533-538":[9,5,2],"533-540":[16,8,1],"536-538":[10,8,3],"530-538":[13,10,2],"172-505":[5,4,2],"529-540":[11,8,4],"540-543":[14,3,0],"34-533":[6,3,0],"34-497":[4,4,1],"34-505":[4,4,0],"492-529":[4,3,2],"529-533":[17,15,6],"533-895":[3,2,1],"529-746":[4,1,1],"538-746":[3,2,1],"523-895":[4,1,0],"505-548":[3,1,1],"529-548":[16,14,4],"538-548":[7,5,3],"497-540":[6,2,1],"540-548":[8,4,0],"536-727":[5,1,1],"50-529":[17,17,10],"50-540":[3,3,1],"536-548":[5,4,0],"497-543":[3,1,0],"492-543":[3,2,1],"108-492":[4,2,0],"497-533":[4,2,0],"530-548":[8,4,2],"497-538":[3,2,0],"34-727":[3,0,0],"533-727":[10,4,0],"543-548":[6,4,1],"536-895":[3,3,1],"529-530":[22,19,9],"530-540":[9,3,2],"530-543":[6,4,0],"530-727":[6,3,0],"50-533":[5,4,4],"529-727":[5,2,0],"50-548":[6,5,4],"533-548":[8,6,1],"50-538":[5,5,2],"50-543":[3,3,2],"34-530":[6,3,1],"533-746":[3,1,0],"548-727":[8,2,0],"50-746":[20,10,2],"50-172":[4,3,1],"538-543":[4,3,0],"34-548":[4,2,2],"34-746":[15,8,0],"530-746":[3,2,0],"34-50":[14,9,3],"34-529":[5,4,3],"172-529":[3,3,1],"34-172":[3,3,1],"172-536":[3,1,1],"95-108":[3,0,0],"108-172":[3,1,1],"95-746":[3,0,0],"108-746":[6,0,0],"34-108":[3,2,0]},"mgr":["104837","104839","105093","105213","105286","105405","105422","105426","105427","113681","113829","113868","113871","113937","114064","114537","114745","114773","114774","114825","114854","114861","114876","114877","114882","114893","114960","114964","115023","115068","115074","115080","115094","115179","115209","115219","115237","115291","115298","115300","115364","115366","115385","115427","115931","115944","115945","115965","115973","115980","116497","116616","116705","116938","116998","117015","117025","117072","1459","1626","168013","179968","18804","19203","19504","19609","19708","25325","2849","30779","30781","30968","31469","34","37162","377","41373","41439","42039","42041","468","46962","47283","60085","621","6857","77804","779","83020","83032","85062","856","8652","90490","90519","90521","90639","90645","90657","91390","91419","91451","93990","94105","95475","975","w102027","w1029223","w1029982","w10346582","w10552","w10560","w10599","w113245","w115119","w115587","w116980","w11949","w11958","w1208375","w12160","w1280931","w128824","w128898","w129023","w129056","w129121","w131529","w132026","w1336203","w1338480","w1339589","w1347154","w1350265","w135625","w1370298","w1371434","w1424071","w151105","w152107","w152832","w153293","w154305","w1572946","w157370","w159951","w160403","w164038","w164546","w167398","w168287","w169098","w17163","w173360","w173972","w174614","w17515","w1778362","w180661","w183108","w1835","w1839","w1839876","w185115","w187125","w187198","w1876388","w1883","w188632","w189587","w189686","w18976","w189892","w192131","w192175","w192635","w192648","w192749","w1930832","w193348","w2032119","w203657","w203781","w205499","w206237","w2067092","w207431","w207658","w212738","w213828","w214233","w2144609","w214513","w2154479","w215533","w215890","w215944","w216282","w216917","w218380","w219657","w220700","w221349","w221432","w2224676","w222789","w222924","w223234","w2311040","w235068","w239688","w239958","w240456","w2409599","w2444534","w246724","w248032","w252788","w255858","w257548","w258115","w2604671","w261069","w262861","w2631653","w26580","w266507","w269404","w270367","w270832","w2739359","w276544","w27687","w280543","w2844569","w285841","w2886256","w290870","w293353","w294302","w294351","w294718","w294881","w295265","w295559","w295610","w295732","w296215","w296337","w296350","w296666","w296992","w297252","w297768","w298190","w298305","w298976","w299488","w299493","w30015253","w300778","w3052128","w310058","w310103","w310181","w310263","w310352","w310373","w310623","w310813","w311007","w311027","w311087","w311171","w311200","w311227","w311586","w312002","w312140","w312143","w312170","w312454","w312486","w312580","w312633","w312999","w313131","w313380","w313674","w313763","w313774","w313784","w314039","w314078","w314095","w314436","w314511","w314541","w314670","w314861","w315471","w315992","w316320","w316681","w316719","w316733","w316809","w317086","w317298","w317536","w318041","w318437","w318546","w319193","w319355","w325950","w326438","w329140","w331904","w331918","w334388","w335831","w342223","w342375","w342401","w342435","w343093","w344152","w344875","w344989","w346427","w348557","w348758","w348857","w349585","w350795","w351004","w351990","w352313","w352820","w352878","w353017","w353678","w353684","w353969","w354475","w354529","w355897","w356399","w356418","w356426","w356466","w356773","w357395","w357994","w358414","w359118","w359494","w360491","w360514","w360687","w361210","w361247","w361435","w362585","w363141","w363148","w365000","w366258","w366783","w366816","w367846","w369133","w370838","w371806","w372372","w373064","w373776","w374252","w378513","w379535","w379756","w380566","w380732","w381769","w381780","w382987","w3840425","w388959","w396154","w41244","w4232","w4261","w429464","w430706","w430746","w431084","w431107","w431287","w431455","w431526","w43304","w434641","w434702","w435337","w435771","w436057","w437241","w437925","w438005","w439332","w439777","w440999","w442537","w443124","w443338","w44420","w44464","w44478","w44513","w4457","w44655","w447031","w448451","w449873","w45567","w456000","w457624","w458474","w459099","w460576","w460577","w462105","w462111","w463933","w464115","w465049","w465623","w46741","w469096","w470178","w470524","w470529","w472293","w47526","w482931","w48330","w483583","w483629","w484534","w4886441","w489107","w493081","w498268","w500940","w5024","w503084","w503101","w505701","w505800","w505836","w508489","w508711","w510891","w516363","w517704","w518211","w522040","w523392","w5246473","w527550","w529087","w529254","w529563","w531168","w5336135","w535013","w536896","w539920","w545303","w551474","w552455","w552917","w554698","w555204","w556688","w558041","w558689","w5593150","w562392","w562532","w566127","w570339","w57079","w57183","w57548","w576614","w577384","w57902","w586415","w601807","w606105","w61225","w62227","w627376","w655975","w657360","w673877","w6757714","w677546","w678243","w68039","w68043","w68053","w68067","w68132","w68777","w690028","w698071","w702233","w702371","w702406","w705162","w705935","w708694","w709041","w712767","w721144","w724036","w726234","w73135","w735009","w738244","w738429","w742429","w783688","w796301","w79983","w828203","w83106","w83853","w874628","w923088","w924134","w930621","w9354","w944426","w948505","w970732","w980967","w982732"],"mclub":{"505":[39,33,8],"530":[24,23,7],"533":[9,8,1],"497":[26,22,8],"499":[1,0,0],"536":[11,8,2],"529":[60,57,13],"492":[17,15,3],"523":[1,0,0],"540":[1,0,0],"746":[13,12,1],"548":[7,6,1],"34":[15,11,3],"172":[14,12,2],"50":[20,16,3],"538":[10,8,0],"108":[5,5,0]}};
@@ -166,7 +167,7 @@ function make(rand, level) {
 function start(daily) {
   rnd = daily ? seeded(today() + ["hard", "easy", "medium"].indexOf(lv) * 1000003) : Math.random;
   [rows, cols] = make(rnd, lv);
-  cells = Array(9).fill(null); left = 12; score = 0; used = new Set(); daily0 = !!daily;
+  cells = Array(9).fill(null); left = 12; score = 0; used = new Set(); daily0 = !!daily; began = false; ended = false;
   $("end").innerHTML = ""; document.querySelector(".gridwrap").classList.remove("done"); render();
 }
 function render() {
@@ -196,6 +197,7 @@ function ask(k, btn) {
     if (!d.isConnected) return;
     if (used.has(p.id)) { toast("Already used"); return; }
     left--;
+    if (!began) { began = true; window.opTrack && opTrack("game_start", { game: "grid", val: (daily0 ? "daily-" : "free-") + lv }); }
     const ok = fits(p, r, c);
     if (ok) { cells[k] = { ...p, teamId: r.id }; used.add(p.id); score++; toast(`Yes: ${p.full}`); }
     else toast(`${OP.whyNot(p, r, c)}. ${left} guess${left === 1 ? "" : "es"} left`, 3200);
@@ -219,12 +221,13 @@ $("give").onclick = () => {
   });
 };
 function end(gave) {
+  if (!ended) { ended = true; window.opTrack && opTrack("game_end", { game: "grid", val: (gave && score < 9 ? "gave-up " : "") + score + "/9" }); }
   const sq = cells.map(v => v && !v.miss ? "■" : "□");
-  const txt = `Overplay · Football Grid ${daily0 ? OP.dayLabel() : ""} (${OP.LEVELS[lv][0]})\n${score}/9\n${sq.slice(0, 3).join("")}\n${sq.slice(3, 6).join("")}\n${sq.slice(6).join("")}\noverplay.info/grid.html`;
+  const txt = `Overplay · Football Grid ${daily0 ? OP.dayLabel() : ""} (${OP.LEVELS[lv][0]})\n${score}/9\n${sq.slice(0, 3).join("")}\n${sq.slice(3, 6).join("")}\n${sq.slice(6).join("")}\noverplay.info/grid`;
   document.querySelector(".gridwrap").classList.add("done");
   $("end").innerHTML = `<div class="gend pop"><span class="k">${gave && score < 9 ? "Answers shown" : score === 9 ? "Perfect grid" : "Out of guesses"} · ${OP.LEVELS[lv][0]}</span><h2>${score}/9</h2><p class="m">${score === 9 ? "Every square filled." : score >= 6 ? "Strong grid." : "The answers are on the board."}</p><div id="diff2"></div><div class="row"><button class="gbtn" id="again">New grid</button><button class="gbtn ghost" id="cp">Share</button></div></div>`;
   OP.diff("diff2", "grid", l => { lv = l; hardList(); if (all.length) start(true); });
-  $("again").onclick = () => start(false); $("cp").onclick = () => OP.share(txt);
+  $("again").onclick = () => { window.opTrack && opTrack("game_again", { game: "grid" }); start(false); }; $("cp").onclick = () => OP.share(txt);
   OP.reveal($("end").firstElementChild);
 }
 

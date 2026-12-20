@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <meta charset="utf-8">
 <title>About Overplay</title>
 <meta name="claude:search" content="Home page of Overplay, an independent English-language football account. It shows what Overplay does (match coverage and league tables, the Overplay Rating for players, the Overplay Engine tool and refereeing explainers), the five co-founders, and a contact form for partnerships. Deep purple and lavender with a large white wordmark over a night view of Earth.">
@@ -9,7 +10,7 @@
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Overplay">
 <meta property="og:description" content="Overplay is an independent football account in English: results and league tables, the Overplay Rating for every player, and refereeing explained.">
-<meta property="og:url" content="https://overplay.info/about.html">
+<meta property="og:url" content="https://overplay.info/about">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,8 +22,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797781076">
-<link rel="stylesheet" href="mobile.css?v=1797781076">
+<link rel="stylesheet" href="site.css?v=1797807858">
+<link rel="stylesheet" href="mobile.css?v=1797807858">
 <style>
 .hero{position:relative;overflow:hidden;display:flex;align-items:flex-start;height:calc(100svh - 68px);min-height:560px;max-height:1000px;padding-top:clamp(24px,6vh,72px);padding-bottom:0;background:var(--night);color:var(--w)}
 .earth{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;pointer-events:none}
@@ -110,19 +111,19 @@
 
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
-      <a href="competition.html">Competitions</a>
-      <a href="rating.html">Rating</a>
-      <a href="players.html">Players</a>
-      <a href="games.html">Games</a>
-      <a href="blog.html">Blog</a>
-      <a href="engine.html">Engine</a>
-      <a class="acct" href="account.html" id="acctlink">Sign in</a>
-      <a class="cta" href="about.html#collaborate">Work with us</a>
-      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld.html" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <a href="competition">Competitions</a>
+      <a href="rating">Rating</a>
+      <a href="players">Players</a>
+      <a href="games">Games</a>
+      <a href="blog">Blog</a>
+      <a href="engine">Engine</a>
+      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a class="cta" href="about#collaborate">Work with us</a>
+      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
     </div>
   </div>
 </nav>
@@ -137,8 +138,8 @@
       <p class="fb">Football</p>
     </div>
     <div class="chips">
-      <a class="hb hb1" href="games.html">Play the games <span aria-hidden="true">→</span></a>
-      <a class="hb hb2" href="account.html">Join the community <span aria-hidden="true">→</span></a>
+      <a class="hb hb1" href="games">Play the games <span aria-hidden="true">→</span></a>
+      <a class="hb hb2" href="account">Join the community <span aria-hidden="true">→</span></a>
     </div>
     <div class="live" id="live"><span><b id="lv1">2,157</b> players rated</span><span><b>8</b> leagues every day</span><span><b id="lv3">11</b> games</span><span><b id="lv2">20</b> data stories</span>
     </div>
@@ -152,12 +153,12 @@
       <p class="lead muted">Football data, games and a community. Eight leagues, every day. No club colours.</p>
     </div>
     <div class="pillars">
-      <a class="pillar" href="competition.html#table"><span class="k">01</span><h3>Results &amp; tables</h3><p>Every result and table from 13 competitions, updated each morning.</p><span class="go">League tables →</span></a>
-      <a class="pillar alt" href="rating.html"><span class="k">02</span><h3>Overplay Rating</h3><p>Every player, every match, rated 0 to 10.</p><span class="go">Player ratings →</span></a>
-      <a class="pillar" href="games.html"><span class="k">03</span><h3>Games</h3><p>Career mode, Higher or Lower, the Grid, Budget XI and more.</p><span class="go">Play now →</span></a>
-      <a class="pillar" href="blog.html"><span class="k">04</span><h3>Blog</h3><p>Daily data stories and posts from our creators.</p><span class="go">Read the blog →</span></a>
-      <a class="pillar" href="studio.html"><span class="k">05</span><h3>OverPRO Studio</h3><p>Turn our stats into graphics for your own channels.</p><span class="go">With OverPRO →</span></a>
-      <a class="pillar" href="engine.html"><span class="k">06</span><h3>Refereeing</h3><p>Big calls, checked against the Laws of the Game.</p><span class="go">Overplay Engine →</span></a>
+      <a class="pillar" href="competition#table"><span class="k">01</span><h3>Results &amp; tables</h3><p>Every result and table from 13 competitions, updated each morning.</p><span class="go">League tables →</span></a>
+      <a class="pillar alt" href="rating"><span class="k">02</span><h3>Overplay Rating</h3><p>Every player, every match, rated 0 to 10.</p><span class="go">Player ratings →</span></a>
+      <a class="pillar" href="games"><span class="k">03</span><h3>Games</h3><p>Career mode, Higher or Lower, the Grid, Budget XI and more.</p><span class="go">Play now →</span></a>
+      <a class="pillar" href="blog"><span class="k">04</span><h3>Blog</h3><p>Daily data stories and posts from our creators.</p><span class="go">Read the blog →</span></a>
+      <a class="pillar" href="studio"><span class="k">05</span><h3>OverPRO Studio</h3><p>Turn our stats into graphics for your own channels.</p><span class="go">With OverPRO →</span></a>
+      <a class="pillar" href="engine"><span class="k">06</span><h3>Refereeing</h3><p>Big calls, checked against the Laws of the Game.</p><span class="go">Overplay Engine →</span></a>
     </div>
   </div>
 </section>
@@ -212,8 +213,8 @@
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
-    <p class="flinks"><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
-    <p class="legal">Overplay is independent and not affiliated with, endorsed by or sponsored by any club, league, federation, FIFA, UEFA, IFAB or data provider. Club names, crests and competition names belong to their owners and are used for identification and news reporting only. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
+    <p class="flinks"><a href="terms">Terms of use</a><a href="terms#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
+    <p class="legal">Overplay is independent and not affiliated with, endorsed by or sponsored by any club, league, federation, FIFA, UEFA, IFAB or data provider. Club names, crests and competition names belong to their owners and are used for identification and news reporting only. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
 
@@ -302,12 +303,12 @@ if (ch.length && $("reach")) $("reach").innerHTML = "Or send us a DM on " + ch.j
   function go() { if (!nodes.length) return; for (let i = 0; i < 6; i++) spawn(); if (!reduce) { setInterval(() => { if (links.length < 22) spawn(); }, 350); requestAnimationFrame(frame); } else frame(0); }
   if (img.complete && img.naturalWidth) start(); else img.addEventListener("load", start, { once: true });
   fetch("data/blog.json").then(r => r.json()).then(d => { const e = document.getElementById("lv2"); if (e) e.textContent = d.articles.length; }).catch(() => {});
-  fetch("games.html").then(r => r.text()).then(t => { const n = new DOMParser().parseFromString(t, "text/html").querySelectorAll("a.tile[href]").length, e = document.getElementById("lv3"); if (e && n) e.textContent = n; }).catch(() => {});
+  fetch("games").then(r => r.text()).then(t => { const n = new DOMParser().parseFromString(t, "text/html").querySelectorAll("a.tile[href]").length, e = document.getElementById("lv3"); if (e && n) e.textContent = n; }).catch(() => {});
   fetch("data/games.json").then(r => r.json()).then(d => { const e = document.getElementById("lv1"); if (e) e.textContent = d.players.length.toLocaleString("en"); }).catch(() => {});
 })();
 </script>
-<script src="acct.js?v=1797781076"></script>
-<script src="live.js?v=1797781076"></script>
-<script src="follow.js?v=1797781076"></script>
+<script src="acct.js?v=1797807858"></script>
+<script src="live.js?v=1797807858"></script>
+<script src="follow.js?v=1797807858"></script>
 </body>
 </html>

@@ -117,7 +117,7 @@ a.fxpop:hover .fxgo{text-decoration:underline}
   // ---------- nav badge
   function badge() {
     const n = [...rows.values()].filter(isLive).length;
-    const a = document.querySelector('nav .links a[href="competition.html"]'), mb = document.querySelector("nav .menu-btn");
+    const a = document.querySelector('nav .links a[href="competition"]'), mb = document.querySelector("nav .menu-btn");
     if (!a) return;
     let b = a.querySelector(".lv-badge");
     if (n && !b) { b = document.createElement("span"); b.className = "lv-badge"; a.append(b); }
@@ -338,7 +338,7 @@ a.fxpop:hover .fxgo{text-decoration:underline}
     const home = o.side === "H", gf = home ? o.hg : o.ag, ga = home ? o.ag : o.hg, x = wdl(gf, ga);
     const lab = `${o.live ? "Live, " : ""}${x === "W" ? "Win" : x === "D" ? "Draw" : "Defeat"} ${gf}–${ga} ${home ? "v" : "at"} ${home ? o.an : o.hn}`;
     tag = tag || "i";
-    const href = tag === "a" ? ` href="match.html?id=${Number(o.id)}"` : ` tabindex="0" role="button"`;
+    const href = tag === "a" ? ` href="match?id=${Number(o.id)}"` : ` tabindex="0" role="button"`;
     return `<${tag} class="${x}${o.live ? " pv" : ""}${cls ? " " + cls : ""}"${href}${fxAttr(o)} aria-label="${esc(lab)}">${x}</${tag}>`;
   }
   const api = { crest: id => `crests/${Number(id)}.png`, abbr: c => String(c || "").toUpperCase() };
@@ -355,7 +355,7 @@ a.fxpop:hover .fxgo{text-decoration:underline}
     const inner = `<small>${esc(d)} · ${esc(api.abbr(c))} · ${side === "H" ? "Home" : "Away"}${live === "1" ? ` · <em>Live</em>` : ""}</small><span class="fxs">${cr(hid)}<b>${Number(hg)}–${Number(ag)}</b>${cr(aid)}</span><span class="fxn"><span>${esc(nm[0])}</span><span>${esc(nm[1])}</span></span>${pg === "1" ? `<span class="fxgo">Match page ›</span>` : ""}`;
     pop = document.createElement(pg === "1" ? "a" : "div");
     pop.className = "fxpop"; pop.id = "fxpop"; pop.setAttribute("role", "tooltip");
-    if (pg === "1") { pop.href = "match.html?id=" + Number(id); pop.tabIndex = -1; }
+    if (pg === "1") { pop.href = "match?id=" + Number(id); pop.tabIndex = -1; }
     pop.innerHTML = inner;
     document.body.append(pop);
     popFor = el; el.setAttribute("aria-describedby", "fxpop");
@@ -387,7 +387,7 @@ a.fxpop:hover .fxgo{text-decoration:underline}
   document.addEventListener("keydown", e => {
     const c = chipOf(e.target);
     if (e.key === "Escape" && pop) { const f = popFor; closeFx(); if (f) f.focus(); }
-    else if (c && c.tagName !== "A" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); const pg = (c.dataset.fx || "").split(",")[8]; if (pg === "1") location.href = "match.html?id=" + Number(c.dataset.fx.split(",")[0]); else openFx(c); }
+    else if (c && c.tagName !== "A" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); const pg = (c.dataset.fx || "").split(",")[8]; if (pg === "1") location.href = "match?id=" + Number(c.dataset.fx.split(",")[0]); else openFx(c); }
   });
   addEventListener("scroll", () => { if (pop) closeFx(); }, { passive: true, capture: true });
   addEventListener("resize", () => { if (pop) closeFx(); });

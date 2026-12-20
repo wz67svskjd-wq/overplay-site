@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <title>Players · Overplay</title>
 <meta name="description" content="Every player with an Overplay page: search and filter by competition, club, position, age and nationality, with apps, minutes, goals, assists and Overplay Ratings.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Players · Overplay">
 <meta property="og:description" content="Every player with an Overplay page: search and filter by competition, club, position, age and nationality, with apps, minutes, goals, assists and Overplay Ratings.">
-<meta property="og:url" content="https://overplay.info/players.html">
+<meta property="og:url" content="https://overplay.info/players">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797781076">
-<link rel="stylesheet" href="mobile.css?v=1797781076">
-<link rel="stylesheet" href="games.css?v=1797781076">
+<link rel="stylesheet" href="site.css?v=1797807858">
+<link rel="stylesheet" href="mobile.css?v=1797807858">
+<link rel="stylesheet" href="games.css?v=1797807858">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.px{padding:0 max(4vw,16px) 56px}
@@ -139,19 +140,19 @@ a.club:hover span{text-decoration:underline;text-underline-offset:3px}
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
-      <a href="competition.html">Competitions</a>
-      <a href="rating.html">Rating</a>
-      <a href="players.html" aria-current="page">Players</a>
-      <a href="games.html">Games</a>
-      <a href="blog.html">Blog</a>
-      <a href="engine.html">Engine</a>
-      <a class="acct" href="account.html" id="acctlink">Sign in</a>
-      <a class="cta" href="about.html#collaborate">Work with us</a>
-      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld.html" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <a href="competition">Competitions</a>
+      <a href="rating">Rating</a>
+      <a href="players" aria-current="page">Players</a>
+      <a href="games">Games</a>
+      <a href="blog">Blog</a>
+      <a href="engine">Engine</a>
+      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a class="cta" href="about#collaborate">Work with us</a>
+      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
     </div>
   </div>
 </nav>
@@ -159,7 +160,7 @@ a.club:hover span{text-decoration:underline;text-underline-offset:3px}
   <div class="wrap">
     <header class="pxh">
       <h1>Players</h1>
-      <p id="lede">Every player with an Overplay page this season, including the ones who have not played enough to appear on the <a href="rating.html">Rating</a> list. Browse them by country on <a href="nations.html">National teams</a>.</p>
+      <p id="lede">Every player with an Overplay page this season, including the ones who have not played enough to appear on the <a href="rating">Rating</a> list. Browse them by country on <a href="nations">National teams</a>.</p>
     </header>
     <div class="bar1">
       <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><label class="sr" for="q">Search players or clubs</label><input id="q" type="search" placeholder="Search a player or club" autocomplete="off" spellcheck="false"></div>
@@ -185,22 +186,22 @@ a.club:hover span{text-decoration:underline;text-underline-offset:3px}
       </table>
     </div>
     <div class="pg" id="pg" hidden><button type="button" id="prev" aria-label="Previous page">‹</button><span id="pgi"></span><button type="button" id="next" aria-label="Next page">›</button></div>
-    <p class="key"><span class="rb g">7.2</span> Season rating: the player has 40% of his team's minutes in that competition, so he is ranked on the <a href="rating.html" style="color:inherit">Rating</a> page. <span class="rb x">6.8</span> Low minutes: the average of his match ratings so far, not ranked yet. With all competitions selected, each player shows his league numbers (or his most-played competition).</p>
+    <p class="key"><span class="rb g">7.2</span> Season rating: the player has 40% of his team's minutes in that competition, so he is ranked on the <a href="rating" style="color:inherit">Rating</a> page. <span class="rb x">6.8</span> Low minutes: the average of his match ratings so far, not ranked yet. With all competitions selected, each player shows his league numbers (or his most-played competition).</p>
   </div>
 </main>
 <footer class="band">
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
-    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
-    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
+    <p class="flinks"><a href="about">About</a><a href="terms">Terms of use</a><a href="terms#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797781076"></script>
-<script src="faces.js?v=1797781076"></script>
-<script src="acct.js?v=1797781076"></script>
-<script src="live.js?v=1797781076"></script>
-<script src="follow.js?v=1797781076"></script>
+<script src="games.js?v=1797807858"></script>
+<script src="faces.js?v=1797807858"></script>
+<script src="acct.js?v=1797807858"></script>
+<script src="live.js?v=1797807858"></script>
+<script src="follow.js?v=1797807858"></script>
 <script>
 
 {
@@ -282,8 +283,8 @@ function rows() {
   const L = view.slice((pg - 1) * PER, pg * PER);
   $("rows").innerHTML = L.length ? L.map(({ p, s }) => {
     const c = CLUBS[p.tid] || [];
-    const clubHtml = p.tid ? (c[3] ? `<a class="club" href="club.html?id=${p.tid}">${crest(p.tid)}<span>${esc(p.club)}</span></a>` : `<span class="club">${crest(p.tid)}<span>${esc(p.club)}</span></span>`) : "–";
-    return `<tr><td class="l"><div class="whow"><a class="who" href="player.html?id=${p.id}">${face(p)}<span class="nm"><b>${esc(p.n)}</b><small>${crest(p.tid)}<span>${esc(p.club)} · ${esc(posOf(p))}${p.age ? " · " + p.age : ""}</span></small></span></a>${window.OPFOLLOW ? OPFOLLOW.button(p.id, p.n, "sm", "player") : ""}</div></td>`
+    const clubHtml = p.tid ? (c[3] ? `<a class="club" href="club?id=${p.tid}">${crest(p.tid)}<span>${esc(p.club)}</span></a>` : `<span class="club">${crest(p.tid)}<span>${esc(p.club)}</span></span>`) : "–";
+    return `<tr><td class="l"><div class="whow"><a class="who" href="player?id=${p.id}">${face(p)}<span class="nm"><b>${esc(p.n)}</b><small>${crest(p.tid)}<span>${esc(p.club)} · ${esc(posOf(p))}${p.age ? " · " + p.age : ""}</span></small></span></a>${window.OPFOLLOW ? OPFOLLOW.button(p.id, p.n, "sm", "player") : ""}</div></td>`
       + `<td class="l h2">${clubHtml}</td><td class="l h1 cp">${esc(COMP[s[0]] ? COMP[s[0]][1] : "")}</td><td class="h3 k">${esc(posOf(p))}</td><td class="h3">${p.age ?? "–"}</td><td class="h1">${flag(p.fl)}</td>`
       + `<td class="h3">${fmt(s[1])}</td><td class="h3">${fmt(s[2])}</td><td class="h3 k">${s[3]}</td><td class="h3 k">${s[4]}</td><td>${badge(s)}</td></tr>`;
   }).join("") : `<tr><td colspan="${COLS.length}"><div class="empty">No players match these filters.<br><button type="button" data-reset>Clear filters</button></div></td></tr>`;
@@ -352,6 +353,7 @@ $("clubx").addEventListener("click", () => clubPick(0));
 // filters
 let qt = 0;
 $("q").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => { S.q = $("q").value; render(); }, 90); });
+(() => { const el = $("q"); if (!el) return; let t = 0, last = ""; el.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { const q = el.value.trim().toLowerCase(); if (q.length < 2 || q === last) return; last = q; const n = view.length; window.opTrack && opTrack("search", { game: "players", val: n == null ? null : n ? (n <= 5 ? "1-5" : "6+") : "0" }); }, 1500); }); })();  // one event per typed query, no query text
 $("comp").addEventListener("change", () => { S.c = $("comp").value; if (S.club && S.c) { const ci = COMP.findIndex(c => c[0] === S.c); if (!P.some(p => p.tid === +S.club && p.st.some(x => x[0] === ci))) { S.club = ""; $("clubq").value = ""; $("clubx").hidden = true; } } render(); });
 $("pos").addEventListener("change", () => { S.pos = $("pos").value; render(); });
 $("nat").addEventListener("change", () => { S.nat = $("nat").value; render(); });
@@ -397,7 +399,7 @@ function setup() {
   $("nat").innerHTML = `<option value="">All nationalities</option>` + Object.keys(nc).filter(f => NATS[f]).sort((a, b) => NATS[a].localeCompare(NATS[b])).map(f => `<option value="${esc(f)}">${esc(NATS[f])} (${nc[f]})</option>`).join("");
   $("msort").innerHTML = COLS.flatMap(([k, l]) => { const nm = k === "n" ? "Name" : CTITLE[k] && k !== "pos" ? CTITLE[k] : l; return STRK.has(k) ? [[k + ":1", nm + " (A–Z)"], [k + ":-1", nm + " (Z–A)"]] : [[k + ":-1", nm + " (high to low)"], [k + ":1", nm + " (low to high)"]]; }).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
   const nq = P.filter(p => p.st.some(s => s[6])).length;
-  $("lede").innerHTML = `<b>${P.length.toLocaleString("en-GB")}</b> players across <b>${used.size}</b> competitions this season. The <a href="rating.html">Rating</a> page ranks the ${nq.toLocaleString("en-GB")} with 40% of their team's minutes; here you find everyone else too. Browse them by country on <a href="nations.html">National teams</a>. Updated ${esc(D.upd || "")}.`;
+  $("lede").innerHTML = `<b>${P.length.toLocaleString("en-GB")}</b> players across <b>${used.size}</b> competitions this season. The <a href="rating">Rating</a> page ranks the ${nq.toLocaleString("en-GB")} with 40% of their team's minutes; here you find everyone else too. Browse them by country on <a href="nations">National teams</a>. Updated ${esc(D.upd || "")}.`;
 }
 const mq = matchMedia("(max-width:720px)"), ph = () => { $("q").placeholder = mq.matches ? "Player or club" : "Search a player or club"; };
 ph(); mq.addEventListener ? mq.addEventListener("change", ph) : mq.addListener(ph);

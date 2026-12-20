@@ -81,7 +81,7 @@
   function signInMsg(kind = "club") {
     const k = K[kind] || K.club, head = `<b>Sign in to follow ${kind === "club" ? "teams" : k.many}</b>`;
     return S.closed ? head + "Accounts open soon. " + k.soon
-      : head + k.why + ' <a href="account.html">Sign in</a>';
+      : head + k.why + ' <a href="account">Sign in</a>';
   }
   const SWITCHING = "<b>Following competitions and players is being switched on</b>Please try again soon.";
   async function toggle(btn) {
@@ -96,6 +96,7 @@
     const q = on ? S.sb.from(k.t).delete().eq("user_id", S.user.id).eq(k.col, id) : S.sb.from(k.t).insert({ user_id: S.user.id, [k.col]: id });
     let error = null;
     try { ({ error } = await q); } catch (e) { error = { message: String(e && e.message || e) }; }
+    if (!on && (!error || /duplicate/i.test(error.message || ""))) window.opTrack && opTrack("follow", kind === "club" ? { game: "club", team: btn.dataset.name || null } : { game: kind });
     if (error && !/duplicate/i.test(error.message || "")) {
       on ? set.add(id) : set.delete(id); save(kind); emit();
       const missing = kind !== "club" && /relation|does not exist|schema cache|not find the table|42P01|PGRST205/i.test((error.message || "") + " " + (error.code || ""));

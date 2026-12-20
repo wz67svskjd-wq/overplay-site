@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <title>Match · Overplay</title>
 <meta name="description" content="Match report: score, goals, cards and substitutions, team statistics, lineups and Overplay player ratings, and the Overplay estimate of who might win upcoming matches.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Match · Overplay">
 <meta property="og:description" content="Match report: score, goals, cards and substitutions, team statistics, lineups and Overplay player ratings, and the Overplay estimate of who might win upcoming matches.">
-<meta property="og:url" content="https://overplay.info/match.html">
+<meta property="og:url" content="https://overplay.info/match">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797781076">
-<link rel="stylesheet" href="mobile.css?v=1797781076">
-<link rel="stylesheet" href="games.css?v=1797781076">
+<link rel="stylesheet" href="site.css?v=1797807858">
+<link rel="stylesheet" href="mobile.css?v=1797807858">
+<link rel="stylesheet" href="games.css?v=1797807858">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.mp{padding:0 max(4vw,16px) 64px}
@@ -445,24 +446,24 @@ details.prefull[open]>summary{margin-bottom:16px}
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
-      <a href="competition.html">Competitions</a>
-      <a href="rating.html">Rating</a>
-      <a href="players.html">Players</a>
-      <a href="games.html">Games</a>
-      <a href="blog.html">Blog</a>
-      <a href="engine.html">Engine</a>
-      <a class="acct" href="account.html" id="acctlink">Sign in</a>
-      <a class="cta" href="about.html#collaborate">Work with us</a>
-      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld.html" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <a href="competition">Competitions</a>
+      <a href="rating">Rating</a>
+      <a href="players">Players</a>
+      <a href="games">Games</a>
+      <a href="blog">Blog</a>
+      <a href="engine">Engine</a>
+      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a class="cta" href="about#collaborate">Work with us</a>
+      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
     </div>
   </div>
 </nav>
 <header class="mh"><div class="wrap">
-  <div class="mtop"><a class="pback" id="back" href="competition.html#matches"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg><span>Matches</span></a><div class="mmeta" id="meta"></div></div>
+  <div class="mtop"><a class="pback" id="back" href="competition#matches"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg><span>Matches</span></a><div class="mmeta" id="meta"></div></div>
   <div id="sb"></div>
 </div></header>
 <main class="mp"><div class="wrap"><div class="stk" id="stk"><div class="msb" id="msb" aria-hidden="true"></div><div class="mtabs" id="tabs" role="group" aria-label="Match sections" hidden></div></div><div id="body"><div class="empty2">Loading match…</div></div></div></main>
@@ -470,15 +471,15 @@ details.prefull[open]>summary{margin-bottom:16px}
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
-    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
-    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
+    <p class="flinks"><a href="about">About</a><a href="terms">Terms of use</a><a href="terms#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797781076"></script>
-<script src="acct.js?v=1797781076"></script>
-<script src="pro.js?v=1797781076"></script>
-<script src="live.js?v=1797781076"></script>
-<script src="follow.js?v=1797781076"></script>
+<script src="games.js?v=1797807858"></script>
+<script src="acct.js?v=1797807858"></script>
+<script src="pro.js?v=1797807858"></script>
+<script src="live.js?v=1797807858"></script>
+<script src="follow.js?v=1797807858"></script>
 <script>
 
 const { esc } = OP;
@@ -507,16 +508,16 @@ const pn = id => (pp[id] && pp[id][0]) || "";
 // players with a page: from the match file, or (live matches, where the file has no player list yet) from the site's player index
 let PIDS = new Set();
 const hasPage = id => !!(pp[id] && pp[id][1]) || PIDS.has(Number(id));
-const plink = (id, txt) => hasPage(id) ? `<a class="plk" href="player.html?id=${Number(id)}">${txt}</a>` : txt;
+const plink = (id, txt) => hasPage(id) ? `<a class="plk" href="player?id=${Number(id)}">${txt}</a>` : txt;
 function when(ts, long) {
   const d = new Date(ts * 1000);
   return d.toLocaleDateString("en-GB", long ? { weekday: "long", day: "numeric", month: "long", year: "numeric" } : { weekday: "short", day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 }
-$("back").onclick = e => { try { if (document.referrer && new URL(document.referrer).origin === location.origin && /(matches|competition)\.html/.test(document.referrer) && history.length > 1) { e.preventDefault(); history.back(); } } catch (er) {} };
+$("back").onclick = e => { try { if (document.referrer && new URL(document.referrer).origin === location.origin && /\/(matches|competition)(\.html)?([?#]|$)/.test(document.referrer) && history.length > 1) { e.preventDefault(); history.back(); } } catch (er) {} };
 
 function notFound(msg) {
   $("sb").innerHTML = `<h1 class="sr">Match</h1>`;
-  $("body").innerHTML = `<div class="empty2">${msg} <a href="competition.html#matches">See all matches</a></div>`;
+  $("body").innerHTML = `<div class="empty2">${msg} <a href="competition#matches">See all matches</a></div>`;
 }
 if (!ID) notFound("No match was chosen.");
 else get("data/mxi.json").then(ids => {
@@ -540,7 +541,7 @@ function basic() {
       : OFF.indexOf(m.status) >= 0 ? "This match is not being played as scheduled."
       : m.ts * 1000 < Date.now() ? "The result is not in yet. The full report appears here after our next update."
       : "The Overplay estimate for this match appears here closer to kick-off.";
-    $("body").innerHTML = `<div class="empty2">${msg} <a href="competition.html?c=${c.code}#matches">All ${esc(c.name)} matches</a></div>`;
+    $("body").innerHTML = `<div class="empty2">${msg} <a href="competition?c=${c.code}#matches">All ${esc(c.name)} matches</a></div>`;
     if (L) applyLive(L);
   });
 }
@@ -550,7 +551,7 @@ function header() {
   const off = OFF.indexOf(d.st) >= 0, started = d.ts * 1000 < Date.now();
   document.title = (done || live ? `${d.h.n} ${d.hg}–${d.ag} ${d.a.n}` : `${d.h.n} v ${d.a.n}`) + " · Overplay";
   $("meta").innerHTML = `<b>${esc(d.cn)}</b> · ${esc(roundName(d.r))}<br>${when(d.ts, true)}${d.v ? " · " + esc(d.v) : ""}`;
-  $("back").href = "competition.html?c=" + d.c + "#matches";
+  $("back").href = "competition?c=" + d.c + "#matches";
   let mid;
   if (done || live) {
     const lab = live ? (d.st === "HT" ? "Half time" : d.lv ? OPLIVE.label(d.lv) : (d.min ? d.min + "'" : "Live")) : d.st === "AET" ? "After extra time" : d.st === "PEN" ? "Penalties" : "Full time";
@@ -590,7 +591,7 @@ function header() {
   $("msb").innerHTML = `<span class="t"><b>${esc(d.h.n)}</b>${CR(d.h)}</span><span class="s">${ms}</span><span class="t a">${CR(d.a)}<b>${esc(d.a.n)}</b></span>`;
   stickyBar();
   const fs = t => window.OPFOLLOW ? OPFOLLOW.button(t.id, t.n, "sm") : "";
-  $("sb").innerHTML = `<h1 class="sr">${esc(d.h.n)} v ${esc(d.a.n)}</h1><div class="sb"><div class="tmc"><a class="tm" href="club.html?id=${Number(d.h.id)}" title="${esc(d.h.n)} club page">${CR(d.h)}<b>${esc(d.h.n)}</b></a>${fs(d.h)}</div><div class="mid">${mid}</div><div class="tmc"><a class="tm" href="club.html?id=${Number(d.a.id)}" title="${esc(d.a.n)} club page">${CR(d.a)}<b>${esc(d.a.n)}</b></a>${fs(d.a)}</div></div>${scr}`;
+  $("sb").innerHTML = `<h1 class="sr">${esc(d.h.n)} v ${esc(d.a.n)}</h1><div class="sb"><div class="tmc"><a class="tm" href="club?id=${Number(d.h.id)}" title="${esc(d.h.n)} club page">${CR(d.h)}<b>${esc(d.h.n)}</b></a>${fs(d.h)}</div><div class="mid">${mid}</div><div class="tmc"><a class="tm" href="club?id=${Number(d.a.id)}" title="${esc(d.a.n)} club page">${CR(d.a)}<b>${esc(d.a.n)}</b></a>${fs(d.a)}</div></div>${scr}`;
 }
 
 let sbObs = null;
@@ -847,7 +848,7 @@ function lineups() {
         const inner = `<span class="fw">${face(id)}${p.r != null ? R(p.r) : ""}${ev ? `<span class="evs">${ev}</span>` : ""}${X.off[id] != null ? `<span class="ei so" role="img" aria-label="Off ${minute(X.off[id])}" title="Off ${minute(X.off[id])}">${SV.down}${Math.floor(X.off[id])}'</span>` : ""}</span><span class="nm">${esc(short(pn(id)) || "–")}</span>`;
         const lab = `${pn(id)}${p.r != null ? ", rating " + Number(p.r).toFixed(1) : ""}`;
         const pos = `--a:${a.toFixed(2)};--c:${c.toFixed(2)};--ch:${ch.toFixed(2)}`;
-        dots += hasPage(id) ? `<a class="pl" href="player.html?id=${Number(id)}" style="${pos}" aria-label="${esc(lab)}">${inner}</a>` : `<span class="pl" style="${pos}" role="img" aria-label="${esc(lab)}">${inner}</span>`;
+        dots += hasPage(id) ? `<a class="pl" href="player?id=${Number(id)}" style="${pos}" aria-label="${esc(lab)}">${inner}</a>` : `<span class="pl" style="${pos}" role="img" aria-label="${esc(lab)}">${inner}</span>`;
       });
     });
   });
@@ -865,9 +866,9 @@ function lineups() {
     return `<div><h3>${CR(t)}${esc(t.n)} substitutes</h3>${used.length ? `<ul>${used.map(row).join("")}</ul>` : `<p class="nosub">No substitutions yet.</p>`}${un.length ? `<h4>${used.length ? "Not used" : "On the bench"}</h4><div class="un">${un.map(x => `<span>${face(x[0], 22)}${plink(x[0], esc(pn(x[0]) || "–"))}</span>`).join("")}</div>` : ""}</div>`;
   }).join("");
   const pitch = `<div class="pitch" role="group" aria-label="Starting lineups">${PITCH_V}${PITCH_H}${dots}</div>`;
-  return `<section class="lux"><div class="luh">${th(0)}${th(1)}</div>${pitch}<div class="bn">${bench}</div><div class="lufoot"><span>${D.prov ? "Live Overplay ratings, provisional until full time." : "Overplay match ratings."} <a href="rating.html">How the rating works</a></span>${credit()}</div></section>`;
+  return `<section class="lux"><div class="luh">${th(0)}${th(1)}</div>${pitch}<div class="bn">${bench}</div><div class="lufoot"><span>${D.prov ? "Live Overplay ratings, provisional until full time." : "Overplay match ratings."} <a href="rating">How the rating works</a></span>${credit()}</div></section>`;
 }
-const credit = () => FACES ? `<span>Photos: <a href="credits.html">Wikimedia Commons contributors</a></span>` : "";
+const credit = () => FACES ? `<span>Photos: <a href="credits">Wikimedia Commons contributors</a></span>` : "";
 // the tap-to-open part of a ratings row: what moved the rating, then the numbers
 function more(p) {
   const w = (p.why || []).map(t => fix(t).trim());
@@ -882,7 +883,7 @@ function more(p) {
   if (du) c("Duels won", `${duw || 0}/${du}`); if (dra) c("Dribbles", `${drs || 0}/${dra}`); if (fd) c("Fouls won", fd); if (fc) c("Fouls", fc);
   const li = a => a.map(t => `<li>${esc(t)}</li>`).join("");
   const why = plus.length || minus.length ? `<div class="why"><div>${plus.length ? `<h5>Lifted the rating</h5><ul>${li(plus)}</ul>` : ""}</div><div>${minus.length ? `<h5>Held it back</h5><ul class="mi">${li(minus)}</ul>` : ""}</div></div>` : "";
-  return `<div class="more">${why}${cells.length ? `<dl>${cells.join("")}</dl>` : ""}${hasPage(p.id) ? `<a class="plk pg" href="player.html?id=${Number(p.id)}">Player page</a>` : ""}</div>`;
+  return `<div class="more">${why}${cells.length ? `<dl>${cells.join("")}</dl>` : ""}${hasPage(p.id) ? `<a class="plk pg" href="player?id=${Number(p.id)}">Player page</a>` : ""}</div>`;
 }
 const OPEN = new Set();
 document.addEventListener("toggle", e => { const t = e.target; if (t && t.dataset && t.dataset.pid) { if (t.open) OPEN.add(t.dataset.pid); else OPEN.delete(t.dataset.pid); } }, true);
@@ -902,7 +903,7 @@ function ratingsTab() {
   };
   const note = D.prov ? "Live ratings use the same formula as the final Overplay Rating, on the match so far. A player needs 10 minutes for a rating; under 30 minutes it is capped at 7.0. The final ratings replace these after our next update."
     : "Overplay Rating, 0 to 10, from each player's full match statistics.";
-  return `<div class="rtw"><div class="rtop">${tile(0)}${tile(1)}</div>${filt}<section class="rtc"><ul class="rl">${ps.length ? ps.map(row).join("") : `<li><p class="note" style="padding:14px 16px">No players for this filter.</p></li>`}</ul></section><p class="rtnote">${note} Tap a player for what moved his rating and his full numbers. <a href="rating.html">How the rating works</a>${FACES ? `. Photos: <a href="credits.html">Wikimedia Commons contributors</a>` : ""}</p></div>`;
+  return `<div class="rtw"><div class="rtop">${tile(0)}${tile(1)}</div>${filt}<section class="rtc"><ul class="rl">${ps.length ? ps.map(row).join("") : `<li><p class="note" style="padding:14px 16px">No players for this filter.</p></li>`}</ul></section><p class="rtnote">${note} Tap a player for what moved his rating and his full numbers. <a href="rating">How the rating works</a>${FACES ? `. Photos: <a href="credits">Wikimedia Commons contributors</a>` : ""}</p></div>`;
 }
 
 /* ---------- upcoming ---------- */
@@ -971,7 +972,7 @@ function teaser() {
     : ph === "live" ? "Made before kick-off, frozen while the match is played: simulation, likely XIs, key matchups and players to watch. The post-match analysis follows at full time."
     : "Simulation, likely XIs, key matchups, form and players to watch, frozen at kick-off.";
   const link = $("tabs") && !$("tabs").hidden && document.querySelector("[data-t=ana]") ? `<a class="plk" ${goTab("ana")}><b>${PRO ? "Open the analysis →" : "See what is inside →"}</b></a>` : "";
-  return `<section class="card prot"><h2>${title} <span class="tag">OverPRO</span></h2><p class="note" style="margin-top:0">${what}</p><div class="protf">${PRO ? "" : `<a class="gbtn sm" href="account.html#upgrade">Unlock with OverPRO</a>`}${link}</div></section>`;
+  return `<section class="card prot"><h2>${title} <span class="tag">OverPRO</span></h2><p class="note" style="margin-top:0">${what}</p><div class="protf">${PRO ? "" : `<a class="gbtn sm" href="account#upgrade">Unlock with OverPRO</a>`}${link}</div></section>`;
 }
 function locked() {
   const ph = phase();
@@ -982,7 +983,7 @@ function locked() {
   const sub = isPost ? "Built after full time from the final match data, followed by the pre-match simulation we made before kick-off and how it compared."
     : ph === "live" ? "Made before kick-off and frozen at kick-off. At full time it is joined by the post-match analysis."
     : "The full Overplay breakdown of this match, built from every match both teams have played this season, and frozen at kick-off.";
-  return `<section class="lock"><div class="lock-in"><div class="ptags"><span class="tag">OverPRO</span><span class="ptime ${isPost ? "po" : "pr"}">${isPost ? "After full time" : "Before kick-off"}</span></div><h2>${title}</h2><p>${sub}</p><ul>${(isPost ? post : pre).map(t => `<li>${t}</li>`).join("")}</ul><a class="gbtn" href="account.html#upgrade">Unlock with OverPRO</a></div></section>`;
+  return `<section class="lock"><div class="lock-in"><div class="ptags"><span class="tag">OverPRO</span><span class="ptime ${isPost ? "po" : "pr"}">${isPost ? "After full time" : "Before kick-off"}</span></div><h2>${title}</h2><p>${sub}</p><ul>${(isPost ? post : pre).map(t => `<li>${t}</li>`).join("")}</ul><a class="gbtn" href="account#upgrade">Unlock with OverPRO</a></div></section>`;
 }
 
 /* ---------- post-match analysis (from the match data on this page: D.ev, D.stats, D.pl, D.lu) ---------- */
@@ -1079,7 +1080,7 @@ function postAnalysis(P, pre) {
         return `<li>${face(p.id, 44)}<span class="who"><b>${plink(p.id, esc(pn(p.id) || "–"))}</b><small>${POS[p.pos] || ""} · ${p.min}'${why.length ? " · " + esc(why.join(", ")) : ""}</small>${av ? `<small class="dl ${dl >= 0 ? "up" : "dn"}">${dl >= 0 ? "+" : "−"}${f1(Math.abs(dl))} on his season average (${f1(av[0])}, ${av[1]} matches)</small>` : ""}</span><span class="ch">${chips(p.id, X, p, true)}</span>${R(p.r, true)}</li>`;
       }).join("")}</ul></div>`;
     };
-    out.push(sec("Key performers", `${two(col(0), col(1))}<p class="note">${d.prov ? "Live Overplay ratings, provisional until our next update." : "Overplay match ratings."} Season average: minutes-weighted Overplay rating in this season's matches before this one (3 or more matches).${FACES ? ` Photos: <a href="credits.html">Wikimedia Commons contributors</a>.` : ""}</p>`));
+    out.push(sec("Key performers", `${two(col(0), col(1))}<p class="note">${d.prov ? "Live Overplay ratings, provisional until our next update." : "Overplay match ratings."} Season average: minutes-weighted Overplay rating in this season's matches before this one (3 or more matches).${FACES ? ` Photos: <a href="credits">Wikimedia Commons contributors</a>.` : ""}</p>`));
   }
 
   // --- above / below their level ---
@@ -1268,7 +1269,7 @@ if (window.OPLIVE) { OPLIVE.realtime(); let first = true; OPLIVE.on((rows, ch) =
 const TN = s => s ? D.a.n : D.h.n;
 const money = v => v == null ? "–" : v >= 1e6 ? "€" + (v >= 1e8 ? Math.round(v / 1e6) : Math.round(v / 1e5) / 10) + "M" : "€" + Math.round(v / 1e3) + "K";
 const ordn = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
-const pl2 = (id, n, pg) => (pg || PIDS.has(Number(id))) ? `<a class="plk" href="player.html?id=${Number(id)}">${esc(n)}</a>` : esc(n);
+const pl2 = (id, n, pg) => (pg || PIDS.has(Number(id))) ? `<a class="plk" href="player?id=${Number(id)}">${esc(n)}</a>` : esc(n);
 const wdl = a => `${a[0]}W ${a[1]}D ${a[2]}L`;
 const sec = (title, inner, sub) => inner ? `<section class="card pro"><h2>${title}${sub ? ` <span class="tag">${sub}</span>` : ""}</h2>${inner}</section>` : "";
 const two = (a, b) => `<div class="grid2 in">${a}${b}</div>`;
@@ -1338,13 +1339,13 @@ function proPre(P) {
   const fp = P.fp || [];
   if (fp[0] || fp[1]) {
     const f = s => { const x = fp[s]; if (!x) return ""; const th = x.thirds;
-      return `<div>${thd(s)}<table class="ft"><thead><tr><th></th><th class="l">Opponent</th><th>Score</th><th>Team rating</th><th>xG</th></tr></thead><tbody>${x.last5.map(m => `<tr><td><a class="fr ${m.r}" href="match.html?id=${Number(m.id)}">${m.r}</a></td><td class="l">${esc(m.on)} <small>${m.v === "H" ? "home" : "away"}</small></td><td>${esc(m.s)}</td><td>${m.tr == null ? "–" : R(m.tr)}</td><td>${m.xf == null ? "–" : m.xf.toFixed(1) + "–" + m.xa.toFixed(1)}</td></tr>`).join("")}</tbody></table>${xgChart(x.trend)}${th ? `<table class="ft th"><thead><tr><th class="l">Against the table</th><th>W</th><th>D</th><th>L</th><th>Pts a match</th></tr></thead><tbody>${["Top third", "Middle third", "Bottom third"].map((l, i) => { const t = th[i], n = t[0] + t[1] + t[2]; return `<tr><td class="l">${l}</td><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td><b>${n ? (t[3] / n).toFixed(2) : "–"}</b></td></tr>`; }).join("")}</tbody></table>` : ""}</div>`; };
+      return `<div>${thd(s)}<table class="ft"><thead><tr><th></th><th class="l">Opponent</th><th>Score</th><th>Team rating</th><th>xG</th></tr></thead><tbody>${x.last5.map(m => `<tr><td><a class="fr ${m.r}" href="match?id=${Number(m.id)}">${m.r}</a></td><td class="l">${esc(m.on)} <small>${m.v === "H" ? "home" : "away"}</small></td><td>${esc(m.s)}</td><td>${m.tr == null ? "–" : R(m.tr)}</td><td>${m.xf == null ? "–" : m.xf.toFixed(1) + "–" + m.xa.toFixed(1)}</td></tr>`).join("")}</tbody></table>${xgChart(x.trend)}${th ? `<table class="ft th"><thead><tr><th class="l">Against the table</th><th>W</th><th>D</th><th>L</th><th>Pts a match</th></tr></thead><tbody>${["Top third", "Middle third", "Bottom third"].map((l, i) => { const t = th[i], n = t[0] + t[1] + t[2]; return `<tr><td class="l">${l}</td><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td><b>${n ? (t[3] / n).toFixed(2) : "–"}</b></td></tr>`; }).join("")}</tbody></table>` : ""}</div>`; };
     out.push(sec("Form beyond results", `${two(f(0), f(1))}<p class="note">Team rating: minutes-weighted average Overplay match rating of the players used. Table thirds use the current ${esc(CSH[(fp[0] || fp[1]).dom] || "league")} table.</p>`));
   }
   const ft = P.fat || [];
   if (ft[0] || ft[1]) {
     out.push(sec("Fatigue", `<div class="sth"><span>${CR(d.h)}${esc(d.h.n)}</span><span>${esc(d.a.n)}${CR(d.a)}</span></div>${mirror("Days of rest", ft[0] && ft[0].days, ft[1] && ft[1].days, v => Number(v).toFixed(0))}${mirror("Matches in the last 14 days", ft[0] && ft[0].n14, ft[1] && ft[1].n14, null, "low")}${mirror("Likely XI minutes, last 14 days", ft[0] && ft[0].xi_m14, ft[1] && ft[1].xi_m14, v => Number(v).toLocaleString("en-GB"), "low")}
-      <div class="fct"><div>${ft[0] && ft[0].euro ? `Yes · <a class="plk" href="match.html?id=${Number(ft[0].euro.id)}">${esc(CSH[ft[0].euro.c] || "")}</a>` : "No"}</div><div class="k">European match in the last 5 days</div><div>${ft[1] && ft[1].euro ? `Yes · <a class="plk" href="match.html?id=${Number(ft[1].euro.id)}">${esc(CSH[ft[1].euro.c] || "")}</a>` : "No"}</div></div>
+      <div class="fct"><div>${ft[0] && ft[0].euro ? `Yes · <a class="plk" href="match?id=${Number(ft[0].euro.id)}">${esc(CSH[ft[0].euro.c] || "")}</a>` : "No"}</div><div class="k">European match in the last 5 days</div><div>${ft[1] && ft[1].euro ? `Yes · <a class="plk" href="match?id=${Number(ft[1].euro.id)}">${esc(CSH[ft[1].euro.c] || "")}</a>` : "No"}</div></div>
       <div class="fct"><div>${ft[0] ? esc(ft[0].last.on) : "–"}</div><div class="k">Last match</div><div>${ft[1] ? esc(ft[1].last.on) : "–"}</div></div>`));
   }
   const w = P.watch || [];
@@ -1367,7 +1368,7 @@ function proPre(P) {
   }
   const hh = P.h2h;
   if (hh && hh.n) {
-    out.push(sec("Head to head", `<p class="note" style="margin:0 0 8px">${hh.n} meeting${hh.n > 1 ? "s" : ""} in our competitions since 2024: ${esc(d.h.n)} ${hh.rec[0]} win${hh.rec[0] === 1 ? "" : "s"}, ${hh.rec[1]} draw${hh.rec[1] === 1 ? "" : "s"}, ${esc(d.a.n)} ${hh.rec[2]} win${hh.rec[2] === 1 ? "" : "s"}.</p><div class="h2h">${hh.list.map(x => { const H = x.h === d.h.id ? d.h : d.a, A = x.h === d.h.id ? d.a : d.h; const inner = `<span>${esc(H.n)}</span><span><b>${x.hg}–${x.ag}</b><small>${new Date(x.d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · ${esc(CSH[x.c] || "")}</small></span><span>${esc(A.n)}</span>`; return x.pg ? `<a href="match.html?id=${Number(x.id)}">${inner}</a>` : `<div>${inner}</div>`; }).join("")}</div>`));
+    out.push(sec("Head to head", `<p class="note" style="margin:0 0 8px">${hh.n} meeting${hh.n > 1 ? "s" : ""} in our competitions since 2024: ${esc(d.h.n)} ${hh.rec[0]} win${hh.rec[0] === 1 ? "" : "s"}, ${hh.rec[1]} draw${hh.rec[1] === 1 ? "" : "s"}, ${esc(d.a.n)} ${hh.rec[2]} win${hh.rec[2] === 1 ? "" : "s"}.</p><div class="h2h">${hh.list.map(x => { const H = x.h === d.h.id ? d.h : d.a, A = x.h === d.h.id ? d.a : d.h; const inner = `<span>${esc(H.n)}</span><span><b>${x.hg}–${x.ag}</b><small>${new Date(x.d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · ${esc(CSH[x.c] || "")}</small></span><span>${esc(A.n)}</span>`; return x.pg ? `<a href="match?id=${Number(x.id)}">${inner}</a>` : `<div>${inner}</div>`; }).join("")}</div>`));
   }
   if (P.ref && P.ref.n) out.push(sec("Referee", `<p>${esc(P.ref.name)}: ${P.ref.cards} cards a match, ${P.ref.pens} penalties in ${P.ref.n} matches.</p>`));
   return out.join("");

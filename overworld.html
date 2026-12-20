@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <title>Overworld · Overplay</title>
 <meta name="description" content="Overworld: the football map of the world. Zoom from the globe into any city or town to see its stadiums, clubs, the players born there and a Best XI born nearby.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Overworld · Overplay">
 <meta property="og:description" content="Overworld: the football map of the world. Zoom from the globe into any city or town to see its stadiums, clubs, the players born there and a Best XI born nearby.">
-<meta property="og:url" content="https://overplay.info/overworld.html">
+<meta property="og:url" content="https://overplay.info/overworld">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797788101">
-<link rel="stylesheet" href="mobile.css">
-<link rel="stylesheet" href="games.css?v=1797788101">
+<link rel="stylesheet" href="site.css?v=1797807858">
+<link rel="stylesheet" href="mobile.css?v=1797807858">
+<link rel="stylesheet" href="games.css?v=1797807858">
 <style>
 
 html:has(body.owp){overflow:hidden;overscroll-behavior:none;height:100%}
@@ -305,19 +306,19 @@ a.ow-row:hover b{color:#c3b2ff}
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
-      <a href="competition.html">Competitions</a>
-      <a href="rating.html">Rating</a>
-      <a href="players.html">Players</a>
-      <a href="games.html">Games</a>
-      <a href="blog.html">Blog</a>
-      <a href="engine.html">Engine</a>
-      <a class="acct" href="account.html" id="acctlink">Sign in</a>
-      <a class="cta" href="about.html#collaborate">Work with us</a>
-      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" aria-current="page" href="overworld.html" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <a href="competition">Competitions</a>
+      <a href="rating">Rating</a>
+      <a href="players">Players</a>
+      <a href="games">Games</a>
+      <a href="blog">Blog</a>
+      <a href="engine">Engine</a>
+      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a class="cta" href="about#collaborate">Work with us</a>
+      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+      <a class="ow" aria-current="page" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
     </div>
   </div>
 </nav>
@@ -365,15 +366,15 @@ a.ow-row:hover b{color:#c3b2ff}
         <li>Place names, coordinates and population: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0).</li>
         <li>Town outlines: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL), simplified by Overplay. A dashed circle means we only know the town's centre.</li>
         <li>Stadiums: each club's home ground on Wikidata, with its location, capacity and opening year. Club founding years: Wikidata.</li>
-        <li>Titles: Overplay's competition history. Ratings: the <a href="engine.html">Overplay Rating</a> for this season.</li>
-        <li>Player stats and birth data: API-Football (licensed). Player photos: Wikimedia Commons (see <a href="credits.html">credits</a>). Crests belong to their clubs and are shown for identification only.</li>
+        <li>Titles: Overplay's competition history. Ratings: the <a href="engine">Overplay Rating</a> for this season.</li>
+        <li>Player stats and birth data: API-Football (licensed). Player photos: Wikimedia Commons (see <a href="credits">credits</a>). Crests belong to their clubs and are shown for identification only.</li>
       </ul>
       <h3>Map</h3>
       <ul>
         <li>Base map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Relief: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain).</li>
         <li>Map software: <a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre GL JS</a> (BSD-3-Clause, <a href="vendor/maplibre/LICENSE.txt" target="_blank" rel="noopener">licence</a>).</li>
       </ul>
-      <p class="legal">Overplay is independent and not affiliated with any club, league or federation. <a href="terms.html">Terms</a> · <a href="terms.html#privacy">Privacy</a> · <a href="about.html">About Overplay</a></p>
+      <p class="legal">Overplay is independent and not affiliated with any club, league or federation. <a href="terms">Terms</a> · <a href="terms#privacy">Privacy</a> · <a href="about">About Overplay</a></p>
     </div>
   </dialog>
 </div>
@@ -385,21 +386,21 @@ a.ow-row:hover b{color:#c3b2ff}
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
-    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
-    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
+    <p class="flinks"><a href="about">About</a><a href="terms">Terms of use</a><a href="terms#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797788101"></script>
-<script src="faces.js?v=1797788101"></script>
-<script src="acct.js?v=1797788101"></script>
-<script src="live.js?v=1797788101"></script>
-<script src="follow.js?v=1797788101"></script>
+<script src="games.js?v=1797807858"></script>
+<script src="faces.js?v=1797807858"></script>
+<script src="acct.js?v=1797807858"></script>
+<script src="live.js?v=1797807858"></script>
+<script src="follow.js?v=1797807858"></script>
 <script>
 document.body.classList.add("owp");
 (function(){const n=document.querySelector("nav[aria-label=Main]");const s=()=>document.documentElement.style.setProperty("--navh",(n&&n.offsetParent!==null?n.offsetHeight:0)+"px");s();addEventListener("resize",s);})();
 window.OW_V="cb57646839";
 (function start(){if(!window.maplibregl){return setTimeout(start,30)}
-/* Overworld (overworld.html): the football map of the world.
+/* Overworld (overworld): the football map of the world.
    MapLibre GL JS (self-hosted, vendor/maplibre) + OpenFreeMap vector tiles (OpenMapTiles schema, OpenStreetMap data).
    Data: data/ow/index.json (places, clubs, stadiums; first paint), data/ow/players.json (lazy), data/ow/s/<cell>.json
    (place outlines, loaded per 15-degree cell when zoomed in). Built by website/world_data.py. */
@@ -649,7 +650,7 @@ window.OW_V="cb57646839";
   const vcap = c => c[5] >= 0 ? D.ve[c[5]][3] || 0 : 0;
   function placeClubs(i) { const fam = new Set(family(i)); return D.cl.filter(c => fam.has(c[2])).sort((a, b) => (Math.min(a[7], 30) - Math.min(b[7], 30)) || vcap(b) - vcap(a) || a[1].localeCompare(b[1])); }
   function crest(t, nm, s = 28) { return t > 0 && club(t) && club(t)[3] ? `<img class="ow-cr" src="crests/${t}.png" alt="" width="${s}" height="${s}" loading="lazy">` : `<span class="ow-cr ow-cr0" style="width:${s}px;height:${s}px" aria-hidden="true"></span>`; }
-  function clubLink(t, inner) { const c = club(t); return c && c[4] ? `<a href="club.html?id=${t}"${TGT}>${inner}</a>` : inner; }
+  function clubLink(t, inner) { const c = club(t); return c && c[4] ? `<a href="club?id=${t}"${TGT}>${inner}</a>` : inner; }
   function face(pid, nm, s = 40, tid = 0) {
     if (window.OPFace && OPFace.has(pid)) return OPFace.html(pid, nm, s);
     const c = tid && D.cn && D.cn[tid];
@@ -749,7 +750,7 @@ window.OW_V="cb57646839";
   function prow(r, hi, withClub) {
     const rt = r[5] ? (r[5] / 10).toFixed(1) : "";
     const sub = r[8] || "", cn = withClub && cinfo(r[7]) ? cinfo(r[7])[0] : "";
-    return `<li${hi ? ' class="hi"' : ""}><a class="ow-row" href="player.html?id=${r[0]}"${TGT}><span class="ow-fb">${face(r[0], r[1], 40, (window.OPFace && OPFace.has(r[0])) ? 0 : r[7])}${window.OPFace && OPFace.has(r[0]) ? badge(r[7], 18) : ""}</span>
+    return `<li${hi ? ' class="hi"' : ""}><a class="ow-row" href="player?id=${r[0]}"${TGT}><span class="ow-fb">${face(r[0], r[1], 40, (window.OPFace && OPFace.has(r[0])) ? 0 : r[7])}${window.OPFace && OPFace.has(r[0]) ? badge(r[7], 18) : ""}</span>
       <span class="ow-m"><b>${esc(r[1])}</b><small>${[cn, POS[r[4]] || "", sub ? "born in " + sub : ""].filter(Boolean).map(esc).join(" · ")}</small></span>
       ${rt ? `<span class="ow-rt${r[6] ? "" : " low"}" title="${r[6] ? "Overplay Rating this season" : "Overplay Rating, low minutes"}">${rt}</span>` : `<span class="ow-rt none" title="No rated games this season">–</span>`}</a></li>`;
   }
@@ -763,7 +764,7 @@ window.OW_V="cb57646839";
   function groupHtml([t, rs], focus) {
     const c = cinfo(t), nm = t ? c[0] : "Other clubs";
     const head = t ? `${c[1] ? `<img class="ow-cr" src="crests/${t}.png" alt="" width="22" height="22" loading="lazy">` : '<span class="ow-cr ow-cr0" style="width:22px;height:22px"></span>'}<b>${esc(nm)}</b>` : `<b>${nm}</b>`;
-    const link = t && c[2] ? `<a href="club.html?id=${t}"${TGT}>${head}</a>` : `<span>${head}</span>`;
+    const link = t && c[2] ? `<a href="club?id=${t}"${TGT}>${head}</a>` : `<span>${head}</span>`;
     return `<li class="ow-grp"><div class="ow-gh">${link}<span class="ow-gn">${rs.length}</span></div><ul class="ow-list ow-pl">${rs.map(r => prow(r, r[0] === +focus)).join("")}</ul></li>`;
   }
   function renderPlayers(i, focus) {
@@ -797,7 +798,7 @@ window.OW_V="cb57646839";
     let h = "";
     if (items.length) h += `<ol class="ow-tl">${items.join("")}</ol>`;
     if (ti.length) h += `<h4>League titles</h4><ul class="ow-ti">${ti.slice(0, 10).map(([c, t]) => `<li>${crest(c[0], "", 22)}<span><b>${esc(c[1])}</b> ${esc(t[0])}<small>${t[3] ? "since " + t[3] : ""}</small></span><span class="ow-tn">${t[1]}×<small>${t[2] ? "last " + esc(t[2]) : ""}</small></span></li>`).join("")}</ul>`;
-    if (top.length) h += `<h4>Best rated now</h4><p class="ow-notable">${top.map(r => `<a href="player.html?id=${r[0]}"${TGT}>${esc(r[1])}</a> <span class="ow-rt sm">${(r[5] / 10).toFixed(1)}</span>`).join(" ")}</p>`;
+    if (top.length) h += `<h4>Best rated now</h4><p class="ow-notable">${top.map(r => `<a href="player?id=${r[0]}"${TGT}>${esc(r[1])}</a> <span class="ow-rt sm">${(r[5] / 10).toFixed(1)}</span>`).join(" ")}</p>`;
     if (!h) { el.className = "ow-empty"; el.textContent = "No founding dates or titles on record for clubs here yet."; return; }
     el.className = "";
     el.innerHTML = h;
@@ -833,7 +834,7 @@ window.OW_V="cb57646839";
     el.className = "";
     el.innerHTML = `<div class="ow-pitch" role="list" aria-label="Best XI within ${R} km">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="1.5"/><line x1="2" y1="50" x2="98" y2="50"/><circle cx="50" cy="50" r="9"/><rect x="28" y="82" width="44" height="16"/><rect x="40" y="92" width="20" height="6"/><rect x="28" y="2" width="44" height="16"/><rect x="40" y="2" width="20" height="6"/></svg>
-      ${SLOTS.map((s, j) => { const r = xi[j]; return r ? `<a role="listitem" class="ow-xp" style="left:${s[1]}%;top:${s[2]}%" href="player.html?id=${r[0]}"${TGT} title="${esc(r[1])}, born in ${esc(D.pl[r[2]][1])}">${face(r[0], r[1], 38, r[7])}<b>${esc(r[1])}</b><span class="ow-rt sm${r[6] ? "" : " low"}">${(r[5] / 10).toFixed(1)}</span></a>`
+      ${SLOTS.map((s, j) => { const r = xi[j]; return r ? `<a role="listitem" class="ow-xp" style="left:${s[1]}%;top:${s[2]}%" href="player?id=${r[0]}"${TGT} title="${esc(r[1])}, born in ${esc(D.pl[r[2]][1])}">${face(r[0], r[1], 38, r[7])}<b>${esc(r[1])}</b><span class="ow-rt sm${r[6] ? "" : " low"}">${(r[5] / 10).toFixed(1)}</span></a>`
         : `<span role="listitem" class="ow-xp empty" style="left:${s[1]}%;top:${s[2]}%"><span class="ow-nf ow-ini ow-open" style="width:38px;height:38px;font-size:12px">${s[0]}</span><b>&nbsp;</b></span>`; }).join("")}
     </div>
     <p class="ow-cap">${fmt(pool.length)} ${pool.length === 1 ? "player" : "players"} born within ${R} km</p>`;
@@ -961,6 +962,7 @@ window.OW_V="cb57646839";
 
   function wire() {
     sbox.addEventListener("input", () => search(sbox.value));
+    { let t = 0, last = ""; sbox.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { const q = sbox.value.trim().toLowerCase(); if (q.length < 2 || q === last) return; last = q; const n = sItems.length; window.opTrack && opTrack("search", { game: "overworld", val: n ? (n <= 5 ? "1-5" : "6+") : "0" }); }, 1500); }); }  // one event per typed query, no query text
     sbox.addEventListener("focus", () => { if (sbox.value) search(sbox.value); loadPlayers(); });
     sbox.addEventListener("keydown", e => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!sItems.length) return; sIdx = (sIdx + (e.key === "ArrowDown" ? 1 : -1) + sItems.length) % sItems.length;
