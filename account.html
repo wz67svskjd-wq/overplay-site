@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797727291">
-<link rel="stylesheet" href="games.css?v=1797727291">
+<link rel="stylesheet" href="site.css?v=1797727503">
+<link rel="stylesheet" href="games.css?v=1797727503">
 <style>
 .ibx{display:flex;flex-direction:column;gap:0}
 .au-body:has(.ibx){justify-content:flex-start;padding-top:8px}
@@ -344,10 +344,10 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797727291"></script>
-<script src="acct.js?v=1797727291"></script>
-<script src="live.js?v=1797727291"></script>
-<script src="follow.js?v=1797727291"></script>
+<script src="games.js?v=1797727503"></script>
+<script src="acct.js?v=1797727503"></script>
+<script src="live.js?v=1797727503"></script>
+<script src="follow.js?v=1797727503"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -382,19 +382,22 @@ if (LINK.token || LINK.code) { if (LINK.type === "recovery") SS.set("op.recovery
 const REDIRECT = location.origin + "/account.html";
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
-// Cloudflare Turnstile: invisible unless Cloudflare needs a click. Skipped on localhost (the key isn't valid there).
-let TSL = null, TSW = null;
+// Cloudflare Turnstile: the security check box is always shown, so people can see it working (or a clear error). Skipped on localhost (the key isn't valid there).
+let TSL = null, TSW = null, TSERR = "";
 function tsLoad() { return TSL ||= new Promise(r => { window.__tsOk = r; const x = document.createElement("script"); x.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsOk"; x.async = true; document.head.appendChild(x); }); }
 async function tsMount(el) {
   if (TSW != null) { try { turnstile.remove(TSW); } catch (e) {} TSW = null; }
   const k = (window.OP_MP || {}).turnstile; if (!k || !el || LOCAL) return null;
-  try { await tsLoad(); if (!el.isConnected) return null; TSW = turnstile.render(el, { sitekey: k, theme: "dark", size: "flexible", appearance: "interaction-only" }); } catch (e) { TSW = null; }
+  try { await tsLoad(); if (!el.isConnected) return null; TSW = turnstile.render(el, { sitekey: k, theme: "dark", size: "flexible", appearance: "always", "refresh-expired": "auto", "error-callback": c => { console.warn("Turnstile error", c); TSERR = String(c || "error"); return true; }, callback: () => { TSERR = ""; } }); } catch (e) { TSW = null; }
   return TSW;
 }
 async function tsGet() { // a fresh token for one request; undefined = no captcha in use
   if (TSW == null) return undefined;
-  let t = turnstile.getResponse(TSW);
-  for (let i = 0; !t && i < 60; i++) { if (i === 0) try { turnstile.execute(TSW); } catch (e) {} await new Promise(r => setTimeout(r, 250)); t = turnstile.getResponse(TSW); }
+  // tokens are single-use and expire after 5 minutes: use one only if it is fresh and unused, otherwise ask for a new one
+  let t = (turnstile.isExpired && turnstile.isExpired(TSW)) ? "" : turnstile.getResponse(TSW);
+  if (!t) { try { turnstile.reset(TSW); } catch (e) {} }
+  for (let i = 0; !t && i < 80; i++) { await new Promise(r => setTimeout(r, 250)); t = turnstile.getResponse(TSW); }
+  setTimeout(tsReset, 50);  // the token is about to be used: get the box ready for a next try
   return t || null;
 }
 function tsReset() { if (TSW != null) try { turnstile.reset(TSW); } catch (e) {} }
@@ -419,7 +422,7 @@ function explain(err, ctx) {
   if (/email not confirmed/i.test(m)) return ["Confirm your email first. Open the link we sent you.", `<button class="ln" type="button" data-go="resend">Send the link again</button>`];
   if (/already (registered|been registered|exists)/i.test(m)) return ["There's already an account with this email.", `<button class="ln" type="button" data-go="signin">Sign in instead?</button>`];
   if (/signups? not allowed|user not found/i.test(m)) return ["There's no account with this email yet.", `<button class="ln" type="button" data-go="signup">Create one</button>`];
-  if (/captcha/i.test(m)) return ["Please complete the check again.", ""];
+  if (/captcha/i.test(m)) return [`The security check was not accepted (${esc(String(m).replace(/^.*captcha[^:]*:?\s*/i, "").slice(0, 60) || "captcha")}). Tick the Cloudflare box again and retry.`, ""];
   if (/rate limit|too many|security purposes|429|over_email_send_rate/i.test(m)) return ["Too many tries, wait a minute.", ""];
   if (/password.*(at least|short|weak)|weak password/i.test(m)) return ["Choose a longer password: at least 8 characters.", ""];
   if (/same.*password|different from the old/i.test(m)) return ["Choose a password you haven't used before.", ""];
@@ -435,7 +438,7 @@ function bindGo() {
   });
 }
 async function send(kind, btn) { // email sends: signup confirmation, magic link, reset
-  const tk = await tsGet(); if (tk === null) { say("Please complete the check again."); return false; }
+  const tk = await tsGet(); if (tk === null) { say(TSERR ? `The Cloudflare security check could not load (code ${esc(TSERR)}). Refresh the page and try again.` : "Tick the Cloudflare security box above, then try again."); return false; }
   busy(btn, true, "Sending…");
   const o = tk ? { captchaToken: tk } : {};
   let r;
@@ -467,11 +470,11 @@ function signup() {
   shell(`<h1>Create account</h1><p class="au-sub">Choose your account type. You can get OverPRO later too.</p>
     <form id="f" novalidate>
       <fieldset class="atype"><legend>Account type</legend>
-        <label><input type="radio" name="atype" value="fan" ${F.atype === "fan" ? "checked" : ""}><i class="dot"></i><b>Fan</b><span class="pr">Free</span><p>Play, save your records, like, comment and vote.</p></label>
-        <label><input type="radio" name="atype" value="creator" ${F.atype === "creator" ? "checked" : ""}><i class="dot"></i><b>OverPRO</b><span class="pr gold" id="crPr">${FL > 0 ? `Free · ${FL} of 10 left` : FL === 0 ? "€9.99 / month" : "Free for the first 10"}</span><p>Everything in Fan, plus publish posts and use the studio.</p></label>
+        <label><input type="radio" name="atype" value="fan" ${F.atype === "fan" ? "checked" : ""}><i class="dot"></i><b>Fan</b><span class="pr">Free</span><p>Play every game with your records saved, and like, comment and vote in polls.</p></label>
+        <label><input type="radio" name="atype" value="creator" ${F.atype === "creator" ? "checked" : ""}><i class="dot"></i><b>OverPRO</b><span class="pr gold" id="crPr">${FL > 0 ? `Free · ${FL} of 10 left` : FL === 0 ? "€9.99 / month" : "Free for the first 10"}</span><p>Publish posts and articles on the blog, design graphics in Overplay Studio and use Overa, our AI.</p></label>
       </fieldset>
-      <label class="fld"><span>Username</span><input id="un" name="op-handle" autocomplete="nickname" maxlength="20" required spellcheck="false" autocapitalize="off" placeholder="e.g. tikitaka_10" value="${esc(F.username)}" aria-describedby="unH"><small id="unH">3–20 letters, numbers or _. Shown on your posts.</small></label>
       <label class="fld"><span>Email</span><input id="em" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" value="${esc(F.email)}"></label>
+      <label class="fld"><span>Username</span><input id="un" name="op-handle" autocomplete="off" data-lpignore="true" data-1p-ignore maxlength="20" required spellcheck="false" autocapitalize="off" placeholder="Made from your email" value="${esc(F.username)}" aria-describedby="unH"><small id="unH">Made from your email. Change it if you like: 3–20 letters, numbers or _. Shown on your posts.</small></label>
       ${pwField("pw", "new-password", "Password")}<div class="str" id="str" data-s="0" aria-hidden="true"><i></i><i></i><i></i></div><p class="fld" style="margin:6px 0 14px"><small id="strT">Use at least 8 characters.</small></p>
       <label class="chk"><input type="checkbox" id="tos" required><span>I'm 16 or older and accept the <a href="terms.html" target="_blank">Terms</a> and <a href="terms.html#privacy" target="_blank">Privacy notice</a>.</span></label>
       <div id="ts" class="ts"></div><div class="msg" id="msg"></div>
@@ -498,7 +501,11 @@ function signup() {
   $("un").onchange = $("un").oninput;  // autofill that skips the input event
   setTimeout(() => { if ($("un") && $("un").value) $("un").oninput(); }, 600);
   if (F.username) $("un").oninput();
-  $("em").oninput = () => { F.email = $("em").value.trim(); };
+  let unTouched = !!F.username;
+  $("un").addEventListener("keydown", () => { unTouched = true; });
+  $("em").oninput = () => { F.email = $("em").value.trim(); if (!unTouched) { const t = tidyUn(F.email); $("un").value = t.length >= 3 ? t : t ? (t + "_fan").slice(0, 20) : ""; $("un").oninput(); } };
+  $("em").onchange = $("em").oninput;
+  setTimeout(() => { if ($("em") && $("em").value && !unTouched) $("em").oninput(); }, 600);
   $("pw").oninput = () => { const s = strength($("pw").value); $("str").dataset.s = s; $("strT").textContent = ["Use at least 8 characters.", "Too short: at least 8 characters.", "Good. Longer with a number is stronger.", "Strong password."][s]; };
   $("f").onsubmit = async e => {
     e.preventDefault(); clearMsg();
@@ -509,7 +516,7 @@ function signup() {
     if (!okEmail(em)) { $("em").focus(); return say("Enter a valid email address."); }
     if (pw.length < 8) { $("pw").focus(); return say("Password needs at least 8 characters."); }
     if (!$("tos").checked) return say("Tick the box to confirm you're 16+ and accept the Terms.");
-    const tk = await tsGet(); if (tk === null) return say("Please complete the check again.");
+    const tk = await tsGet(); if (tk === null) return say(TSERR ? `The Cloudflare security check could not load (code ${esc(TSERR)}). Refresh the page and try again.` : "Tick the Cloudflare security box above, then try again.");
     busy($("go"), true, "Creating account…");
     let r; try { r = await S.sb.auth.signUp({ email: em, password: pw, options: { data: { username: un, wants_creator: F.atype === "creator", terms_accepted_at: new Date().toISOString(), terms_version: "2026-12-18" }, emailRedirectTo: REDIRECT, ...(tk ? { captchaToken: tk } : {}) } }); } catch (x) { r = { error: x }; }
     tsReset(); busy($("go"), false);
@@ -537,7 +544,7 @@ function signin() {
     const em = $("em").value.trim(), pw = $("pw").value; F.email = em;
     if (!okEmail(em)) { $("em").focus(); return say("Enter a valid email address."); }
     if (!pw) { $("pw").focus(); return say("Enter your password."); }
-    const tk = await tsGet(); if (tk === null) return say("Please complete the check again.");
+    const tk = await tsGet(); if (tk === null) return say(TSERR ? `The Cloudflare security check could not load (code ${esc(TSERR)}). Refresh the page and try again.` : "Tick the Cloudflare security box above, then try again.");
     busy($("go"), true, "Signing in…");
     let r; try { r = await S.sb.auth.signInWithPassword({ email: em, password: pw, options: tk ? { captchaToken: tk } : {} }); } catch (x) { r = { error: x }; }
     tsReset();
