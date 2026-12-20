@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797781076">
-<link rel="stylesheet" href="games.css?v=1797781076">
+<link rel="stylesheet" href="site.css?v=1797784487">
+<link rel="stylesheet" href="games.css?v=1797784487">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.cx{padding:0 max(4vw,16px) 56px}
@@ -95,6 +95,8 @@ table.lt{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric
 .fm{display:inline-flex;gap:3px;vertical-align:middle}
 .fm i{width:16px;height:16px;border-radius:4px;font:800 9px/16px Inter,sans-serif;font-style:normal;color:#fff;text-align:center;background:#9b8fc4}
 .fm i.W{background:#2fbf71}.fm i.L{background:#ff5c6c}
+.lvnote{display:flex;align-items:center;gap:7px;margin:0;padding:9px 14px;border-top:1px solid var(--rule);font-size:12px;color:var(--mute)}
+.lt .tm .lvsc,.lt .tm .lvmv{margin-left:2px}
 .key{display:flex;flex-wrap:wrap;gap:4px 16px;padding:10px 14px;border-top:1px solid var(--rule);font-size:12px;color:var(--mute)}
 .key span{display:inline-flex;align-items:center;gap:6px}
 .key b{width:3px;height:12px;display:inline-block;border-radius:1px}
@@ -188,10 +190,10 @@ body .tabs a.tl.nat{--lg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797781076"></script>
-<script src="acct.js?v=1797781076"></script>
-<script src="live.js?v=1797781076"></script>
-<script src="follow.js?v=1797781076"></script>
+<script src="games.js?v=1797784487"></script>
+<script src="acct.js?v=1797784487"></script>
+<script src="live.js?v=1797784487"></script>
+<script src="follow.js?v=1797784487"></script>
 <script>
 
 const { esc } = OP;
@@ -250,15 +252,37 @@ function byDay(ms) {
 }
 
 // ---------- table
-function trow(r, view, i, rows) {
+// live tables (live.js): the static table plus today's matches, in-progress ones at the current score
+let LTC = null;
+function liveT(src, gname) {
+  if (!LTC) LTC = new Map();
+  const k = src || C.table;
+  if (!LTC.has(k)) LTC.set(k, window.OPLIVE && OPLIVE.liveTable ? OPLIVE.liveTable(C, k, gname || "") : { rows: k, info: new Map() });
+  return LTC.get(k);
+}
+function chips(str, inf) {
+  const fx = inf && inf.fx;
+  if (fx && fx.length && window.OPLIVE && OPLIVE.chip) {
+    const ls = fx.map(o => { const h = o.side === "H", gf = h ? o.hg : o.ag, ga = h ? o.ag : o.hg; return gf > ga ? "W" : gf === ga ? "D" : "L"; }).join("");
+    if (ls.endsWith(str) && str) return `<span class="fm">${fx.slice(fx.length - str.length).map(o => OPLIVE.chip(o, "i")).join("")}</span>`;
+  }
+  return `<span class="fm">${[...str].map(f => `<i class="${esc(f)}">${esc(f)}</i>`).join("")}</span>`;
+}
+function liveMark(inf, view) {
+  if (!inf || !window.OPLIVE || !OPLIVE.mark) return "";
+  return OPLIVE.mark({ now: (inf.now || []).filter(x => view === "home" ? x.home : view === "away" ? !x.home : true), d: view === "all" ? inf.d : 0 });
+}
+function trow(r, view, i, rows, info, gk) {
   const tid = r[1];
+  const inf = info && info.get(tid), pv = inf && (inf.now || []).some(x => x.live && (view === "home" ? x.home : view === "away" ? !x.home : true));
   const d = view === "home" ? r[12] : view === "away" ? r[13] : view === "form" ? r[14] : null;
   const [p, w, dd, l, gf, ga, pts] = d ? d : [r[2], r[3], r[4], r[5], r[6], r[7], r[9]];
   const gd = gf - ga, rk = d ? i + 1 : r[0], zone = view === "all" ? r[11] : "";
   const next = rows[i + 1], cut = view === "all" && next && next[11] !== r[11];
   const form = view === "form" ? (r[14] && r[14][7]) || "" : r[10] || "";
-  const cells = { p, w, d: dd, l, gf, ga, gd: (gd > 0 ? "+" : "") + gd, pts, form: `<span class="fm">${[...form].map(f => `<i class="${esc(f)}">${esc(f)}</i>`).join("")}</span>` };
-  return `<tr${cut ? ' class="cut"' : ""}><td class="rk"${zone ? ` style="--z:${ZC(zone)}" title="${esc(ZL(zone))}"` : ""}>${rk}</td><td class="tm"><div>${CR(tid)}${club(tid)}${window.OPFOLLOW ? OPFOLLOW.button(tid, TN(tid), "sm") : ""}</div></td>${COLS().map(c => `<td${c === "pts" ? ' class="pt"' : ""}>${cells[c]}</td>`).join("")}</tr>`;
+  const cells = { p, w, d: dd, l, gf, ga, gd: (gd > 0 ? "+" : "") + gd, pts, form: chips(form, inf) };
+  const cls = [cut ? "cut" : "", pv ? "lvrow" : ""].filter(Boolean).join(" ");
+  return `<tr data-tk="${gk || "m"}-${tid}"${cls ? ` class="${cls}"` : ""}><td class="rk"${zone ? ` style="--z:${ZC(zone)}" title="${esc(ZL(zone))}"` : ""}>${rk}</td><td class="tm"><div>${CR(tid)}${club(tid)}${liveMark(inf, view)}${window.OPFOLLOW ? OPFOLLOW.button(tid, TN(tid), "sm") : ""}</div></td>${COLS().map(c => `<td${c === "pts" ? ' class="pt"' : ""}>${cells[c]}</td>`).join("")}</tr>`;
 }
 const PHONE = matchMedia("(max-width:640px)");
 const COLS = () => PHONE.matches ? ["p", "gd", "pts", "w", "d", "l", "gf", "ga", "form"] : ["p", "w", "d", "l", "gf", "ga", "gd", "pts", "form"];
@@ -271,14 +295,17 @@ function sortedRows(view, src) {
   }
   return rows;
 }
-function tableHtml(view, limit, src) {
-  let rows = sortedRows(view, src);
+function tableHtml(view, limit, src, gname, gk) {
+  const LT = liveT(src, gname), info = LT.info;
+  let rows = sortedRows(view, LT.rows);
   const all = rows;
   if (limit) rows = rows.slice(0, limit);
   const cols = limit ? ["p", "gd", "pts"] : COLS();
   const head = `<tr><th class="rk">#</th><th class="tm" style="text-align:left">Club</th>${cols.map(c => `<th>${CH[c]}</th>`).join("")}</tr>`;
-  const body = rows.map((r, i) => limit ? `<tr><td class="rk"${r[11] ? ` style="--z:${ZC(r[11])}"` : ""}>${r[0]}</td><td class="tm"><div>${CR(r[1])}${club(r[1])}</div></td><td>${r[2]}</td><td>${r[8] > 0 ? "+" : ""}${r[8]}</td><td class="pt">${r[9]}</td></tr>` : trow(r, view, i, all)).join("");
-  return `<div class="tw"><table class="lt"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+  const body = rows.map((r, i) => { if (!limit) return trow(r, view, i, all, info, gk); const inf = info.get(r[1]), pv = inf && inf.pv;
+    return `<tr data-tk="${gk || "m"}-${r[1]}"${pv ? ' class="lvrow"' : ""}><td class="rk"${r[11] ? ` style="--z:${ZC(r[11])}"` : ""}>${r[0]}</td><td class="tm"><div>${CR(r[1])}${club(r[1])}${liveMark(inf, "all")}</div></td><td>${r[2]}</td><td>${r[8] > 0 ? "+" : ""}${r[8]}</td><td class="pt">${r[9]}</td></tr>`; }).join("");
+  const nl = [...info.values()].some(x => x.pv);
+  return `<div class="tw"><table class="lt"><thead>${head}</thead><tbody>${body}</tbody></table></div>${nl && !limit ? `<p class="lvnote"><i class="lvdt" aria-hidden="true"></i>Live table: matches in progress count at the current score. ▲▼ show the change since this morning.</p>` : ""}`;
 }
 function legend() {
   const zones = [...new Set(C.table.map(r => r[11]).filter(Boolean))];
@@ -399,7 +426,7 @@ function vOverview() {
   };
   const leaders = [lead("Top scorers", r => r[I.g]), lead("Assists", r => r[I.a]), lead("Overplay Rating", r => r[I.min] >= mm ? r[I.r] : null, v => v.toFixed(2))].join("");
   const right = [];
-  if (C.table.length) right.push(card("Table", tableHtml("all", CUP(code) ? 8 : 6), tlink("table", "Full table")));
+  if (C.table.length) right.push(card("Table", tableHtml("all", CUP(code) ? 8 : 6, null, C.g0, "o"), tlink("table", "Full table")));
   right.push(`<div id="ovh"></div>`);
   const left = blocks.join("");
   return `<div class="cols"><div>${left || `<div class="empty2">No matches yet this season.</div>`}</div><div>${right.join("")}<div class="qlinks">${tlink("matches", "Matches")}${tlink("table", "Table")}${tlink("stats", "Stats")}${tlink("history", "History")}</div></div></div>${leaders ? `<div class="ld" style="margin-top:14px">${leaders}</div>` : ""}`;
@@ -413,7 +440,7 @@ function vMatches() {
   if (RI == null || RI >= C.rounds.length) RI = curRoundIdx();
   const r = C.rounds[RI];
   const pick = `<div class="rp"><button type="button" id="rprev" aria-label="Previous round"${RI === 0 ? " disabled" : ""}>‹</button><select id="rsel" aria-label="Round">${C.rounds.map((x, i) => `<option value="${i}"${i === RI ? " selected" : ""}>${esc(x[0])}</option>`).join("")}</select><button type="button" id="rnext" aria-label="Next round"${RI === C.rounds.length - 1 ? " disabled" : ""}>›</button></div>`;
-  const n = r[1].length, played = r[1].filter(m => DONE.includes(m[2])).length;
+  const n = r[1].length, played = r[1].filter(m => DONE.includes(m[2]) || (LV.has(m[0]) && DONE.includes(LV.get(m[0]).status))).length;
   return card(esc(r[0]) + ` <span style="font-weight:600;letter-spacing:0;text-transform:none">· ${played} of ${n} played</span>`, byDay(r[1]), pick);
 }
 function vTable() {
@@ -423,8 +450,8 @@ function vTable() {
   if (!views.some(v => v[0] === TV)) TV = "all";
   const seg = views.length > 1 ? `<div class="seg" id="tseg">${views.map(([k, t]) => `<button type="button" data-v="${k}" aria-pressed="${TV === k}">${t}</button>`).join("")}</div>` : "";
   const sub = TV === "form" ? "Last 5 league matches" : TV === "home" ? "Home matches only" : TV === "away" ? "Away matches only" : "";
-  const main = card(esc(C.g0 || cname()) + (sub ? ` <span style="font-weight:600;letter-spacing:0;text-transform:none">· ${sub}</span>` : ""), tableHtml(TV) + (TV === "all" ? legend() : ""), seg);
-  const more = (C.groups || []).filter(g => g[1] && g[1].length).map(g => card(esc(g[0] || "Group"), tableHtml("all", 0, g[1]))).join("");
+  const main = card(esc(C.g0 || cname()) + (sub ? ` <span style="font-weight:600;letter-spacing:0;text-transform:none">· ${sub}</span>` : ""), tableHtml(TV, 0, null, C.g0, "m") + (TV === "all" ? legend() : ""), seg);
+  const more = (C.groups || []).filter(g => g[1] && g[1].length).map((g, gi) => card(esc(g[0] || "Group"), tableHtml("all", 0, g[1], g[0], "g" + gi))).join("");
   return more ? `<div style="display:grid;gap:14px">${more}${main}</div>` : main;
 }
 function vStats() {
@@ -453,6 +480,8 @@ function render() {
   $("ctab").querySelectorAll("a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + tab));
   if (!C) { $("view").innerHTML = `<div class="empty2">This competition could not load. Try again later.</div>`; return; }
   const v = { overview: vOverview, matches: vMatches, table: vTable, stats: vStats, history: vHistory }[tab];
+  LTC = null;
+  if (window.OPLIVE) OPLIVE.closeFx && OPLIVE.closeFx();
   $("view").innerHTML = v();
   if (tab === "overview") ovHistory();
   if ((tab === "history" || tab === "overview") && !H) loadHistory();
@@ -504,20 +533,21 @@ function liveSync(rows, changed) {
   const first = liveFirst; liveFirst = false;
   LV.clear();
   rows.forEach(r => { if (r.comp === code) LV.set(r.fixture_id, r); });
-  if (!C || !(tab === "overview" || tab === "matches")) return;
+  if (!C || !(tab === "overview" || tab === "matches" || tab === "table")) return;
   const shown = new Set([...document.querySelectorAll("#view .mr[data-id]")].map(e => Number(e.dataset.id)));
   const hit = (changed || []).filter(id => shown.has(Number(id)));
-  if (!hit.length && !first) return;
+  const mine = (changed || []).some(id => LV.has(Number(id)));  // a match of this competition changed: its table may move
+  if (!hit.length && !mine && !first) return;
   const y = scrollY, sel = document.activeElement && document.activeElement.id === "rsel";
   if (sel) return;  // don't close the round picker under the user's finger; next update catches up
-  render(); scrollTo(0, y);
+  if (window.OPLIVE && OPLIVE.flip) OPLIVE.flip($("view"), () => { render(); scrollTo(0, y); }); else { render(); scrollTo(0, y); }
   hit.forEach(id => {
     const r = LV.get(Number(id)), k = r ? `${r.home_goals}-${r.away_goals}-${OPLIVE.reds(r).join("")}` : "";
     if (SEEN.has(id) && SEEN.get(id) !== k) document.querySelectorAll(`#view .mr[data-id="${Number(id)}"]`).forEach(e => e.classList.add("lv-flash"));
     SEEN.set(id, k);
   });
 }
-if (window.OPLIVE) { OPLIVE.realtime(); OPLIVE.on(liveSync); }
+if (window.OPLIVE) { OPLIVE.realtime(); OPLIVE.on(liveSync); OPLIVE.crest = id => LC.has(Number(id)) ? `crests/${Number(id)}.png` : `https://media.api-sports.io/football/teams/${Number(id)}.png`; OPLIVE.abbr = c => (COMPS.find(x => x[0] === c) || [])[1] || c; }
 Promise.all([get("data/clubs.json"), get("data/comp/index.json")]).then(([l, ix]) => {
   CLUBS = new Set((l || []).map(x => x[0]));
   COMPS = ix && ix.comps && ix.comps.length ? ix.comps.map(c => [c.code, c.short || c.name, c.lid, c.country || "", c.name, c.type || "league", c.hist ? 1 : 0, c.cal ? 1 : 0]) : FALLBACK;

@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797781076">
-<link rel="stylesheet" href="games.css?v=1797781076">
+<link rel="stylesheet" href="site.css?v=1797784487">
+<link rel="stylesheet" href="games.css?v=1797784487">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.cp{padding:0 max(4vw,16px) 64px}
@@ -173,6 +173,15 @@ svg circle.rp{fill:var(--mute);opacity:.55}
 .nx li:first-child{border-top:0}
 .nx small{display:block;color:var(--mute);font-size:12px}
 @media(max-width:480px){.nx li{grid-template-columns:1fr}}
+.lvtag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:#e5293a;color:#fff;font:800 9px/1.5 Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;vertical-align:2px}
+tr.lvpvr td:not(.l){font-weight:500;opacity:.85}
+.note.lvn{display:flex;align-items:center;gap:7px;margin:0 0 8px}
+.lvcard{box-shadow:inset 3px 0 0 #e5293a}
+.lvcard h2{display:flex;align-items:center;gap:8px;color:light-dark(#b3202f,#ff8f9a)}
+.ml .lvl{display:inline-flex;align-items:center;gap:5px;color:light-dark(#b3202f,#ff8f9a);font-weight:800}
+.ml .sc.lvs{font:400 22px/1 Anton,Impact,sans-serif;color:light-dark(#b3202f,#ff8f9a)}
+.hst .lvmv,.chd .lvmv{font-size:11px;vertical-align:2px}
+.mh .lvmv.up{color:#5fd69a}.mh .lvmv.dn{color:#ff8f9a}
 svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips span{font:700 12px Inter,sans-serif;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--mute) 10%,transparent)}
@@ -205,8 +214,8 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
   <div id="hd"></div>
 </div></header>
 <main class="cp"><div class="wrap"><div class="mtabs" id="tabs" role="group" aria-label="Club sections" hidden></div><div id="body"><div class="empty2">Loading club…</div></div></div><div id="career-mount" data-k="club" hidden></div></main>
-<script src="career.js?v=1797781076" defer></script>
-<script src="ow.js?v=1797781076" defer></script>
+<script src="career.js?v=1797784487" defer></script>
+<script src="ow.js?v=1797784487" defer></script>
 <footer class="band">
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
@@ -215,11 +224,11 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797781076"></script>
-<script src="acct.js?v=1797781076"></script>
-<script src="pro.js?v=1797781076"></script>
-<script src="live.js?v=1797781076"></script>
-<script src="follow.js?v=1797781076"></script>
+<script src="games.js?v=1797784487"></script>
+<script src="acct.js?v=1797784487"></script>
+<script src="pro.js?v=1797784487"></script>
+<script src="live.js?v=1797784487"></script>
+<script src="follow.js?v=1797784487"></script>
 <script>
 
 const { esc } = OP;
@@ -273,12 +282,8 @@ function show(d) {
   document.title = `${t.n} · Overplay`;
   $("back").href = lgc ? `competition.html?c=${lgc}#table` : "competition.html#table";
   $("meta").innerHTML = `<b>${esc(CSH[lgc] || "")}</b>${CSH[lgc] ? " · " : ""}Season ${d.cal ? d.season : `${d.season}/${String(d.season + 1).slice(2)}`}`;
-  const posLine = tab ? `<b>${ordn(tab.rk)}</b> in the ${esc(CSH[tab.c])} · ${plur(tab.pts, "point")}` : d.cups.length ? d.cups.map(c => c.rk ? `<b>${ordn(c.rk)}</b> in the ${esc(CSH[c.c])} table` : esc(CSH[c.c])).join(" · ") : "";
-  const rec = (d.rec.lg || d.rec.all);
-  const form = d.res.slice(-5);  // oldest to newest, like the form card
-  $("hd").innerHTML = `<div class="chd"><img src="${CRU(t.id, t.cr)}" alt="" width="84" height="84"><div><h1>${esc(t.n)}</h1><p>${posLine}</p>${window.OPFOLLOW ? `<div class="fol">${OPFOLLOW.button(t.id, t.n, "pill")}</div>` : ""}</div></div>
-    <div class="hst"><div><small>${tab ? "Position" : "Matches"}</small><b>${tab ? ordn(tab.rk) + " / " + tab.n : d.rec.all.p}</b></div><div><small>${tab ? "Points" : "Points (all)"}</small><b>${rec.pts}</b></div><div><small>Won-drawn-lost</small><b>${rec.w}-${rec.d}-${rec.l}</b></div><div><small>Goals</small><b>${rec.gf}:${rec.ga}</b></div><div><small>Last 5</small><span class="frm">${form.map(f => fchip(f)).join("") || "–"}</span></div></div>`;
-  if (window.OWLink) { const h = document.querySelector("#hd .chd > div"); if (h) { const w = document.createElement("p"); w.style.margin = "10px 0 0"; h.append(w); OWLink.club(t.id, w, "Stadium on the map"); } }
+  if (window.OPLIVE) { OPLIVE.crest = id => CRU(id, id === D.t.id ? D.t.cr : (D.tn[id] || [])[1]); OPLIVE.abbr = c => CAB[c] || c; }
+  head();
   const tabs = [["overview", "Overview"], ["matches", "Matches"], ["squad", "Squad"], ["creator", "OverPRO analysis"]];
   $("tabs").innerHTML = tabs.map(x => `<button type="button" data-t="${x[0]}" aria-pressed="false">${x[0] === "creator" ? 'OverPRO<span class="wide"> analysis</span>' : x[1]}${x[0] === "creator" ? '<span class="tg">OverPRO</span>' : ""}</button>`).join("");
   $("tabs").hidden = false;
@@ -286,6 +291,84 @@ function show(d) {
   const want = (location.hash || "").slice(1);
   go(tabs.some(x => x[0] === want) ? want : "overview", false);
   window.addEventListener("hashchange", () => { const h = (location.hash || "").slice(1); if (h && h !== ST && tabs.some(x => x[0] === h)) go(h, false); });
+  if (window.OPLIVE) { OPLIVE.realtime(); OPLIVE.on(onLive); }
+}
+// ---------- live (live.js): today's matches of this club that the daily file does not hold yet. Finished ones become results
+// at once; matches in progress count at the current score (provisional, marked LIVE). A match the file already has never counts twice.
+let LVX = { res: [], live: [], tab: null, cups: {} };
+const CMPS = {};
+function liveMerge() {
+  const L = window.OPLIVE, nx = { res: [], live: [], tab: LVX.tab, cups: LVX.cups };
+  LVX = nx;
+  if (!L || !D) return;
+  const have = new Set(D.res.map(f => f[0]));
+  L.rows().forEach(r => {
+    if ((r.home_id !== ID && r.away_id !== ID) || have.has(r.fixture_id) || !(L.isLive(r) || L.isDone(r))) return;
+    const h = r.home_id === ID, opp = h ? r.away_id : r.home_id;
+    if (!D.tn[opp]) D.tn[opp] = [h ? r.away_name : r.home_name, 0];
+    const f = [r.fixture_id, Date.parse(r.kickoff) / 1000, r.comp, opp, h ? "H" : "A", (h ? r.home_goals : r.away_goals) ?? 0, (h ? r.away_goals : r.home_goals) ?? 0, 1, null, null];
+    f.live = L.isLive(r); f.lab = L.label(r);
+    (f.live ? nx.live : nx.res).push(f);
+  });
+}
+const byTs = (a, b) => a[1] - b[1] || a[0] - b[0];
+const RES = () => D.res.concat(LVX.res).sort(byTs);  // played, oldest first
+const RESP = () => RES().concat(LVX.live).sort(byTs);  // plus the matches in progress (provisional)
+const FX = () => { const x = new Set(LVX.res.concat(LVX.live).map(f => f[0])); return D.fx.filter(f => !x.has(f[0])); };
+function REC() {
+  const r = JSON.parse(JSON.stringify(D.rec)), pv = new Set();
+  LVX.res.concat(LVX.live).forEach(f => {
+    const o = f[5] > f[6] ? "w" : f[5] === f[6] ? "d" : "l";
+    const add = k => { const x = r[k]; if (!x) return; x.p++; x[o]++; x.gf += f[5]; x.ga += f[6]; x.pts += o === "w" ? 3 : o === "d" ? 1 : 0; if (f.live) pv.add(k); };
+    add("all"); if (f[2] === D.lg && r.lg) { add("lg"); add(f[4] === "H" ? "home" : "away"); }
+  });
+  r.pv = pv; return r;
+}
+const TAB = () => LVX.tab || D.tab;
+const CUPS = () => D.cups.map(c => LVX.cups[c.c] ? Object.assign({}, c, LVX.cups[c.c]) : c);
+// the live league table (same rules as the competition page) for the league and cups touched by today's matches
+function liveTab() {
+  const L = window.OPLIVE; if (!L || !L.liveTable || !D) return Promise.resolve();
+  const codes = [D.tab && D.tab.c].concat(D.cups.filter(c => c.rk).map(c => c.c)).filter(Boolean);
+  const need = codes.filter(c => [...L.rows().values()].some(r => r.comp === c && (L.isLive(r) || L.isDone(r))));
+  return Promise.all(need.map(c => CMPS[c] || (CMPS[c] = get(`data/comp/${c}.json`)))).then(list => {
+    need.forEach((c, i) => {
+      const C = list[i]; if (!C || !C.table) return;
+      const base = D.tab && D.tab.c === c ? D.tab : D.cups.find(x => x.c === c) || {};
+      const cand = [[C.table, C.g0 || ""]].concat((C.groups || []).map(g => [g[1], g[0]])).filter(g => g[0] && g[0].some(r => r[1] === ID));
+      const g = cand.find(g => base.grp && g[1] === base.grp) || cand.find(g => g[0].length === base.n) || cand[0];
+      if (!g) return;
+      const T = L.liveTable(C, g[0], g[1]), row = T.rows.find(r => r[1] === ID); if (!row || !T.today) return;
+      const inf = T.info.get(ID) || {};
+      const o = { rk: row[0], n: T.rows.length, p: row[2], w: row[3], d: row[4], l: row[5], gf: row[6], ga: row[7], gd: row[8], pts: row[9], zone: row[11], mv: inf.d || 0, pv: !!inf.pv };
+      if (D.tab && D.tab.c === c) LVX.tab = Object.assign({}, D.tab, o); else LVX.cups[c] = o;
+    });
+  });
+}
+let liveBusy = 0;
+function onLive() {
+  if (!D) return;
+  const my = ++liveBusy;
+  liveMerge();
+  liveTab().then(() => {
+    if (my !== liveBusy) return;
+    head();
+    if (ST === "overview" || ST === "matches") {
+      if (document.activeElement && document.activeElement.closest && document.activeElement.closest("#body [data-fx]")) return;  // don't pull a focused chip away
+      const y = scrollY; go(ST, false); scrollTo(0, y);
+    }
+  });
+}
+const mvTag = t => t && t.mv ? ` <span class="lvmv ${t.mv > 0 ? "up" : "dn"}" aria-label="${t.mv > 0 ? "Up" : "Down"} ${Math.abs(t.mv)} today">${t.mv > 0 ? "▲" : "▼"}${Math.abs(t.mv)}</span>` : "";
+const lvTag = on => on ? ` <span class="lvtag">Live</span>` : "";
+function head() {
+  const d = D, t = d.t, tab = TAB();
+  const posLine = tab ? `<b>${ordn(tab.rk)}</b>${mvTag(tab)} in the ${esc(CSH[tab.c])} · ${plur(tab.pts, "point")}${lvTag(tab.pv)}` : d.cups.length ? CUPS().map(c => c.rk ? `<b>${ordn(c.rk)}</b> in the ${esc(CSH[c.c])} table` : esc(CSH[c.c])).join(" · ") : "";
+  const R0 = REC(), rec = (R0.lg || R0.all);
+  const form = RESP().slice(-5);  // oldest to newest, like the form card
+  $("hd").innerHTML = `<div class="chd"><img src="${CRU(t.id, t.cr)}" alt="" width="84" height="84"><div><h1>${esc(t.n)}</h1><p>${posLine}</p>${window.OPFOLLOW ? `<div class="fol">${OPFOLLOW.button(t.id, t.n, "pill")}</div>` : ""}</div></div>
+    <div class="hst"><div><small>${tab ? "Position" : "Matches"}</small><b>${tab ? ordn(tab.rk) + " / " + tab.n : R0.all.p}${mvTag(tab)}</b></div><div><small>${tab ? "Points" : "Points (all)"}</small><b>${rec.pts}</b></div><div><small>Won-drawn-lost</small><b>${rec.w}-${rec.d}-${rec.l}</b></div><div><small>Goals</small><b>${rec.gf}:${rec.ga}</b></div><div><small>Last 5</small><span class="frm">${form.map(f => fchip(f)).join("") || "–"}</span></div></div>`;
+  if (window.OWLink) { const h = document.querySelector("#hd .chd > div"); if (h) { const w = document.createElement("p"); w.style.margin = "10px 0 0"; h.append(w); OWLink.club(t.id, w, "Stadium on the map"); } }
 }
 function go(t, push) {
   ST = t;
@@ -299,32 +382,38 @@ function go(t, push) {
 }
 function fchip(f) {
   const r = f[5] > f[6] ? "W" : f[5] === f[6] ? "D" : "L", tn = D.tn[f[3]] || ["", 0];
+  if (window.OPLIVE && OPLIVE.chip) {
+    const h = f[4] === "H", me = D.t.n, op = tn[0];
+    return OPLIVE.chip({ id: f[0], ts: f[1], c: f[2], hid: h ? D.t.id : f[3], aid: h ? f[3] : D.t.id, hg: h ? f[5] : f[6], ag: h ? f[6] : f[5], side: f[4], pg: f[7] ? 1 : 0, live: f.live ? 1 : 0, hn: h ? me : op, an: h ? op : me }, f[7] ? "a" : "span");
+  }
   const lab = `${r === "W" ? "Win" : r === "D" ? "Draw" : "Defeat"} ${f[5]}–${f[6]} ${f[4] === "H" ? "v" : "at"} ${tn[0]}`;
   return f[7] ? `<a class="${r}" href="match.html?id=${Number(f[0])}" title="${esc(lab)}" aria-label="${esc(lab)}">${r}</a>` : `<span class="${r}" title="${esc(lab)}">${r}</span>`;
 }
 function mrow(f, done) {
   const tn = D.tn[f[3]] || ["", 0], comp = CAB[f[2]] || "";
+  if (f.live) return `<li class="lvli"><a href="match.html?id=${Number(f[0])}"><span class="dt"><span class="lvl"><i class="lvdt" aria-hidden="true"></i>${esc(f.lab)}</span><br>${esc(comp)}</span><span class="on">${CR(f[3], tn[1])}<span>${esc(tn[0])}</span><small>${f[4] === "H" ? "home" : "away"}</small></span><span class="sc lvs">${f[5]}–${f[6]}</span></a></li>`;
   const inner = `<span class="dt">${fmtD(f[1])}<br>${done ? esc(comp) : fmtT(f[1]) + " · " + esc(comp)}</span><span class="on">${CR(f[3], tn[1])}<span>${esc(tn[0])}</span><small>${f[4] === "H" ? "home" : "away"}</small></span><span class="sc">${done ? `${f[5]}–${f[6]}<span class="frm"><span class="${f[5] > f[6] ? "W" : f[5] === f[6] ? "D" : "L"}">${f[5] > f[6] ? "W" : f[5] === f[6] ? "D" : "L"}</span></span>` : f[5] ? "Preview" : ""}</span>`;
   const pg = done ? f[7] : f[5];
   return `<li>${pg ? `<a href="match.html?id=${Number(f[0])}">${inner}</a>` : `<div class="row">${inner}</div>`}</li>`;
 }
 function recTable() {
-  const r = D.rec, rows = [];
-  const line = (l, x) => x ? `<tr><td class="l">${l}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td class="gx">${x.gf}</td><td class="gx">${x.ga}</td><td>${x.gf - x.ga > 0 ? "+" : ""}${x.gf - x.ga}</td><td><b>${x.pts}</b></td><td>${x.p ? (x.pts / x.p).toFixed(2) : "–"}</td></tr>` : "";
-  if (r.lg) rows.push(line(esc(CSH[D.lg]), r.lg), line("Home", r.home), line("Away", r.away));
-  rows.push(line(r.lg ? "All competitions" : "All matches", r.all));
-  return `<div class="tbl"><table class="t rec"><thead><tr><th class="l"></th><th>P</th><th>W</th><th>D</th><th>L</th><th class="gx">GF</th><th class="gx">GA</th><th>GD</th><th>Pts</th><th title="Points a match">Pts/m</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+  const r = REC(), rows = [];
+  const line = (l, x, k) => x ? `<tr${r.pv.has(k) ? ' class="lvpvr"' : ""}><td class="l">${l}${lvTag(r.pv.has(k))}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td class="gx">${x.gf}</td><td class="gx">${x.ga}</td><td>${x.gf - x.ga > 0 ? "+" : ""}${x.gf - x.ga}</td><td><b>${x.pts}</b></td><td>${x.p ? (x.pts / x.p).toFixed(2) : "–"}</td></tr>` : "";
+  if (r.lg) rows.push(line(esc(CSH[D.lg]), r.lg, "lg"), line("Home", r.home, "home"), line("Away", r.away, "away"));
+  rows.push(line(r.lg ? "All competitions" : "All matches", r.all, "all"));
+  return (r.pv.size ? `<p class="note lvn"><i class="lvdt" aria-hidden="true"></i>Includes the match in progress at the current score.</p>` : "") + `<div class="tbl"><table class="t rec"><thead><tr><th class="l"></th><th>P</th><th>W</th><th>D</th><th>L</th><th class="gx">GF</th><th class="gx">GA</th><th>GD</th><th>Pts</th><th title="Points a match">Pts/m</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 }
 function overview() {
   const d = D, out = [];
-  const tab = d.tab;
+  const tab = TAB();
   let pos = "";
-  if (tab) pos = `<p class="note" style="margin-top:0">${ordn(tab.rk)} of ${tab.n} in the ${esc(CSH[tab.c])}${tab.grp ? ` (${esc(tab.grp.replace(/^.*?:\s*/, ""))})` : ""}${tab.zone ? ` · ${esc(tab.zone.replace(/^Promotion\s*-\s*/i, ""))}` : ""}. <a class="plk" href="competition.html?c=${tab.c}#table"><b>Full table</b></a></p>`;
-  const cups = d.cups.filter(c => c.rk).map(c => `<div><small>${esc(CSH[c.c])}</small><b>${ordn(c.rk)}${c.n ? ` <span style="display:inline;font-size:13px">of ${c.n}</span>` : ""}</b><span>${plur(c.pts || 0, "point")}${c.zone ? " · " + esc(c.zone.replace(/^Promotion\s*-\s*/i, "")) : ""}</span></div>`).join("");
+  if (tab) pos = `<p class="note" style="margin-top:0">${ordn(tab.rk)}${mvTag(tab)} of ${tab.n}${lvTag(tab.pv)} in the ${esc(CSH[tab.c])}${tab.grp ? ` (${esc(tab.grp.replace(/^.*?:\s*/, ""))})` : ""}${tab.zone ? ` · ${esc(tab.zone.replace(/^Promotion\s*-\s*/i, ""))}` : ""}. <a class="plk" href="competition.html?c=${tab.c}#table"><b>Full table</b></a></p>`;
+  const cups = CUPS().filter(c => c.rk).map(c => `<div><small>${esc(CSH[c.c])}</small><b>${ordn(c.rk)}${c.n ? ` <span style="display:inline;font-size:13px">of ${c.n}</span>` : ""}</b><span>${plur(c.pts || 0, "point")}${c.zone ? " · " + esc(c.zone.replace(/^Promotion\s*-\s*/i, "")) : ""}</span></div>`).join("");
   out.push(`<section class="card"><h2>Record</h2>${pos}${recTable()}${cups ? `<div class="kv three" style="margin-top:12px">${cups}</div>` : ""}</section>`);
-  const last = d.res.slice(-10).reverse();
-  const nxt = d.fx.slice(0, 3);
-  out.push(`<div class="grid2"><section class="card"><h2>Form · last ${last.length}</h2>${last.length ? `<span class="frm">${last.slice().reverse().map(fchip).join("")}</span><ul class="ml" style="margin-top:10px">${last.slice(0, 5).map(f => mrow(f, true)).join("")}</ul>` : `<p class="note">No matches played yet this season.</p>`}</section>
+  if (LVX.live.length) out.unshift(`<section class="card lvcard"><h2><i class="lvdt" aria-hidden="true"></i> Live now</h2><ul class="ml">${LVX.live.map(f => mrow(f, true)).join("")}</ul></section>`);
+  const lastP = RESP().slice(-10), last = RES().slice(-10).reverse();
+  const nxt = FX().slice(0, 3);
+  out.push(`<div class="grid2"><section class="card"><h2>Form · last ${lastP.length}</h2>${lastP.length ? `<span class="frm">${lastP.map(fchip).join("")}</span><ul class="ml" style="margin-top:10px">${last.slice(0, 5).map(f => mrow(f, true)).join("")}</ul>` : `<p class="note">No matches played yet this season.</p>`}</section>
     <div><section class="card"><h2>Next matches</h2>${nxt.length ? `<ul class="ml">${nxt.map(f => mrow(f, false)).join("")}</ul>` : `<p class="note">No fixtures listed for the coming days.</p>`}</section><section class="card cnews" id="cnews" hidden></section></div></div>`);
   const top = d.top.map(id => d.sq.find(p => p[0] === id)).filter(Boolean);
   const a = d.avg;
@@ -336,8 +425,8 @@ function overview() {
 }
 function matches() {
   const d = D;
-  const fx = d.fx, res = d.res.slice().reverse();
-  return `<section class="card"><h2>Fixtures</h2>${fx.length ? `<ul class="ml">${fx.map(f => mrow(f, false)).join("")}</ul>` : `<p class="note">No fixtures listed for the coming days.</p>`}</section>
+  const fx = FX(), res = RES().reverse();
+  return `${LVX.live.length ? `<section class="card lvcard"><h2><i class="lvdt" aria-hidden="true"></i> Live now</h2><ul class="ml">${LVX.live.map(f => mrow(f, true)).join("")}</ul></section>` : ""}<section class="card"><h2>Fixtures</h2>${fx.length ? `<ul class="ml">${fx.map(f => mrow(f, false)).join("")}</ul>` : `<p class="note">No fixtures listed for the coming days.</p>`}</section>
     <section class="card"><h2>Results · ${plur(res.length, "match", "matches")}</h2>${res.length ? `<ul class="ml">${res.map(f => mrow(f, true)).join("")}</ul>` : `<p class="note">No matches played yet this season.</p>`}</section>`;
 }
 let SQK = "pos";
