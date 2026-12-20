@@ -40,7 +40,7 @@ window.OP = (() => {
     input.setAttribute("autocapitalize", "off"); input.setAttribute("autocorrect", "off"); input.setAttribute("spellcheck", "false"); input.setAttribute("enterkeyhint", "search");
     let hits = [], sel = 0;
     const draw = () => {
-      ul.innerHTML = hits.map((p, i) => `<li role="option" data-i="${i}" aria-selected="${i === sel}">${crest(p.teamId)}<span><b>${esc(p.full)}</b><small>${p.former ? `${esc(p.team)} · ${p.legend ? "legend" : "former"} · ${esc(p.former)}` : `${esc(p.team)} · ${roleShort(p)}`}</small></span></li>`).join("");
+      ul.innerHTML = hits.map((p, i) => `<li role="option" data-i="${i}" aria-selected="${i === sel}">${crest(p.teamId)}<span><b>${esc(p.full)}</b><small>${p.former ? (p.now ? `Now ${esc(p.now)} · ${esc(p.team)} until ${esc(p.former)}` : `${esc(p.team)} · ${p.legend ? "legend" : "former"} · ${esc(p.former)}`) : `${esc(p.team)} · ${roleShort(p)}`}</small></span></li>`).join("");
       ul.hidden = !hits.length;
     };
     input.addEventListener("input", () => {
@@ -91,7 +91,7 @@ window.OP = (() => {
       if (L) {
         Object.assign(d.clubs, L.clubs);
         // full careers for players we already have from the API: older clubs are added after the API ones, nothing is replaced
-        for (const id in L.ext || {}) { const p = byId[id]; if (!p) continue; p.car = L.ext[id]; if (L.extf && L.extf[id]) p.f = Math.min(p.f || 3, L.extf[id]); L.ext[id].forEach(c => c[0] > 0 && !p.teams.includes(c[0]) && p.teams.push(c[0])); }
+        for (const id in L.ext || {}) { const p = byId[id]; if (!p) continue; p.car = L.ext[id]; if (p.former) { const now = L.ext[id].filter(c => c[2] === 0 && c[1] >= p.last).pop(); if (now && d.clubs[now[0]]) p.now = d.clubs[now[0]]; } if (L.extf && L.extf[id]) p.f = Math.min(p.f || 3, L.extf[id]); L.ext[id].forEach(c => c[0] > 0 && !p.teams.includes(c[0]) && p.teams.push(c[0])); }
         for (const id in L.players) {
           const [full, fl, pos, born, teams, last, apps, f, car, nt, nat, sl] = L.players[id];
           const y0 = Math.min(...car.map(c => c[1] || 9999)), p = { id, legend: true, full, name: full, nf: norm(full), flag: fl, pos, born, teams, last, apps, f, car, nt, teamId: teams[0], team: d.clubs[teams[0]] || "", former: y0 < 9999 ? `${y0}–${last || ""}` : "legend", sl: sl || 0, nat: nat || FN[fl] || "", g: 0, a: 0, min: 0, r: null, no: null };
