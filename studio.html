@@ -8149,9 +8149,9 @@ async function aiRun() {
 /* ---------- creators-only gate ---------- */
 function lockView(st) {
   const samples = [1, 2, 3].map(i => `<img src="icons/studio-sample-${i}.jpg" alt="Example post made in the studio" loading="lazy" width="540" height="675">`).join("");
-  app.innerHTML = `<div class="lockw">${window.OP_PRO ? OP_PRO.lock({ title: "OverPRO Studio", text: "Available with OverPRO: the football design studio for posts, posters, slides and print, with 150+ templates, live Overplay stats, 180 backgrounds, your brand kit and print-ready export.", signedIn: !!st.signedIn }) : ""}
+  app.innerHTML = `<div class="lockw">${window.OP_PRO ? OP_PRO.lock({ title: "OverPRO Studio", text: "Available with OverPRO: the football design studio for posts, posters, presentations, reels and print, with 400+ templates, live Overplay stats, a photo and icon library, your brand kit and print-ready export.", signedIn: !!st.signedIn }) : ""}
     <div class="lockprev">${samples}</div>
-    <ul class="lockf"><li><b>Templates that fill themselves</b><span>Pick a player, match or club and every number updates.</span></li><li><b>Edit everything</b><span>Layers, guides, crop, filters, curved text, icons.</span></li><li><b>Your brand, one click</b><span>Logo, colours, fonts and handle on any design.</span></li><li><b>Every format</b><span>Post, story, TikTok, X, YouTube and carousels, exported at full size.</span></li></ul></div>`;
+    <ul class="lockf"><li><b>Templates that fill themselves</b><span>Pick a player, match or club and every number updates.</span></li><li><b>Edit everything</b><span>Layers, guides, crop, filters, curved text, icons.</span></li><li><b>Your brand, one click</b><span>Logo, colours, fonts and handle on any design.</span></li><li><b>Every format</b><span>Post, story, TikTok, X, YouTube and carousels, exported at full size.</span></li><li><b>Reels and slides</b><span>Video with live score graphics and captions. Presentations to present or save as PDF.</span></li></ul></div>`;
 }
 async function boot() {
   if (typeof RESTYLE !== "undefined") for (const t of TP) if (RESTYLE[t.id] && FAM[RESTYLE[t.id]]) t.style = RESTYLE[t.id];
