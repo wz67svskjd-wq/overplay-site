@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797807858">
-<link rel="stylesheet" href="mobile.css?v=1797807858">
-<link rel="stylesheet" href="games.css?v=1797807858">
+<link rel="stylesheet" href="site.css?v=1797808912">
+<link rel="stylesheet" href="mobile.css?v=1797808912">
+<link rel="stylesheet" href="games.css?v=1797808912">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.mp{padding:0 max(4vw,16px) 64px}
@@ -475,11 +475,11 @@ details.prefull[open]>summary{margin-bottom:16px}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797807858"></script>
-<script src="acct.js?v=1797807858"></script>
-<script src="pro.js?v=1797807858"></script>
-<script src="live.js?v=1797807858"></script>
-<script src="follow.js?v=1797807858"></script>
+<script src="games.js?v=1797808912"></script>
+<script src="acct.js?v=1797808912"></script>
+<script src="pro.js?v=1797808912"></script>
+<script src="live.js?v=1797808912"></script>
+<script src="follow.js?v=1797808912"></script>
 <script>
 
 const { esc } = OP;
@@ -606,8 +606,9 @@ function show(d) {
   if (d.pred) { upcomingPage(); if (window.OPLIVE && OPLIVE.get(ID)) applyLive(OPLIVE.get(ID)); return; }
   D.rep = true;  // the full report (daily pipeline): final ratings; live data no longer changes this page
   const tabs = [["sum", "Summary"], ["stats", "Stats"], ["lu", "Lineups"], ["rat", "Ratings"], ["ana", "Analysis"]];
-  if (!(d.lu && (d.lu[0] || d.lu[1]))) tabs.splice(2, 1);
+  if (!(d.lu && (d.lu[0] || d.lu[1]))) tabs.splice(tabs.findIndex(t => t[0] === "lu"), 1);
   if (!(d.pl && d.pl.length)) tabs.splice(tabs.findIndex(t => t[0] === "rat"), 1);
+  if (!fullStats()) tabs.splice(tabs.findIndex(t => t[0] === "stats"), 1);   // cards only: no near-empty Stats tab
   setTabs(tabs);
   loadPro();
 }
@@ -707,7 +708,8 @@ function summary() {
   const tog = nsub ? `<button type="button" class="tgl" aria-pressed="${SHOWSUBS}" onclick="opSubs()">${SHOWSUBS ? "Hide substitutions" : `Show substitutions (${nsub})`}</button>` : "";
   const mom = `<section class="card mom"><div class="ch2"><h2>Key moments</h2>${tog}</div>${ev.length || on ? `<ul class="tl${SHOWSUBS ? " all" : ""}">${rows.join("")}</ul>` : `<p class="note">No match events recorded.</p>`}</section>`;
   // 3. headline stats
-  const st = `<section class="card hst"><h2>Headline stats</h2>${keyStats()}<p class="note"><a class="plk" ${goTab("stats")}><b>All stats →</b></a></p></section>`;
+  const st = fullStats() ? `<section class="card hst"><h2>Headline stats</h2>${keyStats()}<p class="note"><a class="plk" ${goTab("stats")}><b>All stats →</b></a></p></section>`
+    : `<section class="card hst"><h2>Match data</h2>${cardsLine()}<p class="note">Our licensed data provider covers goals, cards, substitutions and line-ups for ${esc(d.cn || "this competition")}, but not shots, possession or player statistics, so there are no team stats or player ratings for this match.</p></section>`;
   // 4. the public pre-match estimate, clearly labelled as made before kick-off
   let pre = "";
   if (d.prov && d.pred) pre = `<section class="card pre"><div class="ptags"><span class="ptime pr">Before kick-off</span></div><h2>Overplay estimate</h2>${probBar(d.pred.p)}${d.line ? `<p class="note">${esc(d.line)}</p>` : ""}</section>`;
@@ -1242,10 +1244,17 @@ function liveMap() {
   D.prov = true;
   return true;
 }
+// full team statistics (shots, possession...), not just the card count every match has
+function fullStats() { return !!(D && D.stats && Object.keys(D.stats).some(k => k !== "yc" && k !== "rc")); }
+function cardsLine() {
+  const s = (D && D.stats) || {}, yc = s.yc || [0, 0], rc = s.rc || [0, 0];
+  const one = (i) => `${yc[i] || 0} yellow${rc[i] ? `, ${rc[i]} red` : ""}`;
+  return `<p style="margin:0 0 6px"><b>Cards</b> · ${esc(D.h.n)} ${one(0)} · ${esc(D.a.n)} ${one(1)}</p>`;
+}
 function liveReport() {
   const old = $("livecard"); if (old) old.remove();
   const tabs = [["sum", "Summary"]];
-  if (D.stats && Object.keys(D.stats).some(k => k !== "yc" && k !== "rc")) tabs.push(["stats", "Stats"]);
+  if (fullStats()) tabs.push(["stats", "Stats"]);
   if (D.lu && (D.lu[0] || D.lu[1])) tabs.push(["lu", "Lineups"]);
   if (D.pl && D.pl.length) tabs.push(["rat", "Ratings"]);
   tabs.push(["ana", "Analysis"]);
