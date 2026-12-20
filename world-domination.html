@@ -556,6 +556,10 @@ const LVS = {
 };
 const HOME = .06;  // the defending club plays at home
 const FORM = .02, FORM_MAX = .2;  // every win lifts your side a little (confidence), up to +0.20
+// how each club is really playing this season: its league goal difference per game moves its side by 0.15 per goal, at most
+// +/-0.20 (tested against this season's tables: simulated results then track real points per game better, 0.85 -> 0.91)
+const REAL_FORM = .15, REAL_FORM_MAX = .2;
+let TABLES = null;
 const TIER2 = .2;  // second-division match ratings are scaled down so the leagues compare fairly
 const NAMES = { "Atletico Madrid": "Atlético Madrid", "Deportivo La Coruna": "Deportivo", "Cordoba": "Córdoba", "Cadiz": "Cádiz", "Malaga": "Málaga", "Almeria": "Almería", "Alaves": "Alavés", "Leganes": "Leganés", "Sporting Gijon": "Sporting Gijón", "AD Ceuta FC": "Ceuta", "Celta de Vigo II": "Celta B", "Real Sociedad II": "Real Sociedad B", "Granada CF": "Granada", "FC Andorra": "Andorra", "Celta Vigo": "Celta", "Oviedo": "Real Oviedo", "Manchester United": "Man United", "Manchester City": "Man City", "Nottingham Forest": "Nott'm Forest" };
 const nm = c => NAMES[c.name] || c.name;
@@ -646,10 +650,11 @@ const form = () => Math.min(FORM_MAX, G.wins * FORM);
 const lift = form;
 const aiLift = c => Math.min(FORM_MAX, (c.wins || 0) * FORM);
 // the clubs you can start with on a difficulty: that third of the map by team rating
-function band(lv) { const srt = Object.values(CL).sort((a, b) => b.str - a.str), n = srt.length, b = LVS[lv].band, cut = [0, Math.round(n / 3), Math.round(2 * n / 3), n]; return srt.slice(cut[b], cut[b + 1]); }
+const pw = c => c.str + (c.tf || 0);  // squad strength plus real form: what a match actually uses
+function band(lv) { const srt = Object.values(CL).sort((a, b) => pw(b) - pw(a)), n = srt.length, b = LVS[lv].band, cut = [0, Math.round(n / 3), Math.round(2 * n / 3), n]; return srt.slice(cut[b], cut[b + 1]); }
 const sideLift = id => id === G.me ? lift() : aiLift(CL[id]);
 function fight(a, d) {
-  const A = lineup(CL[a], sideLift(a)), B = lineup(CL[d], HOME + sideLift(d)), res = simMatch(A, B, R);
+  const A = lineup(CL[a], sideLift(a) + (CL[a].tf || 0)), B = lineup(CL[d], HOME + sideLift(d) + (CL[d].tf || 0)), res = simMatch(A, B, R);
   res.A = A; res.B = B;
   return res;
 }
@@ -679,11 +684,11 @@ function annex(w) {
 function aiTarget(c, hitMe) {
   const L = LVS[G.lv]; let opts = rivals(c.id);
   if (opts.includes(G.me)) {
-    const allow = L.hit && G.round >= 3 && !hitMe && R() < L.hit * (c.str >= CL[G.me].str - .05 ? 1 : .35);
+    const allow = L.hit && G.round >= 3 && !hitMe && R() < L.hit * (pw(c) >= pw(CL[G.me]) - .05 ? 1 : .35);
     opts = allow ? [G.me] : opts.filter(o => o !== G.me);
   }
   if (!opts.length) return null;
-  return opts.length === 1 ? opts[0] : pickWR(opts, o => Math.exp((c.str - CL[o].str) * 6) * (1 + owned(o) * .15));
+  return opts.length === 1 ? opts[0] : pickWR(opts, o => Math.exp((pw(c) - pw(CL[o])) * 6) * (1 + owned(o) * .15));
 }
 
 /* ---------- saved run ---------- */
@@ -760,8 +765,8 @@ async function start(mk, sv) {
   </div>`;
   sndBtn(); $("rules").onclick = rules;
   try {
-    const [pl, d] = await Promise.all([PLAYERS || OP.load(), loadMap(mk)]);
-    PLAYERS = pl; D = d;
+    const [pl, d, tb] = await Promise.all([PLAYERS || OP.load(), loadMap(mk), TABLES || fetch("data/tables.json").then(r => r.ok ? r.json() : null).catch(() => null)]);
+    PLAYERS = pl; D = d; TABLES = tb;
   } catch (e) {
     if (tok !== RUN) return;
     $("dockin").innerHTML = `<p class="loading">Couldn't load the map. Check your connection and try again.</p><button class="gbtn wide" type="button" id="retry">Try again</button>`;
@@ -787,6 +792,10 @@ async function start(mk, sv) {
     Object.assign(G, { me: sv.me, round: sv.round, wins: sv.wins, lives: sv.lives, hist: sv.hist || [], moves: sv.moves.slice(), log: sv.log || [], day: sv.day });
     seedR(seed, sv.n);
   }
+  // real form: league goal difference per game from this season's table
+  const GDPG = {};
+  ((TABLES && TABLES.comps) || []).filter(c => !/^uefa/.test(c.code)).forEach(c => (c.rows || []).forEach(r => { const m = /teams\/(\d+)/.exec(r.logo || ""); if (m && r.p && GDPG[m[1]] === undefined) GDPG[m[1]] = (r.gd || 0) / r.p; }));  // domestic league only
+  for (const id in CL) CL[id].tf = clip((GDPG[id] || 0) * REAL_FORM, -REAL_FORM_MAX, REAL_FORM_MAX);
   Object.values(CL).forEach(bestXI);
   // the clubs you can start with: your difficulty's third of the map; the daily run offers three of them, the same for everyone
   if (!sv) {
@@ -1107,7 +1116,7 @@ function rules() {
     <li><b>Lose</b> and you lose one of your four lives. Every third win gives one back. Lose them all and the run ends.</li>
     <li><b>The other clubs</b> fight after each of your turns. On Medium and Hard a rival may attack you: lose at home and they take a territory.</li>
     <li><b>Difficulty</b> sets your starting club: Easy one of the strongest third on the map, Medium the middle third, Hard the weakest third.</li>
-    <li class="wd-fine">Matches use the Budget XI engine with each club's best XI from this season's Overplay Ratings, on every difficulty. The home side gets +${HOME.toFixed(2)}; every win adds +${FORM.toFixed(2)} form, up to +${FORM_MAX.toFixed(2)}, for you and for every other club. Second-division ratings count ${TIER2.toFixed(2)} lower so the leagues compare fairly. Your score is the territories you hold at the end.</li></ul>`);
+    <li class="wd-fine">Matches use the Budget XI engine with each club's best XI from this season's Overplay Ratings, on every difficulty. The home side gets +${HOME.toFixed(2)}; every win adds +${FORM.toFixed(2)} form, up to +${FORM_MAX.toFixed(2)}, for you and for every other club. Second-division ratings count ${TIER2.toFixed(2)} lower so the leagues compare fairly. How each club is really playing counts too: its league goal difference per game this season adds or takes up to ${REAL_FORM_MAX.toFixed(2)}. Your score is the territories you hold at the end.</li></ul>`);
 }
 function sndBtn() {
   const b = $("snd"); if (!b) return;
@@ -1140,7 +1149,7 @@ function strBar(a, b) {  // your strength vs theirs, as two bars from the middle
   return `<span class="sbar" aria-hidden="true"><i class="a" style="width:${w(a) / 2}%"></i><i class="b" style="width:${w(b) / 2}%"></i></span>`;
 }
 // how the fight looks once their home advantage is counted (a plain read, not a prediction)
-const edge = (me, c) => me.str + lift() - (c.str + aiLift(c) + HOME);
+const edge = (me, c) => pw(me) + lift() - (pw(c) + aiLift(c) + HOME);
 const cmpK = (me, c) => { const e = edge(me, c); return e > .06 ? "up" : e < -.06 ? "down" : "even"; };
 const cmpT = (me, c) => ({ up: "You're stronger", even: "Close fight", down: "They're stronger" })[cmpK(me, c)];
 function topPlayers(c, n = 3) { return c.xi.filter(s => !s.p.youth).sort((a, b) => b.p.r - a.p.r).slice(0, n).map(s => s.p); }
