@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--p:#2f1857;--pd:#1d0f38;--pl:#3b2178;--lav:#c3b2ff;--night:#07051a;--paper:light-dark(#f4f2ee,#170b2e);--card:light-dark(#ffffff,#1f1140);--ink:light-dark(#1d0f38,#f4f2ee);--mute:light-dark(#5a4a7a,#b9aed6);--rule:light-dark(#d9d2e6,#3a2766);--w:#f4f2ee;--g:#2fbf71;--r:#ff5c6c;--o:#ff9f43;--b:#5b8cff}
+:root{color-scheme:light dark;--p:#2f1857;--pd:#1d0f38;--pl:#3b2178;--lav:#c3b2ff;--night:#07051a;--paper:light-dark(#ffffff,#170b2e);--card:light-dark(#ffffff,#1f1140);--ink:light-dark(#1d0f38,#f4f2ee);--mute:light-dark(#5a4a7a,#b9aed6);--rule:light-dark(#d9d2e6,#3a2766);--w:#f4f2ee;--g:#2fbf71;--r:#ff5c6c;--o:#ff9f43;--b:#5b8cff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
@@ -241,3 +241,6 @@ body{font-family:Inter,"Inter fb",system-ui,sans-serif}
 nav .links a.ow{position:relative}
 nav .links a.ow::before{content:"";position:absolute;top:6px;right:-5px;width:8px;height:8px;border-radius:50%;background:#e5293a;box-shadow:0 0 0 2px #05030f}
 @media(max-width:900px){nav .links a.ow::before{top:50%;right:auto;left:30px;margin-top:-12px}}
+
+/* white page (founder 21 Dec 2026): white cards keep a hairline edge so they don't melt into the background */
+section.cc,section.card,table.st,div.best,div.tw,div.empty2,a.nc{border:1px solid light-dark(#e8e4f0,transparent)}
