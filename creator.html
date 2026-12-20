@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <title>OverPRO hub · Overplay</title>
-<meta name="description" content="Overplay OverPRO hub: weekly report, followed players, comparisons, Overplay Value, scouting, predictions and data downloads.">
+<meta name="description" content="Overplay OverPRO hub: your players, live and next matches, the weekly report, ready-made posts, predictions and data downloads.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="OverPRO hub · Overplay">
-<meta property="og:description" content="Overplay OverPRO hub: weekly report, followed players, comparisons, Overplay Value, scouting, predictions and data downloads.">
+<meta property="og:description" content="Overplay OverPRO hub: your players, live and next matches, the weekly report, ready-made posts, predictions and data downloads.">
 <meta property="og:url" content="https://overplay.info/creator.html">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797727090">
-<link rel="stylesheet" href="games.css?v=1797727090">
+<link rel="stylesheet" href="site.css?v=1797732109">
+<link rel="stylesheet" href="games.css?v=1797732109">
 <style>
 
 /* page parts */
@@ -65,47 +65,220 @@
 .pro-skel{height:120px;border-radius:12px;background:#ffffff08}
 @media(max-width:560px){.pro-tbl .pro-pl b,.pro-tbl .pro-pl small{white-space:normal;overflow-wrap:break-word}.pro-tbl th{white-space:normal}.pro-tbl td:has(.pro-pl){min-width:128px}.pro-tbl td,.pro-tbl th{padding-left:5px;padding-right:5px}.pro-tbl .pro-pl{gap:8px}}
 
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
-.tool{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:16px;background:#120a2b;border:1px solid #2c1d57;color:var(--w);text-decoration:none;transition:border-color .15s,background .15s}
-.tool:hover{border-color:var(--lav);background:#170e36}
-.tool.ai{grid-column:1/-1;border-color:#4a3590;background:#170e36}
-.tool i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#c3b2ff1a;color:var(--lav)}
-.tool i svg{width:22px;height:22px}
-.tool b{display:block;font:400 22px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
-.tool span{display:block;color:#b9aed6;font-size:14px;line-height:1.4;margin-top:4px}
-.hub{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
-.hub>div{display:grid;gap:16px;min-width:0}
-.rsel{min-width:180px}
-.perf{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.perf li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:#0c0620}
-.perf .r{font:400 26px/1 Anton,Impact,sans-serif;text-align:center;color:var(--w);padding:8px 0;border-radius:10px;background:#1d1240}
-.perf li:first-child .r{box-shadow:inset 0 0 0 2.5px var(--lav)}
-.perf .why{color:#cfc4ec;font-size:13px;margin-top:3px}
-.perf .m{color:#9d90c6;font-size:12px}
-.facts{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:f}
-.facts li{counter-increment:f;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:15px;line-height:1.5;color:#e9e4f7}
-.facts li::before{content:counter(f);font:400 22px/1.2 Anton,Impact,sans-serif;color:var(--lav)}
-.sur{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.sur li{padding:10px 12px;border-radius:12px;background:#0c0620;font-size:14px}
-.sur .sc{font:400 20px Anton,Impact,sans-serif;color:var(--w);margin:0 6px}
-.sur .p{color:#9d90c6;font-size:12px;margin-top:3px}
-.mini{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.mini li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:#0c0620}
-.mini .num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
-.spark{display:inline-flex;gap:3px;align-items:flex-end;height:22px}
-.spark i{width:6px;border-radius:2px;background:#4a3590}
-.spark i.hi{background:var(--lav)}
-.dl{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.dl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:#0c0620;font-size:14px}
+.hub-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:4px 0 14px}
+.hub-top h1{font:400 clamp(34px,4.6vw,50px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;overflow-wrap:anywhere}
+.hub-top h1 em{font-style:normal;color:var(--lav)}
+.hub-top p{color:#b9aed6;font-size:15px;line-height:1.5;margin-top:10px;max-width:70ch}
+.hub-top p a{color:var(--w);font-weight:700;text-decoration:none;border-bottom:1px solid #4a3590}
+.hub-top p a:hover{border-color:var(--lav)}
+.hub-top .dev{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:6px;background:#ffffff10;color:#9d90c6;font-size:12px;vertical-align:3px}
+.tbar{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #2c1d57;margin:0 0 20px}
+.tbar::-webkit-scrollbar{display:none}
+.tbar a{flex:none;padding:12px 14px;color:#b9aed6;font:600 14px Inter,sans-serif;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tbar a:hover{color:var(--w)}
+.tbar a[aria-current]{color:var(--w);border-color:var(--lav)}
+/* sections */
+.sec{background:#100825;border:1px solid #241850;border-radius:14px;padding:clamp(16px,2vw,20px);min-width:0}
+.sh{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:14px}
+.sh h2{font:400 26px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+.sh p{color:#9d90c6;font-size:13px;line-height:1.4;flex:1 1 200px;margin:0}
+.sh .act{margin-left:auto;align-self:center}
+.h3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.h3 h3{font:400 18px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;color:var(--w)}
+.lnk{color:var(--lav);font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+.lnk:hover{text-decoration:underline}
+a.q{color:inherit;text-decoration:none}
+a.q:hover{text-decoration:underline}
+.mut{color:#9d90c6}
+.rt{display:inline-grid;place-items:center;flex:none;min-width:42px;height:28px;padding:0 6px;border-radius:7px;font:400 17px/1 Anton,Impact,sans-serif;background:#241850;color:var(--w);text-decoration:none;font-variant-numeric:tabular-nums}
+.rt.r8{background:var(--lav);color:#1d0f38}
+.rt.r7{box-shadow:inset 0 0 0 1.5px var(--lav)}
+.rt.r5{color:#ff8f9a}
+.rt.big{min-width:74px;height:54px;font-size:34px;border-radius:12px}
+/* layout */
+.hubg{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.col{display:grid;gap:18px;min-width:0}
+/* live / next / results rail */
+.rhd{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:inline-flex;background:#100825;border:1px solid #241850;border-radius:10px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:7px 12px;border-radius:7px;font:700 13px Inter,sans-serif;color:#b9aed6;white-space:nowrap}
+.seg button:hover{color:var(--w)}
+.seg button[aria-selected=true]{background:#2f1857;color:var(--w)}
+.seg button:focus-visible{outline:2px solid var(--lav)}
+.seg i{font-style:normal;color:#5fd69a;margin-left:5px}
+.rhd .hint{color:#9d90c6;font-size:13px}
+.rhd label{display:flex;align-items:center;gap:7px;color:#cfc4ec;font-size:13px;cursor:pointer}
+.rhd label input{accent-color:#c3b2ff;width:16px;height:16px}
+.rhd .lnk{margin-left:auto}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:#2c1d57 transparent}
+.mt{flex:none;width:206px;scroll-snap-align:start;padding:10px 12px;border-radius:12px;background:#100825;border:1px solid #241850;color:var(--w);text-decoration:none;display:grid;gap:7px}
+.mt:hover{border-color:#6f60a6}
+.mt.mine{border-color:#4a3590;background:#160c34}
+.mt.live{border-color:#5fd69a59}
+.mt-h{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#9d90c6;white-space:nowrap;min-width:0}
+.mt-h>span:first-child{flex:none}
+.mt-h>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tr{display:flex;align-items:center;gap:8px;font-size:14px;color:#cfc4ec}
+.tr .tn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr b{font-variant-numeric:tabular-nums;color:var(--w)}
+.tr.win{color:var(--w);font-weight:700}
+.tr .crest,.crest.s{width:18px;height:18px;flex:none;object-fit:contain}
+.lv{color:#5fd69a;font-weight:700}
+.lv::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#5fd69a;margin-right:5px;vertical-align:1px}
+.rempty{color:#b9aed6;font-size:14px;padding:14px 0}
+.rempty a{color:var(--w)}
+/* best of the week */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px;border-radius:12px;background:linear-gradient(120deg,#2f1857,#1d0f38 75%)}
+.hero .opf-fc{box-shadow:0 0 0 3px var(--lav)}
+.hero h3{font:400 clamp(26px,3vw,34px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+.hero p{color:#cfc4ec;font-size:14px;margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hero .why{color:var(--w);font-weight:700}
+.cred{display:block;color:#8a7db6;font-size:11px;line-height:1.35;margin-top:10px}
+.cred a{color:inherit}
+.stl{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}
+.stl li{display:grid;grid-template-columns:20px auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #1f1442}
+.stl .n{color:#6f60a6;font:400 15px Anton,Impact,sans-serif;text-align:right}
+.nm{min-width:0}
+.nm b,.nm a.q b{display:block;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--w)}
+.nm small{display:block;color:#9d90c6;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm small a{color:inherit}
+.foot{color:#8a7db6;font-size:12px;margin-top:12px}
+.foot a{color:inherit}
+/* post makers */
+.mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mkc{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mkc .pv{display:block;aspect-ratio:4/5;border-radius:10px;background:#1d0f38;overflow:hidden;box-shadow:inset 0 0 0 1px #2c1d57}
+.mkc .pv img{display:block;width:100%;height:100%;object-fit:cover}
+.mkc .pv img:not([src]){visibility:hidden}
+.mkc b{font-weight:700;font-size:15px}
+.mkc small{color:#9d90c6;font-size:12px;line-height:1.35;display:block;min-height:2.7em}
+.mkc small a{color:#cfc4ec}
+.mkb{display:flex;gap:6px}
+.mkb .pro-btn{flex:1;padding:0 8px;font-size:13px;min-height:38px}
+/* weekly report */
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#241850;border-radius:10px;overflow:hidden}
+.kpi a,.kpi div{background:#0c0620;padding:14px 14px 12px;color:var(--w);text-decoration:none;min-width:0}
+.kpi a:hover{background:#140b30}
+.kpi b{display:block;font:400 30px/1 Anton,Impact,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi span{display:block;color:#9d90c6;font-size:12px;margin-top:6px;line-height:1.3}
+.rg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;margin-top:20px}
+.rg>div{min-width:0;display:grid;gap:22px;align-content:start}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bars li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.bar{height:4px;border-radius:2px;background:#241850;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:#6f60a6}
+.bars li:first-child .bar i{background:var(--lav)}
+.why2{color:#cfc4ec;font-size:12px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sur{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sur .sc{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--w);text-decoration:none;min-width:0}
+.sur .sc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sur .sc b{font:400 18px Anton,Impact,sans-serif;flex:none;padding:0 2px}
+.sur .sc:hover span{text-decoration:underline}
+.pb{display:flex;gap:2px;height:7px;margin-top:7px;border-radius:4px;overflow:hidden}
+.pb i{background:#2c1d57;min-width:3px}
+.pb i.on{background:var(--lav)}
+.pbl{display:flex;justify-content:space-between;color:#9d90c6;font-size:11px;margin-top:4px}
+.pbl .on{color:var(--lav);font-weight:700}
+.frm{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.frm li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center}
+.sbar{display:inline-flex;gap:2px;align-items:flex-end;height:22px}
+.sbar i{width:5px;border-radius:1px;background:#4a3590}
+.sbar i.hi{background:var(--lav)}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:f}
+.facts li{counter-increment:f;display:grid;grid-template-columns:26px 1fr;gap:8px;font-size:14px;line-height:1.5;color:#e9e4f7}
+.facts li::before{content:counter(f);font:400 20px/1.2 Anton,Impact,sans-serif;color:var(--lav)}
+.rsel{min-width:170px}
+.rsel select{min-height:38px;font-size:14px}
+/* watchlist */
+.ws{position:relative;margin-bottom:12px}
+.ws input{width:100%;min-height:44px;font:500 16px Inter,sans-serif;padding:8px 12px 8px 38px;border-radius:10px;border:1.5px solid #2c1d57;background:#07051a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239d90c6' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") 12px 50% no-repeat;color:var(--w);outline:none}
+.ws input:focus{border-color:var(--lav)}
+.wres{position:absolute;left:0;right:0;top:100%;z-index:30;margin:4px 0 0;padding:4px;list-style:none;background:#160c34;border:1px solid #4a3590;border-radius:10px;max-height:340px;overflow:auto;box-shadow:0 12px 30px #05030fcc}
+.wres button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 8px;border-radius:8px}
+.wres button:hover,.wres button:focus-visible{background:#ffffff0f}
+.wres .ad{color:var(--lav);font-weight:700;font-size:13px}
+.wres .ad.on{color:#9d90c6}
+.wres p{padding:10px;color:#b9aed6;font-size:14px}
+.wl{list-style:none;margin:0;padding:0;display:grid}
+.wl li{display:grid;grid-template-columns:auto minmax(0,1fr) 74px auto 30px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #1f1442}
+.wl li:last-child{border-bottom:0}
+.spk{display:block;overflow:visible}
+.spk polyline{fill:none;stroke:#c3b2ff;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.spk line{stroke:#4a3590;stroke-width:1;stroke-dasharray:2 3}
+.spk circle{fill:#c3b2ff}
+.wx{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;color:#6f60a6;font-size:20px;line-height:1}
+.wx:hover{background:#ffffff0d;color:var(--w)}
+.wx:focus-visible{outline:2px solid var(--lav)}
+.wempty{padding:4px 0 2px}
+.wempty>p{color:#cfc4ec;font-size:14px;line-height:1.5;margin-bottom:12px}
+.sug{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sug li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 0}
+.fb{all:unset;cursor:pointer;padding:6px 11px;border-radius:8px;font:700 13px Inter,sans-serif;color:var(--w);box-shadow:inset 0 0 0 1.5px #4a3590;white-space:nowrap}
+.fb:hover{box-shadow:inset 0 0 0 1.5px var(--lav)}
+.fb:focus-visible{outline:2px solid var(--lav)}
+/* movers */
+.mvl{list-style:none;margin:0;padding:0;display:grid}
+.mvl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #1f1442}
+.mvl li:last-child{border-bottom:0}
+.dch{font:700 13px Inter,sans-serif;font-variant-numeric:tabular-nums;padding:4px 8px;border-radius:7px;white-space:nowrap;text-decoration:none}
+.dch.up{background:#5fd69a1a}.dch.dn{background:#ff8f9a1a}
+.note2{color:#8a7db6;font-size:12px;line-height:1.45;margin-top:10px}
+.note2 a{color:inherit}
+/* predictions */
+.pd{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
+.pd .big{font:400 46px/1 Anton,Impact,sans-serif;color:var(--w);text-decoration:none}
+.pd .big small{font:400 18px Anton,Impact,sans-serif;color:#9d90c6;margin-left:4px}
+.pd p{color:#cfc4ec;font-size:14px;line-height:1.45}
+.pdl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.pdl a{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:9px;background:#0c0620;color:var(--w);text-decoration:none;font-size:14px}
+.pdl a:hover{background:#160c34}
+.pdl span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdl small{color:#9d90c6;white-space:nowrap}
+/* designs */
+.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dg button{all:unset;cursor:pointer;display:grid;gap:6px;min-width:0}
+.dg .th{display:block;aspect-ratio:4/5;border-radius:9px;background:#1d0f38 center/cover no-repeat;box-shadow:inset 0 0 0 1px #2c1d57}
+.dg button:hover .th{box-shadow:inset 0 0 0 2px var(--lav)}
+.dg button:focus-visible .th{box-shadow:inset 0 0 0 2px var(--lav)}
+.dg b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dg small{color:#9d90c6;font-size:12px}
+.dempty{color:#cfc4ec;font-size:14px;line-height:1.5}
+.dempty .pro-btn{margin-top:12px}
+/* downloads */
+details.sec summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+details.sec summary::-webkit-details-marker{display:none}
+details.sec summary h2{font:400 22px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+details.sec summary small{color:#9d90c6;font-size:13px}
+details.sec summary::after{content:"+";margin-left:auto;color:var(--lav);font:400 24px/1 Inter,sans-serif}
+details.sec[open] summary::after{content:"\2212"}
+.dl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px;max-height:420px;overflow:auto}
+.dl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:9px;background:#0c0620;font-size:14px}
 .dl small{color:#9d90c6}
-.hello{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 .feat div{padding:16px;border-radius:12px;background:#0c0620;border:1px solid #241850;color:#cfc4ec;font-size:14px;line-height:1.45}
 .feat b{display:block;color:var(--w);font-size:16px;margin-bottom:4px}
-.early{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-@media(max-width:980px){.hub{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.feat{grid-template-columns:1fr}.tools{gap:8px}.tool{padding:12px;gap:10px;align-items:center}.tool span{display:none}.tool b{font-size:17px}.tool i{width:36px;height:36px;border-radius:10px}.tool i svg{width:18px;height:18px}}
-@media(max-width:700px){.two-c{grid-template-columns:1fr!important}}
+@media(max-width:980px){
+  .hubg{display:flex;flex-direction:column}
+  .col{display:contents}
+  .hubg .col>*{order:var(--o,9);min-width:0;max-width:100%}
+  .feat{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .stl{grid-template-columns:minmax(0,1fr)}
+  .hero{grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px}
+  .hero .rt.big{grid-column:1;grid-row:2;min-width:0;width:auto}
+  .hero .ht{grid-column:2;grid-row:1/3}
+  .mk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;gap:12px}
+  .mkc{flex:none;width:64vw;max-width:240px;scroll-snap-align:start}
+  .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rg{grid-template-columns:minmax(0,1fr)}
+  .feat{grid-template-columns:1fr}
+  .mt{width:176px}
+  .rhd .lnk{margin-left:0}
+  .wl li{grid-template-columns:auto minmax(0,1fr) auto 30px;grid-template-areas:"f n r x" "f s r x";row-gap:4px}
+  .wl li>.opf-fc{grid-area:f}.wl li>.nm{grid-area:n}.wl li>.spk{grid-area:s}.wl li>.rt{grid-area:r}.wl li>.wx{grid-area:x}
+}
+
 </style>
 </head>
 <body class="g">
@@ -127,18 +300,11 @@
 </nav>
 <main>
   <div class="wrap">
-    <div class="pro-head">
-      <div><span class="pro-chip" id="chip">OverPRO</span><h1 class="gtitle">OverPRO <em>hub</em></h1><p class="gsub" id="sub">Everything Overplay makes for OverPRO members in one place: this week's report, your players, comparisons, Overplay Value, scouting, predictions and data.</p></div>
+    <div class="hub-top" id="top">
+      <div><h1 class="gtitle" id="hello">OverPRO <em>hub</em></h1><p id="sub">Your players, this week's numbers and ready-made posts.</p></div>
+      <a class="pro-btn" id="newd" href="studio.html" hidden>New design</a>
     </div>
-    <div class="tools" role="navigation" aria-label="OverPRO tools">
-      <a class="tool ai" href="ai.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18.5 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg></i><div><b>Overa</b><span>Match previews, post-match breakdowns, scouting reports, comparisons, answers and an AI post creator, on our data</span></div></a>
-      <a class="tool" href="compare.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20c.6-3 2.6-5 5-5s4.4 2 5 5M12 20c.6-3 2.6-5 5-5s4.4 2 5 5"/></svg></i><div><b>Compare players</b><span>Verdict, percentile radar, form, value, similar players</span></div></a>
-      <a class="tool" href="values.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><div><b>Value tracker</b><span>Overplay estimate for every player, risers and fallers</span></div></a>
-      <a class="tool" href="scout.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8 11h6M11 8v6"/></svg></i><div><b>Scouting lists</b><span>Filter by age, minutes, rating, value and per-90 stats</span></div></a>
-      <a class="tool" href="predictions.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></i><div><b>Predictions</b><span>Pick results before kick-off, OverPRO leaderboard</span></div></a>
-      <a class="tool" href="matches.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 9h3v6H3M21 9h-3v6h3"/><circle cx="12" cy="12" r="2.2"/></svg></i><div><b>Match analysis</b><span>Full analysis on every match page, as soon as it's built</span></div></a>
-      <a class="tool" href="studio.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></i><div><b>OverPRO Studio</b><span>Edit any post graphic or start from a template</span></div></a>
-    </div>
+    <div class="tbar" id="tbar" role="navigation" aria-label="OverPRO tools" hidden><a href="creator.html" aria-current="page">Hub</a><a href="matches.html">Matches</a><a href="compare.html">Compare</a><a href="values.html">Value tracker</a><a href="scout.html">Scouting</a><a href="predictions.html">Predictions</a><a href="studio.html">Studio</a></div>
     <div id="out"><div class="pro-skel" aria-hidden="true"></div></div>
   </div>
 </main>
@@ -150,76 +316,354 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797727090"></script>
-<script src="acct.js?v=1797727090"></script>
-<script src="live.js?v=1797727090"></script>
-<script src="follow.js?v=1797727090"></script>
-<script src="pro.js?v=1797727090"></script>
+<script src="games.js?v=1797732109"></script>
+<script src="faces.js?v=1797732109"></script>
+<script src="acct.js?v=1797732109"></script>
+<script src="live.js?v=1797732109"></script>
+<script src="follow.js?v=1797732109"></script>
+<script src="pro.js?v=1797732109"></script>
 <script>
 
 const $ = id => document.getElementById(id), esc = OP.esc, money = OP_PRO.money, POST = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5L5 21"/></svg>`, DL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>`;
-const LGN = { "eng.1": "Premier League", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
+const LGN = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "esp.2": "LaLiga Hypermotion", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
+const DONE = ["FT", "AET", "PEN"];
+const n1 = v => (Math.round(v * 10) / 10).toFixed(1);
+const sgn = (v, d = 2) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
 const dshort = s => new Date(s + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-let REP = null, IDX = [], VAL = null, SC = null;
-const plk = (id, n, t, ti) => `<a class="pro-pl" href="player.html?id=${Number(id)}">${OP.crest(ti)}<span><b>${esc(n)}</b><small>${esc(t || "")}</small></span></a>`;
-const spark = rs => `<span class="spark" aria-hidden="true">${rs.map(r => `<i class="${r >= 7.5 ? "hi" : ""}" style="height:${Math.max(4, Math.round((Math.min(10, r) - 5) / 5 * 22))}px"></i>`).join("")}</span>`;
+const hm = ts => new Date(ts * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+function dayLbl(ts) {
+  const d = new Date(ts * 1000), t = new Date(), k = x => x.toDateString(), o = n => { const x = new Date(t); x.setDate(t.getDate() + n); return k(x); };
+  if (k(d) === k(t)) return "Today"; if (k(d) === o(1)) return "Tomorrow"; if (k(d) === o(-1)) return "Yesterday";
+  return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+}
+const ago = iso => { const s = (Date.now() - Date.parse(iso)) / 1000; if (!isFinite(s)) return ""; if (s < 3600) return Math.max(1, Math.round(s / 60)) + " min ago"; if (s < 86400) return Math.round(s / 3600) + " h ago"; return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
+const PL = id => `player.html?id=${Number(id)}`, MH = id => `match.html?id=${Number(id)}`;
+const rat = (r, cls = "", href = "") => { const c = `rt ${r >= 8 ? "r8" : r >= 7 ? "r7" : r >= 6 ? "r6" : "r5"} ${cls}`; return href ? `<a class="${c}" href="${href}">${n1(r)}</a>` : `<span class="${c}">${n1(r)}</span>`; };
+const face = (id, n, s) => OPFace.html(id, n, s);
+const crestP = id => id ? `crests/${Number(id)}.png` : null;
+const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+let ST = null, HOME = null, MX = [], MXI = {}, REP = null, IDX = [], VAL = {}, VALD = null, SC = {}, SCL = [], FOL = new Set(), CLUBS = new Set(), CSV = null, REC = null;
+let MXS = new Set(), railTab = null, railMine = false, movTab = "up", MK = {}, PMC = {};
+
+/* ---------- clubs that matter to this member: followed clubs + clubs of followed players ---------- */
+function clubs() {
+  CLUBS = new Set(window.OPFOLLOW ? OPFOLLOW.list().map(Number) : []);
+  FOL.forEach(id => { const p = SC[id] || VAL[id]; if (p && p.ti) CLUBS.add(p.ti); });
+}
+const mine = m => CLUBS.has(m.hid) || CLUBS.has(m.aid);
+const liveRow = m => { const L = window.OPLIVE && OPLIVE.get(m.id); return L && OPLIVE.isLive(L) ? L : null; };
+
+/* ---------- header ---------- */
+function header() {
+  const h = new Date().getHours(), gr = h < 5 ? "Evening" : h < 12 ? "Morning" : h < 18 ? "Afternoon" : "Evening";
+  $("hello").innerHTML = `${gr}${ST.username ? `, <em>${esc(ST.username)}</em>` : ""}`;
+  const now = Date.now() / 1000, live = MX.filter(liveRow), nx = MX.filter(m => m.status === "NS" && m.ts > now).sort((a, b) => (mine(b) - mine(a)) || a.ts - b.ts)[0];
+  const bits = [new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })];
+  if (live.length) bits.push(`<a href="#rail" data-rail-go="live">${live.length} live now</a>`);
+  if (nx) bits.push(`next kick-off <a href="${MH(nx.id)}">${esc(nx.h)} v ${esc(nx.a)}</a>, ${dayLbl(nx.ts).toLowerCase().replace(/^(mon|tue|wed|thu|fri|sat|sun)/, w => w[0].toUpperCase() + w.slice(1))} ${hm(nx.ts)}`);
+  if (REP) bits.push(`<a href="#rep">report for ${dshort(REP.from)} – ${dshort(REP.to)}</a> is in`);
+  $("sub").innerHTML = bits.join(" · ") + (ST.dev ? `<span class="dev">local test</span>` : "");
+}
+
+/* ---------- live / next / results ---------- */
+function railSets() {
+  const now = Date.now() / 1000, fav = L => railMine && CLUBS.size ? L.filter(mine) : [...L.filter(mine), ...L.filter(m => !mine(m))];
+  const live = MX.filter(liveRow).sort((a, b) => a.ts - b.ts);
+  const next = MX.filter(m => m.status === "NS" && m.ts > now - 600 && !liveRow(m)).sort((a, b) => a.ts - b.ts);
+  const res = MX.filter(m => { const L = window.OPLIVE && OPLIVE.get(m.id); return (L && OPLIVE.isDone(L)) || (DONE.includes(m.status) && !liveRow(m)); }).sort((a, b) => b.ts - a.ts);
+  return { live: fav(live).slice(0, 18), next: fav(next).slice(0, 18), res: fav(res).slice(0, 18), nx: next[0] };
+}
+function tile(m) {
+  const L = window.OPLIVE && OPLIVE.get(m.id), live = !!liveRow(m), done = (L && OPLIVE.isDone(L)) || DONE.includes(m.status);
+  const hg = L && L.home_goals != null ? L.home_goals : m.hg, ag = L && L.away_goals != null ? L.away_goals : m.ag, sc = (live || done) && hg != null;
+  const w = sc ? (hg > ag ? 0 : hg < ag ? 1 : -1) : -1;
+  const top = live ? `<span class="lv">${esc(OPLIVE.label(L))}</span>` : `<span>${dayLbl(m.ts)} · ${done ? "FT" : hm(m.ts)}</span>`;
+  const row = (id, n, g, i) => `<span class="tr${w === i ? " win" : ""}">${OP.crest(id)}<span class="tn">${esc(n)}</span>${sc ? `<b>${Number(g)}</b>` : ""}</span>`;
+  return `<a class="mt${live ? " live" : ""}${mine(m) ? " mine" : ""}" href="${MH(m.id)}">${`<span class="mt-h">${top}<span>${esc(LGN[m.c] || "")}</span></span>`}${row(m.hid, m.h, hg, 0)}${row(m.aid, m.a, ag, 1)}</a>`;
+}
+function rail() {
+  const S = railSets();
+  if (!railTab) railTab = S.live.length ? "live" : "next";
+  const L = S[railTab], tabs = [["live", `Live${S.live.length ? `<i>${S.live.length}</i>` : ""}`], ["next", "Next up"], ["res", "Results"]];
+  const empty = railTab === "live" ? `Nothing live right now.${S.nx ? ` Next: <a href="${MH(S.nx.id)}">${esc(S.nx.h)} v ${esc(S.nx.a)}</a>, ${dayLbl(S.nx.ts)} ${hm(S.nx.ts)}.` : ""}` : railMine ? "None of your clubs here." : "No matches here.";
+  return `<div class="rhd"><div class="seg" role="tablist" aria-label="Matches">${tabs.map(([k, t]) => `<button type="button" role="tab" data-rail="${k}" aria-selected="${k === railTab}">${t}</button>`).join("")}</div>
+    ${CLUBS.size ? `<label><input type="checkbox" id="railMine"${railMine ? " checked" : ""}> Only my clubs</label>` : `<span class="hint">Follow a club or a player and their matches come first here.</span>`}
+    <a class="lnk" href="matches.html">All matches</a></div>
+    <div class="rail" tabindex="0" aria-label="${railTab === "live" ? "Live matches" : railTab === "next" ? "Next matches" : "Latest results"}">${L.length ? L.map(tile).join("") : `<p class="rempty">${empty}</p>`}</div>`;
+}
+function paintRail() { const el = $("rail"); if (el) el.innerHTML = rail(); }
+
+/* ---------- best of the week (data/home.json) ---------- */
+function scoreLine(mid, tn, opp) {
+  const m = MXI[mid];
+  if (m && DONE.includes(m.status) && m.hg != null) return `<a href="${MH(mid)}">${esc(m.h)} ${m.hg}–${m.ag} ${esc(m.a)}</a>`;
+  return `<a href="${MH(mid)}">${esc(tn)} v ${esc(opp)}</a>`;
+}
+function standouts() {
+  const W = (HOME && HOME.week) || []; if (!W.length) return "";
+  const [r, id, n, pg, ti, tn, opp, mid, c, why] = W[0];
+  const nm = (id, n, pg) => pg ? `<a class="q" href="${PL(id)}"><b>${esc(n)}</b></a>` : `<b>${esc(n)}</b>`;
+  const since = HOME.since ? new Date(HOME.since * 1000).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "";
+  const cr = OPFace.credit(id);
+  return `<section class="sec" id="best" style="--o:2"><div class="sh"><h2>Best of the week</h2><p>Highest single-match Overplay Ratings${since ? ` since ${since}` : ""}, all our competitions</p><button class="pro-btn ghost sm act" type="button" data-wk="1">${POST}Post the top 5</button></div>
+    <article class="hero">${pg ? `<a href="${PL(id)}" aria-hidden="true" tabindex="-1">${face(id, n, 104)}</a>` : face(id, n, 104)}
+      <div class="ht"><h3>${pg ? `<a class="q" href="${PL(id)}">${esc(n)}</a>` : esc(n)}</h3><p>${OP.crest(ti)}<span>${esc(tn)}</span><span class="mut">·</span>${scoreLine(mid, tn, opp)}</p><p><span class="why">${esc(why || "")}</span><span class="mut">${esc(LGN[c] || "")}</span></p>${cr ? `<small class="cred">${esc(cr)}</small>` : ""}</div>
+      ${rat(r, "big", MH(mid))}</article>
+    <ol class="stl">${W.slice(1, 9).map((w, i) => { const [r, id, n, pg, ti, tn, opp, mid, c, why] = w;
+      return `<li><span class="n">${i + 2}</span>${face(id, n, 34)}<span class="nm">${nm(id, n, pg)}<small>${esc(tn)} · ${scoreLine(mid, tn, opp)}${why ? " · " + esc(why) : ""}</small></span>${rat(r, "", MH(mid))}</li>`; }).join("")}</ol>
+    <p class="foot">Each rating opens its match. Player photos: Wikimedia Commons, hover a photo for its credit. <a href="credits.html">All photo credits</a></p></section>`;
+}
+
+/* ---------- ready-made posts (real previews, open as editable layers in Studio) ---------- */
+async function makerSpecs() {
+  const done = MX.filter(m => DONE.includes(m.status) && m.hg != null && (!MXS.size || MXS.has(m.id))).sort((a, b) => b.ts - a.ts);
+  let rm = (CLUBS.size && done.find(mine)) || (HOME && HOME.week && HOME.week[0] && MXI[HOME.week[0][7]]) || done[0];
+  if (rm && (!DONE.includes(rm.status) || (MXS.size && !MXS.has(rm.id)))) rm = done[0];
+  if (rm) {
+    const d = MXS.has(rm.id) && await fetch(`data/mx/${rm.id}.json`).then(r => r.ok ? r.json() : null).catch(() => null), s = (d && d.stats) || {};
+    const rows = [["Expected goals", "xg", v => Number(v).toFixed(2)], ["Possession", "poss", v => v + "%"], ["Shots", "sh"], ["Shots on target", "sot"], ["Corners", "cor"]]
+      .filter(([, k]) => Array.isArray(s[k]) && s[k][0] != null).map(([l, k, f]) => { const [a, b] = s[k]; f = f || String; return [l, f(a), f(b), a > b ? 0 : b > a ? 1 : -1]; });
+    const hw = rm.hg > rm.ag, aw = rm.ag > rm.hg;
+    const head = hw ? `[${rm.h}] beat ${rm.a}` : aw ? `[${rm.a}] win at ${rm.h}` : `${rm.h} and ${rm.a} [share the points]`;
+    MK.res = { title: "Post this result", sub: `<a href="${MH(rm.id)}">${esc(rm.h)} ${rm.hg}–${rm.ag} ${esc(rm.a)}</a> · ${esc(LGN[rm.c] || "")}`,
+      spec: { tag: "Full time", head, sub: `${LGN[rm.c] || ""} · ${new Date(rm.ts * 1000).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`, kind: "duel", a: { name: rm.h, sub: "", big: String(rm.hg), crest: crestP(rm.hid) }, b: { name: rm.a, sub: "", big: String(rm.ag), crest: crestP(rm.aid) }, bigLabel: "Goals", ring: hw ? "a" : aw ? "b" : null, rows, file: "overplay-result" } };
+  }
+  const W = (HOME && HOME.week) || [];
+  if (W.length) MK.wk = { title: "Top performers", sub: `Best ratings of the week, led by <a href="${PL(W[0][1])}">${esc(W[0][2])}</a> (${n1(W[0][0])})`,
+    spec: { tag: "Top performers", head: "The [best performances] of the week", sub: "Overplay Rating · all our competitions", kind: "list", ring: 0, file: "overplay-top-performers", rows: W.slice(0, 7).map((w, i) => [i + 1, w[2], `${w[5]} v ${w[6]}`, n1(w[0]), crestP(w[4])]) } };
+  const su = REP && REP.surprises && REP.surprises[0];
+  if (su) {
+    const res = ["home win", "draw", "away win"][su.res];
+    MK.up = { title: "Biggest upset", sub: `<a href="${MH(su.id)}">${esc(su.h)} ${su.sc[0]}–${su.sc[1]} ${esc(su.a)}</a>: we gave the ${res} ${Math.round(su.p[su.res] * 100)}%`,
+      spec: { tag: "Upset", head: su.res === 1 ? "Nobody saw [this draw] coming" : `${su.res === 0 ? su.h : su.a} [stun] ${su.res === 0 ? su.a : su.h}`, sub: `${su.h} ${su.sc[0]}–${su.sc[1]} ${su.a} · Overplay estimate before kick-off`, kind: "bars", ring: su.res, file: "overplay-upset", items: [[su.h + " win", su.p[0]], ["Draw", su.p[1]], [su.a + " win", su.p[2]]] } };
+  } else if (REP && REP.form && REP.form.length) {
+    MK.up = { title: "In form", sub: "Best average over the last five matches",
+      spec: { tag: "In form", head: "Who is [on fire] right now", sub: "Average Overplay Rating, last five matches", kind: "list", ring: 0, file: "overplay-in-form", rows: REP.form.slice(0, 7).map((x, i) => [i + 1, x.n, `${x.t || ""} · ${x.g} G, ${x.a} A`, x.avg.toFixed(2), crestP(x.ti)]) } };
+  }
+}
+function makers() {
+  const K = Object.keys(MK); if (!K.length) return "";
+  return `<section class="sec" id="make" style="--o:4"><div class="sh"><h2>Ready to post</h2><p>Built from this week's data. Open one in Studio to edit every layer, or download the PNG.</p><a class="lnk act" href="studio.html">Open Studio</a></div>
+    <div class="mk">${K.map(k => `<div class="mkc"><span class="pv"><img id="pv-${k}" alt="Preview: ${esc(MK[k].title)}" width="360" height="450"></span><b>${esc(MK[k].title)}</b><small>${MK[k].sub}</small>
+      <div class="mkb"><button class="pro-btn sm" type="button" data-mk="${k}" data-act="studio">Edit in Studio</button><button class="pro-btn ghost sm" type="button" data-mk="${k}" data-act="dl" aria-label="Download ${esc(MK[k].title)}">${DL}</button></div></div>`).join("")}</div></section>`;
+}
+async function previews() {
+  for (const k of Object.keys(MK)) {
+    try {
+      const cv = await OP_PRO.draw(MK[k].spec, {}), sm = document.createElement("canvas"); sm.width = 360; sm.height = 450;
+      sm.getContext("2d").drawImage(cv, 0, 0, 360, 450);
+      const im = $("pv-" + k); if (im) im.src = sm.toDataURL("image/jpeg", .86);
+    } catch (e) {}
+  }
+}
+
+/* ---------- weekly report ---------- */
 function report() {
   const R = REP;
-  if (!R) return `<section class="pro-card"><div class="ch"><div><h2>Weekly report</h2><p>The first report arrives on Monday.</p></div></div></section>`;
-  const sel = IDX.length > 1 ? `<label class="pro-fld rsel"><span>Week</span><select id="rsel">${IDX.map(d => `<option value="${d}"${d === R.date ? " selected" : ""}>Week to ${dshort(d)}</option>`).join("")}</select></label>` : "";
-  const top = R.top || [], ou = R.surprises || [], fm = R.form || [], mv = R.movers || [];
-  const res = i => ["home win", "draw", "away win"][i];
-  return `<section class="pro-card"><div class="ch"><div><span class="pro-eyb">Weekly OverPRO report</span><h2>${dshort(R.from)} – ${dshort(R.to)}</h2><p>${R.matches} matches in our competitions · built from our data only</p></div>${sel}</div>
-    <div class="ch" style="margin:18px 0 10px"><h3 style="font:400 22px Anton,Impact,sans-serif;text-transform:uppercase;margin:0">Top performances</h3>${top.length ? `<button class="pro-btn ghost sm" type="button" data-post="top">${POST}Make a post</button>` : ""}</div>
-    ${top.length ? `<ol class="perf">${top.map(p => `<li><div class="r">${p.r.toFixed(1)}</div><div style="min-width:0">${plk(p.id, p.n, `${p.t || ""} · ${p.ha === "H" ? "vs" : "at"} ${p.opp} ${p.sc[0]}–${p.sc[1]} · ${LGN[p.lg] || ""}`, p.ti)}${p.why ? `<div class="why">${esc(p.why)}</div>` : ""}</div></li>`).join("")}</ol>` : `<p class="pro-empty">No rated matches this week.</p>`}
-    ${R.facts && R.facts.length ? `<div class="ch" style="margin:22px 0 10px"><h3 style="font:400 22px Anton,Impact,sans-serif;text-transform:uppercase;margin:0">5 facts from the week</h3></div><ol class="facts">${R.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol>` : ""}
-    </section>
-    <div class="two-c" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-    <section class="pro-card"><div class="ch"><div><h2>Surprises</h2><p>Results our estimate gave under 30%${R.record && R.record.n ? ` · favourites won ${R.record.hits} of ${R.record.n}` : ""}</p></div>${ou.length ? `<button class="pro-btn ghost sm" type="button" data-post="sur">${POST}Post</button>` : ""}</div>
-      ${ou.length ? `<ul class="sur">${ou.slice(0, 6).map(m => `<li><a href="match.html?id=${m.id}" style="color:var(--w);text-decoration:none">${esc(m.h)}<span class="sc">${m.sc[0]}–${m.sc[1]}</span>${esc(m.a)}</a><div class="p">${esc(LGN[m.lg] || "")} · we gave ${m.res === 2 ? "an" : "a"} ${res(m.res)} ${Math.round(m.p[m.res] * 100)}%</div></li>`).join("")}</ul>` : `<p class="pro-empty">No big surprises: the favourites mostly delivered.</p>`}</section>
-    <section class="pro-card"><div class="ch"><div><h2>In form</h2><p>Best average, last five matches</p></div>${fm.length ? `<button class="pro-btn ghost sm" type="button" data-post="form">${POST}Post</button>` : ""}</div>
-      ${fm.length ? `<ol class="mini">${fm.map(p => `<li>${plk(p.id, p.n, p.t, p.ti)}${spark(p.rs)}<span class="num">${p.avg.toFixed(2)}</span></li>`).join("")}</ol>` : `<p class="pro-empty">Not enough matches yet.</p>`}</section>
-    </div>
-    ${mv.length ? `<section class="pro-card"><div class="ch"><div><h2>Value movers</h2><p>Overplay estimate, change during the week</p></div></div><ol class="mini">${mv.map(p => `<li>${plk(p.id, p.n, p.t, p.ti)}<span class="num ${p.to > p.from ? "up" : "dn"}">${money(p.from)} → ${money(p.to)}</span></li>`).join("")}</ol></section>` : ""}`;
+  if (!R) return `<section class="sec" id="rep" style="--o:5"><div class="sh"><h2>Weekly report</h2><p>The first report arrives on Monday.</p></div></section>`;
+  const sel = IDX.length > 1 ? `<label class="pro-fld rsel act"><select id="rsel" aria-label="Week">${IDX.map(d => `<option value="${d}"${d === R.date ? " selected" : ""}>Week to ${dshort(d)}</option>`).join("")}</select></label>` : "";
+  const top = R.top || [], ou = R.surprises || [], fm = R.form || [], mv = R.movers || [], rec = R.record;
+  const kp = [`<a href="matches.html"><b>${Number(R.matches) || 0}</b><span>matches in our competitions</span></a>`];
+  if (rec && rec.n) kp.push(`<a href="predictions.html"><b>${Math.round(rec.hits / rec.n * 100)}%</b><span>favourites won, ${rec.hits} of ${rec.n}</span></a>`);
+  if (ou[0]) kp.push(`<a href="${MH(ou[0].id)}"><b>${ou[0].sc[0]}–${ou[0].sc[1]}</b><span>biggest upset, ${esc(ou[0].h)} v ${esc(ou[0].a)}</span></a>`);
+  if (top[0]) kp.push(`<a href="${PL(top[0].id)}"><b>${n1(top[0].r)}</b><span>top rating, ${esc(top[0].n)}</span></a>`);
+  const mx = top.length ? Math.max(...top.map(p => p.r)) : 10;
+  const res = i => ["Home", "Draw", "Away"][i];
+  return `<section class="sec" id="rep" style="--o:5"><div class="sh"><h2>Weekly report</h2><p>${dshort(R.from)} – ${dshort(R.to)} · built only from Overplay data</p>${sel}</div>
+    <div class="kpi">${kp.join("")}</div>
+    <div class="rg"><div>
+      <div><div class="h3"><h3>Top performances</h3>${top.length ? `<button class="pro-btn ghost sm" type="button" data-post="top">${POST}Post</button>` : ""}</div>
+      ${top.length ? `<ol class="bars">${top.map(p => `<li>${face(p.id, p.n, 32)}<span class="nm"><a class="q" href="${PL(p.id)}"><b>${esc(p.n)}</b></a><small>${esc(p.t || "")} · ${p.ha === "H" ? "v" : "at"} ${esc(p.opp)} ${p.sc[0]}–${p.sc[1]}${LGN[p.lg] ? " · " + esc(LGN[p.lg]) : ""}</small><span class="bar"><i style="width:${Math.max(6, Math.round((p.r - 5) / (mx - 5) * 100))}%"></i></span>${p.why ? `<span class="why2" style="display:block">${esc(p.why)}</span>` : ""}</span>${rat(p.r, "", PL(p.id))}</li>`).join("")}</ol>` : `<p class="pro-empty">No rated matches this week.</p>`}</div>
+    </div><div>
+      <div><div class="h3"><h3>Surprises</h3>${ou.length ? `<button class="pro-btn ghost sm" type="button" data-post="sur">${POST}Post</button>` : ""}</div>
+      ${ou.length ? `<ul class="sur">${ou.slice(0, 5).map(m => `<li><a class="sc" href="${MH(m.id)}"><span>${esc(m.h)}</span><b>${m.sc[0]}–${m.sc[1]}</b><span>${esc(m.a)}</span></a>
+        <div class="pb" role="img" aria-label="Our estimate before kick-off: home ${Math.round(m.p[0] * 100)}%, draw ${Math.round(m.p[1] * 100)}%, away ${Math.round(m.p[2] * 100)}%">${m.p.map((x, i) => `<i class="${i === m.res ? "on" : ""}" style="flex:${Math.max(.03, x)}"></i>`).join("")}</div>
+        <div class="pbl">${m.p.map((x, i) => `<span class="${i === m.res ? "on" : ""}">${res(i)} ${Math.round(x * 100)}%</span>`).join("")}</div></li>`).join("")}</ul><p class="note2">Bars: our estimate before kick-off. Lavender: what happened.</p>` : `<p class="pro-empty">No big surprises: the favourites mostly delivered.</p>`}</div>
+      <div><div class="h3"><h3>In form</h3>${fm.length ? `<button class="pro-btn ghost sm" type="button" data-post="form">${POST}Post</button>` : ""}</div>
+      ${fm.length ? `<ol class="frm">${fm.slice(0, 6).map(p => `<li>${face(p.id, p.n, 30)}<span class="nm"><a class="q" href="${PL(p.id)}"><b>${esc(p.n)}</b></a><small>${esc(p.t || "")}</small></span><span class="sbar" aria-label="Last five ratings: ${p.rs.join(", ")}">${p.rs.map(r => `<i class="${r >= 7.5 ? "hi" : ""}" style="height:${Math.max(3, Math.round((Math.min(10, r) - 5) / 5 * 22))}px"></i>`).join("")}</span><b style="font-variant-numeric:tabular-nums">${p.avg.toFixed(2)}</b></li>`).join("")}</ol>` : `<p class="pro-empty">Not enough matches yet.</p>`}</div>
+    </div></div>
+    ${R.facts && R.facts.length ? `<div style="margin-top:22px"><div class="h3"><h3>Five facts from the week</h3></div><ol class="facts">${R.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ol></div>` : ""}
+    ${mv.length ? `<div style="margin-top:22px"><div class="h3"><h3>Value movers</h3><a class="lnk" href="values.html">Value tracker</a></div><ol class="mvl">${mv.map(p => `<li>${face(p.id, p.n, 30)}<span class="nm"><a class="q" href="${PL(p.id)}"><b>${esc(p.n)}</b></a><small>${esc(p.t || "")}</small></span><a class="dch ${p.to > p.from ? "up" : "dn"}" href="values.html">${money(p.from)} → ${money(p.to)}</a></li>`).join("")}</ol></div>` : ""}
+  </section>`;
 }
-function followed(fol) {
-  const L = [...fol].map(id => { const v = VAL && VAL.players.find(p => p.id === id), s = SC && SC[id]; return { id, v, s }; }).filter(x => x.v || x.s);
-  return `<section class="pro-card"><div class="ch"><div><h2>Your players</h2><p>${L.length ? "Followed players: rating, form and value" : "Follow players in the Value tracker to see them here."}</p></div><a class="pro-btn ghost sm" href="values.html">${L.length ? "Manage" : "Find players"}</a></div>
-    ${L.length ? `<ol class="mini">${L.map(({ id, v, s }) => { const n = (s && s.n) || (v && v.n), t = (s && s.t) || (v && v.t), ti = (s && s.ti) || (v && v.ti), tr = s && s.f && s.f.trend; return `<li>${plk(id, n, `${t || ""}${s && s.r ? " · rating " + s.r.toFixed(1) : ""}${tr != null ? ` · form ${tr > 0 ? "+" : ""}${tr.toFixed(2)}` : ""}`, ti)}<span class="num">${v ? money(v.v) + (v.dv ? ` <span class="${v.dv > 0 ? "up" : "dn"}">${v.dv > 0 ? "▲" : "▼"}</span>` : "") : "–"}</span></li>`; }).join("")}</ol>` : ""}</section>`;
+
+/* ---------- your players ---------- */
+const pm = id => PMC[id] || (PMC[id] = fetch(`data/pm/${Number(id)}.json`).then(r => r.ok ? r.json() : null).catch(() => null));
+function spark(rs) {
+  if (rs.length < 2) return `<span class="mut" style="font-size:12px">–</span>`;
+  const W = 74, H = 28, x = i => 2 + i * (W - 6) / (rs.length - 1), y = r => H - 3 - (Math.max(5, Math.min(9.5, r)) - 5) / 4.5 * (H - 6);
+  return `<svg class="spk" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Last ${rs.length} ratings: ${rs.map(n1).join(", ")}"><line x1="0" x2="${W}" y1="${y(7).toFixed(1)}" y2="${y(7).toFixed(1)}"/><polyline points="${rs.map((r, i) => `${x(i).toFixed(1)},${y(r).toFixed(1)}`).join(" ")}"/><circle cx="${x(rs.length - 1).toFixed(1)}" cy="${y(rs[rs.length - 1]).toFixed(1)}" r="3"/></svg>`;
 }
+function pinfo(id) { const s = SC[id], v = VAL[id]; return { n: (s && s.n) || (v && v.n) || "Player", t: (s && s.t) || (v && v.t) || "", ti: (s && s.ti) || (v && v.ti), s, v }; }
+function watchRow(id, P) {
+  const { n, t, s, v } = pinfo(id), M = (P && P.m || []).filter(x => x[8] != null), rs = M.slice(0, 8).map(x => x[8]).reverse(), last = M[0];
+  const tr = s && s.f && s.f.trend;
+  const sub = [esc(t), v ? `<a href="values.html">${money(v.v)}</a>` : ""].filter(Boolean).join(" · ");
+  return `<li>${face(id, n, 38)}<span class="nm"><a class="q" href="${PL(id)}"><b>${esc(n)}</b></a><small>${sub}</small></span><span class="spk" title="${tr != null ? `Form ${sgn(tr)}: last five against season average` : ""}">${spark(rs)}${tr != null ? `<small class="${tr > 0 ? "up" : tr < 0 ? "dn" : ""}" style="display:block;font-size:11px;font-weight:700;text-align:right">form ${sgn(tr)}</small>` : ""}</span>
+    ${last ? `<a class="rt ${last[8] >= 8 ? "r8" : last[8] >= 7 ? "r7" : last[8] >= 6 ? "r6" : "r5"}" href="${PL(id)}" title="Last match: ${esc(last[4] === "H" ? "v" : "at")} ${esc(last[3])}, ${esc(last[0])}">${n1(last[8])}</a>` : `<span class="rt">–</span>`}
+    <button class="wx" type="button" data-unf="${id}" aria-label="Stop following ${esc(n)}">×</button></li>`;
+}
+function suggestions() {
+  const L = SCL.filter(p => p.mi >= 600 && p.f && p.f.l5 != null && !FOL.has(p.id)).sort((a, b) => b.f.l5 - a.f.l5).slice(0, 5);
+  if (!L.length) return "";
+  return `<div class="h3" style="margin-top:6px"><h3 style="font-size:15px">In form right now</h3></div><ul class="sug">${L.map(p => `<li>${face(p.id, p.n, 32)}<span class="nm"><a class="q" href="${PL(p.id)}"><b>${esc(p.n)}</b></a><small>${esc(p.t)} · last five avg ${p.f.l5.toFixed(2)}</small></span>${rat(p.r, "", PL(p.id))}<button class="fb" type="button" data-fol="${p.id}" aria-label="Follow ${esc(p.n)}">Follow</button></li>`).join("")}</ul>`;
+}
+function watch() {
+  const ids = [...FOL].filter(id => SC[id] || VAL[id]);
+  return `<section class="sec" id="watch" style="--o:3"><div class="sh"><h2>Your players</h2><p>${ids.length ? `${ids.length} followed · last eight ratings, newest on the right` : "Build a watchlist: ratings, form and value in one glance"}</p>${ids.length ? `<a class="lnk act" href="values.html">Value tracker</a>` : ""}</div>
+    <div class="ws"><input id="wq" type="search" autocomplete="off" placeholder="Add a player to follow" aria-label="Search players to follow" aria-controls="wres"><ul class="wres" id="wres" hidden></ul></div>
+    ${ids.length ? `<ul class="wl" id="wl">${ids.map(id => watchRow(id, null)).join("")}</ul>` : `<div class="wempty"><p>Follow players you cover and they show up here with their latest ratings, form and Overplay Value. Their clubs' matches move to the front of the match strip.</p>${suggestions()}</div>`}</section>`;
+}
+async function fillWatch() {
+  const ids = [...FOL].filter(id => SC[id] || VAL[id]), el = $("wl"); if (!el || !ids.length) return;
+  const P = await Promise.all(ids.map(pm));
+  if ($("wl")) $("wl").innerHTML = ids.map((id, i) => watchRow(id, P[i])).join("");
+}
+function search(q) {
+  const box = $("wres"); if (!box) return;
+  q = norm(q).trim(); if (q.length < 2) { box.hidden = true; box.innerHTML = ""; return; }
+  const L = SCL.filter(p => p._k.includes(q)).sort((a, b) => (b._k.startsWith(q) - a._k.startsWith(q)) || b.mi - a.mi).slice(0, 8);
+  box.innerHTML = L.length ? L.map(p => `<li><button type="button" data-fol="${p.id}">${face(p.id, p.n, 30)}<span class="nm"><b>${esc(p.n)}</b><small>${esc(p.t)} · ${esc(p.pos || "")} · ${p.age || "–"} · rating ${n1(p.r)}</small></span><span class="ad${FOL.has(p.id) ? " on" : ""}">${FOL.has(p.id) ? "Following" : "Follow"}</span></button></li>`).join("") : `<li><p>No player found in our database.</p></li>`;
+  box.hidden = false;
+}
+
+/* ---------- form and value movers ---------- */
+function movers() {
+  const base = SCL.filter(p => p.mi >= 600 && p.f && p.f.trend != null && p.f.l5 != null);
+  const vm = Object.values(VAL).filter(p => p.dv);
+  const tabs = [["up", "Form up"], ["dn", "Form down"]].concat(vm.length ? [["val", "Value"]] : []);
+  if (!tabs.some(t => t[0] === movTab)) movTab = "up";
+  let rows = "";
+  if (movTab === "val") rows = vm.sort((a, b) => Math.abs(b.dv) - Math.abs(a.dv)).slice(0, 6).map(p => `<li>${face(p.id, p.n, 32)}<span class="nm"><a class="q" href="${PL(p.id)}"><b>${esc(p.n)}</b></a><small>${esc(p.t)} · ${money(p.v)}</small></span><a class="dch ${p.dv > 0 ? "up" : "dn"}" href="values.html">${p.dv > 0 ? "+" : "−"}${money(Math.abs(p.dv))}</a></li>`).join("");
+  else rows = [...base].sort((a, b) => movTab === "up" ? b.f.trend - a.f.trend : a.f.trend - b.f.trend).slice(0, 6).map(p => `<li>${face(p.id, p.n, 32)}<span class="nm"><a class="q" href="${PL(p.id)}"><b>${esc(p.n)}</b></a><small>${esc(p.t)} · last five ${p.f.l5.toFixed(2)}, season ${p.f.avg.toFixed(2)}</small></span><a class="dch ${p.f.trend > 0 ? "up" : "dn"}" href="${PL(p.id)}">${sgn(p.f.trend)}</a></li>`).join("");
+  const vNote = VALD && !vm.length ? ` Value moves show here from the next value update (current estimate: ${esc(dshort(VALD.updated))}).` : "";
+  return `<section class="sec" id="mov" style="--o:6"><div class="sh"><h2>Movers</h2><p>Last five matches against the season average, 600+ minutes</p></div>
+    <div class="seg" role="tablist" aria-label="Movers" style="margin-bottom:8px">${tabs.map(([k, t]) => `<button type="button" role="tab" data-mov="${k}" aria-selected="${k === movTab}">${t}</button>`).join("")}</div>
+    ${rows ? `<ol class="mvl">${rows}</ol>` : `<p class="pro-empty">Not enough matches yet.</p>`}
+    <p class="note2">${base.length.toLocaleString("en-GB")} players qualify. <a href="scout.html">Filter them in Scouting</a>.${vNote}</p></section>`;
+}
+
+/* ---------- predictions ---------- */
+async function predData() {
+  let picks = {}, pos = null, pts = null, tot = null;
+  if (OP_PRO.dev()) { try { picks = JSON.parse(localStorage.getItem("op.dev.picks") || "{}") || {}; } catch (e) {} }
+  else {
+    try {
+      const s = await ACCT.ready;
+      if (s.sb && s.user) {
+        const { data } = await s.sb.from("pro_picks").select("fixture_id,pick"); (data || []).forEach(r => picks[r.fixture_id] = r.pick);
+        const lb = await s.sb.rpc("pro_leaderboard", { p_scope: "season" });
+        if (!lb.error && Array.isArray(lb.data)) { tot = lb.data.length; const i = lb.data.findIndex(r => r.username === ST.username); if (i >= 0) { pos = i + 1; pts = lb.data[i].points; } }
+      }
+    } catch (e) {}
+  }
+  return { picks, pos, pts, tot };
+}
+function preds(D) {
+  const now = Date.now() / 1000, open = MX.filter(m => m.status === "NS" && m.ts > now && m.ts < now + 8 * 86400 && !D.picks[m.id]).sort((a, b) => (mine(b) - mine(a)) || a.ts - b.ts);
+  const made = Object.keys(D.picks).length;
+  const big = D.pos ? `<a class="big" href="predictions.html">#${D.pos}<small>of ${D.tot}</small></a>` : `<a class="big" href="predictions.html">${open.length}<small>open</small></a>`;
+  const txt = D.pos ? `${D.pts} point${D.pts === 1 ? "" : "s"} this season. ${open.length} match${open.length === 1 ? "" : "es"} still open to pick in the next eight days.`
+    : `${open.length === 1 ? "match" : "matches"} open to pick in the next eight days.${made ? ` You have made ${made} pick${made === 1 ? "" : "s"}; you join the leaderboard once they are scored.` : " One point for every correct result."}`;
+  return `<section class="sec" id="pred" style="--o:7"><div class="sh"><h2>Predictions</h2><a class="lnk act" href="predictions.html">Make picks</a></div>
+    <div class="pd">${big}<p>${txt}</p></div>
+    ${open.length ? `<ul class="pdl">${open.slice(0, 3).map(m => `<li><a href="predictions.html"><span>${esc(m.h)} v ${esc(m.a)}</span><small>${dayLbl(m.ts)} ${hm(m.ts)}</small></a></li>`).join("")}</ul>` : ""}
+    ${REC && REC.all ? `<p class="note2">Our own pre-match estimate: <a href="predictions.html">${(REC.all.acc * 100).toFixed(1)}% right over ${REC.all.n.toLocaleString("en-GB")} matches</a> this season.</p>` : ""}</section>`;
+}
+
+/* ---------- recent designs (Studio's own saves: account rows, plus designs kept on this device) ---------- */
+async function designList() {
+  let L = [];
+  if (!OP_PRO.dev()) { try { const s = await ACCT.ready; if (s.sb && s.user) { const r = await s.sb.from("studio_designs").select("id,title,format,thumb,updated_at").order("updated_at", { ascending: false }).limit(6); if (!r.error && r.data) L = r.data; } } catch (e) {} }
+  try {
+    // only read the device library when it already exists (never create Studio's database from here)
+    if (window.indexedDB && indexedDB.databases && (await indexedDB.databases()).some(d => d.name === "op-studio")) {
+      L = L.concat(await new Promise(ok => {
+        const q = indexedDB.open("op-studio");
+        q.onsuccess = () => { const db = q.result; if (!db.objectStoreNames.contains("designs")) { db.close(); ok([]); return; } const g = db.transaction("designs").objectStore("designs").getAll(); g.onsuccess = () => { db.close(); ok((g.result || []).map(x => ({ id: x.id, title: x.title, format: x.format, thumb: x.thumb, updated_at: x.updated_at }))); }; g.onerror = () => { db.close(); ok([]); }; };
+        q.onerror = () => ok([]); q.onblocked = () => ok([]);
+      }));
+    }
+  } catch (e) {}
+  return L.sort((a, b) => String(b.updated_at || "").localeCompare(String(a.updated_at || ""))).slice(0, 4);
+}
+function designs(L) {
+  const th = t => typeof t === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(t) ? ` style="background-image:url('${t}')"` : "";
+  return `<section class="sec" id="des" style="--o:8"><div class="sh"><h2>Recent designs</h2><a class="lnk act" href="studio.html">All designs</a></div>
+    ${L.length ? `<div class="dg">${L.map(d => `<button type="button" data-design="${esc(d.id)}"><span class="th"${th(d.thumb)}></span><b>${esc(d.title || "Untitled design")}</b><small>${esc(ago(d.updated_at))}</small></button>`).join("")}</div>`
+      : `<div class="dempty">Nothing saved yet. Start from a ready-made post above, or open a blank canvas.<br><a class="pro-btn ghost sm" href="studio.html">Start a design</a></div>`}</section>`;
+}
+
+/* ---------- data downloads ---------- */
 function downloads(ix) {
   if (!ix || !ix.files || !ix.files.length) return "";
-  return `<section class="pro-card" id="data"><div class="ch"><div><h2>Data downloads</h2><p>CSV, updated ${esc(dshort(ix.updated))}. Credit Overplay when you publish.</p></div></div><ul class="dl">${ix.files.map(f => `<li><span>${esc(f.title)}<br><small>${f.rows} rows</small></span><button class="pro-btn ghost sm" type="button" data-dl="${esc(f.f)}" aria-label="Download ${esc(f.title)}">${DL}CSV</button></li>`).join("")}</ul></section>`;
+  return `<details class="sec" id="data" style="--o:9"><summary><h2>Data downloads</h2><small>${ix.files.length} CSV files · updated ${esc(dshort(ix.updated))}</small></summary><p class="note2">Credit Overplay when you publish.</p><ul class="dl">${ix.files.map(f => `<li><span>${esc(f.title)}<br><small>${Number(f.rows).toLocaleString("en-GB")} rows</small></span><button class="pro-btn ghost sm" type="button" data-dl="${esc(f.f)}" aria-label="Download ${esc(f.title)}">${DL}CSV</button></li>`).join("")}</ul></details>`;
 }
-async function loadReport(date) {
-  const r = await OP_PRO.file(`reports/${date}.json`);
-  if (r) { REP = r; $("rep").innerHTML = report(); }
-}
-document.addEventListener("change", e => { if (e.target.id === "rsel") loadReport(e.target.value); });
-document.addEventListener("click", async e => {
-  const d = e.target.closest("[data-dl]"); if (d) { d.disabled = true; await OP_PRO.download("csv/" + d.dataset.dl, "overplay-" + d.dataset.dl); d.disabled = false; return; }
-  const p = e.target.closest("[data-post]"); if (!p || !REP) return;
-  const wk = `Week ${dshort(REP.from)} – ${dshort(REP.to)} · Overplay Rating`;
-  if (p.dataset.post === "top") OP_PRO.post({ tag: "Top performances", head: "The [best performances] of the week", sub: wk, kind: "list", ring: 0, file: "overplay-top-performances", rows: REP.top.slice(0, 7).map((x, i) => [i + 1, x.n, `${x.t || ""} · ${x.ha === "H" ? "vs" : "at"} ${x.opp}`, x.r.toFixed(1), x.ti ? `crests/${x.ti}.png` : null]) });
-  if (p.dataset.post === "form") OP_PRO.post({ tag: "In form", head: "Who is [on fire] right now", sub: "Average Overplay Rating, last five matches", kind: "list", ring: 0, file: "overplay-in-form", rows: REP.form.slice(0, 7).map((x, i) => [i + 1, x.n, `${x.t || ""} · ${x.g} G, ${x.a} A`, x.avg.toFixed(2), x.ti ? `crests/${x.ti}.png` : null]) });
-  if (p.dataset.post === "sur") { const m = REP.surprises[0]; OP_PRO.post({ tag: "Upset", head: `${m.res === 1 ? "Nobody saw [this draw] coming" : `${(m.res === 0 ? m.h : m.a)} [stun] ${(m.res === 0 ? m.a : m.h)}`}`, sub: `${m.h} ${m.sc[0]}–${m.sc[1]} ${m.a} · Overplay estimate before kick-off`, kind: "bars", ring: m.res, file: "overplay-upset", items: [[m.h + " win", m.p[0]], ["Draw", m.p[1]], [m.a + " win", m.p[2]]] }); }
+
+/* ---------- events ---------- */
+async function loadReport(date) { const r = await OP_PRO.file(`reports/${date}.json`); if (r) { REP = r; $("rep").outerHTML = report(); } }
+document.addEventListener("change", e => {
+  if (e.target.id === "rsel") loadReport(e.target.value);
+  if (e.target.id === "railMine") { railMine = e.target.checked; paintRail(); }
 });
+let qT; document.addEventListener("input", e => { if (e.target.id === "wq") { clearTimeout(qT); const v = e.target.value; qT = setTimeout(() => search(v), 120); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("wres") && !$("wres").hidden) { $("wres").hidden = true; $("wq").focus(); } });
+async function setFollow(id, on) {
+  const now = FOL.has(id); if (now === on) return;
+  const res = await OP_PRO.follows.toggle(id); FOL = await OP_PRO.follows.list();
+  clubs(); $("watch").outerHTML = watch(); fillWatch(); paintRail();
+  OP.toast(res ? `Following ${pinfo(id).n}` : `Stopped following ${pinfo(id).n}`);
+}
+document.addEventListener("click", async e => {
+  if (!e.target.closest(".ws") && $("wres")) $("wres").hidden = true;
+  const t = e.target.closest("[data-rail],[data-rail-go],[data-mov],[data-fol],[data-unf],[data-mk],[data-design],[data-dl],[data-post],[data-wk]"); if (!t) return;
+  const D = t.dataset;
+  if (D.rail || D.railGo) { railTab = D.rail || D.railGo; paintRail(); if (D.railGo) { e.preventDefault(); $("rail").scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
+  if (D.mov) { movTab = D.mov; $("mov").outerHTML = movers(); return; }
+  if (D.fol) { const id = +D.fol; await setFollow(id, !FOL.has(id)); return; }
+  if (D.unf) { await setFollow(+D.unf, false); return; }
+  if (D.mk) { const m = MK[D.mk]; if (!m) return;
+    if (D.act === "dl") { OP_PRO.post(m.spec); return; }
+    try { sessionStorage.setItem("op.studio.spec", JSON.stringify(Object.assign({}, m.spec, { ring: m.spec.ring == null ? "a" : m.spec.ring }))); } catch (err) {}
+    location.href = "studio.html"; return; }
+  if (D.design) { try { localStorage.setItem("op.studio.v3.cur", D.design); sessionStorage.setItem("op.studio.home", "1"); } catch (err) {} location.href = "studio.html?edit"; return; }
+  if (D.dl) { t.disabled = true; await OP_PRO.download("csv/" + D.dl, "overplay-" + D.dl); t.disabled = false; return; }
+  if (D.wk && MK.wk) { OP_PRO.post(MK.wk.spec); return; }
+  if (!D.post || !REP) return;
+  const wk = `Week ${dshort(REP.from)} – ${dshort(REP.to)} · Overplay Rating`;
+  if (D.post === "top") OP_PRO.post({ tag: "Top performances", head: "The [best performances] of the week", sub: wk, kind: "list", ring: 0, file: "overplay-top-performances", rows: REP.top.slice(0, 7).map((x, i) => [i + 1, x.n, `${x.t || ""} · ${x.ha === "H" ? "vs" : "at"} ${x.opp}`, x.r.toFixed(1), crestP(x.ti)]) });
+  if (D.post === "form") OP_PRO.post({ tag: "In form", head: "Who is [on fire] right now", sub: "Average Overplay Rating, last five matches", kind: "list", ring: 0, file: "overplay-in-form", rows: REP.form.slice(0, 7).map((x, i) => [i + 1, x.n, `${x.t || ""} · ${x.g} G, ${x.a} A`, x.avg.toFixed(2), crestP(x.ti)]) });
+  if (D.post === "sur" && MK.up && REP.surprises && REP.surprises.length) OP_PRO.post(MK.up.spec);
+});
+
+/* ---------- boot ---------- */
 (async () => {
-  const st = await OP_PRO.status();
+  const st = ST = await OP_PRO.status();
   if (!st.creator) {
     $("out").innerHTML = OP_PRO.lock({ title: st.signedIn ? "Get OverPRO to open your hub" : "Sign in for OverPRO", text: "OverPRO members get a weekly report every Monday, the full match analysis as soon as it's built, player comparisons with the Overplay verdict, Overplay Value, scouting lists, the prediction leaderboard, data downloads and one-click post graphics. OverPRO is €9.99 / month, cancel any time.", signedIn: st.signedIn })
-      + `<div class="feat"><div><b>Weekly report</b>Top 10 performances with reasons, surprises against our estimate, players in form, value movers and five stat facts.</div><div><b>Early match analysis</b>The full OverPRO analysis on every match page as soon as it's built. Everyone else sees a teaser.</div><div><b>Post graphics</b>Every list and comparison turns into a 1080 × 1350 post in Overplay's style, with your name on it.</div></div>`;
+      + `<div class="feat"><div><b>Weekly report</b>Top 10 performances with reasons, surprises against our estimate, players in form, value movers and five stat facts.</div><div><b>Your players</b>Follow the players you cover: latest ratings, form and Overplay Value on one screen.</div><div><b>Ready-made posts</b>This week's results and lists as 1080 × 1350 posts, editable in OverPRO Studio.</div></div>`;
     return;
   }
-  $("chip").textContent = st.dev ? "OverPRO · local test" : "OverPRO";
-  $("sub").innerHTML = `Welcome back${st.username ? ", <b style='color:var(--w)'>@" + esc(st.username) + "</b>" : ""}. Your report, your players and every OverPRO tool in one place.`;
-  const [ix, val, sc, fol, csv] = await Promise.all([OP_PRO.file("reports/index.json"), OP_PRO.file("values/latest.json"), OP_PRO.file("scout/players.json"), OP_PRO.follows.list(), OP_PRO.file("csv/index.json")]);
-  VAL = val; if (sc) { SC = {}; sc.players.forEach(p => SC[p.id] = p); }
+  $("tbar").hidden = false; $("newd").hidden = false;
+  const J = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [home, mx, rec, ix, val, sc, fol, csv, mxi] = await Promise.all([J("data/home.json"), J("data/matches.json"), J("data/predrec.json"), OP_PRO.file("reports/index.json"), OP_PRO.file("values/latest.json"), OP_PRO.file("scout/players.json"), OP_PRO.follows.list(), OP_PRO.file("csv/index.json"), J("data/mxi.json"), OPFace.ready]);
+  if (Array.isArray(mxi)) MXS = new Set(mxi.map(Number));
+  HOME = home; REC = rec; FOL = fol || new Set(); CSV = csv;
+  ((mx && mx.comps) || []).forEach(c => (c.matches || []).forEach(m => { const o = Object.assign({ c: c.code }, m); MX.push(o); MXI[m.id] = o; }));
+  if (val) { VALD = val; val.players.forEach(p => VAL[p.id] = p); }
+  if (sc) { SCL = sc.players; SCL.forEach(p => { SC[p.id] = p; p._k = norm(p.n + " " + (p.s || "")); }); }
   IDX = (ix && ix.reports) || [];
   if (IDX.length) REP = await OP_PRO.file(`reports/${IDX[0]}.json`);
-  $("out").innerHTML = `<div class="hub"><div id="rep">${report()}</div><div>${followed(fol)}
-    <section class="pro-card early"><div><span class="pro-eyb">Early access</span><h2 style="margin-top:6px">Match analysis</h2><p class="pro-note" style="margin-top:6px">Open any match: OverPRO members get the full analysis as soon as it's built.</p></div><a class="pro-btn ghost sm" href="matches.html">Matches</a></section>
-    ${downloads(csv)}</div></div>`;
+  if (window.OPFOLLOW) await Promise.race([OPFOLLOW.ready, new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+  clubs(); header();
+  await makerSpecs();
+  const [pd, ds] = await Promise.all([predData(), designList()]);
+  $("out").innerHTML = `<section id="rail" aria-label="Matches">${rail()}</section>
+    <div class="hubg"><div class="col">${standouts()}${makers()}${report()}</div>
+    <div class="col">${watch()}${movers()}${preds(pd)}${designs(ds)}${downloads(csv)}</div></div>`;
+  fillWatch(); previews();
+  if (window.OPLIVE) { OPLIVE.realtime(); OPLIVE.on(() => { paintRail(); header(); }); }
+  if (window.OPFOLLOW) OPFOLLOW.on(() => { clubs(); paintRail(); });
 })();
 
 </script>
