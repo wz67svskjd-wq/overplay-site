@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797716544">
-<link rel="stylesheet" href="games.css?v=1797716544">
+<link rel="stylesheet" href="site.css?v=1797725651">
+<link rel="stylesheet" href="games.css?v=1797725651">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.cr{padding:40px max(4vw,16px) 64px}
@@ -64,7 +64,7 @@ table.pc td small{display:block;font-weight:400;color:var(--mute);font-size:12px
 </nav>
 <main class="cr"><div class="wrap">
 <h1>Photo credits</h1>
-<p class="lead">Player photos on Overplay come from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, where photographers share their work under free licences (CC0, public domain, CC BY and CC BY-SA). We show each photo as a small round crop and credit it here. We do not use agency or club photos.</p>
+<p class="lead">Player photos on Overplay come from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, where photographers share their work under free licences (CC0, public domain, CC BY and CC BY-SA). We crop each photo to the player's face (the crop keeps the photo's licence) and credit it here. We do not use agency or club photos.</p>
 <p class="lead">Is one of these your photo and the credit is wrong? Write to <a href="mailto:overplayteam@overplay.info">overplayteam@overplay.info</a> and we will fix or remove it.</p>
 <div class="tools"><input id="q" type="search" placeholder="Find a player, club or author" aria-label="Find a player, club or author"><span id="n"></span></div>
 <div class="tw"><table class="pc"><thead><tr><th>Player</th><th>Photo by</th><th>Licence</th><th class="src">Source</th></tr></thead><tbody id="rows"><tr><td colspan="4">Loading credits…</td></tr></tbody></table></div>
@@ -74,19 +74,18 @@ table.pc td small{display:block;font-weight:400;color:var(--mute);font-size:12px
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
-    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a></p>
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797716544"></script>
-<script src="acct.js?v=1797716544"></script>
-<script src="live.js?v=1797716544"></script>
-<script src="follow.js?v=1797716544"></script>
+<script src="games.js?v=1797725651"></script>
+<script src="acct.js?v=1797725651"></script>
+<script src="live.js?v=1797725651"></script>
+<script src="follow.js?v=1797725651"></script>
 <script>
 
 const { esc } = OP;
 const $ = id => document.getElementById(id);
-const WMC = "https://upload.wikimedia.org/wikipedia/commons/thumb/";
 let C = null, F = null, lim = 200;
 Promise.all([fetch("data/face_credits.json").then(r => r.ok ? r.json() : null).catch(() => null), fetch("data/faces.json").then(r => r.ok ? r.json() : null).catch(() => null)]).then(([c, f]) => {
   C = c; F = f;
@@ -94,13 +93,13 @@ Promise.all([fetch("data/face_credits.json").then(r => r.ok ? r.json() : null).c
   draw();
 });
 const norm = s => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
-function src(id) { const f = F && F.p[id]; if (!f) return ""; const t = f[0]; return t[0] === "!" ? WMC + t.slice(1) : WMC + t + "/" + F.w + "px-" + t.split("/").pop(); }
+function src(id) { const f = F && F.p[id]; return f ? `pf/${Number(id)}.jpg?${f[2] || F.v || ""}` : ""; }
 function draw() {
   const q = norm($("q").value.trim());
   const all = C.c.filter(r => !q || norm(r[1] + " " + r[2] + " " + r[3]).indexOf(q) >= 0);
   $("n").textContent = `${all.length} photo${all.length === 1 ? "" : "s"}${C.at ? ", checked " + new Date(C.at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : ""}`;
   $("rows").innerHTML = all.slice(0, lim).map(r => { const l = C.lic[r[4]] || ["", ""], s = src(r[0]);
-    return `<tr><td class="p"><span class="fc">${s ? `<img src="${esc(s)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</span><span><a href="player.html?id=${Number(r[0])}">${esc(r[1])}</a><small>${esc(r[2])}</small></span></td><td>${esc(r[3])}</td><td>${l[1] ? `<a href="${esc(l[1])}" rel="license noopener" target="_blank">${esc(l[0])}</a>` : esc(l[0])}</td><td class="src"><a href="${esc(r[5])}" target="_blank" rel="noopener">File page</a></td></tr>`; }).join("") || `<tr><td colspan="4">No photo matches that search.</td></tr>`;
+    return `<tr><td class="p"><span class="fc">${s ? `<img src="${esc(s)}" alt="" loading="lazy">` : ""}</span><span><a href="player.html?id=${Number(r[0])}">${esc(r[1])}</a><small>${esc(r[2])}</small></span></td><td>${esc(r[3])}</td><td>${l[1] ? `<a href="${esc(l[1])}" rel="license noopener" target="_blank">${esc(l[0])}</a>` : esc(l[0])}<small>cropped</small></td><td class="src"><a href="${esc(r[5])}" target="_blank" rel="noopener">File page</a></td></tr>`; }).join("") || `<tr><td colspan="4">No photo matches that search.</td></tr>`;
   $("more").hidden = all.length <= lim;
 }
 $("q").addEventListener("input", () => { lim = 200; draw(); });
