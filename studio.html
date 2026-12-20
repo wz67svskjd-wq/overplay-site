@@ -505,7 +505,8 @@ h3.k{color:#5b5670}
 .ovl.homeo{display:block;padding:0;background:#f6f5fa;z-index:230}
 .shome{height:100%;overflow:auto;color:#1f1a2e;font:500 14px Inter,sans-serif;scrollbar-color:#cfd2da transparent}
 .hhd{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:16px;padding:12px max(24px,4vw);background:linear-gradient(90deg,#1D0F38,#2F1857 60%,#41247e);color:#fff}
-.hbrand{font:400 22px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}.hbrand b{font-weight:400;color:#C3B2FF}
+.hbrand{font:400 22px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}
+.hexit{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;border-radius:10px;padding:6px 10px 6px 6px;margin-left:-6px}.hexit:hover{background:#ffffff1a}.hback{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ffffff1f;font:700 16px/1 Inter,sans-serif}.hbrand b{font-weight:400;color:#C3B2FF}
 .hsr{flex:1;max-width:620px;margin:0 auto}.hsr .sbox{background:#ffffff14;border-color:#ffffff33}.hsr .sbox input{color:#fff}.hsr .sbox input::placeholder{color:#d8cff8}.hsr .sbox svg{color:#C3B2FF}
 .hact{display:flex;gap:6px}.hact .btn.ghost{color:#fff}.hact .btn.ghost:hover{background:#ffffff1f;color:#fff}.hact .btn.pri{background:#C3B2FF;border-color:#C3B2FF;color:#1D0F38}
 .hhero{padding:40px max(24px,4vw) 8px;text-align:center}
@@ -5140,13 +5141,15 @@ async function cutout(o) {
    ===================================================================================================== */
 const PPTX_URL = "https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"; // MIT
 const isSlides = () => FMT[FK] && FMT[FK].g === "Presentation";
+async function leaveStudio() { try { if (PRJ.id) await projSave(); } catch (e) {} location.href = "index.html"; }
 function fileMenu(anchor) {
   menu(anchor, [
     ["Studio home", () => openHome(), "Alt H"], ["New design…", () => openHome()], ["Open a design…", () => openDesigns()], ["New presentation", () => startDeck()], "-",
     ["Matchday pack…", () => openPack()], ["Magic resize…", () => openMagicResize()], ["Animate, video and GIF…", () => openAnimate(), "Alt P"], "-",
     ["Save a version now", () => projSave({ version: "Saved by hand" }).then(() => toast("Version saved")), MOD + " S"], ["Version history", () => openVersions()],
     ["Duplicate this design", () => PRJ.id && dupProject(PRJ.id)], ["Rename", () => renameProject(PRJ.id)], "-",
-    ["Export…", () => openExport(), MOD + " E"], ["Present full screen", () => present()], ["Search all actions", () => openCmdK(), MOD + " K"], ["Keyboard shortcuts", () => showKeys(), "?"]
+    ["Export…", () => openExport(), MOD + " E"], ["Present full screen", () => present()], ["Search all actions", () => openCmdK(), MOD + " K"], ["Keyboard shortcuts", () => showKeys(), "?"], "-",
+    ["Leave Studio (back to overplay.info)", () => leaveStudio()]
   ]);
 }
 function notesPop(anchor) {
@@ -5816,7 +5819,7 @@ async function openHome() {
   const lgs = [...new Set(TB.comps.map(c => c.code))].filter(c => PL.some(p => p.lg === c));
   const opt = (v, l, cur) => `<option value="${esc2(v)}"${v === cur ? " selected" : ""}>${esc2(l)}</option>`;
   const o = ovl(`<div class="shome hscroll">
-    <div class="hhd"><div class="hbrand"><b>OverPRO</b> Studio</div><div class="hsr">${searchBox("hq", "Search templates: matchday, lineup, result, quote…", HST.q)}</div>
+    <div class="hhd"><a class="hbrand hexit" href="index.html" title="Leave Studio and go back to overplay.info" data-hleave="1"><span class="hback" aria-hidden="true">&larr;</span><b>OverPRO</b> Studio</a><div class="hsr">${searchBox("hq", "Search templates: matchday, lineup, result, quote…", HST.q)}</div>
       <div class="hact"><button type="button" class="btn ghost" data-hcmd="1" title="Search every action (${PMOD} K)">${IC.search}<span>${PMOD} K</span></button><button type="button" class="btn ghost" data-hall="1">${IC.designs}<span>All designs</span></button><button type="button" class="btn pri" data-hx="1">${PRJ.id ? "Back to the editor" : "Open the editor"}</button></div></div>
     <section class="hhero"><h1>What will you design?</h1><p>Posts, stories, posters and slides with live Overplay data, your brand kit and video export.</p>
       <div class="hfmt">${HOME_FMT.map(([fk, n, sub], i) => { const [W, H] = FMT[fk].s, r = W / H; return `<button type="button" class="hf" data-hf="${i}"><span class="hfi"><i class="hfr hf-${HOME_IC[i]}" style="aspect-ratio:${r > 2.2 ? 2.2 : r < .5 ? .5 : r}"></i></span><b>${n}</b><small>${sub}</small></button>`; }).join("")}</div></section>
