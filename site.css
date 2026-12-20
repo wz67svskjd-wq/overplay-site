@@ -237,3 +237,7 @@ body{font-family:Inter,"Inter fb",system-ui,sans-serif}
   nav:has(.gback) .links a.acct .acct-nm{max-width:90px}
 }
 @media(max-width:1200px) and (min-width:901px){nav .links:has(a.ow){gap:10px}}
+/* Overworld is easy to find: a small "New" dot on the nav globe (the home page also has a feature card) */
+nav .links a.ow{position:relative}
+nav .links a.ow::before{content:"";position:absolute;top:6px;right:-5px;width:8px;height:8px;border-radius:50%;background:#e5293a;box-shadow:0 0 0 2px #05030f}
+@media(max-width:900px){nav .links a.ow::before{top:50%;right:auto;left:30px;margin-top:-12px}}
