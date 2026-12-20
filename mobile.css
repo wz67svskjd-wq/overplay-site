@@ -1,0 +1,161 @@
+/* Overplay phone layout. Loaded on every page right after site.css.
+   Every rule sits inside a max-width media query, so tablets and computers (761px and wider) are untouched.
+   Page styles load after this file, so selectors start with "body" (or carry an id) to win over them. */
+
+@media (max-width: 760px) {
+
+  /* ---------- scroll hint for horizontal rows (tabs, pickers, wide tables) ----------
+     A soft fade on the right edge says "there is more" (same hint site.css already gives the competition picker). */
+  body .tabs, body .dchips, body .lgs, body #ft.sl, body #seg.seg, body .fade-r {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    scrollbar-width: none;
+  }
+  /* wide tables that still scroll on a phone (kept separate: browsers without :has() drop only this rule) */
+  body .tw:has(> table.lt th:nth-child(11)), body .tw:has(> table.ht th:nth-child(6)), body .tw:has(> table.rt) {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+
+  /* ---------- gutters: 16px everywhere ---------- */
+  body nav { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+  body .band { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+  body main:has(> #app.bl) { padding-left: 16px; padding-right: 16px }
+
+  /* ---------- menu sheet ---------- */
+  body nav .links { padding: 4px 16px 20px; clip-path: inset(0 0 -100vh 0); box-shadow: 0 0 0 100vmax #05030fb3 }
+  body nav .links a { font-size: 17px; min-height: 52px }
+  body nav .links a.acct, body nav .links a.cta { width: 100%; min-height: 48px; box-sizing: border-box }
+  body nav .links a.acct { margin-top: 18px }
+  body nav .links #acctlink { max-width: none }
+
+  /* ---------- footer: logo, two-column links, readable small print ---------- */
+  body footer.band { padding-top: 32px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) }
+  body footer .wrap { display: grid; gap: 14px; justify-content: stretch }
+  body footer .flinks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px }
+  body footer .flinks a { min-height: 44px; border-bottom: 1px solid #ffffff14 }
+  body footer .flinks a.ig { border-bottom: 0; grid-column: 1 / -1; min-height: 56px }
+  body footer .legal { font-size: 12.5px; line-height: 1.55 }
+
+  /* ---------- headings: big enough to lead, small enough to leave room for content ---------- */
+  body main h1 { overflow-wrap: anywhere }
+
+  /* ---------- section tabs fit the screen instead of hiding the last one ---------- */
+  body .ctab { gap: 0 }
+  body .ctab a, body .ctab a:first-child { flex: 1 1 auto; justify-content: center; padding: 0 6px; min-height: 44px; height: 44px }
+  body .mtabs { gap: 0 }
+  body .mtabs button { flex: 1 1 auto; padding: 12px 4px 11px; min-height: 44px }
+  body main.cp .mtabs { top: 64px }
+  body .mtabs button .tg { display: none }
+
+  /* ---------- tap targets ---------- */
+  body .fstar.sm::after { content: ""; position: absolute; inset: -8px }
+  body .seg button { min-height: 36px }
+  body .dchips button { min-height: 38px }
+
+  /* ---------- match rows (home and competition): one-line status under the time ---------- */
+  body .mr .m small { white-space: nowrap; text-transform: none; letter-spacing: 0; font-size: 10.5px }
+
+  /* ---------- home ---------- */
+  body main.hm .owcard { padding: 18px; gap: 0; margin-top: 12px }
+  body main.hm .owcard h2 { font-size: 28px }
+  body main.hm .owcard p { font-size: 14px; margin: 6px 0 12px }
+  body main.hm .cols { margin-top: 12px }
+  body main.hm .cta { padding: 14px }
+  body main.hm .cta p { font-size: 13px }
+
+  /* ---------- competition hub ---------- */
+  body main.cx .cxh h1 { font-size: 24px; line-height: 1.05 }
+  body main.cx .ch h2 { font-size: 11.5px }
+  body main.cx .lt th { font-size: 11px }
+  body main.cx .lt td { height: 40px }
+
+  /* ---------- club and nation headers ---------- */
+  body header.mh .chd > div, body header.mh .nhd > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 8px }
+  body header.mh .chd > div > h1, body header.mh .chd > div > p:first-of-type,
+  body header.mh .nhd > div > h1, body header.mh .nhd > div > p:first-of-type { flex-basis: 100%; margin: 0 }
+  body header.mh .chd > div > *, body header.mh .nhd > div > * { margin-top: 0 !important; margin-bottom: 0 !important }
+  body header.mh .hst { gap: 8px }
+  body header.mh:has(.chd) .hst { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  body header.mh .hst > div { padding: 10px; min-width: 0 }
+  body header.mh:has(.chd) .hst > div:last-child:nth-child(3n+2) { grid-column: span 2 }
+  body header.mh:has(.chd) .hst > div:last-child:nth-child(3n+1) { grid-column: 1 / -1 }
+  body header.mh .chd { grid-template-columns: 52px minmax(0, 1fr); gap: 14px }
+  body header.mh .chd > img { width: 52px; height: 52px }
+  body header.mh .hst small { font-size: 10.5px; letter-spacing: .03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block }
+  body header.mh .hst b { font-size: 20px; line-height: 1.15 }
+  body header.mh .chd .ow-on, body header.mh .nhd .ow-on { font-size: 12.5px }
+  body header.mh .hst span { font-size: 12px }
+
+  /* ---------- player header: photo and name side by side, chips and actions full width below ---------- */
+  body header.ph .ptop { flex-wrap: nowrap; gap: 8px; margin-bottom: 18px }
+  body header.ph .ptop .psrch { flex: 1; min-width: 0; margin: 0 }
+  body header.ph .phero { grid-template-columns: 64px minmax(0, 1fr); gap: 0 14px; align-items: start }
+  body header.ph .phero > div:nth-child(2) { display: contents }
+  body header.ph #pface.hasface { display: contents }
+  body header.ph #pface.hasface .opf-fc { --s: 64px; grid-column: 1; grid-row: 1 / span 2; align-self: center }
+  body header.ph #pface:not(.hasface) { grid-column: 1; grid-row: 1 / span 2; align-self: center }
+  body header.ph #pface:not(.hasface) svg { width: 64px; height: 64px }
+  body header.ph .pkick { grid-column: 2; grid-row: 1; align-self: end; gap: 8px; font-size: 13px }
+  body header.ph .pkick img { width: 26px; height: 26px }
+  body header.ph .pname { grid-column: 2; grid-row: 2; font-size: 34px; margin: 6px 0 0 }
+  body header.ph .pfull { grid-column: 1 / -1; grid-row: 3; margin: 8px 0 0 }
+  body header.ph .phero .chips { grid-column: 1 / -1; grid-row: 4; margin-top: 12px; gap: 6px }
+  body header.ph .pacts { grid-column: 1 / -1; grid-row: 5; flex-wrap: nowrap; gap: 8px }
+  body header.ph .pacts > * { flex: none }
+  body header.ph .pacts .cmpbtn { flex: 1 1 auto; justify-content: center; min-height: 44px; font-size: 13.5px }
+  body header.ph .pacts .fstar.pill { height: 44px }
+  body header.ph .pnums { grid-column: 1 / -1; grid-row: 6; margin-top: 16px }
+  body header.ph .pcred { grid-column: 1 / -1; grid-row: 7; margin-top: 10px; font-size: 10.5px }
+
+  /* ---------- match: key moments get more room for names ---------- */
+  body main.mp .tl li { grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr); gap: 6px; font-size: 13.5px }
+
+  /* ---------- rating table ---------- */
+  body main#bank, body header.top { padding-left: 0; padding-right: 0 }
+  body header.top { padding-left: 16px; padding-right: 16px }
+  body main#bank .wrap { padding-left: 16px; padding-right: 16px }
+  body table.st tbody td.l:nth-child(2) { width: 100%; max-width: 0 }
+  body table.st .who { min-width: 0 }
+  body table.st .who > span:not(.fw) { min-width: 0; overflow: hidden }
+  body table.st .who b, body table.st .who small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  body table.st td, body table.st th { padding-left: 4px; padding-right: 4px }
+
+  /* ---------- blog: data-story tables scroll sideways (fade hint above); keep cells on one line ---------- */
+  body table.rt td, body table.rt th { white-space: nowrap }
+
+  body #bv > .lay2:first-child .mn > .sh:first-child { margin-top: 4px }
+
+  /* ---------- photo credits: each photo becomes a small card ---------- */
+  body main.cr .tools { flex-wrap: wrap }
+  body main.cr .tools input { flex: 1 1 100%; width: 100%; min-height: 44px }
+  body main.cr .tw { -webkit-mask-image: none; mask-image: none; animation: none; overflow: visible }
+  body table.pc, body table.pc tbody { display: block; width: 100% }
+  body table.pc thead { display: none }
+  body table.pc tr { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 12px 14px; border-top: 1px solid var(--rule) }
+  body table.pc td { display: block; padding: 0; border: 0; font-size: 13px }
+  body table.pc td.p { grid-column: 1 / -1 }
+  body table.pc td:nth-child(2) { grid-column: 1 / -1; color: var(--mute) }
+  body table.pc td:nth-child(2)::before { content: "Photo by " }
+  body table.pc td:nth-child(3) small { display: inline; margin-left: 6px }
+
+  /* ---------- studio home (locked view) ---------- */
+  body .wrap.sw { height: auto; border: 0; border-radius: 0; box-shadow: none }
+  body .lockw { margin: 16px; gap: 16px }
+  body .lockf li b { color: #1d0f38 }
+
+  body .hdr span { font-size: 9.5px; letter-spacing: .02em }
+
+  /* ---------- games: mode buttons share the row instead of running off it ---------- */
+  body #opp.opp { display: flex; width: 100% }
+  body #opp.opp button { flex: 1 1 0; min-width: 0; padding-left: 4px; padding-right: 4px; white-space: nowrap }
+}
+
+/* competition league table on phones: P, GD, Pts, W, D, L stay; GF and GA go (the page orders columns this way below 641px) */
+@media (max-width: 640px) {
+  body main.cx table.lt tr > :nth-child(9):nth-last-child(3),
+  body main.cx table.lt tr > :nth-child(10):nth-last-child(2) { display: none }
+  body main.cx table.lt .tm .fstar { display: none }
+  body main.cx table.lt .tm div { max-width: 118px }
+  body main.cx table.lt td, body main.cx table.lt th { padding-left: 4px; padding-right: 4px }
+}
