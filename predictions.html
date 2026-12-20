@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797764309">
-<link rel="stylesheet" href="games.css?v=1797764309">
+<link rel="stylesheet" href="site.css?v=1797774853">
+<link rel="stylesheet" href="games.css?v=1797774853">
 <style>
 
 /* page parts */
@@ -142,15 +142,15 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797764309"></script>
-<script src="acct.js?v=1797764309"></script>
-<script src="live.js?v=1797764309"></script>
-<script src="follow.js?v=1797764309"></script>
-<script src="pro.js?v=1797764309"></script>
+<script src="games.js?v=1797774853"></script>
+<script src="acct.js?v=1797774853"></script>
+<script src="live.js?v=1797774853"></script>
+<script src="follow.js?v=1797774853"></script>
+<script src="pro.js?v=1797774853"></script>
 <script>
 
 const $ = id => document.getElementById(id), esc = OP.esc;
-const LGN = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "tur.1": "Süper Lig", "gre.1": "Super League Greece", "bra.1": "Brasileirão Série A", "arg.1": "Liga Profesional", "usa.1": "Major League Soccer", "mex.1": "Liga MX", "col.1": "Primera A", "uru.1": "Primera División Uruguay", "ind.1": "Indian Super League", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
+const LGN = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "tur.1": "Süper Lig", "gre.1": "Super League Greece", "bra.1": "Brasileirão Série A", "arg.1": "Liga Profesional", "usa.1": "Major League Soccer", "mex.1": "Liga MX", "col.1": "Primera A", "uru.1": "Primera División Uruguay", "ind.1": "Indian Super League", "blr.1": "Belarusian Premier League", "est.1": "Meistriliiga", "fro.1": "Betri deildin", "isl.1": "Besta deild", "irl.1": "League of Ireland Premier Division", "kos.1": "Kosovo Superliga", "lux.1": "BGL Ligue", "mkd.1": "Macedonian First League", "mlt.1": "Maltese Premier League", "mda.1": "Moldovan Super Liga", "mne.1": "Montenegrin First League", "nir.1": "NIFL Premiership", "smr.1": "Campionato Sammarinese", "wal.1": "Cymru Premier", "cze.1": "Chance Liga", "nor.1": "Eliteserien", "pol.1": "Ekstraklasa", "den.1": "Danish Superliga", "aut.1": "Austrian Bundesliga", "sui.1": "Swiss Super League", "sco.1": "Scottish Premiership", "swe.1": "Allsvenskan", "isr.1": "Ligat ha'Al", "cyp.1": "Cypriot First Division", "cro.1": "SuperSport HNL", "srb.1": "Serbian SuperLiga", "hun.1": "Hungarian NB I", "ukr.1": "Ukrainian Premier League", "svn.1": "Slovenian PrvaLiga", "svk.1": "Slovak Niké liga", "rou.1": "Romanian SuperLiga", "aze.1": "Azerbaijan Premier League", "bul.1": "Bulgarian First League", "kaz.1": "Kazakhstan Premier League", "bih.1": "Premijer Liga BiH", "arm.1": "Armenian Premier League", "lva.1": "Virslīga", "alb.1": "Kategoria Superiore", "ltu.1": "A Lyga", "fin.1": "Veikkausliiga", "geo.1": "Erovnuli Liga", "gib.1": "Gibraltar Football League", "and.1": "Primera Divisió", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
 const pc = x => Math.round(x * 100) + "%";
 const when = ts => new Date(ts * 1000).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 let ST = null, PICKS = {}, scope = "week";

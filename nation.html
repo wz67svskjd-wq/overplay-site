@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797765791">
-<link rel="stylesheet" href="games.css?v=1797765791">
+<link rel="stylesheet" href="site.css?v=1797772752">
+<link rel="stylesheet" href="games.css?v=1797772752">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.np{padding:0 max(4vw,16px) 64px}
@@ -146,6 +146,7 @@ a.row:hover .tn span{text-decoration:underline;text-underline-offset:3px}
   <div id="hd"></div>
 </div></header>
 <main class="np"><div class="wrap"><div id="body"><div class="empty2">Loading national team…</div></div></div></main>
+<script src="ow.js?v=1797772752" defer></script>
 <footer class="band">
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
@@ -154,11 +155,11 @@ a.row:hover .tn span{text-decoration:underline;text-underline-offset:3px}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797765791"></script>
-<script src="faces.js?v=1797765791"></script>
-<script src="acct.js?v=1797765791"></script>
-<script src="live.js?v=1797765791"></script>
-<script src="follow.js?v=1797765791"></script>
+<script src="games.js?v=1797772752"></script>
+<script src="faces.js?v=1797772752"></script>
+<script src="acct.js?v=1797772752"></script>
+<script src="live.js?v=1797772752"></script>
+<script src="follow.js?v=1797772752"></script>
 <script>
 
 {
@@ -202,6 +203,7 @@ function show(d) {
     <div><small>Average rating</small><b>${st.avg ? st.avg.toFixed(2) : "–"}</b><span>Players with a season rating</span></div>
     <div><small>Top rated</small><b>${top ? plink(top[0], top[1]) : "–"}</b><span>${top ? (top[7] / 10).toFixed(1) + " · " + esc(clubName(top[2])) : ""}</span></div>
     <div><small>Most minutes</small><b>${most ? plink(most[0], most[1]) : "–"}</b><span>${most ? fmt(most[9]) + " min · " + esc(clubName(most[2])) : ""}</span></div></div>`;
+  if (window.OWLink) { const h = document.querySelector("#hd .nhd > div"); if (h) { const w = document.createElement("p"); w.style.margin = "10px 0 0"; h.append(w); OWLink.country(d.code, w, "Players on the map"); } }
 
   const H = [`<div class="jump" role="navigation" aria-label="On this page"><a href="#players">Players</a><a href="#results">Results</a><a href="#fixtures">Fixtures</a><a href="#stats">Squad at a glance</a></div>`];
   // players

@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797764903">
-<link rel="stylesheet" href="games.css?v=1797764903">
+<link rel="stylesheet" href="site.css?v=1797767578">
+<link rel="stylesheet" href="games.css?v=1797767578">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.px{padding:0 max(4vw,16px) 56px}
@@ -157,7 +157,7 @@ a.club:hover span{text-decoration:underline;text-underline-offset:3px}
   <div class="wrap">
     <header class="pxh">
       <h1>Players</h1>
-      <p id="lede">Every player with an Overplay page this season, including the ones who have not played enough to appear on the <a href="rating.html">Rating</a> list.</p>
+      <p id="lede">Every player with an Overplay page this season, including the ones who have not played enough to appear on the <a href="rating.html">Rating</a> list. Browse them by country on <a href="nations.html">National teams</a>.</p>
     </header>
     <div class="bar1">
       <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><label class="sr" for="q">Search players or clubs</label><input id="q" type="search" placeholder="Search a player or club" autocomplete="off" spellcheck="false"></div>
@@ -194,11 +194,11 @@ a.club:hover span{text-decoration:underline;text-underline-offset:3px}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797764903"></script>
-<script src="faces.js?v=1797764903"></script>
-<script src="acct.js?v=1797764903"></script>
-<script src="live.js?v=1797764903"></script>
-<script src="follow.js?v=1797764903"></script>
+<script src="games.js?v=1797767578"></script>
+<script src="faces.js?v=1797767578"></script>
+<script src="acct.js?v=1797767578"></script>
+<script src="live.js?v=1797767578"></script>
+<script src="follow.js?v=1797767578"></script>
 <script>
 
 {
@@ -395,7 +395,7 @@ function setup() {
   $("nat").innerHTML = `<option value="">All nationalities</option>` + Object.keys(nc).filter(f => NATS[f]).sort((a, b) => NATS[a].localeCompare(NATS[b])).map(f => `<option value="${esc(f)}">${esc(NATS[f])} (${nc[f]})</option>`).join("");
   $("msort").innerHTML = COLS.flatMap(([k, l]) => { const nm = k === "n" ? "Name" : CTITLE[k] && k !== "pos" ? CTITLE[k] : l; return STRK.has(k) ? [[k + ":1", nm + " (A–Z)"], [k + ":-1", nm + " (Z–A)"]] : [[k + ":-1", nm + " (high to low)"], [k + ":1", nm + " (low to high)"]]; }).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
   const nq = P.filter(p => p.st.some(s => s[6])).length;
-  $("lede").innerHTML = `<b>${P.length.toLocaleString("en-GB")}</b> players across <b>${used.size}</b> competitions this season. The <a href="rating.html">Rating</a> page ranks the ${nq.toLocaleString("en-GB")} with 40% of their team's minutes; here you find everyone else too. Updated ${esc(D.upd || "")}.`;
+  $("lede").innerHTML = `<b>${P.length.toLocaleString("en-GB")}</b> players across <b>${used.size}</b> competitions this season. The <a href="rating.html">Rating</a> page ranks the ${nq.toLocaleString("en-GB")} with 40% of their team's minutes; here you find everyone else too. Browse them by country on <a href="nations.html">National teams</a>. Updated ${esc(D.upd || "")}.`;
 }
 const mq = matchMedia("(max-width:720px)"), ph = () => { $("q").placeholder = mq.matches ? "Player or club" : "Search a player or club"; };
 ph(); mq.addEventListener ? mq.addEventListener("change", ph) : mq.addListener(ph);
