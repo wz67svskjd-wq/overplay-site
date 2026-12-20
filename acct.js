@@ -1,8 +1,8 @@
 // Overplay accounts: Supabase auth (Overplay project only), nav state, and game records.
 (function () {
-  // Accounts closed until launch (founder, 19 Dec 2026). Set to true to open sign-up and sign-in again.
+  // Free accounts opened by the founder on 20 Dec 2026 (closed 19 Dec until launch). Set to false to close sign-up and sign-in again.
   // The team can still sign in on their own device by opening account.html?team=1 once (account.html?team=0 undoes it).
-  const ACCOUNTS_OPEN = false;
+  const ACCOUNTS_OPEN = true;
   const CFG = window.OP_MP || {};
   let resolveReady; const ready = new Promise(r => (resolveReady = r));
   const state = { sb: null, user: null, profile: null, tables: null };
