@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797780281">
-<link rel="stylesheet" href="games.css?v=1797780281">
+<link rel="stylesheet" href="site.css?v=1797780648">
+<link rel="stylesheet" href="games.css?v=1797780648">
 <style>
 
 main.wd{padding:0}
@@ -417,11 +417,11 @@ body.wd-playing footer.band{display:none}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797780281"></script>
-<script src="faces.js?v=1797780281"></script>
-<script src="acct.js?v=1797780281"></script>
-<script src="live.js?v=1797780281"></script>
-<script src="follow.js?v=1797780281"></script>
+<script src="games.js?v=1797780648"></script>
+<script src="faces.js?v=1797780648"></script>
+<script src="acct.js?v=1797780648"></script>
+<script src="live.js?v=1797780648"></script>
+<script src="follow.js?v=1797780648"></script>
 <script>
 document.body.classList.add("wd-body");
 (function(){const n=document.querySelector("nav");const s=()=>document.documentElement.style.setProperty("--navh",(n?n.offsetHeight:64)+"px");s();addEventListener("resize",s);})();
@@ -560,8 +560,23 @@ const FORM = .02, FORM_MAX = .2;  // every win lifts your side a little (confide
 // how each club is really playing this season: its league goal difference per game moves its side by 0.15 per goal, at most
 // +/-0.20 (tested against this season's tables: simulated results then track real points per game better, 0.85 -> 0.91)
 const REAL_FORM = .15, REAL_FORM_MAX = .2;
-let TABLES = null;
-const TIER2 = .2;  // second-division match ratings are scaled down so the leagues compare fairly
+let TABLES = null, BANK = null;
+// players under the 450-minute line still count (rotation-heavy clubs would otherwise miss whole positions): their real
+// match rating this season from the player directory, pulled toward 6.5 by how little they have played (full weight at 900')
+const BANK_ROLE = { GK: "GK", CB: "CB", LB: "FB", RB: "FB", LWB: "FB", RWB: "FB", DM: "DM", CM: "CM", AM: "AM", LW: "W", RW: "W", LM: "W", RM: "W", ST: "ST", CF: "ST" };
+function bankExtras(teamId, have, lg) {
+  if (!BANK || !BANK.p) return [];
+  const comps = BANK.comps || [];
+  return BANK.p.filter(q => q[2] === teamId && !have.has(q[0])).map(q => {
+    const st = (q[7] || []).find(x => comps[x[0]] && comps[x[0]][0] === lg) || (q[7] || [])[0];
+    if (!st || !st[5] || !q[6]) return null;
+    const mins = st[2] || 0, avg = st[5] / 10, r = +(6.5 + (avg - 6.5) * Math.min(1, mins / 900)).toFixed(2);
+    const d = q[5] || "", side = /^L/.test(d) ? "L" : /^R/.test(d) ? "R" : "";
+    return { id: q[0], name: q[1], full: q[1], teamId, pos: q[6], role: BANK_ROLE[d] || undefined, side, r, g: st[3] || 0, a: st[4] || 0, lg, age: q[4], flag: q[3] || "", nat: "", apps: st[1] || 0, min: mins, low: 1 };
+  }).filter(Boolean);
+}
+const TIER2 = .5;  // second-division ratings are graded within their own league; measured on this season, the Championship's top three
+// rate about 0.4 above the Premier League's bottom three before this, so 0.5 brings them level with the top flight's weakest
 const NAMES = { "Atletico Madrid": "Atlético Madrid", "Deportivo La Coruna": "Deportivo", "Cordoba": "Córdoba", "Cadiz": "Cádiz", "Malaga": "Málaga", "Almeria": "Almería", "Alaves": "Alavés", "Leganes": "Leganés", "Sporting Gijon": "Sporting Gijón", "AD Ceuta FC": "Ceuta", "Celta de Vigo II": "Celta B", "Real Sociedad II": "Real Sociedad B", "Granada CF": "Granada", "FC Andorra": "Andorra", "Celta Vigo": "Celta", "Oviedo": "Real Oviedo", "Manchester United": "Man United", "Manchester City": "Man City", "Nottingham Forest": "Nott'm Forest" };
 const nm = c => NAMES[c.name] || c.name;
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -766,8 +781,8 @@ async function start(mk, sv) {
   </div>`;
   sndBtn(); $("rules").onclick = rules;
   try {
-    const [pl, d, tb] = await Promise.all([PLAYERS || OP.load(), loadMap(mk), TABLES || fetch("data/tables.json").then(r => r.ok ? r.json() : null).catch(() => null)]);
-    PLAYERS = pl; D = d; TABLES = tb;
+    const [pl, d, tb, bk] = await Promise.all([PLAYERS || OP.load(), loadMap(mk), TABLES || fetch("data/tables.json").then(r => r.ok ? r.json() : null).catch(() => null), BANK || fetch("data/players.json").then(r => r.ok ? r.json() : null).catch(() => null)]);
+    PLAYERS = pl; D = d; TABLES = tb; BANK = bk;
   } catch (e) {
     if (tok !== RUN) return;
     $("dockin").innerHTML = `<p class="loading">Couldn't load the map. Check your connection and try again.</p><button class="gbtn wide" type="button" id="retry">Try again</button>`;
@@ -780,7 +795,7 @@ async function start(mk, sv) {
   CL = {};
   for (const id in D.clubs) {
     const [name, lg, venue, lat, lon, x, y, col, k2] = D.clubs[id];
-    CL[id] = { id: +id, name, lg, venue, x, y, col, k2, tone: mix(col, "#150c33", .2), squad: PLAYERS.filter(p => p.teamId === +id && p.r > 0).map(p => Object.assign({}, p, { r0: p.r, r: p.r - (/\.2$/.test(p.lg) ? TIER2 : 0) })), alive: true, signed: [], wins: 0 };
+    CL[id] = { id: +id, name, lg, venue, x, y, col, k2, tone: mix(col, "#150c33", .2), squad: (() => { const main = PLAYERS.filter(p => p.teamId === +id && p.r > 0); return main.concat(bankExtras(+id, new Set(main.map(p => p.id)), lg)); })().map(p => Object.assign({}, p, { r0: p.r, r: p.r - (/\.2$/.test(p.lg || lg) ? TIER2 : 0) })), alive: true, signed: [], wins: 0 };
   }
   OWN = D.terr.map(t => t.c);
   G = { tok, map: mk, lv, mode, day: OP.today(), seed, me: null, round: 1, wins: 0, lives: LVS[lv].lives, phase: "pick", sel: null, log: [], over: false, hist: [], moves: [], pending: null };
@@ -796,7 +811,7 @@ async function start(mk, sv) {
   // real form: league goal difference per game from this season's table
   const GDPG = {};
   ((TABLES && TABLES.comps) || []).filter(c => !/^uefa/.test(c.code)).forEach(c => (c.rows || []).forEach(r => { const m = /teams\/(\d+)/.exec(r.logo || ""); if (m && r.p && GDPG[m[1]] === undefined) GDPG[m[1]] = (r.gd || 0) / r.p; }));  // domestic league only
-  for (const id in CL) CL[id].tf = clip((GDPG[id] || 0) * REAL_FORM, -REAL_FORM_MAX, REAL_FORM_MAX);
+  for (const id in CL) CL[id].tf = clip((GDPG[id] || 0) * REAL_FORM * (/\.2$/.test(CL[id].lg) ? .5 : 1), -REAL_FORM_MAX, REAL_FORM_MAX);  // goal difference in the second tier counts half
   Object.values(CL).forEach(bestXI);
   // the clubs you can start with: your difficulty's third of the map; the daily run offers three of them, the same for everyone
   if (!sv) {
