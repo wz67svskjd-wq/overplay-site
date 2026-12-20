@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>National teams · Overplay</title>
+<meta name="description" content="Every men's national team with players in the Overplay database: players, clubs, Overplay Ratings, recent results and fixtures, grouped by confederation.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overplay">
+<meta property="og:title" content="National teams · Overplay">
+<meta property="og:description" content="Every men's national team with players in the Overplay database: players, clubs, Overplay Ratings, recent results and fixtures, grouped by confederation.">
+<meta property="og:url" content="https://overplay.info/nations.html">
+<meta property="og:image" content="https://overplay.info/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Overplay">
+<meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1797765791">
+<link rel="stylesheet" href="games.css?v=1797765791">
+<style>
+body.g{background:var(--paper);color:var(--ink)}
+.g main.nx{padding:0 max(4vw,16px) 64px}
+.nxh{padding:26px 0 14px}
+.nxh h1{font:400 clamp(32px,4.4vw,48px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.01em}
+.nxh p{margin:10px 0 0;max-width:680px;color:var(--mute);font-size:15px;line-height:1.5}
+.nxh p b{color:var(--ink)}
+.nxh p a{color:var(--ink);text-underline-offset:3px}
+.bar1{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.srch{position:relative;flex:1 1 280px;min-width:0}
+.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mute);pointer-events:none}
+.srch input{width:100%;box-sizing:border-box;height:48px;padding:0 14px 0 42px;border-radius:12px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);font:500 16px Inter,sans-serif}
+.srch input:focus{border-color:var(--lav);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--lav) 35%,transparent)}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--rule);background:transparent;color:var(--ink);font:700 13px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#2f1857;border-color:#2f1857;color:#fff}
+:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:light-dark(#2f1857,#c3b2ff);border-color:light-dark(#2f1857,#c3b2ff);color:light-dark(#fff,#1d0f38)}
+.meta{margin:14px 0 4px;font-size:13px;color:var(--mute)}
+.cf h2{display:flex;align-items:baseline;gap:10px;font:800 13px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:26px 0 10px}
+.cf h2 b{color:var(--ink);font-weight:800}
+.cf h2 small{font:600 12px Inter,sans-serif;letter-spacing:0;text-transform:none}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.nc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;min-width:0;transition:box-shadow .15s}
+.nc:hover{box-shadow:inset 0 0 0 2px var(--lav)}
+.nc:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.nc img,.nc i{width:42px;height:28px;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px #1d0f3826;flex:none;background:color-mix(in srgb,var(--mute) 12%,transparent)}
+.nc b{display:block;font-weight:750;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nc small{display:block;font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nc em{font-style:normal;font:800 18px Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.nc em span{display:block;font:600 10px Inter,sans-serif;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.empty{padding:30px 16px;text-align:center;color:var(--mute)}
+.note{color:var(--mute);font-size:12.5px;margin:22px 0 0;line-height:1.55;max-width:760px}
+@media(max-width:520px){.gr{grid-template-columns:1fr}.nxh{padding:18px 0 12px}}
+
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <div class="links" id="navlinks">
+      <a href="competition.html" aria-current="page">Competitions</a>
+      <a href="rating.html">Rating</a>
+      <a href="players.html">Players</a>
+      <a href="games.html">Games</a>
+      <a href="blog.html">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="about.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+    </div>
+  </div>
+</nav>
+<main class="nx"><div class="wrap">
+  <header class="nxh"><h1>National teams</h1><p id="lede">Every men's national team with at least one player in our database: the players, their clubs and Overplay Ratings, and recent results and fixtures. Browse all players on the <a href="players.html">Players</a> page.</p></header>
+  <div class="bar1">
+    <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><label class="sr" for="q">Search national teams</label><input id="q" type="search" placeholder="Search a country" autocomplete="off" spellcheck="false"></div>
+    <div class="seg" id="seg" role="group" aria-label="Confederation"></div>
+  </div>
+  <p class="meta" id="cnt" aria-live="polite">Loading national teams…</p>
+  <div id="list"></div>
+  <p class="note">Players: everyone with an Overplay player page this season whose nationality is that country. Confederations: UEFA (Europe), CONMEBOL (South America), CONCACAF (North and Central America, Caribbean), CAF (Africa), AFC (Asia), OFC (Oceania). Flags: flagcdn.com (public domain).</p>
+</div></main>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
+  </div>
+</footer>
+<script src="games.js?v=1797765791"></script>
+<script src="acct.js?v=1797765791"></script>
+<script src="live.js?v=1797765791"></script>
+<script src="follow.js?v=1797765791"></script>
+<script>
+
+{
+const esc = OP.esc, norm = OP.norm, $ = id => document.getElementById(id);
+let D = null, CF = "";
+const h = new URLSearchParams(location.hash.slice(1)); CF = h.get("cf") || ""; $("q").value = h.get("q") || "";
+fetch("data/nations.json").then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+  if (!d || !d.n) { $("cnt").textContent = "National teams are not available right now."; return; }
+  D = d;
+  const used = new Set(d.n.map(x => x[3]));
+  $("seg").innerHTML = `<button type="button" data-c="" aria-pressed="${!CF}">All</button>` + d.confs.filter(c => used.has(c[0])).map(c => `<button type="button" data-c="${esc(c[0])}" aria-pressed="${CF === c[0]}" title="${esc(c[1])}">${esc(c[0])}</button>`).join("");
+  render();
+});
+$("seg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; CF = b.dataset.c; $("seg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); render(); });
+$("q").addEventListener("input", render);
+function render() {
+  if (!D) return;
+  const q = norm($("q").value.trim());
+  const hs = new URLSearchParams(); if (CF) hs.set("cf", CF); if (q) hs.set("q", $("q").value.trim());
+  history.replaceState(null, "", hs.toString() ? "#" + hs : location.pathname);
+  const xs = D.n.filter(x => (!CF || x[3] === CF) && (!q || norm(x[1]).includes(q)));
+  const players = xs.reduce((a, x) => a + x[4], 0);
+  $("cnt").textContent = xs.length ? `${xs.length} national ${xs.length === 1 ? "team" : "teams"}, ${players.toLocaleString("en-GB")} players` : "";
+  if (!xs.length) { $("list").innerHTML = `<div class="empty">No national team matches “${esc($("q").value)}”.</div>`; return; }
+  const out = [];
+  for (const [c, cn] of D.confs.concat([["", "Other"]])) {
+    const g = xs.filter(x => x[3] === c).sort((a, b) => b[4] - a[4] || a[1].localeCompare(b[1]));
+    if (!g.length) continue;
+    out.push(`<section class="cf"><h2><b>${esc(c || "Other")}</b><small>${esc(c ? cn : "")} · ${g.length} ${g.length === 1 ? "team" : "teams"}</small></h2><div class="gr">${g.map(x => `<a class="nc" href="nation.html?id=${Number(x[0])}">${x[8] ? `<img src="flags/${esc(x[2])}.png" alt="" loading="lazy" width="42" height="28">` : "<i></i>"}<span style="min-width:0"><b>${esc(x[1])}</b><small>${x[6] ? `Avg rating ${x[6].toFixed(2)}` : "No season ratings yet"}</small>${x[7] ? `<small>Top rated: ${esc(x[7])}</small>` : ""}</span><em>${x[4]}<span>${x[4] === 1 ? "player" : "players"}</span></em></a>`).join("")}</div></section>`);
+  }
+  $("list").innerHTML = out.join("");
+}
+}
+
+</script>
+</body>
+</html>
