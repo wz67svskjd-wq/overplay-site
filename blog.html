@@ -20,9 +20,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797781076">
-<link rel="stylesheet" href="mobile.css?v=1797781076">
-<link rel="stylesheet" href="games.css?v=1797781076">
+<link rel="stylesheet" href="site.css?v=1797805882">
+<link rel="stylesheet" href="mobile.css?v=1797805882">
+<link rel="stylesheet" href="games.css?v=1797805882">
 <style>
 a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;text-underline-offset:3px}
 .pimg{margin:12px 0 4px}.pimg img{display:block;width:100%;max-height:560px;object-fit:cover;border-radius:12px;background:#eee}
@@ -455,10 +455,10 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797781076"></script>
-<script src="acct.js?v=1797781076"></script>
-<script src="live.js?v=1797781076"></script>
-<script src="follow.js?v=1797781076"></script>
+<script src="games.js?v=1797805882"></script>
+<script src="acct.js?v=1797805882"></script>
+<script src="live.js?v=1797805882"></script>
+<script src="follow.js?v=1797805882"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -489,7 +489,7 @@ const MC = new Map();
 function model(a) {
   if (MC.has(a.slug)) return MC.get(a.slug);
   const t = (a.sections.find(s => s.table) || {}).table; let m = null;
-  if (t && t.rows.length) {
+  if (t && t.rows.length && !t.nochart) {   // nochart: tables with no single number worth ranking (e.g. fixtures)
     const H = t.head, ix = n => H.indexOf(n), isN = i => t.rows.every(r => num(r[i]) !== null);
     let vi = PREF.map(ix).find(i => i >= 0 && isN(i)) ?? -1;
     if (vi < 0) for (let i = H.length - 1; i >= 0; i--) if (H[i] !== "#" && isN(i)) { vi = i; break; }
