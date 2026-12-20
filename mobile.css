@@ -140,7 +140,7 @@
   body table.pc td:nth-child(3) small { display: inline; margin-left: 6px }
 
   /* ---------- studio home (locked view) ---------- */
-  body .wrap.sw { height: auto; border: 0; border-radius: 0; box-shadow: none }
+  body .wrap.stw { height: auto; border: 0; border-radius: 0; box-shadow: none }
   body .lockw { margin: 16px; gap: 16px }
   body .lockf li b { color: #1d0f38 }
 
