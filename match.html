@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797727090">
-<link rel="stylesheet" href="games.css?v=1797727090">
+<link rel="stylesheet" href="site.css?v=1797730007">
+<link rel="stylesheet" href="games.css?v=1797730007">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.mp{padding:0 max(4vw,16px) 64px}
@@ -381,11 +381,11 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797727090"></script>
-<script src="acct.js?v=1797727090"></script>
-<script src="pro.js?v=1797727090"></script>
-<script src="live.js?v=1797727090"></script>
-<script src="follow.js?v=1797727090"></script>
+<script src="games.js?v=1797730007"></script>
+<script src="acct.js?v=1797730007"></script>
+<script src="pro.js?v=1797730007"></script>
+<script src="live.js?v=1797730007"></script>
+<script src="follow.js?v=1797730007"></script>
 <script>
 
 const { esc } = OP;
@@ -411,7 +411,10 @@ function short(n) {
 }
 let D, pp = {};
 const pn = id => (pp[id] && pp[id][0]) || "";
-const plink = (id, txt) => pp[id] && pp[id][1] ? `<a class="plk" href="player.html?id=${Number(id)}">${txt}</a>` : txt;
+// players with a page: from the match file, or (live matches, where the file has no player list yet) from the site's player index
+let PIDS = new Set();
+const hasPage = id => !!(pp[id] && pp[id][1]) || PIDS.has(Number(id));
+const plink = (id, txt) => hasPage(id) ? `<a class="plk" href="player.html?id=${Number(id)}">${txt}</a>` : txt;
 function when(ts, long) {
   const d = new Date(ts * 1000);
   return d.toLocaleDateString("en-GB", long ? { weekday: "long", day: "numeric", month: "long", year: "numeric" } : { weekday: "short", day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
@@ -658,6 +661,7 @@ const SV = {
   chev: `<svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
 let FACES = null;
+get("data/pidx.json").then(x => { if (x && x.names) { PIDS = new Set(Object.values(x.names).map(Number)); if (CUR && D && !$("tabs").hidden && CUR !== "stats") draw(CUR); } });
 get("data/faces.json").then(f => { if (f && f.p && Object.keys(f.p).length) { FACES = f; if (CUR && D && !$("tabs").hidden && CUR !== "stats") draw(CUR); } });
 document.addEventListener("error", e => { const t = e.target; if (t && t.tagName === "IMG" && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains("fc")) { t.parentNode.classList.add("ph"); t.remove(); } }, true);
 function ini(n) {
@@ -721,7 +725,7 @@ function lineups() {
         const inner = `<span class="fw">${face(id)}${p.r != null ? R(p.r) : ""}${ev ? `<span class="evs">${ev}</span>` : ""}${X.off[id] != null ? `<span class="ei so" role="img" aria-label="Off ${minute(X.off[id])}" title="Off ${minute(X.off[id])}">${SV.down}${Math.floor(X.off[id])}'</span>` : ""}</span><span class="nm">${esc(short(pn(id)) || "–")}</span>`;
         const lab = `${pn(id)}${p.r != null ? ", rating " + Number(p.r).toFixed(1) : ""}`;
         const pos = `--a:${a.toFixed(2)};--c:${c.toFixed(2)};--ch:${ch.toFixed(2)}`;
-        dots += pp[id] && pp[id][1] ? `<a class="pl" href="player.html?id=${Number(id)}" style="${pos}" aria-label="${esc(lab)}">${inner}</a>` : `<span class="pl" style="${pos}" role="img" aria-label="${esc(lab)}">${inner}</span>`;
+        dots += hasPage(id) ? `<a class="pl" href="player.html?id=${Number(id)}" style="${pos}" aria-label="${esc(lab)}">${inner}</a>` : `<span class="pl" style="${pos}" role="img" aria-label="${esc(lab)}">${inner}</span>`;
       });
     });
   });
@@ -756,7 +760,7 @@ function more(p) {
   if (du) c("Duels won", `${duw || 0}/${du}`); if (dra) c("Dribbles", `${drs || 0}/${dra}`); if (fd) c("Fouls won", fd); if (fc) c("Fouls", fc);
   const li = a => a.map(t => `<li>${esc(t)}</li>`).join("");
   const why = plus.length || minus.length ? `<div class="why"><div>${plus.length ? `<h5>Lifted the rating</h5><ul>${li(plus)}</ul>` : ""}</div><div>${minus.length ? `<h5>Held it back</h5><ul class="mi">${li(minus)}</ul>` : ""}</div></div>` : "";
-  return `<div class="more">${why}${cells.length ? `<dl>${cells.join("")}</dl>` : ""}${pp[p.id] && pp[p.id][1] ? `<a class="plk pg" href="player.html?id=${Number(p.id)}">Player page</a>` : ""}</div>`;
+  return `<div class="more">${why}${cells.length ? `<dl>${cells.join("")}</dl>` : ""}${hasPage(p.id) ? `<a class="plk pg" href="player.html?id=${Number(p.id)}">Player page</a>` : ""}</div>`;
 }
 const OPEN = new Set();
 document.addEventListener("toggle", e => { const t = e.target; if (t && t.dataset && t.dataset.pid) { if (t.open) OPEN.add(t.dataset.pid); else OPEN.delete(t.dataset.pid); } }, true);
@@ -895,7 +899,7 @@ if (window.OPLIVE) { OPLIVE.realtime(); let first = true; OPLIVE.on((rows, ch) =
 const TN = s => s ? D.a.n : D.h.n;
 const money = v => v == null ? "–" : v >= 1e6 ? "€" + (v >= 1e8 ? Math.round(v / 1e6) : Math.round(v / 1e5) / 10) + "M" : "€" + Math.round(v / 1e3) + "K";
 const ordn = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
-const pl2 = (id, n, pg) => pg ? `<a class="plk" href="player.html?id=${Number(id)}">${esc(n)}</a>` : esc(n);
+const pl2 = (id, n, pg) => (pg || PIDS.has(Number(id))) ? `<a class="plk" href="player.html?id=${Number(id)}">${esc(n)}</a>` : esc(n);
 const wdl = a => `${a[0]}W ${a[1]}D ${a[2]}L`;
 const sec = (title, inner, sub) => inner ? `<section class="card pro"><h2>${title}${sub ? ` <span class="tag">${sub}</span>` : ""}</h2>${inner}</section>` : "";
 const two = (a, b) => `<div class="grid2 in">${a}${b}</div>`;
