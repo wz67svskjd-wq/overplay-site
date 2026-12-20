@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797727090">
-<link rel="stylesheet" href="games.css?v=1797727090">
+<link rel="stylesheet" href="site.css?v=1797727748">
+<link rel="stylesheet" href="games.css?v=1797727748">
 <style>
 a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;text-underline-offset:3px}
 .pimg{margin:12px 0 4px}.pimg img{display:block;width:100%;max-height:560px;object-fit:cover;border-radius:12px;background:#eee}
@@ -371,6 +371,40 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
 .compose .chk{display:flex;gap:10px;align-items:flex-start;color:#3a2f5c;font-size:14px}.compose .chk a{color:#5b3fa0;font-weight:700}
 .compose .row3{display:flex;gap:10px;justify-content:flex-end}
 .compose .po{display:grid;gap:6px}
+/* front page: dated feed of everything we publish (newsroom + partner articles), newest first, grouped by day */
+.lay2{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.lay2>.mn{min-width:0}.lay2>.rr{display:grid;gap:20px}
+@media(max-width:980px){.lay2{grid-template-columns:minmax(0,1fr)}.lay2>.rr{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}}
+.lay2+.sh,.sec0{margin-top:52px}
+.snav+.lay2>.mn>.sh:first-child{margin-top:0}
+.bl .lead{max-width:none;font-size:inherit}  /* site.css gives .lead (intro paragraphs) a 62ch cap */
+.nf .dh{display:flex;align-items:baseline;gap:12px;margin:30px 0 12px;font:400 24px/1 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--ink)}
+.nf .dh::after{content:"";flex:1;align-self:center;height:2px;background:var(--ln)}
+.nf .dh small{font:800 11px Inter,sans-serif;letter-spacing:.12em;color:var(--mu)}
+.nf .fday:first-child .dh{margin-top:0}
+.nf .fl{display:grid;gap:14px}
+.fi{display:grid;grid-template-columns:260px minmax(0,1fr);background:var(--card);box-shadow:var(--sh);text-decoration:none;transition:box-shadow .15s;min-width:0}
+.fi:hover{box-shadow:0 2px 4px #1d0f3818,0 14px 34px #1d0f3818}.fi:hover .hd{color:var(--pu)}
+.fph{position:relative;aspect-ratio:3/2;overflow:hidden;background:linear-gradient(180deg,#2f1857,#1d0f38)}
+.fph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.fi:hover .fph>img{transform:scale(1.03)}
+.fph>.ps,.fph>.ptile{position:absolute;inset:0;aspect-ratio:auto;height:100%;min-height:0}
+.fi .tx{padding:16px 22px;display:flex;flex-direction:column;gap:8px;justify-content:center;min-width:0}
+.fk{display:flex;align-items:center;gap:8px;font:800 10.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pu)}
+.fk::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lav);box-shadow:0 0 0 1.5px var(--pu)}
+.fi .hd{font-size:25px}
+.fi p{margin:0;font:400 16px/1.45 var(--serif);color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fi .mt{letter-spacing:.08em}
+.fi.hx{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.fi.hx .fph{aspect-ratio:auto;min-height:360px}
+.fi.hx .tx{padding:28px 30px;gap:12px}
+.fi.hx .hd{font-size:clamp(30px,2.6vw,38px);line-height:.98}
+.fi.hx p{font-size:18px;-webkit-line-clamp:4}
+@media(max-width:760px){.fi.hx{grid-template-columns:minmax(0,1fr)}.fi.hx .fph{min-height:0;aspect-ratio:16/10}.fi.hx .tx{padding:18px 18px 20px}.fi.hx .hd{font-size:30px}}
+@media(max-width:560px){.fi:not(.hx){grid-template-columns:118px minmax(0,1fr)}.fi:not(.hx) .fph{aspect-ratio:auto;min-height:118px}.fi:not(.hx) p{display:none}.fi:not(.hx) .hd{font-size:18px}.fi:not(.hx) .tx{padding:12px 14px;gap:6px}
+ .fi:not(.hx) .ptile{padding:10px}.fi:not(.hx) .ptile .hud{display:none}.fi:not(.hx) .ptile b{font-size:17px}.fi:not(.hx) .ptile small{font-size:9px}.nf .dh{font-size:20px}}
+.fmb{margin:20px 0 0}
+
 </style>
 </head>
 <body class="g">
@@ -400,17 +434,17 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797727090"></script>
-<script src="acct.js?v=1797727090"></script>
-<script src="live.js?v=1797727090"></script>
-<script src="follow.js?v=1797727090"></script>
+<script src="games.js?v=1797727748"></script>
+<script src="acct.js?v=1797727748"></script>
+<script src="live.js?v=1797727748"></script>
+<script src="follow.js?v=1797727748"></script>
 <script>
 
 const { esc, toast } = OP;
 const $ = id => document.getElementById(id), app = $("app");
 const KINDS = { post: "Post", article: "Article", tactics: "Tactical analysis", poll: "Poll", scouting: "Scouting report", ranking: "Ranking" };
 const FILTERS = [["all", "Front page"], ["news", "News"], ["ratings", "Ratings"], ["stats", "Stats"], ["tables", "Tables"], ["community", "Community"], ["polls", "Polls"], ["articles", "Articles"], ["overplay", "Overplay"]];
-const DESC = { news: "Football news checked by the Overplay Newsroom, with every source linked.", ratings: "Who the Overplay Rating rates highest, from single games to whole seasons.", stats: "The leaders in every category across Europe's leagues.", tables: "Where every league stands this morning.", community: "Posts, analysis, polls and scouting reports from Overplay creators.", polls: "Vote on the questions our creators are asking.", articles: "Long reads from Overplay and our creators.", partners: "Analysis and news from openly licensed publishers such as The Conversation and Agência Brasil, republished unedited with full credit.", overplay: "Every data story from Overplay, rebuilt from match data each morning." };
+const DESC = { news: "Everything we publish, newest first: Overplay Newsroom stories with every source linked, plus match reports and analysis from our partners.", ratings: "Who the Overplay Rating rates highest, from single games to whole seasons.", stats: "The leaders in every category across Europe's leagues.", tables: "Where every league stands this morning.", community: "Posts, analysis, polls and scouting reports from Overplay creators.", polls: "Vote on the questions our creators are asking.", articles: "Long reads from Overplay and our creators.", partners: "Analysis and news from openly licensed publishers such as The Conversation and Agência Brasil, republished unedited with full credit.", overplay: "Every data story from Overplay, rebuilt from match data each morning." };
 const ICON = {
   heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.2 4 4 7.3 4c2 0 3.6 1.1 4.7 2.8C13.1 5.1 14.7 4 16.7 4 20 4 22.4 7.2 21.2 10.7 19.5 15.4 12 20 12 20z"/></svg>',
   chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
@@ -489,7 +523,7 @@ const ntile = (a, shape) => { const cr = a.crest ? `<span class="ncr">${crestImg
   if (shape === "sq") return `<div class="ps sq v-news">${WM}<div class="pb">${cr || `<b class="nk">${esc(a.tag)}</b>`}${hud(a.tag)}</div></div>`;
   return `<div class="ps ${shape} v-news">${WM}<div class="pb">${hud("Overplay Newsroom")}<b class="nk">${esc(a.tag)}</b></div>${cr}</div>`; };
 function post(a, v, shape) {
-  if (isNews(a)) return ntile(a, shape);
+  if (isNews(a)) return okPhoto(a.photo) ? phTile(a.photo, "Overplay Newsroom", a.tag, a.team || "") : ntile(a, shape);
   const m = model(a);
   if (!m) return `<div class="ps ${shape}">${WM}<img class="nod" src="opf.png" alt=""></div>`;
   const t = m.rows[0], L = esc(m.label);
@@ -511,7 +545,9 @@ const card = (a, i = 0) => `<a class="cd" href="#a=${a.slug}">${post(a, i % 2 ? 
 const row = (a, i = 0) => `<a class="rw" href="#a=${a.slug}">${post(a, i % 2 ? "mini" : "stat", "sq")}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${byline(a)}</div></a>`;
 
 const okPhoto = ph => ph && typeof ph.src === "string" && /^https:\/\/upload\.wikimedia\.org\//.test(ph.src);
-const ptile = a => `<div class="ptile"${okPhoto(a.photo) ? ` style="background-image:linear-gradient(180deg,#1d0f3833 0,#1d0f3800 30%,#1d0f38e6 100%),url('${esc(a.photo.src)}')"` : ""}>${hud(a.publisher)}<b>${a.translated_from ? "Match report" : "Analysis"}</b><small>${esc(a.author)}</small></div>`;
+const phPos = ph => /^\d{1,3}% \d{1,3}%$/.test(ph.pos || "") ? ` style="object-position:${ph.pos}"` : "";
+const phTile = (ph, h, big, small) => `<div class="ptile"${okPhoto(ph) ? ` style="background-image:linear-gradient(180deg,#1d0f3833 0,#1d0f3800 30%,#1d0f38e6 100%),url('${esc(ph.src)}')${/^\d{1,3}% \d{1,3}%$/.test(ph.pos || "") ? ";background-position:" + ph.pos : ""}"` : ""}>${hud(h)}<b>${esc(big)}</b><small>${esc(small)}</small></div>`;
+const ptile = a => phTile(a.photo, a.publisher, a.translated_from ? "Match report" : "Analysis", a.author);
 const photoCredit = ph => `Photo: <a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.artist || "Wikimedia Commons")}</a>, ${ph.licence_url ? `<a href="${esc(ph.licence_url)}" target="_blank" rel="noopener">${esc(ph.licence)}</a>` : esc(ph.licence)}, via Wikimedia Commons`;
 const pby = a => `<span class="mt">${[esc(a.author), esc((a.role || "").split(", ").slice(-1)[0]), fdate(a.date, true)].filter(Boolean).join(" · ")}</span>`;
 const prow = a => `<a class="rw" href="#c=${a.id}">${ptile(a)}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${pby(a)}</div></a>`;
@@ -544,7 +580,35 @@ function numbers(skip) {
   for (const a of OFF) { if (skip.has(a.slug)) continue; const m = model(a); if (!m || seen.has(m.rows[0].name)) continue; seen.add(m.rows[0].name); out.push([a, m]); if (out.length === 4) break; }
   return `<div class="nums">${out.map(([a, m]) => `<a href="#a=${a.slug}">${hud(m.label)}<b>${esc(m.rows[0].raw)}</b><small>${cslot(m.rows[0])}<span>${esc(m.rows[0].name)}</span></small></a>`).join("")}</div>`;
 }
-const sh = (title, f, sub) => `<div class="sh"><div><h2 class="hd">${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ""}</div>${f ? `<button class="more" data-f="${f}">All ${esc(title.toLowerCase())} →</button>` : ""}</div>`;
+const sh = (title, f, sub, more) => `<div class="sh"><div><h2 class="hd">${esc(title)}</h2>${sub ? `<p>${esc(sub)}</p>` : ""}</div>${f ? `<button class="more" data-f="${f}">${esc(more || "All " + title.toLowerCase())} →</button>` : ""}</div>`;
+
+/* ---------- the dated feed: newsroom stories + partner articles, newest first, grouped by day ---------- */
+const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+function stream() {
+  return [...NEWS.map(a => ({ ...a, _k: "n" })), ...PART.map(a => ({ ...a, _k: "p" }))]
+    .map(x => ({ ...x, _d: x.ts ? isoDay(new Date(x.ts)) : x.date, _t: x.ts || Date.parse(x.date + "T12:00:00") }))
+    .filter(x => x._d && x.title).sort((a, b) => b._d.localeCompare(a._d) || b._t - a._t);
+}
+function dayLabel(d) {
+  const now = new Date(), t = isoDay(now), y = isoDay(new Date(now - 864e5)), dt = new Date(d + "T12:00:00");
+  const long = dt.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", ...(dt.getFullYear() !== now.getFullYear() ? { year: "numeric" } : {}) });
+  return d === t ? ["Today", long] : d === y ? ["Yesterday", long] : [long, ""];
+}
+const fkind = x => x._k === "p" ? (x.translated_from ? "Match report" : "Analysis") : (x.tag || "News");
+function fitem(x, hero) {
+  const pic = okPhoto(x.photo) ? `<img src="${esc(x.photo.src)}" alt="" loading="${hero ? "eager" : "lazy"}"${phPos(x.photo)}>` : x._k === "p" ? ptile(x) : ntile(x, "w169");
+  const meta = x._k === "p" ? [`<b>${esc(x.publisher)}</b>`, esc(x.author)] : [`<b>Overplay Newsroom</b>`, x.ts ? new Date(x.ts).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : "", `${readMins(x)} min read`];
+  return `<a class="fi${hero ? " hx" : ""}" href="${x._k === "p" ? "#c=" + esc(x.id) : "#a=" + esc(x.slug)}"><div class="fph">${pic}</div><div class="tx"><span class="fk">${esc(fkind(x))}</span><h3 class="hd">${esc(x.title)}</h3><p>${esc(x.dek)}</p><span class="mt">${meta.filter(Boolean).join(" · ")}</span></div></a>`;
+}
+// cap: on the front page show the last three weeks (at least 6, at most 12); the rest opens with "Older stories"
+function newsFeed(cap) {
+  const L = stream(); if (!L.length) return `<div class="empty">No stories yet today.</div>`;
+  const cut = Date.now() - 21 * 864e5, n = cap ? Math.min(12, Math.max(6, L.filter(x => x._t >= cut).length)) : L.length;
+  const days = []; L.forEach((x, i) => { const g = days[days.length - 1]; const it = { x, i }; if (g && g.d === x._d) g.xs.push(it); else days.push({ d: x._d, xs: [it] }); });
+  const html = days.map(g => { const [a, b] = dayLabel(g.d), hid = g.xs[0].i >= n;
+    return `<section class="fday"${hid ? " hidden" : ""}><h3 class="dh">${esc(a)}${b ? `<small>${esc(b)}</small>` : ""}</h3><div class="fl">${g.xs.map(({ x, i }) => i >= n ? fitem(x).replace("<a ", "<a hidden ") : fitem(x, i === 0)).join("")}</div></section>`; }).join("");
+  return `<div class="nf">${html}</div>${L.length > n ? `<button class="wbtn o fmb" id="fmb">Older stories (${L.length - n})</button>` : ""}`;
+}
 
 /* ---------- community pieces ---------- */
 const avatar = (u, url) => url && /^https:\/\/zhmbfmjtagdrknilepqm\.supabase\.co\/storage\/v1\/object\/public\/avatars\//.test(url) ? `<span class="av"><img src="${esc(url)}" alt="" loading="lazy" style="width:100%;height:100%;border-radius:inherit;object-fit:cover;display:block"></span>` : `<span class="av">${esc((u || "?").slice(0, 1))}</span>`;
@@ -576,33 +640,36 @@ function topList() {
 
 /* ---------- pages ---------- */
 function mast() {
-  return `<header class="mast"><div><h1>Blog</h1><p>Data stories from Overplay and posts from our creators. Facts need a source, rumours stay rumours.</p></div><div class="mr"><span class="mt">${UPD ? fdate(UPD, true) : ""}</span><br><span class="mt">Rebuilt every morning from match data</span></div></header>
+  return `<header class="mast"><div><h1>Blog</h1><p>News, Overplay data stories and posts from our creators. Facts need a source, rumours stay rumours.</p></div><div class="mr"><span class="mt">${UPD ? fdate(UPD, true) : ""}</span><br><span class="mt">Rebuilt every morning from match data</span></div></header>
   <div class="snav" role="navigation" aria-label="Blog sections"><div class="sl" id="ft">${FILTERS.map(([k, l]) => `<button data-f="${k}" aria-pressed="${k === filt}">${l}</button>`).join("")}</div><button class="wbtn wr" id="wr">Write<span>&nbsp;a post</span></button></div>`;
 }
 function front() {
   const used = new Set(), u = a => (used.add(a.slug), a);
+  // 1. what we publish, newest first
+  let h = `<div class="lay2"><div class="mn">${sh("Latest", "news", "News from the Overplay Newsroom, match reports and analysis from our partners. Newest first.", "All news")}${newsFeed(true)}</div>
+    <aside class="rr">${widget("top-rated-players", "Overplay Rating leaders")}${widget("goal-kings", "Goal kings", 6)}${topList()}</aside></div>`;
+  // 2. Overplay data stories
   const L = u(OFF[0]), sec = OFF.slice(1, 3).map(u);
-  let m = lead(L) + `<div class="g2 top2">${sec.map(card).join("")}</div>`;
-  if (NEWS.length) m += sh("News", "news", "Checked by the Overplay Newsroom, sources linked in every story.") + `<div class="g2">${NEWS.slice(0, 2).map(card).join("")}</div>${NEWS.length > 2 ? `<div class="rows top2">${NEWS.slice(2, 6).map(row).join("")}</div>` : ""}`;
-  m += numbers(used);
+  let m = lead(L) + `<div class="g2 top2">${sec.map(card).join("")}</div>` + numbers(used);
   const rat = OFF.filter(a => a.tag === "Ratings" && !used.has(a.slug)).map(u);
   if (rat.length) m += sh("Ratings", "ratings") + `<div class="rows">${rat.map(row).join("")}</div>`;
-  if (PART.length) m += sh("Analysis", "articles") + `<div class="rows">${PART.slice(0, 2).map(prow).join("")}</div>`;  // approved partner pieces sit among our own stories
-  const posts = COM.slice(0, 4);
-  m += sh("Community", "community", posts.length ? "" : community === false ? "Community posts are opening very soon." : "No community posts yet. OverPRO members, be the first.");
-  if (posts.length) m += `<div class="g2">${posts.map(cmini).join("")}</div>` + spotlight();
-  m += founding();
   const st = OFF.filter(a => a.tag === "Stats" && !used.has(a.slug)).map(u);
   if (st.length) m += sh("Stats", "stats") + `<div class="g2">${st.slice(0, 2).map(card).join("")}</div><div class="rows top2">${st.slice(2, 8).map(row).join("")}</div>${st.length > 8 ? `<div class="g2 top2">${st.slice(8).map(card).join("")}</div>` : ""}`;
   const tb = OFF.filter(a => a.tag === "Tables" && !used.has(a.slug)).map(u);
   if (tb.length) m += sh("Tables", "tables") + `<div class="rows">${tb.map(a => a.slug === "league-leaders" ? lead(a, "grid", "sq", true) : row(a)).join("")}</div>`;
-  if (PART.length > 2) m += `<div class="rows top2">${PART.slice(2, 6).map(prow).join("")}</div>`;
-  const left = [widget("top-rated-players", "Overplay Rating leaders"), widget("goal-kings", "Goal kings", 6), widget("league-leaders", "League leaders", 8)].join("");
-  const right = [topList(), widget("assist-leaders", "Assist leaders"), founding(true), aotm(), widget("best-teenagers", "Best aged 20 or under"), rules()].join("");
-  return `<div class="fg"><aside class="lr">${left}</aside><div class="mn">${m}</div><aside class="rr">${right}</aside></div>`;
+  h += `<div class="sec0">${sh("Overplay data", "overplay", "Ratings, stats and tables built from licensed match data. Rebuilt every morning.", "All data stories")}</div>
+    <div class="lay2"><div class="mn">${m}</div><aside class="rr">${widget("assist-leaders", "Assist leaders")}${widget("league-leaders", "League leaders", 8)}${widget("best-teenagers", "Best aged 20 or under")}</aside></div>`;
+  // 3. community
+  const posts = COM.slice(0, 4);
+  let c = sh("Community", "community", posts.length ? "" : community === false ? "Community posts are opening very soon." : "No community posts yet. OverPRO members, be the first.");
+  if (posts.length) c += `<div class="g2">${posts.map(cmini).join("")}</div>` + spotlight();
+  c += founding();
+  h += `<div class="lay2"><div class="mn">${c}</div><aside class="rr sec0">${founding(true)}${aotm()}${rules()}</aside></div>`;
+  return h;
 }
 function section() {
   const [, label] = FILTERS.find(f => f[0] === filt) || FILTERS[0];
+  if (filt === "news") return sh(label, null, DESC.news) + `<div class="lay2"><div class="mn">${newsFeed(false)}</div><aside class="rr">${widget("top-rated-players", "Overplay Rating leaders")}${founding(true)}${rules()}</aside></div>`;
   const tagF = { ratings: "Ratings", stats: "Stats", tables: "Tables" }[filt];
   const items = filt === "news" ? NEWS.map(a => ({ off: true, ...a, t: a.date })) : [...(filt === "articles" ? PART.map(a => ({ part: true, ...a, t: a.date })) : []), ...OFF.filter(a => filt === "overplay" || filt === "articles" || a.tag === tagF).map(a => ({ off: true, ...a, t: a.date })),
     ...COM.filter(p => filt === "community" || (filt === "articles" && p.kind === "article") || (filt === "polls" && p.kind === "poll")).map(p => ({ off: false, ...p, t: p.created_at }))].sort((a, b) => b.t.localeCompare(a.t));
@@ -613,6 +680,7 @@ function section() {
 function feed() {
   app.innerHTML = mast() + (filt === "all" ? front() : section());
   $("wr").onclick = () => compose();
+  const fb = $("fmb"); if (fb) fb.onclick = () => { app.querySelectorAll(".nf [hidden]").forEach(e => e.hidden = false); fb.remove(); };
   bindPosts(); fillCrests(app);
 }
 function postCard(p, full) {
@@ -657,6 +725,7 @@ function article(slug) {
   app.innerHTML = `<article class="art"><header class="ahd"><div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="${nw ? "news" : a.tag.toLowerCase()}">${esc(a.tag)}</a></div>
   <h1 class="hd">${esc(a.title)}</h1>${nw ? "" : `<p class="dek">${esc(a.dek)}</p>`}
   <div class="byl"><span class="ow"><img src="favicon.png" alt=""></span><span class="who"><span class="mt">By <b>${esc(a.author || "Overplay")}</b></span><span class="mt">${fdate(a.date, true)} · ${readMins(a)} min read</span></span>${shareBar(a)}</div></header>
+  ${nw && okPhoto(a.photo) ? `<figure class="pfig" style="margin-top:22px"><img src="${esc(a.photo.src)}" alt="" loading="lazy"${phPos(a.photo)}><figcaption>${photoCredit(a.photo)}</figcaption></figure>` : ""}
   ${m ? `<figure class="afig"><div class="ps">${WM}<div class="fh"><div>${hud(a.tag)}<h2 class="ph" style="margin-top:12px">Top ${Math.min(10, m.rows.length)} <em>${esc(m.label)}</em></h2></div></div>${rlist(m, 10)}</div><figcaption class="cap">Chart: Overplay · Data: licensed match data${m.inv ? " · Lower is better" : ""}</figcaption></figure>` : ""}
   <div class="abody">${a.sections.map((s, i) => s.p ? `<p${i === firstP ? ' class="lede"' : ""}>${esc(s.p)}</p>` : s.table ? table(s.table) : "").join("")}</div>
   ${nw ? srcList(a) + `<p class="srcl"><b>Overplay Newsroom:</b> written from the reports linked above; each fact is attributed to its source.</p>` : `<p class="srcl"><b>Data:</b> Overplay, licensed match data. Updated every morning.</p>`}
@@ -767,9 +836,11 @@ app.addEventListener("click", e => {
   if (location.hash.replace("#", "")) location.hash = ""; else feed();
   const nav = app.querySelector(".snav"); if (nav && filt !== "all") { const y = nav.getBoundingClientRect().top + scrollY - 90; if (scrollY > y) scrollTo({ top: y }); } else scrollTo({ top: 0 });
 });
-Promise.all([fetch("data/blog.json").then(r => r.json()), fetch("data/tables.json").then(r => r.json()).catch(() => null), fetch("data/partners.json").then(r => r.json()).catch(() => ({ articles: [] }))]).then(([b, t, pa]) => {
+Promise.all([fetch("data/blog.json").then(r => r.json()), fetch("data/tables.json").then(r => r.json()).catch(() => null), fetch("data/partners.json").then(r => r.json()).catch(() => ({ articles: [] })), fetch("data/blog_photos.json").then(r => r.json()).catch(() => ({ photos: {} }))]).then(([b, t, pa, bp]) => {
   PART = pa.articles || [];
   NEWS = b.articles.filter(isNews); OFF = b.articles.filter(a => !isNews(a)); UPD = b.updated;
+  const BP = (bp && bp.photos) || {};  // Commons photos picked per story (blog_photos_data.py); they replace any older automatic pick
+  NEWS.forEach(a => { if (okPhoto(BP[a.slug])) a.photo = BP[a.slug]; }); PART.forEach(a => { if (okPhoto(BP[a.id])) a.photo = BP[a.id]; });
   if (t) t.comps.forEach(c => c.rows.forEach(r => { const m = /teams\/(\d+)/.exec(r.logo || ""); if (m && !TEAM.has(norm(r.team))) TEAM.set(norm(r.team), +m[1]); }));
   route(); addEventListener("hashchange", route);
   fetch("data/games.json").then(r => r.json()).then(g => { g.players.forEach(p => { if (!p.teamId) return; if (!TEAM.has(norm(p.team))) TEAM.set(norm(p.team), p.teamId); PLAYER.set(norm(p.full), p.teamId); if (!PLAYER.has(norm(p.name))) PLAYER.set(norm(p.name), p.teamId); }); }).catch(() => {}).finally(() => { GL = true; fillCrests(app); });
