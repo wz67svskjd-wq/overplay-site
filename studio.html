@@ -6244,7 +6244,7 @@ const LSYN = [
   ["goalkeeper", "keeper", "goalie", "gk", "portero", "arquero", "torwart", "keeper", "save", "glove", "guante"], ["trophy", "cup", "award", "winner", "champion", "champions", "title", "silverware", "prize", "beker", "trofeo", "copa", "pokal", "premio", "campeon", "campeón"],
   ["medal", "medals", "podium", "rosette", "medalla", "podio"], ["player", "players", "footballer", "athlete", "silhouette", "figure", "jugador", "futbolista", "speler", "pictogram"],
   ["kick", "shot", "strike", "shoot", "volley", "chut", "tiro", "disparo", "patada"], ["celebration", "celebrate", "joy", "party", "fiesta", "celebracion", "celebración", "confetti", "confeti"],
-  ["stadium", "arena", "ground", "venue", "stands", "estadio", "stadion", "seats", "stand", "grada", "tribuna"], ["pitch", "field", "grass", "turf", "campo", "cancha", "veld", "cesped", "césped"],
+  ["stadium", "arena", "venue", "stands", "estadio", "stadion", "seats", "stand", "grada", "tribuna"], ["pitch", "field", "grass", "turf", "campo", "cancha", "veld", "cesped", "césped"],
   ["floodlight", "floodlights", "lights", "lamp", "foco", "focos", "luces"], ["crowd", "fans", "supporters", "audience", "spectators", "ultras", "tifo", "cheering", "chant", "aficion", "afición", "hinchas", "publico", "público", "grito"],
   ["shirt", "kit", "jersey", "camiseta", "shorts", "sock", "equipacion", "equipación", "tenue"], ["boot", "boots", "cleats", "shoes", "studs", "botas", "zapatillas", "tacos"], ["referee", "ref", "whistle", "official", "arbitro", "árbitro", "silbato", "pito", "scheidsrechter", "fluit"],
   ["card", "cards", "booking", "tarjeta", "tarjetas"], ["arrow", "arrows", "flecha", "flechas", "pijl", "pfeil", "freccia", "fleche", "direction", "direccion"], ["badge", "crest", "shield", "emblem", "logo", "escudo", "insignia"],
@@ -6278,7 +6278,7 @@ function libScore(x, terms) {
   let tot = 0;
   for (const { t, syn, fz } of terms) {
     let s = 0;
-    if (x.nt.includes(t)) s = 10; else if (x.nt.some(w => w.startsWith(t))) s = 8; else if (x.tt.includes(t)) s = 6; else if (x.nt.some(w => syn.has(w))) s = 5; else if (x.tt.some(w => syn.has(w))) s = 4; else if (t.length > 2 && x.tt.some(w => w.startsWith(t))) s = 3; else if (x.nt.some(w => fz.has(w)) || x.tt.some(w => fz.has(w))) s = 2; else if (t.length > 3 && x.q.includes(t)) s = 1;
+    if (x.nt.includes(t)) s = 10; else if (x.tt.includes(t)) s = 6; else if (x.nt.some(w => w.startsWith(t))) s = 5.5; else if (x.nt.some(w => syn.has(w))) s = 5; else if (x.tt.some(w => syn.has(w))) s = 4; else if (t.length > 2 && x.tt.some(w => w.startsWith(t))) s = 3; else if (!x.cat && (x.nt.some(w => fz.has(w)) || x.tt.some(w => fz.has(w)))) s = 2; else if (t.length > 3 && x.q.includes(t)) s = 1;
     if (!s) return 0; tot += s;
   }
   return tot;
