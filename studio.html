@@ -1142,6 +1142,75 @@ h3.k{color:#5b5670}
 .vwfm .btn.pri,.vexpm .btn.pri,body.vmode .modal .btn.pri{color:#fff}
 .vwfm svg,.vexpm svg,body.vmode .modal svg{width:18px;height:18px;flex:none}.vwfm .sbox svg{color:#6b6880}
 
+/* ===== reorg (Dec 2026): Canva-style editor. Top bar: Home, File, Resize, undo, name, Present, Share.
+   Rail: Overa (marked), 7 items, Projects. Contextual toolbar above the canvas. Quiet right panel that can be hidden. ===== */
+.tb .fmtl{font:700 13px Inter,sans-serif;color:#fff;white-space:nowrap}
+.tb .fmtsel select{max-width:190px}
+.rail .rova{margin:0 0 8px;padding-bottom:10px;border-radius:12px;background:linear-gradient(160deg,#f3eeff,#e6dcff);color:#2F1857;box-shadow:inset 0 0 0 1px #d9ccff}
+.rail .rova svg{color:#6a4cf0}.rail .rova:hover{background:linear-gradient(160deg,#ece4ff,#ddd0ff);color:#1D0F38}
+.rail .rova[aria-pressed=true]{background:#2F1857;color:#fff;box-shadow:none}.rail .rova[aria-pressed=true] svg{color:#C3B2FF}
+.stu:not(.deck) .rail [data-tab=pages]{display:none}
+.ovtb{display:none!important}
+.cmenu h5{margin:8px 10px 3px;font:800 10.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a83a0}
+.cmenu h5:first-child{margin-top:4px}
+/* the right panel: quiet, one group open, can be hidden (desktop) */
+@media(min-width:981px){
+  .stu.rp-shut{grid-template-columns:76px 360px minmax(0,1fr) 0}
+  .stu.rp-shut.lp-shut{grid-template-columns:76px 0 minmax(0,1fr) 0}
+  .stu.rp-shut .rp{visibility:hidden;border:0}
+  .rp .ph [data-close]{display:inline-flex}
+}
+@media(min-width:981px) and (max-width:1320px){.stu.rp-shut{grid-template-columns:70px 300px minmax(0,1fr) 0}.stu.rp-shut.lp-shut{grid-template-columns:70px 0 minmax(0,1fr) 0}}
+.sec .sech{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;color:#6b6880;font-size:12px;margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%}
+details.sec.flash>summary{animation:secflash 1s ease-out}
+@keyframes secflash{0%{background:#e6dcff}100%{background:transparent}}
+.rp .rphint{margin:0;padding:14px 16px 18px}
+/* contextual toolbar above the canvas */
+.stage{grid-template-rows:auto minmax(0,1fr) auto}
+.stage.dkfilm-on{grid-template-rows:auto minmax(0,1fr) auto auto}
+.ctool{position:relative;z-index:5;display:flex;align-items:center;gap:2px;min-height:52px;padding:7px 10px;background:#fff;border-bottom:1px solid #e5e7eb;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;min-width:0}
+.ctool::-webkit-scrollbar{display:none}
+.ctool button{flex:none;height:36px;min-width:36px;border:0;border-radius:8px;background:transparent;color:#1f1a2e;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;font:700 13px Inter,sans-serif;padding:0 9px;white-space:nowrap}
+.ctool button:hover{background:#f1edff}
+.ctool button[aria-pressed=true]{background:#ece6ff;color:#2F1857}
+.ctool button svg{width:18px;height:18px}
+.ctool button b,.ctool button i,.ctool button u{font-size:15px}
+.ctool .ctl{flex:none;font:800 10.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a83a0;padding:0 10px 0 4px;white-space:nowrap}
+.ctool .csep{flex:none;width:1px;height:24px;background:#e5e7eb;margin:0 4px}
+.ctool .cgrow{flex:1 0 8px}
+.ctool .csw{display:inline-block;width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(31,26,46,.22);flex:none}
+.ctool .cswt{flex-direction:column;gap:2px;padding:0 8px}.ctool .ctA{font:800 15px/1 Inter,sans-serif}.ctool .cswt .csw{width:20px;height:5px;border-radius:2px}
+.ctool .caa{font:800 14px/1 Inter,sans-serif}
+.ctool .cfont{border:1px solid #d9dce3;min-width:124px;max-width:180px;justify-content:space-between;font-weight:600;font-size:14px;margin-right:4px}
+.ctool .cfont span{overflow:hidden;text-overflow:ellipsis}
+.ctool .cstep{flex:none;display:inline-flex;align-items:center;border:1px solid #d9dce3;border-radius:9px;margin:0 4px}
+.ctool .cstep button{height:34px;min-width:30px;padding:0}
+.ctool .cstep input{width:42px;border:0;text-align:center;font:700 13.5px Inter,sans-serif;color:#1f1a2e;background:transparent;outline:none;-moz-appearance:textfield;padding:0}
+.ctool .cstep input::-webkit-inner-spin-button,.ctool .cstep input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ctool .cpri{background:var(--acc);color:#fff}.ctool .cpri:hover{background:#4a31b8}
+.ctool .cset{color:#4b4560}
+.ctool[hidden]{display:none}
+.ctool.compact .cx{display:none}.ctool.compact .cfont{min-width:112px;max-width:140px}
+.ctool.tight button.txt span{display:none}.ctool.tight button.txt[data-ca=pstyle] span,.ctool.tight button.txt[data-ca=pdata] span,.ctool.tight button.cpri span,.ctool.tight button.txt[data-ca=lock] span,.ctool.tight button.txt[data-ca=edittext] span{display:inline}.ctool.tight button.txt{padding:0 8px}
+@media(min-width:1321px){.tb .fmtsel select{max-width:230px}}
+/* phones and small tablets: the toolbar is a strip above the bottom tab bar; 7 tabs fit without scrolling */
+@media(max-width:980px){
+  .ovtb{display:inline-flex!important}
+  .stage{grid-template-rows:minmax(0,1fr) auto auto auto}
+  .stage.dkfilm-on{grid-template-rows:minmax(0,1fr) auto auto auto}
+  .ctool{order:2;min-height:50px;padding:5px 6px;border-bottom:0;border-top:1px solid #e5e7eb}
+  .sbar{order:3}
+  .ctool button{height:38px;padding:0 8px;font-size:12.5px}
+  .ctool .ctl{display:none}
+  .ctool .cfont{min-width:110px;max-width:130px}
+  .pdrawer{bottom:100px}
+  .rail .rova,.rail #prjB,.rail .grow{display:none!important}
+  .rail{justify-content:space-around;overflow:hidden}
+  .rail button{flex:1 1 0;min-width:0;font-size:9.5px;padding:8px 0 4px}
+  .rail button span{max-width:100%}
+}
+.ctool.ovf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+
 </style>
 </head>
 <body class="g">
@@ -5561,68 +5630,79 @@ const IC = {
   share: SV_('<path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M5 13v6h14v-6"/>'), dropper: SV_('<path d="M15 4l5 5-2 2-5-5z"/><path d="M13 6l-8.5 8.5L4 20l5.5-.5L18 11"/>'),
   home: SV_('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'), play: SV_('<path d="M7 4l13 8-13 8z"/>'), notes: SV_('<path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>'), clock: SV_('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), full: SV_('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'), help: SV_('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.4"/><path d="M12 17h.01"/>'), chevL: SV_('<path d="M15 6l-6 6 6 6"/>'), tools: SV_('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'), slides: SV_('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>'), prj: SV_('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
   lay: SV_('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'), cmd: SV_('<path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/>'), film: SV_('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>'), wand: SV_('<path d="M4 20L15 9"/><path d="M14 4v3M19 9h-3M17.5 5.5l-2 2M12 2.5v0M21.5 12v0"/><path d="M15 9l2 2"/>'), pack: SV_('<rect x="3" y="7" width="13" height="14" rx="1.5"/><path d="M7 7V4.5A1.5 1.5 0 0 1 8.5 3H19.5A1.5 1.5 0 0 1 21 4.5v11a1.5 1.5 0 0 1-1.5 1.5H16"/>'), face: SV_('<circle cx="12" cy="9" r="4"/><path d="M4 21c1-4.5 4.3-7 8-7s7 2.5 8 7"/>'),
+  ph: SV_('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>'), align: SV_('<path d="M4 6h16M7 12h10M4 18h16"/>'), alignL: SV_('<path d="M4 6h16M4 12h10M4 18h16"/>'), alignR: SV_('<path d="M4 6h16M10 12h10M4 18h16"/>'), alignJ: SV_('<path d="M4 6h16M4 12h16M4 18h16"/>'),
+  fx: SV_('<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/>'), anim: SV_('<circle cx="15" cy="12" r="6"/><path d="M3 12h3M4 8h3M4 16h3"/>'), pos: SV_('<path d="M12 3v18M3 12h18"/><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>'),
+  flip: SV_('<path d="M12 3v18"/><path d="M8 7L3 12l5 5z"/><path d="M16 7l5 5-5 5z"/>'), swap: SV_('<path d="M4 8h13l-3-3M20 16H7l3 3"/>'), adjust: SV_('<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>'), frame: SV_('<rect x="4" y="4" width="16" height="16" rx="8"/>'), border: SV_('<rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/>'),
   keyb: SV_('<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>')
 };
-const RAIL = [["tpl", "Templates"], ["el", "Elements"], ["txt", "Text"], ["up", "Photos"], ["data", "Data"], ["brand", "Brand"], ["lay", "Layers"], ["pages", "Pages"]];
+/* the rail, in Canva order: 7 items (Overa sits above them as its own marked button, Projects at the bottom).
+   Layers and Pages open from the bottom bar; "Slides" (pages) only shows in a presentation. */
+const RAIL = [["tpl", "Templates"], ["el", "Elements"], ["txt", "Text"], ["up", "Uploads"], ["ph", "Photos"], ["data", "Data"], ["brand", "Brand"], ["pages", "Slides"]];
 /* one rail, grouped panels: a rail item can hold a few related panels shown as tabs at the top of the panel */
-const SUBS = { tpl: [["tpl", "Templates"], ["slides", "Slide layouts"]], el: [["el", "Graphics"], ["bg", "Backgrounds"], ["tools", "Boards"]], up: [["up", "Uploads"], ["faces", "Player photos"]], data: [["data", "Data blocks"], ["pack", "Matchday pack"], ["ai", "Overa"]] };
+const SUBS = { tpl: [["tpl", "Templates"], ["slides", "Slide layouts"]], el: [["el", "Football"], ["bg", "Backgrounds"], ["tools", "Boards"]], ph: [["faces", "Player photos"]], data: [["data", "Data blocks"], ["pack", "Matchday pack"], ["ai", "Overa"]] };
 const RAILOF = {}; Object.entries(SUBS).forEach(([r, l]) => l.forEach(([k]) => RAILOF[k] = r)); RAILOF.prj = "pages";
 const railOf = k => RAILOF[k] || k;
 const LASTSUB = {};
-const TABN = { tpl: "Templates", el: "Elements", txt: "Text", up: "Photos", data: "Data", brand: "Brand kit", lay: "Layers", pages: "Pages", prj: "Pages" };
+const TABN = { tpl: "Templates", el: "Elements", txt: "Text", up: "Uploads", ph: "Photos", data: "Data", brand: "Brand kit", lay: "Layers", pages: "Pages", prj: "Pages" };
+const railFirst = k => LASTSUB[k] || (SUBS[k] && SUBS[k].length ? SUBS[k][0][0] : k); // the panel a rail item opens
 const esc2 = s => esc(String(s ?? ""));
 const seg = (k, opts, v, cls = "") => `<div class="seg ${cls}" role="group" data-seg="${k}">${opts.map(([val, l, t]) => `<button type="button" data-v='${esc2(JSON.stringify(val))}' aria-pressed="${JSON.stringify(val) === JSON.stringify(v)}"${t ? ` title="${esc2(t)}"` : ""}>${l}</button>`).join("")}</div>`;
 const fld = (label, inner, hint) => `<label class="fld"><span>${label}${hint ? `<em>${hint}</em>` : ""}</span>${inner}</label>`;
 const dfld = (label, inner, hint) => `<div class="fld"><span>${label}${hint ? `<em>${hint}</em>` : ""}</span>${inner}</div>`;
 const sec = (title, body, id, open = true) => `<details class="sec"${open ? " open" : ""}${id ? ` data-sec="${id}"` : ""}><summary>${title}</summary><div class="bd">${body}</div></details>`;
-const fmtOptions = () => { const g = {}; Object.entries(FMT).forEach(([k, f]) => (g[f.g] = g[f.g] || []).push([k, f])); return Object.entries(g).map(([n, l]) => `<optgroup label="${n}">${l.map(([k, f]) => `<option value="${k}"${k === FK ? " selected" : ""}>${f.n}${f.print ? "" : " · " + (f.px || f.s).join("×")}</option>`).join("")}</optgroup>`).join(""); };
+const fmtOptions = more => { const g = {}; Object.entries(FMT).forEach(([k, f]) => (g[f.g] = g[f.g] || []).push([k, f])); return Object.entries(g).map(([n, l]) => `<optgroup label="${n}">${l.map(([k, f]) => `<option value="${k}"${k === FK ? " selected" : ""}>${f.n}${f.print ? "" : " · " + (f.px || f.s).join("×")}</option>`).join("")}</optgroup>`).join("") + (more ? `<optgroup label="Several sizes"><option value="__mr">Copy into several sizes (Magic resize)…</option></optgroup>` : ""); };
+let RPON = true; // the right settings panel is shown (desktop); the user can hide it, remembered on this device
 
-const HTML_TOP = () => `<div class="stu" id="stu">
+const RAILBTN = ([k, l]) => `<button type="button" data-tab="${k}" aria-pressed="${k === railOf(tab)}" title="${esc2(TABN[k] || l)}">${IC[k]}<span>${l}</span></button>`;
+const HTML_TOP = () => `<div class="stu${RPON ? "" : " rp-shut"}" id="stu">
   <header class="tb">
     <button class="btn ghost" id="designsB" type="button" title="Studio home: new designs, templates, recent designs (Alt H)">${IC.home}<span class="hide-s">Home</span></button>
-    <button class="btn ghost" id="fileB" type="button" title="File: new, save version, history, export">File</button>
-    <label class="fmtsel" title="Resize: every page re-flows">${IC.resize}<select id="fmtSel" aria-label="Design size">${fmtOptions()}</select></label>
+    <button class="btn ghost" id="fileB" type="button" title="File: new, open, rename, version history">File</button>
+    <label class="fmtsel" title="Resize: change the size of every page">${IC.resize}<span class="hide-s fmtl">Resize</span><select id="fmtSel" aria-label="Resize the design">${fmtOptions(true)}</select></label>
     <span class="sep hide-s"></span>
-    <div class="tools"><button class="btn ic ghost" id="undoB" type="button" title="Undo (Cmd/Ctrl Z)" aria-label="Undo">${IC.undo}</button><button class="btn ic ghost" id="redoB" type="button" title="Redo (Cmd/Ctrl Shift Z)" aria-label="Redo">${IC.redo}</button></div>
+    <div class="tools"><button class="btn ic ghost" id="undoB" type="button" title="Undo (${MOD} Z)" aria-label="Undo">${IC.undo}</button><button class="btn ic ghost" id="redoB" type="button" title="Redo (${MOD} Shift Z)" aria-label="Redo">${IC.redo}</button></div>
     <span id="saveSt" class="savest"></span>
-    <div class="pname grow"><input id="ptitle" maxlength="120" aria-label="Design name" spellcheck="false"></div>
-    <button class="btn ghost hide-s" id="mresB" type="button" title="Magic resize: copy this design into many sizes at once">${IC.wand}<span>Magic resize</span></button>
-    <button class="btn ghost hide-s" id="animB" type="button" title="Animate and export video or GIF">${IC.film}<span>Animate</span></button>
+    <div class="pname grow"><input id="ptitle" maxlength="120" aria-label="Design name" title="Design name: click to rename" spellcheck="false"></div>
+    ${PANEL.ovr ? `<button class="btn ic ghost ovtb" id="ovaTB" type="button" title="Overa, your design assistant" aria-label="Overa, your design assistant">${IC.ovr || IC.ai}</button>` : ""}
+    <button class="btn ghost hide-s" id="animB" type="button" title="Animation pane" hidden>${IC.film}<span>Animations</span></button>
     <button class="btn ghost hide-s" id="presB" type="button" title="Present full screen">${IC.play}<span>Present</span></button>
-    <button class="btn pri" id="expB" type="button" title="Export or share (Cmd/Ctrl E)">${IC.dl}<span>Export</span></button>
+    <button class="btn pri" id="expB" type="button" title="Share: download, video, more sizes (${MOD} E)" aria-haspopup="menu">${IC.share}<span>Share</span></button>
   </header>
-  <nav class="rail" aria-label="Studio panels">${RAIL.map(([k, l]) => `<button type="button" data-tab="${k}" aria-pressed="${k === railOf(tab)}" title="${TABN[k]}">${IC[k]}<span>${l}</span></button>`).join("")}<span class="grow"></span><button type="button" class="rcmd" id="prjB" title="Projects: group designs by matchday, club or campaign">${IC.prj}<span>Projects</span></button><button type="button" class="rcmd" id="cmdB" title="Search every action, template and element (${/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "Cmd" : "Ctrl"} K)">${IC.search}<span>Search</span></button></nav>
-  <aside class="lp" id="lp" aria-label="Add to the design"><div class="ph"><b id="lpT">Templates</b><button class="btn ic ghost sm" type="button" data-close aria-label="Close panel">${IC.x}</button></div><div class="lpb" id="lpb"></div></aside>
+  <nav class="rail" aria-label="Studio panels">${PANEL.ovr ? `<button type="button" class="rova" data-tab="ovr" aria-pressed="${railOf(tab) === "ovr"}" title="Overa, your design assistant (${MOD} J)">${IC.ovr || IC.ai}<span>Overa</span></button>` : ""}${RAIL.filter(([k]) => k !== "ovr").map(RAILBTN).join("")}<span class="grow"></span><button type="button" class="rcmd" id="prjB" title="Projects: group designs by matchday, club or campaign">${IC.prj}<span>Projects</span></button></nav>
+  <aside class="lp" id="lp" aria-label="Add to the design"><div class="ph"><b id="lpT">Templates</b><button class="btn ic ghost sm" type="button" data-close aria-label="Close panel" title="Close panel">${IC.x}</button></div><div class="lpb" id="lpb"></div></aside>
   <section class="stage" aria-label="Canvas">
     <button class="lpt" id="lpt" type="button" title="Hide or show the panel" aria-label="Hide or show the panel">${IC.chevL}</button>
+    <div class="ctool" id="ctxbar" role="toolbar" aria-label="Edit the selection"></div>
     <div class="view" id="view"><div class="pgctl" id="pgctl"></div><div class="board"><canvas id="cv"></canvas></div><button type="button" class="addpg" id="addpg">${IC.plus}Add page</button></div>
-    <div class="ctxbar" id="ctxbar" hidden></div>
     <div class="pdrawer" id="pdrawer" hidden><div class="pstrip" id="pstrip"></div></div>
     <div class="sbar">
       <div class="grp"><button class="btn ghost sm" id="notesB" type="button" title="Speaker notes for this page">${IC.notes}<span class="hide-s2">Notes</span></button><button class="btn ghost sm" id="timerB" type="button" title="Rehearsal timer" hidden>${IC.clock}<span id="timerT">0:00</span></button></div>
-      <div class="grp"><input type="range" class="zr" id="zr" min="10" max="400" value="50" aria-label="Zoom"><button class="btn ghost sm zl" id="zl" type="button" title="Zoom presets">100%</button><button class="btn ic ghost sm" id="zfB" type="button" title="Fit to screen (Cmd/Ctrl 0)" aria-label="Fit">${IC.fit}</button>
-        <button class="btn ghost sm pgbtn" id="pgB" type="button" title="Show pages">Pages <span id="pgN">1 / 1</span></button><button class="btn ic ghost sm hide-s2" id="pgGrid" type="button" title="All pages and layers" aria-label="All pages and layers">${IC.tpl}</button>
-        <button class="btn ic ghost sm hide-s2" id="gridB" type="button" title="Rulers and grid (Cmd/Ctrl ')" aria-label="Rulers and grid" aria-pressed="false">${IC.grid}</button><button class="btn ic ghost sm hide-s2" id="fullB" type="button" title="Present full screen" aria-label="Present full screen">${IC.full}</button><button class="btn ic ghost sm hide-s2" id="keysB" type="button" title="Help and keyboard shortcuts (?)" aria-label="Help">${IC.help}</button><span id="dims" class="dims"></span></div>
+      <div class="grp"><input type="range" class="zr" id="zr" min="10" max="400" value="50" aria-label="Zoom"><button class="btn ghost sm zl" id="zl" type="button" title="Zoom presets">100%</button><button class="btn ic ghost sm" id="zfB" type="button" title="Fit to screen (${MOD} 0)" aria-label="Fit to screen">${IC.fit}</button>
+        <button class="btn ghost sm pgbtn" id="pgB" type="button" title="Show or hide the pages">Pages <span id="pgN">1 / 1</span></button><button class="btn ghost sm" id="layB" type="button" title="Layers: everything on this page, front to back">${IC.lay}<span class="hide-s2">Layers</span></button><button class="btn ic ghost sm hide-s2" id="pgGrid" type="button" title="Page overview: reorder, duplicate, delete" aria-label="Page overview">${IC.tpl}</button>
+        <button class="btn ic ghost sm hide-s2" id="gridB" type="button" title="Rulers and grid (${MOD} ')" aria-label="Rulers and grid" aria-pressed="false">${IC.grid}</button><button class="btn ic ghost sm hide-s2" id="keysB" type="button" title="Help and keyboard shortcuts (?)" aria-label="Help and keyboard shortcuts">${IC.help}</button><span id="dims" class="dims"></span></div>
     </div>
   </section>
-  <aside class="rp" id="rp" aria-label="Edit the selection"><div class="ph"><b id="rpT">Page</b><button class="btn ic ghost sm" type="button" data-close aria-label="Close">${IC.x}</button></div><div id="props"></div></aside>
+  <aside class="rp" id="rp" aria-label="Settings for the selection"><div class="ph"><b id="rpT">Page</b><button class="btn ic ghost sm" type="button" data-close aria-label="Hide settings" title="Hide settings">${IC.x}</button></div><div id="props"></div></aside>
 </div><div id="busy" class="busy" hidden><span></span></div>`;
 function ui() {
+  RPON = OP.store.get("op.studio.rp", true) !== false;
   app.innerHTML = HTML_TOP();
-  $("undoB").onclick = undo; $("redoB").onclick = redo; $("expB").onclick = openExport; $("designsB").onclick = () => openHome(); $("fileB").onclick = e => fileMenu(e.currentTarget);
-  $("presB").onclick = () => present(); $("fullB").onclick = () => present(); $("notesB").onclick = e => notesPop(e.currentTarget); $("timerB").onclick = timerToggle;
-  $("addpg").onclick = () => addPage(false); $("pgB").onclick = () => { const d = $("pdrawer"); d.hidden = !d.hidden; pagesUI(); }; $("pgGrid").onclick = () => { tab = "pages"; left(); openSheet("lp"); }; $("cmdB").onclick = () => openCmdK(); $("prjB").onclick = () => openProjects(); $("animB").onclick = () => openAnimate(); $("mresB").onclick = () => openMagicResize();
+  $("undoB").onclick = undo; $("redoB").onclick = redo; $("expB").onclick = e => isSlides() ? openExport() : shareMenu(e.currentTarget); $("designsB").onclick = () => openHome(); $("fileB").onclick = e => fileMenu(e.currentTarget);
+  $("presB").onclick = () => present(); $("notesB").onclick = e => notesPop(e.currentTarget); $("timerB").onclick = timerToggle;
+  $("addpg").onclick = () => addPage(false); $("pgB").onclick = () => { const d = $("pdrawer"); d.hidden = !d.hidden; pagesUI(); }; $("pgGrid").onclick = () => { tab = "pages"; left(); openSheet("lp"); }; $("prjB").onclick = () => openProjects(); $("animB").onclick = () => openAnimate();
+  $("layB").onclick = () => { if (tab === "lay" && isOpen("lp")) { closeSheets(); return; } tab = "lay"; left(); openSheet("lp"); };
+  if ($("ovaTB")) $("ovaTB").onclick = () => { tab = "ovr"; left(); openSheet("lp"); };
   $("lpt").onclick = () => isOpen("lp") ? closeSheets() : (left(), openSheet("lp"));
   $("zr").oninput = e => setZoom(+e.target.value / 100);
-  $("fmtSel").onchange = e => setFormat(e.target.value);
+  $("fmtSel").onchange = e => { const v = e.target.value; if (v === "__mr") { e.target.value = FK; openMagicResize(); return; } setFormat(v); };
   $("gridB").onclick = () => { GRID = !GRID; C.requestRenderAll(); gridSync(); }; $("keysB").onclick = showKeys;
   $("zfB").onclick = () => { ZM = "fit"; fit(); }; $("zl").onclick = e => menu(e.currentTarget, [["Fit", () => { ZM = "fit"; fit(); }], ...[.5, .75, 1, 1.5, 2, 3, 4].map(z => [Math.round(z * 100) + "%", () => setZoom(z)])]);
   $("ptitle").onchange = e => { PRJ.title = e.target.value.trim().slice(0, 120) || "Untitled design"; titleSync(); projSave(); };
   $("ptitle").onkeydown = e => { if (e.key === "Enter") e.target.blur(); };
   app.addEventListener("click", e => {
     const tb = e.target.closest(".rail [data-tab]");
-    if (tb) { const k = tb.dataset.tab; const open = isOpen("lp"); if (railOf(tab) === k && open) { closeSheets(); return; } tab = LASTSUB[k] || k; left(); openSheet("lp"); return; }
-    if (e.target.closest("[data-close]")) closeSheets();
+    if (tb) { const k = tb.dataset.tab; const open = isOpen("lp"); if (railOf(tab) === k && open) { closeSheets(); return; } tab = railFirst(k); left(); openSheet("lp"); return; }
+    if (e.target.closest("[data-close]")) { if (e.target.closest("#rp") && !mob()) rpSet(false); else closeSheets(); }
   });
   const lpb = $("lpb");
   lpb.addEventListener("click", leftClick); lpb.addEventListener("change", leftChange); lpb.addEventListener("input", leftInput);
@@ -5631,7 +5711,9 @@ function ui() {
   $("lp").addEventListener("dragleave", e => { if (!$("lp").contains(e.relatedTarget)) $("lp").classList.remove("dropping"); });
   $("lp").addEventListener("drop", e => { const fs = [...(e.dataTransfer?.files || [])]; $("lp").classList.remove("dropping"); if (!fs.length) return; e.preventDefault(); tab = "up"; left(); uploadFiles(fs, null); });
   $("props").addEventListener("click", propClick); $("props").addEventListener("input", propInput); $("props").addEventListener("change", propChange);
-  $("ctxbar").addEventListener("click", ctxClick);
+  const cb = $("ctxbar"); cb.addEventListener("click", ctxClick); cb.addEventListener("input", e => { if (e.target.dataset.p) propInput(e); }); cb.addEventListener("change", e => { if (e.target.dataset.p) { snap(); props(); } });
+  cb.addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault(); }); // keep text editing (and a word selection) alive while using the toolbar
+  cb.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT") e.target.blur(); e.stopPropagation(); });
   document.addEventListener("keydown", keys); document.addEventListener("paste", onPaste);
   document.addEventListener("pointerdown", e => { if (!e.target.closest(".cmenu,.pop")) closeMenus(); }, true);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && prjT) projSave(); });
@@ -5639,8 +5721,15 @@ function ui() {
   proInit();
 }
 const mob = () => innerWidth <= 980;
-const isOpen = id => mob() ? $(id).classList.contains("open") : !$(id).classList.contains("shut");
-function openSheet(id) { if (!mob()) { $(id).classList.remove("shut"); $("stu").classList.toggle("lp-shut", $("lp").classList.contains("shut")); railSync(); fitSoon(); return; } ["lp", "rp"].forEach(x => $(x).classList.toggle("open", x === id)); railSync(); }
+const isOpen = id => mob() ? $(id).classList.contains("open") : id === "rp" ? RPON : !$(id).classList.contains("shut");
+function rpSet(v) { RPON = !!v; const st = $("stu"); if (st) st.classList.toggle("rp-shut", !RPON); OP.store.set("op.studio.rp", RPON); fitSoon(); ctxSoon(); }
+function rpOpen(id) { // show the settings panel, open one group and bring it into view
+  if (mob()) openSheet("rp"); else if (!RPON) rpSet(true);
+  props(); if (!id) return; const P_ = $("props"), d = P_ && P_.querySelector(`details[data-sec="${id}"]`); if (!d) return;
+  d.open = true; d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash");
+  const rp = $("rp"), ph = rp.querySelector(".ph"); requestAnimationFrame(() => { rp.scrollTop += d.getBoundingClientRect().top - rp.getBoundingClientRect().top - (ph ? ph.offsetHeight : 0); });
+}
+function openSheet(id) { if (!mob() && id === "rp") { rpSet(true); return; } if (!mob()) { $(id).classList.remove("shut"); $("stu").classList.toggle("lp-shut", $("lp").classList.contains("shut")); railSync(); fitSoon(); return; } ["lp", "rp"].forEach(x => $(x).classList.toggle("open", x === id)); railSync(); }
 function closeSheets() { if (!mob()) { $("lp").classList.add("shut"); $("stu").classList.add("lp-shut"); railSync(); fitSoon(); return; } ["lp", "rp"].forEach(x => $(x) && $(x).classList.remove("open")); railSync(); }
 const sheetDone = () => { if (mob()) closeSheets(); };
 let fitT; const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(() => { fit(); ctxSoon(); }, 230); };
@@ -5676,7 +5765,7 @@ function showKeys() {
 function closeMenus() { document.querySelectorAll(".cmenu,.pop").forEach(m => m.remove()); }
 function menu(anchor, items, at) {
   closeMenus(); const m = document.createElement("div"); m.className = "cmenu"; m.setAttribute("role", "menu");
-  m.innerHTML = items.map((it, i) => it === "-" ? `<hr>` : `<button type="button" role="menuitem" data-i="${i}"${it[3] ? " disabled" : ""}><span>${esc2(it[0])}</span>${it[2] ? `<kbd>${esc2(it[2])}</kbd>` : ""}</button>`).join("");
+  m.innerHTML = items.map((it, i) => it === "-" ? `<hr>` : typeof it === "string" ? `<h5>${esc2(it.replace(/^#/, ""))}</h5>` : `<button type="button" role="menuitem" data-i="${i}"${it[3] ? " disabled" : ""}><span>${esc2(it[0])}</span>${it[2] ? `<kbd>${esc2(it[2])}</kbd>` : ""}</button>`).join("");
   document.body.append(m);
   const r = at || anchor.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
   let x = at ? at.x : r.left, y = at ? at.y : r.bottom + 6; if (!at && y + mh > innerHeight - 8) y = r.top - mh - 6;
@@ -5705,38 +5794,121 @@ function ctxMenu(e) {
   menu(null, objMenuItems(), { x: e.e.clientX, y: e.e.clientY });
 }
 
-/* ---------- floating selection toolbar ---------- */
+/* ---------- contextual toolbar above the canvas (Canva style): it changes with the selection ----------
+   Nothing selected: page tools (background, style, fonts, data, animation). Text: font, size, colour, bold,
+   italic, underline, align, effects, animate. Picture: replace, crop, adjust, frame, flip. Shape: colour,
+   border. Data block: what it shows + update numbers. Always last: position, layer, lock, duplicate, delete.
+   Bigger settings open in the right panel at the matching group (rpOpen). On phones it is a strip above the tab bar. */
 let ctxT = 0; function ctxSoon() { cancelAnimationFrame(ctxT); ctxT = requestAnimationFrame(ctxPos); }
-function ctxHide() { const b = $("ctxbar"); if (b) b.hidden = true; }
-function ctxPos() {
-  const b = $("ctxbar"); if (!b || !C) return; const o = C.getActiveObject();
-  if (!o || (o.isEditing && !mob())) { b.hidden = true; return; }
-  const multi = o.type === "activeSelection", lk = o.op && o.op.lock;
-  const btn = (a, ic, t, cls = "") => `<button type="button" data-ca="${a}" title="${esc2(t)}" aria-label="${esc2(t)}" class="${cls}">${ic}</button>`;
-  let h = "";
-  if (CROP === o) h = `<button type="button" data-ca="crop" class="txt">Done cropping</button>`;
-  else {
-    if (mob()) h += `<button type="button" data-ca="edit" class="txt">${IC.sliders}<span>Edit</span></button>`;
-    if (isText(o) && !lk) h += btn("edittext", IC.edit, "Edit text (Enter)");
-    if (isImg(o) && !lk) h += btn("crop", IC.crop, "Crop (double click)") + (o.op.up ? `<button type="button" data-ca="cutout" class="txt" title="Remove the background">Cut out</button>` : "");
-    if ((isDG(o) || isLive(o))) h += btn("refresh", IC.refresh, "Update from Overplay data");
-    if (multi) h += `<button type="button" data-ca="group" class="txt">Group</button>`;
-    if (o.type === "group" && !multi) h += `<button type="button" data-ca="ungroup" class="txt" title="Edit the parts (double click)">Edit parts</button>`;
-    h += btn("dup", IC.dup, `Duplicate (${MOD} D)`) + btn("lock", lk ? IC.lock : IC.unlock, lk ? `Unlock (${MOD} L)` : `Lock (${MOD} L)`, lk ? "on" : "") + btn("del", IC.del, "Delete (Del)") + btn("more", IC.more, "More");
+function ctxHide() {} // the toolbar is docked now, it stays put while dragging
+const CT_ALIGN = { left: "alignL", center: "align", right: "alignR", justify: "alignJ" };
+const ctSw = c => `<i class="csw" style="background:${esc2(c && typeof c === "object" ? (c.a || "#888") : String(c || "").startsWith("tok:") ? rc(c) : (c || "transparent"))}"></i>`;
+function ctoolHTML() {
+  const o = C.getActiveObject();
+  const B = (a, ic, label, x = {}) => `<button type="button" data-ca="${a}" title="${esc2(x.t || label)}" aria-label="${esc2(label)}" class="${x.txt ? "txt" : ""}${x.cls ? " " + x.cls : ""}"${x.p != null ? ` aria-pressed="${!!x.p}"` : ""}${x.st ? ` style="${esc2(x.st)}"` : ""}>${ic || ""}${x.txt ? `<span>${esc2(x.txt === 1 ? label : x.txt)}</span>` : ""}</button>`;
+  const sep = `<i class="csep" aria-hidden="true"></i>`, gear = !mob() && isOpen("rp") ? "" : B("rp", IC.sliders, isOpen("rp") && !mob() ? "Hide settings" : "All settings", { cls: "cset", p: isOpen("rp") && !mob(), txt: mob() ? "Settings" : 0 });
+  if (o && CROP === o) return `<span class="ctl">Drag the picture to place it, pull the corners to crop</span>${B("crop", IC.crop, "Done cropping", { txt: 1, cls: "cpri" })}`;
+  if (!o) {
+    const needs = pageNeeds(), ent = PAGES[PG] && PAGES[PG].ent, sty = STYLES[S.theme] || "Style";
+    let h = `<span class="ctl">${isSlides() ? "Slide" : "Page"}</span>`
+      + B("pbg", ctSw(S.bgg && S.bgg.a ? S.bgg : S.bgc || (PT && PT.bg1) || "#1D0F38"), "Background colour", { txt: "Background", cls: "cswb" })
+      + B("pstyle", IC.brand, `Style: ${sty}`, { txt: sty, t: "Style: colours and look of the whole design" })
+      + B("pfonts", `<b class="caa">Aa</b>`, "Fonts", { txt: 1, t: "Headline and text fonts for the whole design" });
+    if (needs.length) h += B("pdata", IC.data, "Change the data", { txt: ent ? `${entLabel(ent).slice(0, 26)}` : "Pick the data", t: "Who or what this design is about" });
+    h += B("panim", IC.anim, "Animate", { txt: 1, t: "Make the page move: for Reels, TikTok and Stories" });
+    return h + `<span class="cgrow"></span>` + gear;
   }
-  b.innerHTML = h; b.hidden = false;
-  if (mob()) { b.classList.add("dock"); b.style.left = b.style.top = ""; return; }
-  b.classList.remove("dock");
-  const r = o.getBoundingRect(), cv = C.upperCanvasEl.getBoundingClientRect(), st = b.parentNode.getBoundingClientRect();
-  const x = cv.left - st.left + r.left + r.width / 2, yTop = cv.top - st.top + r.top - b.offsetHeight - 12, yBot = cv.top - st.top + r.top + r.height + 12;
-  b.style.left = clamp(x - b.offsetWidth / 2, 8, st.width - b.offsetWidth - 8) + "px";
-  b.style.top = clamp(yTop > 6 ? yTop : yBot, 6, st.height - b.offsetHeight - 56) + "px";
+  const lk = !!(o.op && o.op.lock), multi = o.type === "activeSelection";
+  let h = "";
+  if (lk && !multi) return `<span class="ctl">${esc2(kindLabel(o))} · locked</span>` + B("lock", IC.lock, `Unlock (${MOD} L)`, { txt: "Unlock", p: true }) + `<span class="cgrow"></span>` + B("more", IC.more, "More") + gear;
+  if (multi) h += B("group", IC.front, `Group (${MOD} G)`, { txt: "Group" }) + B("alignm", IC.alignL, "Align and spread", { txt: "Align" }) + B("anim", IC.anim, "Animate", { txt: 1 });
+  else if (o.type === "group") h += B("ungroup", IC.edit, "Edit the parts (double click)", { txt: "Edit parts" }) + B("anim", IC.anim, "Animate", { txt: 1 });
+  else if (isText(o)) {
+    const fam = o.fontFamily || S.fb, fw = +o.fontWeight >= 700;
+    h += `<button type="button" class="cfont" data-ca="font" title="Font" aria-label="Font: ${esc2(fam)}" style="font-family:'${esc2(fam)}'"><span>${esc2(fam)}</span>${SV_('<path d="M6 9l6 6 6-6"/>')}</button>`
+      + `<span class="cstep">${B("fs-", IC.minus, "Smaller")}<input type="number" data-p="size" value="${Math.round(o.fontSize)}" min="6" max="900" inputmode="numeric" aria-label="Font size" title="Font size">${B("fs+", IC.plus, "Bigger")}</span>`
+      + B("tcol", `<b class="ctA">A</b>${ctSw(curCol(o, "fill"))}`, "Text colour", { cls: "cswt" })
+      + B("bold", "<b>B</b>", "Bold", { p: fw }) + B("italic", "<i>I</i>", "Italic", { p: o.fontStyle === "italic", cls: "cx" }) + B("underline", "<u>U</u>", "Underline", { p: !!o.underline, cls: "cx" })
+      + B("talign", IC[CT_ALIGN[o.textAlign] || "alignL"], `Align: ${o.textAlign || "left"}`)
+      + sep + B("fx", IC.fx, "Effects", { txt: 1, t: "Shadow, glow, outline, hollow" }) + B("anim", IC.anim, "Animate", { txt: 1 });
+    if (mob()) h = B("edittext", IC.edit, "Edit text", { txt: "Type" }) + h;
+  } else if (isDG(o) || isLive(o)) {
+    h += B("dedit", IC.data, "Change what it shows", { txt: "Edit data", t: "Who or what this block shows" }) + B("refresh", IC.refresh, "Update the numbers from today's Overplay data", { txt: "Update numbers" }) + B("anim", IC.anim, "Animate", { txt: 1 });
+  } else if (isImg(o)) {
+    h += B("replace", IC.swap, "Replace the picture", { txt: "Replace" }) + B("crop", IC.crop, "Crop (double click)", { txt: "Crop" }) + B("adj", IC.adjust, "Adjust: brightness, contrast, filters", { txt: "Adjust" })
+      + B("pic", IC.frame, "Frame and shape", { txt: "Frame" }) + B("flipm", IC.flip, "Flip", { txt: "Flip" })
+      + (o.op && o.op.up ? B("cutout", IC.wand, "Remove the background", { txt: "Cut out" }) : "") + sep + B("anim", IC.anim, "Animate", { txt: 1 });
+  } else if (!isBlock(o)) { // shapes, lines, icons
+    h += B("scol", ctSw(curCol(o, o.fill && o.fill !== "rgba(0,0,0,0)" || !o.stroke ? "fill" : "stroke")), "Colour", { cls: "cswb", txt: "Colour" }) + B("sbord", IC.border, "Border, corners and effects", { txt: "Border" }) + sep + B("anim", IC.anim, "Animate", { txt: 1 });
+  } else {
+    h += B("bedit", IC.sliders, `Edit the ${kindLabel(o).toLowerCase()}`, { txt: "Edit" }) + B("anim", IC.anim, "Animate", { txt: 1 });
+  }
+  h += sep + B("pos", IC.pos, "Position, size and alignment") + B("layer", IC.lay, "Layer: bring forward or send back", { cls: "cx" })
+    + B("lock", IC.unlock, `Lock (${MOD} L)`, { cls: "cx" }) + B("dup", IC.dup, `Duplicate (${MOD} D)`, { cls: "cx" }) + B("del", IC.del, "Delete (Del)") + B("more", IC.more, "More");
+  return h + `<span class="cgrow"></span>` + gear;
+}
+function ctxPos() {
+  const b = $("ctxbar"); if (!b || !C) return;
+  const ae = document.activeElement; if (ae && b.contains(ae) && ae.tagName === "INPUT") return; // typing a size: do not redraw under the cursor
+  const h = ctoolHTML(); if (h !== b._h || b._w !== b.clientWidth) { if (h !== b._h) { b._h = h; b.innerHTML = h; } b._w = b.clientWidth; ctFit(b); }
+  b.hidden = false;
+}
+function ctFit(b) { // narrow canvas column: first drop button labels, then the extras that are also in More (layer, lock, duplicate)
+  b.classList.remove("compact", "tight", "ovf"); if (b.scrollWidth <= b.clientWidth + 1) return;
+  b.classList.add("compact"); if (b.scrollWidth <= b.clientWidth + 1) return; b.classList.add("tight");
+  if (b.scrollWidth > b.clientWidth + 1) { b.classList.add("ovf"); if (!b._sc) { b._sc = 1; b.addEventListener("scroll", () => b.classList.toggle("ovf", b.scrollLeft + b.clientWidth < b.scrollWidth - 4), { passive: true }); } }
 }
 function ctxClick(e) {
-  const b = e.target.closest("[data-ca]"); if (!b) return; const a = b.dataset.ca;
-  if (a === "edit") { openSheet("rp"); return; }
-  if (a === "more") { menu(b, objMenuItems()); return; }
+  const b = e.target.closest("[data-ca]"); if (!b) return; const a = b.dataset.ca, o = C.getActiveObject();
+  const rp = id => rpOpen(id);
+  switch (a) {
+    case "rp": if (mob()) { openSheet("rp"); props(); } else rpSet(!RPON); ctxSoon(); return;
+    case "pbg": colorPop(b, "page-bg", null, true); return;
+    case "pstyle": rp("style"); return;
+    case "pfonts": rp("fonts"); return;
+    case "pdata": rp("fill"); return;
+    case "panim": rp("panim"); return;
+    case "anim": rp("anim"); return;
+    case "fx": rp("fx"); return;
+    case "pos": rp("pos"); return;
+    case "adj": rp("adj"); return;
+    case "pic": rp("pic"); return;
+    case "dedit": rp(isDG(o) ? "dg" : "data"); return;
+    case "sbord": rp("shape"); return;
+    case "bedit": rpOpen(); { const d = document.querySelector("#props details[data-sec]"); if (d) rpOpen(d.dataset.sec); } return;
+    case "font": fontPop(b, "1", o); return;
+    case "tcol": colorPop(b, "fill", o, true); return;
+    case "scol": colorPop(b, o.fill && o.fill !== "rgba(0,0,0,0)" || !o.stroke ? "fill" : "stroke", o, true); return;
+    case "talign": { const L = ["left", "center", "right", "justify"]; o.set("textAlign", L[(L.indexOf(o.textAlign) + 1) % 4]); o.setCoords(); C.requestRenderAll(); snap(); props(); return; }
+    case "flipm": menu(b, [["Flip horizontal", () => act("flipx"), "Shift H"], ["Flip vertical", () => act("flipy"), "Shift V"]]); return;
+    case "layer": menu(b, [["Bring to front", () => act("top"), MOD + " Alt ]"], ["Bring forward", () => act("front"), MOD + " ]"], ["Send backward", () => act("back"), MOD + " ["], ["Send to back", () => act("bottom"), MOD + " Alt ["], "-", ["Show all layers", () => { tab = "lay"; left(); openSheet("lp"); }]]); return;
+    case "alignm": menu(b, [["Align left", () => act("sal")], ["Align centre", () => act("sac")], ["Align right", () => act("sar")], ["Align top", () => act("sat")], ["Align middle", () => act("sam")], ["Align bottom", () => act("sab")], "-", ["Spread evenly, horizontally", () => act("disth")], ["Spread evenly, vertically", () => act("distv")]]); return;
+    case "more": menu(b, objMenuItems()); return;
+    case "edit": openSheet("rp"); return;
+  }
+  if (o && isText(o) && textAct(o, a)) return;
   act(a);
+}
+
+/* ---------- Share: one button for everything that leaves the editor ---------- */
+function shareMenu(anchor) {
+  const story = FK !== "story" && !FMT[FK].print && FMT.story, canShare = !!(navigator.canShare && navigator.share);
+  menu(anchor, [
+    ["Download…", () => openExport(), MOD + " E"],
+    [PAGES.length > 1 ? `Download PNG (all ${PAGES.length} pages, ZIP)` : "Download PNG", () => exportRun({ what: PAGES.length > 1 ? "pages" : "page", type: "png" })],
+    ["Download PDF", () => exportRun({ what: "pages", type: "pdf" })],
+    ...(story ? [["Download as a story (1080 × 1920)", () => downloadInFormat("story")]] : []),
+    "-",
+    ["Video or GIF (animate)…", () => openAnimate()],
+    ["Copy into several sizes…", () => openMagicResize()],
+    ...(canShare ? ["-", ["Share to an app…", () => exportRun({ what: "page", type: "png", share: true })]] : [])
+  ]);
+}
+async function downloadInFormat(fk) { // this page re-flowed into another size, as a PNG; the design itself stays as it is
+  const f = FMT[fk]; if (!f) return; setBusy(`Making the ${f.n.toLowerCase()} version…`);
+  try { curPageJSON(); const [W, H] = f.s, j = await pageInFormat(PAGES[PG], fk, FK); const bl = await renderJSON(j, W, H, { type: "png" }); const name = `${fileBase()}-${slug(f.n)}-${W}x${H}.png`; saveBlob(bl, name); LAST_EXPORT = { name, size: bl.size, type: bl.type }; toast(`Downloaded ${name}`); }
+  catch (e) { console.warn(e); toast("Could not make that size. Try Copy into several sizes"); }
+  finally { pageTheme(); C.requestRenderAll(); setBusy(""); }
 }
 
 /* ---------- layers (Pages panel) ---------- */
@@ -5784,7 +5956,7 @@ let pgT; function pagesUI() { clearTimeout(pgT); pgT = setTimeout(pagesNow, 40);
 function pagesNow() {
   const s = $("pstrip"); if (!s) return;
   const n = $("pgN"); if (n) n.textContent = `${PG + 1} / ${PAGES.length}`;
-  const pc = $("pgctl"); if (pc) { const tp = PAGES[PG] && PAGES[PG].tp && TPBY[PAGES[PG].tp.id]; pc.innerHTML = `<span class="t">${isSlides() ? "Slide" : "Page"} ${PG + 1}${tp ? " · " + esc2(tp.n) : ""}</span><div><button type="button" data-pc="up" title="Move ${isSlides() ? "slide" : "page"} earlier" aria-label="Move earlier"${PG ? "" : " disabled"}>${SV_('<path d="M6 15l6-6 6 6"/>')}</button><button type="button" data-pc="down" title="Move later" aria-label="Move later"${PG < PAGES.length - 1 ? "" : " disabled"}>${SV_('<path d="M6 9l6 6 6-6"/>')}</button><button type="button" data-pc="dup" title="Duplicate page" aria-label="Duplicate page">${IC.dup}</button><button type="button" data-pc="del" title="Delete page" aria-label="Delete page"${PAGES.length > 1 ? "" : " disabled"}>${IC.del}</button><button type="button" data-pc="add" title="Add a page" aria-label="Add a page">${IC.plus}</button></div>`;
+  const pc = $("pgctl"); if (pc) { const tp = PAGES[PG] && PAGES[PG].tp && TPBY[PAGES[PG].tp.id]; pc.innerHTML = `<span class="t">${isSlides() ? "Slide" : "Page"} ${PG + 1}${tp ? " · " + esc2(tp.n) : ""}</span><div><button type="button" data-pc="up" title="Move ${isSlides() ? "slide" : "page"} earlier" aria-label="Move earlier"${PG ? "" : " disabled"}>${SV_('<path d="M6 15l6-6 6 6"/>')}</button><button type="button" data-pc="down" title="Move later" aria-label="Move later"${PG < PAGES.length - 1 ? "" : " disabled"}>${SV_('<path d="M6 9l6 6 6-6"/>')}</button><button type="button" data-pc="dup" title="Duplicate page" aria-label="Duplicate page">${IC.dup}</button><button type="button" data-pc="del" title="Delete page" aria-label="Delete page"${PAGES.length > 1 ? "" : " disabled"}>${IC.del}</button></div>`;
     pc.onclick = e => { const b = e.target.closest("[data-pc]"); if (!b) return; ({ up: () => movePage(PG, -1), down: () => movePage(PG, 1), dup: () => addPage(true), del: () => delPage(PG), add: () => addPage(false) })[b.dataset.pc](); };
     const w = C ? C.getWidth() : 0; pc.style.width = w + "px"; const ap = $("addpg"); if (ap) { ap.style.width = w + "px"; ap.innerHTML = `${IC.plus}Add ${isSlides() ? "slide" : "page"}`; } }
   const tb = $("timerB"); if (tb) tb.hidden = !isSlides();
@@ -5955,9 +6127,8 @@ const PANEL = {
       <section class="esec"><h3 class="k">Fonts</h3>${fsel("fh", "Headlines")}${fsel("fb", "Text and numbers")}<p class="hint">Curated Google Fonts, free for commercial use (SIL Open Font Licence).</p></section>`;
   },
   pages() {
-    return `<div class="row2"><button type="button" class="btn pri sm" data-pgaddp="1">${IC.plus}Add page</button><button type="button" class="btn sm" data-pgdupp="1">${IC.dup}Duplicate page</button></div>
-      <h3 class="k">Pages in this design <em>${PAGES.length}</em></h3><div class="pgl" id="pglist">${pagesList()}</div>
-      <div class="row2"><button type="button" class="btn sm" data-pall="1">${IC.designs}All designs</button><button type="button" class="btn sm" data-gohome="1">${IC.home}Studio home</button></div>`;
+    return `<h3 class="k">Pages in this design <em>${PAGES.length}</em></h3><div class="pgl" id="pglist">${pagesList()}</div>
+      <p class="hint">Add a page with <b>Add page</b> under the canvas or the + at the end of the page strip.</p>`;
   },
   lay() {
     return `<p class="hint">Page ${PG + 1} of ${PAGES.length}. Top of the list is in front. Drag the dots to reorder, double click a name to rename, use the eye and lock to hide or lock.</p><ol class="lyr" id="layers"></ol>`;
@@ -6217,7 +6388,7 @@ async function cutout(o) {
 const LIBROOT = "studio-lib/";
 const LIBX = { g: null, gp: null, m: null, mp: null, gby: {}, pby: {}, vby: {}, aby: {}, gurl: new Map() };
 let LT = "all", LQ = "", LSEC = "", LVAR = "", LPC = "All", LSHOW = 1, LCOL = "", LLIC = "";
-const LTABS = [["all", "All"], ["graphics", "Graphics"], ["icons", "Icons"], ["photos", "Photos"], ["videos", "Videos"], ["audio", "Audio"], ["frames", "Shapes and frames"]];
+const LTABS = [["all", "All"], ["graphics", "Graphics"], ["icons", "Icons"], ["videos", "Videos"], ["audio", "Audio"], ["frames", "Shapes and frames"]]; // photos live under the Photos rail item
 const LVARS = [["", "All styles"], ["flat", "Flat"], ["outline", "Outline"], ["duotone", "Duotone"], ["gradient", "Gradient"], ["3d", "3D"], ["filled", "Filled"], ["illustration", "Illustration"]];
 const LCOLS = [["", "Any colour", "conic-gradient(#e63946,#ffd60a,#2fa24f,#1f6feb,#7b5cff,#e63946)"], ["red", "Red", "#E63946"], ["orange", "Orange", "#FF7A00"], ["yellow", "Yellow", "#FFD60A"], ["green", "Green", "#2FA24F"], ["blue", "Blue", "#1F6FEB"], ["purple", "Purple", "#7B5CFF"], ["pink", "Pink", "#FF4D8D"], ["black", "Black", "#17171C"], ["white", "White", "#FFFFFF"], ["gold", "Gold", "#F5B800"]];
 const LLICS = [["", "Any licence"], ["CC0", "CC0"], ["CC BY", "CC BY"], ["CC BY-SA", "CC BY-SA"]];
@@ -6543,8 +6714,8 @@ document.addEventListener("click", e => {
 
 /* ---------- the panel ---------- */
 SUBS.el.unshift(["lib", "Library"]); RAILOF.lib = "el"; LASTSUB.el = "lib";
-{ const e0 = SUBS.el.find(x => x[0] === "el"); if (e0) e0[1] = "Icons and badges"; }
-SUBS.up.push(["lphotos", "Free photos"]); RAILOF.lphotos = "up";
+{ const e0 = SUBS.el.find(x => x[0] === "el"); if (e0) e0[1] = "Football"; }
+SUBS.ph.unshift(["lphotos", "Free photos"]); RAILOF.lphotos = "ph"; LASTSUB.ph = "lphotos";
 const fmtDur = d => d >= 60 ? `${Math.floor(d / 60)}:${String(Math.round(d % 60)).padStart(2, "0")}` : `${(+d || 0).toFixed(d < 10 ? 1 : 0)} s`;
 const gTile = g => `<button type="button" class="ml-lgt${gLight(g) ? " ml-dk" : ""}" data-lg="${g.id}" title="${esc2(g.n)} · ${esc2((LVARS.find(v => v[0] === g.v) || [0, g.v])[1])}" aria-label="${esc2(g.n)}, ${esc2(g.v)}"><img alt="" data-lgs="${g.id}"></button>`;
 const pTile = p => `<button type="button" class="ml-lpt" data-lp="${p.id}" title="${esc2(p.n)}" aria-label="Photo: ${esc2(p.n)}" style="aspect-ratio:${(p.w / p.h).toFixed(3)}"><img alt="" loading="lazy" src="${LIBROOT + p.t}"></button>`;
@@ -6740,13 +6911,13 @@ const isSlides = () => FMT[FK] && FMT[FK].g === "Presentation";
 // leave Studio: save first, then go back to the site
 async function leaveStudio() { try { if (PRJ.id) await projSave(); } catch (e) {} location.href = "index.html"; }
 function fileMenu(anchor) {
+  // File = make, open and manage designs. Downloading lives in Share, sizes in Resize, presenting in Present.
   menu(anchor, [
-    ["Studio home", () => openHome(), "Alt H"], ["New design…", () => openHome()], ["Open a design…", () => openDesigns()], ["Projects…", () => openProjects()], ["New project…", () => pjNew()], ["New presentation", () => startDeck()], "-",
-    ["Matchday pack…", () => openPack()], ["Magic resize…", () => openMagicResize()], ["Animate, video and GIF…", () => openAnimate(), "Alt P"], "-",
+    "#Create", ["New design…", () => openHome()], ["New presentation", () => startDeck()], ["Matchday pack…", () => openPack()], ["Open a design…", () => openDesigns()], ["Projects…", () => openProjects()], ["New project…", () => pjNew()],
+    "#This design", ["Rename", () => renameProject(PRJ.id)], ["Make a copy", () => PRJ.id && dupProject(PRJ.id)], ["Move to project…", () => PRJ.id && pjMoveDlg(PRJ.id)], ["Save as template…", () => PRJ.id && tplSaveDlg(PRJ.id)],
     ["Save a version now", () => projSave({ version: "Saved by hand" }).then(() => toast("Version saved")), MOD + " S"], ["Version history", () => openVersions()],
-    ["Duplicate this design", () => PRJ.id && dupProject(PRJ.id)], ["Move to project…", () => PRJ.id && pjMoveDlg(PRJ.id)], ["Save as template…", () => PRJ.id && tplSaveDlg(PRJ.id)], ["Rename", () => renameProject(PRJ.id)], "-",
-    ["Export…", () => openExport(), MOD + " E"], ["Present full screen", () => present()], ["Search all actions", () => openCmdK(), MOD + " K"], ["Keyboard shortcuts", () => showKeys(), "?"], "-",
-    ["Leave Studio (back to overplay.info)", () => leaveStudio()]
+    "#Help", ["Search all actions", () => openCmdK(), MOD + " K"], ["Keyboard shortcuts", () => showKeys(), "?"], "-",
+    ["Studio home", () => openHome(), "Alt H"], ["Leave Studio (back to overplay.info)", () => leaveStudio()]
   ]);
 }
 function notesPop(anchor) {
@@ -6877,7 +7048,7 @@ function positionSec(o) {
     <div class="fld"><span>Align to page</span><div class="row6">${[["l", "Left", "M4 4v16M8 8h12v3H8zM8 13h7v3H8z"], ["ch", "Centre", "M12 3v18M6 8h12v3H6zM8 13h8v3H8z"], ["r", "Right", "M20 4v16M4 8h12v3H4zM9 13h7v3H9z"], ["t", "Top", "M4 4h16M8 8v12h3V8zM13 8v7h3V8z"], ["cv", "Middle", "M3 12h18M8 6v12h3V6zM13 8v8h3V8z"], ["b", "Bottom", "M4 20h16M8 4v12h3V4zM13 9v7h3V9z"]].map(([q, t, p]) => `<button class="btn sm ic" type="button" data-a="al-${q}" title="Align ${t.toLowerCase()}" aria-label="Align ${t.toLowerCase()}">${SV_(`<path d="${p}"/>`)}</button>`).join("")}</div></div>
     <div class="fld"><span>Layer</span>${btnRow([["top", "Front", `${MOD} Alt ]`], ["front", "Forward", `${MOD} ]`], ["back", "Backward", `${MOD} [`], ["bottom", "Back", `${MOD} Alt [`]], "row4")}</div>
     ${btnRow([["flipx", "Flip H", "Shift H", isImg(o) ? o.op.fh : o.flipX], ["flipy", "Flip V", "Shift V", isImg(o) ? o.op.fv : o.flipY], ["lock", lk ? "Unlock" : "Lock", `${MOD} L`, lk], ["dup", "Duplicate", `${MOD} D`], ["cstyle", "Copy style", `${MOD} Alt C`], ["pstyle", "Paste style", `${MOD} Alt V`]])}
-    <button class="btn sm dan wide" type="button" data-a="del">${IC.del}Delete</button>`, "pos");
+    <button class="btn sm dan wide" type="button" data-a="del">${IC.del}Delete</button>`, "pos", false);
 }
 function textSecs(o) {
   const isTitle = o.op.role === "title", sel = o.isEditing && o.selectionStart !== o.selectionEnd, st = sel ? (o.getSelectionStyles()[0] || {}) : {};
@@ -6895,7 +7066,7 @@ function textSecs(o) {
   const fx = o.op.fx || (o.shadow ? "soft" : o.strokeWidth ? "outline" : "none");
   const esec = sec("Effects", `<div class="fxg">${[["none", "None"], ["soft", "Shadow"], ["lift", "Lift"], ["hard", "Offset"], ["glow", "Glow"], ["outline", "Outline"], ["ghost", "Hollow"]].map(([k, l]) => `<button type="button" data-fx="${k}" aria-pressed="${fx === k}" class="fx fx-${k}"><b>Ag</b><span>${l}</span></button>`).join("")}</div>
     ${o.strokeWidth ? `${rng("Outline width", "sw", 0, 40, Math.round(o.strokeWidth), 1)}<div class="fld"><span>Outline colour</span>${colBtn("stroke", curCol(o, "stroke"), "Outline")}</div>` : ""}
-    ${o.shadow ? `<div class="fld"><span>Shadow colour</span>${colBtn("shadow", o.shadow.color, "Shadow")}</div>${rng("Shadow blur", "shb", 0, 120, Math.round(o.shadow.blur || 0))}${rng("Shadow distance", "shd", 0, 60, Math.round(Math.hypot(o.shadow.offsetX || 0, o.shadow.offsetY || 0)))}` : ""}`, "fx");
+    ${o.shadow ? `<div class="fld"><span>Shadow colour</span>${colBtn("shadow", o.shadow.color, "Shadow")}</div>${rng("Shadow blur", "shb", 0, 120, Math.round(o.shadow.blur || 0))}${rng("Shadow distance", "shd", 0, 60, Math.round(Math.hypot(o.shadow.offsetX || 0, o.shadow.offsetY || 0)))}` : ""}`, "fx", false);
   return tsec + esec;
 }
 function imageSecs(o) {
@@ -6971,24 +7142,22 @@ function pagePanel() {
     if (k === "m") return fld(nl[k], `<select data-fill="m">${["NS", "FT"].map(st => `<optgroup label="${st === "NS" ? "Next matches" : "Results"}">${MATCHES.filter(m => st === "NS" ? m.status === "NS" : m.status !== "NS").sort((a, b) => st === "NS" ? a.ts - b.ts : b.ts - a.ts).slice(0, 60).map(m => `<option value="${m.id}"${m.id == ent.m ? " selected" : ""}>${esc2(mLabel(m))} · ${dayS(m.ts)}</option>`).join("")}</optgroup>`).join("")}</select>`);
     return `<div class="fld"><span>${nl[k]}</span>${cur}<div class="find"><input type="text" data-fillp="${k}" placeholder="Search a player" aria-label="Search ${nl[k]}"></div></div>`; };
   const bgCur = S.bgg && S.bgg.a ? S.bgg : S.bgc || "";
-  return `${needs.length ? sec("Fill with data", `<p class="hint">This design follows Overplay data. Pick who or what it is about: every linked text, badge and data block updates.</p>${needs.map(pick).join("")}<button class="btn sm wide" type="button" data-pa="refresh">${IC.refresh}Update numbers from today's data</button>`, "fill") : ""}
+  return `${needs.length ? sec("Data", `<p class="hint">Who or what this design is about. Every linked text, badge and data block updates.</p>${needs.map(pick).join("")}<button class="btn sm wide" type="button" data-pa="refresh">${IC.refresh}Update numbers from today's data</button>`, "fill") : ""}
   ${(() => { const bg = pageBg(), bx = bg && bg.op.bgx, d = bx && BGBY[bx.id]; return d ? sec("Background", `<div class="chip"><img src="${bgThumb(d.id)}" alt="" style="width:34px;height:42px;border-radius:5px;object-fit:cover"><div><b>${esc2(d.n)}</b><small>${esc2(d.cat)}</small></div></div>
     <div class="row3">${d.cols.map((c0, i) => colBtn("bgx-" + i, (bx.c && bx.c[i]) || c0, ["Base", "Pattern", "Third"][i])).join("")}</div>
     ${d.kind !== "solid" ? rng("Intensity", "int", 0, 100, bx.int ?? 100, 1, "pgx", "%") + rng("Scale", "sc", 30, 300, Math.round((bx.sc || 1) * 100), 5, "pgx", "%") : ""}
     <div class="row2"><button class="btn sm" type="button" data-pa="bglib">More backgrounds</button><button class="btn sm" type="button" data-pa="bgnone">Style background</button></div>`, "bgx") : ""; })()}
-  ${sec("Design", `${fld("Size", `<select data-pg="fk">${fmtOptions()}</select>`, FMT[FK].s.join(" × "))}<p class="hint">Changing the size re-flows every page. Export all sizes at once from Export.</p>
-    <div class="row2"><button class="btn sm" type="button" data-pa="addpage">${IC.plus}Add page</button><button class="btn sm" type="button" data-pa="versions">Version history</button></div>`, "design")}
-  ${sec("Style", `<div class="styles">${Object.entries(STYLES).filter(([k]) => k !== "brand" || BK).map(([k, n]) => `<button type="button" data-style="${k}" aria-pressed="${S.theme === k}"><i class="sty sty-${k}"${FAM[k] ? ` style="${famSwatch(k)}"` : ""}${k === "brand" && BK ? ` style="background:${BK.c1 || "#1D0F38"};box-shadow:inset 0 -8px 0 ${BK.c2 || "#C3B2FF"}"` : ""}></i><span>${n}</span></button>`).join("")}</div>
-    ${S.theme === "club" ? fld("Club colours", `<select data-pgc="club"><option value="">Automatic</option>${[...new Set(CLUBS.map(c => c.name))].filter(n => KIT[n]).sort().map(n => `<option${n === S.club ? " selected" : ""}>${esc2(n)}</option>`).join("")}</select>`) : ""}
-    <div class="row2">${colBtn("page-acc", S.accent || "tok:acc", "Accent")}${colBtn("page-bg", bgCur || "tok:bgc", "Background", ' data-grad="1"')}</div>
-    ${dfld("Background pattern", seg("p:bg", [["soft", "Gradient"], ["plain", "Solid"], ["rings", "Rings"], ["gradient", "Glow"], ["pitch", "Pitch"]], S.bg, "full"))}
-    <div class="row2">${dfld("Headline font", `<button type="button" class="fbtn" data-fontb="fh" style="font-family:'${esc2(S.fh)}'">${esc2(S.fh)}<i>${SV_('<path d="M6 9l6 6 6-6"/>')}</i></button>`)}${dfld("Text font", `<button type="button" class="fbtn" data-fontb="fb" style="font-family:'${esc2(S.fb)}'">${esc2(S.fb)}<i>${SV_('<path d="M6 9l6 6 6-6"/>')}</i></button>`)}</div>
-    ${BK ? `<button class="btn sm wide" type="button" data-pa="kit">${IC.brand}Apply my brand kit</button>` : `<button class="btn sm wide" type="button" data-pa="kitset">${IC.brand}Set up a brand kit</button>`}`, "style")}
+  ${sec("Colours", `<div class="row2">${colBtn("page-acc", S.accent || "tok:acc", "Accent")}${colBtn("page-bg", bgCur || "tok:bgc", "Background", ' data-grad="1"')}</div>
+    ${dfld("Background pattern", seg("p:bg", [["soft", "Gradient"], ["plain", "Solid"], ["rings", "Rings"], ["gradient", "Glow"], ["pitch", "Pitch"]], S.bg, "full"))}`, "cols")}
+  ${sec(`Style <em class="sech">${esc2(STYLES[S.theme] || "")}</em>`, `<div class="styles">${Object.entries(STYLES).filter(([k]) => k !== "brand" || BK).map(([k, n]) => `<button type="button" data-style="${k}" aria-pressed="${S.theme === k}"><i class="sty sty-${k}"${FAM[k] ? ` style="${famSwatch(k)}"` : ""}${k === "brand" && BK ? ` style="background:${BK.c1 || "#1D0F38"};box-shadow:inset 0 -8px 0 ${BK.c2 || "#C3B2FF"}"` : ""}></i><span>${n}</span></button>`).join("")}</div>
+    ${S.theme === "club" ? fld("Club colours", `<select data-pgc="club"><option value="">Automatic (the club in this design)</option>${[...new Set(CLUBS.map(c => c.name))].filter(n => KIT[n]).sort().map(n => `<option${n === S.club ? " selected" : ""}>${esc2(n)}</option>`).join("")}</select>`) : ""}
+    <p class="hint">Recolours the whole design. Your own brand kit is under Brand on the left.</p>`, "style", false)}
+  ${sec(`Fonts <em class="sech">${esc2(S.fh)} · ${esc2(S.fb)}</em>`, `<div class="row2">${dfld("Headline font", `<button type="button" class="fbtn" data-fontb="fh" style="font-family:'${esc2(S.fh)}'">${esc2(S.fh)}<i>${SV_('<path d="M6 9l6 6 6-6"/>')}</i></button>`)}${dfld("Text font", `<button type="button" class="fbtn" data-fontb="fb" style="font-family:'${esc2(S.fb)}'">${esc2(S.fb)}<i>${SV_('<path d="M6 9l6 6 6-6"/>')}</i></button>`)}</div>`, "fonts", false)}
   ${pageAnimSec()}
-  ${sec("Export", `<button class="btn pri wide" type="button" data-pa="export">${IC.dl}Export · ${WH().join(" × ")}</button><p class="hint">Tip: click any element on the canvas to edit it. Shift click or drag a box to select several. Right click for more.</p>`, "exp")}`;
+  <p class="hint rphint">Click anything on the canvas to edit it. Shift click or drag a box to select several. Right click for more.</p>`;
 }
 function props() {
-  const P_ = $("props"); if (!P_ || !C) return; const o = C.getActiveObject(), T_ = $("rpT");
+  const P_ = $("props"); if (!P_ || !C) return; ctxSoon(); /* the toolbar above the canvas follows the same selection */ const o = C.getActiveObject(), T_ = $("rpT");
   const keepOpen = {}; P_.querySelectorAll("details[data-sec]").forEach(d => keepOpen[d.dataset.sec] = d.open);
   if (!o) { T_.textContent = "Page " + (PG + 1); P_.innerHTML = pagePanel(); bindPickers(P_); restoreOpen(P_, keepOpen); return; }
   if (o.type === "activeSelection") {
@@ -7585,7 +7754,7 @@ function cmdItems() {
   add("Design", "Rename this design", () => { const t = $("ptitle"); if (t) { t.focus(); t.select(); } }, "title name");
   add("Design", "Apply my brand kit", () => applyKit(), "logo colours fonts handle", "", !!BK); add("Design", "Set up a brand kit", () => { tab = "brand"; left(); openSheet("lp"); }, "logo colours fonts", "", !BK);
   add("Design", "Update all numbers from today's data", () => refreshData(), "refresh live data");
-  add("Design", "Fill with another player, match or club", () => { C.discardActiveObject(); C.requestRenderAll(); props(); openSheet("rp"); const d = document.querySelector('#props [data-sec="fill"]'); if (d) d.open = true; }, "data swap entity", "", pageNeeds().length > 0);
+  add("Design", "Fill with another player, match or club", () => { C.discardActiveObject(); C.requestRenderAll(); rpOpen("fill"); }, "data swap entity", "", pageNeeds().length > 0);
   add("Design", "Rulers and grid", () => { GRID = !GRID; C.requestRenderAll(); gridSync(); }, "guides", PMOD + " '"); add("Design", "Zoom to fit", () => { ZM = "fit"; fit(); }, "zoom", PMOD + " 0"); add("Design", "Zoom 100%", () => setZoom(1), "zoom actual size");
   add("Design", "Present full screen", () => present(), "slides show play"); add("Design", "Save a version", () => projSave({ version: "Saved by hand" }).then(() => toast("Version saved")), "save", PMOD + " S"); add("Design", "Version history", () => openVersions(), "restore history");
   add("Design", "Keyboard shortcuts", () => showKeys(), "keys help", "?");
@@ -7600,7 +7769,7 @@ function cmdItems() {
   add("Export", "Download video (MP4 or WebM)", () => openAnimate("video"), "mp4 webm reel tiktok animation");
   add("Export", "Download animated GIF", () => openAnimate("gif"), "gif animation");
   // panels
-  [["tpl", "Templates"], ["slides", "Slide layouts"], ["el", "Graphics: shapes, icons, badges, flags"], ["bg", "Backgrounds"], ["tools", "Drill board, kit, QR and club tools"], ["txt", "Text styles and font pairs"], ["up", "Your uploads"], ["faces", "Player photos"], ["data", "Data blocks"], ["pack", "Matchday pack panel"], ["ai", "Ask Overa (AI)"], ["brand", "Brand kit"], ["lay", "Layers"], ["pages", "Pages"]]
+  [["tpl", "Templates"], ["slides", "Slide layouts"], ["lib", "Elements: graphics library"], ["el", "Elements: football icons, badges, flags, shapes"], ["bg", "Elements: backgrounds"], ["tools", "Elements: drill board, kit, QR and club tools"], ["txt", "Text styles and font pairs"], ["up", "Uploads: your files"], ["lphotos", "Photos: free photos"], ["faces", "Photos: player photos"], ["data", "Data blocks"], ["pack", "Matchday pack panel"], ["ovr", "Overa, the design assistant"], ["brand", "Brand kit"], ["lay", "Layers"], ["pages", isSlides() ? "Slides" : "Pages"]].filter(([k]) => PANEL[k])
     .forEach(([k, n]) => add("Open panel", n, () => { tab = k; left(); openSheet("lp"); }, "panel " + k));
   // add things
   const TXN = { head: "Heading", sub: "Subheading", body: "Body text", kick: "Label", hl: "Marker headline", hollow: "Hollow headline", stack: "Stacked headline", quote: "Quote", cap: "Source line", num: "Big number", score: "Score 2 – 1", curve: "Curved text" };
@@ -7981,7 +8150,7 @@ function animSec(list) {
 }
 function pageAnimSec() {
   const n = objs().filter(anOf).length, pa = pageAnimGet();
-  return sec("Animation and video", `<p class="hint">${n ? `${n} animated element${n > 1 ? "s" : ""} on this page · transition: ${(ATRANS.find(x => x[0] === (pa.tr || "fade")) || [0, "Fade"])[1]}.` : "Make this design move for Reels, TikTok and Stories: pick a style, preview it, export MP4 or GIF."}</p>
+  return sec("Animation", `<p class="hint">${n ? `${n} animated element${n > 1 ? "s" : ""} on this page · transition: ${(ATRANS.find(x => x[0] === (pa.tr || "fade")) || [0, "Fade"])[1]}.` : "Make this design move for Reels, TikTok and Stories: pick a style, preview it, export MP4 or GIF."}</p>
     <div class="row2"><button class="btn sm" type="button" data-anquick="kinetic">${IC.film}Animate (kinetic)</button><button class="btn sm" type="button" data-anprev="1">${IC.play}Preview and export</button></div>`, "panim", false);
 }
 
@@ -9437,8 +9606,9 @@ let SLON = false;
 function slSync() {
   if (!$("stu")) return; const on = isSlides();
   TABN.pages = on ? "Slides" : "Pages"; const rb = document.querySelector('.rail [data-tab="pages"] span'); if (rb) rb.textContent = on ? "Slides" : "Pages"; const lt = $("lpT"); if (lt && railOf(tab) === "pages") lt.textContent = TABN.pages;
-  const ab = $("animB"); if (ab) { const s = ab.querySelector("span"); if (s) s.textContent = on ? "Animations" : "Animate"; ab.title = on ? "Animation pane: order, timing and transitions" : "Animate and export video or GIF"; if (on) ab.setAttribute("aria-pressed", PANE); else ab.removeAttribute("aria-pressed"); }
-  const eb = $("expB"); if (eb) { const s = eb.querySelector("span"); if (s) s.textContent = on ? "Share" : "Export"; eb.title = on ? "Share a link, present, or download PDF, PowerPoint, video or HTML" : "Export or share (Cmd/Ctrl E)"; }
+  $("stu").classList.toggle("deck", on); // the "Slides" rail item only shows in a presentation
+  const ab = $("animB"); if (ab) { ab.hidden = !on; ab.title = "Animation pane: order, timing and transitions"; if (on) ab.setAttribute("aria-pressed", PANE); else ab.removeAttribute("aria-pressed"); } // designs animate from the toolbar and Share
+  const eb = $("expB"); if (eb) eb.title = on ? "Share a link, present, or download PDF, PowerPoint, video or HTML" : `Share: download, video, more sizes (${MOD} E)`;
   let pm = $("presM"); const pb = $("presB");
   if (pb && !pm) { pm = document.createElement("button"); pm.id = "presM"; pm.type = "button"; pm.className = "btn ghost ic hide-s presm"; pm.title = "Present options: presenter view, from the start, auto-play"; pm.setAttribute("aria-label", "Present options"); pm.innerHTML = SV_('<path d="M6 9l6 6 6-6"/>'); pb.after(pm); pm.onclick = e => presentMenu(e.currentTarget); }
   if (pm) pm.hidden = !on; if (pb) pb.classList.toggle("split", on);
@@ -9530,7 +9700,7 @@ function filmToggle() { FILMC = !FILMC; try { localStorage.setItem("op.studio.fi
    prompt (and a painted mask), remove its background with AI; history of past images; credits balance.
    Every AI image is marked as AI-generated (layer name, op.ai, optional visible label). Until the function and
    its key are live the panel shows "Image generation is being set up" and nothing can be spent.
-   Hooks into shared code are made from this file only: a sub tab on SUBS.up, PANEL.gen and PANEL_AFTER.gen.
+   Hooks into shared code are made from this file only: a sub tab on SUBS.ph (Photos), PANEL.gen and PANEL_AFTER.gen.
    ===================================================================================================== */
 const IG = { cfg: null, cfgP: null, prompt: "", style: "none", aspect: "auto", quality: "medium", n: 1, transparent: false, label: LS2.get("op.studio.ailabel", true),
   busy: "", msg: "", err: false, sug: null, notices: [], results: [], hist: null, histBusy: false, edit: "", bound: false };
@@ -9699,7 +9869,7 @@ function igBind(P) {
   });
 }
 (function igHook() {
-  if (!SUBS.up.some(s => s[0] === "gen")) SUBS.up.push(["gen", "AI"]); RAILOF.gen = "up";
+  if (!SUBS.ph.some(s => s[0] === "gen")) SUBS.ph.push(["gen", "AI images"]); RAILOF.gen = "ph";
   PANEL.gen = () => { if (!IG.cfg) igConfig(); return `<div class="igp" id="igp">${igBody()}</div>`; };
   PANEL_AFTER.gen = P => { igBind(P); if (!IG.bound && C && C.on) { IG.bound = true; ["selection:created", "selection:updated", "selection:cleared"].forEach(ev => C.on(ev, () => { if (tab === "gen") igPaint(); })); } };
   const st = document.createElement("style"); st.id = "ig-css";
@@ -11094,7 +11264,7 @@ function dkClick(b) { const k = b.dataset.dk, i = +b.dataset.i, sl = DKW.plan &&
    - Rule shown in the panel: photos with club crests or famous people only in posts about them; no endorsements,
      ads or merchandise.
    The panel copy of the Studio (panel-studio, body.panel-studio) cannot call outside services: no tab there.
-   Hooks into shared code are made from this file only: a sub tab on SUBS.up, PANEL.psearch, PANEL_AFTER.psearch,
+   Hooks into shared code are made from this file only: a sub tab on SUBS.ph (Photos), PANEL.psearch, PANEL_AFTER.psearch,
    a wrap of imageSecs and a drop listener on the page.
    ===================================================================================================== */
 const PSX = { cfg: null, cfgP: null, prov: "", q: "", ori: "any", col: "", page: 1, items: [], total: 0, more: false, busy: false, err: "", code: "", seq: 0, cache: new Map(), adding: "", bound: false };
@@ -11230,8 +11400,8 @@ function psBind() {
 }; }
 (function psHook() {
   if (psOff()) return;
-  if (!SUBS.up.some(s => s[0] === "psearch")) { const i = SUBS.up.findIndex(s => s[0] === "lphotos"); SUBS.up.splice(i >= 0 ? i + 1 : SUBS.up.length, 0, ["psearch", "Stock"]); }
-  RAILOF.psearch = "up";
+  if (!SUBS.ph.some(s => s[0] === "psearch")) { const i = SUBS.ph.findIndex(s => s[0] === "lphotos"); SUBS.ph.splice(i >= 0 ? i + 1 : SUBS.ph.length, 0, ["psearch", "Stock photos"]); }
+  RAILOF.psearch = "ph";
   PANEL.psearch = () => { if (!PSX.cfg) psConfig(); else if (psOn() && !PSX.items.length && !PSX.busy && !PSX.err) setTimeout(() => { if (!PSX.items.length && !PSX.busy) psSearch(true); }, 0); return `<div class="psp" id="psp">${psBody()}</div>`; };
   PANEL_AFTER.psearch = () => psBind();
   const st = document.createElement("style"); st.id = "ps-css";
