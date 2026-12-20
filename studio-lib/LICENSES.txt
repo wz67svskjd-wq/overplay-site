@@ -1,0 +1,24 @@
+Overplay Studio media library: licences
+=======================================
+
+graphics.json  Our own graphics, drawn by gen/studio_lib.py and gen/studio_lib_general.py. Owned by Overplay.
+
+icons.json     Tabler Icons (https://tabler.io/icons), MIT License.
+               Copyright (c) 2020-2026 Pawel Kuna
+               Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+               associated documentation files (the "Software"), to deal in the Software without restriction, including
+               without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+               copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+               following conditions: The above copyright notice and this permission notice shall be included in all
+               copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+               KIND, EXPRESS OR IMPLIED.
+
+people.json    Avatars generated with DiceBear (code MIT). Designs, all CC0 1.0 (public domain dedication):
+               Open Peeps by Pablo Stanley; Notionists by Zoish; Lorelei by Lisa Wischofsky; Thumbs by DiceBear.
+
+media.json     Photos (p/), videos (v/) and audio (a/): each entry lists title, author, licence (CC0, CC BY or
+               CC BY-SA only; never NC or ND) and its source page on Wikimedia Commons or Freesound (found via
+               Openverse). Studio adds the credit line to the design when a photo or video is used, and shows the
+               credit to paste in the caption for audio. Files were resized or re-encoded (photos to WebP max 1600 px,
+               videos trimmed to 8 s loops, music re-encoded to AAC); for CC BY-SA items the adapted file stays under
+               CC BY-SA.

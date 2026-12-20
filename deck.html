@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Presentation · Overplay</title>
+<meta name="description" content="A presentation made with OverPRO Studio. Watch it with its animations and transitions.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overplay">
+<meta property="og:title" content="Presentation · Overplay">
+<meta property="og:description" content="A presentation made with OverPRO Studio. Watch it with its animations and transitions.">
+<meta property="og:url" content="https://overplay.info/deck.html">
+<meta property="og:image" content="https://overplay.info/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Overplay">
+<meta name="twitter:card" content="summary_large_image"><meta name="robots" content="noindex">
+
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1797748436">
+<link rel="stylesheet" href="games.css?v=1797748436">
+<style>
+.dkv{max-width:1240px;margin:0 auto;padding:22px 16px 48px;display:grid;gap:16px}
+.dkvh{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dkvk{margin:0 0 6px;font:800 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#C3B2FF}
+.dkvh h1{margin:0;font:400 clamp(28px,4vw,46px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
+.dkvm{margin:8px 0 0;color:#b9aed6;font:600 14px Inter,sans-serif}
+.dkvb{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid #C3B2FF55;background:#C3B2FF;color:#1D0F38;font:800 14px Inter,sans-serif;cursor:pointer}
+.dkvb:hover{background:#d6caff}.dkvb[hidden]{display:none}.dkvb svg{width:18px;height:18px}
+.dkvs{position:relative;width:100%;aspect-ratio:16/9;margin:0 auto;border-radius:16px;overflow:hidden;background:#07051a;box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 0 1px #ffffff14}
+.dkvs.off{aspect-ratio:auto;min-height:260px;display:grid;place-items:center;background:#130b2e}
+.dkvload{display:grid;place-items:center;height:100%;min-height:200px;padding:24px;text-align:center;color:#b9aed6;font:600 15px/1.5 Inter,sans-serif}
+.dkvf{margin:0;text-align:center;color:#9d93bf;font:500 13px/1.6 Inter,sans-serif}.dkvf a{color:#C3B2FF;font-weight:700}
+.dkvs:fullscreen{border-radius:0;max-height:none;width:100vw!important;height:100vh}
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <div class="links" id="navlinks">
+      <a href="competition.html">Competitions</a>
+      <a href="rating.html">Rating</a>
+      <a href="games.html">Games</a>
+      <a href="blog.html">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="about.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+    </div>
+  </div>
+</nav>
+<main><div class="dkv">
+  <div class="dkvh"><div><p class="dkvk">Presentation</p><h1 id="dkt">Loading…</h1><p class="dkvm" id="dkm"></p></div>
+    <button class="dkvb" id="dkfs" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Full screen</button></div>
+  <div class="dkvs" id="dkst"><div class="dkvload">Loading the presentation…</div></div>
+  <p class="dkvf">Use the arrow keys, click or swipe to go through it. F for full screen, G for every slide. <a href="studio.html">Made with OverPRO Studio</a></p>
+</div></main>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
+  </div>
+</footer>
+<script src="games.js?v=1797748436"></script>
+<script src="acct.js?v=1797748436"></script>
+<script src="live.js?v=1797748436"></script>
+<script src="follow.js?v=1797748436"></script>
+<script>
+/*DECKCORE-START*/
+function DECKCORE() {
+  "use strict";
+  const EZ = {
+    out: t => 1 - Math.pow(1 - t, 3),
+    io: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+    in: t => t * t * t,
+    lin: t => t,
+    back: t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+    bounce: t => { const n = 7.5625, d = 2.75; if (t < 1 / d) return n * t * t; if (t < 2 / d) return n * (t -= 1.5 / d) * t + .75; if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + .9375; return n * (t -= 2.625 / d) * t + .984375; }
+  };
+  const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  /* order every effect on a slide and work out the click steps: step 0 runs when the slide opens, each "click"
+     effect starts a new step; "with" starts with the previous effect, "after" when everything before it has ended */
+  function prep(sl) {
+    if (sl._p) return sl;
+    const all = [];
+    sl.layers.forEach((L, li) => (L.fx || []).forEach((e, k) => all.push({ e, L, li, k, ord: e.ord != null ? +e.ord : +e.at || 0 })));
+    all.sort((a, b) => a.ord - b.ord || a.li - b.li || a.k - b.k);
+    let step = 0, prevS = 0, gEnd = 0; const dur = [0];
+    for (const x of all) {
+      const e = x.e, tg = e.tg || "abs", at = Math.max(0, +e.at || 0), d = Math.max(.05, +e.d || .6);
+      if (tg === "click") { step++; dur[step] = 0; prevS = 0; gEnd = 0; x.s = at; }
+      else if (tg === "with") x.s = prevS + at;
+      else if (tg === "after") x.s = gEnd + at;
+      else x.s = at;
+      x.step = step; x.d = d; prevS = x.s; gEnd = Math.max(gEnd, x.s + d); dur[step] = Math.max(dur[step] || 0, x.s + d);
+    }
+    sl.layers.forEach(L => { L._fx = []; });
+    all.forEach(x => x.L._fx.push(x));
+    sl.layers.forEach(L => { L._fx.sort((a, b) => a.step - b.step || a.s - b.s); L._in = L._fx.some(x => x.e.ty === "in"); });
+    sl._all = all; sl._steps = dur.length; sl._dur = dur.map(v => v || 0); sl._p = 1; return sl;
+  }
+  const REST = () => ({ a: 1, dx: 0, dy: 0, s: 1, sx: 1, r: 0, cx0: 0, cx1: 1, cy0: 0, cy1: 1, f: -1 });
+  /* the state of one layer at (step, t seconds into that step); null = not visible */
+  function lstate(L, step, t, u) {
+    const o = REST(); let vis = !L._in;
+    for (const x of L._fx) {
+      if (x.step > step || (x.step === step && t < x.s)) break;
+      const raw = x.step < step ? 1 : cl((t - x.s) / x.d, 0, 1), e = x.e, k = e.k;
+      if (e.ty === "in") {
+        vis = true; if (raw >= 1) continue;
+        const p = (EZ[e.ez] || (k === "pop" ? EZ.back : EZ.out))(raw), fa = cl(raw * 1.8, 0, 1);
+        if (k === "fade") o.a = (EZ[e.ez] || EZ.io)(raw);
+        else if (k === "rise") { o.dy = (1 - p) * u * .08; o.a = fa; } else if (k === "drop") { o.dy = -(1 - p) * u * .08; o.a = fa; }
+        else if (k === "left") { o.dx = -(1 - p) * u * .16; o.a = fa; } else if (k === "right") { o.dx = (1 - p) * u * .16; o.a = fa; }
+        else if (k === "pop") { o.s = Math.max(.01, .3 + .7 * p); o.a = cl(raw * 3, 0, 1); }
+        else if (k === "zoom") { o.s = 1 + .35 * (1 - p); o.a = cl(raw * 1.6, 0, 1); }
+        else if (k === "grow") { o.s = Math.max(.01, .5 + .5 * p); o.a = cl(raw * 2, 0, 1); }
+        else if (k === "wipe") o.cx1 = p; else if (k === "reveal") o.cy0 = 1 - p;
+        else if (k === "flip") { o.sx = Math.max(.002, p); o.a = cl(raw * 3, 0, 1); }
+        else if (k === "spin") { o.r = -(1 - p) * 180; o.s = Math.max(.01, .4 + .6 * p); o.a = fa; }
+        else if ((k === "type" || k === "count") && L._frames && L._frames.length) { const n = L._frames.length; o.f = Math.round((k === "count" ? EZ.out(raw) : raw) * (n - 1)); if (k === "type" && raw <= 0) o.a = 0; }
+        else o.a = (EZ.io)(raw);
+      } else if (e.ty === "out") {
+        if (raw >= 1) { vis = false; continue; }
+        vis = true; const p = (EZ[e.ez] || EZ.io)(raw), fa = 1 - cl((raw - .3) / .7, 0, 1);
+        if (k === "sink") { o.dy = p * u * .08; o.a = fa; } else if (k === "rise") { o.dy = -p * u * .08; o.a = fa; }
+        else if (k === "left") { o.dx = -p * u * .16; o.a = fa; } else if (k === "right") { o.dx = p * u * .16; o.a = fa; }
+        else if (k === "shrink") { o.s = Math.max(.01, 1 - .7 * p); o.a = 1 - p; }
+        else if (k === "zoom") { o.s = 1 + .35 * p; o.a = 1 - p; }
+        else if (k === "wipe") o.cx0 = p; else if (k === "flip") o.sx = Math.max(.002, 1 - p);
+        else o.a = 1 - p;
+      } else {
+        if (raw <= 0 || raw >= 1) continue;
+        const p = (EZ[e.ez] || EZ.io)(raw);
+        if (k === "pulse") o.s = 1 + .14 * Math.sin(Math.PI * raw);
+        else if (k === "shake") o.dx = Math.sin(raw * Math.PI * 8) * u * .014 * (1 - raw * .6);
+        else if (k === "wobble") o.r = Math.sin(raw * Math.PI * 6) * 7 * (1 - raw);
+        else if (k === "spin") o.r = 360 * p;
+        else if (k === "flash") o.a = .15 + .85 * Math.abs(Math.cos(raw * Math.PI * 2));
+        else if (k === "bounce") o.dy = -Math.abs(Math.sin(raw * Math.PI * 2)) * u * .05 * (1 - raw * .5);
+      }
+    }
+    return vis ? o : null;
+  }
+  function drawL(ctx, L, st, al) {
+    const img = st.f >= 0 && L._frames && L._frames[st.f] ? L._frames[st.f] : L._img; if (!img) return;
+    const a = cl(st.a * (al == null ? 1 : al), 0, 1); if (a <= .002) return;
+    ctx.save(); ctx.globalAlpha = a;
+    ctx.translate(L.x + L.w / 2 + st.dx, L.y + L.h / 2 + st.dy); if (st.r) ctx.rotate(st.r * Math.PI / 180); if (st.s !== 1 || st.sx !== 1) ctx.scale(st.s * st.sx, st.s);
+    if (st.cx0 > 0 || st.cx1 < 1 || st.cy0 > 0 || st.cy1 < 1) { ctx.beginPath(); ctx.rect(-L.w / 2 + L.w * st.cx0, -L.h / 2 + L.h * st.cy0, L.w * (st.cx1 - st.cx0), L.h * (st.cy1 - st.cy0)); ctx.clip(); }
+    ctx.drawImage(img, -L.w / 2, -L.h / 2, L.w, L.h); ctx.restore();
+  }
+  function drawSlide(ctx, D, i, step, t, o) {
+    o = o || {}; const sl = prep(D.slides[i]), u = Math.min(D.w, D.h), al = o.alpha == null ? 1 : o.alpha;
+    for (const L of sl.layers) { if (o.skip && o.skip.has(L)) continue; const st = lstate(L, step, t, u); if (st) drawL(ctx, L, st, al); }
+  }
+  const endOf = (D, i) => ({ i, step: prep(D.slides[i])._steps - 1, t: 1e9 });
+  const dirv = d => d === "r" ? [-1, 0] : d === "u" ? [0, 1] : d === "d" ? [0, -1] : [1, 0];
+  function morph(ctx, D, a, b, q) {
+    const SA = prep(D.slides[a.i]), SB = prep(D.slides[b.i]), u = Math.min(D.w, D.h), mA = new Map(), pairs = [], skA = new Set(), skB = new Set();
+    SA.layers.forEach(L => { if (L.mk && !mA.has(L.mk)) mA.set(L.mk, L); });
+    SB.layers.forEach(L => { const A = L.mk && mA.get(L.mk); if (A && !skA.has(A)) { pairs.push([A, L]); skA.add(A); skB.add(L); } });
+    drawSlide(ctx, D, a.i, a.step, a.t, { skip: skA });
+    drawSlide(ctx, D, b.i, b.step, b.t, { skip: skB, alpha: q });
+    const p = EZ.io(q);
+    for (const [A, B] of pairs) {
+      const sa = lstate(A, a.step, a.t, u), box = { x: A.x + (B.x - A.x) * p, y: A.y + (B.y - A.y) * p, w: A.w + (B.w - A.w) * p, h: A.h + (B.h - A.h) * p }, st = REST();
+      if (sa) drawL(ctx, Object.assign({}, box, { _img: A._img }), st, q < .5 ? 1 : 2 * (1 - q));
+      drawL(ctx, Object.assign({}, box, { _img: B._img }), st, sa ? q : p);
+    }
+  }
+  /* a transition frame from a (final state of the slide we leave) to b, q = eased progress */
+  function drawTrans(ctx, D, a, b, q, tr) {
+    const W = D.w, H = D.h, k = tr.k, v = dirv(tr.dir), vx = v[0], vy = v[1];
+    const A = al => drawSlide(ctx, D, a.i, a.step, a.t, { alpha: al }), B = al => drawSlide(ctx, D, b.i, b.step, b.t, { alpha: al });
+    const dark = x => { if (x > .003) { ctx.fillStyle = "rgba(0,0,0," + x.toFixed(3) + ")"; ctx.fillRect(0, 0, W, H); } };
+    const zc = s => { ctx.translate(W / 2, H / 2); ctx.scale(s, s); ctx.translate(-W / 2, -H / 2); };
+    ctx.save();
+    if (k === "fade") { A(1); B(q); }
+    else if (k === "push") { ctx.save(); ctx.translate(-vx * q * W, -vy * q * H); A(1); ctx.restore(); ctx.translate(vx * (1 - q) * W, vy * (1 - q) * H); B(1); }
+    else if (k === "slide") { A(1); dark(.4 * q); ctx.translate(vx * (1 - q) * W, vy * (1 - q) * H); B(1); }
+    else if (k === "zoom") { ctx.save(); zc(1 + .12 * q); A(1 - q); ctx.restore(); zc(.88 + .12 * q); B(q); }
+    else if (k === "wipe") { A(1); ctx.beginPath(); if (vy) ctx.rect(0, vy > 0 ? H * (1 - q) : 0, W, H * q); else ctx.rect(vx > 0 ? W * (1 - q) : 0, 0, W * q, H); ctx.clip(); B(1); }
+    else if (k === "cube") {
+      ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); const dep = 1 - .1 * Math.sin(Math.PI * q);
+      const face = (draw, x0, s, dk, hz) => { ctx.save(); if (hz) { ctx.translate(x0, H * (1 - dep) / 2); ctx.scale(Math.max(.002, s), dep); } else { ctx.translate(W * (1 - dep) / 2, x0); ctx.scale(dep, Math.max(.002, s)); } draw(1); dark(dk); ctx.restore(); };
+      if (vy) { if (vy > 0) { face(A, 0, 1 - q, .6 * q, false); face(B, H * (1 - q), q, .6 * (1 - q), false); } else { face(B, 0, q, .6 * (1 - q), false); face(A, H * q, 1 - q, .6 * q, false); } }
+      else if (vx >= 0) { face(A, 0, 1 - q, .6 * q, true); face(B, W * (1 - q), q, .6 * (1 - q), true); }
+      else { face(B, 0, q, .6 * (1 - q), true); face(A, W * q, 1 - q, .6 * q, true); }
+    }
+    else if (k === "flip") { const first = q < .5, s = first ? 1 - 2 * q : 2 * q - 1; ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H); ctx.translate(W / 2, H / 2); if (vy) ctx.scale(1 - .1 * Math.sin(Math.PI * q), Math.max(.002, s)); else ctx.scale(Math.max(.002, s), 1 - .1 * Math.sin(Math.PI * q)); ctx.translate(-W / 2, -H / 2); first ? A(1) : B(1); dark(.55 * (1 - s)); }
+    else if (k === "morph") morph(ctx, D, a, b, q);
+    else B(1);
+    ctx.restore();
+  }
+  function loadDeck(D) {
+    const jobs = [], ld = src => new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+    D.slides.forEach(s => s.layers.forEach(L => {
+      if (!L._img && L.src) jobs.push(ld(L.src).then(im => { L._img = im; }));
+      if (!L._frames && L.frames) { L._frames = []; L.frames.forEach((f, i) => jobs.push(ld(f).then(im => { L._frames[i] = im; }))); }
+    }));
+    return Promise.all(jobs).then(() => D);
+  }
+  const SVG = p => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>";
+  const IC = { prev: SVG('<path d="M15 6l-6 6 6 6"/>'), next: SVG('<path d="M9 6l6 6-6 6"/>'), pen: SVG('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>'), laser: SVG('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'), grid: SVG('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'), notes: SVG('<path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>'), pv: SVG('<rect x="2" y="4" width="13" height="10" rx="1.5"/><path d="M18 8h4v10H9v-2"/>'), fs: SVG('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'), help: SVG('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.4"/><path d="M12 17h.01"/>'), x: SVG('<path d="M6 6l12 12M18 6L6 18"/>'), black: SVG('<rect x="3" y="5" width="18" height="14" rx="2" fill="currentColor"/>'), erase: SVG('<path d="M7 21h10"/><path d="M5 15l9-9 5 5-9 9H7z"/>') };
+  const CSS = `.dkp{position:relative;width:100%;height:100%;background:#000;overflow:hidden;outline:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;font:500 14px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
+.dkp canvas.dk-c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dkp.t-pen canvas.dk-c{cursor:crosshair}.dkp.t-laser canvas.dk-c{cursor:none}.dkp.idle:not(.t-pen) canvas.dk-c{cursor:none}
+.dk-laser{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#ff2d2d 30%,rgba(255,45,45,.85) 55%,rgba(255,45,45,0) 72%);box-shadow:0 0 18px 6px rgba(255,40,40,.45);pointer-events:none;display:none;z-index:3}
+.dkp.t-laser .dk-laser.on{display:block}
+.dk-cover{position:absolute;inset:0;display:none;z-index:4}.dk-cover.b{display:block;background:#000}.dk-cover.w{display:block;background:#fff}
+.dk-notes{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);width:min(860px,calc(100% - 32px));max-height:30%;overflow:auto;padding:14px 18px;border-radius:14px;background:rgba(16,12,28,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:500 17px/1.5 Inter,system-ui,sans-serif;white-space:pre-wrap;z-index:5}
+.dk-msg{position:absolute;left:50%;top:24px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;background:rgba(16,12,28,.86);font:700 15px Inter,system-ui,sans-serif;z-index:6;pointer-events:none}
+.dk-bar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px;border-radius:16px;background:rgba(18,14,30,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 40px rgba(0,0,0,.45);transition:opacity .25s,transform .25s;z-index:7;max-width:calc(100% - 20px)}
+.dkp.idle .dk-bar{opacity:0;pointer-events:none;transform:translate(-50%,10px)}
+.dk-bar button{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:11px;background:transparent;color:#e9e4ff;cursor:pointer;padding:0;flex:none}
+.dk-bar button:hover{background:rgba(255,255,255,.1);color:#fff}.dk-bar button[aria-pressed=true]{background:#5b3fd1;color:#fff}
+.dk-bar button svg{width:20px;height:20px}
+.dk-bar .dk-n{min-width:64px;text-align:center;font:700 13px Inter,system-ui,sans-serif;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.dk-bar i.dk-sep{width:1px;height:22px;background:rgba(255,255,255,.16);margin:0 4px;flex:none}
+.dk-pens{display:flex;gap:4px;padding:0 4px}.dk-pens[hidden]{display:none}.dk-pens button{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.35)}.dk-pens button[aria-pressed=true]{border-color:#fff;background:inherit;box-shadow:0 0 0 2px #5b3fd1}
+.dk-grid{position:absolute;inset:0;z-index:8;background:rgba(10,8,20,.94);overflow:auto;padding:28px}
+.dk-grid[hidden],.dk-help[hidden],.dk-notes[hidden],.dk-msg[hidden]{display:none}
+.dk-grid h2,.dk-help h2{margin:0 0 16px;font:800 13px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cfc4ff}
+.dk-grid ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.dk-grid button{display:grid;gap:6px;width:100%;padding:0;border:0;background:none;color:#fff;cursor:pointer;text-align:left;font:700 12px Inter,system-ui,sans-serif}
+.dk-grid canvas{width:100%;height:auto;border-radius:8px;outline:2px solid transparent;outline-offset:2px;background:#222}
+.dk-grid button.on canvas,.dk-grid button:hover canvas{outline-color:#8f78ff}
+.dk-help{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgba(10,8,20,.9)}
+.dk-help>div{width:min(520px,calc(100% - 32px));padding:24px;border-radius:18px;background:#16112a;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.dk-help dl{display:grid;grid-template-columns:1fr auto;gap:8px 18px;margin:0;font:500 14px Inter,system-ui,sans-serif}.dk-help dt{color:#d6d0ea}.dk-help dd{margin:0;font-weight:700;color:#fff;text-align:right}
+.dk-pv{position:absolute;inset:0;z-index:10}
+.pv{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);background:#0f0c1b;color:#f4f2ff;font:500 14px Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.pv header{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.pv header b{font:800 12px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#cfc4ff;margin-right:8px}
+.pv .pv-time{font:800 28px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em}.pv .pv-clock{color:#a79fc6;font-weight:700;font-variant-numeric:tabular-nums}
+.pv .grow{flex:1}
+.pv button{min-height:36px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#fff;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}
+.pv button:hover{background:rgba(255,255,255,.1)}.pv button.pri{background:#5b3fd1;border-color:#5b3fd1}.pv button[aria-pressed=true]{background:#fff;color:#0f0c1b}
+.pv main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px;padding:16px;min-height:0}
+.pv section,.pv aside{display:grid;gap:12px;min-height:0}.pv section{grid-template-rows:minmax(0,1fr) auto}.pv aside{grid-template-rows:auto minmax(0,1fr)}
+.pv .pv-cv{position:relative;min-height:0;display:grid;place-items:center;background:#000;border-radius:12px;overflow:hidden}
+.pv .pv-cv canvas{display:block;max-width:100%;max-height:100%}
+.pv .pv-next .pv-cv{aspect-ratio:16/9}
+.pv .lab{font:800 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a79fc6;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pv .pv-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.pv .pv-n{font:700 14px Inter,system-ui,sans-serif;color:#d6d0ea}
+.pv .pv-notes{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;background:#17122b;border-radius:12px;padding:12px 14px}
+.pv .pv-nt{overflow:auto;white-space:pre-wrap;line-height:1.5;font-size:var(--nfs,20px);color:#fff;padding-right:6px}
+.pv .pv-nt:empty::before{content:"No speaker notes on this slide.";color:#8a83a6;font-size:15px}
+.pv .pv-nh button{min-height:28px;padding:0 10px;font-size:12px}
+@media(max-width:760px){.pv main{grid-template-columns:1fr;grid-template-rows:auto auto minmax(160px,1fr);overflow:auto}.pv aside{grid-template-rows:auto auto}}
+@media(max-width:600px){.dk-bar .dk-opt{display:none}.dk-bar button{width:38px;height:38px}.dk-notes{bottom:76px;font-size:15px}}`;
+  function injectCSS(doc) { if (doc.getElementById("dk-css")) return; const s = doc.createElement("style"); s.id = "dk-css"; s.textContent = CSS; doc.head.append(s); }
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const PENS = ["#ff3b3b", "#ffd400", "#8f78ff", "#ffffff"];
+  /* ---------- the player: full screen or embedded, keyboard / clicker / touch, tools, presenter view ---------- */
+  function Player(host, D, opt) {
+    opt = Object.assign({ start: 0, step: 0, chrome: "full", notes: true, presenter: true, auto: 0, loop: false, exit: null, endScreen: true, endText: "", onChange: null, onLast: null }, opt || {});
+    const doc = host.ownerDocument, win = doc.defaultView; injectCSS(doc);
+    const N = D.slides.length, full = opt.chrome !== "none";
+    const root = doc.createElement("div"); root.className = "dkp"; root.tabIndex = 0; root.setAttribute("role", "region"); root.setAttribute("aria-label", (D.title ? D.title + ": " : "") + "presentation");
+    const btn = (a, ic, t, cls) => `<button type="button" data-a="${a}" title="${t}" aria-label="${t}"${cls ? ` class="${cls}"` : ""}>${ic}</button>`;
+    root.innerHTML = `<canvas class="dk-c"></canvas><div class="dk-laser"></div><div class="dk-cover"></div><div class="dk-notes" hidden></div><div class="dk-msg" hidden></div><div class="dk-grid" hidden></div><div class="dk-help" hidden></div>` +
+      (full ? `<div class="dk-bar" role="toolbar" aria-label="Presentation controls">${btn("prev", IC.prev, "Previous")}<span class="dk-n" aria-live="polite"></span>${btn("next", IC.next, "Next")}<i class="dk-sep"></i>${btn("pen", IC.pen, "Draw on the slide (D)")}<span class="dk-pens" hidden>${PENS.map((c, i) => `<button type="button" data-pen="${i}" style="background:${c}" aria-label="Pen colour ${i + 1}"></button>`).join("")}<button type="button" data-a="erase" title="Clear drawing (E)" aria-label="Clear drawing" style="width:24px;height:24px;border:0;background:none">${IC.erase}</button></span>${btn("laser", IC.laser, "Laser pointer (L)", "dk-opt")}${btn("grid", IC.grid, "All slides (G)")}${opt.notes && D.slides.some(s => s.n) ? btn("notes", IC.notes, "Speaker notes (N)", "dk-opt") : ""}${opt.presenter ? btn("pv", IC.pv, "Presenter view (S)", "dk-opt") : ""}${btn("fs", IC.fs, "Full screen (F)")}${btn("help", IC.help, "Keyboard shortcuts (?)", "dk-opt")}${opt.exit ? btn("exit", IC.x, "End the show (Esc)") : ""}</div>` : "");
+    host.append(root);
+    const $q = s => root.querySelector(s), cv = $q(".dk-c"), ctx = cv.getContext("2d"), bar = $q(".dk-bar");
+    let S = { i: cl(opt.start | 0, 0, N - 1), step: 0, t0: performance.now(), tr: null, end: false };
+    if (opt.step === "end") { S.step = prep(D.slides[S.i])._steps - 1; S.t0 -= 1e7; }
+    let raf = 0, dead = false, tool = "", cover = "", notes = false, pen = 0, stroke = null, jump = "", auto = +opt.auto || 0, loop = !!opt.loop, pv = null, gridOpen = false, helpOpen = false, idleT = 0, msgT = 0, pd = null;
+    const ink = {}; let box = { ox: 0, oy: 0, sc: 1 }, dpr = 1;
+    const tNow = () => (performance.now() - S.t0) / 1000;
+    function layout() {
+      const r = root.getBoundingClientRect(); dpr = Math.min(win.devicePixelRatio || 1, 2.5); const w = Math.max(1, r.width), h = Math.max(1, r.height);
+      const cw = Math.round(w * dpr), ch = Math.round(h * dpr); if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+      const sc = Math.min(w / D.w, h / D.h); box = { ox: (w - D.w * sc) / 2, oy: (h - D.h * sc) / 2, sc, w, h };
+    }
+    function drawInk(c, i) { const L = ink[i]; if (!L || !L.length) return; c.save(); c.lineCap = c.lineJoin = "round"; for (const s of L) { c.strokeStyle = s.c; c.lineWidth = s.w; c.beginPath(); s.p.forEach((p, k) => k ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); if (s.p.length === 1) c.lineTo(s.p[0][0] + .5, s.p[0][1]); c.stroke(); } c.restore(); }
+    function paint(c, cw, ch, st, withInk) { // draw a state into any canvas context, letterboxed
+      const sc = Math.min(cw / D.w, ch / D.h), ox = (cw - D.w * sc) / 2, oy = (ch - D.h * sc) / 2;
+      c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#000"; c.fillRect(0, 0, cw, ch); c.setTransform(sc, 0, 0, sc, ox, oy);
+      c.save(); c.beginPath(); c.rect(0, 0, D.w, D.h); c.clip(); drawSlide(c, D, st.i, st.step, st.t); if (withInk) drawInk(c, st.i); c.restore();
+    }
+    function frame() {
+      raf = 0; if (dead) return; layout();
+      const now = performance.now(); let busy = false;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#000"; ctx.fillRect(0, 0, cv.width, cv.height);
+      if (S.end) {
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.textAlign = "center"; ctx.fillStyle = "#d6d0ea"; ctx.font = "700 " + Math.max(16, Math.round(box.w / 60)) + "px Inter,system-ui,sans-serif";
+        ctx.fillText("End of the presentation", box.w / 2, box.h / 2); ctx.fillStyle = "#8a83a6"; ctx.font = "500 " + Math.max(13, Math.round(box.w / 90)) + "px Inter,system-ui,sans-serif"; ctx.fillText(opt.endText || (opt.exit ? "Click or press Esc to leave" : "Click to start again"), box.w / 2, box.h / 2 + Math.max(28, box.w / 40)); ctx.textAlign = "left";
+        ui(); syncPV(); return;
+      }
+      ctx.setTransform(dpr * box.sc, 0, 0, dpr * box.sc, dpr * box.ox, dpr * box.oy);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, D.w, D.h); ctx.clip();
+      const sl = prep(D.slides[S.i]), t = tNow();
+      if (S.tr) { const q = (now - S.tr.t0) / 1000 / S.tr.d; if (q < 1) { drawTrans(ctx, D, S.tr.a, { i: S.i, step: S.step, t }, EZ.io(cl(q, 0, 1)), S.tr); busy = true; } else S.tr = null; }
+      if (!S.tr) drawSlide(ctx, D, S.i, S.step, t);
+      drawInk(ctx, S.i); ctx.restore();
+      if (t < (sl._dur[S.step] || 0)) busy = true;
+      const adv = auto || +sl.adv || 0;
+      if (adv > 0 && !S.tr && !tool && !cover && !gridOpen) {
+        const last = S.step >= sl._steps - 1, hold = last ? adv : Math.min(adv, 1.5);
+        if (t >= (sl._dur[S.step] || 0) + hold && !(last && S.i >= N - 1 && !loop)) { syncPV(); next(); return; }
+        busy = true;
+      }
+      syncPV();
+      if (busy) raf = win.requestAnimationFrame(frame);
+    }
+    const kick = () => { if (!raf && !dead) raf = win.requestAnimationFrame(frame); };
+    function emit() { ui(); if (opt.onChange) opt.onChange({ i: S.i, step: S.step, end: S.end }); if (pv) pv.nextPrev(); }
+    function next() {
+      if (dead) return;
+      if (S.end) { if (opt.exit) opt.exit(); else goTo(0, false); return; }
+      const sl = prep(D.slides[S.i]), done = () => { S.t0 = performance.now() - 1e3 * ((sl._dur[S.step] || 0) + .02); };
+      if (S.tr) { S.tr = null; done(); kick(); return; }
+      if (tNow() < (sl._dur[S.step] || 0)) { done(); kick(); return; }
+      if (S.step < sl._steps - 1) { S.step++; S.t0 = performance.now(); kick(); emit(); return; }
+      if (S.i < N - 1) return goTo(S.i + 1, true);
+      if (loop) return goTo(0, true);
+      if (opt.onLast) return opt.onLast();
+      if (opt.endScreen) { S.end = true; kick(); emit(); }
+    }
+    function prev() {
+      if (dead) return;
+      if (S.end) { S.end = false; kick(); emit(); return; }
+      S.tr = null;
+      if (S.step > 0) { S.step--; S.t0 = performance.now() - 1e7; kick(); emit(); return; }
+      if (S.i > 0) { S.i--; S.step = prep(D.slides[S.i])._steps - 1; S.t0 = performance.now() - 1e7; kick(); emit(); }
+    }
+    function goTo(j, trans, atEnd) {
+      j = cl(j | 0, 0, N - 1); const now = performance.now(), a = { i: S.i, step: S.step, t: 1e9 }, tr = D.slides[j].tr || { k: "fade", d: .45 };
+      const useTr = trans && !S.end && j !== S.i && tr.k && tr.k !== "none" && tr.k !== "cut", d = Math.max(.1, +tr.d || .45);
+      S = { i: j, step: 0, t0: now + (useTr && tr.k === "morph" ? d * 1000 : 0), tr: useTr ? Object.assign({}, tr, { a, t0: now, d }) : null, end: false };
+      if (atEnd) { S.step = prep(D.slides[j])._steps - 1; S.t0 = now - 1e7; S.tr = null; }
+      kick(); emit();
+    }
+    function ui() {
+      if (!bar) return; const sl = prep(D.slides[S.i]), n = bar.querySelector(".dk-n");
+      n.textContent = S.end ? "End" : (S.i + 1) + " / " + N; n.title = sl._steps > 1 ? `Click ${S.step} of ${sl._steps - 1}` : "";
+      bar.querySelector('[data-a="prev"]').disabled = !S.end && S.i === 0 && S.step === 0;
+      const set = (a, v) => { const b = bar.querySelector(`[data-a="${a}"]`); if (b) b.setAttribute("aria-pressed", v ? "true" : "false"); };
+      set("pen", tool === "pen"); set("laser", tool === "laser"); set("notes", notes); set("grid", gridOpen); set("pv", !!pv); set("fs", !!doc.fullscreenElement);
+      bar.querySelector(".dk-pens").hidden = tool !== "pen"; bar.querySelectorAll("[data-pen]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.pen === pen ? "true" : "false"));
+      const nt = $q(".dk-notes"), txt = !S.end && D.slides[S.i].n; nt.hidden = !(notes && txt); if (notes && txt) nt.textContent = txt;
+      if (gridOpen) root.querySelectorAll(".dk-grid [data-g]").forEach(b => b.classList.toggle("on", +b.dataset.g === S.i));
+    }
+    function msg(t) { const m = $q(".dk-msg"); m.textContent = t; m.hidden = !t; clearTimeout(msgT); if (t) msgT = win.setTimeout(() => { m.hidden = true; jump = ""; }, 2200); }
+    function setTool(t) { tool = t; root.classList.toggle("t-pen", t === "pen"); root.classList.toggle("t-laser", t === "laser"); if (t !== "laser") $q(".dk-laser").classList.remove("on"); ui(); kick(); }
+    function setCover(c) { cover = c; const el = $q(".dk-cover"); el.className = "dk-cover" + (c ? " " + c : ""); if (pv) pv.cover(c); kick(); }
+    function toggleGrid(v) {
+      gridOpen = v == null ? !gridOpen : v; const g = $q(".dk-grid"); g.hidden = !gridOpen;
+      if (gridOpen) { g.innerHTML = `<h2>All slides · ${N}</h2><ol>${D.slides.map((s, i) => `<li><button type="button" data-g="${i}"><canvas width="320" height="${Math.round(320 * D.h / D.w)}"></canvas>${i + 1}${s.sec ? " · " + esc(s.sec) : ""}</button></li>`).join("")}</ol>`;
+        g.querySelectorAll("canvas").forEach((c, i) => { const x = c.getContext("2d"); paint(x, c.width, c.height, endOf(D, i), true); });
+        const on = g.querySelector(`[data-g="${S.i}"]`); if (on) { on.classList.add("on"); on.scrollIntoView({ block: "nearest" }); on.focus({ preventScroll: true }); } }
+      ui();
+    }
+    function toggleHelp(v) {
+      helpOpen = v == null ? !helpOpen : v; const h = $q(".dk-help"); h.hidden = !helpOpen;
+      if (helpOpen) h.innerHTML = `<div><h2>Keyboard and clicker</h2><dl>${[["Next", "Right, Space, Page Down, click"], ["Previous", "Left, Page Up, Backspace"], ["Go to slide", "Number, then Enter"], ["First / last slide", "Home / End"], ["All slides", "G"], ["Black / white screen", "B / W"], ["Laser pointer", "L"], ["Draw / clear drawing", "D / E"], ["Speaker notes", "N"], ["Presenter view", "S"], ["Full screen", "F"], ["Leave", "Esc"]].filter(r => (opt.presenter || r[0] !== "Presenter view")).map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl></div>`;
+    }
+    function toggleFS() {
+      const el = opt.fsEl || root;
+      try { if (doc.fullscreenElement || doc.webkitFullscreenElement) (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc); else { const f = el.requestFullscreen || el.webkitRequestFullscreen; if (f) { const r = f.call(el); if (r && r.catch) r.catch(() => {}); } } } catch (e) {}
+      win.setTimeout(() => { ui(); kick(); }, 300);
+    }
+    function toSlide(e) { const r = root.getBoundingClientRect(); return [(e.clientX - r.left - box.ox) / box.sc, (e.clientY - r.top - box.oy) / box.sc]; }
+    function wake() { root.classList.remove("idle"); win.clearTimeout(idleT); idleT = win.setTimeout(() => { if (!bar || !bar.matches(":hover")) root.classList.add("idle"); }, 2600); }
+    function key(e) {
+      if (dead || e.defaultPrevented) return; if (opt.keyScope && !opt.keyScope()) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const k = e.key || "", lk = k.length === 1 ? k.toLowerCase() : k; let h = true;
+      if (gridOpen && /^Arrow/.test(k)) { const bs = [...root.querySelectorAll(".dk-grid [data-g]")], i = bs.indexOf(doc.activeElement), cols = Math.max(1, Math.round(root.querySelector(".dk-grid ol").clientWidth / 216)); const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: cols, ArrowUp: -cols }[k]; const nb = bs[cl((i < 0 ? S.i : i) + d, 0, bs.length - 1)]; nb && nb.focus(); e.preventDefault(); e.stopPropagation(); return; }
+      if (gridOpen && k === "Enter") { const b = doc.activeElement && doc.activeElement.closest && doc.activeElement.closest("[data-g]"); if (b) { toggleGrid(false); goTo(+b.dataset.g, false); } e.preventDefault(); e.stopPropagation(); return; }
+      if (/^[0-9]$/.test(k)) { jump = (jump + k).slice(-3); msg("Go to slide " + jump + " · Enter"); }
+      else if (k === "Enter" && jump) { const j = +jump - 1; jump = ""; msg(""); goTo(j, false); }
+      else if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) next();
+      else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(k)) prev();
+      else if (k === "Home") goTo(0, false); else if (k === "End") goTo(N - 1, false, true);
+      else if (lk === "b" || k === ".") setCover(cover === "b" ? "" : "b");
+      else if (lk === "w" || k === ",") setCover(cover === "w" ? "" : "w");
+      else if (lk === "l") setTool(tool === "laser" ? "" : "laser");
+      else if (lk === "d") setTool(tool === "pen" ? "" : "pen");
+      else if (lk === "e") { ink[S.i] = []; kick(); }
+      else if (lk === "g") toggleGrid();
+      else if (lk === "n" && opt.notes) { notes = !notes; ui(); }
+      else if (lk === "s" && opt.presenter) presenter();
+      else if (lk === "f") toggleFS();
+      else if (k === "?" || lk === "h") toggleHelp();
+      else if (k === "Escape") { if (helpOpen) toggleHelp(false); else if (gridOpen) toggleGrid(false); else if (tool) setTool(""); else if (cover) setCover(""); else if (jump) { jump = ""; msg(""); } else if (opt.exit) opt.exit(); else h = false; }
+      else h = false;
+      if (h) { e.preventDefault(); e.stopPropagation(); wake(); }
+    }
+    root.addEventListener("pointerdown", e => {
+      wake(); if (e.target.closest(".dk-bar,.dk-grid,.dk-help")) return; root.focus({ preventScroll: true });
+      if (tool === "pen" && e.button === 0) { stroke = { c: PENS[pen], w: Math.max(3, D.w / 300), p: [toSlide(e)] }; (ink[S.i] = ink[S.i] || []).push(stroke); try { root.setPointerCapture(e.pointerId); } catch (x) {} kick(); return; }
+      pd = { x: e.clientX, y: e.clientY, b: e.button, type: e.pointerType };
+    });
+    root.addEventListener("pointermove", e => {
+      if (e.pointerType === "mouse") wake();
+      if (tool === "laser") { const l = $q(".dk-laser"), r = root.getBoundingClientRect(); l.classList.add("on"); l.style.transform = `translate(${e.clientX - r.left}px,${e.clientY - r.top}px)`; if (pv) pv.laser(toSlide(e)); }
+      if (stroke) { stroke.p.push(toSlide(e)); kick(); }
+    });
+    root.addEventListener("pointerleave", () => { $q(".dk-laser").classList.remove("on"); if (pv) pv.laser(null); });
+    root.addEventListener("pointerup", e => {
+      if (stroke) { stroke = null; if (pv) pv.redraw(); return; } if (!pd) return; const dx = e.clientX - pd.x, dy = e.clientY - pd.y, b = pd.b, type = pd.type; pd = null;
+      if (e.target.closest(".dk-bar,.dk-grid,.dk-help")) return;
+      if (helpOpen) { toggleHelp(false); return; }
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); return; }
+      if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && b === 0) { if (cover) { setCover(""); return; } const r = root.getBoundingClientRect(); (type !== "mouse" && e.clientX - r.left < r.width / 3) ? prev() : next(); }
+    });
+    root.addEventListener("contextmenu", e => { e.preventDefault(); if (!e.target.closest(".dk-bar")) prev(); });
+    root.addEventListener("click", e => {
+      const g = e.target.closest("[data-g]"); if (g) { toggleGrid(false); goTo(+g.dataset.g, false); return; }
+      const pb = e.target.closest("[data-pen]"); if (pb) { pen = +pb.dataset.pen; ui(); return; }
+      const b = e.target.closest(".dk-bar [data-a]"); if (!b) return; const a = b.dataset.a;
+      ({ prev, next, pen: () => setTool(tool === "pen" ? "" : "pen"), laser: () => setTool(tool === "laser" ? "" : "laser"), grid: () => toggleGrid(), notes: () => { notes = !notes; ui(); }, pv: presenter, fs: toggleFS, help: () => toggleHelp(), exit: () => opt.exit && opt.exit(), erase: () => { ink[S.i] = []; kick(); } })[a]();
+    });
+    win.addEventListener("keydown", key, true);
+    const onResize = () => kick(); win.addEventListener("resize", onResize); doc.addEventListener("fullscreenchange", onResize);
+    let ro = null; try { ro = new win.ResizeObserver(onResize); ro.observe(root); } catch (e) {}
+    /* ---------- presenter view: a second window when the browser allows it, otherwise over this one ---------- */
+    function presenter(pre) {
+      if (pv) { pv.close(); return; }
+      let w = pre && !pre.closed ? pre : null;
+      if (!w) { try { w = win.open("", "dk_presenter", "width=1280,height=800"); } catch (e) { w = null; } }
+      let pdoc, host2;
+      if (w && w.document) { pdoc = w.document; pdoc.open(); pdoc.write(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Presenter view · ${esc(D.title || "Presentation")}</title></head><body style="margin:0;background:#0f0c1b"></body></html>`); pdoc.close(); host2 = pdoc.body; injectCSS(pdoc); }
+      else { pdoc = doc; host2 = doc.createElement("div"); host2.className = "dk-pv"; root.append(host2); w = null; msg("Pop-ups are blocked: presenter view opened here. Press S to go back"); }
+      const el = pdoc.createElement("div"); el.className = "pv"; host2.append(el);
+      el.innerHTML = `<header><b>Presenter view</b><span class="pv-time">0:00</span><button type="button" data-p="pause">Pause</button><button type="button" data-p="reset">Restart timer</button><span class="pv-clock"></span><span class="grow"></span><button type="button" data-p="black">Black screen</button>${w ? "" : `<button type="button" data-p="close">Back to the audience view</button>`}${opt.exit ? `<button type="button" data-p="end">End the show</button>` : ""}</header>
+        <main><section><div class="pv-cv pv-cur"><canvas></canvas></div><div class="pv-nav"><button type="button" data-p="prev">Previous</button><span class="pv-n"></span><button type="button" class="pri" data-p="next">Next</button></div></section>
+        <aside><div class="pv-next"><div class="lab"><span class="pv-nl">Next</span></div><div class="pv-cv"><canvas></canvas></div></div><div class="pv-notes"><div class="lab pv-nh"><span>Notes</span><span><button type="button" data-p="a-" aria-label="Smaller notes">A−</button> <button type="button" data-p="a+" aria-label="Bigger notes">A+</button></span></div><div class="pv-nt"></div></div></aside></main>`;
+      const [cCur, cNext] = el.querySelectorAll("canvas"), xCur = cCur.getContext("2d"), xNext = cNext.getContext("2d");
+      el.querySelector(".pv-next .pv-cv").style.aspectRatio = D.w + "/" + D.h;
+      let t0 = Date.now(), paused = 0, nfs = 20, laserAt = null; const pw = pdoc.defaultView;
+      const fmt = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
+      const tick = () => { const s = ((paused || Date.now()) - t0) / 1000; el.querySelector(".pv-time").textContent = fmt(s); el.querySelector(".pv-clock").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); };
+      const iv = pw.setInterval(tick, 500); tick();
+      const size = (c, box2) => { const r = box2.getBoundingClientRect(), d2 = Math.min(pw.devicePixelRatio || 1, 2), sc = Math.min(r.width / D.w, r.height / D.h) || .1, w2 = Math.max(10, Math.floor(D.w * sc)), h2 = Math.max(10, Math.floor(D.h * sc)); if (c.width !== w2 * d2) { c.width = w2 * d2; c.height = h2 * d2; c.style.width = w2 + "px"; c.style.height = h2 + "px"; } };
+      const P = {
+        draw() {
+          if (!el.isConnected) return; size(cCur, cCur.parentNode);
+          if (S.end) { xCur.setTransform(1, 0, 0, 1, 0, 0); xCur.fillStyle = "#000"; xCur.fillRect(0, 0, cCur.width, cCur.height); }
+          else { const t = tNow(); paint(xCur, cCur.width, cCur.height, { i: S.i, step: S.step, t: S.tr ? 1e9 : t }, true);
+            if (laserAt) { const sc = Math.min(cCur.width / D.w, cCur.height / D.h); xCur.setTransform(sc, 0, 0, sc, (cCur.width - D.w * sc) / 2, (cCur.height - D.h * sc) / 2); xCur.fillStyle = "#ff2d2d"; xCur.beginPath(); xCur.arc(laserAt[0], laserAt[1], D.w / 120, 0, Math.PI * 2); xCur.fill(); } }
+        },
+        nextPrev() {
+          if (!el.isConnected) return; size(cNext, cNext.parentNode); const sl = prep(D.slides[S.i]); let st = null, lab = "";
+          if (S.end) lab = "End of the presentation"; else if (S.step < sl._steps - 1) { st = { i: S.i, step: S.step + 1, t: 1e9 }; lab = `Next: click ${S.step + 1} of ${sl._steps - 1}`; }
+          else if (S.i < N - 1) { st = { i: S.i + 1, step: 0, t: 1e9 }; lab = `Next: slide ${S.i + 2}`; } else lab = loop ? "Next: back to slide 1" : "Next: end of the presentation";
+          if (!st && loop && !S.end) st = { i: 0, step: 0, t: 1e9 };
+          el.querySelector(".pv-nl").textContent = lab;
+          if (st) paint(xNext, cNext.width, cNext.height, st, false); else { xNext.setTransform(1, 0, 0, 1, 0, 0); xNext.fillStyle = "#000"; xNext.fillRect(0, 0, cNext.width, cNext.height); }
+          el.querySelector(".pv-n").textContent = S.end ? "End" : `Slide ${S.i + 1} of ${N}${sl._steps > 1 ? ` · click ${S.step} of ${sl._steps - 1}` : ""}${D.slides[S.i].sec ? " · " + D.slides[S.i].sec : ""}`;
+          el.querySelector(".pv-nt").textContent = S.end ? "" : (D.slides[S.i].n || "");
+          P.draw();
+        },
+        redraw() { P.draw(); }, laser(p) { laserAt = p; P.draw(); },
+        cover(c) { const b = el.querySelector('[data-p="black"]'); b.setAttribute("aria-pressed", c === "b" ? "true" : "false"); },
+        close() { pw.clearInterval(iv); pw.removeEventListener("keydown", key, true); pw.removeEventListener("resize", onPR); if (w) { try { w.close(); } catch (e) {} } else host2.remove(); pv = null; ui(); root.focus({ preventScroll: true }); }
+      };
+      const onPR = () => P.nextPrev();
+      el.addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; const a = b.dataset.p;
+        if (a === "next") next(); if (a === "prev") prev(); if (a === "black") setCover(cover === "b" ? "" : "b"); if (a === "end" && opt.exit) opt.exit(); if (a === "close") P.close();
+        if (a === "reset") { t0 = Date.now(); if (paused) paused = t0; tick(); } if (a === "pause") { if (paused) { t0 += Date.now() - paused; paused = 0; b.textContent = "Pause"; } else { paused = Date.now(); b.textContent = "Resume"; } }
+        if (a === "a+" || a === "a-") { nfs = cl(nfs + (a === "a+" ? 2 : -2), 12, 44); el.querySelector(".pv-nt").style.setProperty("--nfs", nfs + "px"); } });
+      if (w) { pw.addEventListener("keydown", key, true); pw.addEventListener("resize", onPR); pw.addEventListener("pagehide", () => { if (pv === P) { pv = null; ui(); } }); try { w.focus(); } catch (e) {} }
+      pv = P; P.nextPrev(); ui(); return P;
+    }
+    function syncPV() { if (pv) pv.draw(); }
+    const api = {
+      root, next, prev, goTo, presenter, get state() { return { i: S.i, step: S.step, end: S.end, steps: prep(D.slides[S.i])._steps, tool, cover, pv: !!pv }; },
+      setAuto(sec, lp) { auto = +sec || 0; loop = !!lp; kick(); },
+      destroy() { if (dead) return; dead = true; if (raf) win.cancelAnimationFrame(raf); if (pv) pv.close(); win.removeEventListener("keydown", key, true); win.removeEventListener("resize", onResize); doc.removeEventListener("fullscreenchange", onResize); if (ro) ro.disconnect(); win.clearTimeout(idleT); root.remove(); }
+    };
+    wake(); kick(); emit(); root.focus({ preventScroll: true });
+    return api;
+  }
+  /* standalone file and web viewer: load the pictures, then play */
+  function mount(host, D, opt) {
+    host.innerHTML = '<div style="display:grid;place-items:center;height:100%;color:#a79fc6;font:600 14px Inter,system-ui,sans-serif">Loading the presentation…</div>';
+    return loadDeck(D).then(() => { host.innerHTML = ""; return Player(host, D, Object.assign({ chrome: "full", presenter: true, notes: true }, opt || {})); });
+  }
+  return { EZ, prep, lstate, drawSlide, drawTrans, endOf, loadDeck, Player, mount, injectCSS, CSS };
+}
+
+(async () => {
+  const DK = DECKCORE(), $ = id => document.getElementById(id), st = $("dkst");
+  const fail = (t, s) => { $("dkt").textContent = t; $("dkm").textContent = ""; st.classList.add("off"); st.innerHTML = `<div class="dkvload"></div>`; st.firstChild.textContent = s; document.title = t + " · Overplay"; const f = document.querySelector(".dkvf"); if (f) f.innerHTML = '<a href="studio.html">Make your own presentation with OverPRO Studio</a>'; };
+  const id = new URLSearchParams(location.search).get("d") || "";
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return fail("No presentation here", "This link is not complete. Ask the person who sent it for the full link.");
+  if (window.ACCT) { try { await ACCT.ready; } catch (e) {} }
+  const c = window.OP_MP || {}; if (!c.url || !c.key) return fail("Presentation unavailable", "Please try again later.");
+  const base = c.url.replace(/\/$/, ""); let row = null, D = null;
+  try { const r = await fetch(`${base}/rest/v1/decks?id=eq.${id}&published=eq.true&select=id,title,slides,w,h,updated_at`, { headers: { apikey: c.key } });
+    if (r.status === 404) return fail("This presentation is not available", "It may have been unpublished by the person who made it.");
+    if (!r.ok) throw new Error(r.status); row = (await r.json())[0]; }
+  catch (e) { return fail("Presentation unavailable", "It could not be loaded. Check your connection and try again."); }
+  if (!row) return fail("This presentation is not available", "It may have been unpublished by the person who made it.");
+  $("dkt").textContent = row.title || "Presentation"; document.title = (row.title || "Presentation") + " · Overplay";
+  $("dkm").textContent = `${row.slides} slide${row.slides === 1 ? "" : "s"}`;
+  st.style.aspectRatio = `${row.w}/${row.h}`; const fitW = () => { st.style.width = `min(100%, calc(78vh * ${row.w / row.h}))`; }; fitW();
+  try { const r = await fetch(`${base}/storage/v1/object/public/decks/${id}/deck.json?v=${encodeURIComponent(row.updated_at || "")}`); if (!r.ok) throw new Error(r.status); D = await r.json(); if (!D || !Array.isArray(D.slides) || !D.slides.length) throw new Error("empty"); }
+  catch (e) { return fail("This presentation is not available", "It may have been unpublished by the person who made it."); }
+  const P = await DK.mount(st, D, { presenter: false, notes: D.slides.some(s => s.n), fsEl: st, endText: "Click to watch it again" });
+  const fs = $("dkfs"); fs.hidden = !(st.requestFullscreen || st.webkitRequestFullscreen);
+  fs.onclick = () => { const f = st.requestFullscreen || st.webkitRequestFullscreen; if (f) { const x = f.call(st); if (x && x.catch) x.catch(() => {}); } P.root.focus(); };
+})();
+
+</script>
+</body>
+</html>
