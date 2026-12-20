@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797750826">
-<link rel="stylesheet" href="games.css?v=1797750826">
+<link rel="stylesheet" href="site.css?v=1797767578">
+<link rel="stylesheet" href="games.css?v=1797767578">
 <style>
 .bx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;margin-top:8px;align-items:start}
 @media(max-width:900px){.bx{grid-template-columns:1fr}}
@@ -200,10 +200,10 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797750826"></script>
-<script src="acct.js?v=1797750826"></script>
-<script src="live.js?v=1797750826"></script>
-<script src="follow.js?v=1797750826"></script>
+<script src="games.js?v=1797767578"></script>
+<script src="acct.js?v=1797767578"></script>
+<script src="live.js?v=1797767578"></script>
+<script src="follow.js?v=1797767578"></script>
 <script>
 
 const { esc, crest, flag, store, load, toast, shuffle } = OP;
@@ -417,6 +417,7 @@ function finishDraft() {
   play(me.team, bot.team);
 }
 let R = Math.random, SPENT = [0, 0];
+// Inlined into each page by its generator (gen/budget.py, gen/worldmap.py); website/games_check.py tests it via budget.html.
 /*SIM*/
 // a player's real role (lineups this season); an academy kid plays the slot's own role
 const ROLE_OF_LB = { GK: "GK", CB: "CB", LB: "FB", RB: "FB", DEF: "CB", CM: "CM", MID: "CM", LW: "W", RW: "W", ST: "ST", FWD: "ST" };
@@ -459,25 +460,25 @@ function simMatch(A, B, r) {
       x.ch++;
       const who = pickW(field, scoreW, r);
       if (r() < conv) {
-        if (r() < .05) ev.push({ m, side: x.k, k: "var", txt: `${who.p.full} scores, but VAR rules it out for offside` });
-        else { const mates = on(x).filter(s => s !== who), ast = r() < .72 && mates.length ? pickW(mates, assistW, r) : null; x.g++; ev.push({ m, side: x.k, k: "goal", goal: true, txt: who.p.full + (ast ? ` · assist ${ast.p.full}` : "") }); }
-      } else if (gk && r() < .55) { o.sv++; ev.push({ m, side: o.k, k: "save", txt: `Big save! ${gk.p.full} denies ${who.p.full}` }); }
-      else if (r() < .3) ev.push({ m, side: x.k, k: "post", txt: `${who.p.full} hits the post` });
-      else if (r() < .4) ev.push({ m, side: x.k, k: "miss", txt: `Big chance! ${who.p.full} fires wide` });
+        if (r() < .05) ev.push({ m, side: x.k, k: "var", who, txt: `${who.p.full} scores, but VAR rules it out for offside` });
+        else { const mates = on(x).filter(s => s !== who), ast = r() < .72 && mates.length ? pickW(mates, assistW, r) : null; x.g++; ev.push({ m, side: x.k, k: "goal", goal: true, who, ast, txt: who.p.full + (ast ? ` · assist ${ast.p.full}` : "") }); }
+      } else if (gk && r() < .55) { o.sv++; ev.push({ m, side: o.k, k: "save", who, gk, txt: `Big save! ${gk.p.full} denies ${who.p.full}` }); }
+      else if (r() < .3) ev.push({ m, side: x.k, k: "post", who, txt: `${who.p.full} hits the post` });
+      else if (r() < .4) ev.push({ m, side: x.k, k: "miss", who, txt: `Big chance! ${who.p.full} fires wide` });
     }
     if (r() < .0015 * pace) {
       const tk = field.slice().sort((a, b) => scoreW(b) - scoreW(a))[0];
-      if (r() < clip(.78 + .05 * (eff(tk) - 6.9) - .06 * (gkr - 6.9), .6, .9)) { x.g++; ev.push({ m, side: x.k, k: "pen", goal: true, txt: `Penalty! ${tk.p.full} scores` }); }
-      else { if (gk) o.sv++; ev.push({ m, side: x.k, k: "save", txt: `Penalty saved! ${gk ? gk.p.full + " stops " : ""}${tk.p.full}` }); }
+      if (r() < clip(.78 + .05 * (eff(tk) - 6.9) - .06 * (gkr - 6.9), .6, .9)) { x.g++; ev.push({ m, side: x.k, k: "pen", goal: true, who: tk, txt: `Penalty! ${tk.p.full} scores` }); }
+      else { if (gk) o.sv++; ev.push({ m, side: x.k, k: "save", who: tk, gk, txt: `Penalty saved! ${gk ? gk.p.full + " stops " : ""}${tk.p.full}` }); }
     }
     if (r() < .0165 * x.t.length / 11) {  // about 3 yellows a match in all (fewer in 5-a-side: fewer players)
       let c = pickW(on(x), cardW, r);
       if (x.yel.has(c) && r() < .7) c = pickW(on(x), s => x.yel.has(s) ? 0 : cardW(s), r);  // a booked player is careful
       if (!c) continue;
-      if (x.yel.has(c)) { sendOff(x, c); ev.push({ m, side: x.k, k: "red", txt: `Second yellow, ${c.p.full} is sent off` }); }
-      else { x.yel.add(c); ev.push({ m, side: x.k, k: "yel", txt: `Yellow card for ${c.p.full}` }); }
+      if (x.yel.has(c)) { sendOff(x, c); ev.push({ m, side: x.k, k: "red", c, txt: `Second yellow, ${c.p.full} is sent off` }); }
+      else { x.yel.add(c); ev.push({ m, side: x.k, k: "yel", c, txt: `Yellow card for ${c.p.full}` }); }
     }
-    if (r() < .00022) { const c = pickW(on(x), cardW, r); sendOff(x, c); ev.push({ m, side: x.k, k: "red", txt: `Straight red! ${c.p.full} is off` }); }
+    if (r() < .00022) { const c = pickW(on(x), cardW, r); sendOff(x, c); ev.push({ m, side: x.k, k: "red", c, txt: `Straight red! ${c.p.full} is off` }); }
   } };
   period(1, 90, 1);
   const res = { ev, ft: [T[0].g, T[1].g], g: null, et: false, pens: null, kicks: [], ch: [T[0].ch, T[1].ch], sv: [T[0].sv, T[1].sv], st: [SA, SB], xg: [T[0].xg, T[1].xg] };

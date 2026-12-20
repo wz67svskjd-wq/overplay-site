@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <title>World Domination · Overplay Games</title>
-<meta name="description" content="World Domination: pick a club and conquer a real map of England or Spain. Beat a neighbour to take their land and one of their players. One defeat ends your run.">
+<meta name="description" content="World Domination: pick a club and conquer a real map of England & Wales or Spain. Spin to draw a neighbour, beat them to take their land and one of their top players. Four lives per run.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="World Domination · Overplay Games">
-<meta property="og:description" content="World Domination: pick a club and conquer a real map of England or Spain. Beat a neighbour to take their land and one of their players. One defeat ends your run.">
+<meta property="og:description" content="World Domination: pick a club and conquer a real map of England & Wales or Spain. Spin to draw a neighbour, beat them to take their land and one of their top players. Four lives per run.">
 <meta property="og:url" content="https://overplay.info/world-domination.html">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797750826">
-<link rel="stylesheet" href="games.css?v=1797750826">
+<link rel="stylesheet" href="site.css?v=1797767578">
+<link rel="stylesheet" href="games.css?v=1797767578">
 <style>
 
 main.wd{padding:0}
@@ -60,8 +60,10 @@ body.wd-playing footer.band{display:none}
 /* ---------- stage ---------- */
 .wd-playing .wd-src{display:none}
 .stage{position:relative;height:calc(100svh - var(--navh,64px));min-height:300px;overflow:hidden;background:#070418;user-select:none;-webkit-user-select:none}
-.map{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
-.map:active{cursor:grabbing}
+.mapw{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.mapw:active{cursor:grabbing}
+.map{position:absolute;display:block;backface-visibility:hidden}
+.mapw.moving .map{will-change:transform}
 .map .glow{fill:none;stroke:#c3b2ff;stroke-opacity:.16;stroke-width:9px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .map .shadow{fill:#020108}
 .map .u{stroke-width:.7px;vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:fill .35s}
@@ -69,36 +71,47 @@ body.wd-playing footer.band{display:none}
 .map .b{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
 .map .b.same{stroke:#07051a;stroke-opacity:.28;stroke-width:.8px}
 .map .b.diff{stroke:#07051a;stroke-width:1.7px}
-.map .b.me{stroke:#f4f2ee;stroke-width:2.6px;filter:drop-shadow(0 0 2px #c3b2ff)}
+.map .b.me{stroke:#f4f2ee;stroke-width:2.6px}
 .map .sea{fill:none;stroke:#c3b2ff;stroke-opacity:.55;stroke-width:1.4px;stroke-dasharray:4 5;vector-effect:non-scaling-stroke;pointer-events:none}
 .map .inset{fill:#c3b2ff08;stroke:#c3b2ff;stroke-opacity:.35;stroke-width:1.2px;stroke-dasharray:5 4;vector-effect:non-scaling-stroke}
 .map .inset-t{fill:#a99bd0;font:700 9px Inter,sans-serif}
-.map .tgt{fill:#fff;fill-opacity:.0;stroke:#f4f2ee;stroke-width:2px;vector-effect:non-scaling-stroke;stroke-dasharray:6 5;pointer-events:none;animation:march 1.2s linear infinite}
-.map .tgt.on{fill-opacity:.22;stroke:#fff;stroke-width:3px;stroke-dasharray:none;animation:pulseT 1s ease-in-out infinite alternate}
-.map .sel{fill:#fff;fill-opacity:.18;stroke:#fff;stroke-width:2.6px;vector-effect:non-scaling-stroke;pointer-events:none}
-@keyframes march{to{stroke-dashoffset:-22}}
-@keyframes pulseT{from{fill-opacity:.1}to{fill-opacity:.32}}
-.map .pin{cursor:pointer}
-.map .pin .dot{fill:#f4f2ee;stroke:#07051a;stroke-width:1.2}
-.map .pin .lead{stroke:#f4f2ee;stroke-opacity:.75;stroke-width:1.2}
-.map .pin .ring{fill:#f4f2ee;stroke:#07051a;stroke-width:2}
-.map .pin .badge{transition:transform .25s}
-.map .pin.mine .ring{fill:var(--lav);stroke:#fff;stroke-width:3}
-.map .pin.tg .ring{stroke:#fff;stroke-width:3;animation:ringP 1.1s ease-in-out infinite alternate}
-@keyframes ringP{from{stroke-opacity:1}to{stroke-opacity:.35}}
-.map .pin.dim{opacity:.35}
-.map .pin.gone .dot{fill:var(--oc,#888);stroke:#f4f2ee;stroke-width:1.4}
-.map .pin.gone .lead{display:none}
-.map .pin.fall .badge{transform:scale(0) rotate(-90deg)!important;transition:transform .45s cubic-bezier(.6,-.4,.7,1)}
-.map .pin.hit .ring{fill:#ff5c6c}
+/* target outlines: a wide stroke under a fill of the same paths, so only the outer edge shows */
+.map .tg{pointer-events:none}
+.map .tgo{fill:none;stroke:#f4f2ee;stroke-opacity:.8;stroke-width:4.4px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.map .tgf{stroke:none}
+.map .tgp{fill:#fff;fill-opacity:0}
+.map .tg.on .tgo{stroke:#fff;stroke-opacity:1;stroke-width:7px}
+.map .tg.on .tgp{fill-opacity:.2}
+.map .tg.sel .tgo{stroke:#fff;stroke-opacity:1;stroke-width:6px}
+.map .tg.sel .tgp{fill-opacity:.12}
+.map .arw,.map .arw-u{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;pointer-events:none}
+.map .arw-u{stroke:#07051a;stroke-width:7px;stroke-opacity:.7}
+.map .arw{stroke:#f4f2ee;stroke-width:3.2px;stroke-dasharray:9 6}
 .map .shock{fill:none;stroke:#f4f2ee;stroke-width:3px;vector-effect:non-scaling-stroke}
 .map .ring2{fill:#f4f2ee;stroke-width:3px;vector-effect:non-scaling-stroke}
+.map .ftx{font-family:Anton,Impact,sans-serif;paint-order:stroke;stroke:#07051a;stroke-width:4px;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none}
+.map .ftx.gain{fill:#f4f2ee}.map .ftx.loss{fill:#ff8a8a}
 .map image{pointer-events:none}
+/* crests: HTML layer above the map, moved with transforms */
+.pins{position:absolute;inset:0;pointer-events:none;z-index:1}
+.pin{position:absolute;left:0;top:0;width:0;height:0}
+.pin .badge{position:absolute;left:-15px;top:-15px;width:30px;height:30px;box-sizing:border-box;border-radius:50%;background:#f4f2ee;border:2px solid #07051a;display:grid;place-items:center;pointer-events:auto;cursor:pointer;transition:transform .2s}
+.pin .badge img{width:21px;height:21px;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.pin .dot{position:absolute;left:-3px;top:-3px;width:6px;height:6px;box-sizing:border-box;border-radius:50%;background:#f4f2ee;border:1.2px solid #07051a}
+.pin .lead{position:absolute;left:0;top:-.6px;width:100px;height:1.2px;background:#f4f2eebf;transform-origin:0 50%;display:none}
+.pin.mine .badge{background:var(--lav);border:3px solid #fff}
+.pin.tg .badge{border-color:#fff;box-shadow:0 0 0 2px #fff}
+.pin.dim{opacity:.35}
+.pin.gone .badge,.pin.gone .lead{display:none!important}
+.pin.gone .dot{background:var(--oc,#888);border-color:#f4f2ee}
+.pin.fall .badge{transform:scale(0) rotate(-90deg)!important;transition:transform .45s cubic-bezier(.6,-.4,.7,1)}
+.pin.hit .badge{background:#ff5c6c}
+@media(max-width:599px){.pin .badge{width:28px;height:28px;left:-14px;top:-14px}.pin .badge img{width:19px;height:19px}}
 /* HUD */
 .hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;z-index:3}
 .hud>*{pointer-events:auto}
-.hud-l{display:flex;align-items:center;gap:10px;background:#0b0722e6;border:1px solid #2c1d57;border-radius:16px;padding:6px 14px 6px 6px;backdrop-filter:blur(6px);min-width:0}
-.hud-l b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;text-transform:uppercase;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.hud-l{display:flex;align-items:center;gap:10px;background:#0b0722f2;border:1px solid #2c1d57;border-radius:16px;padding:6px 14px 6px 6px;min-width:0}
+.hud-l b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;text-transform:uppercase;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
 .hud-l small{color:#a99bd0;font-size:12px;font-weight:700;white-space:nowrap}
 .hud-l small span{color:var(--lav);font-size:13px}
 .hform{font-style:normal;color:#6ee7a3;font-size:11.5px;font-weight:800}
@@ -108,7 +121,7 @@ body.wd-playing footer.band{display:none}
 .hcr{width:34px;height:34px}
 .hud-r .hq{width:44px;height:44px;align-self:center;font:800 17px Inter,sans-serif;color:var(--lav)}
 .wd-rules{margin:0;padding-left:18px;display:grid;gap:8px;line-height:1.45}.wd-rules b{color:var(--lav)}
-.hud-r{display:flex;gap:4px;background:#0b0722e6;border:1px solid #2c1d57;border-radius:16px;padding:6px 6px;backdrop-filter:blur(6px)}
+.hud-r{display:flex;gap:4px;background:#0b0722e6;border:1px solid #2c1d57;border-radius:16px;padding:6px 6px}
 .hud-r div{display:grid;justify-items:center;min-width:56px;padding:0 6px}
 .hud-r b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;line-height:1}
 .hud-r b i{font-style:normal;color:#7d6db3;font-size:15px}
@@ -118,26 +131,27 @@ body.wd-playing footer.band{display:none}
 .mapbtns button:hover,.mapbtns button:focus-visible{border-color:var(--lav)}
 @media(hover:none) and (pointer:coarse){#zin,#zout{display:none}}
 .mapbtns button[aria-pressed=true],.mapbtns .mq{color:var(--lav)}
-/* team meter, fight read, reveal tiers */
+/* team meter, fight read, lives */
 .hmeter{display:block;width:96px;height:4px;border-radius:2px;background:#ffffff14;margin-top:4px;overflow:hidden}
 .hmeter i{display:block;height:100%;background:linear-gradient(90deg,#7d6db3,var(--lav));border-radius:2px;transition:width .8s cubic-bezier(.2,.9,.3,1.2)}
-.cmp{font:800 11px Inter,sans-serif;padding:2px 7px;border-radius:999px}
+.cmp{font:800 11px Inter,sans-serif;padding:2px 7px;border-radius:999px;white-space:nowrap}
 .cmp.up{background:#2fbf7126;color:#6ee7a3}.cmp.even{background:#ffffff12;color:#cfc4ec}.cmp.down{background:#ff5c6c22;color:#ff9aa4}
-.c-tag{font:800 11px Inter,sans-serif;background:#1d0f38;color:#fff;padding:3px 9px;border-radius:999px;margin-top:2px}
-.t-gold .c-tag{background:#5a3b00;color:#ffe7a3}
-.card.shake:not(.flip) .c-back{box-shadow:0 0 0 0 var(--tc);animation:glowB 1s ease-in-out infinite alternate}
-.card.t-bronze.shake:not(.flip) .c-back{animation:none}
-@keyframes glowB{to{box-shadow:0 0 40px 6px var(--tc)}}
-.t-gold .c-front::after,.t-silver .c-front::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,#ffffffb0 50%,transparent 60%);transform:translateX(-80%);pointer-events:none}
-.card.flip.t-gold .c-front::after,.card.flip.t-silver .c-front::after{animation:shine 1.1s .55s ease-out both}
-.card.flip.t-gold .c-front::after{animation-iteration-count:2}
-@keyframes shine{to{transform:translateX(80%)}}
-.card.t-gold.flip::before{opacity:.55}.card.t-bronze.flip::before{opacity:0}
+.lvs{display:inline-flex!important;gap:4px;align-items:center;height:24px}
+.lvs i{width:11px;height:11px;border-radius:50%;box-sizing:border-box;border:1.5px solid #7d6db3;background:transparent}
+.lvs i.on{background:var(--lav);border-color:var(--lav)}
+.lvs i.lost{animation:lifeL .7s ease-out both}
+/* a life back */
+.lvs i.gain{animation:lifeG .8s ease-out both}
+@keyframes lifeG{0%{transform:scale(1.8);box-shadow:0 0 0 4px #c3b2ff66}100%{transform:none}}
+@keyframes lifeL{0%{background:#ff5c6c;border-color:#ff5c6c;transform:scale(1.6)}100%{transform:none}}
+.hud-r b.bump{animation:bump .6s ease-out}
+@keyframes bump{0%{transform:scale(1.35);color:var(--lav)}100%{transform:none}}
 /* dock: bottom sheet on phones, side panel on desktop */
-.dock{position:absolute;left:0;right:0;bottom:0;max-height:46%;z-index:4;display:flex;flex-direction:column;background:#0d0826;border-top:1px solid #3a2766;border-radius:20px 20px 0 0;box-shadow:0 -14px 40px #0009}
+.dock{position:absolute;left:0;right:0;bottom:0;max-height:46%;transition:max-height .25s;z-index:4;display:flex;flex-direction:column;background:#0d0826;border-top:1px solid #3a2766;border-radius:20px 20px 0 0;box-shadow:0 -14px 40px #0009}
 .dock-in{overflow:auto;padding:14px 14px 16px;overscroll-behavior:contain}
+.dock.tall{max-height:64%}
 @media(min-width:900px),(min-width:640px) and (orientation:landscape){
-  .dock{left:auto;top:10px;right:10px;bottom:10px;width:min(372px,42vw);max-height:none;border:1px solid #2c1d57;border-radius:20px}
+  .dock,.dock.tall{left:auto;top:10px;right:10px;bottom:10px;width:min(372px,42vw);max-height:none;border:1px solid #2c1d57;border-radius:20px}
   .mapbtns{bottom:10px;right:calc(min(372px,42vw) + 20px)}
   .hud{right:calc(min(372px,42vw) + 20px)}
 }
@@ -152,7 +166,8 @@ body.wd-playing footer.band{display:none}
 .clist button,.tlist button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:56px;border-radius:14px;background:#160f36;border:1.5px solid transparent;transition:border-color .12s,background .12s}
 .clist button:hover,.tlist button:hover{background:#1e1548}
 .clist button:focus-visible,.tlist button:focus-visible{border-color:var(--lav)}
-.tlist button[aria-pressed=true]{border-color:var(--w);background:#251a58}
+.tlist button.on{border-color:var(--w);background:#251a58}
+.clist-none{color:#a99bd0;margin:10px 2px}
 .clist span,.tn{flex:1;min-width:0}
 .clist b,.tn b{display:block;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .clist small,.tn small{color:#a99bd0;font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -172,8 +187,9 @@ body.wd-playing footer.band{display:none}
 .cc-areas{color:#cfc4ec;font-size:12.5px;margin:10px 0 8px;line-height:1.4}
 .cc-top{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .cc-top li{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.cc-top li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc-top b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:17px;color:var(--lav);width:32px}
-.cc-top small{margin-left:auto;color:#a99bd0;font-weight:700}
+.cc-top small{color:#a99bd0;font-weight:700}
 .cc-note{color:#a99bd0;font-size:13px;margin:10px 0 0}
 .news{margin-top:12px;color:#cfc4ec;font-size:13.5px}
 .news summary{cursor:pointer;font-weight:800;color:var(--lav);min-height:44px;display:flex;align-items:center}
@@ -188,7 +204,7 @@ body.wd-playing footer.band{display:none}
 .ov{position:absolute;inset:0;z-index:8;display:grid;place-items:end center;background:#05030fcc;opacity:0;transition:opacity .2s}
 .ov.on{opacity:1}
 @media(min-width:700px){.ov{place-items:center}}
-.mx,.rv,.end{width:min(100%,560px);max-height:100%;overflow:auto;background:#120a2b;border:1px solid #3a2766;border-radius:22px 22px 0 0;padding:16px;animation:rise .28s cubic-bezier(.2,.9,.3,1.1) both}
+.mx,.rv,.end{width:min(100%,560px);box-sizing:border-box;max-height:100%;overflow:auto;background:#120a2b;border:1px solid #3a2766;border-radius:22px 22px 0 0;padding:16px;animation:rise .28s cubic-bezier(.2,.9,.3,1.1) both}
 @media(min-width:700px){.mx,.rv,.end{border-radius:22px;max-height:calc(100% - 40px)}}
 @keyframes rise{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
 .mx-top{display:flex;align-items:center;gap:8px;color:#a99bd0;font-size:12.5px;font-weight:700;margin-bottom:12px}
@@ -200,7 +216,7 @@ body.wd-playing footer.band{display:none}
 .skip:hover,.skip:focus-visible{background:var(--lav);color:var(--pd)}
 .sb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}
 .sb .t{display:grid;justify-items:center;gap:4px;min-width:0}
-.sb .t span{font-family:Anton,Impact,sans-serif;font-size:19px;text-transform:uppercase;line-height:1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb .t span{font-family:Anton,Impact,sans-serif;font-size:19px;text-transform:uppercase;line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sb .t small{font:700 12px Inter,sans-serif;color:#9d90c6}
 .sbc{width:46px;height:46px}
 .sb .score{font-family:Anton,Impact,sans-serif;font-size:52px;line-height:1;background:var(--lav);color:var(--pd);border-radius:16px;padding:6px 16px;min-width:120px}
@@ -225,47 +241,55 @@ body.wd-playing footer.band{display:none}
 .verdict .why2{color:#cfc4ec;font-weight:700;margin:6px 0 14px;font-size:14.5px}
 .verdict .gbtn{width:100%}
 @media(orientation:landscape) and (max-height:520px){
-  .mx{width:min(100%,860px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"top top" "sb feed" "clock feed" "mom feed" "pens feed" "vd vd";column-gap:16px;align-content:start;padding:12px 14px}
-  .mx-top{grid-area:top;margin-bottom:6px}.mx .sb{grid-area:sb}.mx .clock{grid-area:clock}.mx .mom{grid-area:mom}.mx .pens{grid-area:pens}.mx .feed{grid-area:feed;max-height:calc(100svh - var(--navh,64px) - 110px);margin:0;min-height:0}.mx #vd{grid-area:vd}
+  .mx{width:min(100%,860px);padding:12px 14px}
+  .mx-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"top top" "sb feed" "clock feed" "mom feed" "tabs feed" "pens feed" "vd vd";column-gap:16px;align-content:start}
+  .mx-top{grid-area:top;margin-bottom:6px}.mx .sb{grid-area:sb}.mx .clock{grid-area:clock}.mx .mom{grid-area:mom}.mx .mtabs{grid-area:tabs}.mx .pens{grid-area:pens}.mx .feed{grid-area:feed;max-height:calc(100svh - var(--navh,64px) - 110px);margin:0;min-height:0}.mx #vd{grid-area:vd}
+  .mx.show-lu .mx-lu{grid-template-columns:repeat(2,minmax(0,220px));justify-content:center}
   .sb .score{font-size:40px;min-width:96px;padding:4px 12px}.sbc{width:36px;height:36px}
-  .rv{grid-template-columns:auto minmax(0,320px);align-items:center;column-gap:24px;width:min(100%,720px)}.rv-k{grid-column:1/-1}.card{width:190px;height:270px}.c-face .opf-fc{--s:96px!important}
+  .rv{grid-template-columns:auto minmax(0,320px);align-items:center;column-gap:24px;width:min(100%,760px)}.rv-k,.rv .wnote{grid-column:1/-1}.rv .wh{grid-row:2/span 3}.rv .whl{--wd:min(260px,calc(100svh - var(--navh,64px) - 120px))}
 }
-/* reveal */
+/* draw wheel (opponent and player) */
+.wh{display:grid;justify-items:center;margin:2px 0 4px}
+.whl{--wd:min(300px,64vw);position:relative;width:var(--wd);height:var(--wd);touch-action:manipulation}
+.dock .whl{--wd:min(290px,62vw,calc(100svh - var(--navh,64px) - 330px))}
+.wrot{position:absolute;inset:0;will-change:transform}
+.wrot svg{display:block;width:100%;height:100%;overflow:visible}
+.wrim{fill:#07051a;stroke:var(--lav);stroke-width:2.5}
+.wseg{stroke:#07051a;stroke-width:1.2;transition:opacity .3s}
+.whl.landed .wseg:not(.won){opacity:.35}
+.whubbg{fill:#07051a;stroke:#3a2766;stroke-width:1.5}
+.wit{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--a)) translateY(calc(var(--wd) * -.34)) rotate(calc(-1 * var(--a) - var(--rot,0deg)))}
+.wit>*{position:absolute;left:0;top:0;transform:translate(-50%,-50%)}
+.whl.landed .wit{opacity:.45}
+.wcb{width:calc(var(--wd) * .15);height:calc(var(--wd) * .15);max-width:40px;max-height:40px;border-radius:50%;background:#f4f2ee;border:2px solid #07051a;display:grid;place-items:center;box-sizing:border-box}
+.wcb img{width:72%;height:72%;object-fit:contain}
+.wpf{display:grid;justify-items:center;gap:1px}
+.wpf .opf-fc{box-shadow:0 0 0 2px #07051a}
+.wpf b{font:400 11px Anton,Impact,sans-serif;color:var(--w);background:#07051acc;border-radius:5px;padding:0 4px;line-height:1.35}
+.wptr{position:absolute;left:50%;top:-8px;width:0;height:0;transform:translateX(-50%);border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid var(--w);filter:drop-shadow(0 2px 0 #07051a);z-index:2}
+.whub{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:50%;top:50%;width:27%;height:27%;transform:translate(-50%,-50%);border-radius:50%;background:var(--lav);color:var(--pd);display:grid;place-items:center;font:400 clamp(18px,calc(var(--wd) * .085),26px) Anton,Impact,sans-serif;text-transform:uppercase;box-shadow:0 0 0 4px #07051a,0 0 0 6px #c3b2ff55;z-index:2;transition:transform .12s}
+.whub:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.05)}
+.whub:focus-visible{outline:3px solid var(--w);outline-offset:4px}
+.whub:disabled{cursor:default;background:#2c1d57}
+.wro{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;border-radius:14px;background:#160f36;margin:6px 0 4px;box-sizing:border-box;width:100%;flex-wrap:wrap}
+.wro>span:not(.wro-k):not(.wro-idle):not(.opf-fc){flex:1;min-width:0}
+.wro b{display:block;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wro small{color:#a99bd0;font-size:12px}
+.wro em{font-style:normal;font-family:Anton,Impact,sans-serif;font-size:24px;color:var(--lav)}
+.wro .wro-cr{width:34px;height:34px}
+.wro-idle{color:#cfc4ec;font-size:13.5px;font-weight:600;flex:1;text-align:center}
+.wro-k{flex-basis:100%;font:800 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--lav)}
+.wro.landed{box-shadow:inset 0 0 0 2px var(--lav)}
+.wnote{color:#8d80b8;font-size:12px;margin:2px 0 12px;text-align:center}
 .rvo{background:radial-gradient(60% 50% at 50% 45%,#2f1857,#05030f)}
-.rv{background:transparent;border:0;text-align:center;display:grid;justify-items:center;gap:12px;padding:20px 16px 24px}
-.rv-k{display:flex;align-items:center;gap:8px;color:#cfc4ec;font-weight:700;margin:0}
-.rvk{width:24px;height:24px}
-.card{all:unset;cursor:pointer;width:232px;height:330px;perspective:900px;display:block;position:relative}
-.card::before{content:"";position:absolute;inset:-60px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 10%,var(--tc,#c3b2ff) 12%,transparent 14% 30%,var(--tc,#c3b2ff) 32%,transparent 34% 55%,var(--tc,#c3b2ff) 57%,transparent 59% 80%,var(--tc,#c3b2ff) 82%,transparent 84%);opacity:0;filter:blur(8px);transition:opacity .6s;animation:spin 7s linear infinite;pointer-events:none}
-.card.flip::before{opacity:.35}
-.card.t-gold{--tc:#f5c451}.card.t-silver{--tc:#dfe6f2}.card.t-bronze{--tc:#d29266}
-@keyframes spin{to{transform:rotate(360deg)}}
-.c-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
-.card.flip .c-in{transform:rotateY(180deg)}
-.card.shake:not(.flip) .c-in{animation:wob .5s ease-in-out 2}
-@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) scale(1.02)}75%{transform:rotate(3deg) scale(1.02)}}
-.c-back,.c-front{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;overflow:hidden}
-.c-back{place-items:center;align-content:center;gap:14px;background:repeating-linear-gradient(135deg,#2f1857 0 10px,#26134a 10px 20px);border:3px solid #c3b2ff66}
-.cb-cr{width:96px;height:96px;filter:drop-shadow(0 6px 12px #0008)}
-.c-back i{font-style:normal;color:#cfc4ec;font:800 13px Inter,sans-serif}
-.c-front{transform:rotateY(180deg);justify-items:center;align-content:start;padding:16px 14px;gap:6px;color:#1d0f38;background:linear-gradient(160deg,var(--c1),var(--c2));border:3px solid #ffffffaa;box-shadow:0 20px 50px #000a}
-.t-gold .c-front{--c1:#ffe7a3;--c2:#d9a531}.t-silver .c-front{--c1:#f6f8fc;--c2:#aab6c8}.t-bronze .c-front{--c1:#f1c4a0;--c2:#a8663c}
-.c-r{position:absolute;left:14px;top:12px;display:grid;justify-items:center;line-height:1}
-.c-r b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px}
-.c-r small{font:900 13px Inter,sans-serif}
-.c-face{margin-top:16px}
-.c-face .opf-fc{box-shadow:0 0 0 4px #ffffffaa,0 10px 20px #0004}
-.c-n{font-family:Anton,Impact,sans-serif;font-size:24px;text-transform:uppercase;line-height:1;margin-top:4px;text-align:center}
-.c-m{display:flex;align-items:center;gap:6px;font:700 12.5px Inter,sans-serif}
-.c-dot{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
-.c-st{display:flex;gap:6px;margin-top:6px}
-.c-st span{display:grid;justify-items:center;background:#ffffff66;border-radius:10px;padding:5px 9px;font:700 10.5px Inter,sans-serif}
-.c-st b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:18px;line-height:1}
-.c-from{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;background:#1d0f3822;font:800 12px Inter,sans-serif}
-.cf-cr{width:20px;height:20px}
-@media(min-width:900px) and (min-height:760px){.card{width:260px;height:370px}}
-.rv-out{display:grid;gap:8px;justify-items:center;animation:pop .35s both;max-width:360px}
-.rv-into{margin:0;color:#f4f2ee;font-size:15px;line-height:1.45}
+.rv{background:#120a2b;border:1px solid #3a2766;text-align:center;display:grid;justify-items:center;gap:6px;padding:16px 16px 20px}
+.rv .whl{--wd:min(330px,80vw,calc(100svh - var(--navh,64px) - 300px))}
+.rv .wro{max-width:420px;text-align:left}
+.rv-k{display:flex;align-items:center;gap:8px;color:#cfc4ec;font-weight:700;margin:0 0 6px;font-size:14px;text-align:left}
+.rv-k b{color:var(--lav)}
+.rvk{width:26px;height:26px}
+.rv-out{display:grid;gap:8px;justify-items:center;animation:pop .35s both;max-width:420px}
+.rv-into{margin:0;color:#f4f2ee;font-size:14.5px;line-height:1.45}
 .rv-str{display:flex;align-items:center;gap:8px;margin:0;color:#a99bd0;font-weight:700}
 .rv-str b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;color:var(--w)}
 .rv-str b.up{color:var(--lav)}
@@ -274,6 +298,43 @@ body.wd-playing footer.band{display:none}
 .rv-cred{color:#8d80b8;font-size:11px;margin:0}
 .rv-cred a{color:inherit}
 .rv .gbtn{min-width:220px}
+/* line-ups in the match */
+.mtabs{display:none;gap:4px;padding:3px;border-radius:999px;background:#0c0620;border:1.5px solid #3a2766;margin:8px auto 0;width:max-content}
+.mtabs button{all:unset;cursor:pointer;padding:0 16px;height:36px;border-radius:999px;font:800 13px/36px Inter,sans-serif;color:#b9aed6}
+.mtabs button[aria-selected=true]{background:var(--w);color:var(--pd)}
+.mtabs button:focus-visible{outline:2px solid var(--lav)}
+.mx-lu{display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mx.show-lu .mx-lu{display:grid}.mx.show-lu .feed{display:none}
+.lu-t p{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 6px;font:800 12px Inter,sans-serif;color:#cfc4ec;min-width:0}
+.lu-t p span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lu-t p .wcr{width:20px;height:20px}
+.lpitch{position:relative;aspect-ratio:3/3.9;border-radius:14px;overflow:hidden;background:repeating-linear-gradient(0deg,#1b1040 0 10%,#1f1349 10% 20%);border:1.5px solid #3a2766}
+.lpitch::before{content:"";position:absolute;inset:5%;border:1.5px solid #c3b2ff2e;border-radius:5px}
+.lpitch::after{content:"";position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border:1.5px solid #c3b2ff2e;border-radius:50%}
+.lspot{position:absolute;transform:translate(-50%,-50%);width:23%;display:flex;flex-direction:column;align-items:center;gap:2px;z-index:1}
+.ldot{position:relative;width:30px;height:30px;border-radius:50%;background:var(--w);color:var(--pd);display:grid;place-items:center;font:400 12px Anton,Impact,sans-serif;transition:background .2s}
+.lspot.yth .ldot{background:#3a2766;color:#cfc4ec}
+.lfrom{position:absolute;right:-6px;bottom:-4px;width:15px;height:15px;object-fit:contain;background:#f4f2ee;border-radius:50%;padding:1px;box-shadow:0 0 0 1.5px #07051a}
+.lspot b{font-size:10px;line-height:1.15;color:var(--w);background:#07051acc;padding:1px 5px;border-radius:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lev{position:absolute;top:-4px;left:calc(50% + 10px);font-style:normal;font:800 10px Inter,sans-serif;color:#04200f}
+.lspot.sc .ldot{background:#2fbf71;color:#04200f;box-shadow:0 0 0 3px #2fbf7155}
+.lspot.sc .lev{background:#fff;border-radius:999px;padding:0 4px;min-width:6px;text-align:center}
+.lspot.sc .lev:empty{display:none}
+.lspot.yc .ldot::after,.lspot.rc .ldot::after{content:"";position:absolute;left:-5px;top:-3px;width:8px;height:11px;border-radius:2px;background:#ffd400;transform:rotate(-10deg);box-shadow:0 0 0 1px #07051a}
+.lspot.rc .ldot::after{background:#ff3b4a}
+.lspot.rc{opacity:.45}
+.lspot.sv .ldot{animation:svF .9s ease-out}
+@keyframes svF{0%{background:#2fbf71;transform:scale(1.25)}100%{transform:none}}
+.sb .t.hot .sbc{animation:hotT .5s ease-in-out infinite alternate}
+@keyframes hotT{to{transform:scale(1.12);filter:drop-shadow(0 0 8px var(--lav))}}
+.clock.hot{color:var(--w)}
+.cost{color:#ffb3ba;font-weight:700;font-size:14px;margin:-6px 0 14px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+@media(max-width:979px),(max-height:699px){.mtabs{display:flex}}
+@media(max-width:520px){.ldot{width:26px;height:26px;font-size:11px}.lspot b{font-size:9px;padding:1px 3px}}
+@media(min-width:980px) and (min-height:700px){
+  .mx{width:min(100%,1000px);display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);column-gap:20px;align-items:start}
+  .mx-lu{display:grid;margin-top:0}.mx.show-lu .feed{display:grid}
+}
 /* end */
 .end-h{display:flex;align-items:center;gap:12px}
 .end-cr{width:56px;height:56px}
@@ -290,16 +351,38 @@ body.wd-playing footer.band{display:none}
 .end-sg li>b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;color:var(--lav);width:34px}
 .end-sg span{flex:1;min-width:0;font-weight:700;font-size:14px}
 .end-sg small{display:block;color:#a99bd0;font-size:12px;font-weight:600}
-.end-none{color:#a99bd0}
+.end-none{color:#a99bd0;margin:0 0 12px}
+.end-lv{color:#a99bd0!important;font-size:12.5px!important;font-weight:700}
+.end-k{font:800 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#a99bd0;margin:6px 0 8px}
+.end-rs{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.end-rs li{position:relative;display:grid;justify-items:center;gap:3px;padding:7px 2px 5px;border-radius:10px;background:#160f36;box-shadow:inset 0 -3px 0 #2fbf71}
+.end-rs li.l{box-shadow:inset 0 -3px 0 #ff5c6c}
+.end-rs .wcr{width:26px;height:26px}
+.end-rs b{font:400 14px Anton,Impact,sans-serif;line-height:1;display:grid;justify-items:center}
+.end-rs b small{font:700 9px Inter,sans-serif;color:#a99bd0;margin-top:2px}
+.end-rs i{position:absolute;top:3px;right:5px;font:800 9px Inter,sans-serif;font-style:normal;color:#6ee7a3}
+.end-rs li.l i{color:#ff9aa4}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wm-sv{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:#160f36;border:1.5px solid #3a2766;border-radius:16px;padding:10px 12px}
+.wm-sv>div{flex:1;min-width:0}.wm-sv b{display:block;font-weight:800}.wm-sv small{color:#a99bd0;font-size:12.5px}
+.wm-svc{width:36px;height:36px}
+.wm-sv .gbtn{min-width:0;padding:0 22px}
+.wd-fine{color:#a99bd0;font-size:14px}
 .end-img canvas{display:block;width:min(100%,320px);height:auto;margin:4px auto 12px;border-radius:12px;box-shadow:0 10px 30px #0008}
-.end-b{display:flex;gap:8px;margin-top:8px}.end-b .gbtn{flex:1;padding:0 12px;font-size:18px}
+.end-b{display:flex;gap:8px;margin-top:8px}
+.end-n b i{font-style:normal}.end-b .gbtn{flex:1;padding:0 12px;font-size:18px}
  @media(min-width:900px) and (min-height:600px){
   .end{width:min(100%,940px);display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:22px;align-content:start}
-  .end>*{grid-column:1}.end .end-img{grid-column:2;grid-row:1/span 8;align-self:start}.end-img canvas{width:100%;margin:0}
+  .end>*{grid-column:1}.end .end-img{grid-column:2;grid-row:1/span 12;align-self:start}.end-img canvas{width:100%;margin:0}
 }
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 @media(max-width:420px){.hud-r div{min-width:40px;padding:0 2px}.hud-r small{font-size:9.5px}.hud-l{padding-right:10px;gap:7px}.hcr{width:28px;height:28px}.hmeter{width:70px}.hform{display:none}.hud-r b{font-size:20px}.hud-l b{font-size:17px;max-width:34vw}.sb .score{font-size:42px;min-width:100px}.verdict h3{font-size:42px}}
-@media(prefers-reduced-motion:reduce){.map .tgt,.map .pin.tg .ring,.card::before{animation:none}}
+.dk-k{font:800 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#a99bd0;margin:4px 2px 8px}
+.end>.end-b{margin:2px 0 16px}
+.end-l{display:flex;justify-content:center;gap:18px;margin-top:10px}
+.end-l button{all:unset;cursor:pointer;color:var(--lav);font:700 14px Inter,sans-serif;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.end-l button:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.ov .mx,.ov .rv,.ov .end,.lvs i.lost,.lvs i.gain,.hud-r b.bump,.lspot.sv .ldot,.sb .t.hot .sbc,.score.flash,.rv-out,.news li,.feed li{animation:none!important}.dock{transition:none}}
 
 </style>
 </head>
@@ -318,6 +401,7 @@ body.wd-playing footer.band{display:none}
       <a class="acct" href="account.html" id="acctlink">Sign in</a>
       <a class="cta" href="about.html#collaborate">Work with us</a>
       <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+      <a class="ow" href="overworld.html" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
     </div>
   </div>
 </nav>
@@ -333,18 +417,20 @@ body.wd-playing footer.band{display:none}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797750826"></script>
-<script src="faces.js?v=1797750826"></script>
-<script src="acct.js?v=1797750826"></script>
-<script src="live.js?v=1797750826"></script>
-<script src="follow.js?v=1797750826"></script>
+<script src="games.js?v=1797767578"></script>
+<script src="faces.js?v=1797767578"></script>
+<script src="acct.js?v=1797767578"></script>
+<script src="live.js?v=1797767578"></script>
+<script src="follow.js?v=1797767578"></script>
 <script>
 document.body.classList.add("wd-body");
 (function(){const n=document.querySelector("nav");const s=()=>document.documentElement.style.setProperty("--navh",(n?n.offsetHeight:64)+"px");s();addEventListener("resize",s);})();
 // World Domination: pick a club, beat your neighbours, take their land and one of their players.
 // Maps: data/wd/<map>.json (Natural Earth admin-1 boundaries + Wikidata stadium coordinates, built by tools/worldmap_geo.py).
 // Matches: the shared Budget XI engine (gen/matchsim.js, inlined below) on each club's current best XI.
+// A run is saved on this device at the start of every turn (and when an attack starts), so a reload resumes it.
 const $ = id => document.getElementById(id), esc = OP.esc, store = OP.store;
+// Inlined into each page by its generator (gen/budget.py, gen/worldmap.py); website/games_check.py tests it via budget.html.
 /*SIM*/
 // a player's real role (lineups this season); an academy kid plays the slot's own role
 const ROLE_OF_LB = { GK: "GK", CB: "CB", LB: "FB", RB: "FB", DEF: "CB", CM: "CM", MID: "CM", LW: "W", RW: "W", ST: "ST", FWD: "ST" };
@@ -387,25 +473,25 @@ function simMatch(A, B, r) {
       x.ch++;
       const who = pickW(field, scoreW, r);
       if (r() < conv) {
-        if (r() < .05) ev.push({ m, side: x.k, k: "var", txt: `${who.p.full} scores, but VAR rules it out for offside` });
-        else { const mates = on(x).filter(s => s !== who), ast = r() < .72 && mates.length ? pickW(mates, assistW, r) : null; x.g++; ev.push({ m, side: x.k, k: "goal", goal: true, txt: who.p.full + (ast ? ` · assist ${ast.p.full}` : "") }); }
-      } else if (gk && r() < .55) { o.sv++; ev.push({ m, side: o.k, k: "save", txt: `Big save! ${gk.p.full} denies ${who.p.full}` }); }
-      else if (r() < .3) ev.push({ m, side: x.k, k: "post", txt: `${who.p.full} hits the post` });
-      else if (r() < .4) ev.push({ m, side: x.k, k: "miss", txt: `Big chance! ${who.p.full} fires wide` });
+        if (r() < .05) ev.push({ m, side: x.k, k: "var", who, txt: `${who.p.full} scores, but VAR rules it out for offside` });
+        else { const mates = on(x).filter(s => s !== who), ast = r() < .72 && mates.length ? pickW(mates, assistW, r) : null; x.g++; ev.push({ m, side: x.k, k: "goal", goal: true, who, ast, txt: who.p.full + (ast ? ` · assist ${ast.p.full}` : "") }); }
+      } else if (gk && r() < .55) { o.sv++; ev.push({ m, side: o.k, k: "save", who, gk, txt: `Big save! ${gk.p.full} denies ${who.p.full}` }); }
+      else if (r() < .3) ev.push({ m, side: x.k, k: "post", who, txt: `${who.p.full} hits the post` });
+      else if (r() < .4) ev.push({ m, side: x.k, k: "miss", who, txt: `Big chance! ${who.p.full} fires wide` });
     }
     if (r() < .0015 * pace) {
       const tk = field.slice().sort((a, b) => scoreW(b) - scoreW(a))[0];
-      if (r() < clip(.78 + .05 * (eff(tk) - 6.9) - .06 * (gkr - 6.9), .6, .9)) { x.g++; ev.push({ m, side: x.k, k: "pen", goal: true, txt: `Penalty! ${tk.p.full} scores` }); }
-      else { if (gk) o.sv++; ev.push({ m, side: x.k, k: "save", txt: `Penalty saved! ${gk ? gk.p.full + " stops " : ""}${tk.p.full}` }); }
+      if (r() < clip(.78 + .05 * (eff(tk) - 6.9) - .06 * (gkr - 6.9), .6, .9)) { x.g++; ev.push({ m, side: x.k, k: "pen", goal: true, who: tk, txt: `Penalty! ${tk.p.full} scores` }); }
+      else { if (gk) o.sv++; ev.push({ m, side: x.k, k: "save", who: tk, gk, txt: `Penalty saved! ${gk ? gk.p.full + " stops " : ""}${tk.p.full}` }); }
     }
     if (r() < .0165 * x.t.length / 11) {  // about 3 yellows a match in all (fewer in 5-a-side: fewer players)
       let c = pickW(on(x), cardW, r);
       if (x.yel.has(c) && r() < .7) c = pickW(on(x), s => x.yel.has(s) ? 0 : cardW(s), r);  // a booked player is careful
       if (!c) continue;
-      if (x.yel.has(c)) { sendOff(x, c); ev.push({ m, side: x.k, k: "red", txt: `Second yellow, ${c.p.full} is sent off` }); }
-      else { x.yel.add(c); ev.push({ m, side: x.k, k: "yel", txt: `Yellow card for ${c.p.full}` }); }
+      if (x.yel.has(c)) { sendOff(x, c); ev.push({ m, side: x.k, k: "red", c, txt: `Second yellow, ${c.p.full} is sent off` }); }
+      else { x.yel.add(c); ev.push({ m, side: x.k, k: "yel", c, txt: `Yellow card for ${c.p.full}` }); }
     }
-    if (r() < .00022) { const c = pickW(on(x), cardW, r); sendOff(x, c); ev.push({ m, side: x.k, k: "red", txt: `Straight red! ${c.p.full} is off` }); }
+    if (r() < .00022) { const c = pickW(on(x), cardW, r); sendOff(x, c); ev.push({ m, side: x.k, k: "red", c, txt: `Straight red! ${c.p.full} is off` }); }
   } };
   period(1, 90, 1);
   const res = { ev, ft: [T[0].g, T[1].g], g: null, et: false, pens: null, kicks: [], ch: [T[0].ch, T[1].ch], sv: [T[0].sv, T[1].sv], st: [SA, SB], xg: [T[0].xg, T[1].xg] };
@@ -459,28 +545,43 @@ const MAPS = {
   eng: { name: "England & Wales", leagues: "Premier League and Championship" },
   esp: { name: "Spain", leagues: "LaLiga and LaLiga Hypermotion" }
 };
+// Difficulty picks the band your club comes from (the map's clubs in thirds by team rating) and how aggressive the
+// other clubs are. The match engine is the same on every level: home advantage and form are the only lifts, for everyone.
+// band: 0 strongest third, 1 middle third, 2 weakest third; aiMax/aiP: AI attacks a round and how likely each club moves;
+// hit: how likely a rival bordering you attacks you instead of someone else (from round 3); lives: per run, and every
+// regen-th win gives one back (up to the start)
 const LVS = {
-  easy: { name: "Easy", hint: "Your team gets a lift and rivals never come for you", me: .15, catch: .7, aiForm: 0, aiMax: 2, aiP: .4, hit: 0 },
-  medium: { name: "Medium", hint: "Rivals grow fast, and a big one may attack you", me: .08, catch: .8, aiForm: .012, aiMax: 3, aiP: .55, hit: .2 },
-  hard: { name: "Hard", hint: "Less help, and the big empires hunt you", me: -.02, catch: .45, aiForm: .025, aiMax: 4, aiP: .65, hit: .38 }
+  easy: { name: "Easy", band: 0, start: "Start with one of the strongest clubs", hint: "Start with one of the strongest clubs. Rivals never attack you", lives: 4, regen: 3, aiMax: 2, aiP: .4, hit: 0 },
+  medium: { name: "Medium", band: 1, start: "Start with a mid-table club", hint: "Start with a mid-table club. A big rival may attack you", lives: 4, regen: 3, aiMax: 3, aiP: .55, hit: .25 },
+  hard: { name: "Hard", band: 2, start: "Start with one of the weakest clubs", hint: "Start with one of the weakest clubs. Big rivals hunt you", lives: 4, regen: 3, aiMax: 4, aiP: .65, hit: .4 }
 };
-const HOME = .06;
+const HOME = .06;  // the defending club plays at home
 const FORM = .02, FORM_MAX = .2;  // every win lifts your side a little (confidence), up to +0.20
-const TIER2 = .2;  // second-division match ratings are scaled down so the leagues compare fairly  // the defending club plays at home
-const NAMES = { "Atletico Madrid": "Atlético Madrid", "Deportivo La Coruna": "Deportivo", "Cordoba": "Córdoba", "Cadiz": "Cádiz", "Malaga": "Málaga", "Almeria": "Almería", "Alaves": "Alavés", "Leganes": "Leganés", "Sporting Gijon": "Sporting Gijón", "AD Ceuta FC": "Ceuta", "Celta de Vigo II": "Celta B", "Real Sociedad II": "Real Sociedad B", "Granada CF": "Granada", "FC Andorra": "Andorra", "Celta Vigo": "Celta", "Manchester United": "Man United", "Manchester City": "Man City", "Nottingham Forest": "Nott'm Forest" };
+const TIER2 = .2;  // second-division match ratings are scaled down so the leagues compare fairly
+const NAMES = { "Atletico Madrid": "Atlético Madrid", "Deportivo La Coruna": "Deportivo", "Cordoba": "Córdoba", "Cadiz": "Cádiz", "Malaga": "Málaga", "Almeria": "Almería", "Alaves": "Alavés", "Leganes": "Leganés", "Sporting Gijon": "Sporting Gijón", "AD Ceuta FC": "Ceuta", "Celta de Vigo II": "Celta B", "Real Sociedad II": "Real Sociedad B", "Granada CF": "Granada", "FC Andorra": "Andorra", "Celta Vigo": "Celta", "Oviedo": "Real Oviedo", "Manchester United": "Man United", "Manchester City": "Man City", "Nottingham Forest": "Nott'm Forest" };
 const nm = c => NAMES[c.name] || c.name;
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const WIDEQ = matchMedia("(min-width: 900px), (min-width: 640px) and (orientation: landscape)"), wide = () => WIDEQ.matches;
-const S = { mode: store.get("wd.mode", "daily"), map: store.get("wd.map", "eng"), lv: LVS[store.get("wd.lv", "medium")] ? store.get("wd.lv", "medium") : "medium", speed: store.get("wd.speed", 1) };
-let PLAYERS = null, D = null, CL = {}, OWN = [], G = null, R = Math.random;
+const S = { mode: store.get("wd.mode", "daily"), map: store.get("wd.map", "eng"), lv: LVS[store.get("wd.lv", "medium")] ? store.get("wd.lv", "medium") : "medium", speed: [1, 2, 4].includes(store.get("wd.speed", 1)) ? store.get("wd.speed", 1) : 1 };
+if (!MAPS[S.map]) S.map = "eng";
+let PLAYERS = null, D = null, CL = {}, OWN = [], G = null;
+// every random draw that shapes the run goes through R, which counts its calls: a saved run stores the seed and the count
+let RB = Math.random, RN = 0;
+const R = () => (RN++, RB());
+function seedR(seed, n = 0) { RB = OP.seeded(seed); RN = 0; while (RN < n) R(); }
+// a token per run: async steps (matches, the other clubs' moves) stop when the player leaves the run
+let RUN = 0;
 const app = $("wdapp");
 const mapCache = {};
-const loadMap = k => mapCache[k] || (mapCache[k] = fetch(`data/wd/${k}.json`).then(r => { if (!r.ok) throw new Error("map"); return r.json(); }));
+const loadMap = k => mapCache[k] || (mapCache[k] = fetch(`data/wd/${k}.json`).then(r => { if (!r.ok) throw new Error("map"); return r.json(); }).catch(e => { delete mapCache[k]; throw e; }));
 const crestSrc = id => `crests/${Number(id)}.png`;
-const crestImg = (id, cls = "") => `<img class="wcr ${cls}" src="${crestSrc(id)}" alt="" loading="lazy" onerror="this.src='https://media.api-sports.io/football/teams/${Number(id)}.png'">`;
+const crestImg = (id, cls = "") => `<img class="wcr ${cls}" src="${crestSrc(id)}" alt="" loading="lazy">`;
 const mix = (a, b, t) => { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), A = h(a), B = h(b); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
+const TOUCH = () => matchMedia("(pointer:coarse)").matches;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const f2 = v => v.toFixed(2);
+const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+const terrWord = n => plural(n, "territory", "territories");
 const dailyMap = () => (OP.today() % 2 ? "esp" : "eng");
 const pickR = a => a[Math.floor(R() * a.length)];
 const pickWR = (a, wf) => { const w = a.map(wf); let x = R() * w.reduce((s, v) => s + v, 0), i = 0; while ((x -= w[i]) > 0 && i < a.length - 1) i++; return a[i]; };
@@ -509,6 +610,8 @@ const SND = {
   whistle() { this.tone(2900, .16, { type: "triangle", v: .07 }); this.tone(2900, .34, { type: "triangle", v: .07, at: .2 }); },
   goal() { this.noise(1.6, { f: 700, fto: 1400, v: .22, att: .25 }); [523, 659, 784, 1047].forEach((f, i) => this.tone(f, .3, { type: "square", v: .04, at: .05 + i * .07 })); },
   chance() { this.noise(.5, { f: 600, fto: 900, v: .09, att: .2 }); },
+  build() { this.noise(.6, { f: 400, fto: 800, v: .05, att: .5 }); },
+  tick() { this.tone(1500, .025, { type: "square", v: .018 }); },
   card() { this.tone(1800, .08, { type: "square", v: .03 }); },
   tap() { this.tone(660, .06, { type: "triangle", v: .05 }); },
   capture() { this.noise(.7, { f: 300, fto: 2200, v: .12, att: .1 }); this.tone(110, .45, { type: "sine", v: .2, to: 55 }); },
@@ -527,7 +630,7 @@ function bestXI(c) {
   for (const i of ORDER) take(slots[i], p => slotOK(p, slots[i].lb));
   for (const i of ORDER) if (!slots[i].p) take(slots[i], p => p.pos === slots[i].pos);
   for (const i of ORDER) if (!slots[i].p && slots[i].pos !== "G") take(slots[i], p => p.pos !== "G");
-  for (const s of slots) if (!s.p) s.p = { youth: true, id: 0, full: "Academy kid", name: "Academy kid", r: 5.8, g: 0, a: 0, pos: s.pos };
+  for (const s of slots) if (!s.p) s.p = { youth: true, id: 0, full: "Academy kid", name: "Academy kid", r: 5.8, r0: 5.8, g: 0, a: 0, pos: s.pos };
   c.xi = slots; c.str = slots.reduce((a, s) => a + eff(s), 0) / slots.length;
   return c.str;
 }
@@ -538,43 +641,85 @@ const lineup = (c, boost) => c.xi.map(s => ({ pos: s.pos, lb: s.lb, p: Object.as
 const terrOf = c => OWN.reduce((a, o, i) => (o === c && a.push(i), a), []);
 function rivals(c) { const s = new Set(); OWN.forEach((o, i) => { if (o === c) D.terr[i].adj.forEach(j => { if (OWN[j] !== c) s.add(OWN[j]); }); }); return [...s]; }
 const owned = c => OWN.filter(o => o === c).length;
-// your side's lift: difficulty, a catch-up for smaller clubs, and form from your wins
-function lift() { const L = LVS[G.lv], c = CL[G.me]; return L.me + Math.max(0, 6.95 - c.str) * L.catch + form(); }
+const homeOf = c => D.terr.findIndex(t => t.c === c);
+// form: every win lifts a side a little (confidence), up to +0.20. The same rule for you and for every other club
 const form = () => Math.min(FORM_MAX, G.wins * FORM);
-// AI empires on Medium and Hard also grow in confidence with every conquest
-const aiLift = c => Math.min(.2, (c.wins || 0) * LVS[G.lv].aiForm);
+const lift = form;
+const aiLift = c => Math.min(FORM_MAX, (c.wins || 0) * FORM);
+// the clubs you can start with on a difficulty: that third of the map by team rating
+function band(lv) { const srt = Object.values(CL).sort((a, b) => b.str - a.str), n = srt.length, b = LVS[lv].band, cut = [0, Math.round(n / 3), Math.round(2 * n / 3), n]; return srt.slice(cut[b], cut[b + 1]); }
 const sideLift = id => id === G.me ? lift() : aiLift(CL[id]);
 function fight(a, d) {
-  return simMatch(lineup(CL[a], sideLift(a)), lineup(CL[d], HOME + sideLift(d)), R);
+  const A = lineup(CL[a], sideLift(a)), B = lineup(CL[d], HOME + sideLift(d)), res = simMatch(A, B, R);
+  res.A = A; res.B = B;
+  return res;
 }
+// the winner takes all the loser's land and one player, drawn with equal chances from that club's 15 best players
+// by Overplay Rating (the real rating "r" from games.json, before the second-division scaling); fewer if the squad is smaller
+const TOPN = 15;
+const topPool = c => c.squad.filter(p => p.r > 0).sort((a, b) => b.r0 - a.r0 || a.id - b.id).slice(0, TOPN);
 function conquer(w, l) {
   const T = terrOf(l); T.forEach(t => OWN[t] = w);
   const L = CL[l], W = CL[w]; L.alive = false; L.by = w; W.wins = (W.wins || 0) + 1;
-  const pool = L.squad.filter(p => p.r > 0), p = pool.length ? pickWR(pool, q => Math.exp((q.r0 - 6.6) * 2.2)) : null;  // anyone can come, the better players a little more often
+  const pool = topPool(L), idx = pool.length ? Math.floor(R() * pool.length) : -1, p = idx >= 0 ? pool[idx] : null;
   const before = W.str, oldXI = W.xi.map(s => s.p);
-  if (p) { L.squad = L.squad.filter(x => x !== p); p.from = L.id; W.squad.push(p); W.signed.push(p); }
+  if (p) { move(p, L, W); G.moves.push([p.id, L.id, W.id]); }
   bestXI(W);
-  const idx = p ? W.xi.findIndex(s => s.p === p) : -1;
-  return { T, p, before, after: W.str, slot: idx >= 0 ? W.xi[idx] : null, replaced: idx >= 0 ? oldXI[idx] : null };
+  const si = p ? W.xi.findIndex(s => s.p === p) : -1;
+  return { T, p, pool, idx, before, after: W.str, slot: si >= 0 ? W.xi[si] : null, replaced: si >= 0 ? oldXI[si] : null };
 }
+function move(p, L, W) { L.squad = L.squad.filter(x => x !== p); p.from = L.id; W.squad.push(p); W.signed.push(p); }
+// a rival that beats you at home takes one of your territories that borders them (your home ground last)
+function annex(w) {
+  const mine = terrOf(G.me), near = mine.filter(t => D.terr[t].adj.some(j => OWN[j] === w)), home = homeOf(G.me);
+  const pool = near.length > 1 ? near.filter(t => t !== home) : near.length ? near : mine;
+  const t = pickR(pool); OWN[t] = w; CL[w].wins = (CL[w].wins || 0) + 1;
+  return t;
+}
+// which neighbour an AI club attacks this round (null: it stays put). hitMe: you were already attacked this round
+function aiTarget(c, hitMe) {
+  const L = LVS[G.lv]; let opts = rivals(c.id);
+  if (opts.includes(G.me)) {
+    const allow = L.hit && G.round >= 3 && !hitMe && R() < L.hit * (c.str >= CL[G.me].str - .05 ? 1 : .35);
+    opts = allow ? [G.me] : opts.filter(o => o !== G.me);
+  }
+  if (!opts.length) return null;
+  return opts.length === 1 ? opts[0] : pickWR(opts, o => Math.exp((c.str - CL[o].str) * 6) * (1 + owned(o) * .15));
+}
+
+/* ---------- saved run ---------- */
+const SAVE = "wd.save";
+function saveRun() {
+  if (!G || !G.me || G.over) return;
+  const cl = {}; for (const id in CL) { const c = CL[id]; cl[id] = [c.alive ? 1 : 0, c.by || 0, c.wins || 0]; }
+  store.set(SAVE, { v: 1, clubName: nm(CL[G.me]), map: G.map, lv: G.lv, mode: G.mode, day: G.day, seed: G.seed, n: RN, me: G.me, round: G.round, wins: G.wins, lives: G.lives, own: OWN, cl, moves: G.moves, hist: G.hist, log: G.log, pending: G.pending || null });
+}
+function loadSave() {
+  const s = store.get(SAVE, null);
+  if (!s || s.v !== 1 || !MAPS[s.map] || !LVS[s.lv] || !s.me) return null;
+  if (s.mode === "daily" && s.day !== OP.today()) return null;
+  return s;
+}
+const clearSave = () => { try { localStorage.removeItem("op." + SAVE); } catch (e) {} };
 
 /* ---------- menu ---------- */
 function bestLine(k) {
   const b = OP.best("wd-" + k, S.lv);
-  return b ? `<span class="wm-pb">Your best on ${LVS[S.lv].name}: ${b} territories</span>` : "";
+  return b ? `<span class="wm-pb">Your best on ${LVS[S.lv].name}: ${terrWord(b)}</span>` : "";
 }
 function menu() {
-  stopFx();
-  const daily = S.mode === "daily", dm = dailyMap(), mk = daily ? dm : S.map, td = store.get("wd.daily." + OP.today(), null);
+  RUN++; stopFx();
+  const daily = S.mode === "daily", dm = dailyMap(), mk = daily ? dm : S.map, td = store.get("wd.daily." + OP.today(), null), sv = loadSave();
   document.body.classList.remove("wd-playing");
   app.className = "wd-app menu";
+  const svTxt = sv ? `${esc(sv.clubName || "")}` : "";
   app.innerHTML = `<section class="wm">
     <div class="wm-hero">
       <h1 class="wm-title">World <em>Domination</em></h1>
-      <p class="wm-lede">Pick a club and take the map. Beat a neighbour and you get all their land plus one of their players. The other clubs are fighting too. Lose once and your run is over.</p>
+      <p class="wm-lede">Pick a club and take the map. Spin to draw a neighbour, beat them and their land is yours, plus a player from their top 15. The other clubs fight too. Lose all four lives and the run is over.</p>
       <div class="wm-ctl">
         <div class="gmodes" role="group" aria-label="Mode"><button type="button" data-mode="daily" aria-pressed="${daily}">Daily</button><button type="button" data-mode="free" aria-pressed="${!daily}">Free play</button></div>
-        <div class="diff"><div class="pills" role="radiogroup" aria-label="Difficulty">${Object.entries(LVS).map(([k, v]) => `<button type="button" role="radio" data-l="${k}" aria-checked="${k === S.lv}">${v.name}</button>`).join("")}</div><span class="hint">${LVS[S.lv].hint}</span></div>
+        <div class="diff"><div class="pills" role="radiogroup" aria-label="Difficulty">${Object.entries(LVS).map(([k, v]) => `<button type="button" role="radio" data-l="${k}" aria-checked="${k === S.lv}" tabindex="${k === S.lv ? 0 : -1}">${v.name}</button>`).join("")}</div><span class="hint">${LVS[S.lv].hint}</span></div>
       </div>
     </div>
     <div class="wm-maps" role="radiogroup" aria-label="Map">
@@ -583,57 +728,88 @@ function menu() {
         <span class="wm-mt"><b>${MAPS[k].name}</b><small>${MAPS[k].leagues}</small>${daily && k === dm ? `<i class="wm-today">Today's map</i>` : ""}${bestLine(k)}</span>
       </button>`).join("")}
     </div>
-    <div class="wm-go"><button class="gbtn" id="go" type="button">${daily ? "Play today's map" : "Choose your club"}</button>
-      <p class="wm-note">${daily ? `Everyone gets the same map, the same three clubs to pick from and the same luck today.` : "Any club, either map, as many runs as you like."}${daily && td ? ` Today you took <b>${td.n} of ${td.of}</b> territories with ${esc(td.club)}.` : ""}</p></div>
+    ${sv ? `<div class="wm-sv">${crestImg(sv.me, "wm-svc")}<div><b>Saved run: ${esc(sv.clubName || "")}</b><small>${MAPS[sv.map].name} · ${LVS[sv.lv].name}${sv.mode === "daily" ? " · Daily" : ""} · ${terrWord(sv.own.filter(o => o === sv.me).length)} · round ${sv.round}</small></div><button class="gbtn" id="resume" type="button">Resume</button></div>` : ""}
+    <div class="wm-go"><button class="gbtn${sv ? " ghost" : ""}" id="go" type="button">${daily ? "Play today's map" : "Choose your club"}</button>
+      <p class="wm-note">${sv ? "A new run replaces your saved one once you pick a club. " : ""}${daily ? `Everyone gets the same map, the same three clubs to pick from and the same luck today.` : "Either map, as many runs as you like. Your difficulty decides which clubs you can start with."}${daily && td ? ` Today you took <b>${td.n} of ${td.of}</b> territories with ${esc(td.club)}.` : ""}</p></div>
   </section>`;
-  app.querySelector(".gmodes").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.mode = b.dataset.mode; store.set("wd.mode", S.mode); menu(); };
-  app.querySelector(".pills").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.lv = b.dataset.l; store.set("wd.lv", S.lv); menu(); };
-  app.querySelector(".wm-maps").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; S.map = b.dataset.map; store.set("wd.map", S.map); menu(); };
+  void svTxt;
+  app.querySelector(".gmodes").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.mode = b.dataset.mode; store.set("wd.mode", S.mode); menu(); app.querySelector(`[data-mode="${S.mode}"]`).focus(); };
+  const pills = app.querySelector(".pills");
+  pills.onclick = e => { const b = e.target.closest("button"); if (!b) return; S.lv = b.dataset.l; store.set("wd.lv", S.lv); menu(); app.querySelector(`.pills [data-l="${S.lv}"]`).focus(); };
+  pills.onkeydown = e => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const ks = Object.keys(LVS), n = ks[(ks.indexOf(S.lv) + (e.key === "ArrowRight" ? 1 : 2)) % 3]; e.preventDefault(); S.lv = n; store.set("wd.lv", n); menu(); app.querySelector(`.pills [data-l="${n}"]`).focus(); };
+  const maps = app.querySelector(".wm-maps");
+  maps.onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; S.map = b.dataset.map; store.set("wd.map", S.map); menu(); app.querySelector(`.wm-map[data-map="${S.map}"]`).focus(); };
+  maps.onkeydown = e => { if (daily || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return; e.preventDefault(); S.map = S.map === "eng" ? "esp" : "eng"; store.set("wd.map", S.map); menu(); app.querySelector(`.wm-map[data-map="${S.map}"]`).focus(); };
   $("go").onclick = () => { SND.tap(); start(mk); };
+  if ($("resume")) $("resume").onclick = () => { SND.tap(); start(sv.map, sv); };
   loadMap(mk).catch(() => {});  // warm the map while the player reads
   OP.load().catch(() => {});
 }
 
 /* ---------- game setup ---------- */
-async function start(mk) {
+async function start(mk, sv) {
+  const tok = ++RUN; stopFx();
   document.body.classList.add("wd-playing");
   scrollTo({ top: 0 });
   app.className = "wd-app play";
   app.innerHTML = `<div class="stage" id="stage">
-    <svg id="map" class="map" role="img" aria-label="Map"></svg>
+    <div class="mapw" id="mapw"><svg id="map" class="map" role="img" aria-label="Map of ${MAPS[mk].name}"></svg><div class="pins" id="pins"></div></div>
     <div class="hud" id="hud"></div>
-    <div class="mapbtns"><button type="button" id="rules" aria-label="How to play" class="mq">?</button><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zfit" aria-label="Show the whole map"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" id="snd" aria-pressed="${SND.on}" aria-label="Sound"></button></div>
-    <aside class="dock" id="dock"><div class="dock-in" id="dockin"><p class="loading">Loading the map…</p></div></aside>
+    <div class="mapbtns"><button type="button" id="rules" aria-label="How to play" class="mq">?</button><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zfit" aria-label="Show the whole map"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" id="snd" aria-pressed="${SND.on}" aria-label="Sound"></button></div>
+    <aside class="dock" id="dock" aria-label="Game panel"><div class="dock-in" id="dockin"><p class="loading">Loading the map…</p></div></aside>
     <div class="ov" id="ov" hidden></div>
   </div>`;
   sndBtn(); $("rules").onclick = rules;
   try {
     const [pl, d] = await Promise.all([PLAYERS || OP.load(), loadMap(mk)]);
     PLAYERS = pl; D = d;
-  } catch (e) { $("dockin").innerHTML = `<p class="loading">Couldn't load the map. Check your connection and try again.</p><button class="gbtn" type="button" onclick="location.reload()">Retry</button>`; return; }
-  R = S.mode === "daily" ? OP.seeded(OP.daySeed("worldmap", mk + S.lv)) : Math.random;
+  } catch (e) {
+    if (tok !== RUN) return;
+    $("dockin").innerHTML = `<p class="loading">Couldn't load the map. Check your connection and try again.</p><button class="gbtn wide" type="button" id="retry">Try again</button>`;
+    $("retry").onclick = () => start(mk, sv);
+    return;
+  }
+  if (tok !== RUN) return;
+  const mode = sv ? sv.mode : S.mode, lv = sv ? sv.lv : S.lv;
+  const seed = sv ? sv.seed : mode === "daily" ? OP.daySeed("worldmap", mk + lv) : (Math.random() * 2147483647) | 0;
   CL = {};
   for (const id in D.clubs) {
     const [name, lg, venue, lat, lon, x, y, col, k2] = D.clubs[id];
-    CL[id] = { id: +id, name, lg, venue, x, y, col, k2, tone: mix(col, "#150c33", .2), squad: PLAYERS.filter(p => p.teamId === +id && p.r > 0).map(p => Object.assign({}, p, { r0: p.r, r: p.r - (/\.2$/.test(p.lg) ? TIER2 : 0) })), alive: true, signed: [] };
-    bestXI(CL[id]);
+    CL[id] = { id: +id, name, lg, venue, x, y, col, k2, tone: mix(col, "#150c33", .2), squad: PLAYERS.filter(p => p.teamId === +id && p.r > 0).map(p => Object.assign({}, p, { r0: p.r, r: p.r - (/\.2$/.test(p.lg) ? TIER2 : 0) })), alive: true, signed: [], wins: 0 };
   }
   OWN = D.terr.map(t => t.c);
-  G = { map: mk, lv: S.lv, mode: S.mode, me: null, round: 1, wins: 0, phase: "pick", sel: null, log: [], over: false, beaten: [] };
-  if (G.mode === "daily") {
-    const rr = OP.seeded(OP.daySeed("worldmap-pool", mk)), srt = Object.values(CL).sort((a, b) => b.str - a.str), n = srt.length;
-    const band = (a, b) => srt.slice(Math.floor(n * a), Math.floor(n * b));
-    G.pool = [band(0, .3), band(.3, .65), band(.65, 1)].map(b => b[Math.floor(rr() * b.length)].id);
+  G = { tok, map: mk, lv, mode, day: OP.today(), seed, me: null, round: 1, wins: 0, lives: LVS[lv].lives, phase: "pick", sel: null, log: [], over: false, hist: [], moves: [], pending: null };
+  seedR(seed);
+  if (sv) {
+    // replay the transfers, then restore who is still alive, the map and the random state
+    sv.moves.forEach(([pid, f, t]) => { const L = CL[f], W = CL[t], p = L && W && L.squad.find(q => q.id === pid); if (p) move(p, L, W); });
+    for (const id in sv.cl) if (CL[id]) { const [a, by, w] = sv.cl[id]; Object.assign(CL[id], { alive: !!a, by: by || null, wins: w }); }
+    OWN = sv.own.slice();
+    Object.assign(G, { me: sv.me, round: sv.round, wins: sv.wins, lives: sv.lives, hist: sv.hist || [], moves: sv.moves.slice(), log: sv.log || [], day: sv.day });
+    seedR(seed, sv.n);
+  }
+  Object.values(CL).forEach(bestXI);
+  // the clubs you can start with: your difficulty's third of the map; the daily run offers three of them, the same for everyone
+  if (!sv) {
+    const bd = band(lv);
+    if (mode === "daily") { const rr = OP.seeded(OP.daySeed("worldmap-pool", mk + lv)), b = bd.slice(); G.pool = []; while (G.pool.length < 3 && b.length) G.pool.push(b.splice(Math.floor(rr() * b.length), 1)[0].id); }
+    else G.pool = bd.map(c => c.id);
   }
   buildMap();
   if (window.ResizeObserver) new ResizeObserver(() => { const st = $("stage"), dk = $("dock"); if (st && dk) st.style.setProperty("--dockh", wide() ? "0px" : dk.offsetHeight + "px"); }).observe($("dock"));
   hud();
-  pickPhase();
+  if (!sv) { pickPhase(); requestAnimationFrame(() => fitAll(false)); return; }
   requestAnimationFrame(() => fitAll(false));
+  if (sv.pending && CL[sv.pending] && CL[sv.pending].alive) { turn(); attack(sv.pending); }  // an attack was under way: play it (same result)
+  else turn();
 }
 
-/* ---------- map: SVG built once, recoloured in place ---------- */
-let VB = { x: 0, y: 0, w: 1000, h: 1000 }, UNITS = [], TU = [], BORD = [], PINS = {}, svgW = 1, svgH = 1;
+/* ---------- map: SVG built once, recoloured in place ----------
+   Camera: VB is the world area shown in the stage. The SVG is drawn larger than the stage (MARG of a screen on every side),
+   so a drag or pinch only moves one GPU layer with a CSS transform (LT); the map is redrawn once, when the gesture settles.
+   Crests live in an HTML layer above the SVG and are moved with transforms, so they keep their size on screen. */
+let VB = { x: 0, y: 0, w: 1000, h: 1000 }, LT = { tx: 0, ty: 0, s: 1 }, UNITS = [], TU = [], BORD = [], PINS = {}, svgW = 1, svgH = 1;
+const MARG = .35;
 const NS = "http://www.w3.org/2000/svg";
 const el = (tag, at = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.append(e); return e; };
 function buildMap() {
@@ -643,9 +819,10 @@ function buildMap() {
     <radialGradient id="seaG" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1a1240"/><stop offset=".6" stop-color="#0e0828"/><stop offset="1" stop-color="#070418"/></radialGradient>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#c3b2ff" stroke-opacity=".06" stroke-width=".6"/></pattern>
     <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="7" fill="#fff" fill-opacity=".22"/></pattern>
+    <marker id="arw" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f4f2ee"/></marker>
   </defs>`);
-  el("rect", { x: -W, y: -H, width: W * 3, height: H * 3, fill: "url(#seaG)" }, svg);
-  el("rect", { x: -W, y: -H, width: W * 3, height: H * 3, fill: "url(#grid)" }, svg);
+  el("rect", { x: -W * 2, y: -H * 2, width: W * 5, height: H * 5, fill: "url(#seaG)" }, svg);
+  el("rect", { x: -W * 2, y: -H * 2, width: W * 5, height: H * 5, fill: "url(#grid)" }, svg);
   const all = D.units.map(u => u[2]).join("");
   el("path", { d: all, class: "glow" }, svg);
   el("path", { d: all, class: "shadow", transform: "translate(2.4 3.4)" }, svg);
@@ -662,24 +839,25 @@ function buildMap() {
   const gS = el("g", { id: "gS" }, svg);
   D.sea.forEach(([a, b, x1, y1, x2, y2]) => { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1; el("path", { d: `M${x1} ${y1}Q${mx - dy * .25} ${my + dx * .25} ${x2} ${y2}`, class: "sea" }, gS); });
   el("g", { id: "gT" }, svg);  // target outlines
+  el("g", { id: "gA" }, svg);  // attack arrow
   el("g", { id: "gFX" }, svg);
-  const gP = el("g", { id: "gP" }, svg);
+  // crests: one light HTML element per club
+  $("pins").innerHTML = Object.values(CL).map(c => `<div class="pin" data-c="${c.id}"><i class="lead"></i><i class="dot"></i><span class="badge" title="${esc(nm(c))}"><img src="${crestSrc(c.id)}" alt="" draggable="false"></span></div>`).join("");
   PINS = {};
-  Object.values(CL).forEach(c => {
-    const g = el("g", { class: "pin", "data-c": c.id }, gP);
-    const ln = el("line", { class: "lead", x1: 0, y1: 0, x2: 0, y2: 0 }, g);
-    el("circle", { class: "dot", r: 2.6 }, g);
-    const b = el("g", { class: "badge" }, g);
-    el("circle", { class: "ring", r: 15 }, b);
-    const im = el("image", { href: crestSrc(c.id), x: -10.5, y: -10.5, width: 21, height: 21 }, b);
-    im.addEventListener("error", () => im.setAttribute("href", `https://media.api-sports.io/football/teams/${c.id}.png`), { once: true });
-    PINS[c.id] = { g, ln, b, ox: 0, oy: 0 };
-  });
+  $("pins").querySelectorAll(".pin").forEach(g => { PINS[g.dataset.c] = { g, ln: g.querySelector(".lead"), b: g.querySelector(".badge"), ox: 0, oy: 0 }; });
+  sizeStage();
   paintAll();
-  gestures(svg);
-  addEventListener("resize", onResize);
+  gestures($("mapw"));
+  removeEventListener("resize", onResize); addEventListener("resize", onResize);
 }
-function onResize() { const s = $("map"); if (!s) return; const r = s.getBoundingClientRect(), cx = VB.x + VB.w / 2, cy = VB.y + VB.h / 2; svgW = r.width || 1; svgH = r.height || 1; VB.h = VB.w * svgH / svgW; VB.x = cx - VB.w / 2; VB.y = cy - VB.h / 2; applyVB(); }
+// the SVG element is the stage plus a margin on every side
+function sizeStage() {
+  const st = $("stage"); if (!st) return;
+  const r = st.getBoundingClientRect(); svgW = r.width || 1; svgH = r.height || 1;
+  const s = $("map"), mx = svgW * MARG, my = svgH * MARG;
+  Object.assign(s.style, { left: -mx + "px", top: -my + "px", width: svgW + 2 * mx + "px", height: svgH + 2 * my + "px", transformOrigin: `${mx}px ${my}px` });
+}
+function onResize() { if (!$("map")) return; commit(); const cx = VB.x + VB.w / 2, cy = VB.y + VB.h / 2, k = VB.w / svgW; sizeStage(); VB = { x: cx - svgW * k / 2, y: cy - svgH * k / 2, w: svgW * k, h: svgH * k }; applyVB(); }
 function paintTerr(t) {
   const o = CL[OWN[t]], mine = G && OWN[t] === G.me;
   const f = mine || !G || !G.me ? o.col : o.tone;
@@ -689,16 +867,29 @@ function paintBorders() {
   BORD.forEach(b => { const same = OWN[b.a] === OWN[b.b], mine = G && G.me && (OWN[b.a] === G.me) !== (OWN[b.b] === G.me); b.p.setAttribute("class", "b " + (mine ? "me" : same ? "same" : "diff")); });
 }
 function paintPins() {
-  Object.values(CL).forEach(c => { const P = PINS[c.id]; P.g.classList.toggle("gone", !c.alive); P.g.classList.toggle("mine", G && c.id === G.me); if (!c.alive) P.g.style.setProperty("--oc", CL[OWN[D.terr.findIndex(t => t.c === c.id)]].col); });
+  Object.values(CL).forEach(c => { const P = PINS[c.id]; P.g.classList.toggle("gone", !c.alive); P.g.classList.toggle("mine", !!G && c.id === G.me); if (!c.alive) P.g.style.setProperty("--oc", CL[OWN[homeOf(c.id)]].col); });
   layoutPins();
 }
 function paintAll() { D.terr.forEach((t, i) => paintTerr(i)); paintBorders(); paintPins(); }
+// draw the map for VB (the expensive step: only when the camera settles)
 function applyVB() {
   const s = $("map"); if (!s) return;
-  s.setAttribute("viewBox", `${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
+  const k = VB.w / svgW, mx = svgW * MARG * k, my = svgH * MARG * k;
+  s.setAttribute("viewBox", `${VB.x - mx} ${VB.y - my} ${VB.w + 2 * mx} ${VB.h + 2 * my}`);
+  LT = { tx: 0, ty: 0, s: 1 }; s.style.transform = "";
   layoutPins();
 }
-// pins keep their size on screen; overlapping badges are pushed apart with a leader line back to the exact stadium point
+// the live transform on top of the drawn map (cheap: one composited layer and the crest positions)
+function applyLT() {
+  const s = $("map"); if (!s) return;
+  s.style.transform = LT.s === 1 && !LT.tx && !LT.ty ? "" : `translate3d(${LT.tx}px,${LT.ty}px,0) scale(${LT.s})`;
+  placePins();
+}
+function placePins() {
+  const k = VB.w / svgW;
+  for (const id in PINS) { const c = CL[id], P = PINS[id]; P.g.style.transform = `translate3d(${(LT.tx + LT.s * (c.x - VB.x) / k).toFixed(1)}px,${(LT.ty + LT.s * (c.y - VB.y) / k).toFixed(1)}px,0)`; }
+}
+// overlapping crests are pushed apart, with a leader line back to the exact stadium point
 function layoutPins() {
   const k = VB.w / svgW, list = Object.values(CL).filter(c => c.alive), R0 = innerWidth < 600 ? 14 : 16, gap = 2 * R0 + 3;
   const pos = list.map(c => ({ c, ax: c.x / k, ay: c.y / k, ox: PINS[c.id].ox, oy: PINS[c.id].oy }));
@@ -709,17 +900,29 @@ function layoutPins() {
     }
     pos.forEach(p => { p.ox *= .9; p.oy *= .9; });
   }
-  pos.forEach(p => { const P = PINS[p.c.id]; P.ox = p.ox; P.oy = p.oy; });
-  Object.values(CL).forEach(c => {
-    const P = PINS[c.id];
-    P.g.setAttribute("transform", `translate(${c.x} ${c.y}) scale(${k})`);
-    if (!c.alive) { P.b.setAttribute("transform", "scale(0)"); return; }
-    P.b.setAttribute("transform", `translate(${P.ox.toFixed(1)} ${P.oy.toFixed(1)})`);
-    P.ln.setAttribute("x2", P.ox.toFixed(1)); P.ln.setAttribute("y2", P.oy.toFixed(1));
-    P.ln.style.display = Math.hypot(P.ox, P.oy) > 9 ? "" : "none";
+  pos.forEach(p => {
+    const P = PINS[p.c.id]; P.ox = p.ox; P.oy = p.oy;
+    P.b.style.transform = `translate(${p.ox.toFixed(1)}px,${p.oy.toFixed(1)}px)`;
+    const L = Math.hypot(p.ox, p.oy);
+    P.ln.style.display = L > 9 ? "block" : "none";
+    if (L > 9) P.ln.style.transform = `rotate(${Math.atan2(p.oy, p.ox)}rad) scaleX(${(L / 100).toFixed(3)})`;
   });
+  placePins();
 }
 /* camera */
+const kOf = v => v.w / svgW;
+// the view on screen right now (drawn view plus live transform)
+const viewNow = () => { const k = kOf(VB); return { x: VB.x - LT.tx / LT.s * k, y: VB.y - LT.ty / LT.s * k, w: VB.w / LT.s, h: VB.h / LT.s }; };
+// live transform that shows view V on top of the drawn VB
+const ltFor = V => { const k = kOf(VB), s = k / kOf(V); return { s, tx: -(V.x - VB.x) / k * s, ty: -(V.y - VB.y) / k * s }; };
+const WMIN = () => D.w * .03, WMAX = () => D.w * 3.5;
+// keep the view's centre over the map and its zoom within limits
+function clampView(v) {
+  const w = Math.min(WMAX(), Math.max(WMIN(), v.w)), h = w * svgH / svgW;
+  const cx = Math.min(D.w, Math.max(0, v.x + v.w / 2)), cy = Math.min(D.h, Math.max(0, v.y + v.h / 2));
+  return { x: cx - w / 2, y: cy - h / 2, w, h };
+}
+function commit() { if (LT.s === 1 && !LT.tx && !LT.ty) return; VB = clampView(viewNow()); applyVB(); }
 function safeRect() {
   const s = $("stage").getBoundingClientRect(), dk = $("dock").getBoundingClientRect(), hd = $("hud").getBoundingClientRect(), W2 = wide();
   const top = hd.bottom - s.top + 6, left = 8, right = W2 ? s.right - dk.left + 8 : 8, bottom = W2 ? 8 : s.bottom - dk.top + 8;
@@ -731,183 +934,416 @@ function vbFor(bb, pad = .12) {
   const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = svgW * k, h = svgH * k;
   return { x: cx - (sr.x + sr.w / 2) * k, y: cy - (sr.y + sr.h / 2) * k, w, h };
 }
-let camAnim = 0;
+let camAnim = 0, camDone = null;
+function stopCam() { cancelAnimationFrame(camAnim); camAnim = 0; if (camDone) { const d = camDone; camDone = null; d(); } }
+// glide to view v: a CSS transform on the drawn map, then one redraw at the end. When v is outside what is drawn,
+// first draw an area that holds both views, so nothing blank ever shows
 function camTo(v, ms = 650) {
-  cancelAnimationFrame(camAnim);
+  stopCam(); stopInertia();
+  if (!$("map")) return Promise.resolve();
+  const from = viewNow();
   if (REDUCED || ms <= 0) { VB = v; applyVB(); return Promise.resolve(); }
-  const a = Object.assign({}, VB), t0 = performance.now();
+  const k = kOf(VB), mx = svgW * MARG * k, my = svgH * MARG * k, inside = x => x.x >= VB.x - mx && x.y >= VB.y - my && x.x + x.w <= VB.x + VB.w + mx && x.y + x.h <= VB.y + VB.h + my;
+  if (!inside(v) || !inside(from) || kOf(v) > k * 1.05) {
+    const x0 = Math.min(from.x, v.x), y0 = Math.min(from.y, v.y), x1 = Math.max(from.x + from.w, v.x + v.w), y1 = Math.max(from.y + from.h, v.y + v.h);
+    let w = x1 - x0, h = y1 - y0; if (w / h < svgW / svgH) w = h * svgW / svgH; else h = w * svgH / svgW;
+    VB = { x: (x0 + x1) / 2 - w / 2, y: (y0 + y1) / 2 - h / 2, w, h }; applyVB();
+  }
+  LT = ltFor(from); applyLT();
+  const c0 = [from.x + from.w / 2, from.y + from.h / 2], c1 = [v.x + v.w / 2, v.y + v.h / 2], t0 = performance.now();
+  $("mapw").classList.add("moving");
   return new Promise(res => {
-    const f = t => { const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; VB = { x: a.x + (v.x - a.x) * e, y: a.y + (v.y - a.y) * e, w: a.w + (v.w - a.w) * e, h: a.h + (v.h - a.h) * e }; applyVB(); if (p < 1) camAnim = requestAnimationFrame(f); else res(); };
+    camDone = () => { VB = v; applyVB(); $("mapw") && $("mapw").classList.remove("moving"); res(); };
+    const f = t => {
+      if (!$("map")) { camDone = null; return res(); }
+      const p = Math.max(0, Math.min(1, (t - t0) / ms)), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      const w = from.w * Math.pow(v.w / from.w, e), h = w * svgH / svgW, cx = c0[0] + (c1[0] - c0[0]) * e, cy = c0[1] + (c1[1] - c0[1]) * e;
+      LT = ltFor({ x: cx - w / 2, y: cy - h / 2, w, h }); applyLT();
+      if (p < 1) camAnim = requestAnimationFrame(f); else { camAnim = 0; const d = camDone; camDone = null; d(); }
+    };
     camAnim = requestAnimationFrame(f);
   });
 }
 const bbOf = ts => { let b = [1e9, 1e9, -1e9, -1e9]; ts.forEach(t => { const q = D.terr[t].bb; b = [Math.min(b[0], q[0]), Math.min(b[1], q[1]), Math.max(b[2], q[2]), Math.max(b[3], q[3])]; }); return b; };
 function fitAll(anim = true) {
-  const s = $("map"); if (!s) return;
-  const r = s.getBoundingClientRect(); svgW = r.width || 1; svgH = r.height || 1;
+  if (!$("map")) return Promise.resolve();
   const v = vbFor([0, 0, D.w, D.h], .01);
-  return anim ? camTo(v) : (VB = v, applyVB());
+  return anim ? camTo(v) : (VB = v, applyVB(), Promise.resolve());
 }
-function zoomAt(f, px, py) {
-  const k = VB.w / svgW, mx = VB.x + px * k, my = VB.y + py * k;
-  const w = Math.min(D.w * 2, Math.max(D.w * .03, VB.w * f)), h = w * svgH / svgW;
-  VB = { x: mx - (mx - VB.x) * w / VB.w, y: my - (my - VB.y) * h / VB.h, w, h }; applyVB();
+// the view zoomed by f around stage point (px, py)
+function zoomView(f, px, py) {
+  const v = viewNow(), k = kOf(v), wx = v.x + px * k, wy = v.y + py * k, w = Math.min(WMAX(), Math.max(WMIN(), v.w * f)), r = w / v.w;
+  return clampView({ x: wx - (wx - v.x) * r, y: wy - (wy - v.y) * r, w, h: v.h * r });
 }
-function gestures(svg) {
-  const pts = new Map(); let moved = 0, last = null, pinch = null;
-  svg.addEventListener("pointerdown", e => { svg.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; cancelAnimationFrame(camAnim); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }; } last = { x: e.clientX, y: e.clientY }; });
-  svg.addEventListener("pointermove", e => {
-    if (!pts.has(e.pointerId)) return;
-    const prev = pts.get(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    const r = svg.getBoundingClientRect(), k = VB.w / svgW;
-    if (pts.size === 1) { const dx = e.clientX - prev.x, dy = e.clientY - prev.y; moved += Math.abs(dx) + Math.abs(dy); if (moved > 6) { VB.x -= dx * k; VB.y -= dy * k; applyVB(); } }
-    else if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y); moved += 99; zoomAt(pinch.d / d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top); pinch.d = d; }
+const zoomBy = (f, px = svgW / 2, py = svgH / 2, ms = 260) => camTo(zoomView(f, px, py), ms);
+// live pan and zoom: move the layer, keep the zoom in range and the centre over the map
+function liveZoom(f, px, py) {
+  const s = Math.min(VB.w / WMIN(), Math.max(VB.w / WMAX(), LT.s * f)), r = s / LT.s;
+  LT.tx = px - r * (px - LT.tx); LT.ty = py - r * (py - LT.ty); LT.s = s;
+}
+function clampLT() {
+  const k = kOf(VB), cx = VB.x + (svgW / 2 - LT.tx) / LT.s * k, cy = VB.y + (svgH / 2 - LT.ty) / LT.s * k;
+  const ccx = Math.min(D.w, Math.max(0, cx)), ccy = Math.min(D.h, Math.max(0, cy));
+  if (ccx !== cx) LT.tx = svgW / 2 - LT.s * (ccx - VB.x) / k;
+  if (ccy !== cy) LT.ty = svgH / 2 - LT.s * (ccy - VB.y) / k;
+}
+// past the drawn margin (or far zoomed), redraw once and carry on
+const needRedraw = () => Math.abs(LT.tx) > svgW * MARG * .8 || Math.abs(LT.ty) > svgH * MARG * .8 || LT.s < .66 || LT.s > 2.6;
+let inert = 0;
+function stopInertia() { if (inert) { cancelAnimationFrame(inert); inert = 0; } }
+function gestures(wrap) {
+  const pts = new Map(); let moved = 0, pinch = null, frame = 0, pend = null, vel = { x: 0, y: 0 }, lastT = 0, lastTap = null, wheelT = 0;
+  const flush = () => {
+    frame = 0; if (!pend) return;
+    const p = pend; pend = null;
+    LT.tx += p.dx; LT.ty += p.dy;
+    if (p.f !== 1) liveZoom(p.f, p.px, p.py);
+    clampLT();
+    if (needRedraw()) commit(); else applyLT();
+  };
+  const queue = (dx, dy, f = 1, px = 0, py = 0) => {
+    if (!pend) pend = { dx: 0, dy: 0, f: 1, px, py };
+    pend.dx += dx; pend.dy += dy; if (f !== 1) { pend.f *= f; pend.px = px; pend.py = py; }
+    if (!frame) frame = requestAnimationFrame(flush);
+  };
+  const settle = () => { if (frame) { cancelAnimationFrame(frame); flush(); } commit(); wrap.classList.remove("moving"); };
+  const rel = e => { const r = wrap.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  wrap.addEventListener("pointerdown", e => {
+    if (e.button > 0) return;
+    try { wrap.setPointerCapture(e.pointerId); } catch (er) {}
+    stopCam(); stopInertia();
+    pts.set(e.pointerId, rel(e)); if (pts.size === 1) moved = 0;
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; }
+    vel = { x: 0, y: 0 }; lastT = performance.now();
   });
-  const up = e => { const was = pts.has(e.pointerId); pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (was && moved <= 6 && pts.size === 0) tapMap(e); };
-  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", e => { pts.delete(e.pointerId); pinch = null; });
-  svg.addEventListener("wheel", e => { e.preventDefault(); const r = svg.getBoundingClientRect(); zoomAt(Math.exp(e.deltaY * .0016), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
-  $("zin").onclick = () => zoomAt(.7, svgW / 2, svgH / 2);
-  $("zout").onclick = () => zoomAt(1.4, svgW / 2, svgH / 2);
+  wrap.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return;
+    const prev = pts.get(e.pointerId), cur = rel(e); pts.set(e.pointerId, cur);
+    if (pts.size === 1) {
+      const dx = cur.x - prev.x, dy = cur.y - prev.y; moved += Math.abs(dx) + Math.abs(dy);
+      if (moved > 6) {
+        wrap.classList.add("moving"); queue(dx, dy);
+        const t = performance.now(), dt = Math.max(1, t - lastT); lastT = t;
+        vel = { x: vel.x * .6 + dx / dt * .4, y: vel.y * .6 + dy / dt * .4 };
+      }
+    } else if (pts.size === 2 && pinch) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      moved += 99; wrap.classList.add("moving");
+      queue(mx - pinch.mx, my - pinch.my, d / pinch.d, mx, my);
+      pinch = { d, mx, my };
+    }
+  });
+  const up = e => {
+    const was = pts.has(e.pointerId); pts.delete(e.pointerId);
+    if (pts.size === 1) { pinch = null; vel = { x: 0, y: 0 }; return; }
+    if (pts.size) return;
+    pinch = null;
+    if (!was) return;
+    if (moved <= 6) {
+      const p = rel(e), t = performance.now();
+      if (lastTap && t - lastTap.t < 320 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 30) { lastTap = null; zoomBy(.5, p.x, p.y, 280); return; }  // double tap
+      lastTap = { t, x: p.x, y: p.y };
+      tapMap(e); return;
+    }
+    // momentum: keep gliding, slowing down, then redraw
+    if (frame) { cancelAnimationFrame(frame); flush(); }
+    if (performance.now() - lastT > 80 || Math.hypot(vel.x, vel.y) < .08 || REDUCED) return settle();
+    let t0 = performance.now();
+    const glide = t => {
+      const dt = Math.min(40, t - t0); t0 = t;
+      vel.x *= Math.pow(.94, dt / 16); vel.y *= Math.pow(.94, dt / 16);
+      LT.tx += vel.x * dt; LT.ty += vel.y * dt; clampLT();
+      if (needRedraw()) commit(); else applyLT();
+      if (Math.hypot(vel.x, vel.y) > .03) inert = requestAnimationFrame(glide); else { inert = 0; settle(); }
+    };
+    inert = requestAnimationFrame(glide);
+  };
+  wrap.addEventListener("pointerup", up);
+  wrap.addEventListener("pointercancel", e => { pts.delete(e.pointerId); pinch = null; if (!pts.size) settle(); });
+  wrap.addEventListener("wheel", e => {
+    e.preventDefault(); stopCam(); stopInertia();
+    const p = rel(e), dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+    wrap.classList.add("moving");
+    queue(0, 0, Math.exp(-dy * .0016), p.x, p.y);
+    clearTimeout(wheelT); wheelT = setTimeout(settle, 180);
+  }, { passive: false });
+  wrap.addEventListener("dblclick", e => { if (e.pointerType === "touch") return; const p = rel(e); zoomBy(.5, p.x, p.y, 280); });
+  $("zin").onclick = () => zoomBy(.6);
+  $("zout").onclick = () => zoomBy(1.6);
   $("zfit").onclick = () => fitAll();
 }
 function tapMap(e) {
+  if (!G || G.over) return;
   const t = document.elementFromPoint(e.clientX, e.clientY);
   if (!t) return;
   const pin = t.closest && t.closest(".pin"), u = t.closest && t.closest("[data-t]");
   const c = pin ? +pin.dataset.c : u ? OWN[+u.dataset.t] : null;
-  if (c == null || !CL[c].alive) return;
+  if (c == null || !CL[c] || !CL[c].alive) return;
   if (G.phase === "pick") selectPick(c, true);
-  else if (G.phase === "turn") selectTarget(c, true);
+  else if (G.phase === "turn") dockInfo(CL[c]);
 }
+// keyboard: Space or Enter spins a wheel; + and − zoom, 0 shows the whole map, arrow keys pan, Escape goes back in the side panel
+function onKey(e) {
+  if (!document.body.classList.contains("wd-playing") || !$("map") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (document.querySelector(".gsheet-wrap")) return;
+  const tag = (e.target.tagName || "").toLowerCase(), field = tag === "input" || tag === "textarea", btn = tag === "button" || tag === "a";
+  if ((e.key === " " || e.key === "Enter") && !field && !btn) { const ovOn = $("ov") && !$("ov").hidden, hub = [...document.querySelectorAll(ovOn ? "#ov .whub" : "#dock .whub")].find(b => !b.disabled && b.offsetParent); if (hub) { hub.click(); e.preventDefault(); return; } }
+  if ($("ov") && !$("ov").hidden) return;
+  if (e.key === "Escape" && $("back")) { $("back").click(); e.preventDefault(); return; }
+  if (field) return;
+  const step = 80, pan = (dx, dy) => { const v = viewNow(), k = kOf(v); camTo(clampView({ x: v.x + dx * k, y: v.y + dy * k, w: v.w, h: v.h }), 160); };
+  const act = { "+": () => zoomBy(.6), "=": () => zoomBy(.6), "-": () => zoomBy(1.6), "0": () => fitAll(),
+    ArrowLeft: () => pan(-step, 0), ArrowRight: () => pan(step, 0), ArrowUp: () => pan(0, -step), ArrowDown: () => pan(0, step) }[e.key];
+  if (!act) return;
+  if (e.key.startsWith("Arrow") && e.target.closest && e.target.closest(".dock")) return;  // arrows scroll the panel there
+  act(); e.preventDefault();
+}
+document.addEventListener("keydown", onKey);
 
 /* ---------- HUD + dock ---------- */
 function rules() {
   OP.sheet("How to play", `<ul class="wd-rules">
-    <li><b>Attack a neighbour.</b> Pick any club whose land touches yours. You play away, so they get a small home advantage.</li>
-    <li><b>The match</b> uses the same engine as Budget XI: each side's best XI from real ratings this season, big chances, saves, cards, extra time and penalties. Every match has a winner.</li>
-    <li><b>Win</b> and you take all of their land plus one of their players, picked at random (better players a little more often). If he improves your XI he goes straight in.</li>
-    <li><b>Form:</b> every win adds +0.02 to your side, up to +0.20.</li>
-    <li><b>The other clubs</b> fight too after each of your turns, and on Medium and Hard a big one may come for you. Win at home and their land is yours.</li>
-    <li><b>Lose once and the run is over.</b> Your score is the number of territories you hold.</li>
-    <li>Second-division ratings are scaled down by ${TIER2.toFixed(2)} so the two leagues compare fairly.</li></ul>`);
+    <li><b>Spin</b> the wheel to draw your opponent from the clubs whose land touches yours. Each has the same chance. They play at home.</li>
+    <li><b>Win</b> and all their land is yours. Then spin a second wheel to sign one of their 15 best players.</li>
+    <li><b>Lose</b> and you lose one of your four lives. Every third win gives one back. Lose them all and the run ends.</li>
+    <li><b>The other clubs</b> fight after each of your turns. On Medium and Hard a rival may attack you: lose at home and they take a territory.</li>
+    <li><b>Difficulty</b> sets your starting club: Easy one of the strongest third on the map, Medium the middle third, Hard the weakest third.</li>
+    <li class="wd-fine">Matches use the Budget XI engine with each club's best XI from this season's Overplay Ratings, on every difficulty. The home side gets +${HOME.toFixed(2)}; every win adds +${FORM.toFixed(2)} form, up to +${FORM_MAX.toFixed(2)}, for you and for every other club. Second-division ratings count ${TIER2.toFixed(2)} lower so the leagues compare fairly. Your score is the territories you hold at the end.</li></ul>`);
 }
 function sndBtn() {
   const b = $("snd"); if (!b) return;
   b.setAttribute("aria-pressed", SND.on);
-  b.innerHTML = SND.on ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  b.setAttribute("aria-label", SND.on ? "Sound on" : "Sound off");
+  b.innerHTML = SND.on ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
   b.onclick = () => { SND.on = !SND.on; store.set("wd.snd", SND.on); sndBtn(); if (SND.on) SND.tap(); };
 }
-function hud() {
+const pips = (n, max, lost = -1, gain = -1) => Array.from({ length: max }, (_, i) => `<i class="${i < n ? "on" : ""}${i === lost ? " lost" : ""}${i === gain ? " gain" : ""}"></i>`).join("");
+function hud(o = {}) {
   const h = $("hud"); if (!h) return;
   if (!G.me) { h.innerHTML = `<div class="hud-l"><button type="button" class="hbtn" id="quit" aria-label="Back to the menu">←</button><div><b>${MAPS[G.map].name}</b><small>${G.mode === "daily" ? "Daily · " : ""}${LVS[G.lv].name}</small></div></div>`; }
   else {
-    const c = CL[G.me], n = owned(G.me);
-    h.innerHTML = `<div class="hud-l"><button type="button" class="hbtn" id="quit" aria-label="Back to the menu">←</button>${crestImg(c.id, "hcr")}<div><b>${esc(nm(c))}</b><small>Team <span id="hstr">${f2(c.str)}</span>${form() > 0 ? ` <em class="hform" title="Form from your wins">+${form().toFixed(2)} form</em>` : ""}</small><span class="hmeter" aria-hidden="true"><i id="hmet" style="width:${meterW(c.str)}%"></i></span></div></div>
-      <div class="hud-r"><div><b>${n}<i>/${D.terr.length}</i></b><small>Territories</small></div><div><b>${G.wins}</b><small>Wins</small></div><div><b>${G.round}</b><small>Round</small></div></div>`;
+    const c = CL[G.me], n = owned(G.me), max = LVS[G.lv].lives, bump = G.lastN != null && n > G.lastN;
+    h.innerHTML = `<div class="hud-l"><button type="button" class="hbtn" id="quit" aria-label="Back to the menu (your run is saved)">←</button>${crestImg(c.id, "hcr")}<div><b>${esc(nm(c))}</b><small>Team <span id="hstr">${f2(c.str)}</span>${form() > 0 ? ` <em class="hform" title="Form from your wins">+${form().toFixed(2)} form</em>` : ""}</small><span class="hmeter" aria-hidden="true"><i id="hmet" style="width:${meterW(c.str)}%"></i></span></div></div>
+      <div class="hud-r"><div><b class="${bump ? "bump" : ""}">${n}<i>/${D.terr.length}</i></b><small>Territories</small></div><div aria-label="${plural(G.lives, "life", "lives")} left"><b class="lvs">${pips(G.lives, max, o.lost ? G.lives : -1, o.gain ? G.lives - 1 : -1)}</b><small>Lives</small></div><div><b>${G.round}</b><small>Round</small></div></div>`;
+    G.lastN = n;
   }
-  $("quit").onclick = () => { if (!G.me || G.over || confirm("Leave this run? It will be lost.")) { removeEventListener("resize", onResize); menu(); } };
+  $("quit").onclick = () => {
+    const saved = G.me && !G.over;
+    if (saved && G.phase === "turn") saveRun();
+    removeEventListener("resize", onResize); menu();
+    if (saved && loadSave()) OP.toast("Run saved. Resume it from here.");
+  };
 }
 const meterW = v => Math.max(4, Math.min(100, (v - 6.3) / (7.7 - 6.3) * 100)).toFixed(1);
-const dock = html => { const d = $("dockin"); d.innerHTML = html; d.scrollTop = 0; };
+const dock = (html, tall) => { const d = $("dockin"); if (!d) return false; d.innerHTML = html; d.scrollTop = 0; $("dock").classList.toggle("tall", !!tall); return true; };
 function strBar(a, b) {  // your strength vs theirs, as two bars from the middle
   const lo = 6.2, hi = 7.6, w = v => Math.max(6, Math.min(100, (v - lo) / (hi - lo) * 100));
-  return `<span class="sbar"><i class="a" style="width:${w(a) / 2}%"></i><i class="b" style="width:${w(b) / 2}%"></i></span>`;
+  return `<span class="sbar" aria-hidden="true"><i class="a" style="width:${w(a) / 2}%"></i><i class="b" style="width:${w(b) / 2}%"></i></span>`;
 }
-// how the fight looks once their home advantage is counted (no numbers: a plain read, not a prediction)
+// how the fight looks once their home advantage is counted (a plain read, not a prediction)
 const edge = (me, c) => me.str + lift() - (c.str + aiLift(c) + HOME);
 const cmpK = (me, c) => { const e = edge(me, c); return e > .06 ? "up" : e < -.06 ? "down" : "even"; };
 const cmpT = (me, c) => ({ up: "You're stronger", even: "Close fight", down: "They're stronger" })[cmpK(me, c)];
 function topPlayers(c, n = 3) { return c.xi.filter(s => !s.p.youth).sort((a, b) => b.p.r - a.p.r).slice(0, n).map(s => s.p); }
 function clubCard(c, extra = "") {
-  const tp = topPlayers(c);
-  return `<div class="cc"><div class="cc-h">${crestImg(c.id, "cc-cr")}<div><h3>${esc(nm(c))}</h3><p>${esc(c.venue)} · ${owned(c.id)} territor${owned(c.id) === 1 ? "y" : "ies"}</p></div><div class="cc-s"><b>${f2(c.str)}</b><small>Team</small></div></div>
-    <p class="cc-areas">${esc(terrOf(c.id).flatMap(t => D.terr[t].units).slice(0, 7).join(", "))}${terrOf(c.id).flatMap(t => D.terr[t].units).length > 7 ? "…" : ""}</p>
-    <ul class="cc-top">${tp.map(p => `<li><b>${p.r0.toFixed(1)}</b>${esc(p.full)}<small>${OP.roleShort(p)}</small></li>`).join("")}</ul>${extra}</div>`;
+  const tp = topPlayers(c), areas = terrOf(c.id).flatMap(t => D.terr[t].units).filter((u, i, a) => a.indexOf(u) === i);
+  return `<div class="cc"><div class="cc-h">${crestImg(c.id, "cc-cr")}<div><h3>${esc(nm(c))}</h3><p>${esc(c.venue)} · ${terrWord(owned(c.id))}</p></div><div class="cc-s"><b>${f2(c.str)}</b><small>Team</small></div></div>
+    <p class="cc-areas">${esc(areas.slice(0, 7).join(", "))}${areas.length > 7 ? ` and ${areas.length - 7} more` : ""}</p>
+    <ul class="cc-top">${tp.map(p => `<li><b>${p.r0.toFixed(1)}</b><span>${esc(p.full)}</span><small>${OP.roleShort(p)}</small></li>`).join("")}</ul>${extra}</div>`;
 }
 
 /* ---------- pick your club ---------- */
 function pickPhase() {
   G.phase = "pick";
-  const pool = G.pool ? G.pool.map(id => CL[id]) : Object.values(CL).sort((a, b) => b.str - a.str);
-  Object.values(CL).forEach(c => PINS[c.id].g.classList.toggle("dim", !!G.pool && !G.pool.includes(c.id)));
-  dock(`<div class="dk-h"><h2>Choose your club</h2><p>${G.pool ? "Today's three clubs. Same for everyone." : "Tap a crest on the map or pick from the list."}</p></div>
-    ${G.pool ? "" : `<div class="find"><input id="q" type="search" placeholder="Search ${Object.keys(CL).length} clubs" aria-label="Search clubs"></div>`}
-    <ul class="clist" id="clist">${pool.map(c => `<li><button type="button" data-c="${c.id}">${crestImg(c.id)}<span><b>${esc(nm(c))}</b><small>${esc(c.venue)}</small></span><em>${f2(c.str)}</em></button></li>`).join("")}</ul>`);
+  const daily = G.mode === "daily", pool = G.pool.map(id => CL[id]).sort((a, b) => b.str - a.str);
+  Object.values(CL).forEach(c => PINS[c.id].g.classList.toggle("dim", !G.pool.includes(c.id)));
+  dock(`<div class="dk-h"><h2>Choose your club</h2><p><b>${LVS[G.lv].name}:</b> ${LVS[G.lv].start.charAt(0).toLowerCase() + LVS[G.lv].start.slice(1)}${daily ? ". Today's three are the same for everyone." : ". Tap a crest on the map or pick from the list."}</p></div>
+    ${daily || pool.length < 8 ? "" : `<div class="find"><input id="q" type="search" placeholder="Search ${pool.length} clubs" aria-label="Search clubs" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`}
+    <ul class="clist" id="clist">${pool.map(c => `<li><button type="button" data-c="${c.id}">${crestImg(c.id)}<span><b>${esc(nm(c))}</b><small>${esc(c.venue)}</small></span><em aria-label="Team rating ${f2(c.str)}">${f2(c.str)}</em></button></li>`).join("")}</ul>
+    <p class="clist-none" id="cnone" hidden>No club matches that.</p>`);
   $("clist").onclick = e => { const b = e.target.closest("button"); if (b) selectPick(+b.dataset.c, false); };
   const q = $("q");
-  if (q) q.oninput = () => { const v = OP.norm(q.value.trim()); $("clist").querySelectorAll("li").forEach(li => { const c = CL[li.firstElementChild.dataset.c]; li.hidden = !!v && !OP.norm(nm(c) + " " + c.name + " " + c.venue).includes(v); }); };
+  if (q) q.oninput = () => { const v = OP.norm(q.value.trim()); let k = 0; $("clist").querySelectorAll("li").forEach(li => { const c = CL[li.firstElementChild.dataset.c]; li.hidden = !!v && !OP.norm(nm(c) + " " + c.name + " " + c.venue).includes(v); if (!li.hidden) k++; }); $("cnone").hidden = k > 0; };
   hud();
 }
 function selectPick(id, fromMap) {
-  if (G.pool && !G.pool.includes(id)) { OP.toast("Today's clubs are the three in the list"); return; }
+  if (G.pool && !G.pool.includes(id)) { OP.toast(G.mode === "daily" ? "Today's clubs are the three in the list" : `${LVS[G.lv].name}: ${LVS[G.lv].start.toLowerCase()}`); return; }
   const c = CL[id]; SND.tap();
   highlight([id]);
   camTo(vbFor(bbOf(terrOf(id)), .9));
   dock(`<div class="dk-h"><button type="button" class="dk-back" id="back">← All clubs</button></div>${clubCard(c)}
     <button class="gbtn wide" id="pickgo" type="button">Play as ${esc(nm(c))}</button>`);
   $("back").onclick = () => { highlight([]); pickPhase(); fitAll(); };
-  $("pickgo").onclick = () => { G.me = id; SND.whistle(); Object.values(CL).forEach(x => PINS[x.id].g.classList.remove("dim")); highlight([]); paintAll(); turn(true); };
+  $("pickgo").onclick = () => { G.me = id; G.pool = null; SND.whistle(); Object.values(CL).forEach(x => PINS[x.id].g.classList.remove("dim")); highlight([]); paintAll(); turn(true); };
+  if (!fromMap && !matchMedia("(pointer:coarse)").matches) $("pickgo").focus({ preventScroll: true });
 }
 function highlight(ids) {
-  const g = document.getElementById("gT"); g.innerHTML = "";
-  ids.forEach(id => terrOf(id).forEach(t => TU[t].forEach(u => el("path", { d: u.p.getAttribute("d"), class: "sel" }, g))));
+  const g = $("gT"); if (!g) return; g.innerHTML = "";
+  ids.forEach(id => outline(g, id, "sel"));
+}
+// one clean outline around a club's land: a wide stroke under a fill of the same paths hides every inner edge
+function outline(g, id, cls) {
+  const d = terrOf(id).flatMap(t => TU[t].map(u => u.p.getAttribute("d"))).join("");
+  const gg = el("g", { class: "tg " + cls, "data-c": id }, g), c = CL[id], mine = G.me && id === G.me;
+  el("path", { d, class: "tgo" }, gg);
+  el("path", { d, class: "tgf", style: `fill:${mine || !G.me ? c.col : c.tone}` }, gg);
+  if (mine) el("path", { d, class: "hz" }, gg);
+  el("path", { d, class: "tgp" }, gg);
+  return gg;
 }
 
-/* ---------- your turn ---------- */
+/* ---------- the draw wheel: who you play, and which player you sign ----------
+   Equal segments; the result is drawn first (with R, so a saved run can't redraw it) and the wheel is spun to land on it. */
+function makeWheel(root, items, o = {}) {
+  const n = items.length, seg = 360 / n, R0 = 100;
+  const arc = i => { if (n === 1) return `M0 ${-R0}A${R0} ${R0} 0 1 1 -.01 ${-R0}Z`; const a0 = (i * seg - 90) * Math.PI / 180, a1 = ((i + 1) * seg - 90) * Math.PI / 180; return `M0 0L${(R0 * Math.cos(a0)).toFixed(2)} ${(R0 * Math.sin(a0)).toFixed(2)}A${R0} ${R0} 0 ${seg > 180 ? 1 : 0} 1 ${(R0 * Math.cos(a1)).toFixed(2)} ${(R0 * Math.sin(a1)).toFixed(2)}Z`; };
+  root.innerHTML = `<div class="whl ${o.cls || ""}" style="--n:${n}">
+      <div class="wrot" id="${o.id || "wrot"}"><svg viewBox="-104 -104 208 208" aria-hidden="true"><circle r="103" class="wrim"/>${items.map((it, i) => `<path d="${arc(i)}" class="wseg" style="fill:${it.col}" data-i="${i}"/>`).join("")}<circle r="30" class="whubbg"/></svg>
+        ${items.map((it, i) => `<span class="wit" style="--a:${(i + .5) * seg}deg">${it.html}</span>`).join("")}</div>
+      <span class="wptr" aria-hidden="true"></span>
+      <button type="button" class="whub" aria-label="${esc(o.label || "Spin the wheel")}">Spin</button>
+    </div>`;
+  const rot = root.querySelector(".wrot"), hub = root.querySelector(".whub"), segs = [...root.querySelectorAll(".wseg")];
+  let a = -seg / 2 - (n > 1 ? seg * Math.floor(Math.random() * n) : 0), last = -1, spun = false;
+  const idxAt = r => Math.floor((((-r % 360) + 360) % 360) / seg) % n;
+  const set = () => { rot.style.transform = `rotate(${a}deg)`; rot.style.setProperty("--rot", a + "deg"); const i = idxAt(a); if (i !== last) { last = i; if (o.onIndex) o.onIndex(i); return true; } return false; };
+  set();
+  return {
+    hub, n,
+    // land on segment idx; resolves when the wheel has stopped there
+    spin(idx) {
+      if (spun) return Promise.resolve(); spun = true; hub.disabled = true; hub.textContent = "";
+      const A = (idx + .22 + .56 * Math.random()) * seg, base = a + 360 * (n > 1 ? 5 : 2), fin = base + ((((-A - base) % 360) + 360) % 360);
+      root.querySelector(".whl").classList.add("spinning");
+      const end = () => { a = fin; set(); root.querySelector(".whl").classList.replace("spinning", "landed"); segs.forEach((s, i) => s.classList.toggle("won", i === idx)); };
+      if (REDUCED) {
+        // no long spin: a short fade to the result
+        return new Promise(res => { const t0 = performance.now(); const f = t => { const p = Math.max(0, Math.min(1, (t - t0) / 360)); rot.style.opacity = p < .5 ? 1 - p * 2 : (p - .5) * 2; if (p >= .5 && a !== fin) end(); if (p < 1) requestAnimationFrame(f); else { rot.style.opacity = ""; res(); } }; requestAnimationFrame(f); });
+      }
+      const from = a, dur = 4300, t0 = performance.now();
+      return new Promise(res => {
+        const f = t => {
+          if (!rot.isConnected) return res();
+          const p = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 4);
+          a = from + (fin - from) * e; if (set()) SND.tick();
+          if (p < 1) requestAnimationFrame(f); else { end(); res(); }
+        };
+        requestAnimationFrame(f);
+      });
+    }
+  };
+}
+
+/* ---------- your turn: spin for your opponent ---------- */
 function turn(first) {
-  if (G.over) return;
-  G.phase = "turn"; G.sel = null; hud();
+  if (G.over || !$("map")) return;
+  G.phase = "turn"; G.sel = null; G.pending = null; hud();
+  saveRun();
   const me = CL[G.me], tg = rivals(G.me).map(id => CL[id]).sort((a, b) => a.str - b.str);
   targets(tg.map(c => c.id));
-  const log = G.log.length ? `<details class="news" ${G.logOpen ? "open" : ""}><summary>Around the map, round ${G.round - 1}</summary><ul>${G.log.map(newsLi).join("")}</ul></details>` : "";
-  dock(`<div class="dk-h"><h2>${first ? "Your first fight" : `Round ${G.round}`}</h2><p>${tg.length} neighbour${tg.length === 1 ? "" : "s"} to attack. You play away; they get home advantage.</p></div>
-    <ul class="tlist" id="tlist">${tg.map(c => `<li><button type="button" data-c="${c.id}">${crestImg(c.id)}<span class="tn"><b>${esc(nm(c))}</b><small>${owned(c.id)} territor${owned(c.id) === 1 ? "y" : "ies"}${c.signed.length ? ` · ${c.signed.length} signing${c.signed.length > 1 ? "s" : ""}` : ""}</small></span><span class="ts"><em>${f2(c.str)}</em>${strBar(me.str, c.str)}<small class="cmp ${cmpK(me, c)}">${cmpT(me, c)}</small></span></button></li>`).join("")}</ul>
-    <div class="dk-foot" id="dkfoot"><button class="gbtn wide" id="atk" type="button" disabled>Pick a club to attack</button></div>${log}`);
-  $("tlist").onclick = e => { const b = e.target.closest("button"); if (b) selectTarget(+b.dataset.c, false); };
+  const log = G.log.length ? `<details class="news" ${G.logOpen ? "open" : ""}><summary>Around the map last round</summary><ul>${G.log.map(newsLi).join("")}</ul></details>` : "";
+  const sub = tg.length === 1 ? `Only one club borders you, so there's no draw: you play them.` : first ? "Spin the wheel to draw a club that borders yours. Beat them and their land is yours, plus one of their players." : `Spin to draw your opponent from your ${plural(tg.length, "neighbour", "neighbours")}. They play at home.`;
+  dock(`<div class="dk-h"><h2>${first ? "Your first fight" : `Round ${G.round}`}</h2><p>${sub}</p></div>
+    <div class="wh" id="wh"></div>
+    <div class="wro" id="wro" aria-live="polite"></div>
+    <p class="wnote">${tg.length === 1 ? "Only one club borders you." : `Each of the ${tg.length} clubs has the same chance.`}</p>
+    <h3 class="dk-k">${tg.length === 1 ? "Your neighbour" : "On the wheel"}</h3><ul class="tlist" id="tlist" aria-label="Clubs on the wheel">${tg.map(c => `<li><button type="button" data-c="${c.id}">${crestImg(c.id)}<span class="tn"><b>${esc(nm(c))}</b><small>${terrWord(owned(c.id))}${c.signed.length ? ` · ${plural(c.signed.length, "signing", "signings")}` : ""}</small></span><span class="ts"><em aria-label="Team rating ${f2(c.str)}">${f2(c.str)}</em>${strBar(me.str + lift(), c.str + aiLift(c) + HOME)}<small class="cmp ${cmpK(me, c)}">${cmpT(me, c)}</small></span></button></li>`).join("")}</ul>${log}`, true);
+  const ro = c => `${crestImg(c.id, "wro-cr")}<span><b>${esc(nm(c))}</b><small>Team ${f2(c.str)} · ${terrWord(owned(c.id))}</small></span><small class="cmp ${cmpK(me, c)}">${cmpT(me, c)}</small>`;
+  let spinning = false;
+  const W = makeWheel($("wh"), tg.map(c => ({ col: c.col, html: `<span class="wcb">${crestImg(c.id)}</span>` })), {
+    cls: "atk", label: "Spin to draw your opponent",
+    onIndex: i => { const c = tg[i]; if (!spinning) return; $("wro").innerHTML = ro(c); document.querySelectorAll("#gT .tg").forEach(p => p.classList.toggle("on", +p.dataset.c === c.id)); document.querySelectorAll("#tlist button").forEach(b => b.classList.toggle("on", +b.dataset.c === c.id)); }
+  });
+  $("wro").innerHTML = `<span class="wro-idle">${TOUCH() ? "Tap Spin" : "Press Spin, or Space,"} to draw your opponent</span>`;
+  // only one club borders you: no draw needed, one button to play them
+  if (tg.length === 1) {
+    $("wh").innerHTML = ""; $("wh").hidden = true;
+    $("wro").innerHTML = `<span class="wro-k">Your opponent</span>` + ro(tg[0]); $("wro").classList.add("landed");
+    $("wro").insertAdjacentHTML("afterend", `<button class="gbtn wide" id="play1" type="button">Play ${esc(nm(tg[0]))}</button>`);
+    $("dockin").querySelectorAll(".wnote,.dk-k,#tlist").forEach(x => x.remove());
+    $("play1").onclick = () => { if (G.phase !== "turn") return; SND.whistle(); arrow(tg[0].id); attack(tg[0].id); };
+    document.querySelectorAll("#gT .tg").forEach(p => p.classList.add("on"));
+  }
+  W.hub.onclick = async () => {
+    if (G.phase !== "turn" || spinning) return;
+    spinning = true; G.phase = "spin"; SND.tap();
+    const idx = Math.floor(R() * tg.length), c = tg[idx];
+    W.hub.blur();
+    await W.spin(idx);
+    if (!$("wro") || G.phase !== "spin") return;
+    $("wro").innerHTML = ro(c); $("wro").classList.add("landed");
+    $("wro").insertAdjacentHTML("afterbegin", `<span class="wro-k">You play</span>`);
+    document.querySelectorAll("#gT .tg").forEach(p => p.classList.toggle("on", +p.dataset.c === c.id));
+    G.sel = c.id; SND.whistle();
+    await camTo(vbFor(bbOf(terrOf(c.id).concat(terrOf(G.me).filter(t => D.terr[t].adj.some(j => OWN[j] === c.id)))), .25), 550);
+    arrow(c.id);
+    await sleep(REDUCED ? 300 : 900);
+    if (G.phase !== "spin") return;
+    G.phase = "turn"; attack(c.id);
+  };
+  if ($("tlist")) $("tlist").onclick = e => { const b = e.target.closest("button"); if (b && G.phase === "turn") dockInfo(CL[+b.dataset.c]); };
   const det = $("dockin").querySelector(".news"); if (det) det.ontoggle = () => G.logOpen = det.open;
   const myT = terrOf(G.me), nbT = OWN.map((o, i) => tg.some(c => c.id === o) ? i : -1).filter(i => i >= 0);
   camTo(vbFor(bbOf(myT.concat(nbT)), .1));
-  if (first && !store.get("wd.seen", false)) { store.set("wd.seen", true); setTimeout(rules, 700); }
 }
 function targets(ids) {
-  const g = document.getElementById("gT"); g.innerHTML = "";
-  ids.forEach(id => terrOf(id).forEach(t => TU[t].forEach(u => el("path", { d: u.p.getAttribute("d"), class: "tgt", "data-c": id }, g))));
+  const g = $("gT"); if (!g) return; g.innerHTML = ""; arrow(null);
+  ids.forEach(id => outline(g, id, "tgt"));
   Object.values(CL).forEach(c => PINS[c.id].g.classList.toggle("tg", ids.includes(c.id)));
 }
-function selectTarget(id, fromMap) {
-  if (id === G.me) { dockInfo(CL[id]); return; }
-  const ok = rivals(G.me).includes(id);
-  if (!ok) { dockInfo(CL[id]); return; }
-  SND.tap(); G.sel = id;
-  document.querySelectorAll("#gT .tgt").forEach(p => p.classList.toggle("on", +p.dataset.c === id));
-  document.querySelectorAll("#tlist button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.c === id));
-  const b = $("atk"); b.disabled = false; b.textContent = `Attack ${nm(CL[id])}`; b.onclick = () => attack(id);
-  const li = $("tlist").querySelector(`[data-c="${id}"]`); if (li && fromMap) li.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  camTo(vbFor(bbOf(terrOf(id).concat(terrOf(G.me).filter(t => D.terr[t].adj.some(j => OWN[j] === id)))), .25));
+// an arrow from your nearest land to the club you play
+function arrow(id) {
+  const g = $("gA"); if (!g) return; g.innerHTML = "";
+  if (id == null) return;
+  const T = CL[id], near = terrOf(G.me).filter(t => D.terr[t].adj.some(j => OWN[j] === id));
+  if (!near.length) return;
+  const k = VB.w / svgW, tx = T.x + PINS[id].ox * k, ty = T.y + PINS[id].oy * k;
+  let b = null; near.forEach(t => { const q = D.terr[t], x = q.lx != null ? q.lx : (q.bb[0] + q.bb[2]) / 2, y = q.ly != null ? q.ly : (q.bb[1] + q.bb[3]) / 2, d = Math.hypot(x - tx, y - ty); if (!b || d < b.d) b = { x, y, d }; });
+  const mine = CL[G.me];
+  if (near.includes(homeOf(G.me))) { const d = Math.hypot(mine.x - tx, mine.y - ty); if (d < b.d * 1.4) b = { x: mine.x, y: mine.y, d }; }
+  const dx = tx - b.x, dy = ty - b.y, L = Math.hypot(dx, dy) || 1, cut = Math.min(L * .35, 19 * k);
+  const ex = tx - dx / L * cut, ey = ty - dy / L * cut, mx = (b.x + ex) / 2 - dy * .18, my = (b.y + ey) / 2 + dx * .18;
+  el("path", { d: `M${b.x} ${b.y}Q${mx} ${my} ${ex} ${ey}`, class: "arw-u" }, g);
+  el("path", { d: `M${b.x} ${b.y}Q${mx} ${my} ${ex} ${ey}`, class: "arw", "marker-end": "url(#arw)" }, g);
 }
 function dockInfo(c) {
-  const mine = c.id === G.me;
-  const keep = $("dockin").innerHTML;
-  dock(`<div class="dk-h"><button type="button" class="dk-back" id="back">← Back</button></div>${clubCard(c, mine ? `<p class="cc-note">Your club. ${c.signed.length ? `Signed so far: ${c.signed.map(p => esc(p.full)).join(", ")}.` : "No signings yet."}</p>` : `<p class="cc-note">Not your neighbour yet. Take the land in between first.</p>`)}`);
+  if (G.phase !== "turn") return;
+  const mine = c.id === G.me, nb = rivals(G.me).includes(c.id);
+  dock(`<div class="dk-h"><button type="button" class="dk-back" id="back">← Back to the wheel</button></div>${clubCard(c, mine ? `<p class="cc-note">Your club. ${c.signed.length ? `Signed so far: ${c.signed.map(p => esc(p.full)).join(", ")}.` : "No signings yet."}</p>` : nb ? `<p class="cc-note">On your wheel this round.</p>` : `<p class="cc-note">Not your neighbour yet. Take the land in between first.</p>`)}`);
   $("back").onclick = () => turn();
 }
 
 /* ---------- battle ---------- */
+const scoreTxt = (res, K) => `${res.g[K]}–${res.g[1 - K]}${res.pens ? `, ${res.pens[K]}–${res.pens[1 - K]} on penalties` : res.et ? " after extra time" : ""}`;
 async function attack(id) {
-  if (G.phase !== "turn") return;
-  G.phase = "match"; targets([]); highlight([]);
-  const res = fight(G.me, id);
+  if (G.phase !== "turn" || !CL[id] || !CL[id].alive) return;
+  const tok = G.tok;
+  G.phase = "match"; G.pending = id; saveRun(); targets([]); highlight([]);
+  const res = fight(G.me, id), won = res.win === 0;
+  if (!won) G.lives--;
   await camTo(vbFor(bbOf(terrOf(id)), .5), 500);
-  const won = await playMatch(G.me, id, res, 0);
-  if (!won) return gameOver(id, res, 0);
-  await afterWin(id, res, 0);
+  if (tok !== RUN) return;
+  await playMatch(G.me, id, res, 0);
+  if (tok !== RUN) return;
+  G.pending = null;
+  G.hist.push({ o: id, K: 0, w: won ? 1 : 0, s: scoreTxt(res, 0) });
+  if (won) return afterWin(id, res, 0);
+  hud({ lost: true });
+  if (G.lives <= 0) return gameOver(id, res, 0);
+  aiPhase();
 }
 async function afterWin(opp, res, K) {
-  G.wins++; G.beaten.push({ id: opp, res, K });
+  const tok = G.tok, L = LVS[G.lv];
+  G.wins++;
+  const back = G.wins % L.regen === 0 && G.lives < L.lives;
+  if (back) G.lives++;
   const cq = conquer(G.me, opp);
   await capture(cq.T, G.me, opp);
-  hud();
+  if (tok !== RUN) return;
+  hud({ gain: back });
+  if (back) OP.toast(`Life back: every ${L.regen === 3 ? "third" : L.regen + "th"} win earns one`, 2600);
   await reveal(cq, opp);
+  if (tok !== RUN) return;
   if (OWN.every(o => o === G.me)) return gameOver(null, res, K, true);
   if (K === 1) { G.round++; turn(); }  // a defence ends the round
   else aiPhase();
@@ -917,220 +1353,283 @@ function momentum(res, K) {
   const last = res.et ? 120 : 90, v = new Float32Array(last + 1), base = Math.max(-.45, Math.min(.45, (res.xg[K] - res.xg[1 - K]) / (res.xg[0] + res.xg[1]))) * .6;
   const imp = [];
   res.ev.forEach(e => {
-    let s = e.side; if (e.k === "save" && !/^Penalty saved/.test(e.txt)) s = 1 - s;
-    const sign = s === K ? 1 : -1, w = e.goal ? 1 : e.k === "red" ? -.5 : e.k === "yel" ? -.12 : .6;
-    imp.push([e.m, sign * w]);
+    const sign = attSide(e) === K ? 1 : -1, w = e.goal ? 1 : e.k === "red" ? -.5 : e.k === "yel" ? -.12 : .6;
+    imp.push([e.m, (e.k === "red" || e.k === "yel" ? (e.side === K ? 1 : -1) : sign) * w]);
   });
   const ph = Math.random() * 6;
   for (let t = 0; t <= last; t++) {
     let x = base + Math.sin(t / 5.3 + ph) * .14 + Math.sin(t / 2.1 + ph * 2) * .07;
-    imp.forEach(([m, w]) => { const d = t - m; x += w * (d <= 0 ? Math.exp(d / 3.5) : Math.exp(-d / 2)) ; });
+    imp.forEach(([m, w]) => { const d = t - m; x += w * (d <= 0 ? Math.exp(d / 3.5) : Math.exp(-d / 2)); });
     v[t] = Math.max(-1, Math.min(1, x));
   }
   return v;
 }
-function momPath(v, top) {
+// the side that had the chance (a save is logged for the keeper's side, a saved penalty for the taker's)
+const attSide = e => e.k === "save" && !/^Penalty saved/.test(e.txt) ? 1 - e.side : e.side;
+const CHANCE = { goal: 1, pen: 1, save: 1, post: 1, miss: 1, var: 1 };
+function momPath(v) {
   let d = `M0 20`;
   for (let t = 0; t < v.length; t++) d += `L${t} ${(20 - v[t] * 18).toFixed(1)}`;
   return d + `L${v.length - 1} 20Z`;
 }
 const legible = (c, alt) => { const h = c.replace("#", ""), r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16), l = .299 * r + .587 * g + .114 * b; return l < 55 ? alt : c; };
+// line-ups on a small pitch, attacking upwards: the 4-3-3 the best XI is built in
+const SPOTS = [[50, 89], [13, 66], [37, 70], [63, 70], [87, 66], [19, 44], [50, 47], [81, 44], [17, 19], [50, 14], [83, 19]];
+const shortName = p => { if (p.youth) return "Academy"; const n = String(p.name || p.full || "").replace(/^(?:\p{Lu}\.\s*)+/u, "").trim(); const w = n.split(/\s+/); if (w.length < 2) return n; return /^(J[uú]nior|Neto|Filho|Jr\.?)$/i.test(w[w.length - 1]) ? w[0] : w.slice(/^(de|da|van|von|di|del|le|la|el|ter|ten|dos|das)$/i.test(w[w.length - 2]) ? -2 : -1).join(" "); };
+function pitchHtml(t, side, mine) {
+  return `<div class="lpitch">${t.map((s, i) => { const [x, y] = SPOTS[i] || [50, 50], p = s.p; return `<div class="lspot${p.youth ? " yth" : ""}" id="ls-${side}-${i}" style="left:${x}%;top:${y}%"><span class="ldot">${(p.r0 || p.r).toFixed(1)}${p.from && mine ? `<img class="lfrom" src="${crestSrc(p.from)}" alt="" title="Signed from ${esc(nm(CL[p.from]))}">` : ""}</span><b title="${esc(p.full)}">${esc(shortName(p))}</b><i class="lev"></i></div>`; }).join("")}</div>`;
+}
 function playMatch(a, d, res, K) {
   return new Promise(done => {
-    const me = CL[G.me], op = CL[K === 0 ? d : a], last = res.et ? 120 : 90, v = momentum(res, K);
+    const tok = G.tok, me = CL[G.me], op = CL[K === 0 ? d : a], last = res.et ? 120 : 90, v = momentum(res, K);
     const ov = $("ov"); ov.hidden = false; ov.className = "ov on";
     const where = CL[d].venue, opc = legible(op.col, op.k2 && op.k2 !== "#e9e6f1" ? op.k2 : "#ff8a6b");
-    ov.innerHTML = `<div class="mx" role="dialog" aria-modal="true" aria-label="Match">
-      <div class="mx-top"><span>${K === 0 ? "Away at" : "Home at"} ${esc(where)}</span><div class="spd" role="group" aria-label="Speed">${[1, 2, 4].map(s => `<button type="button" data-s="${s}" aria-pressed="${S.speed === s}">${s}×</button>`).join("")}</div><button type="button" class="skip" id="skip">Skip</button></div>
-      <div class="sb"><div class="t">${crestImg(me.id, "sbc")}<span>${esc(nm(me))}</span><small>${f2(me.str)}</small></div><div class="score" id="sc">0 – 0</div><div class="t">${crestImg(op.id, "sbc")}<span>${esc(nm(op))}</span><small>${f2(op.str)}</small></div></div>
+    const myT = K === 0 ? res.A : res.B, opT = K === 0 ? res.B : res.A;
+    const finalLoss = res.win !== K && (G.lives <= 0 || (K === 1 && owned(G.me) <= 1));
+    ov.innerHTML = `<div class="mx" role="dialog" aria-modal="true" aria-label="Match: ${esc(nm(me))} against ${esc(nm(op))}">
+      <div class="mx-main">
+      <div class="mx-top"><span>${K === 0 ? "Away at" : "At home,"} ${esc(where)}</span><div class="spd" role="group" aria-label="Match speed">${[1, 2, 4].map(s => `<button type="button" data-s="${s}" aria-pressed="${S.speed === s}">${s}×</button>`).join("")}</div><button type="button" class="skip" id="skip">Skip</button></div>
+      <div class="sb"><div class="t" id="sb${K}">${crestImg(me.id, "sbc")}<span>${esc(nm(me))}</span><small>${f2(me.str)}</small></div><div class="score" id="sc" aria-live="polite">0 – 0</div><div class="t" id="sb${1 - K}">${crestImg(op.id, "sbc")}<span>${esc(nm(op))}</span><small>${f2(op.str)}</small></div></div>
       <div class="clock" id="clk">Kick-off</div>
       <svg class="mom" viewBox="0 0 ${last} 40" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="mcT"><rect x="0" y="0" width="${last}" height="20"/></clipPath><clipPath id="mcB"><rect x="0" y="20" width="${last}" height="20"/></clipPath><clipPath id="mcR"><rect id="mrev" x="0" y="0" width="0" height="40"/></clipPath></defs>
         <g clip-path="url(#mcR)"><path d="${momPath(v)}" fill="#c3b2ff" clip-path="url(#mcT)"/><path d="${momPath(v)}" fill="${opc}" clip-path="url(#mcB)"/></g>
         <line x1="0" y1="20" x2="${last}" y2="20" stroke="#ffffff30" stroke-width=".4"/><line x1="45" y1="2" x2="45" y2="38" stroke="#ffffff22" stroke-width=".4" stroke-dasharray="1 1"/>${res.et ? `<line x1="90" y1="2" x2="90" y2="38" stroke="#ffffff22" stroke-width=".4" stroke-dasharray="1 1"/>` : ""}</svg>
+      <div class="mtabs" role="tablist" aria-label="Match view"><button type="button" role="tab" id="tabF" aria-selected="true" aria-controls="feed">Match</button><button type="button" role="tab" id="tabL" aria-selected="false" aria-controls="lu">Line-ups</button></div>
       <div class="pens" id="pens" hidden></div>
-      <ul class="feed" id="feed"></ul>
-      <div id="vd"></div></div>`;
+      <ul class="feed" id="feed" role="tabpanel" aria-labelledby="tabF"></ul>
+      <div id="vd" aria-live="polite"></div></div>
+      <div class="mx-lu" id="lu" role="tabpanel" aria-labelledby="tabL"><div class="lu-t"><p>${crestImg(me.id)}<span>${esc(nm(me))}</span></p>${pitchHtml(myT, K, true)}</div><div class="lu-t"><p>${crestImg(op.id)}<span>${esc(nm(op))}</span></p>${pitchHtml(opT, 1 - K, false)}</div></div>
+    </div>`;
+    const mx = ov.querySelector(".mx");
     ov.querySelector(".spd").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.speed = +b.dataset.s; store.set("wd.speed", S.speed); ov.querySelectorAll(".spd button").forEach(x => x.setAttribute("aria-pressed", x === b)); };
-    const g = [0, 0], name = s => s === K ? "You" : esc(nm(op));
+    const tab = l => { mx.classList.toggle("show-lu", l); $("tabF").setAttribute("aria-selected", !l); $("tabL").setAttribute("aria-selected", l); };
+    $("tabF").onclick = () => tab(false); $("tabL").onclick = () => tab(true);
+    const g = [0, 0], name = s => s === K ? "You" : esc(nm(op)), club = s => esc(nm(s === K ? me : op));
     const score = () => { const sc = $("sc"); sc.textContent = `${g[K]} – ${g[1 - K]}`; sc.classList.remove("flash"); void sc.offsetWidth; sc.classList.add("flash"); };
     const line = (cls, mn, html) => $("feed").insertAdjacentHTML("afterbegin", `<li class="${cls}"><span class="mn">${mn}</span><span>${html}</span></li>`);
     const clockTxt = m => m === 45 ? "Half-time" : m === 90 ? (res.et ? "90' · level, extra time" : "Full time") : m === 105 ? "Extra time, half-time" : m === 120 ? (res.pens ? "120' · penalties" : "Full time, after extra time") : (m > 90 ? "ET " : "") + m + "'";
-    let m = 0, timer = 0, skipping = false, finished = false;
-    const minute = quiet => {
-      m++;
-      $("clk").textContent = clockTxt(m);
-      $("mrev").setAttribute("width", m);
-      if (m === 91) line("nt", "90'", "Still level: 30 minutes of extra time");
-      res.ev.filter(e => e.m === m).forEach(e => {
-        if (e.goal) { g[e.side]++; score(); if (!quiet) SND.goal(); }
-        else if (!quiet && (e.k === "save" || e.k === "post" || e.k === "miss")) SND.chance();
-        else if (!quiet && (e.k === "yel" || e.k === "red")) SND.card();
-        line(e.goal ? (e.side === K ? "me" : "op") : "nt", e.m + "'", `${ICON[e.k]} ${esc(e.txt)} · ${name(e.side)}`);
-      });
+    // mark an event on the pitch: goals and cards stay, saves flash
+    const spot = (slot, side, cls, keep) => {
+      if (!slot) return; const t = side === 0 ? res.A : res.B, i = t.indexOf(slot); if (i < 0) return;
+      const s = $(`ls-${side}-${i}`); if (!s) return;
+      if (cls === "sc") { const n = (+s.dataset.g || 0) + 1; s.dataset.g = n; s.classList.add("sc"); s.querySelector(".lev").textContent = n > 1 ? n : ""; }
+      else if (keep) s.classList.add(cls);
+      else { s.classList.remove(cls); void s.offsetWidth; s.classList.add(cls); setTimeout(() => s.classList.remove(cls), 900); }
     };
-    const run = () => { if (skipping) return; minute(false); if (m >= last) return after(); timer = setTimeout(run, (m === 45 || m === 90 ? 600 : 118) / S.speed); };
-    const after = () => { clearTimeout(timer); if (res.pens) shoot(); else verdict(); };
+    let skipping = false, finished = false, penFast = false, wake = null;
+    const wait = ms => (skipping || tok !== RUN) ? Promise.resolve() : new Promise(r => { const t = setTimeout(r, ms); wake = () => { clearTimeout(t); r(); }; });
+    const show = (e, quiet) => {
+      if (e.goal) { g[e.side]++; score(); if (!quiet) SND.goal(); spot(e.who, e.side, "sc"); }
+      else if (e.k === "yel") { spot(e.c, e.side, "yc", true); if (!quiet) SND.card(); }
+      else if (e.k === "red") { spot(e.c, e.side, "rc", true); if (!quiet) SND.card(); }
+      else { if (!quiet) SND.chance(); if (e.k === "save" && e.gk) spot(e.gk, 1 - attSide(e), "sv"); }
+      line(e.goal ? (e.side === K ? "me" : "op") : "nt", e.m + "'", `${ICON[e.k]} ${esc(e.txt)} · ${name(e.side)}`);
+    };
+    const hot = s => { ["sb0", "sb1"].forEach(i => { const x = $(i); if (x) x.classList.toggle("hot", s != null && i === "sb" + s); }); };
     $("skip").onclick = () => {
       if (finished) return;
-      if (m < last) { skipping = true; clearTimeout(timer); while (m < last) minute(true); after(); }
-      else if (res.pens && !finished) { penFast = true; }
+      if (!skipping) { skipping = true; if (wake) wake(); }
+      else if (res.pens) { penFast = true; if (wake) wake(); }
     };
-    let penFast = false;
-    const shoot = () => {
-      const p = [0, 0], box = $("pens"); box.hidden = false; let i = 0;
+    const run = async () => {
+      await wait(500 / S.speed);
+      for (let m = 1; m <= last; m++) {
+        if (tok !== RUN) return;
+        const evs = res.ev.filter(e => e.m === m), big = evs.find(e => CHANCE[e.k]);
+        $("mrev").setAttribute("width", m);
+        if (big && !skipping) {
+          // the build-up: the clock stops on the chance for a moment before you see how it ends
+          const s = attSide(big);
+          $("clk").textContent = `${m > 90 ? "ET " : ""}${m}' · ${/^Penalty/.test(big.txt) || big.k === "pen" ? "Penalty" : "Chance"} for ${club(s)}`;
+          $("clk").classList.add("hot"); hot(s); SND.build();
+          await wait(Math.round(760 / Math.sqrt(S.speed)));
+          $("clk").classList.remove("hot"); hot(null);
+        }
+        $("clk").textContent = clockTxt(m);
+        if (m === 91) line("nt", "90'", "Still level: 30 minutes of extra time");
+        evs.forEach(e => show(e, skipping));
+        const late = m >= 80 && Math.abs(g[0] - g[1]) <= 1, pause = m === 45 || m === 90 || m === 105 ? 700 : 118 * (late ? 1.6 : 1);
+        await wait((pause + (big && big.goal && !skipping ? 650 : 0)) / S.speed);
+      }
+      if (tok !== RUN) return;
+      if (res.pens) { skipping = false; await shoot(); }
+      if (tok !== RUN) return;
+      verdict();
+    };
+    const shoot = async () => {
+      const p = [0, 0], box = $("pens"); box.hidden = false;
       line("nt", "Pens", "Still level after 120 minutes: penalties");
-      $("skip").textContent = "Skip";
-      const step = () => {
-        const x = res.kicks[i++]; if (x.ok) p[x.side]++;
-        box.innerHTML = [K, 1 - K].map(k => `<div><b>${name(k)}</b><span>${res.kicks.slice(0, i).filter(y => y.side === k).map(y => `<i class="${y.ok ? "ok" : "no"}" aria-label="${y.ok ? "scored" : "missed"}"></i>`).join("")}</span></div>`).join("");
+      $("skip").textContent = "Skip shootout";
+      await wait(600 / S.speed);
+      for (let i = 0; i < res.kicks.length; i++) {
+        if (tok !== RUN) return;
+        const x = res.kicks[i];
+        if (!penFast) { $("clk").textContent = `Penalties ${p[K]} – ${p[1 - K]} · ${x.side === K ? "you" : esc(nm(op))} to shoot`; hot(x.side); await (penFast ? Promise.resolve() : new Promise(r => { const t = setTimeout(r, 520 / Math.sqrt(S.speed)); wake = () => { clearTimeout(t); r(); }; })); hot(null); }
+        if (x.ok) p[x.side]++;
+        box.innerHTML = [K, 1 - K].map(k => `<div><b>${name(k)}</b><span>${res.kicks.slice(0, i + 1).filter(y => y.side === k).map(y => `<i class="${y.ok ? "ok" : "no"}" role="img" aria-label="${y.ok ? "scored" : "missed"}"></i>`).join("")}</span></div>`).join("");
         $("clk").textContent = `Penalties ${p[K]} – ${p[1 - K]}`;
         if (!penFast) x.ok ? SND.goal() : SND.chance();
         line(x.ok ? (x.side === K ? "me" : "op") : "nt", "Pen", `${ICON[x.ok ? "pen" : x.saved ? "save" : "miss"]} ${esc(x.who)} ${x.ok ? "scores" : x.saved ? `is denied by ${esc(x.gk)}` : "misses the target"} · ${name(x.side)}`);
-        if (i < res.kicks.length) setTimeout(step, penFast ? 60 : 720 / Math.sqrt(S.speed)); else setTimeout(verdict, penFast ? 100 : 500);
-      };
-      setTimeout(step, 600 / S.speed);
+        if (!penFast) await new Promise(r => { const t = setTimeout(r, 560 / Math.sqrt(S.speed)); wake = () => { clearTimeout(t); r(); }; });
+      }
+      await sleep(penFast ? 100 : 400);
     };
     const verdict = () => {
-      finished = true;
+      finished = true; hot(null);
       const won = res.win === K, a2 = res.g[K], b2 = res.g[1 - K], how = res.pens ? ` on penalties ${res.pens[K]}–${res.pens[1 - K]}` : res.et ? " after extra time" : "";
       $("skip").hidden = true; ov.querySelector(".spd").hidden = true;
       won ? SND.win() : SND.lose();
-      $("vd").innerHTML = `<div class="verdict pop ${won ? "w" : "l"}"><h3>${won ? (K === 0 ? "Conquered" : "Defended") : "Knocked out"}</h3><p class="how">${a2}–${b2}${how}</p><p class="why2">${esc(explain(res, K, nm(op)))}</p><button class="gbtn" id="vgo" type="button">${won ? `Take ${esc(nm(op))}'s land` : "See your run"}</button></div>`;
+      const h = won ? (K === 0 ? "Conquered" : "Defended") : finalLoss ? "Knocked out" : K === 0 ? "Beaten" : "Beaten at home";
+      const cost = won || finalLoss ? "" : `<p class="cost">${K === 1 ? `${esc(nm(op))} take one of your territories. ` : ""}You lose a life: <span class="lvs">${pips(G.lives, LVS[G.lv].lives, G.lives)}</span> ${plural(G.lives, "life", "lives")} left.</p>`;
+      $("vd").innerHTML = `<div class="verdict pop ${won ? "w" : "l"}"><h3>${h}</h3><p class="how">${a2}–${b2}${how}</p><p class="why2">${esc(explain(res, K, nm(op)))}</p>${cost}<button class="gbtn" id="vgo" type="button">${won ? `Take ${esc(nm(op))}'s land` : finalLoss ? "See your run" : "Continue"}</button></div>`;
+      tab(false);
       $("vd").scrollIntoView({ block: "nearest" });
       $("vgo").onclick = () => { ov.hidden = true; ov.className = "ov"; ov.innerHTML = ""; done(won); };
       $("vgo").focus({ preventScroll: true });
     };
     SND.whistle();
-    timer = setTimeout(run, 500);
+    if (!matchMedia("(pointer:coarse)").matches) $("skip").focus({ preventScroll: true });
+    run();
   });
 }
 
 /* ---------- capture animation: the winner's colour floods out from the battle ---------- */
 let fxRunning = [];
 function stopFx() { fxRunning.forEach(cancelAnimationFrame); fxRunning = []; }
-function capture(T, w, l, ms = 750) {
+function capture(T, w, l, ms = 750, from) {
   const fx = $("gFX"); if (!fx) return Promise.resolve();
-  const L = CL[l], ox = L.x, oy = L.y, W = CL[w];
+  const L = CL[l], o = from || L, ox = o.x, oy = o.y, W = CL[w];
   let maxd = 0; T.forEach(t => { const b = D.terr[t].bb; [[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]]].forEach(([x, y]) => maxd = Math.max(maxd, Math.hypot(x - ox, y - oy))); });
   const id = "cp" + Math.random().toString(36).slice(2, 8);
   const cp = el("clipPath", { id }, fx), circ = el("circle", { cx: ox, cy: oy, r: 0 }, cp);
   const g = el("g", { "clip-path": `url(#${id})` }, fx);
   T.forEach(t => TU[t].forEach(u => el("path", { d: u.p.getAttribute("d"), fill: W.col, stroke: W.col, "stroke-width": .6 }, g)));
   const ring = el("circle", { cx: ox, cy: oy, r: 0, class: "shock" }, fx);
-  const pin = PINS[l]; pin.g.classList.add("fall");
+  const pin = from ? null : PINS[l]; if (pin) pin.g.classList.add("fall");
   SND.capture();
+  if (w === G.me || (from && l === G.me)) floatTxt(ox, oy, w === G.me ? `+${T.length}` : `−${T.length}`, w === G.me ? "gain" : "loss");
   if (REDUCED) ms = 1;
   return new Promise(res => {
     const t0 = performance.now();
     const f = t => {
-      const p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3);
+      const p = Math.max(0, Math.min(1, (t - t0) / ms)), e = 1 - Math.pow(1 - p, 3);
       circ.setAttribute("r", maxd * e + 1); ring.setAttribute("r", maxd * e + 1); ring.style.opacity = 1 - p;
-      if (p < 1) fxRunning.push(requestAnimationFrame(f));
-      else { T.forEach(paintTerr); paintBorders(); pin.g.classList.remove("fall"); paintPins(); cp.remove(); g.remove(); ring.remove(); res(); }
+      if (p < 1 && $("map")) fxRunning.push(requestAnimationFrame(f));
+      else { if ($("map")) { T.forEach(paintTerr); paintBorders(); if (pin) pin.g.classList.remove("fall"); paintPins(); } cp.remove(); g.remove(); ring.remove(); res(); }
     };
     fxRunning.push(requestAnimationFrame(f));
   });
 }
+// "+3" rising from a conquest (or "−1" when you lose ground), kept the same size on screen
+function floatTxt(x, y, txt, cls) {
+  const fx = $("gFX"); if (!fx) return;
+  const k = VB.w / svgW, t = el("text", { x, y, class: "ftx " + cls, "font-size": 30 * k, "text-anchor": "middle" }, fx); t.textContent = txt;
+  if (REDUCED) { setTimeout(() => t.remove(), 1200); return; }
+  const t0 = performance.now(), f = n => { const p = Math.max(0, Math.min(1, (n - t0) / 1300)); t.setAttribute("y", y - 34 * k * (1 - Math.pow(1 - p, 2))); t.style.opacity = p < .7 ? 1 : 1 - (p - .7) / .3; if (p < 1) fxRunning.push(requestAnimationFrame(f)); else t.remove(); };
+  fxRunning.push(requestAnimationFrame(f));
+}
 
-/* ---------- player reveal ---------- */
-const tier = r => r >= 7.3 ? "gold" : r >= 6.95 ? "silver" : "bronze";
+/* ---------- the player draw: spin for one of the beaten club's top 15 ---------- */
 function reveal(cq, from) {
   return new Promise(done => {
-    const p = cq.p, me = CL[G.me], F = CL[from];
+    const p = cq.p, F = CL[from], pool = cq.pool || [];
     if (!p) { OP.toast(`${nm(F)} had no players left to sign`); return done(); }
     const ov = $("ov"); ov.hidden = false; ov.className = "ov on rvo";
-    const into = cq.slot ? `Straight into your XI at <b>${esc(cq.slot.lb === "CM" ? OP.roleShort(p) : cq.slot.lb)}</b>${cq.replaced && !cq.replaced.youth ? `, ahead of ${esc(cq.replaced.full)}` : cq.replaced && cq.replaced.youth ? ", replacing an academy kid" : ""}.` : `Joins your squad as cover. Your XI is stronger without him for now.`;
-    const fc = (window.OPFace && OPFace.has(p.id)) ? OPFace.credit(p.id) : "";
-    ov.innerHTML = `<div class="rv" role="dialog" aria-modal="true" aria-label="New signing">
-      <p class="rv-k">Signed from ${crestImg(F.id, "rvk")} ${esc(nm(F))}</p>
-      <button type="button" class="card t-${tier(p.r0)}" id="card" aria-label="Reveal the player">
-        <span class="c-in">
-          <span class="c-back">${crestImg(F.id, "cb-cr")}<i>Tap to reveal</i></span>
-          <span class="c-front">
-            <span class="c-r"><b>${p.r0.toFixed(1)}</b><small>${OP.roleShort(p)}</small></span>
-            <span class="c-face">${window.OPFace ? OPFace.html(p.id, p.full, 132) : ""}</span>
-            ${tier(p.r0) !== "bronze" ? `<span class="c-tag">${tier(p.r0) === "gold" ? "Star signing" : "Quality signing"}</span>` : ""}
-            <span class="c-n">${esc(p.full)}</span>
-            <span class="c-m">${p.flag ? `<img class="flag" src="https://flagcdn.com/${esc(p.flag)}.svg" alt="">` : ""}<span>${esc(p.nat || "")}</span><span class="c-dot"></span><span>${p.age ? p.age + " yrs" : ""}</span></span>
-            <span class="c-st"><span><b>${p.apps || 0}</b>apps</span><span><b>${p.g || 0}</b>goals</span><span><b>${p.a || 0}</b>assists</span></span>
-            <span class="c-from">${crestImg(F.id, "cf-cr")}${esc(nm(F))}</span>
-          </span>
-        </span>
-      </button>
-      <div class="rv-out" id="rvout" hidden>
-        <p class="rv-into">${into}</p>
-        <p class="rv-str"><span>Team</span><b id="rvb">${f2(cq.before)}</b><svg viewBox="0 0 24 12" width="22" height="12" aria-hidden="true"><path d="M2 6h18M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b class="up" id="rva">${f2(cq.before)}</b><em id="rvd"></em></p>
+    const face = (q, s) => window.OPFace ? OPFace.html(q.id, q.full, s) : "";
+    const n = pool.length;
+    ov.innerHTML = `<div class="rv" role="dialog" aria-modal="true" aria-label="Draw a player from ${esc(nm(F))}">
+      <p class="rv-k">${crestImg(F.id, "rvk")}<span><b>+${terrWord(cq.T.length)}</b> · now take one of ${esc(nm(F))}'s ${n === TOPN ? "top 15" : n === 1 ? "players" : `top ${n}`}</span></p>
+      <div class="wh pw" id="pwh"></div>
+      <div class="wro pro" id="pro" aria-live="polite"><span class="wro-idle">${TOUCH() ? "Tap Spin" : "Press Spin, or Space,"} to draw your player</span></div>
+      <p class="wnote">${n === 1 ? "Only one rated player is left." : `Each of their top ${n} players by Overplay Rating has the same chance.`}</p>
+      <div class="rv-out" id="rvout" hidden></div></div>`;
+    const ro = q => `${face(q, 44)}<span><b>${esc(q.full)}</b><small>${OP.roleShort(q)}${q.age ? ` · ${q.age} yrs` : ""}${q.nat ? ` · ${esc(q.nat)}` : ""}</small></span><em>${q.r0.toFixed(1)}</em>`;
+    let spinning = false;
+    const W = makeWheel($("pwh"), pool.map((q, i) => ({ col: i % 2 ? "#1c1146" : "#281a5e", html: `<span class="wpf">${face(q, 30)}<b>${q.r0.toFixed(1)}</b></span>` })), {
+      cls: "ply", id: "pwrot", label: `Spin to draw a player from ${nm(F)}`,
+      onIndex: i => { if (spinning && $("pro")) $("pro").innerHTML = ro(pool[i]); }
+    });
+    W.hub.onclick = async () => {
+      if (spinning) return; spinning = true; SND.tap(); W.hub.blur();
+      await W.spin(cq.idx);
+      if (!$("pro")) return;
+      SND.flip();
+      $("pro").innerHTML = `<span class="wro-k">You sign</span>` + ro(p); $("pro").classList.add("landed");
+      const into = cq.slot ? `Straight into your XI at <b>${esc(cq.slot.lb === "CM" ? OP.roleShort(p) : cq.slot.lb)}</b>${cq.replaced && !cq.replaced.youth ? `, ahead of ${esc(cq.replaced.full)}` : cq.replaced && cq.replaced.youth ? ", replacing an academy kid" : ""}.` : `Joins your squad as cover. Your XI is stronger without him for now.`;
+      const fc = (window.OPFace && OPFace.has(p.id)) ? OPFace.credit(p.id) : "";
+      const out = $("rvout");
+      out.innerHTML = `<p class="rv-into">${into} ${p.apps ? `This season: ${plural(p.apps, "app", "apps")}, ${plural(p.g || 0, "goal", "goals")}, ${plural(p.a || 0, "assist", "assists")}.` : ""}</p>
+        <p class="rv-str"><span>Team</span><b>${f2(cq.before)}</b><svg viewBox="0 0 24 12" width="22" height="12" aria-hidden="true"><path d="M2 6h18M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><b class="up" id="rva">${f2(cq.before)}</b><em id="rvd"></em></p>
         ${fc ? `<p class="rv-cred">${esc(fc)} · <a href="credits.html">credits</a></p>` : ""}
-        <button class="gbtn" id="rvgo" type="button">Continue</button>
-      </div></div>`;
-    const card = $("card"); let flipped = false;
-    const flip = () => {
-      if (flipped) return; flipped = true; card.classList.add("flip"); SND.flip();
-      const tr = tier(p.r0); if (tr === "gold") { SND.win(); setTimeout(() => sparks(card), 350); } else if (tr === "silver") SND.tone(1568, .4, { v: .05, at: .25 });
-      setTimeout(() => {
-        $("rvout").hidden = false;
-        const a = $("rva"), d = Math.round(cq.after * 100) / 100 - Math.round(cq.before * 100) / 100, t0 = performance.now();
-        $("rvd").textContent = (d >= 0 ? "+" : "") + d.toFixed(2); $("rvd").className = d > 0.004 ? "pos" : "flat"; if (Math.abs(d) < .004) $("rvd").textContent = "same";
-        const f = t => { const q = Math.min(1, (t - t0) / 700); a.textContent = f2(Math.round(cq.before * 100) / 100 + d * q); if (q < 1) requestAnimationFrame(f); else { const h = $("hstr"), mt = $("hmet"); if (h) h.textContent = f2(cq.after); if (mt) mt.style.width = meterW(cq.after) + "%"; } };
-        requestAnimationFrame(f);
-        $("rvgo").focus({ preventScroll: true });
-      }, REDUCED ? 50 : 650);
+        <button class="gbtn" id="rvgo" type="button">Continue</button>`;
+      out.hidden = false;
+      const a = $("rva"), d = Math.round(cq.after * 100) / 100 - Math.round(cq.before * 100) / 100, t0 = performance.now();
+      $("rvd").textContent = Math.abs(d) < .004 ? "same" : (d > 0 ? "+" : "") + d.toFixed(2); $("rvd").className = d > .004 ? "pos" : "flat";
+      const f = t => { if (!a.isConnected) return; const q = REDUCED ? 1 : Math.max(0, Math.min(1, (t - t0) / 700)); a.textContent = f2(Math.round(cq.before * 100) / 100 + d * q); if (q < 1) requestAnimationFrame(f); else { const h = $("hstr"), mt = $("hmet"); if (h) h.textContent = f2(cq.after); if (mt) mt.style.width = meterW(cq.after) + "%"; } };
+      requestAnimationFrame(f);
+      $("rvgo").onclick = () => { ov.hidden = true; ov.className = "ov"; ov.innerHTML = ""; done(); };
+      $("rvgo").focus({ preventScroll: true });
+      out.scrollIntoView({ block: "nearest" });
     };
-    card.onclick = flip;
-    const tr0 = tier(p.r0);
-    setTimeout(() => card.classList.add("shake"), 250);
-    setTimeout(flip, REDUCED ? 300 : tr0 === "gold" ? 2100 : tr0 === "silver" ? 1700 : 1300);
-    $("rvgo").onclick = () => { ov.hidden = true; ov.className = "ov"; ov.innerHTML = ""; done(); };
+    if (!matchMedia("(pointer:coarse)").matches) W.hub.focus({ preventScroll: true });
   });
 }
 
 /* ---------- the other clubs move ---------- */
 const newsLi = n => `<li class="${n.me ? "me" : ""}">${crestImg(n.w)}<span><b>${esc(nm(CL[n.w]))}</b> beat ${esc(nm(CL[n.l]))} ${n.score}${n.p ? `, sign ${esc(n.p.full)} (${n.p.r0.toFixed(1)})` : ""}</span>${crestImg(n.l, "lost")}</li>`;
 async function aiPhase() {
+  const tok = G.tok, L = LVS[G.lv];
   G.phase = "ai"; G.log = []; G.logOpen = false; targets([]);
-  const L = LVS[G.lv];
   const order = shuffleR(Object.values(CL).filter(c => c.alive && c.id !== G.me));
-  dock(`<div class="dk-h"><h2>Around the map</h2><p>The other clubs make their moves.</p></div><ul class="news live" id="ailog"></ul><div class="dk-foot"><button type="button" class="gbtn ghost wide" id="aiskip">Skip</button></div>`);
-  let fast = REDUCED, n = 0, hitMe = false;
+  dock(`<div class="dk-h"><h2>Around the map</h2><p>The other clubs make their moves.</p></div><ul class="news live" id="ailog" aria-live="polite"></ul><div class="dk-foot"><button type="button" class="gbtn ghost wide" id="aiskip">Skip</button></div>`);
+  let fast = REDUCED, n = 0;
   $("aiskip").onclick = () => { fast = true; };
   await camTo(vbFor([0, 0, D.w, D.h], .01), 450);
   for (const c of order) {
-    if (n >= L.aiMax || G.over) break;
+    if (tok !== RUN || G.over) return;
+    if (n >= L.aiMax) break;
     if (!c.alive || R() > L.aiP) continue;
-    let opts = rivals(c.id);
-    if (opts.includes(G.me)) {
-      const allow = L.hit && G.round >= 3 && !hitMe && R() < L.hit * (c.str >= CL[G.me].str - .05 ? 1 : .35);
-      opts = allow ? [G.me] : opts.filter(o => o !== G.me);
-    }
-    if (!opts.length) continue;
-    const tgt = opts.length === 1 ? opts[0] : pickWR(opts, o => Math.exp((c.str - CL[o].str) * 6) * (1 + owned(o) * .15));
+    const tgt = aiTarget(c, false);
+    if (tgt == null) continue;
     n++;
-    if (tgt === G.me) {
-      hitMe = true;
-      dock(`<div class="dk-h alarm"><h2>${esc(nm(c))} attack you</h2><p>You defend at home. Win and their land is yours.</p></div>`);
-      await camTo(vbFor(bbOf(terrOf(c.id).concat(terrOf(G.me))), .1), 500);
-      await sleep(fast ? 100 : 900);
-      const res = fight(c.id, G.me);
-      const won = await playMatch(c.id, G.me, res, 1);
-      if (!won) return gameOver(c.id, res, 1);
-      await afterWin(c.id, res, 1);
-      return;  // afterWin ends the round
-    }
+    if (tgt === G.me) return defend(c.id, tok);
     const res = fight(c.id, tgt), w = res.win === 0 ? c.id : tgt, l = w === c.id ? tgt : c.id;
     const sc = `${res.g[w === c.id ? 0 : 1]}–${res.g[w === c.id ? 1 : 0]}${res.pens ? " (pens)" : res.et ? " (aet)" : ""}`;
     if (!fast) await clash(c.id, tgt);
+    if (tok !== RUN) return;
     const cq = conquer(w, l);
-    const item = { w, l, score: sc, p: cq.p, n: cq.T.length };
+    const item = { w, l, score: sc, p: cq.p ? { full: cq.p.full, r0: cq.p.r0 } : null, n: cq.T.length };
     G.log.push(item);
     const ul = $("ailog"); if (ul) { ul.insertAdjacentHTML("beforeend", newsLi(item)); ul.lastElementChild.scrollIntoView({ block: "nearest" }); }
     if (fast) { cq.T.forEach(paintTerr); paintBorders(); paintPins(); }
     else { await capture(cq.T, w, l, 520); await sleep(260); }
   }
-  if (G.over) return;
+  if (tok !== RUN || G.over) return;
   if (!G.log.length) { const ul = $("ailog"); if (ul) ul.innerHTML = `<li class="quiet"><span>A quiet round: nobody else attacked.</span></li>`; await sleep(fast ? 150 : 900); }
   else await sleep(fast ? 200 : 700);
+  if (tok !== RUN) return;
   G.round++;
   turn();
+}
+// a rival attacks you: you play at home. Win and their land is yours; lose and they take a territory and you lose a life
+async function defend(id, tok) {
+  const c = CL[id];
+  dock(`<div class="dk-h alarm"><h2>${esc(nm(c))} attack you</h2><p>You play at home. Win and their land is yours. Lose and they take one of your territories, and you lose a life.</p></div>`);
+  await camTo(vbFor(bbOf(terrOf(id).concat(terrOf(G.me))), .1), 500);
+  await sleep(REDUCED ? 100 : 900);
+  if (tok !== RUN) return;
+  const res = fight(id, G.me), won = res.win === 1;
+  if (!won) G.lives--;
+  await playMatch(id, G.me, res, 1);
+  if (tok !== RUN) return;
+  G.hist.push({ o: id, K: 1, w: won ? 1 : 0, s: scoreTxt(res, 1) });
+  if (won) return afterWin(id, res, 1);
+  const t = annex(id);
+  await capture([t], id, G.me, 650, { x: D.terr[t].lx != null ? D.terr[t].lx : CL[id].x, y: D.terr[t].ly != null ? D.terr[t].ly : CL[id].y });
+  if (tok !== RUN) return;
+  hud({ lost: true });
+  if (G.lives <= 0 || owned(G.me) === 0) return gameOver(id, res, 1);
+  G.round++; turn();
 }
 // attacker's badge flies to the defender's ground
 function clash(a, d) {
@@ -1141,9 +1640,9 @@ function clash(a, d) {
   const t0 = performance.now(), ms = 520;
   return new Promise(res => {
     const f = t => {
-      const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, arc = Math.sin(p * Math.PI) * 40 * k;
+      const p = Math.max(0, Math.min(1, (t - t0) / ms)), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, arc = Math.sin(p * Math.PI) * 40 * k;
       g.setAttribute("transform", `translate(${A.x + (B.x - A.x) * e} ${A.y + (B.y - A.y) * e - arc})`);
-      if (p < 1) fxRunning.push(requestAnimationFrame(f)); else { g.remove(); PINS[d].g.classList.add("hit"); setTimeout(() => PINS[d].g.classList.remove("hit"), 400); res(); }
+      if (p < 1 && $("map")) fxRunning.push(requestAnimationFrame(f)); else { g.remove(); if (PINS[d]) { PINS[d].g.classList.add("hit"); setTimeout(() => PINS[d] && PINS[d].g.classList.remove("hit"), 400); } res(); }
     };
     fxRunning.push(requestAnimationFrame(f));
   });
@@ -1151,29 +1650,36 @@ function clash(a, d) {
 
 /* ---------- end of the run ---------- */
 async function gameOver(by, res, K, conqueredAll) {
-  G.over = true; G.phase = "over";
-  const me = CL[G.me], n = owned(G.me), of = D.terr.length;
+  G.over = true; G.phase = "over"; clearSave();
+  const tok = G.tok, me = CL[G.me], n = owned(G.me), of = D.terr.length;
   const best = me.signed.slice().sort((a, b) => b.r0 - a.r0);
   OP.record("worldmap", { best: n, winBot: !!conqueredAll });
   const pb = OP.setBest("wd-" + G.map, G.lv, n);
   if (G.mode === "daily") { const k = "wd.daily." + OP.today(), old = store.get(k, null); if (!old || n > old.n) store.set(k, { n, of, club: nm(me) }); }
   const byTxt = by != null ? `${K === 0 ? "Knocked out by" : "Beaten at home by"} ${nm(CL[by])} ${res.g[K]}–${res.g[1 - K]}${res.pens ? ` (${res.pens[K]}–${res.pens[1 - K]} on penalties)` : res.et ? " after extra time" : ""}` : "Every territory is yours";
-  const txt = `Overplay · World Domination (${MAPS[G.map].name}, ${LVS[G.lv].name}${G.mode === "daily" ? ", daily " + OP.dayLabel() : ""})\n${conqueredAll ? `I conquered all ${of} territories with ${nm(me)}!` : `I conquered ${n} of ${of} territories with ${nm(me)}`} · ${G.wins} win${G.wins === 1 ? "" : "s"}${best[0] ? `\nBest signing: ${best[0].full} (${best[0].r0.toFixed(1)})` : ""}\n${conqueredAll ? "" : byTxt + "\n"}overplay.info/world-domination.html`;
+  const W = G.hist.filter(h => h.w).length, Ls = G.hist.length - W;
+  const strip = G.hist.map(h => h.w ? "W" : "L").join("");
+  const txt = `Overplay · World Domination (${MAPS[G.map].name}, ${LVS[G.lv].name}${G.mode === "daily" ? ", daily " + OP.dayLabel() : ""})\n${conqueredAll ? `I conquered all ${of} territories with ${nm(me)}` : `I took ${n} of ${of} territories with ${nm(me)}`} · ${plural(W, "win", "wins")}, ${plural(Ls, "defeat", "defeats")}${strip ? `\n${strip}` : ""}${best[0] ? `\nBest signing: ${best[0].full} (${best[0].r0.toFixed(1)})` : ""}\n${conqueredAll ? "" : byTxt + "\n"}overplay.info/world-domination.html`;
   targets([]); highlight([]);
   await camTo(vbFor([0, 0, D.w, D.h], .01), 600);
+  if (tok !== RUN) return;
   const ov = $("ov"); ov.hidden = false; ov.className = "ov on endo";
-  ov.innerHTML = `<div class="end" role="dialog" aria-modal="true" aria-label="Run over">
-    <div class="end-h">${crestImg(me.id, "end-cr")}<div><h2>${conqueredAll ? "World conquered" : "Run over"}</h2><p>${esc(byTxt)}</p></div></div>
-    <div class="end-n"><div><b>${n}<i>/${of}</i></b><small>Territories</small></div><div><b>${G.wins}</b><small>Wins</small></div><div><b>${G.round}</b><small>Rounds</small></div><div><b>${f2(me.str)}</b><small>Final team</small></div></div>
+  const chip = h => { const c = CL[h.o], t = `${h.w ? (h.K ? "Held off" : "Beat") : (h.K ? "Lost at home to" : "Lost to")} ${nm(c)} ${h.s}`; return `<li class="${h.w ? "w" : "l"}" title="${esc(t)}"><span class="sr">${esc(t)}</span>${crestImg(h.o)}<b aria-hidden="true">${esc(h.s.split(",")[0].replace(" after extra time", ""))}${/penalties/.test(h.s) ? "<small>pens</small>" : / after extra time/.test(h.s) ? "<small>aet</small>" : ""}</b><i aria-hidden="true">${h.w ? "W" : "L"}</i></li>`; };
+  ov.innerHTML = `<div class="end" role="dialog" aria-modal="true" aria-label="${conqueredAll ? "Map conquered" : "Run over"}">
+    <div class="end-h">${crestImg(me.id, "end-cr")}<div><h2>${conqueredAll ? "Map conquered" : "Run over"}</h2><p>${esc(byTxt)}</p><p class="end-lv">${esc(nm(me))} · ${MAPS[G.map].name} · ${LVS[G.lv].name}${G.mode === "daily" ? " · Daily" : ""}</p></div></div>
+    <div class="end-n"><div><b>${n}<i>/${of}</i></b><small>Territories</small></div><div><b>${W}–${Ls}</b><small>Won–lost</small></div><div><b>${G.round}</b><small>Rounds</small></div><div><b>${f2(me.str)}</b><small>Final team</small></div></div>
     ${pb && n > 1 ? `<p class="end-pb">New personal best on ${LVS[G.lv].name}</p>` : ""}
-    ${best.length ? `<ul class="end-sg">${best.slice(0, 5).map(p => `<li><b>${p.r0.toFixed(1)}</b><span>${esc(p.full)}<small>${OP.roleShort(p)} · from ${esc(nm(CL[p.from]))}</small></span>${crestImg(p.from)}</li>`).join("")}</ul>` : `<p class="end-none">No signings this time.</p>`}
-    <div class="end-img"><canvas id="shc" width="1080" height="1350" aria-label="Your result image"></canvas></div>
-    <div class="end-b"><button class="gbtn" id="shr" type="button">Share image</button><button class="gbtn ghost" id="cpy" type="button">Copy result</button></div>
-    <div class="end-b"><button class="gbtn ghost" id="again" type="button">Play again</button><button class="gbtn ghost" id="tomenu" type="button">Change map</button></div>
+    <div class="end-b"><button class="gbtn" id="again" type="button">Play again</button><button class="gbtn ghost" id="shr" type="button">Share image</button></div>
+    ${G.hist.length ? `<h3 class="end-k">Your matches</h3><ol class="end-rs">${G.hist.map(chip).join("")}</ol>` : ""}
+    <h3 class="end-k">Best signings</h3>
+    ${best.length ? `<ul class="end-sg">${best.slice(0, 3).map(p => `<li><b>${p.r0.toFixed(1)}</b><span>${esc(p.full)}<small>${OP.roleShort(p)} · from ${esc(nm(CL[p.from]))}</small></span>${crestImg(p.from)}</li>`).join("")}</ul>` : `<p class="end-none">No signings this time.</p>`}
+    <div class="end-img"><canvas id="shc" width="1080" height="1350" role="img" aria-label="Your result as an image"></canvas></div>
+    
+    <div class="end-l"><button type="button" id="cpy">Copy result as text</button><button type="button" id="tomenu">Back to the menu</button></div>
   </div>`;
   if (conqueredAll) { SND.win(); confetti(); } else if (pb && n > 3) confetti(40);
   const cv = $("shc");
-  drawShare(cv, { me, n, of, byTxt, best, conqueredAll }).catch(() => {});
+  drawShare(cv, { me, n, of, byTxt, best, conqueredAll, W, Ls }).catch(() => {});
   $("cpy").onclick = () => OP.share(txt);
   $("shr").onclick = async () => {
     try {
@@ -1181,20 +1687,23 @@ async function gameOver(by, res, K, conqueredAll) {
       const file = new File([blob], "world-domination.png", { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: txt }); return; }
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "world-domination.png"; document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       OP.share(txt, "Image saved, result copied");
     } catch (e) { if (e && e.name !== "AbortError") OP.share(txt); }
   };
   $("again").onclick = () => { removeEventListener("resize", onResize); start(G.map); };
   $("tomenu").onclick = () => { removeEventListener("resize", onResize); menu(); scrollTo({ top: 0 }); };
+  $("again").focus({ preventScroll: true });
 }
 function loadImg(src) { return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+function fitText(x, s, max) { if (x.measureText(s).width <= max) return s; while (s.length > 4 && x.measureText(s + "…").width > max) s = s.slice(0, -1); return s.trim() + "…"; }
 async function drawShare(cv, o) {
   const x = cv.getContext("2d"), W = 1080, H = 1350;
   await (document.fonts ? document.fonts.ready : Promise.resolve());
   const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#1d0f38"); bg.addColorStop(1, "#07051a"); x.fillStyle = bg; x.fillRect(0, 0, W, H);
   x.strokeStyle = "rgba(195,178,255,.06)"; x.lineWidth = 1; for (let i = 0; i < W; i += 54) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); } for (let i = 0; i < H; i += 54) { x.beginPath(); x.moveTo(0, i); x.lineTo(W, i); x.stroke(); }
   // map
-  const box = { x: 40, y: 228, w: 1000, h: 760 }, s = Math.min(box.w / D.w, box.h / D.h), ox = box.x + (box.w - D.w * s) / 2, oy = box.y + (box.h - D.h * s) / 2;
+  const box = { x: 40, y: 228, w: 1000, h: 740 }, s = Math.min(box.w / D.w, box.h / D.h), ox = box.x + (box.w - D.w * s) / 2, oy = box.y + (box.h - D.h * s) / 2;
   x.save(); x.translate(ox, oy); x.scale(s, s);
   const paths = D.units.map(u => [new Path2D(u[2]), u[1]]);
   x.save(); x.translate(3 / s * 1.2, 4 / s * 1.2); x.fillStyle = "#03020a"; paths.forEach(([p]) => x.fill(p)); x.restore();
@@ -1209,37 +1718,30 @@ async function drawShare(cv, o) {
   x.fillStyle = "#c3b2ff"; x.font = "400 92px Anton, Impact, sans-serif"; x.textBaseline = "alphabetic"; x.fillText("WORLD DOMINATION", 60, 140);
   x.fillStyle = "#b9aed6"; x.font = "600 30px Inter, sans-serif"; x.fillText(`${MAPS[G.map].name} · ${LVS[G.lv].name}${G.mode === "daily" ? " · Daily " + OP.dayLabel() : ""}`, 62, 192);
   // result block
-  const y0 = 1010;
+  const y0 = 990;
   if (cr) x.drawImage(cr, 60, y0, 120, 120);
-  x.fillStyle = "#f4f2ee"; x.font = "400 64px Anton, Impact, sans-serif"; x.fillText(nm(o.me).toUpperCase(), 206, y0 + 62);
-  x.fillStyle = "#c3b2ff"; x.font = "800 36px Inter, sans-serif"; x.fillText(`${o.n} of ${o.of} territories · ${G.wins} win${G.wins === 1 ? "" : "s"}`, 208, y0 + 112);
+  x.fillStyle = "#f4f2ee"; x.font = "400 64px Anton, Impact, sans-serif"; x.fillText(fitText(x, nm(o.me).toUpperCase(), 800), 206, y0 + 62);
+  x.fillStyle = "#c3b2ff"; x.font = "800 36px Inter, sans-serif"; x.fillText(`${o.n} of ${o.of} territories · ${o.W}–${o.Ls}`, 208, y0 + 112);
   x.fillStyle = "#b9aed6"; x.font = "600 28px Inter, sans-serif";
-  const line2 = o.conqueredAll ? "Conquered the whole map" : o.byTxt;
-  x.fillText(line2.length > 60 ? line2.slice(0, 58) + "…" : line2, 62, y0 + 180);
-  if (o.best[0]) { x.fillStyle = "#f4f2ee"; x.font = "700 28px Inter, sans-serif"; x.fillText(`Best signing: ${o.best[0].full} ${o.best[0].r0.toFixed(1)}${o.best[1] ? `  ·  ${o.best[1].full} ${o.best[1].r0.toFixed(1)}` : ""}`.slice(0, 66), 62, y0 + 228); }
+  x.fillText(fitText(x, o.conqueredAll ? "Conquered the whole map" : o.byTxt, 960), 62, y0 + 176);
+  // results strip: one square per match, green for a win, red for a defeat
+  const hs = G.hist.slice(-28), sq = 26, gap = 8;
+  hs.forEach((h, i) => { x.fillStyle = h.w ? "#2fbf71" : "#ff5c6c"; x.beginPath(); x.roundRect ? x.roundRect(62 + i * (sq + gap), y0 + 196, sq, sq, 6) : x.rect(62 + i * (sq + gap), y0 + 196, sq, sq); x.fill(); });
+  if (o.best[0]) { x.fillStyle = "#f4f2ee"; x.font = "700 28px Inter, sans-serif"; x.fillText(fitText(x, `Best signing: ${o.best[0].full} ${o.best[0].r0.toFixed(1)}${o.best[1] ? `  ·  ${o.best[1].full} ${o.best[1].r0.toFixed(1)}` : ""}`, 960), 62, y0 + (hs.length ? 262 : 228)); }
   x.fillStyle = "#c3b2ff"; x.fillRect(0, H - 70, W, 70);
   x.fillStyle = "#1d0f38"; x.font = "800 30px Inter, sans-serif"; x.fillText("overplay.info/world-domination", 60, H - 24);
   x.textAlign = "right"; x.font = "400 34px Anton, Impact, sans-serif"; x.fillText("OVERPLAY", W - 60, H - 22); x.textAlign = "left";
 }
-// gold signings only: a burst of sparks from behind the card
-function sparks(card) {
-  if (REDUCED) return;
-  const r = card.getBoundingClientRect(), c = document.createElement("canvas"); c.className = "confetti"; c.width = innerWidth; c.height = innerHeight; document.body.append(c);
-  const x = c.getContext("2d"), P = [], cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-  for (let i = 0; i < 70; i++) { const a = Math.random() * 6.283, v = 4 + Math.random() * 9; P.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c: i % 3 ? "#f5c451" : "#fff6d6" }); }
-  const f = () => { x.clearRect(0, 0, c.width, c.height); let on = 0; P.forEach(p => { p.vx *= .95; p.vy = p.vy * .95 + .12; p.x += p.vx; p.y += p.vy; p.l -= .018; if (p.l > 0) { on++; x.globalAlpha = p.l; x.strokeStyle = p.c; x.lineWidth = 2.4; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(p.x - p.vx * 2.4, p.y - p.vy * 2.4); x.stroke(); } }); if (on) requestAnimationFrame(f); else c.remove(); };
-  requestAnimationFrame(f);
-}
 function confetti(n = 140) {
   if (REDUCED) return;
-  const c = document.createElement("canvas"); c.className = "confetti"; c.width = innerWidth; c.height = innerHeight; document.body.append(c);
+  const c = document.createElement("canvas"); c.className = "confetti"; c.setAttribute("aria-hidden", "true"); c.width = innerWidth; c.height = innerHeight; document.body.append(c);
   const x = c.getContext("2d"), cols = ["#c3b2ff", "#f4f2ee", "#ffd400", "#2fbf71", "#ff5c6c", CL[G.me].col], P = [];
   for (let i = 0; i < n; i++) P.push({ x: innerWidth / 2 + (Math.random() - .5) * 120, y: innerHeight * .35, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4, r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, c: cols[i % cols.length], w: 6 + Math.random() * 6 });
   const t0 = performance.now();
   const f = t => { x.clearRect(0, 0, c.width, c.height); P.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -3, p.w, 6); x.restore(); }); if (t - t0 < 3200) requestAnimationFrame(f); else c.remove(); };
   requestAnimationFrame(f);
 }
-window.addEventListener("op:leave", () => { G && (G.over = true); });
+window.addEventListener("op:leave", () => { RUN++; });
 menu();
 
 // OPFace
