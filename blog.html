@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797732109">
-<link rel="stylesheet" href="games.css?v=1797732109">
+<link rel="stylesheet" href="site.css?v=1797741155">
+<link rel="stylesheet" href="games.css?v=1797741155">
 <style>
 a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;text-underline-offset:3px}
 .pimg{margin:12px 0 4px}.pimg img{display:block;width:100%;max-height:560px;object-fit:cover;border-radius:12px;background:#eee}
@@ -435,10 +435,10 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797732109"></script>
-<script src="acct.js?v=1797732109"></script>
-<script src="live.js?v=1797732109"></script>
-<script src="follow.js?v=1797732109"></script>
+<script src="games.js?v=1797741155"></script>
+<script src="acct.js?v=1797741155"></script>
+<script src="live.js?v=1797741155"></script>
+<script src="follow.js?v=1797741155"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -545,11 +545,13 @@ const byline = a => `<span class="mt"><b>${esc(a.author || "Overplay")}</b> · $
 const card = (a, i = 0) => `<a class="cd" href="#a=${a.slug}">${post(a, i % 2 ? "pod" : "stat", "w169")}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${byline(a)}</div></a>`;
 const row = (a, i = 0) => `<a class="rw" href="#a=${a.slug}">${post(a, i % 2 ? "mini" : "stat", "sq")}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${byline(a)}</div></a>`;
 
-const okPhoto = ph => ph && typeof ph.src === "string" && /^https:\/\/upload\.wikimedia\.org\//.test(ph.src);
+const okPhoto = ph => ph && typeof ph.src === "string" && (/^https:\/\/upload\.wikimedia\.org\//.test(ph.src) || (ph.source === "Pexels" && /^https:\/\/images\.pexels\.com\/photos\/\d+\//.test(ph.src)) || (ph.source === "Pixabay" && /^blog-img\/pixabay-\d+\.(jpg|png)$/.test(ph.src)));
+const pbURL = u => typeof u === "string" && /^https:\/\/pixabay\.com\//.test(u) ? u : "https://pixabay.com/";
+const pxURL = u => typeof u === "string" && /^https:\/\/www\.pexels\.com\//.test(u) ? u : "https://www.pexels.com/";
 const phPos = ph => /^\d{1,3}% \d{1,3}%$/.test(ph.pos || "") ? ` style="object-position:${ph.pos}"` : "";
 const phTile = (ph, h, big, small) => `<div class="ptile"${okPhoto(ph) ? ` style="background-image:linear-gradient(180deg,#1d0f3833 0,#1d0f3800 30%,#1d0f38e6 100%),url('${esc(ph.src)}')${/^\d{1,3}% \d{1,3}%$/.test(ph.pos || "") ? ";background-position:" + ph.pos : ""}"` : ""}>${hud(h)}<b>${esc(big)}</b><small>${esc(small)}</small></div>`;
 const ptile = a => phTile(a.photo, a.publisher, a.translated_from ? "Match report" : "Analysis", a.author);
-const photoCredit = ph => `Photo: <a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.artist || "Wikimedia Commons")}</a>, ${ph.licence_url ? `<a href="${esc(ph.licence_url)}" target="_blank" rel="noopener">${esc(ph.licence)}</a>` : esc(ph.licence)}, via Wikimedia Commons`;
+const photoCredit = ph => ph.source === "Pixabay" ? (ph.artist && ph.artist !== "Pixabay" ? `Photo: <a href="${esc(pbURL(ph.artist_url || ph.page))}" target="_blank" rel="noopener">${esc(ph.artist)}</a> on <a href="${esc(pbURL(ph.page))}" target="_blank" rel="noopener">Pixabay</a>` : `Photo: <a href="${esc(pbURL(ph.page))}" target="_blank" rel="noopener">Pixabay</a>`) : ph.source === "Pexels" ? (ph.artist && ph.artist !== "Pexels" ? `Photo: <a href="${esc(pxURL(ph.artist_url || ph.page))}" target="_blank" rel="noopener">${esc(ph.artist)}</a> on <a href="${esc(pxURL(ph.page))}" target="_blank" rel="noopener">Pexels</a>` : `Photo: <a href="${esc(pxURL(ph.page))}" target="_blank" rel="noopener">Pexels</a>`) : `Photo: <a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(ph.artist || "Wikimedia Commons")}</a>, ${ph.licence_url ? `<a href="${esc(ph.licence_url)}" target="_blank" rel="noopener">${esc(ph.licence)}</a>` : esc(ph.licence)}, via Wikimedia Commons`;
 const pby = a => `<span class="mt">${[esc(a.author), esc((a.role || "").split(", ").slice(-1)[0]), fdate(a.date, true)].filter(Boolean).join(" · ")}</span>`;
 const prow = a => `<a class="rw" href="#c=${a.id}">${ptile(a)}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${pby(a)}</div></a>`;
 const pcard = a => `<a class="cd" href="#c=${a.id}">${ptile(a)}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${pby(a)}</div></a>`;
