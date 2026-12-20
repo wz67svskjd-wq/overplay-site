@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Overworld · Overplay</title>
+<meta name="description" content="Overworld: the football map of the world. Zoom from the globe into any city or town to see its stadiums, clubs, the players born there and a Best XI born nearby.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overplay">
+<meta property="og:title" content="Overworld · Overplay">
+<meta property="og:description" content="Overworld: the football map of the world. Zoom from the globe into any city or town to see its stadiums, clubs, the players born there and a Best XI born nearby.">
+<meta property="og:url" content="https://overplay.info/overworld.html">
+<meta property="og:image" content="https://overplay.info/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Overplay">
+<meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1797780281">
+<link rel="stylesheet" href="games.css?v=1797780281">
+<style>
+
+html:has(body.owp){overflow:hidden;overscroll-behavior:none;height:100%}
+body.owp{overflow:hidden;height:100%;background:#0b0820}
+body.owp footer.band{display:none}
+.ow-embed body nav[aria-label=Main]{display:none}
+.g main.owm{padding:0;margin:0;max-width:none}
+.owapp{position:relative;height:calc(100dvh - var(--navh,78px));min-height:360px;background:radial-gradient(120% 90% at 50% 45%,#1a1140 0,#0b0820 55%,#05030f 100%);overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#f4f2ee}
+.ow-embed .owapp{height:100dvh}
+#owmap{position:absolute;inset:0}
+#owmap canvas{outline:none}
+#owmap canvas:focus-visible{outline:2px solid #c3b2ff;outline-offset:-2px}
+.owapp .maplibregl-ctrl.maplibregl-ctrl-attrib,.owapp .maplibregl-ctrl-attrib.maplibregl-compact{background:#0b0820d9;color:#9d90c6;font:11px/1.4 Inter,sans-serif}
+.owapp .maplibregl-ctrl-attrib.maplibregl-compact-show{padding:3px 30px 3px 10px}
+.owapp .maplibregl-ctrl-attrib a{color:#c9bdf2}
+.owapp .maplibregl-ctrl-attrib-button{filter:invert(1) hue-rotate(180deg)}
+.owapp .maplibregl-ctrl-group{background:#140d30;border:1px solid #33265f;box-shadow:0 8px 24px #0006;border-radius:10px;overflow:hidden}
+.owapp .maplibregl-ctrl-group button{width:40px;height:40px}
+.owapp .maplibregl-ctrl-group button+button{border-top:1px solid #33265f}
+.owapp .maplibregl-ctrl-group button .maplibregl-ctrl-icon{filter:invert(1) brightness(.92) sepia(.25) hue-rotate(205deg)}
+.owapp .maplibregl-ctrl-group button:hover{background:#221748}
+.owapp .maplibregl-ctrl-bottom-right{bottom:8px;right:4px}
+.owapp.has-panel .maplibregl-ctrl-bottom-right{right:calc(var(--pw) + 4px)}
+/* top bar: search, view toggle */
+.ow-top{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:10px;align-items:flex-start;pointer-events:none;z-index:3}
+.ow-top>*{pointer-events:auto}
+.owapp.has-panel .ow-top{right:calc(var(--pw) + 14px)}
+.ow-search{position:relative;flex:0 1 380px;min-width:0}
+.ow-search input{width:100%;box-sizing:border-box;height:46px;padding:0 14px 0 42px;border-radius:12px;border:1px solid #3a2c6e;background:#120b2bf2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c3b2ff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m16 16 4.5 4.5'/%3E%3C/svg%3E") 13px 50%/19px no-repeat;color:#f4f2ee;font:500 15px Inter,sans-serif;box-shadow:0 10px 30px #0007;outline:none;-webkit-appearance:none}
+.ow-search input::placeholder{color:#9d90c6}
+.ow-search input:focus{border-color:#c3b2ff;box-shadow:0 0 0 3px #c3b2ff33,0 10px 30px #0007}
+.ow-res{position:absolute;top:52px;left:0;right:0;margin:0;padding:6px;list-style:none;background:#120b2b;border:1px solid #3a2c6e;border-radius:12px;box-shadow:0 18px 40px #000a;max-height:min(420px,60vh);overflow:auto}
+.ow-res li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;min-height:44px;box-sizing:border-box}
+.ow-res li.on,.ow-res li:hover{background:#231850}
+.ow-res li b{display:block;font-weight:600;font-size:14.5px}
+.ow-res li small{display:block;color:#a99bd0;font-size:12.5px;margin-top:1px}
+.ow-res li.ow-none{color:#a99bd0;cursor:default;font-size:14px}
+.ow-res .opf-fc{--s:24px}
+.ow-seg{display:inline-flex;background:#120b2bf2;border:1px solid #3a2c6e;border-radius:12px;padding:3px;box-shadow:0 10px 30px #0007;height:46px;box-sizing:border-box;flex:none}
+.ow-seg button{all:unset;cursor:pointer;padding:0 14px;border-radius:9px;font:600 13.5px Inter,sans-serif;color:#b9aed6;display:flex;align-items:center;gap:7px}
+.ow-seg button[aria-pressed=true]{background:#c3b2ff;color:#1d0f38}
+.ow-seg button:focus-visible{outline:2px solid #c3b2ff;outline-offset:2px}
+.ow-seg button svg{width:16px;height:16px}
+.ow-iconbtn{all:unset;cursor:pointer;flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#120b2bf2;border:1px solid #3a2c6e;box-shadow:0 10px 30px #0007;color:#c3b2ff;box-sizing:border-box}
+.ow-iconbtn:hover{border-color:#c3b2ff}
+.ow-iconbtn:focus-visible{outline:2px solid #c3b2ff;outline-offset:2px}
+.ow-iconbtn svg{width:20px;height:20px}
+.ow-iconbtn.ow-world{width:auto;padding:0 14px;gap:7px;display:flex;align-items:center;font:600 13.5px Inter,sans-serif;color:#e9e4f7}
+.ow-iconbtn.ow-world svg{color:#c3b2ff;width:18px;height:18px}
+#owembedx{display:none;margin-left:auto;width:auto;padding:0 16px;gap:8px;font:700 14px Inter,sans-serif;color:#1d0f38;background:#c3b2ff;border-color:#c3b2ff;display:none}
+.ow-embed #owembedx{display:flex;align-items:center}
+.ow-spacer{flex:1}
+/* intro card */
+.ow-intro{position:absolute;left:14px;bottom:44px;z-index:2;max-width:330px;padding:16px 18px;border-radius:14px;background:#0f0926e6;border:1px solid #2e2160;box-shadow:0 14px 40px #0008;transition:opacity .3s}
+.ow-intro h1{margin:0;font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.ow-intro h1 em{font-style:normal;color:#c3b2ff}
+.ow-intro p{margin:8px 0 0;color:#cfc4ec;font-size:14px;line-height:1.45}
+.ow-intro .ow-count{color:#a99bd0;font-size:12.5px;font-weight:600;letter-spacing:.02em}
+.owapp.has-panel .ow-intro,.owapp.moved .ow-intro{opacity:0;pointer-events:none}
+.ow-embed .ow-intro{display:none}
+.ow-status{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:4;padding:10px 16px;border-radius:10px;background:#1d1442;border:1px solid #c3b2ff55;color:#f4f2ee;font-size:14px;box-shadow:0 10px 30px #0008;max-width:calc(100% - 40px)}
+.ow-loading{position:absolute;inset:0;display:grid;place-items:center;color:#a99bd0;font-size:14px;letter-spacing:.04em;z-index:1;pointer-events:none;transition:opacity .4s}
+.owapp.ready .ow-loading{opacity:0}
+.ow-loading i{display:block;width:120px;height:120px;border-radius:50%;margin:0 auto 14px;box-shadow:inset -18px -10px 40px #05030f,0 0 60px #6d55c955;background:radial-gradient(circle at 35% 35%,#2d1f63,#140c33 70%)}
+/* the place panel: right drawer on desktop, bottom sheet on phones */
+.owapp{--pw:min(420px,40vw)}
+.ow-panel{position:absolute;z-index:5;top:0;right:0;bottom:0;width:var(--pw);display:flex;flex-direction:column;background:#0f0926;border-left:1px solid #2c1f5c;box-shadow:-20px 0 50px #0007}
+.ow-panel[hidden]{display:none}
+.ow-pbar{display:flex;align-items:center;gap:10px;padding:12px 12px 6px 18px;flex:none;border-bottom:1px solid transparent}
+.ow-grip{display:none}
+.ow-pbar .ow-close{all:unset;cursor:pointer;margin-left:auto;height:40px;padding:0 14px 0 10px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;color:#e9e4f7;font:600 14px Inter,sans-serif;border:1px solid #3a2c6e}
+.ow-pbar .ow-close:hover{border-color:#c3b2ff}
+.ow-pbar .ow-close:focus-visible{outline:2px solid #c3b2ff;outline-offset:2px}
+.ow-pbar .ow-close svg{width:18px;height:18px}
+.ow-pbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 28px;scroll-padding-top:56px}
+.ow-ph{padding:2px 0 14px}
+.ow-kick{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ow-kick{display:flex;align-items:center;gap:8px;margin:0;color:#a99bd0;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.ow-flag{border-radius:2px;box-shadow:0 0 0 1px #ffffff1f;object-fit:cover}
+.ow-ph h2{margin:6px 0 0;font:400 clamp(34px,4vw,44px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;outline:none;overflow-wrap:anywhere}
+.ow-incl{margin:8px 0 0;color:#a99bd0;font-size:13px}
+.ow-stats{display:flex;flex-wrap:wrap;gap:1px;background:#2c1f5c;border:1px solid #2c1f5c;border-radius:12px;overflow:hidden}
+.ow-st{background:#140d30;padding:10px 12px;flex:1 1 28%;min-width:0}
+.ow-st b{display:block;font:400 24px/1.05 Anton,Impact,sans-serif;letter-spacing:.01em}
+.ow-st span{display:block;color:#a99bd0;font-size:11.5px;margin-top:3px;line-height:1.3}
+.ow-src{color:#c3b2ff}
+.ow-jump{position:sticky;top:0;z-index:2;display:flex;gap:4px;margin:14px -18px 0;padding:8px 18px;background:#0f0926f2;border-bottom:1px solid #2c1f5c;overflow-x:auto;scrollbar-width:none}
+.ow-jump a{flex:none;color:#cfc4ec;text-decoration:none;font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;border:1px solid #33265f}
+.ow-jump a:hover{border-color:#c3b2ff;color:#fff}
+.ow-sec{padding-top:20px}
+.ow-sec h3{margin:0 0 10px;font:800 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c3b2ff}
+.ow-sec h4{margin:16px 0 8px;font:700 13px Inter,sans-serif;color:#e9e4f7}
+.ow-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ow-list li.hi .ow-row{background:#2a1d5c;box-shadow:inset 0 0 0 1.5px #c3b2ff}
+.ow-row{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;cursor:pointer;min-height:52px;color:inherit;text-decoration:none}
+.ow-list a{color:inherit;text-decoration:none;display:block}
+.ow-list a.ow-row{display:flex}
+.ow-list a:hover .ow-row,a.ow-row:hover,button.ow-row:hover{background:#1c1340}
+.ow-row:focus-visible,.ow-list a:focus-visible{outline:2px solid #c3b2ff;outline-offset:-2px;border-radius:10px}
+.ow-ven.on{background:#2a1d5c;box-shadow:inset 0 0 0 1.5px #c3b2ff}
+.ow-ven .ow-m small{white-space:normal}
+.ow-m{flex:1;min-width:0}
+.ow-m b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ow-m small{display:block;color:#a99bd0;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ow-cr{object-fit:contain;flex:none}
+.ow-cr0{display:inline-block;border-radius:50%;background:#2a1f55}
+.ow-crs{display:flex;flex:none}
+.ow-crs .ow-cr+.ow-cr{margin-left:-8px}
+.ow-go{flex:none;font:800 11px Inter,sans-serif;letter-spacing:.06em;color:#c3b2ff;border:1px solid #c3b2ff66;border-radius:6px;padding:4px 6px}
+.ow-rt{flex:none;min-width:38px;text-align:center;font:400 17px/30px Anton,Impact,sans-serif;border-radius:8px;background:#c3b2ff;color:#1d0f38}
+.ow-rt.low{background:#3a2d6b;color:#d9d0f5}
+.ow-rt.none{background:transparent;color:#6f64a0;border:1px solid #33265f}
+.ow-rt.sm{min-width:30px;font-size:13px;line-height:20px;border-radius:6px;display:inline-block}
+.ow-pl .opf-fc{--s:40px}
+.ow-more{all:unset;cursor:pointer;display:block;margin:8px 0 0;padding:10px 12px;border-radius:10px;border:1px solid #33265f;color:#e9e4f7;font-weight:600;font-size:14px;text-align:center;width:100%;box-sizing:border-box}
+.ow-more:hover{border-color:#c3b2ff}
+.ow-note{color:#8f83b8;font-size:12px;line-height:1.45;margin:10px 0 0}
+.ow-load{color:#8f83b8;font-size:14px;padding:10px 0}
+.ow-empty{color:#a99bd0;font-size:14px;padding:12px 14px;border-radius:10px;background:#140d30;border:1px dashed #33265f}
+.ow-tl{list-style:none;margin:0;padding:0 0 0 2px;display:grid;gap:0;border-left:2px solid #33265f}
+.ow-tl li{display:flex;gap:12px;align-items:baseline;padding:6px 0 6px 14px;position:relative;font-size:14px}
+.ow-tl li::before{content:"";position:absolute;left:-6px;top:12px;width:10px;height:10px;border-radius:50%;background:#0f0926;border:2px solid #c3b2ff}
+.ow-tl a{color:#fff}
+.ow-yr{font:400 16px Anton,Impact,sans-serif;color:#c3b2ff;min-width:40px}
+.ow-ti{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ow-ti li{display:flex;align-items:center;gap:10px;font-size:14px}
+.ow-ti li>span:nth-child(2){flex:1;min-width:0}
+.ow-ti li>span:nth-child(2) small{display:block;color:#8f83b8;font-size:11.5px}
+.ow-tn{font:400 18px Anton,Impact,sans-serif;text-align:right}
+.ow-tn small{display:block;font:500 11px Inter,sans-serif;color:#a99bd0}
+.ow-notable{margin:0;font-size:14px;line-height:2}
+.ow-notable a{color:#fff}
+.ow-chips{display:flex;gap:6px;margin:0 0 12px}
+.ow-chips button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;border:1px solid #33265f;font:600 13px Inter,sans-serif;color:#cfc4ec}
+.ow-chips button[aria-checked=true]{background:#c3b2ff;color:#1d0f38;border-color:#c3b2ff}
+.ow-chips button:focus-visible{outline:2px solid #c3b2ff;outline-offset:2px}
+.ow-pitch{position:relative;aspect-ratio:68/88;border-radius:12px;background:linear-gradient(#17345a00,#17345a00),repeating-linear-gradient(0deg,#16103a 0 9%,#1a1344 9% 18%);border:1px solid #2c1f5c;overflow:hidden}
+.ow-pitch svg{position:absolute;inset:0;width:100%;height:100%}
+.ow-pitch svg *{fill:none;stroke:#c3b2ff33;stroke-width:.5;vector-effect:non-scaling-stroke}
+.ow-xp{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:76px;text-align:center;text-decoration:none;color:#fff}
+.ow-xp b{font-size:11.5px;font-weight:700;line-height:1.15;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px #000}
+.ow-xp .opf-fc{--s:38px;box-shadow:0 0 0 2px #c3b2ff}
+.ow-xp.empty .ow-face{width:38px;height:38px;border-radius:50%;border:1.5px dashed #5b4a9a}
+.ow-xp.empty b{color:#8f83b8}
+a.ow-xp:hover b{color:#c3b2ff}
+.ow-foot{margin:26px 0 0;padding-top:14px;border-top:1px solid #2c1f5c;color:#8f83b8;font-size:12px;line-height:1.5}
+.ow-foot a,.ow-linkbtn{color:#c3b2ff}
+.ow-linkbtn{all:unset;cursor:pointer;color:#c3b2ff;text-decoration:underline;text-underline-offset:2px}
+/* about dialog */
+.ow-about{max-width:620px;width:calc(100% - 32px);max-height:calc(100dvh - 48px);padding:0;border:1px solid #3a2c6e;border-radius:16px;background:#0f0926;color:#e9e4f7;box-shadow:0 30px 80px #000c}
+.ow-about::backdrop{background:#05030fb3}
+.ow-about>div{padding:22px 24px 24px;overflow:auto}
+.ow-about h2{margin:0 0 6px;font:400 30px Anton,Impact,sans-serif;text-transform:uppercase}
+.ow-about h3{margin:18px 0 6px;font:800 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c3b2ff}
+.ow-about p,.ow-about li{font-size:14px;line-height:1.55;color:#cfc4ec}
+.ow-about ul{padding-left:18px;margin:6px 0}
+.ow-about a{color:#c3b2ff}
+.ow-about .ow-x{all:unset;cursor:pointer;float:right;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid #3a2c6e}
+.ow-about .ow-x:focus-visible{outline:2px solid #c3b2ff}
+.ow-about .legal{font-size:12px;color:#8f83b8}
+.nogl #owmap{display:none}
+@media(max-width:759px){
+ .ow-top{top:10px;left:10px;right:10px;gap:8px;flex-wrap:wrap}
+ .owapp.has-panel .ow-top{right:10px}
+ .ow-search{flex:1 1 100%;order:1}
+ .ow-seg{order:2;height:42px}
+ .ow-seg button{padding:0 11px;font-size:13px}
+ .ow-iconbtn{order:3;width:42px;height:42px}
+ .ow-iconbtn.ow-world{padding:0 12px}
+ .ow-embed .ow-search{flex-basis:calc(100% - 110px)}
+ .ow-embed #owembedx{order:0}
+ .ow-search input{height:44px;font-size:16px}
+ .ow-intro{left:10px;right:62px;bottom:40px;max-width:none;padding:12px 14px}
+ .ow-intro h1{font-size:24px}
+ .ow-intro p{font-size:13px}
+ .owapp{--pw:100%}
+ .owapp.has-panel .maplibregl-ctrl-bottom-right{right:4px;bottom:calc(46% + 8px)}
+ .ow-panel{top:auto;left:0;right:0;width:auto;height:46%;border-left:0;border-top:1px solid #3a2c6e;border-radius:18px 18px 0 0;box-shadow:0 -18px 40px #0009;transition:height .28s cubic-bezier(.2,.8,.2,1)}
+ .ow-panel[data-s=full]{height:calc(100% - 64px)}
+ .ow-panel.drag{transition:none}
+ .ow-grip{all:unset;display:block;position:absolute;left:0;right:0;top:0;height:26px;cursor:grab;touch-action:none}
+ .ow-grip::before{content:"";position:absolute;left:50%;top:9px;width:44px;height:5px;border-radius:3px;background:#5b4a9a;transform:translateX(-50%)}
+ .ow-grip:focus-visible::before{background:#c3b2ff}
+ .ow-pbar{padding:22px 10px 4px 16px}
+ .ow-pbody{padding:0 16px 24px}
+ .ow-ph h2{font-size:32px}
+ .ow-st b{font-size:20px}
+ .ow-jump{margin:12px -16px 0;padding:8px 16px}
+}
+@media(prefers-reduced-motion:reduce){.ow-panel,.ow-intro,.ow-loading{transition:none}}
+
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <div class="links" id="navlinks">
+      <a href="competition.html">Competitions</a>
+      <a href="rating.html">Rating</a>
+      <a href="players.html">Players</a>
+      <a href="games.html">Games</a>
+      <a href="blog.html">Blog</a>
+      <a href="engine.html">Engine</a>
+      <a class="acct" href="account.html" id="acctlink">Sign in</a>
+      <a class="cta" href="about.html#collaborate">Work with us</a>
+      <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+      <a class="ow" aria-current="page" href="overworld.html" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+    </div>
+  </div>
+</nav>
+<main class="owm">
+<div id="owapp" class="owapp">
+  <div class="ow-loading" aria-hidden="true"><div><i></i>Loading the globe</div></div>
+  <div id="owmap" role="region" aria-label="Football map"></div>
+  <div class="ow-top">
+    <div class="ow-search" role="search">
+      <label class="sr" for="owq" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Search a city, town, club or player</label>
+      <input id="owq" type="search" placeholder="Search a city, club or player" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="owres" aria-autocomplete="list" enterkeyhint="search">
+      <ul id="owres" class="ow-res" role="listbox" hidden></ul>
+    </div>
+    <div class="ow-seg" role="group" aria-label="Map view">
+      <button type="button" data-mode="3d" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/></svg><span>Globe</span></button>
+      <button type="button" data-mode="2d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Flat</span></button>
+    </div>
+    <button type="button" class="ow-iconbtn ow-world" id="owhome" aria-label="Back to the whole world" title="Whole world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.4h4.4"/></svg><span>World</span></button>
+    <button type="button" class="ow-iconbtn" id="owembedx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:16px;height:16px"><path d="M6 6l12 12M18 6 6 18"/></svg>Close map</button>
+  </div>
+  <div class="ow-intro">
+    <h1>Over<em>world</em></h1>
+    <p>Where football comes from. Zoom into any country, then tap a lit-up town to see its stadiums, clubs and the players born there.</p>
+    <p class="ow-count" id="owcount"></p>
+  </div>
+  <p id="owstatus" class="ow-status" role="status" aria-live="polite" hidden></p>
+  <aside id="owpanel" class="ow-panel" aria-labelledby="owptitle" hidden>
+    <button type="button" id="owgrip" class="ow-grip" aria-label="Expand or shrink the panel" aria-expanded="false"></button>
+    <div class="ow-pbar"><p class="ow-kick" id="owkick"></p><button type="button" id="owclose" class="ow-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Back to map</button></div>
+    <div id="owpbody" class="ow-pbody" tabindex="-1"></div>
+  </aside>
+  <dialog id="owabout" class="ow-about" aria-labelledby="owabt">
+    <div>
+      <button type="button" class="ow-x" data-x aria-label="Close">&#x2715;</button>
+      <h2 id="owabt">About this data</h2>
+      <p>Overworld places a player only where his birthplace is certain. Updated 20 December 2026.</p>
+      <h3>Birthplaces</h3>
+      <ul>
+        <li>A player is shown in a town when his Wikidata entry gives that place of birth and it matches the birth country (and town, where given) from API-Football; or when API-Football's birth town matches exactly one populated place of that name in that country on Wikidata.</li>
+        <li>Players whose birthplace is unclear (for example a town name shared by several places) are left off the map rather than guessed.</li>
+        <li>10,375 of 17,085 players in our database are placed.</li>
+      </ul>
+      <h3>Places, clubs and stadiums</h3>
+      <ul>
+        <li>Place names, coordinates and population: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0).</li>
+        <li>Town outlines: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL), simplified by Overplay. A dashed circle means we only know the town's centre.</li>
+        <li>Stadiums: each club's home ground on Wikidata, with its location, capacity and opening year. Club founding years: Wikidata.</li>
+        <li>Titles: Overplay's competition history. Ratings: the <a href="engine.html">Overplay Rating</a> for this season.</li>
+        <li>Player stats and birth data: API-Football (licensed). Player photos: Wikimedia Commons (see <a href="credits.html">credits</a>). Crests belong to their clubs and are shown for identification only.</li>
+      </ul>
+      <h3>Map</h3>
+      <ul>
+        <li>Base map: <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>. Relief: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> (public domain).</li>
+        <li>Map software: <a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre GL JS</a> (BSD-3-Clause, <a href="vendor/maplibre/LICENSE.txt" target="_blank" rel="noopener">licence</a>).</li>
+      </ul>
+      <p class="legal">Overplay is independent and not affiliated with any club, league or federation. <a href="terms.html">Terms</a> · <a href="terms.html#privacy">Privacy</a> · <a href="about.html">About Overplay</a></p>
+    </div>
+  </dialog>
+</div>
+</main>
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<script src="vendor/maplibre/maplibre-gl.js" defer></script>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="flinks"><a href="about.html">About</a><a href="terms.html">Terms of use</a><a href="terms.html#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about.html#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
+  </div>
+</footer>
+<script src="games.js?v=1797780281"></script>
+<script src="faces.js?v=1797780281"></script>
+<script src="acct.js?v=1797780281"></script>
+<script src="live.js?v=1797780281"></script>
+<script src="follow.js?v=1797780281"></script>
+<script>
+document.body.classList.add("owp");
+(function(){const n=document.querySelector("nav[aria-label=Main]");const s=()=>document.documentElement.style.setProperty("--navh",(n&&n.offsetParent!==null?n.offsetHeight:0)+"px");s();addEventListener("resize",s);})();
+window.OW_V="5c0e85cd54";
+(function start(){if(!window.maplibregl){return setTimeout(start,30)}
+/* Overworld (overworld.html): the football map of the world.
+   MapLibre GL JS (self-hosted, vendor/maplibre) + OpenFreeMap vector tiles (OpenMapTiles schema, OpenStreetMap data).
+   Data: data/ow/index.json (places, clubs, stadiums; first paint), data/ow/players.json (lazy), data/ow/s/<cell>.json
+   (place outlines, loaded per 15-degree cell when zoomed in). Built by website/world_data.py. */
+(function () {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const nrm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[øØ]/g, "o").replace(/ß/g, "ss").replace(/[łŁ]/g, "l").replace(/ı/g, "i").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const fmt = n => n == null ? "" : Number(n).toLocaleString("en-GB");
+  const EMBED = new URLSearchParams(location.search).has("embed");
+  const RM = matchMedia("(prefers-reduced-motion: reduce)");
+  const PHONE = () => innerWidth < 760;
+  const TGT = EMBED ? ' target="_top"' : "";
+  const V = window.OW_V || "";
+  if (EMBED) document.documentElement.classList.add("ow-embed");
+
+  const app = $("#owapp"), mapEl = $("#owmap"), panel = $("#owpanel"), pbody = $("#owpbody"), sbox = $("#owq"), sres = $("#owres"), status = $("#owstatus");
+  let D = null, P = null, map = null, mode3d = true, cur = -1, curFocus = null, hoverId = null, selId = null, shapesLoaded = {}, shapeFeats = [], xiR = 50;
+  let playersReady = null;
+  const say = t => { status.textContent = t || ""; status.hidden = !t; };
+
+  // ------------------------------------------------------------------ style (Overplay look: quiet night base, lavender data)
+  const NAME = ["coalesce", ["get", "name:en"], ["get", "name"]];
+  const C = { land: "#120c2b", water: "#070516", road: "#2b2055", roadHi: "#3b2c74", lab: "#8f83b8", lav: "#c3b2ff", line: "#2c2158" };
+  function style() {
+    return {
+      version: 8,
+      projection: { type: "globe" },
+      glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+      sky: { "sky-color": "#0a0720", "horizon-color": "#2b1d63", "fog-color": "#120b30", "sky-horizon-blend": 0.6, "horizon-fog-blend": 0.6, "fog-ground-blend": 0.9,
+        "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] },
+      sources: {
+        omt: { type: "vector", url: "https://tiles.openfreemap.org/planet", attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' },
+        relief: { type: "raster", tiles: ["https://tiles.openfreemap.org/natural_earth/ne2sr/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 6, attribution: '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>' },
+        places: { type: "geojson", data: { type: "FeatureCollection", features: [] }, promoteId: "i" },
+        shapes: { type: "geojson", data: { type: "FeatureCollection", features: [] }, promoteId: "i", tolerance: 0.3 },
+        venues: { type: "geojson", data: { type: "FeatureCollection", features: [] }, cluster: true, clusterRadius: 46, clusterMaxZoom: 9 },
+        focus: { type: "geojson", data: { type: "FeatureCollection", features: [] } }
+      },
+      layers: [
+        { id: "bg", type: "background", paint: { "background-color": C.land } },
+        { id: "relief", type: "raster", source: "relief", maxzoom: 7, paint: { "raster-saturation": -1, "raster-contrast": 0.15, "raster-brightness-max": 0.5, "raster-brightness-min": 0, "raster-opacity": ["interpolate", ["linear"], ["zoom"], 0, 0.42, 4, 0.36, 6.5, 0] } },
+        { id: "landcover", type: "fill", source: "omt", "source-layer": "landcover", minzoom: 6, filter: ["in", ["get", "class"], ["literal", ["wood", "grass", "farmland"]]], paint: { "fill-color": "#160f33", "fill-opacity": 0.6 } },
+        { id: "residential", type: "fill", source: "omt", "source-layer": "landuse", minzoom: 8, filter: ["in", ["get", "class"], ["literal", ["residential", "suburb", "neighbourhood"]]], paint: { "fill-color": "#181036", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0, 10, 0.7] } },
+        { id: "park", type: "fill", source: "omt", "source-layer": "park", minzoom: 9, paint: { "fill-color": "#15183a", "fill-opacity": 0.7 } },
+        { id: "pitch", type: "fill", source: "omt", "source-layer": "landuse", minzoom: 13, filter: ["in", ["get", "class"], ["literal", ["pitch", "stadium"]]], paint: { "fill-color": "#1d1a48" } },
+        { id: "water", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": C.water } },
+        { id: "waterway", type: "line", source: "omt", "source-layer": "waterway", minzoom: 8, paint: { "line-color": C.water, "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.5, 14, 2] } },
+        { id: "rail", type: "line", source: "omt", "source-layer": "transportation", minzoom: 11, filter: ["in", ["get", "class"], ["literal", ["rail", "transit"]]], paint: { "line-color": "#251c4b", "line-width": 1 } },
+        { id: "road-minor", type: "line", source: "omt", "source-layer": "transportation", minzoom: 12, filter: ["in", ["get", "class"], ["literal", ["minor", "service", "tertiary"]]], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": C.road, "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 12, 0.4, 18, 9] } },
+        { id: "road-major", type: "line", source: "omt", "source-layer": "transportation", minzoom: 7, filter: ["in", ["get", "class"], ["literal", ["primary", "secondary", "trunk"]]], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": C.road, "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 7, 0.4, 18, 14] } },
+        { id: "road-motorway", type: "line", source: "omt", "source-layer": "transportation", minzoom: 5, filter: ["==", ["get", "class"], "motorway"], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": C.roadHi, "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 5, 0.4, 18, 16] } },
+        { id: "boundary-state", type: "line", source: "omt", "source-layer": "boundary", minzoom: 4, filter: ["all", ["==", ["get", "admin_level"], 4], ["!=", ["get", "maritime"], 1]], paint: { "line-color": "#3a2c6e", "line-width": 0.7, "line-dasharray": [3, 2] } },
+        { id: "boundary-country", type: "line", source: "omt", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": "#5b4a9a", "line-width": ["interpolate", ["linear"], ["zoom"], 0, 0.6, 6, 1.3] } },
+        { id: "building", type: "fill", source: "omt", "source-layer": "building", minzoom: 13, maxzoom: 14.6, paint: { "fill-color": "#21184a", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 13, 0, 14, 1] } },
+        { id: "building-3d", type: "fill-extrusion", source: "omt", "source-layer": "building", minzoom: 14.5, paint: {
+          "fill-extrusion-color": ["interpolate", ["linear"], ["coalesce", ["get", "render_height"], 6], 0, "#1d1544", 30, "#2a1f5c", 120, "#3c2f7e"],
+          "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 14.5, 0, 15.2, ["coalesce", ["get", "render_height"], 6]],
+          "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0], "fill-extrusion-opacity": 0.88, "fill-extrusion-vertical-gradient": true } },
+        // our places: soft shade + outline (dashed where we only know the centre and draw a circle)
+        { id: "shape-fill", type: "fill", source: "shapes", minzoom: 4, paint: { "fill-color": C.lav,
+          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5, ["case", ["boolean", ["feature-state", "sel"], false], 0.2, ["boolean", ["feature-state", "hover"], false], 0.18, 0.09], 13, ["case", ["boolean", ["feature-state", "sel"], false], 0.07, ["boolean", ["feature-state", "hover"], false], 0.12, 0.05]] } },
+        { id: "shape-line", type: "line", source: "shapes", minzoom: 4, filter: ["!=", ["get", "c"], 1], layout: { "line-join": "round" }, paint: { "line-color": C.lav,
+          "line-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5.5, ["case", ["boolean", ["feature-state", "sel"], false], 1, ["boolean", ["feature-state", "hover"], false], 0.95, 0.55]],
+          "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 2.2, ["boolean", ["feature-state", "hover"], false], 1.8, 1] } },
+        { id: "shape-circle", type: "line", source: "shapes", minzoom: 4, filter: ["==", ["get", "c"], 1], paint: { "line-color": C.lav, "line-dasharray": [2, 2],
+          "line-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5.5, ["case", ["boolean", ["feature-state", "sel"], false], 1, ["boolean", ["feature-state", "hover"], false], 0.95, 0.55]],
+          "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 2, 1.1] } },
+        // basemap labels stay quiet; ours sit above everything
+        { id: "water-name", type: "symbol", source: "omt", "source-layer": "water_name", minzoom: 3, layout: { "text-field": NAME, "text-font": ["Noto Sans Italic"], "text-size": 11, "text-max-width": 6 }, paint: { "text-color": "#4a3f78" } },
+        { id: "road-name", type: "symbol", source: "omt", "source-layer": "transportation_name", minzoom: 14, layout: { "symbol-placement": "line", "text-field": NAME, "text-font": ["Noto Sans Regular"], "text-size": 11 }, paint: { "text-color": "#7d72a8", "text-halo-color": C.land, "text-halo-width": 1.2 } },
+        { id: "base-place", type: "symbol", source: "omt", "source-layer": "place", minzoom: 4, filter: ["in", ["get", "class"], ["literal", ["city", "town", "village", "suburb"]]], layout: {
+          "text-field": NAME, "text-font": ["Noto Sans Regular"], "text-size": ["interpolate", ["linear"], ["zoom"], 4, 10, 12, ["match", ["get", "class"], "city", 14, "town", 12.5, 11]], "text-max-width": 8,
+          "symbol-sort-key": ["coalesce", ["get", "rank"], 30] }, paint: { "text-color": C.lab, "text-halo-color": C.land, "text-halo-width": 1.2, "text-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5, 0.85] } },
+        { id: "base-country", type: "symbol", source: "omt", "source-layer": "place", maxzoom: 6, filter: ["==", ["get", "class"], "country"], layout: {
+          "text-field": NAME, "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 1, 9, 5, 13], "text-transform": "uppercase", "text-letter-spacing": 0.12, "text-max-width": 7 },
+          paint: { "text-color": "#6f64a0", "text-halo-color": C.land, "text-halo-width": 1 } },
+        { id: "place-dot", type: "circle", source: "places", maxzoom: 9, paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 1, ["interpolate", ["linear"], ["get", "n"], 1, 1.6, 10, 2.6, 60, 4.5], 6, ["interpolate", ["linear"], ["get", "n"], 1, 3, 10, 4.5, 60, 7]],
+          "circle-color": ["case", ["boolean", ["feature-state", "sel"], false], "#ffffff", C.lav], "circle-stroke-color": "#0b0720", "circle-stroke-width": 1,
+          "circle-opacity": ["interpolate", ["linear"], ["zoom"], 6.5, 1, 9, 0], "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 6.5, 1, 9, 0] } },
+        { id: "focus-ring", type: "circle", source: "focus", minzoom: 11, paint: { "circle-pitch-alignment": "map", "circle-color": "rgba(195,178,255,0.10)", "circle-stroke-color": C.lav, "circle-stroke-width": 2,
+          "circle-radius": ["interpolate", ["exponential", 2], ["zoom"], 11, 3, 20, 768] } },
+        { id: "venue-cluster", type: "circle", source: "venues", filter: ["has", "point_count"], paint: { "circle-color": "#1d1442", "circle-stroke-color": C.lav, "circle-stroke-width": 1.4,
+          "circle-radius": ["interpolate", ["linear"], ["get", "point_count"], 2, 11, 20, 16, 100, 22], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 3, 0, 4, 1], "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 3, 0, 4, 1] } },
+        { id: "venue-cluster-n", type: "symbol", source: "venues", minzoom: 4, filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 11, "text-allow-overlap": true }, paint: { "text-color": "#efeaff" } },
+        { id: "venue", type: "symbol", source: "venues", minzoom: 4, filter: ["!", ["has", "point_count"]], layout: {
+          "icon-image": ["concat", "cr-", ["get", "t"]], "icon-size": ["interpolate", ["linear"], ["zoom"], 5, 0.42, 12, 0.66, 15, 0.95, 17, 1.15], "icon-anchor": "bottom", "icon-allow-overlap": true, "icon-pitch-alignment": "viewport",
+          "symbol-sort-key": ["-", 0, ["get", "cap"]], "symbol-z-order": "source" }, paint: { "icon-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5, 1] } },
+        { id: "venue-name", type: "symbol", source: "venues", minzoom: 13.5, filter: ["!", ["has", "point_count"]], layout: { "text-field": ["get", "nm"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-anchor": "top", "text-offset": [0, 0.5], "text-max-width": 10 },
+          paint: { "text-color": "#efeaff", "text-halo-color": "#0b0720", "text-halo-width": 1.6 } },
+        { id: "place-label", type: "symbol", source: "places", filter: [">=", ["get", "n"], ["step", ["zoom"], 12, 2.2, 6, 3.2, 3, 4.5, 2, 5.5, 1]], layout: {
+          "text-field": ["get", "nm"], "text-font": ["Noto Sans Bold"], "text-max-width": 9, "symbol-sort-key": ["-", 0, ["get", "n"]],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 1, ["interpolate", ["linear"], ["get", "n"], 1, 9.5, 40, 12], 8, ["interpolate", ["linear"], ["get", "n"], 1, 13, 40, 17], 14, 18],
+          "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": ["interpolate", ["linear"], ["zoom"], 6, 0.55, 9, 0], "text-padding": 3 },
+          paint: { "text-color": ["case", ["boolean", ["feature-state", "sel"], false], C.lav, "#ffffff"], "text-halo-color": "#0b0720", "text-halo-width": 1.8, "text-halo-blur": 0.4 } }
+      ]
+    };
+  }
+
+  // ------------------------------------------------------------------ crest icons: crest on a round night plate with the lavender ring and a short stem
+  const iconBusy = new Set();
+  function crestIcon(tid) {
+    const id = "cr-" + tid;
+    if (iconBusy.has(id)) return;
+    iconBusy.add(id);
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      const W = 88, H = 112, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const g = cv.getContext("2d");
+      g.strokeStyle = "rgba(195,178,255,0.9)"; g.lineWidth = 3; g.beginPath(); g.moveTo(W / 2, 78); g.lineTo(W / 2, H - 4); g.stroke();
+      g.fillStyle = "rgba(195,178,255,0.9)"; g.beginPath(); g.arc(W / 2, H - 4, 4, 0, 7); g.fill();
+      g.fillStyle = "#130c2e"; g.beginPath(); g.arc(W / 2, 42, 38, 0, 7); g.fill();
+      g.strokeStyle = "#c3b2ff"; g.lineWidth = 3; g.beginPath(); g.arc(W / 2, 42, 38, 0, 7); g.stroke();
+      const s = Math.min(50 / img.naturalWidth, 50 / img.naturalHeight), w = img.naturalWidth * s, h = img.naturalHeight * s;
+      g.drawImage(img, W / 2 - w / 2, 42 - h / 2, w, h);
+      if (!map.hasImage(id)) map.addImage(id, g.getImageData(0, 0, W, H), { pixelRatio: 2 });
+    };
+    img.onerror = () => { const cv = document.createElement("canvas"); cv.width = 88; cv.height = 112; const g = cv.getContext("2d");
+      g.fillStyle = "#130c2e"; g.beginPath(); g.arc(44, 42, 38, 0, 7); g.fill(); g.strokeStyle = "#c3b2ff"; g.lineWidth = 3; g.stroke();
+      if (!map.hasImage(id)) map.addImage(id, g.getImageData(0, 0, 88, 112), { pixelRatio: 2 }); };
+    img.src = tid > 0 ? `crests/${tid}.png` : "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+  }
+
+  // ------------------------------------------------------------------ data
+  const plc = i => D.pl[i];              // [qid, name, cc, lat, lon, born, nclubs, pop, popYear, cell, parent, wiki, area]
+  const club = t => D.clIdx[t];
+  function flag(cc) { return cc && D.c[cc] && D.c[cc][1] ? `<img class="ow-flag" src="flags/${esc(cc)}.png" alt="" width="20" height="14" loading="lazy">` : ""; }
+  function ctry(cc) { return (D.c[cc] || [""])[0]; }
+  function loadPlayers() {
+    if (!playersReady) playersReady = fetch(`data/ow/players.json?v=${V}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+      P = d.p; P.n = {}; P.byPlace = new Map(); P.byId = new Map();
+      P.forEach((r, k) => { P.byId.set(r[0], r); const a = P.byPlace.get(r[2]) || []; a.push(r); P.byPlace.set(r[2], a); });
+      return P;
+    });
+    return playersReady;
+  }
+
+  // places that roll up into a bigger place (districts of a city) count for it
+  function family(i) { const out = [i]; for (const k of D.kids[i] || []) out.push(k); return out; }
+
+  // ------------------------------------------------------------------ map setup
+  function initMap() {
+    const start = PHONE() ? { center: [5, 28], zoom: 0.95 } : { center: [2, 30], zoom: 1.85 };
+    map = new maplibregl.Map({ container: mapEl, style: style(), ...start, minZoom: 0.3, maxZoom: 18.5, maxPitch: 72, attributionControl: false,
+      renderWorldCopies: false, fadeDuration: 180, dragRotate: true, touchPitch: true, pitchWithRotate: true, keyboard: true, locale: { "NavigationControl.ZoomIn": "Zoom in", "NavigationControl.ZoomOut": "Zoom out", "NavigationControl.ResetBearing": "Reset north" } });
+    map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '<a href="#" data-about>Overworld data: Overplay, Wikidata (CC0), API-Football</a>' }), "bottom-left");
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
+    map.on("styleimagemissing", e => { const m = /^cr-(-?\d+)$/.exec(e.id); if (m) crestIcon(+m[1]); });
+    map.on("load", onLoad);
+    map.on("error", e => { if (e && e.error && /Failed to fetch|NetworkError/.test(String(e.error.message))) say("Map tiles are slow to load. Check your connection."); });
+    map.getCanvas().setAttribute("aria-label", "Football map of the world. Use the search box or the arrow keys to explore.");
+  }
+
+  function onLoad() {
+    const feats = D.pl.map((p, i) => p[10] >= 0 ? null : { type: "Feature", id: i, properties: { i, nm: p[1], n: p[5] + p[6] * 2 }, geometry: { type: "Point", coordinates: [p[4], p[3]] } }).filter(Boolean);
+    map.getSource("places").setData({ type: "FeatureCollection", features: feats });
+    map.getSource("venues").setData({ type: "FeatureCollection", features: D.ve.map((v, k) => ({ type: "Feature", properties: { v: k, t: v[8] || 0, nm: v[0], cap: v[3] || 0 }, geometry: { type: "Point", coordinates: [v[2], v[1]] } })) });
+    for (const l of ["shape-fill", "place-dot", "place-label"]) {
+      map.on("mousemove", l, e => { const f = e.features[0]; if (!f) return; setHover(f.properties.i); map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", l, () => { setHover(null); map.getCanvas().style.cursor = ""; });
+    }
+    map.on("mouseenter", "venue", () => map.getCanvas().style.cursor = "pointer");
+    map.on("mouseleave", "venue", () => map.getCanvas().style.cursor = "");
+    map.on("mouseenter", "venue-cluster", () => map.getCanvas().style.cursor = "pointer");
+    map.on("mouseleave", "venue-cluster", () => map.getCanvas().style.cursor = "");
+    map.on("click", onClick);
+    map.on("moveend", loadShapes);
+    map.on("zoomend", autoPitch);
+    loadShapes();
+    app.classList.add("ready");
+    const at = mapEl.querySelector(".maplibregl-ctrl-attrib");
+    if (at && PHONE()) at.classList.remove("maplibregl-compact-show");
+    map.once("movestart", () => app.classList.add("moved"));
+    route(true);
+    requestIdleCallback ? requestIdleCallback(() => loadPlayers()) : setTimeout(loadPlayers, 1500);
+  }
+
+  function setHover(i) {
+    if (hoverId === i) return;
+    if (hoverId != null) { map.setFeatureState({ source: "shapes", id: hoverId }, { hover: false }); map.setFeatureState({ source: "places", id: hoverId }, { hover: false }); }
+    hoverId = i;
+    if (i != null) { map.setFeatureState({ source: "shapes", id: i }, { hover: true }); map.setFeatureState({ source: "places", id: i }, { hover: true }); }
+  }
+  function setSel(i) {
+    if (selId != null) { map.setFeatureState({ source: "shapes", id: selId }, { sel: false }); map.setFeatureState({ source: "places", id: selId }, { sel: false }); }
+    selId = i;
+    if (i != null && i >= 0) { map.setFeatureState({ source: "shapes", id: i }, { sel: true }); map.setFeatureState({ source: "places", id: i }, { sel: true }); }
+  }
+
+  function onClick(e) {
+    const pad = 6, bb = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
+    const v = map.queryRenderedFeatures(bb, { layers: ["venue"] })[0];
+    if (v) { openVenue(v.properties.v); return; }
+    const c = map.queryRenderedFeatures(bb, { layers: ["venue-cluster"] })[0];
+    if (c) { map.getSource("venues").getClusterExpansionZoom(c.properties.cluster_id).then(z => move({ center: c.geometry.coordinates, zoom: Math.min(z + 0.3, 12) })); return; }
+    const f = map.queryRenderedFeatures(bb, { layers: ["place-label", "place-dot"] })[0] || map.queryRenderedFeatures(e.point, { layers: ["shape-fill"] }).sort((a, b) => (D.pl[a.properties.i][12] || 9) - (D.pl[b.properties.i][12] || 9))[0];
+    if (f) openPlace(f.properties.i, { push: true });
+  }
+
+  function move(o) {
+    o = Object.assign({ essential: false }, o);
+    if (RM.matches) { map.jumpTo(o); return; }
+    map.flyTo(Object.assign({ speed: 1.15, curve: 1.42 }, o));
+  }
+  function padding() {
+    if (PHONE()) return { top: 70, bottom: Math.round(innerHeight * 0.46), left: 20, right: 20 };
+    return { top: 80, bottom: 40, left: 60, right: (panel.hidden ? 60 : panel.offsetWidth + 40) };
+  }
+
+  // the camera tilts into the 3D city view when you zoom in close, and back to flat when you zoom out (3D mode only)
+  function autoPitch(e) {
+    if (!mode3d || !e.originalEvent || RM.matches) return;
+    const z = map.getZoom(), p = map.getPitch();
+    if (z >= 14.6 && p < 20) map.easeTo({ pitch: 52, duration: 650 });
+    else if (z < 9 && p > 5) map.easeTo({ pitch: 0, bearing: 0, duration: 650 });
+  }
+
+  // ------------------------------------------------------------------ outlines: one small file per 15-degree cell, only when zoomed in
+  function cellsInView() {
+    const b = map.getBounds(), out = [];
+    const s = Math.max(-90, b.getSouth()), n = Math.min(90, b.getNorth());
+    let w = b.getWest(), e = b.getEast(); if (e - w >= 360) { w = -180; e = 180; }
+    for (let la = Math.floor(s / 15); la <= Math.floor(n / 15); la++)
+      for (let lo = Math.floor(w / 15); lo <= Math.floor(e / 15); lo++) { const L = ((lo + 12) % 24 + 24) % 24 - 12; out.push(la + "_" + L); }
+    return out;
+  }
+  function loadShapes() {
+    if (!D || map.getZoom() < 4) return;
+    const want = cellsInView().filter(c => D.cells.includes(c) && !shapesLoaded[c]);
+    if (!want.length) return;
+    want.forEach(c => shapesLoaded[c] = fetch(`data/ow/s/${c}.json?v=${V}`).then(r => r.ok ? r.json() : null).catch(() => null));
+    Promise.all(want.map(c => shapesLoaded[c])).then(list => {
+      let added = 0;
+      for (const fc of list) if (fc && fc.features) { shapeFeats.push(...fc.features); added += fc.features.length; }
+      if (added) {
+        map.getSource("shapes").setData({ type: "FeatureCollection", features: shapeFeats });
+        if (selId != null) setSel(selId);
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------ the place panel
+  function stat(v, k, src) { return `<div class="ow-st"><b>${v}</b><span>${k}${src ? ` <a href="${esc(src[1])}" target="_blank" rel="noopener" class="ow-src">${esc(src[0])}</a>` : ""}</span></div>`; }
+  function placeVenues(i) { const fam = new Set(family(i)); return D.ve.map((v, k) => [v, k]).filter(([v]) => fam.has(v[7])).sort((a, b) => (b[0][3] || 0) - (a[0][3] || 0)); }
+  const vcap = c => c[5] >= 0 ? D.ve[c[5]][3] || 0 : 0;
+  function placeClubs(i) { const fam = new Set(family(i)); return D.cl.filter(c => fam.has(c[2])).sort((a, b) => (Math.min(a[7], 30) - Math.min(b[7], 30)) || vcap(b) - vcap(a) || a[1].localeCompare(b[1])); }
+  function crest(t, nm, s = 28) { return t > 0 && club(t) && club(t)[3] ? `<img class="ow-cr" src="crests/${t}.png" alt="" width="${s}" height="${s}" loading="lazy">` : `<span class="ow-cr ow-cr0" style="width:${s}px;height:${s}px" aria-hidden="true"></span>`; }
+  function clubLink(t, inner) { const c = club(t); return c && c[4] ? `<a href="club.html?id=${t}"${TGT}>${inner}</a>` : inner; }
+  function face(pid, nm, s = 40) { return window.OPFace ? OPFace.html(pid, nm, s) : `<span class="ow-face" style="width:${s}px;height:${s}px"></span>`; }
+  const POS = { G: "Goalkeeper", D: "Defender", M: "Midfielder", F: "Forward" };
+
+  function openVenue(k) {
+    const v = D.ve[k];
+    if (!v) return;
+    openPlace(v[7], { push: true, focusVenue: k });
+  }
+
+  async function openPlace(i, o = {}) {
+    if (i == null || !D.pl[i]) return;
+    const p = plc(i);
+    const top = p[10] >= 0 ? p[10] : i;  // a district opens its city, with the district noted
+    cur = top; curFocus = o.player || null;
+    setSel(top);
+    const st = { place: D.pl[top][0] };
+    if (o.player) st.player = o.player;
+    const h = o.player ? `#player=${o.player}` : o.club ? `#club=${o.club}` : `#place=${D.pl[top][0]}`;
+    if (o.push && !EMBED) history.pushState(st, "", h); else history.replaceState(st, "", h);
+    renderPanel(top, o);
+    showPanel(true);
+    const q = D.pl[top];
+    if (o.focusVenue != null) {
+      const v = D.ve[o.focusVenue];
+      map.getSource("focus").setData({ type: "Feature", geometry: { type: "Point", coordinates: [v[2], v[1]] }, properties: {} });
+      move({ center: [v[2], v[1]], zoom: 16.2, pitch: mode3d ? 60 : 0, bearing: mode3d ? -20 : 0, padding: padding() });
+    } else {
+      map.getSource("focus").setData({ type: "FeatureCollection", features: [] });
+      const z = q[12] ? Math.max(8.5, Math.min(13.2, 13.6 - Math.log2(Math.max(1, q[12])) * 0.62)) : 12;
+      move({ center: [q[4], q[3]], zoom: z, pitch: mode3d ? 45 : 0, bearing: mode3d ? -12 : 0, padding: padding() });
+    }
+    setTimeout(loadShapes, 50);
+  }
+
+  function renderPanel(i, o) {
+    const p = plc(i), fam = family(i);
+    const ven = placeVenues(i), cls = placeClubs(i);
+    const cap = ven.reduce((s, [v]) => s + (v[3] || 0), 0);
+    const kids = (D.kids[i] || []).map(k => D.pl[k][1]);
+    const born = fam.reduce((s, k) => s + D.pl[k][5], 0);
+    const wd = `https://www.wikidata.org/wiki/${p[0]}`;
+    pbody.innerHTML = `
+      <header class="ow-ph">
+        <div class="ow-pt">
+          <h2 id="owptitle" tabindex="-1">${esc(p[1])}</h2>
+          ${kids.length ? `<p class="ow-incl">Includes ${esc(kids.slice(0, 4).join(", "))}${kids.length > 4 ? ` and ${kids.length - 4} more` : ""}</p>` : ""}
+        </div>
+      </header>
+      <div class="ow-stats">
+        ${stat(fmt(born), born === 1 ? "player born here" : "players born here")}
+        ${stat(fmt(p[13] || 0), "playing for clubs here now")}
+        ${stat(p[7] ? fmt(p[7]) : "–", `population${p[8] ? " (" + p[8] + ")" : ""}`, p[7] ? ["Wikidata", wd] : null)}
+        ${stat(fmt(cls.length), cls.length === 1 ? "club" : "clubs")}
+        ${stat(fmt(ven.length), ven.length === 1 ? "stadium" : "stadiums")}
+        ${stat(cap ? fmt(cap) : "–", "seats in total")}
+      </div>
+      <nav class="ow-jump" aria-label="Sections">
+        ${ven.length ? '<a href="#ow-s-st">Stadiums</a>' : ""}${cls.length ? '<a href="#ow-s-cl">Clubs</a>' : ""}${born ? '<a href="#ow-s-pl">Players</a>' : ""}<a href="#ow-s-hi">History</a><a href="#ow-s-xi">Best XI</a>
+      </nav>
+      ${ven.length ? `<section id="ow-s-st" class="ow-sec"><h3>Stadiums</h3><ul class="ow-list">${ven.map(([v, k]) => `
+        <li><button type="button" class="ow-row ow-ven${o.focusVenue === k ? " on" : ""}" data-v="${k}">
+          <span class="ow-crs">${(D.vcl[k] || []).slice(0, 3).map(t => crest(t, "", 30)).join("")}</span>
+          <span class="ow-m"><b>${esc(v[0])}</b><small>${[(D.vcl[k] || []).map(t => club(t) ? club(t)[1] : "").filter(Boolean).join(", "), v[3] ? fmt(v[3]) + " seats" : "", v[5] ? "opened " + v[5] : ""].filter(Boolean).map(esc).join(" · ")}</small></span>
+          <span class="ow-go" aria-hidden="true">3D</span></button></li>`).join("")}</ul></section>` : ""}
+      ${cls.length ? `<section id="ow-s-cl" class="ow-sec"><h3>Clubs</h3><ul class="ow-list">${cls.map(c => `
+        <li>${clubLink(c[0], `<span class="ow-row">${crest(c[0], c[1], 34)}<span class="ow-m"><b>${esc(c[1])}</b><small>${[D.comp[c[8]] || "", c[6] ? "founded " + c[6] : ""].filter(Boolean).map(esc).join(" · ")}</small></span></span>`)}</li>`).join("")}</ul></section>` : ""}
+      <section id="ow-s-pl" class="ow-sec" ${born ? "" : "hidden"}><h3>Players born here</h3><div id="owpl" class="ow-load">Loading players…</div></section>
+      <section id="ow-s-hi" class="ow-sec"><h3>History</h3><div id="owhi" class="ow-load">Loading…</div></section>
+      <section id="ow-s-xi" class="ow-sec"><h3>Best XI born nearby</h3>
+        <div class="ow-chips" role="radiogroup" aria-label="Distance">${[10, 25, 50, 100].map(r => `<button type="button" role="radio" aria-checked="${r === xiR}" data-r="${r}">${r} km</button>`).join("")}</div>
+        <div id="owxi" class="ow-load">Loading…</div></section>
+      <p class="ow-foot">Places and birthplaces: <a href="${esc(wd)}" target="_blank" rel="noopener">Wikidata</a> and API-Football, checked by Overplay. <button type="button" class="ow-linkbtn" data-about>About this data</button></p>`;
+    $("#owkick").innerHTML = `${flag(p[2])}<span>${esc(ctry(p[2]))}</span>`;
+    pbody.scrollTop = 0;
+    $("#owptitle").focus({ preventScroll: true });
+    loadPlayers().then(() => { if (cur === i) { renderPlayers(i, o.player); renderHistory(i); renderXI(i); } }).catch(() => {
+      for (const id of ["owpl", "owhi", "owxi"]) { const el = $("#" + id); if (el) { el.className = "ow-empty"; el.textContent = "Could not load the players. Try again later."; } }
+    });
+  }
+
+  function playersOf(i) {
+    let rows = [];
+    for (const k of family(i)) rows = rows.concat(P.byPlace.get(k) || []);
+    return rows.sort((a, b) => (b[6] - a[6]) || (b[5] - a[5]) || a[1].localeCompare(b[1]));
+  }
+  function prow(r, hi) {
+    const c = club(r[7]), rt = r[5] ? (r[5] / 10).toFixed(1) : "";
+    const sub = r[8] || "";
+    return `<li${hi ? ' class="hi"' : ""}><a class="ow-row" href="player.html?id=${r[0]}"${TGT}>${face(r[0], r[1], 40)}
+      <span class="ow-m"><b>${esc(r[1])}</b><small>${[POS[r[4]] || "", c ? c[1] : "", sub ? "born in " + sub : ""].filter(Boolean).map(esc).join(" · ")}</small></span>
+      ${rt ? `<span class="ow-rt${r[6] ? "" : " low"}" title="${r[6] ? "Overplay Rating this season" : "Overplay Rating, low minutes"}">${rt}</span>` : `<span class="ow-rt none" title="No rated games this season">–</span>`}</a></li>`;
+  }
+  function renderPlayers(i, focus) {
+    const el = $("#owpl"); if (!el) return;
+    const rows = playersOf(i);
+    if (!rows.length) { el.className = "ow-empty"; el.textContent = "No current player in our database was born here."; return; }
+    const N = 12, fi = focus ? rows.findIndex(r => r[0] === +focus) : -1;
+    const show = rows.slice(0, Math.max(N, fi + 1));
+    el.className = "";
+    el.innerHTML = `<ul class="ow-list ow-pl">${show.map(r => prow(r, r[0] === +focus)).join("")}</ul>${rows.length > show.length ? `<button type="button" class="ow-more" data-more>Show all ${rows.length} players</button>` : ""}
+      <p class="ow-note">Ordered by Overplay Rating this season (main competition). Grey ratings come from low minutes.</p>`;
+    const b = el.querySelector("[data-more]");
+    if (b) b.onclick = () => { el.querySelector("ul").innerHTML = rows.map(r => prow(r, r[0] === +focus)).join(""); b.remove(); };
+    if (fi >= 0) { const li = el.querySelector("li.hi"); if (li) setTimeout(() => scrollPanel(li, true), 400); }
+  }
+
+  function renderHistory(i) {
+    const el = $("#owhi"); if (!el) return;
+    const items = [];
+    const cls = placeClubs(i).filter(c => c[6]).sort((a, b) => a[6] - b[6]);
+    for (const c of cls) items.push(`<li><span class="ow-yr">${c[6]}</span><span>${clubLink(c[0], esc(c[1]))} founded</span></li>`);
+    const ven = placeVenues(i).filter(([v]) => v[5]).sort((a, b) => a[0][5] - b[0][5]);
+    for (const [v] of ven) items.push(`<li><span class="ow-yr">${v[5]}</span><span>${esc(v[0])} opened</span></li>`);
+    items.sort((a, b) => +/ow-yr">(\d+)/.exec(a)[1] - +/ow-yr">(\d+)/.exec(b)[1]);
+    const ti = [];
+    for (const c of placeClubs(i)) for (const t of D.ti[c[0]] || []) ti.push([c, t]);
+    ti.sort((a, b) => b[1][1] - a[1][1] || b[1][2] - a[1][2]);
+    const top = playersOf(i).filter(r => r[6]).slice(0, 3);
+    let h = "";
+    if (items.length) h += `<ol class="ow-tl">${items.join("")}</ol>`;
+    if (ti.length) h += `<h4>League titles</h4><ul class="ow-ti">${ti.slice(0, 10).map(([c, t]) => `<li>${crest(c[0], "", 22)}<span><b>${esc(c[1])}</b> ${esc(t[0])}<small>${t[3] ? "since " + t[3] : ""}</small></span><span class="ow-tn">${t[1]}×<small>${t[2] ? "last " + esc(t[2]) : ""}</small></span></li>`).join("")}</ul>`;
+    if (top.length) h += `<h4>Highest rated players born here</h4><p class="ow-notable">${top.map(r => `<a href="player.html?id=${r[0]}"${TGT}>${esc(r[1])}</a> <span class="ow-rt sm">${(r[5] / 10).toFixed(1)}</span>`).join(" · ")}</p>`;
+    if (!h) { el.className = "ow-empty"; el.textContent = "No founding dates or titles on record for clubs here yet."; return; }
+    el.className = "";
+    el.innerHTML = h + `<p class="ow-note">Founding and opening years: Wikidata. League titles: Overplay competition history (API-Football and Wikidata), for the leagues we cover.</p>`;
+  }
+
+  // Best XI: current players born within the radius, 4-3-3, ranked by this season's Overplay Rating (official ratings first)
+  const SLOTS = [["GK", 50, 90, ["GK"]], ["LB", 14, 70, ["LB", "LWB"]], ["CB", 37, 74, ["CB"]], ["CB", 63, 74, ["CB"]], ["RB", 86, 70, ["RB", "RWB"]],
+    ["CM", 24, 47, ["CM", "DM", "LM"]], ["CM", 50, 52, ["DM", "CM", "AM"]], ["CM", 76, 47, ["CM", "AM", "RM"]], ["LW", 16, 22, ["LW", "LM", "ST"]], ["ST", 50, 15, ["ST", "CF"]], ["RW", 84, 22, ["RW", "RM", "ST"]]];
+  const GROUP = { GK: "G", LB: "D", CB: "D", RB: "D", CM: "M", LW: "F", ST: "F", RW: "F" };
+  function pickXI(pool) {
+    const used = new Set(), out = [];
+    pool = pool.filter(r => r[5]).sort((a, b) => (b[6] - a[6]) || (b[5] - a[5]));
+    // two passes: exact role first, then same position group
+    for (const pass of [0, 1]) SLOTS.forEach((s, k) => {
+      if (out[k]) return;
+      const r = pool.find(r => !used.has(r[0]) && (pass ? r[4] === GROUP[s[0]] : s[3].includes(r[3])));
+      if (r) { used.add(r[0]); out[k] = r; }
+    });
+    return out;
+  }
+  function renderXI(i) {
+    const el = $("#owxi"); if (!el) return;
+    const p = plc(i), lat = p[3], lon = p[4], R = xiR;
+    const k = Math.PI / 180, cosl = Math.cos(lat * k);
+    const pool = [];
+    for (const r of P) {
+      const q = D.pl[r[2]]; if (!q) continue;
+      const dy = (q[3] - lat) * 111.2, dx = (q[4] - lon) * 111.2 * cosl;
+      if (dx * dx + dy * dy <= R * R) pool.push(r);
+    }
+    const xi = pickXI(pool), n = xi.filter(Boolean).length;
+    if (!n) { el.className = "ow-empty"; el.textContent = `No rated current player was born within ${R} km.`; return; }
+    el.className = "";
+    el.innerHTML = `<div class="ow-pitch" role="list" aria-label="Best XI within ${R} km">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="1.5"/><line x1="2" y1="50" x2="98" y2="50"/><circle cx="50" cy="50" r="9"/><rect x="28" y="82" width="44" height="16"/><rect x="40" y="92" width="20" height="6"/><rect x="28" y="2" width="44" height="16"/><rect x="40" y="2" width="20" height="6"/></svg>
+      ${SLOTS.map((s, j) => { const r = xi[j]; return r ? `<a role="listitem" class="ow-xp" style="left:${s[1]}%;top:${s[2]}%" href="player.html?id=${r[0]}"${TGT} title="${esc(r[1])}, born in ${esc(D.pl[r[2]][1])}">${face(r[0], r[1], 38)}<b>${esc(short(r[1]))}</b><span class="ow-rt sm${r[6] ? "" : " low"}">${(r[5] / 10).toFixed(1)}</span></a>`
+        : `<span role="listitem" class="ow-xp empty" style="left:${s[1]}%;top:${s[2]}%"><span class="ow-face"></span><b>${s[0]}</b><span class="ow-rt sm none">–</span></span>`; }).join("")}
+    </div>
+    <p class="ow-note">${n < 11 ? `${11 - n} ${11 - n === 1 ? "spot is" : "spots are"} open: not enough rated players in that role were born within ${R} km. ` : ""}${pool.length} current ${pool.length === 1 ? "player was" : "players were"} born within ${R} km. Picked by Overplay Rating this season in a 4-3-3; official ratings (40% of team minutes) rank above low-minute ones.</p>`;
+  }
+  function scrollPanel(el, center) {
+    const top = el.getBoundingClientRect().top - pbody.getBoundingClientRect().top + pbody.scrollTop;
+    const jump = pbody.querySelector(".ow-jump"), off = (jump ? jump.offsetHeight : 0) + 8;
+    pbody.scrollTo({ top: Math.max(0, center ? top - pbody.clientHeight / 2 + el.offsetHeight / 2 : top - off), behavior: RM.matches ? "auto" : "smooth" });
+  }
+  function short(n) { const w = n.split(" "); return w.length > 1 && n.length > 13 ? w.slice(1).join(" ") : n; }
+
+  function showPanel(on) {
+    panel.hidden = !on;
+    app.classList.toggle("has-panel", on);
+    if (!on) { setSel(null); cur = -1; map && map.getSource("focus") && map.getSource("focus").setData({ type: "FeatureCollection", features: [] }); }
+  }
+  function closePanel() {
+    if (panel.hidden) return;
+    showPanel(false);
+    history.replaceState({}, "", location.pathname + location.search);
+    if (!RM.matches) map.easeTo({ pitch: 0, bearing: 0, zoom: Math.min(map.getZoom(), 9.5), duration: 800, padding: { top: 0, bottom: 0, left: 0, right: 0 } });
+    map.getCanvas().focus();
+  }
+
+  // ------------------------------------------------------------------ search: places now, player birthplaces once players.json is in
+  let sIdx = -1, sItems = [];
+  function search(q) {
+    const n = nrm(q);
+    if (n.length < 2) { sres.hidden = true; sbox.setAttribute("aria-expanded", "false"); return; }
+    const out = [];
+    D.pl.forEach((p, i) => { const s = D.pn[i]; const k = s.startsWith(n) ? 0 : s.includes(" " + n) ? 1 : s.includes(n) ? 2 : -1; if (k >= 0) out.push([k, -(p[5] + p[6] * 3), "p", i]); });
+    if (P) P.forEach(r => { const s = P.n[r[0]] || (P.n[r[0]] = nrm(r[1])); const k = s.startsWith(n) ? 0 : s.includes(" " + n) ? 1 : -1; if (k >= 0) out.push([k + 0.5, -(r[5] || 0), "r", r]); });
+    D.cl.forEach(c => { const s = D.cn[c[0]]; const k = s.startsWith(n) ? 0 : s.includes(" " + n) ? 1 : -1; if (k >= 0 && c[2] >= 0) out.push([k + 0.2, -1000, "c", c]); });
+    out.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    sItems = out.slice(0, 8);
+    sIdx = -1;
+    sres.innerHTML = sItems.length ? sItems.map((x, j) => {
+      if (x[2] === "p") { const p = D.pl[x[3]]; return `<li role="option" id="owr${j}" data-j="${j}">${flag(p[2])}<span><b>${esc(p[1])}</b><small>${esc(ctry(p[2]))}${p[5] ? " · " + p[5] + (p[5] === 1 ? " player" : " players") : ""}</small></span></li>`; }
+      if (x[2] === "c") { const c = x[3]; return `<li role="option" id="owr${j}" data-j="${j}">${crest(c[0], "", 22)}<span><b>${esc(c[1])}</b><small>Club · ${esc(D.pl[c[2]][1])}</small></span></li>`; }
+      const r = x[3], p = D.pl[r[2]]; return `<li role="option" id="owr${j}" data-j="${j}">${face(r[0], r[1], 24)}<span><b>${esc(r[1])}</b><small>Born in ${esc(p[1])}, ${esc(ctry(p[2]))}</small></span></li>`;
+    }).join("") : `<li class="ow-none" role="option" aria-disabled="true">No place, club or player found${P ? "" : " (players still loading)"}</li>`;
+    sres.hidden = false; sbox.setAttribute("aria-expanded", "true");
+  }
+  function pick(j) {
+    const x = sItems[j]; if (!x) return;
+    sres.hidden = true; sbox.setAttribute("aria-expanded", "false"); sbox.blur();
+    if (x[2] === "p") { sbox.value = D.pl[x[3]][1]; openPlace(x[3], { push: true }); }
+    else if (x[2] === "c") { sbox.value = x[3][1]; openClub(x[3][0], true); }
+    else { sbox.value = x[3][1]; openPlace(x[3][2], { push: true, player: x[3][0] }); }
+  }
+  function openClub(t, push) {
+    const c = club(t); if (!c || c[2] < 0) return false;
+    const k = D.ve.findIndex((v, j) => (D.vcl[j] || []).includes(t));
+    openPlace(c[2], { push, club: t, focusVenue: k >= 0 ? k : undefined });
+    return true;
+  }
+  function openCountry(cc, push) {
+    const pts = D.pl.filter(p => p[2] === cc);
+    if (!pts.length) return false;
+    let s = 90, n = -90, w = 180, e = -180;
+    for (const p of pts) { s = Math.min(s, p[3]); n = Math.max(n, p[3]); w = Math.min(w, p[4]); e = Math.max(e, p[4]); }
+    showPanel(false);
+    if (push && !EMBED) history.pushState({ country: cc }, "", "#country=" + cc); else history.replaceState({ country: cc }, "", "#country=" + cc);
+    const pad = 0.6;
+    map.fitBounds([[w - pad, s - pad], [e + pad, n + pad]], { padding: 60, maxZoom: 7, pitch: 0, bearing: 0, duration: RM.matches ? 0 : 1600 });
+    return true;
+  }
+
+  // ------------------------------------------------------------------ deep links + back button
+  function route(first) {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (!first) sbox.value = "";
+    if (h.get("place")) { const i = D.qi[h.get("place")]; if (i != null) return openPlace(i, {}); }
+    if (h.get("player")) {
+      return loadPlayers().then(() => { const r = P.byId.get(+h.get("player")); if (r) openPlace(r[2], { player: r[0] }); else notFound("This player's birthplace is not on the map yet."); });
+    }
+    if (h.get("club")) { if (openClub(+h.get("club"), false)) return; notFound("This club's stadium is not on the map yet."); }
+    if (h.get("country")) { if (openCountry(h.get("country"), false)) return; }
+    if (!first) { showPanel(false); move({ center: map.getCenter(), zoom: Math.min(map.getZoom(), 3), pitch: 0, bearing: 0 }); }
+  }
+  function notFound(t) { say(t); setTimeout(() => say(""), 4000); }
+  addEventListener("popstate", () => { if (D && map) route(false); });
+
+  // ------------------------------------------------------------------ controls
+  // Satellite imagery, for later: set OW_SAT (an XYZ raster tile URL with the provider's key, e.g. MapTiler satellite)
+  // and its attribution in gen/world.py, and a "Satellite" button appears next to Globe / Flat. Off: no key, no paid service.
+  const SAT = window.OW_SAT && window.OW_SAT.tiles ? window.OW_SAT : null;
+  function setSatellite(on) {
+    if (!SAT) return;
+    if (!map.getSource("sat")) {
+      map.addSource("sat", { type: "raster", tiles: [SAT.tiles], tileSize: 256, attribution: SAT.attribution || "" });
+      map.addLayer({ id: "sat", type: "raster", source: "sat", paint: { "raster-opacity": 0.92 } }, "shape-fill");
+    }
+    map.setLayoutProperty("sat", "visibility", on ? "visible" : "none");
+    const b = $("#owsat"); if (b) b.setAttribute("aria-pressed", String(on));
+  }
+  function setMode(three) {
+    mode3d = three;
+    for (const b of document.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed", String((b.dataset.mode === "3d") === three));
+    map.setProjection({ type: three ? "globe" : "mercator" });
+    map.setLayoutProperty("building-3d", "visibility", three ? "visible" : "none");
+    map.setLayerZoomRange("building", 13, three ? 14.6 : 24);
+    if (!three) { map.easeTo({ pitch: 0, bearing: 0, duration: RM.matches ? 0 : 500 }); map.dragRotate.disable(); map.touchZoomRotate.disableRotation(); map.setMaxPitch(0); }
+    else { map.setMaxPitch(72); map.dragRotate.enable(); map.touchZoomRotate.enableRotation(); }
+    try { localStorage.setItem("ow-mode", three ? "3d" : "2d"); } catch (_) {}
+  }
+
+  function wire() {
+    sbox.addEventListener("input", () => search(sbox.value));
+    sbox.addEventListener("focus", () => { if (sbox.value) search(sbox.value); loadPlayers(); });
+    sbox.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!sItems.length) return; sIdx = (sIdx + (e.key === "ArrowDown" ? 1 : -1) + sItems.length) % sItems.length;
+        sres.querySelectorAll("li").forEach((li, j) => li.classList.toggle("on", j === sIdx)); sbox.setAttribute("aria-activedescendant", "owr" + sIdx); }
+      else if (e.key === "Enter") { e.preventDefault(); pick(sIdx >= 0 ? sIdx : 0); }
+      else if (e.key === "Escape") { sres.hidden = true; sbox.setAttribute("aria-expanded", "false"); }
+    });
+    sres.addEventListener("mousedown", e => { const li = e.target.closest("li[data-j]"); if (li) { e.preventDefault(); pick(+li.dataset.j); } });
+    document.addEventListener("click", e => { if (!e.target.closest(".ow-search")) { sres.hidden = true; sbox.setAttribute("aria-expanded", "false"); } });
+    $("#owclose").addEventListener("click", closePanel);
+    pbody.addEventListener("click", e => {
+      const v = e.target.closest("[data-v]");
+      if (v) { pbody.querySelectorAll(".ow-ven").forEach(b => b.classList.toggle("on", b === v)); const k = +v.dataset.v, q = D.ve[k];
+        map.getSource("focus").setData({ type: "Feature", geometry: { type: "Point", coordinates: [q[2], q[1]] }, properties: {} });
+        move({ center: [q[2], q[1]], zoom: 16.2, pitch: mode3d ? 60 : 0, bearing: mode3d ? -20 : 0, padding: padding() }); if (PHONE()) sheet("peek"); return; }
+      const r = e.target.closest("[data-r]");
+      if (r) { xiR = +r.dataset.r; pbody.querySelectorAll("[data-r]").forEach(b => b.setAttribute("aria-checked", String(b === r))); renderXI(cur); return; }
+      const j = e.target.closest(".ow-jump a");
+      if (j) { e.preventDefault(); const t = $(j.getAttribute("href")); if (t) { if (PHONE()) sheet("full"); scrollPanel(t, false); } }
+    });
+    document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode === "3d")));
+    if (SAT) { const seg = $(".ow-seg"), b = document.createElement("button"); b.type = "button"; b.id = "owsat"; b.setAttribute("aria-pressed", "false"); b.textContent = "Satellite";
+      b.addEventListener("click", () => setSatellite(b.getAttribute("aria-pressed") !== "true")); seg.append(b); }
+    $("#owhome").addEventListener("click", () => { closePanel(); move({ center: map.getCenter(), zoom: PHONE() ? 0.95 : 1.85, pitch: 0, bearing: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 } }); });
+    const about = $("#owabout");
+    document.addEventListener("click", e => { if (e.target.closest("[data-about]")) { e.preventDefault(); about.showModal(); } });
+    about.addEventListener("click", e => { if (e.target === about || e.target.closest("[data-x]")) about.close(); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !about.open && document.activeElement !== sbox) { if (EMBED) parent.postMessage({ ow: "close" }, location.origin); else if (!panel.hidden) closePanel(); }
+      if (e.key === "/" && document.activeElement !== sbox && !about.open) { e.preventDefault(); sbox.focus(); }
+    });
+    if (EMBED) {
+      $("#owembedx").addEventListener("click", () => parent.postMessage({ ow: "close" }, location.origin));
+      document.querySelectorAll("#owabout a:not([target])").forEach(a => a.target = "_top");
+    }
+    // phone: the panel is a bottom sheet you can drag between peek and full
+    const grip = $("#owgrip");
+    let y0 = null, h0 = 0;
+    grip.addEventListener("pointerdown", e => { if (!PHONE()) return; y0 = e.clientY; h0 = panel.offsetHeight; grip.setPointerCapture(e.pointerId); panel.classList.add("drag"); });
+    grip.addEventListener("pointermove", e => { if (y0 == null) return; const h = Math.max(120, Math.min(innerHeight - 60, h0 + (y0 - e.clientY))); panel.style.height = h + "px"; });
+    const end = e => { if (y0 == null) return; const dy = y0 - e.clientY; y0 = null; panel.classList.remove("drag"); panel.style.height = "";
+      if (Math.abs(dy) < 6) sheet(panel.dataset.s === "full" ? "peek" : "full"); else if (dy > 40) sheet("full"); else if (dy < -90 && panel.dataset.s === "peek") closePanel(); else sheet(dy < -40 ? "peek" : panel.dataset.s); };
+    grip.addEventListener("pointerup", end); grip.addEventListener("pointercancel", end);
+    grip.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sheet(panel.dataset.s === "full" ? "peek" : "full"); } });
+  }
+  function sheet(s) { panel.dataset.s = s; $("#owgrip").setAttribute("aria-expanded", String(s === "full")); }
+
+  // ------------------------------------------------------------------ boot
+  function boot() {
+    if (!window.maplibregl || !maplibregl.Map) { say("The map could not start in this browser."); return; }
+    try { const t = document.createElement("canvas").getContext("webgl2") || document.createElement("canvas").getContext("webgl"); if (!t) throw 0; }
+    catch (_) { app.classList.add("nogl"); say("Overworld needs WebGL, which is turned off or not supported in this browser."); return; }
+    fetch(`data/ow/index.json?v=${V}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+      D = d;
+      D.clIdx = {}; D.cl.forEach(c => D.clIdx[c[0]] = c);
+      D.qi = {}; D.pl.forEach((p, i) => D.qi[p[0]] = i);
+      D.pn = D.pl.map(p => nrm(p[1])); D.cn = {}; D.cl.forEach(c => D.cn[c[0]] = nrm(c[1]));
+      D.kids = {}; D.pl.forEach((p, i) => { if (p[10] >= 0) (D.kids[p[10]] = D.kids[p[10]] || []).push(i); });
+      D.vcl = {}; D.cl.forEach(c => { if (c[5] >= 0) (D.vcl[c[5]] = D.vcl[c[5]] || []).push(c[0]); });
+      D.ve.forEach((v, k) => v[8] = (D.vcl[k] || []).find(t => club(t) && club(t)[3]) || 0);
+      $("#owcount").textContent = `${fmt(D.stats.places)} places · ${fmt(D.stats.placed)} players · ${fmt(D.stats.venues)} stadiums`;
+      try { if (localStorage.getItem("ow-mode") === "2d") mode3d = false; } catch (_) {}
+      initMap();
+      wire();
+      if (!mode3d) map.once("load", () => setMode(false));
+      sheet("peek");
+    }).catch(() => say("Overworld could not load its data. Please refresh the page."));
+  }
+  window.OWDebug = { get map() { return map; }, get data() { return D; }, get players() { return P; } };
+  boot();
+})();
+
+})();
+// OPFace
+
+</script>
+</body>
+</html>

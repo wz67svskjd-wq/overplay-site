@@ -207,7 +207,7 @@ nav .links a.ow:hover .ow-globe{transform:rotate(-18deg)}
 nav .links a.ow[aria-current=page]{color:#fff}
 nav .links a.ow[aria-current=page] .ow-globe{color:var(--lav)}
 nav .links a.ow:focus-visible{outline:2px solid var(--lav);outline-offset:4px;border-radius:4px}
-@media(max-width:1439px) and (min-width:901px){nav .links a.ow span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}nav .links a.ow::after{display:none}nav .links a.ow{padding:8px 2px}}
+@media(min-width:901px){nav .links a.ow span{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}nav .links a.ow::after{display:none}nav .links a.ow{padding:8px 0;margin-left:-6px}nav .links:has(a.ow){gap:20px}nav .links a.ow[aria-current=page] .ow-globe{filter:drop-shadow(0 0 6px #c3b2ff88)}}
 @media(max-width:900px){nav .links a.ow{gap:12px}nav .links a.ow .ow-globe{width:24px;height:24px}}
 @media(prefers-reduced-motion:reduce){nav .links a.ow .ow-globe{transition:none}}
 
@@ -228,6 +228,12 @@ body{font-family:Inter,"Inter fb",system-ui,sans-serif}
   nav:has(.gback) .links a.acct{width:160px;max-width:160px}
   nav:has(.gback) .links a.acct .acct-nm{max-width:110px}
 }
-@media(min-width:761px) and (max-width:1360px){
+@media(min-width:761px){
   nav:has(.gback) .links a.cta{display:none}
 }
+@media(min-width:761px) and (max-width:1600px){
+  nav:has(.gback) .links{gap:14px}
+  nav:has(.gback) .links a.acct{width:140px;max-width:140px}
+  nav:has(.gback) .links a.acct .acct-nm{max-width:90px}
+}
+@media(max-width:1200px) and (min-width:901px){nav .links:has(a.ow){gap:10px}}

@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797767578">
+<link rel="stylesheet" href="site.css?v=1797780281">
 <style>
 .hero{position:relative;overflow:hidden;display:flex;align-items:flex-start;height:calc(100svh - 68px);min-height:560px;max-height:1000px;padding-top:clamp(24px,6vh,72px);padding-bottom:0;background:var(--night);color:var(--w)}
 .earth{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%;pointer-events:none}
@@ -121,6 +121,7 @@
       <a class="acct" href="account.html" id="acctlink">Sign in</a>
       <a class="cta" href="about.html#collaborate">Work with us</a>
       <a class="opf" href="index.html" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+      <a class="ow" href="overworld.html" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
     </div>
   </div>
 </nav>
@@ -304,8 +305,8 @@ if (ch.length && $("reach")) $("reach").innerHTML = "Or send us a DM on " + ch.j
   fetch("data/games.json").then(r => r.json()).then(d => { const e = document.getElementById("lv1"); if (e) e.textContent = d.players.length.toLocaleString("en"); }).catch(() => {});
 })();
 </script>
-<script src="acct.js?v=1797767578"></script>
-<script src="live.js?v=1797767578"></script>
-<script src="follow.js?v=1797767578"></script>
+<script src="acct.js?v=1797780281"></script>
+<script src="live.js?v=1797780281"></script>
+<script src="follow.js?v=1797780281"></script>
 </body>
 </html>
