@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <title>Overplay Games</title>
-<meta name="description" content="Free football games from Overplay: Overplay Career, Higher or Lower, Who Am I?, Football Grid, Wordle, Connections, Tic-Tac-Toe, Career Path and more, built on this season's real stats.">
+<meta name="description" content="Free football games from Overplay: World Domination, Overplay Career, Higher or Lower, Who Am I?, Football Grid, Wordle, Connections, Tic-Tac-Toe, Career Path and more, built on this season's real stats.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Overplay Games">
-<meta property="og:description" content="Free football games from Overplay: Overplay Career, Higher or Lower, Who Am I?, Football Grid, Wordle, Connections, Tic-Tac-Toe, Career Path and more, built on this season's real stats.">
+<meta property="og:description" content="Free football games from Overplay: World Domination, Overplay Career, Higher or Lower, Who Am I?, Football Grid, Wordle, Connections, Tic-Tac-Toe, Career Path and more, built on this season's real stats.">
 <meta property="og:url" content="https://overplay.info/games.html">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,9 +20,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797727090">
-<link rel="stylesheet" href="games.css?v=1797727090">
+<link rel="stylesheet" href="site.css?v=1797743366">
+<link rel="stylesheet" href="games.css?v=1797743366">
 <style>
+.tile.wdm{grid-column:span 2;grid-row:span 2;min-height:412px;padding:28px;background:radial-gradient(90% 80% at 75% 35%,#2a1b5e,#0d0826 70%);border:1.5px solid #4a3590}
+@media(max-width:520px){.tile.wdm{grid-column:auto;min-height:420px}}
+.tile.wdm::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0826e6 0,#0d082699 42%,transparent 66%);z-index:1;pointer-events:none}
+@media(max-width:520px){.tile.wdm::after{background:linear-gradient(0deg,#0d0826 8%,#0d0826d9 42%,transparent 72%)}}
+.tile.wdm h2{font-size:clamp(46px,5.4vw,80px);position:relative;z-index:2;max-width:6.5em;line-height:.88}
+.tile.wdm p{position:relative;z-index:2;max-width:30ch;color:#cfc4ec;font-size:16px;font-weight:600}
+.tile.wdm .no{color:#9d90c6;position:relative;z-index:2}
+.tile.wdm .go{z-index:2;font-size:14px;padding:10px 16px}
+.tile .art.a-wdm{position:absolute;inset:0;height:auto;margin:0;pointer-events:none}
+.a-wdm .wdm-box{position:absolute;right:5%;top:6%;height:86%;transition:transform .4s}
+.a-wdm .wdm-m{display:block;height:100%;width:auto;max-width:none;filter:drop-shadow(0 0 26px #c3b2ff2a)}
+.a-wdm .wdm-es{position:absolute;right:-12%;bottom:-8%;height:40%;width:auto;opacity:.4}
+.a-wdm .wdm-cr{position:absolute;width:30px!important;height:30px!important;padding:3px;border-radius:50%;background:#f4f2ee;box-shadow:0 0 0 2px #07051a,0 4px 10px #0008;object-fit:contain;transform:translate(-50%,-50%)}
+@media(hover:hover){a.tile.wdm:hover .wdm-box{transform:scale(1.03)}}
+@media(max-width:520px){.a-wdm .wdm-box{right:-8%;opacity:.6}.a-wdm .wdm-cr{width:22px!important;height:22px!important}.a-wdm .wdm-es{display:none}}
 .top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
 .top h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(64px,12vw,150px);line-height:.82;margin:0}
 .top p{color:#b9aed6;max-width:36ch;margin:0 0 6px}
@@ -156,17 +171,18 @@ a.tile:active{border-color:var(--lav)}
   <div class="wrap">
     <div class="top"><h1>Games</h1><p>Free to play, on any phone. Built on this season's real stats from 10 leagues.</p></div>
     <div class="tiles">
-      <a class="tile hero" href="career.html"><span class="no">01</span><div class="art a-career"><div class="mini"><img class="fc " src="faces/p31.jpg" alt=""><b>93</b><span>FWD</span></div><div class="mini m2"><img class="fc " src="faces/p09.jpg" alt=""><b>87</b><span>MID</span></div><div class="mini m3"><img class="fc " src="faces/p44.jpg" alt=""><b>81</b><span>DEF</span></div></div><h2>Overplay Career</h2><p>Live a whole career in five minutes. Every choice changes it.</p><span class="go">Play</span></a>
-      <a class="tile" href="higher-lower.html"><span class="no">02</span><div class="art a-hl2"><div><img src="https://media.api-sports.io/football/teams/50.png" alt=""><b>13</b><span>goals</span></div><div class="vs">▲<br>▼</div><div class="q"><img src="https://media.api-sports.io/football/teams/529.png" alt=""><b>?</b><span>goals</span></div></div><h2>Higher or Lower</h2><p>Goals, assists, minutes, ratings. Keep the streak going.</p><span class="go">Play</span></a>
-      <a class="tile" href="whoami.html"><span class="no">03</span><div class="art a-who2"><i class="g"><img src="https://flagcdn.com/es.svg" alt=""></i><i class="r"><img src="https://media.api-sports.io/football/teams/541.png" alt=""></i><i class="y">MID</i><i class="g">24</i><i class="r">#9 ↓</i><i class="y">7.4 ↑</i><em>?</em></div><h2>Who Am I?</h2><p>A mystery player. Six guesses. Seven clues.</p><span class="go">Play</span></a>
-      <a class="tile" href="grid.html"><span class="no">04</span><div class="art a-grid"><i><img src="https://media.api-sports.io/football/teams/529.png" alt=""></i><i></i><i></i><i><img src="https://media.api-sports.io/football/teams/50.png" alt=""></i><i></i><i><img src="https://media.api-sports.io/football/teams/541.png" alt=""></i><i></i><i><img src="https://media.api-sports.io/football/teams/40.png" alt=""></i><i></i></div><h2>Football Grid</h2><p>Fill nine squares. Club meets country, position or stat.</p><span class="go">Play</span></a>
-      <a class="tile" href="wordle.html"><span class="no">05</span><div class="art a-wd"><i class="g">Y</i><i class="x">A</i><i class="y">M</i><i class="g">A</i><i class="g">L</i></div><h2>Football Wordle</h2><p>One surname a day. Six tries.</p><span class="go">Play</span></a>
-      <a class="tile" href="connections.html"><span class="no">06</span><div class="art a-cx"><div class="bar">Teammates</div><div class="cells"><i class="">Saka</i><i class="">Rice</i><i class="">Raya</i><i class="">Saliba</i><i class="on">Kane</i><i class="on">Musiala</i><i class="on">Olise</i><i class="on">Kimmich</i></div></div><h2>Connections</h2><p>Sixteen players. Four hidden groups.</p><span class="go">Play</span></a>
-      <a class="tile" href="tictactoe.html"><span class="no">07</span><div class="art a-ttt"><i class="X">X</i><i></i><i class="O">O</i><i></i><i class="X">X</i><i></i><i class="O">O</i><i></i><i class="X">X</i></div><h2>Tic-Tac-Toe</h2><p>Name a player, claim a square. Bot, same phone or online.</p><span class="go">Play</span></a>
-      <a class="tile" href="career-path.html"><span class="no">08</span><div class="art a-cp"><div><i><img src="https://media.api-sports.io/football/teams/212.png" alt=""></i><span>2016</span></div><div><i><img src="https://media.api-sports.io/football/teams/211.png" alt=""></i><span>2018</span></div><div><i><img src="https://media.api-sports.io/football/teams/85.png" alt=""></i><span>2021</span></div><div><i>?</i><span>2024</span></div></div><h2>Career Path</h2><p>Name the player from the clubs he moved between.</p><span class="go">Play</span></a>
-      <a class="tile" href="blind.html"><span class="no">09</span><div class="art a-blind"><i><b>1</b><img src="https://media.api-sports.io/football/teams/157.png" alt=""><span>18</span></i><i><b>2</b><img src="https://media.api-sports.io/football/teams/40.png" alt=""><span>14</span></i><i><b>3</b><img src="https://media.api-sports.io/football/teams/85.png" alt=""><span>12</span></i><i><b>4</b><img src="https://media.api-sports.io/football/teams/505.png" alt=""><span>9</span></i><i><b>5</b><img src="https://media.api-sports.io/football/teams/165.png" alt=""><span>7</span></i></div><h2>Blind Rankings</h2><p>Five players, one at a time. Rank them before you see the next.</p><span class="go">Play</span></a>
-      <a class="tile wide" href="budget.html"><span class="no">10</span><div class="art a-bud2"><div class="lot"><img src="https://media.api-sports.io/football/teams/165.png" alt=""><b>€7</b><span>Highest bid</span></div><div class="bids"><i>You €3</i><i class="o">Rival €5</i><i>You €7</i></div></div><h2>Budget XI</h2><p>A live auction: €1, €2, €3… outbid your rival, then your teams play.</p><span class="go">Play</span></a>
-      <a class="tile wide" href="missing-xi.html"><span class="no">11</span><div class="art a-mx"><i class="" style="left:9%;top:50%"></i><i class="" style="left:30%;top:16%"></i><i class="q" style="left:30%;top:39%">?</i><i class="" style="left:30%;top:61%"></i><i class="" style="left:30%;top:84%"></i><i class="" style="left:55%;top:25%"></i><i class="q" style="left:55%;top:50%">?</i><i class="" style="left:55%;top:75%"></i><i class="" style="left:80%;top:20%"></i><i class="q" style="left:80%;top:50%">?</i><i class="" style="left:80%;top:80%"></i></div><h2>Missing XI</h2><p>A real line-up from a recent match, gaps in it. Fill them.</p><span class="go">Play</span></a>
+      <a class="tile wdm" href="world-domination.html"><span class="no">01</span><div class="art a-wdm"><img class="wdm-es" src="wd-esp.svg" alt="" width="300" height="250"><div class="wdm-box"><img class="wdm-m" src="wd-eng.svg" alt="" width="300" height="378"><img class="wdm-cr" src="crests/34.png" alt="" style="left:54.3%;top:16.5%"><img class="wdm-cr" src="crests/40.png" alt="" style="left:37.8%;top:41.2%"><img class="wdm-cr" src="crests/50.png" alt="" style="left:47.2%;top:40.4%"><img class="wdm-cr" src="crests/66.png" alt="" style="left:51.1%;top:56.0%"><img class="wdm-cr" src="crests/42.png" alt="" style="left:72.9%;top:71.3%"><img class="wdm-cr" src="crests/51.png" alt="" style="left:73.2%;top:82.4%"></div></div><h2>World Domination</h2><p>Pick a club and conquer a real map of England or Spain. Beat a neighbour, take their land and one of their players. One defeat ends it.</p><span class="go">Play</span></a>
+      <a class="tile hero" href="career.html"><span class="no">02</span><div class="art a-career"><div class="mini"><img class="fc " src="faces/p31.jpg" alt=""><b>93</b><span>FWD</span></div><div class="mini m2"><img class="fc " src="faces/p09.jpg" alt=""><b>87</b><span>MID</span></div><div class="mini m3"><img class="fc " src="faces/p44.jpg" alt=""><b>81</b><span>DEF</span></div></div><h2>Overplay Career</h2><p>Live a whole career in five minutes. Every choice changes it.</p><span class="go">Play</span></a>
+      <a class="tile" href="higher-lower.html"><span class="no">03</span><div class="art a-hl2"><div><img src="https://media.api-sports.io/football/teams/50.png" alt=""><b>13</b><span>goals</span></div><div class="vs">▲<br>▼</div><div class="q"><img src="https://media.api-sports.io/football/teams/529.png" alt=""><b>?</b><span>goals</span></div></div><h2>Higher or Lower</h2><p>Goals, assists, minutes, ratings. Keep the streak going.</p><span class="go">Play</span></a>
+      <a class="tile" href="whoami.html"><span class="no">04</span><div class="art a-who2"><i class="g"><img src="https://flagcdn.com/es.svg" alt=""></i><i class="r"><img src="https://media.api-sports.io/football/teams/541.png" alt=""></i><i class="y">MID</i><i class="g">24</i><i class="r">#9 ↓</i><i class="y">7.4 ↑</i><em>?</em></div><h2>Who Am I?</h2><p>A mystery player. Six guesses. Seven clues.</p><span class="go">Play</span></a>
+      <a class="tile" href="grid.html"><span class="no">05</span><div class="art a-grid"><i><img src="https://media.api-sports.io/football/teams/529.png" alt=""></i><i></i><i></i><i><img src="https://media.api-sports.io/football/teams/50.png" alt=""></i><i></i><i><img src="https://media.api-sports.io/football/teams/541.png" alt=""></i><i></i><i><img src="https://media.api-sports.io/football/teams/40.png" alt=""></i><i></i></div><h2>Football Grid</h2><p>Fill nine squares. Club meets country, position or stat.</p><span class="go">Play</span></a>
+      <a class="tile" href="wordle.html"><span class="no">06</span><div class="art a-wd"><i class="g">Y</i><i class="x">A</i><i class="y">M</i><i class="g">A</i><i class="g">L</i></div><h2>Football Wordle</h2><p>One surname a day. Six tries.</p><span class="go">Play</span></a>
+      <a class="tile" href="connections.html"><span class="no">07</span><div class="art a-cx"><div class="bar">Teammates</div><div class="cells"><i class="">Saka</i><i class="">Rice</i><i class="">Raya</i><i class="">Saliba</i><i class="on">Kane</i><i class="on">Musiala</i><i class="on">Olise</i><i class="on">Kimmich</i></div></div><h2>Connections</h2><p>Sixteen players. Four hidden groups.</p><span class="go">Play</span></a>
+      <a class="tile" href="tictactoe.html"><span class="no">08</span><div class="art a-ttt"><i class="X">X</i><i></i><i class="O">O</i><i></i><i class="X">X</i><i></i><i class="O">O</i><i></i><i class="X">X</i></div><h2>Tic-Tac-Toe</h2><p>Name a player, claim a square. Bot, same phone or online.</p><span class="go">Play</span></a>
+      <a class="tile" href="career-path.html"><span class="no">09</span><div class="art a-cp"><div><i><img src="https://media.api-sports.io/football/teams/212.png" alt=""></i><span>2016</span></div><div><i><img src="https://media.api-sports.io/football/teams/211.png" alt=""></i><span>2018</span></div><div><i><img src="https://media.api-sports.io/football/teams/85.png" alt=""></i><span>2021</span></div><div><i>?</i><span>2024</span></div></div><h2>Career Path</h2><p>Name the player from the clubs he moved between.</p><span class="go">Play</span></a>
+      <a class="tile" href="blind.html"><span class="no">10</span><div class="art a-blind"><i><b>1</b><img src="https://media.api-sports.io/football/teams/157.png" alt=""><span>18</span></i><i><b>2</b><img src="https://media.api-sports.io/football/teams/40.png" alt=""><span>14</span></i><i><b>3</b><img src="https://media.api-sports.io/football/teams/85.png" alt=""><span>12</span></i><i><b>4</b><img src="https://media.api-sports.io/football/teams/505.png" alt=""><span>9</span></i><i><b>5</b><img src="https://media.api-sports.io/football/teams/165.png" alt=""><span>7</span></i></div><h2>Blind Rankings</h2><p>Five players, one at a time. Rank them before you see the next.</p><span class="go">Play</span></a>
+      <a class="tile wide" href="budget.html"><span class="no">11</span><div class="art a-bud2"><div class="lot"><img src="https://media.api-sports.io/football/teams/165.png" alt=""><b>€7</b><span>Highest bid</span></div><div class="bids"><i>You €3</i><i class="o">Rival €5</i><i>You €7</i></div></div><h2>Budget XI</h2><p>A live auction: €1, €2, €3… outbid your rival, then your teams play.</p><span class="go">Play</span></a>
+      <a class="tile wide" href="missing-xi.html"><span class="no">12</span><div class="art a-mx"><i class="" style="left:9%;top:50%"></i><i class="" style="left:30%;top:16%"></i><i class="q" style="left:30%;top:39%">?</i><i class="" style="left:30%;top:61%"></i><i class="" style="left:30%;top:84%"></i><i class="" style="left:55%;top:25%"></i><i class="q" style="left:55%;top:50%">?</i><i class="" style="left:55%;top:75%"></i><i class="" style="left:80%;top:20%"></i><i class="q" style="left:80%;top:50%">?</i><i class="" style="left:80%;top:80%"></i></div><h2>Missing XI</h2><p>A real line-up from a recent match, gaps in it. Fill them.</p><span class="go">Play</span></a>
     </div>
   </div>
 </main>
@@ -178,10 +194,10 @@ a.tile:active{border-color:var(--lav)}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797727090"></script>
-<script src="acct.js?v=1797727090"></script>
-<script src="live.js?v=1797727090"></script>
-<script src="follow.js?v=1797727090"></script>
+<script src="games.js?v=1797743366"></script>
+<script src="acct.js?v=1797743366"></script>
+<script src="live.js?v=1797743366"></script>
+<script src="follow.js?v=1797743366"></script>
 <script>
 
 </script>

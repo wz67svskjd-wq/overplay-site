@@ -13,7 +13,11 @@ window.OP = (() => {
   const ROLE_NAME = { GK: "Goalkeeper", CB: "Centre-back", RB: "Right-back", LB: "Left-back", FB: "Full-back", DM: "Defensive midfielder", CM: "Central midfielder", AM: "Attacking midfielder", RW: "Right winger", LW: "Left winger", W: "Winger", ST: "Striker" };
   const roleName = p => ROLE_NAME[roleShort(p)] || POS[p && p.pos] || "";
   let cache;
-  const load = () => cache || (cache = fetch("data/games.json").then(r => r.json()).then(d => d.players));
+  // loadAll: every player in the bank (player pages, compare). load: the game pool, without the leagues kept out of the
+  // games (games.json "xl": 1, comps_config.json "games": false: e.g. MLS, Liga MX, Brasileirão), so daily puzzles stay on our core leagues
+  const loadAll = () => cache || (cache = fetch("data/games.json").then(r => r.json()).then(d => d.players));
+  let gcache = null;
+  const load = () => gcache || (gcache = loadAll().then(ps => ps.filter(p => !p.xl)));
   const rnd = n => Math.floor(Math.random() * n);
   const pick = a => a[rnd(a.length)];
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -176,7 +180,7 @@ window.OP = (() => {
     return close;
   }
   function backBar() {
-    const GAME_PAGES = /(^|\/)(career|higher-lower|whoami|guess|grid|blind|budget|wordle|connections|tictactoe|career-path|missing-xi)(\.html)?$/;  // only real game pages get the back button
+    const GAME_PAGES = /(^|\/)(career|higher-lower|whoami|guess|grid|blind|budget|wordle|connections|tictactoe|career-path|missing-xi|world-domination)(\.html)?$/;  // only real game pages get the back button
     if (!document.body.classList.contains("g") || !GAME_PAGES.test(location.pathname) || document.querySelector(".gback")) return;
     document.body.classList.add("gp");
     const home = document.querySelector("nav .home"); if (!home) return;
@@ -265,5 +269,5 @@ window.OP = (() => {
   }
   // daily seed: same puzzle for everyone on a given day and difficulty
   const daySeed = (game, lv) => { let h = 2166136261; for (const c of game + lv) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (today() * 31 + (h >>> 0)) | 0; };
-  return { history, legends, managers, histClubs: () => HIST ? HIST.clubs : {}, histAll: () => HIST ? HIST.byId : {}, mgrLine, whyNot, missFlash, playedFor, histInfo: id => HIST && HIST.byId[id] || null, reveal, sheet, share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, roleShort, roleName, load, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
+  return { history, legends, managers, histClubs: () => HIST ? HIST.clubs : {}, histAll: () => HIST ? HIST.byId : {}, mgrLine, whyNot, missFlash, playedFor, histInfo: id => HIST && HIST.byId[id] || null, reveal, sheet, share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, roleShort, roleName, load, loadAll, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
 })();
