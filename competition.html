@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797764309">
-<link rel="stylesheet" href="games.css?v=1797764309">
+<link rel="stylesheet" href="site.css?v=1797764903">
+<link rel="stylesheet" href="games.css?v=1797764903">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.cx{padding:0 max(4vw,16px) 56px}
@@ -32,9 +32,10 @@ body.g{background:var(--paper);color:var(--ink)}
 .cxh h1{font:400 28px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.01em}
 .cxh p{margin:3px 0 0;font:500 13px/1.3 Inter,sans-serif;color:var(--mute)}
 .cxh p b{color:var(--ink);font-weight:700}
-.cxh .upd{margin-left:auto;align-self:flex-end;font:500 12px Inter,sans-serif;color:var(--mute);white-space:nowrap}
+.cxh .cxr{margin-left:auto;display:flex;align-items:center;gap:12px;flex:none}
+.cxh .upd{font:500 12px Inter,sans-serif;color:var(--mute);white-space:nowrap}
 .g .cx .tabs{margin-top:10px}
-@media(max-width:560px){.cxh{padding-top:12px}.cxh .lg{width:38px;height:38px}.cxh h1{font-size:22px;overflow-wrap:anywhere}.cxh .upd{display:none}}
+@media(max-width:560px){.cxh{padding-top:12px}.cxh .lg{width:38px;height:38px}.cxh h1{font-size:22px;overflow-wrap:anywhere}.cxh>div:nth-child(2){min-width:0}.cxh .upd{display:none}}
 .ctab{display:flex;gap:2px;position:sticky;top:78px;z-index:6;background:var(--paper);border-bottom:1px solid var(--rule);margin:0 0 14px;overflow-x:auto;scrollbar-width:none}
 .ctab::-webkit-scrollbar{display:none}
 .ctab a{flex:none;display:inline-flex;align-items:center;height:42px;padding:0 12px;font:600 14px Inter,sans-serif;color:var(--mute);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
@@ -142,6 +143,15 @@ table.ht{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric
 .qlinks a{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;background:var(--card);color:var(--ink);font:600 13px Inter,sans-serif;text-decoration:none;box-shadow:inset 0 0 0 1px var(--rule)}
 .qlinks a:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .sk{height:120px;border-radius:12px;background:var(--card);opacity:.6}
+body .tabs a.tl{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:76px;padding:8px 8px 9px;margin:0 0 -1px;border-bottom:2px solid transparent;border-radius:10px 10px 0 0;color:#6b6189;font:600 12px/1.15 Inter,sans-serif;text-align:center;white-space:nowrap;text-decoration:none;transition:color .15s,background .15s}
+body .tabs a.tl::before{content:"";width:26px;height:26px;background:var(--lg) center/contain no-repeat;opacity:.55;filter:grayscale(1);transition:opacity .15s,filter .15s}
+body .tabs a.tl:hover{color:#2f1857}
+body .tabs a.tl:hover::before{opacity:.9;filter:none}
+body .tabs a.tl[aria-current=page]{color:#2f1857;background:#fff;border-bottom-color:#2f1857}
+body .tabs a.tl[aria-current=page]::before{opacity:1;filter:none}
+body .tabs a.tl:focus-visible{outline:2px solid var(--lav);outline-offset:-2px}
+body .tabs a.tl.home{--lg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 10.6 12 3l9 7.6V21h-6.2v-6.4H9.2V21H3z' fill='%232f1857'/%3E%3C/svg%3E");margin-right:14px}
+@media(max-width:760px){body .tabs a.tl{min-width:68px;font-size:11.5px}}
 </style>
 </head>
 <body class="g">
@@ -176,10 +186,10 @@ table.ht{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797764309"></script>
-<script src="acct.js?v=1797764309"></script>
-<script src="live.js?v=1797764309"></script>
-<script src="follow.js?v=1797764309"></script>
+<script src="games.js?v=1797764903"></script>
+<script src="acct.js?v=1797764903"></script>
+<script src="live.js?v=1797764903"></script>
+<script src="follow.js?v=1797764903"></script>
 <script>
 
 const { esc } = OP;
@@ -434,7 +444,7 @@ function header() {
   let meta = `${esc(c[3])} · ${C && C.slabel ? esc(C.slabel) : SEASON(C && C.season)}`;
   if (C && C.rounds.length && !/finished/.test(C.slabel || "")) meta += ` · <b>${esc(C.rounds[curRoundIdx()][0])}</b>`;
   const u = C && C.updated ? new Date(C.updated) : null;
-  $("hd").innerHTML = `<div class="lg"><img src="https://media.api-sports.io/football/leagues/${c[2]}.png" alt="" width="34" height="34"></div><div><h1>${esc(c[4])}</h1><p>${meta}</p></div>${u && !isNaN(u) ? `<span class="upd">Updated ${u.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>` : ""}`;
+  $("hd").innerHTML = `<div class="lg"><img src="https://media.api-sports.io/football/leagues/${c[2]}.png" alt="" width="34" height="34"></div><div><h1>${esc(c[4])}</h1><p>${meta}</p></div><div class="cxr">${u && !isNaN(u) ? `<span class="upd">Updated ${u.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>` : ""}${window.OPFOLLOW ? OPFOLLOW.button(code, c[4], "pill lite", "comp") : ""}</div>`;
   document.title = `${c[4]} · Matches, table, stats · Overplay`;
 }
 function render() {
@@ -510,7 +520,7 @@ Promise.all([get("data/clubs.json"), get("data/comp/index.json")]).then(([l, ix]
   CLUBS = new Set((l || []).map(x => x[0]));
   COMPS = ix && ix.comps && ix.comps.length ? ix.comps.map(c => [c.code, c.short || c.name, c.lid, c.country || "", c.name, c.type || "league", c.hist ? 1 : 0, c.cal ? 1 : 0]) : FALLBACK;
   const firstCup = (COMPS.find(c => c[5] === "cup") || [])[0];
-  $("pick").innerHTML = COMPS.map(c => `<button type="button" data-c="${esc(c[0])}" aria-pressed="false"${c[0] === firstCup ? ' style="margin-left:14px"' : ""}>${esc(c[1])}</button>`).join("");
+  $("pick").innerHTML = `<a class="tl home" href="index.html">Home</a>` + COMPS.map(c => `<button type="button" data-c="${esc(c[0])}" aria-pressed="false" style="--lg:url(https://media.api-sports.io/football/leagues/${Number(c[2])}.png)${c[0] === firstCup ? ";margin-left:14px" : ""}">${esc(c[1])}</button>`).join("");
   const [c, t] = readUrl(); tab = t;
   loadComp(c).then(() => setUrl(false));
 });

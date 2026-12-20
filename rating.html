@@ -21,7 +21,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797764309">
+<link rel="stylesheet" href="site.css?v=1797764903">
 <style>
 .top{padding:clamp(28px,4vw,48px) max(5vw,16px) 0}
 .top .wrap{border-bottom:1px solid var(--rule)}
@@ -58,6 +58,7 @@ table.st{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;f
 .fw .cb img{width:15px;height:15px}
 .who b{display:block;color:var(--ink);font-weight:600;line-height:1.25}
 .who small{display:block;font-size:13px;color:var(--mute);line-height:1.25}
+.who .fstar{margin:0 0 0 auto}
 .st tbody tr:hover td{background:color-mix(in srgb,var(--lav) 12%,transparent)}
 .r{display:inline-block;min-width:44px;text-align:center;line-height:1.4;padding:4px 0;border-radius:6px;font-weight:800;font-size:15px}
 .r.t{background:var(--p);color:#fff}.r.g{background:#2fbf7124;color:light-dark(#1a7f4b,#5fd69a)}.r.m{background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--ink)}.r.lo{background:#ff5c6c1f;color:light-dark(#b3303e,#ff8f9a)}
@@ -137,7 +138,7 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
   </div>
 </footer>
 
-<script src="faces.js?v=1797764309"></script>
+<script src="faces.js?v=1797764903"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -151,6 +152,8 @@ let PIDX = {};
 const FACE = (n, tid) => `<span class="fw">${window.OPFace ? OPFace.html(PIDX[n + "|" + tid], n, 40) : ""}<span class="cb">${logo(tid)}</span></span>`;
 if (window.OPFace) OPFace.ready.then(() => { if (data) draw(); });
 const PL = (n, tid) => { const id = PIDX[n + "|" + tid]; return id ? `<a class="plk" href="player.html?id=${Number(id)}">${esc(n)}</a>` : esc(n); };
+// follow star (follow.js): only for players with a page
+const STAR = (n, tid) => { const id = PIDX[n + "|" + tid]; return id && window.OPFOLLOW ? OPFOLLOW.button(id, n, "sm", "player") : ""; };
 fetch("data/pidx.json").then(r => r.json()).then(d => { PIDX = d.names || {}; if (data) { draw(); drawTops(); } }).catch(() => {});
 function drawTops() {  // the selected competition's best games (each competition is rated on its own scale); older season files: all competitions
   const own = data.topBy && data.topBy[filt.lg];
@@ -170,7 +173,7 @@ function draw() {
   const rk = new Map(base.map((p, i) => [p, i + 1]));  // searching keeps each player's real rank
   const list = base.filter(p => !q || p[0].toLowerCase().includes(q) || p[1].toLowerCase().includes(q));
   $("count").textContent = `${Math.min(shown, list.length)} of ${list.length.toLocaleString("en")} players`;
-  $("rows").innerHTML = list.slice(0, shown).map(p => `<tr><td class="l n">${rk.get(p)}</td><td class="l"><span class="who">${FACE(p[0], p[7])}<span><b>${PL(p[0], p[7])}</b><small>${esc(p[1])}</small></span></span></td><td>${POS[p[3]] || ""}</td><td class="hide-s">${p[4]}</td><td class="hide-s">${p[5].toLocaleString("en")}</td><td>${R(p[6])}</td></tr>`).join("") || `<tr><td colspan="6" class="l">No players match.</td></tr>`;
+  $("rows").innerHTML = list.slice(0, shown).map(p => `<tr><td class="l n">${rk.get(p)}</td><td class="l"><span class="who">${FACE(p[0], p[7])}<span><b>${PL(p[0], p[7])}</b><small>${esc(p[1])}</small></span>${STAR(p[0], p[7])}</span></td><td>${POS[p[3]] || ""}</td><td class="hide-s">${p[4]}</td><td class="hide-s">${p[5].toLocaleString("en")}</td><td>${R(p[6])}</td></tr>`).join("") || `<tr><td colspan="6" class="l">No players match.</td></tr>`;
   $("more").hidden = list.length <= shown;
   try { history.replaceState(null, "", "#" + filt.lg.replace(/\./g, "-")); } catch (e) {}
 }
@@ -201,8 +204,8 @@ $("pos").addEventListener("click", e => { const b = e.target.closest("button"); 
 $("more").addEventListener("click", () => { shown += 100; draw(); });
 }
 </script>
-<script src="acct.js?v=1797764309"></script>
-<script src="live.js?v=1797764309"></script>
-<script src="follow.js?v=1797764309"></script>
+<script src="acct.js?v=1797764903"></script>
+<script src="live.js?v=1797764903"></script>
+<script src="follow.js?v=1797764903"></script>
 </body>
 </html>

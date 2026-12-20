@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797764309">
-<link rel="stylesheet" href="games.css?v=1797764309">
+<link rel="stylesheet" href="site.css?v=1797765107">
+<link rel="stylesheet" href="games.css?v=1797765107">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.hm{padding:0 max(4vw,16px) 56px}
@@ -132,6 +132,30 @@ ol.ll{list-style:none;margin:0;padding:0}
 .qlinks b{font:400 17px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
 .qlinks small{font-size:12px;color:var(--mute);line-height:1.35}
 .sk{height:160px;border-radius:12px;background:var(--card);opacity:.6}
+.g .hm .tabs{margin:0 0 14px}
+.fdh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fdh a{color:var(--ink);text-decoration:none;text-transform:none;letter-spacing:0;font-weight:700}.fdh a:hover{text-decoration:underline}
+.fcomps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;padding:10px 14px}
+.fcomps a{display:flex;align-items:center;gap:10px;min-width:0;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 1px var(--rule)}
+.fcomps a:hover{box-shadow:inset 0 0 0 1.5px var(--lav);background:color-mix(in srgb,var(--lav) 8%,transparent)}
+.fcomps img{width:26px;height:26px;object-fit:contain;flex:none;background:#fff;border-radius:6px;padding:2px}
+.fcomps span{min-width:0;line-height:1.25}
+.fcomps b{display:block;font:700 13px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcomps small{display:block;font:500 11.5px Inter,sans-serif;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcomps small.lv{color:#e5293a;font-weight:700}
+.fpl li{grid-template-columns:36px minmax(0,1fr) auto}
+.fpl .opf-fc{--s:36px}
+@media(max-width:560px){.fcomps{grid-template-columns:minmax(0,1fr)}}
+
+body .tabs a.tl{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:76px;padding:8px 8px 9px;margin:0 0 -1px;border-bottom:2px solid transparent;border-radius:10px 10px 0 0;color:#6b6189;font:600 12px/1.15 Inter,sans-serif;text-align:center;white-space:nowrap;text-decoration:none;transition:color .15s,background .15s}
+body .tabs a.tl::before{content:"";width:26px;height:26px;background:var(--lg) center/contain no-repeat;opacity:.55;filter:grayscale(1);transition:opacity .15s,filter .15s}
+body .tabs a.tl:hover{color:#2f1857}
+body .tabs a.tl:hover::before{opacity:.9;filter:none}
+body .tabs a.tl[aria-current=page]{color:#2f1857;background:#fff;border-bottom-color:#2f1857}
+body .tabs a.tl[aria-current=page]::before{opacity:1;filter:none}
+body .tabs a.tl:focus-visible{outline:2px solid var(--lav);outline-offset:-2px}
+body .tabs a.tl.home{--lg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 10.6 12 3l9 7.6V21h-6.2v-6.4H9.2V21H3z' fill='%232f1857'/%3E%3C/svg%3E");margin-right:14px}
+@media(max-width:760px){body .tabs a.tl{min-width:68px;font-size:11.5px}}
 </style>
 </head>
 <body class="g">
@@ -140,7 +164,7 @@ ol.ll{list-style:none;margin:0;padding:0}
     <a class="home" href="index.html" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
-      <a href="competition.html">Competitions</a>
+      <a href="competition.html" aria-current="page">Competitions</a>
       <a href="rating.html">Rating</a>
       <a href="players.html">Players</a>
       <a href="games.html">Games</a>
@@ -153,7 +177,8 @@ ol.ll{list-style:none;margin:0;padding:0}
   </div>
 </nav>
 <main class="hm"><div class="wrap">
-<header class="hh"><div><h1>Football today</h1><p id="hsub">Live scores, results, tables and ratings from 13 competitions</p></div></header>
+<header class="hh"><div><h1>Football today</h1><p id="hsub">Live scores, results, tables and ratings from every Overplay competition</p></div></header>
+<div class="tabs" id="pick" role="navigation" aria-label="Competitions"><a class="tl home" href="index.html" aria-current="page">Home</a></div>
 <div class="cols">
   <div>
     <section class="cc" id="mine" hidden></section>
@@ -185,10 +210,10 @@ ol.ll{list-style:none;margin:0;padding:0}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797764309"></script>
-<script src="acct.js?v=1797764309"></script>
-<script src="live.js?v=1797764309"></script>
-<script src="follow.js?v=1797764309"></script>
+<script src="games.js?v=1797765107"></script>
+<script src="acct.js?v=1797765107"></script>
+<script src="live.js?v=1797765107"></script>
+<script src="follow.js?v=1797765107"></script>
 <script>
 
 const { esc } = OP;
@@ -198,6 +223,12 @@ const DONE = ["FT", "AET", "PEN"], LIVE = ["1H", "HT", "2H", "ET", "BT", "P", "L
 const L = window.OPLIVE || null, F = window.OPFOLLOW || null;
 let COMPS = [], CI = {}, M = new Map(), LC = new Set(), CLUBS = new Set(), TABLES = [], HOME = null, BLOG = null;
 let MY = [], MYC = {}, DAY = null, TBL = null, signed = false, closedAcc = true;
+let MYCO = [], MYP = [], MYPD = {};  // followed competitions, followed players, their data/pm files
+const FOLLOWS = () => MY.length + MYCO.length + MYP.length;
+// faces.js (164 KB of face data) loads only for visitors who follow players; spelled this way so gcommon does not add it to every visit
+const FACE = () => window["OP" + "Face"];
+let facesP = null;
+const loadFaces = () => FACE() ? FACE().ready : (facesP = facesP || new Promise(r => { const sc = document.createElement("script"); sc.src = "faces.js"; sc.onload = () => (FACE() ? FACE().ready : Promise.resolve()).then(r, r); sc.onerror = () => r(); document.head.append(sc); }));
 const ABBR = { "eng.1": "PL", "eng.2": "CH", "esp.1": "LL", "esp.2": "LL2", "ita.1": "SA", "ger.1": "BL", "fra.1": "L1", "ned.1": "ERE", "por.1": "LP", "bel.1": "JPL", "tur.1": "TSL", "gre.1": "SLG", "bra.1": "BSA", "arg.1": "LPF", "usa.1": "MLS", "mex.1": "LMX", "col.1": "COL", "uru.1": "URU", "ind.1": "ISL", "uefa.champions": "UCL", "uefa.europa": "UEL", "uefa.europa.conf": "UECL" };
 
 // ---------- helpers
@@ -256,7 +287,7 @@ function byComp(list) {
 function header() {
   const n = [...M.values()].filter(isLive).length;
   const d = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
-  $("hsub").innerHTML = `<b>${esc(d)}</b> · ${n ? `<span class="lvn">${n} match${n > 1 ? "es" : ""} live</span>` : "Live scores, results, tables and ratings from 13 competitions"}`;
+  $("hsub").innerHTML = `<b>${esc(d)}</b> · ${n ? `<span class="lvn">${n} match${n > 1 ? "es" : ""} live</span>` : `Live scores, results, tables and ratings from ${COMPS.length || "all our"} competitions`}`;
 }
 function liveCard() {
   const ls = [...M.values()].filter(isLive);
@@ -275,26 +306,54 @@ function days() {
   if (on && row) row.scrollLeft = Math.max(0, on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2);  // centre the chosen day without scrolling the page
 }
 function cta() {
-  if (signed && MY.length) { $("cta").innerHTML = ""; return; }
+  if (signed && FOLLOWS()) { $("cta").innerHTML = ""; return; }
   const star = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.6l2.55 5.17 5.7.83-4.13 4.02.98 5.68L12 16.62 6.9 19.3l.98-5.68L3.75 9.6l5.7-.83z" fill="currentColor"/></svg>`;
-  const text = signed ? "Tap the star next to a club, on its club page, in a table or on a match page. Their live scores, results, table positions and ratings then show here."
-    : closedAcc ? "Sign in to follow clubs: their live scores, results, table positions and ratings show here. Accounts open soon; the stars are already on every club, table and match."
-    : "Sign in, then tap the star next to a club. Their live scores, results, table positions and ratings show here.";
+  const text = signed ? "Tap the star next to a club, competition or player. Their live scores, results, tables and ratings then show here."
+    : closedAcc ? "Sign in to follow clubs, competitions and players: their live scores, results, tables and ratings show here. Accounts open soon; the stars are already in place."
+    : "Sign in, then tap the star next to a club, competition or player. Their live scores, results, tables and ratings show here.";
   const btn = signed ? `<a href="competition.html#table">Find your clubs</a>` : closedAcc ? `<span class="soon">Accounts open soon</span>` : `<a href="account.html">Sign in</a>`;
-  $("cta").innerHTML = `<section class="cta" aria-label="Follow your teams"><span class="ic">${star}</span><div><b>Follow your teams</b><p>${text}</p></div>${btn}</section>`;
+  $("cta").innerHTML = `<section class="cta" aria-label="Follow your teams"><span class="ic">${star}</span><div><b>Follow your football</b><p>${text}</p></div>${btn}</section>`;
+}
+function compsBlock() {
+  if (!MYCO.length) return "";
+  const now = Date.now() / 1000;
+  return `<div class="dh fdh"><span>Competitions</span></div><div class="fcomps">${MYCO.map(code => {
+    const ms = [...M.values()].filter(m => m.c === code), nl = ms.filter(isLive).length;
+    const nx = ms.filter(m => !isLive(m) && !DONE.includes(m.st) && !OFF.includes(m.st) && m.ts > now).sort((a, b) => a.ts - b.ts)[0];
+    const info = nl ? `<small class="lv">${nl} live now</small>` : nx ? `<small>Next: ${esc(dayLabel(dkey(nx.ts)))} ${hm(nx.ts)} · ${esc(short(nx.h))} v ${esc(short(nx.a))}</small>` : `<small>No matches this week</small>`;
+    return `<a href="competition.html?c=${encodeURIComponent(code)}">${lid(code) ? `<img src="https://media.api-sports.io/football/leagues/${lid(code)}.png" alt="" loading="lazy" width="26" height="26">` : ""}<span><b>${esc((CI[code] && CI[code].name) || code)}</b>${info}</span></a>`;
+  }).join("")}</div>`;
+}
+function playersBlock() {
+  if (!MYP.length) return "";
+  const FC = FACE(), shown = MYP.slice(0, 12);
+  const li = shown.map(id => {
+    const d = MYPD[id], p = d && d.p || {}, nm = p.name || "Player";
+    const last = d && d.m && d.m.length ? d.m.reduce((a, b) => b[0] > a[0] ? b : a) : null;
+    const face = FC ? FC.html(id, nm, 36) : `<span class="opf-fc" style="--s:36px"></span>`;
+    const when = last ? new Date(last[0] + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
+    const sub = [p.team, last ? `${last[4] === "H" ? "v" : "at"} ${short(last[3])}, ${when}` : (d ? "No rated match yet" : "")].filter(Boolean).join(" · ");
+    return `<li>${face}<span class="w"><b><a class="pl ov" href="player.html?id=${Number(id)}">${esc(nm)}</a></b><small>${esc(sub)}</small></span>${last && last[8] != null ? R(last[8]) : `<span class="v">–</span>`}</li>`;
+  }).join("");
+  const more = MYP.length > shown.length ? `<p class="note">And ${MYP.length - shown.length} more. Find them on <a class="pl" href="players.html"><b>Players</b></a>.</p>` : "";
+  return `<div class="dh fdh"><span>Players · latest match rating</span></div><ol class="ll fpl">${li}</ol>${more}`;
 }
 function mineCard() {
-  if (!signed || !MY.length) { show("mine", ""); return; }
-  const liveIds = new Set([...M.values()].filter(isLive).flatMap(m => [m.hid, m.aid]));
-  const strip = `<div class="mine">${MY.map(id => { const c = MYC[id], n = c ? c.t.n : "Club"; return `<a href="club.html?id=${id}"${liveIds.has(id) ? ' class="lv"' : ""} title="${esc(n)}">${CR(id, 34)}<span>${esc(c ? short(c.t.n) : "Club")}</span></a>`; }).join("")}</div>`;
-  // their matches: live first, then today's and upcoming (8 days), then the last result of each club
-  const mine = [...M.values()].filter(m => MY.includes(m.hid) || MY.includes(m.aid));
-  const live = mine.filter(isLive).sort((a, b) => a.ts - b.ts);
-  const next = mine.filter(m => !isLive(m) && !DONE.includes(m.st) && !OFF.includes(m.st) && m.ts * 1000 > Date.now() - 3 * 3600e3).sort((a, b) => a.ts - b.ts).slice(0, 6);
-  const last = mine.filter(m => DONE.includes(m.st)).sort((a, b) => b.ts - a.ts).slice(0, 4);
-  const sec = (t, l) => l.length ? `<div class="dh">${t}</div>` + l.map(m => mrow(m, true)).join("") : "";
-  const body = sec("Live", live) + sec("Next", next) + sec("Latest results", last);
-  show("mine", card(`Your teams`, strip + (body || `<p class="empty2">No matches for your clubs in the 8 days either side of today.</p>`), `<a href="competition.html#table">Add clubs</a>`));
+  if (!signed || !FOLLOWS()) { show("mine", ""); return; }
+  let clubs = "";
+  if (MY.length) {
+    const liveIds = new Set([...M.values()].filter(isLive).flatMap(m => [m.hid, m.aid]));
+    const strip = `<div class="mine">${MY.map(id => { const c = MYC[id], n = c ? c.t.n : "Club"; return `<a href="club.html?id=${id}"${liveIds.has(id) ? ' class="lv"' : ""} title="${esc(n)}">${CR(id, 34)}<span>${esc(c ? short(c.t.n) : "Club")}</span></a>`; }).join("")}</div>`;
+    // their matches: live first, then today's and upcoming (8 days), then the last result of each club
+    const mine = [...M.values()].filter(m => MY.includes(m.hid) || MY.includes(m.aid));
+    const live = mine.filter(isLive).sort((a, b) => a.ts - b.ts);
+    const next = mine.filter(m => !isLive(m) && !DONE.includes(m.st) && !OFF.includes(m.st) && m.ts * 1000 > Date.now() - 3 * 3600e3).sort((a, b) => a.ts - b.ts).slice(0, 6);
+    const last = mine.filter(m => DONE.includes(m.st)).sort((a, b) => b.ts - a.ts).slice(0, 4);
+    const sec = (t, l) => l.length ? `<div class="dh">${t}</div>` + l.map(m => mrow(m, true)).join("") : "";
+    const body = sec("Live", live) + sec("Next", next) + sec("Latest results", last);
+    clubs = `<div class="dh fdh"><span>Clubs</span></div>` + strip + (body || `<p class="empty2">No matches for your clubs in the 8 days either side of today.</p>`);
+  }
+  show("mine", card(`Following`, clubs + compsBlock() + playersBlock(), `<a href="competition.html#table">Add more</a>`));
 }
 function short(n) { return String(n || "").replace(/^(FC|AFC|AS|SS|SSC|RC|RCD|CF|SC|SV|VfB|VfL|TSG|1\. FC|AC|US)\s+/, "").replace(/\s+(FC|CF|AFC|SC)$/, ""); }
 function myTables() {
@@ -331,7 +390,7 @@ async function myRatings() {
       block += `<li>${R(g[0])}<span></span><span class="w"><b>${nm[1] ? `<a class="pl" href="player.html?id=${Number(g[1])}">${esc(nm[0])}</a>` : esc(nm[0])}</b><small>Best game this season · <a href="match.html?id=${Number(g[2])}">v ${esc(short(op))}</a></small></span><span class="v">${Number(g[4])}'</span></li>`; });
     if (block) out.push(`<ol class="ll">${block}</ol>`);
   }
-  show("myrat", out.length ? card("Your players · Overplay Rating", out.join(""), `<a href="rating.html">Rating</a>`) : "");
+  show("myrat", out.length ? card("Your teams' players · Overplay Rating", out.join(""), `<a href="rating.html">Rating</a>`) : "");
 }
 function tablesCard() {
   const lg = TABLES.filter(t => t.rows && t.rows.length && (CI[t.code] || {}).type !== "cup");
@@ -368,6 +427,10 @@ document.addEventListener("change", e => { if (e.target.id === "tsel") { TBL = e
 // ---------- load
 async function loadMine() {
   MY = F ? F.list().slice(0, 50) : [];
+  MYCO = F && F.comps ? F.comps().filter(c => CI[c]) : [];
+  MYP = F && F.players ? F.players() : [];
+  const needP = MYP.slice(0, 12).filter(id => !(id in MYPD));
+  if (needP.length || (MYP.length && !FACE())) await Promise.all([loadFaces(), ...needP.map(id => get(`data/pm/${Number(id)}.json`).then(d => { MYPD[id] = d && d.p ? d : null; }))]);
   const need = MY.filter(id => !MYC[id]).slice(0, 12);
   await Promise.all(need.map(id => get(`data/club/${id}.json`).then(d => { if (d && d.t) MYC[id] = d; })));
   cta(); mineCard(); myTables(); myFixtures(); tablesCard(); newsCard(); myRatings();
@@ -378,6 +441,8 @@ Promise.all([get("data/matches.json"), get("data/comp/index.json"), get("data/ta
   CLUBS = new Set((cl || []).map(x => x[0]));
   COMPS = (ix && ix.comps) || [];
   COMPS.forEach((c, i) => CI[c.code] = { ...c, i });
+  const firstCup = (COMPS.find(c => c.type === "cup") || {}).code;
+  $("pick").insertAdjacentHTML("beforeend", COMPS.map(c => `<a class="tl" href="competition.html?c=${encodeURIComponent(c.code)}" style="--lg:url(https://media.api-sports.io/football/leagues/${Number(c.lid)}.png)${c.code === firstCup ? ";margin-left:14px" : ""}">${esc(c.short || c.name)}</a>`).join(""));
   ((mj && mj.comps) || []).forEach(c => c.matches.forEach(x => M.set(x.id, { id: x.id, ts: x.ts, st: x.status, min: x.min, c: c.code, hid: x.hid, aid: x.aid, h: x.h, a: x.a, hg: x.hg, ag: x.ag, lv: null })));
   liveParts(); cta(); tablesCard(); weekCard(); newsCard();
   if (L) { L.realtime(); L.on(() => liveParts()); }
