@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797727184">
-<link rel="stylesheet" href="games.css?v=1797727184">
+<link rel="stylesheet" href="site.css?v=1797727291">
+<link rel="stylesheet" href="games.css?v=1797727291">
 <style>
 .ibx{display:flex;flex-direction:column;gap:0}
 .au-body:has(.ibx){justify-content:flex-start;padding-top:8px}
@@ -344,10 +344,10 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797727184"></script>
-<script src="acct.js?v=1797727184"></script>
-<script src="live.js?v=1797727184"></script>
-<script src="follow.js?v=1797727184"></script>
+<script src="games.js?v=1797727291"></script>
+<script src="acct.js?v=1797727291"></script>
+<script src="live.js?v=1797727291"></script>
+<script src="follow.js?v=1797727291"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -470,7 +470,7 @@ function signup() {
         <label><input type="radio" name="atype" value="fan" ${F.atype === "fan" ? "checked" : ""}><i class="dot"></i><b>Fan</b><span class="pr">Free</span><p>Play, save your records, like, comment and vote.</p></label>
         <label><input type="radio" name="atype" value="creator" ${F.atype === "creator" ? "checked" : ""}><i class="dot"></i><b>OverPRO</b><span class="pr gold" id="crPr">${FL > 0 ? `Free · ${FL} of 10 left` : FL === 0 ? "€9.99 / month" : "Free for the first 10"}</span><p>Everything in Fan, plus publish posts and use the studio.</p></label>
       </fieldset>
-      <label class="fld"><span>Username</span><input id="un" name="username" autocomplete="username" maxlength="20" required spellcheck="false" autocapitalize="off" placeholder="e.g. tikitaka_10" value="${esc(F.username)}" aria-describedby="unH"><small id="unH">3–20 letters, numbers or _. Shown on your posts.</small></label>
+      <label class="fld"><span>Username</span><input id="un" name="op-handle" autocomplete="nickname" maxlength="20" required spellcheck="false" autocapitalize="off" placeholder="e.g. tikitaka_10" value="${esc(F.username)}" aria-describedby="unH"><small id="unH">3–20 letters, numbers or _. Shown on your posts.</small></label>
       <label class="fld"><span>Email</span><input id="em" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" value="${esc(F.email)}"></label>
       ${pwField("pw", "new-password", "Password")}<div class="str" id="str" data-s="0" aria-hidden="true"><i></i><i></i><i></i></div><p class="fld" style="margin:6px 0 14px"><small id="strT">Use at least 8 characters.</small></p>
       <label class="chk"><input type="checkbox" id="tos" required><span>I'm 16 or older and accept the <a href="terms.html" target="_blank">Terms</a> and <a href="terms.html#privacy" target="_blank">Privacy notice</a>.</span></label>
@@ -482,7 +482,11 @@ function signup() {
   if (FL == null) S.sb.rpc("founding_left").then(r => { if (r.error) return; FL = Math.min(10, +r.data || 0); if ($("crPr")) $("crPr").textContent = FL > 0 ? `Free · ${FL} of 10 left` : "€9.99 / month"; }, () => {});
   let unT = null, unOK = null;
   const unH = (t, c) => { if (!$("unH")) return; $("unH").textContent = t; $("unH").className = c || ""; $("un").setAttribute("aria-invalid", c === "err"); };
+  // browsers often autofill the email into the first field: turn an email (or spaces, dots, accents) into a valid username instead of an error
+  const tidyUn = raw => { let t = String(raw || "").trim(); if (t.includes("@")) t = t.split("@")[0]; return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9_]+/g, "_").replace(/^_+|_+$/g, "").replace(/__+/g, "_").slice(0, 20); };
   $("un").oninput = () => {
+    const raw = $("un").value.trim();
+    if (raw && !/^[A-Za-z0-9_]*$/.test(raw)) { const t = tidyUn(raw); if (t !== raw) $("un").value = t; }
     const v = $("un").value.trim(); F.username = v; unOK = null; clearTimeout(unT);
     if (!v) return unH("3–20 letters, numbers or _. Shown on your posts.");
     if (!/^[A-Za-z0-9_]{3,20}$/.test(v)) return unH(v.length < 3 ? "At least 3 characters." : "Only letters, numbers and _.", "err");
@@ -491,11 +495,14 @@ function signup() {
       try { const { data, error } = await S.sb.from("profiles").select("id").ilike("username", v.replace(/[\\%_]/g, m => "\\" + m)).limit(1); if (!$("un") || $("un").value.trim() !== v) return; if (error) return unH("3–20 letters, numbers or _. Shown on your posts."); unOK = !data.length; unH(unOK ? `@${v} is available` : `@${v} is taken`, unOK ? "ok" : "err"); } catch (e) { unH(""); }
     }, 350);
   };
+  $("un").onchange = $("un").oninput;  // autofill that skips the input event
+  setTimeout(() => { if ($("un") && $("un").value) $("un").oninput(); }, 600);
   if (F.username) $("un").oninput();
   $("em").oninput = () => { F.email = $("em").value.trim(); };
   $("pw").oninput = () => { const s = strength($("pw").value); $("str").dataset.s = s; $("strT").textContent = ["Use at least 8 characters.", "Too short: at least 8 characters.", "Good. Longer with a number is stronger.", "Strong password."][s]; };
   $("f").onsubmit = async e => {
     e.preventDefault(); clearMsg();
+    if ($("un").value && !/^[A-Za-z0-9_]*$/.test($("un").value.trim())) $("un").value = tidyUn($("un").value);
     const un = $("un").value.trim(), em = $("em").value.trim(), pw = $("pw").value; F.email = em; F.username = un;
     if (!/^[A-Za-z0-9_]{3,20}$/.test(un)) { $("un").focus(); return say("Username: 3–20 letters, numbers or _."); }
     if (unOK === false) { $("un").focus(); return say(`@${esc(un)} is taken. Try another username.`); }
