@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797725720">
-<link rel="stylesheet" href="games.css?v=1797725720">
+<link rel="stylesheet" href="site.css?v=1797726852">
+<link rel="stylesheet" href="games.css?v=1797726852">
 <style>
 .ibx{display:flex;flex-direction:column;gap:0}
 .au-body:has(.ibx){justify-content:flex-start;padding-top:8px}
@@ -344,10 +344,10 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation.</p>
   </div>
 </footer>
-<script src="games.js?v=1797725720"></script>
-<script src="acct.js?v=1797725720"></script>
-<script src="live.js?v=1797725720"></script>
-<script src="follow.js?v=1797725720"></script>
+<script src="games.js?v=1797726852"></script>
+<script src="acct.js?v=1797726852"></script>
+<script src="live.js?v=1797726852"></script>
+<script src="follow.js?v=1797726852"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -647,7 +647,9 @@ async function profile(s, welcome) {
   const rec = g => { const a = rows[g] || {}, b = ACCT.local(g); return { best: Math.max(+a.best || 0, b.best || 0), wins_bot: Math.max(a.wins_bot || 0, b.wins_bot || 0), wins_players: Math.max(a.wins_players || 0, b.wins_players || 0), plays: Math.max(a.plays || 0, b.plays || 0) }; };
   const link = (window.OP_MP || {}).creatorLink, portal = (window.OP_MP || {}).overproPortal || "";
   const httpsUrl = x => { try { const v = new URL(x); return v.protocol === "https:" ? v : null; } catch (e) { return null; } };
-  const buyUrl = (() => { const v = link && httpsUrl(link); if (!v || !u.id) return ""; v.searchParams.set("client_reference_id", u.id); if (u.email) v.searchParams.set("prefilled_email", u.email); return v.href; })();
+  // a Stripe test-mode link only works for the team; everyone else sees "Payments open soon" until the live link is in mp-config.js
+  const TEAM = (() => { try { return localStorage.getItem("op.team") === "1"; } catch (e) { return false; } })();
+  const buyUrl = (() => { const v = link && httpsUrl(link); if (!v || !u.id || (/\/test_/.test(v.pathname) && !TEAM)) return ""; v.searchParams.set("client_reference_id", u.id); if (u.email) v.searchParams.set("prefilled_email", u.email); return v.href; })();
   const portalUrl = (() => { const v = portal && httpsUrl(portal); if (!v) return ""; if (u.email) v.searchParams.set("prefilled_email", u.email); return v.href; })();
   // OverPRO subscription status (own rows only, RLS); missing table (018 not run yet) or no row: nothing shown
   let OS = null;
