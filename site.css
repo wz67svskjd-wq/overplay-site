@@ -37,7 +37,7 @@ nav .links a.acct.on{border:0;padding:4px 14px 4px 4px;gap:10px;display:inline-f
 nav .links a.acct.on:hover{background:#c3b2ff26}
 .acct-av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--lav);color:#1d0f38;font:400 16px/1 Anton,Impact,sans-serif;box-shadow:0 0 0 2px #c3b2ff55}
 .acct-av img{width:100%;height:100%;object-fit:cover;display:block}
-.acct-nm{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.acct-nm{max-width:148px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 nav .links a.opf{padding:0;margin-left:4px}
 nav .links a.opf::after{display:none}
 nav .links a.opf img{height:26px;width:auto}
@@ -154,4 +154,26 @@ body .tabs button[data-c="uefa.europa.conf"]{--lg:url(https://media.api-sports.i
 @media(max-width:760px){
   body .tabs{margin-left:-16px;margin-right:-16px;padding:0 16px 2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
   body .tabs button{min-width:68px;font-size:11.5px}
+}
+/* Overworld globe link, far right of the main nav (gen/gcommon.py nav()) */
+nav .links a.ow{gap:8px;color:var(--lav);font-weight:600}
+nav .links a.ow .ow-globe{width:22px;height:22px;flex:none;transition:transform .35s ease}
+nav .links a.ow::after{background:var(--lav)}
+nav .links a.ow:hover{color:#ddd3ff}
+nav .links a.ow:hover .ow-globe{transform:rotate(-18deg)}
+nav .links a.ow[aria-current=page]{color:#fff}
+nav .links a.ow[aria-current=page] .ow-globe{color:var(--lav)}
+nav .links a.ow:focus-visible{outline:2px solid var(--lav);outline-offset:4px;border-radius:4px}
+@media(max-width:1439px) and (min-width:901px){nav .links a.ow span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}nav .links a.ow::after{display:none}nav .links a.ow{padding:8px 2px}}
+@media(max-width:900px){nav .links a.ow{gap:12px}nav .links a.ow .ow-globe{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){nav .links a.ow .ow-globe{transition:none}}
+
+/* nav that never moves: the account slot has one fixed width whether it shows "Sign in" or your name, the Live badge
+   floats over the Competitions link instead of widening it, and text uses a fallback font sized like Inter so the swap doesn't shift it */
+@font-face{font-family:"Inter fb";src:local("Arial");size-adjust:107.1%;ascent-override:90.4%;descent-override:22.5%;line-gap-override:0%}
+body{font-family:Inter,"Inter fb",system-ui,sans-serif}
+@media(min-width:761px){
+  nav .links a.acct{width:196px;max-width:196px;justify-content:center;box-sizing:border-box}
+  nav .links a.acct.on{justify-content:flex-start}
+  nav .links a .lv-badge{position:absolute;top:1px;left:100%;margin:0;transform:translateX(-12px);padding:1px 6px 1px 5px;font-size:9px;line-height:1.35;pointer-events:none;box-shadow:0 0 0 2px #05030f}
 }
