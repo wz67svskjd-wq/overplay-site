@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797727090">
-<link rel="stylesheet" href="games.css?v=1797727090">
+<link rel="stylesheet" href="site.css?v=1797728592">
+<link rel="stylesheet" href="games.css?v=1797728592">
 <style>
 /* Overplay creator studio. Spacing scale: 4 8 12 16 24. One accent (lavender), deep purple surfaces. */
 .g main{padding:10px max(1vw,8px) 0;display:block}
@@ -483,6 +483,161 @@ h3.k{color:#5b5670}
 @media(max-width:480px){.gg{grid-template-columns:1fr 1fr}.styles{grid-template-columns:repeat(4,1fr)}.pname{display:none}.tb .grow{display:block}.fmtsel select{max-width:150px}}
 @media(max-width:980px){.rail{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.rail button{flex:0 0 68px;font-size:10px;white-space:nowrap}.rail button span{overflow:hidden;text-overflow:ellipsis;max-width:64px}}
 
+/* ===== v3: organised rail, sub tabs, command palette, home, pack, magic resize, animation ===== */
+.rail .grow{flex:1}
+.rail .rcmd{margin-top:6px;border-top:1px solid #eceaf3;border-radius:0 0 10px 10px;padding-top:12px}
+.subtabs{display:flex;gap:2px;padding:3px;margin:-2px 0 14px;background:#f2f0f8;border-radius:11px}
+.subtabs button{flex:1;min-width:0;border:0;background:transparent;border-radius:8px;padding:8px 6px;font:700 12px Inter,sans-serif;color:#5b5670;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subtabs button:hover{color:#1f1a2e}
+.subtabs button[aria-selected=true]{background:#fff;color:#2F1857;box-shadow:0 1px 3px #1f1a2e1f}
+/* command palette */
+.cmdk{position:fixed;inset:0;z-index:300;background:#1d0f3859;display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;backdrop-filter:blur(2px)}
+.ckb{width:min(640px,100%);background:#fff;border-radius:16px;box-shadow:0 30px 90px #1d0f3866,0 0 0 1px #1f1a2e14;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:70vh;color:#1f1a2e}
+.ckin{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eceaf3}.ckin svg{width:20px;height:20px;color:#5b3fd1;flex:none}
+.ckin input{flex:1;border:0;outline:0;font:600 17px Inter,sans-serif;color:#1f1a2e;background:transparent;min-width:0}
+.cmdk kbd{font:700 11px Inter,sans-serif;color:#5b5670;background:#f2f0f8;border:1px solid #e2def0;border-bottom-width:2px;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.ckl{overflow:auto;padding:6px 8px 10px}
+.ckg{font:800 10.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a85a0;padding:12px 10px 4px}
+.cki{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;border:0;background:transparent;border-radius:9px;padding:9px 10px;text-align:left;font:600 14px Inter,sans-serif;color:#1f1a2e;cursor:pointer}
+.cki[aria-selected=true]{background:#ece6ff;color:#2F1857}
+.ckf{display:flex;gap:14px;padding:9px 16px;border-top:1px solid #eceaf3;font:600 11.5px Inter,sans-serif;color:#8a85a0}.ckf span:last-child{margin-left:auto}
+/* studio home */
+.ovl.homeo{display:block;padding:0;background:#f6f5fa;z-index:230}
+.shome{height:100%;overflow:auto;color:#1f1a2e;font:500 14px Inter,sans-serif;scrollbar-color:#cfd2da transparent}
+.hhd{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:16px;padding:12px max(24px,4vw);background:linear-gradient(90deg,#1D0F38,#2F1857 60%,#41247e);color:#fff}
+.hbrand{font:400 22px/1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap}.hbrand b{font-weight:400;color:#C3B2FF}
+.hsr{flex:1;max-width:620px;margin:0 auto}.hsr .sbox{background:#ffffff14;border-color:#ffffff33}.hsr .sbox input{color:#fff}.hsr .sbox input::placeholder{color:#d8cff8}.hsr .sbox svg{color:#C3B2FF}
+.hact{display:flex;gap:6px}.hact .btn.ghost{color:#fff}.hact .btn.ghost:hover{background:#ffffff1f;color:#fff}.hact .btn.pri{background:#C3B2FF;border-color:#C3B2FF;color:#1D0F38}
+.hhero{padding:40px max(24px,4vw) 8px;text-align:center}
+.hhero h1{font:400 clamp(40px,5.2vw,72px)/.95 Anton,sans-serif;text-transform:uppercase;margin:0;color:#1D0F38;letter-spacing:.005em}
+.hhero p{margin:10px auto 26px;color:#5b5670;font:500 15px/1.5 Inter,sans-serif;max-width:560px}
+.hfmt{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px;max-width:1240px;margin:0 auto}
+.hf{display:grid;justify-items:center;gap:4px;border:1px solid #e5e2ef;background:#fff;border-radius:16px;padding:14px 8px 12px;cursor:pointer;color:#1f1a2e;transition:transform .14s,box-shadow .14s,border-color .14s}
+.hf:hover{transform:translateY(-3px);border-color:#C3B2FF;box-shadow:0 14px 30px #2f185722}
+.hf b{font:800 13px/1.2 Inter,sans-serif}.hf small{font:600 11px/1.3 Inter,sans-serif;color:#7a7590}
+.hfi{height:78px;width:100%;display:grid;place-items:center}
+.hfr{display:block;height:70px;max-width:96%;border-radius:8px;background:linear-gradient(160deg,#2F1857,#1D0F38);position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff14}
+.hfr::before{content:"";position:absolute;left:14%;right:14%;top:16%;height:16%;background:#C3B2FF;border-radius:2px}
+.hfr::after{content:"";position:absolute;left:14%;right:34%;top:40%;height:7%;background:#ffffff66;border-radius:2px;box-shadow:0 9px 0 #ffffff33}
+.hf-story{height:76px}.hf-banner,.hf-slides{height:44px}.hf-slides::before{top:22%}
+.hf-poster::before{left:30%;right:30%;top:14%;height:22%;border-radius:50%;background:#C3B2FF;box-shadow:-150% 0 0 -2px #ffffff55}
+.hf-lineup{background:linear-gradient(160deg,#2F1857,#1D0F38)}.hf-lineup::before{inset:18% 14%;height:auto;background:radial-gradient(#C3B2FF 22%,transparent 26%) 0 0/33% 25%;border-radius:4px}.hf-lineup::after{display:none}
+.hf-result::before{left:20%;right:20%;top:30%;height:30%;background:none;border:0;font:400 20px/1 Anton,sans-serif;content:"2–1";color:#C3B2FF;text-align:center}
+.hf-stats::before{left:14%;right:auto;width:12%;top:auto;bottom:14%;height:50%;box-shadow:13px 8px 0 #ffffff66,26px -6px 0 #C3B2FF,39px 12px 0 #ffffff44}.hf-stats::after{display:none}
+.hf-print{background:#fff;box-shadow:inset 0 0 0 1px #d9dce3}.hf-print::before{background:#2F1857}.hf-print::after{background:#c9c4d8;box-shadow:0 9px 0 #e2def0}
+.hrow2{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1240px;margin:22px auto 0;padding:0 max(24px,4vw);box-sizing:content-box}
+.hpack{display:flex;align-items:center;gap:18px;justify-content:space-between;text-align:left;border:0;border-radius:18px;padding:20px 22px;cursor:pointer;color:#fff;background:radial-gradient(120% 140% at 100% 0,#5b3fd1 0,#2F1857 45%,#1D0F38 100%);box-shadow:0 18px 40px #2f185733;transition:transform .14s}
+.hpack.alt{background:radial-gradient(120% 140% at 100% 0,#7a5cff 0,#41247e 40%,#1D0F38 100%)}
+.hpack:hover{transform:translateY(-2px)}
+.hpk-t{display:grid;gap:5px}.hpk-t em{font:800 10.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#1D0F38;background:#C3B2FF;border-radius:999px;padding:3px 8px;justify-self:start}
+.hpk-t b{font:400 30px/1 Anton,sans-serif;text-transform:uppercase}.hpk-t span{font:500 13.5px/1.45 Inter,sans-serif;color:#e3dbff;max-width:480px}
+.hpk-a{flex:none;display:inline-flex;align-items:center;gap:8px;background:#C3B2FF;color:#1D0F38;border-radius:11px;padding:11px 14px;font:800 13px Inter,sans-serif;white-space:nowrap}.hpk-a svg{width:18px;height:18px}
+.hsec{max-width:1240px;margin:30px auto 0;padding:0 max(24px,4vw);box-sizing:content-box}
+.hsh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}.hsh h2{font:400 28px/1 Anton,sans-serif;text-transform:uppercase;margin:0;color:#1D0F38}
+.lnk{border:0;background:none;color:#5b3fd1;font:800 13px Inter,sans-serif;cursor:pointer}.hcount{font:700 12.5px Inter,sans-serif;color:#7a7590}
+.hrec{display:grid;grid-auto-flow:column;grid-auto-columns:168px;gap:14px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.hrc{display:grid;gap:4px;text-align:left;border:0;background:none;padding:0;cursor:pointer;color:#1f1a2e;min-width:0}
+.hrt{display:grid;place-items:center;height:168px;border-radius:12px;background:#ebe8f3;overflow:hidden;border:1px solid #e5e2ef;transition:box-shadow .14s,border-color .14s}.hrt img{max-width:100%;max-height:100%;object-fit:contain}
+.hrc:hover .hrt{border-color:#C3B2FF;box-shadow:0 10px 24px #2f185722}.hrc.on .hrt{border-color:#5b3fd1;box-shadow:0 0 0 2px #5b3fd1}
+.hrc b{font:800 13px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hrc small{font:600 11.5px Inter,sans-serif;color:#7a7590;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hfil{display:grid;gap:10px;margin-bottom:16px;position:sticky;top:64px;z-index:2;background:#f6f5fa;padding:8px 0}
+.hsel{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.hsel .fld.inl{display:flex;align-items:center;gap:6px;margin:0}.hsel .fld.inl span{font:800 10.5px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7a7590}
+.hsel select{border:1px solid #d9dce3;border-radius:9px;background:#fff;padding:7px 9px;font:600 13px Inter,sans-serif;color:#1f1a2e;max-width:200px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:18px 14px;align-items:end}
+.htc{display:grid;gap:4px;text-align:left;border:0;background:none;padding:0;cursor:pointer;color:#1f1a2e;min-width:0}
+.hth{display:block;width:100%;max-height:320px;border-radius:12px;overflow:hidden;background:linear-gradient(100deg,#ebe8f3 30%,#f5f3fa 50%,#ebe8f3 70%) 0 0/300% 100%;animation:hshim 1.4s linear infinite;border:1px solid #e5e2ef;transition:box-shadow .14s,transform .14s}
+.hth.ok{animation:none;background:#1D0F38}.hth img{width:100%;height:100%;object-fit:cover;display:block}
+.htc:hover .hth{box-shadow:0 14px 30px #2f185733;transform:translateY(-2px)}
+.htc b{font:800 13px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.htc small{font:600 11.5px Inter,sans-serif;color:#7a7590}
+.dtag{font-style:normal;color:#5b3fd1;font-weight:800}
+@keyframes hshim{to{background-position:-300% 0}}
+.hft{max-width:1240px;margin:34px auto 0;padding:18px max(24px,4vw) 40px;box-sizing:content-box;color:#7a7590;font:500 12px/1.5 Inter,sans-serif;border-top:1px solid #e5e2ef}
+/* matchday pack */
+.mbox.xwide{width:min(1000px,100%);padding:0;gap:0;overflow:hidden}
+.pkbox{display:grid;grid-template-rows:auto minmax(0,1fr);max-height:calc(100dvh - 32px)}
+.pkh{display:flex;align-items:center;justify-content:space-between;gap:10px}.pkbox .pkh{padding:18px 22px 10px;border-bottom:1px solid #eceaf3}
+.pkbd{overflow:auto}.pkw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:520px}
+.pkl{padding:16px 18px 18px 22px;border-right:1px solid #eceaf3;display:grid;gap:10px;align-content:start}
+.pkr{padding:16px 22px 22px;display:grid;gap:12px;align-content:start}
+.pkms{display:grid;gap:6px;max-height:460px;overflow:auto;padding-right:2px}.pkms.sm{max-height:none}
+.pkm{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid #e5e2ef;background:#fff;border-radius:12px;padding:9px 10px;cursor:pointer;color:#1f1a2e}
+.pkm:hover{border-color:#C3B2FF;background:#faf9fe}.pkm.on{border-color:#5b3fd1;box-shadow:0 0 0 2px #5b3fd133;background:#f4f1ff}
+.pkc{display:flex;flex:none}.pkc img{width:28px;height:28px;object-fit:contain}.pkc img+img{margin-left:-6px}
+.pkt{display:grid;min-width:0;flex:1}.pkt b{font:800 13px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pkt small{font:600 11.5px Inter,sans-serif;color:#7a7590}
+.pks{font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;font-style:normal;border-radius:999px;padding:3px 7px;flex:none}
+.pks.ft{background:#ece6ff;color:#2F1857}.pks.ns{background:#eef0f4;color:#5b5670}.pks.lv{background:#ffe4e7;color:#c62f45}
+.pkhd{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:linear-gradient(120deg,#2F1857,#1D0F38);color:#fff}.pkhd img{width:44px;height:44px;object-fit:contain}.pkhd div{flex:1;text-align:center;display:grid;gap:3px}.pkhd b{font:400 22px/1.05 Anton,sans-serif;text-transform:uppercase}.pkhd small{color:#d8cff8;font:600 12px Inter,sans-serif}
+.pkp{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pkpc{display:flex;align-items:center;gap:8px;border:1px solid #e5e2ef;border-radius:10px;padding:8px 10px;cursor:pointer;font:700 13px Inter,sans-serif}.pkpc input{accent-color:#5b3fd1;width:16px;height:16px}
+.pkpc span{display:grid}.pkpc em{font:600 11px Inter,sans-serif;font-style:normal;color:#9a95ad}.pkpc.off{opacity:.6;cursor:default}
+.empty.big{padding:60px 20px}
+.pkside{display:grid;gap:12px}
+/* magic resize */
+.mrg{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;max-height:46vh;overflow:auto}.mrg h4{margin:8px 0 4px;font:800 10.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a7590}
+.mrc{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;cursor:pointer;border:1px solid transparent}.mrc:hover{background:#f6f5fb}
+.mrc input{accent-color:#5b3fd1;width:16px;height:16px;flex:none}.mrc i{display:block;height:26px;max-width:46px;border-radius:4px;background:linear-gradient(160deg,#2F1857,#5b3fd1);flex:none}
+.mrc span{display:grid;min-width:0}.mrc b{font:700 13px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mrc small{font:600 11px Inter,sans-serif;color:#7a7590}
+/* animate dialog */
+.mbox.anbox{width:min(1080px,100%);padding:0;gap:0;overflow:hidden}
+.anw{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:min(720px,calc(100dvh - 32px))}
+.anst{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#14092a;min-height:0}
+.ancv{display:grid;place-items:center;min-height:0;padding:22px;overflow:hidden}.ancv canvas{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 20px 60px #0008;background:#1D0F38}
+.anbar{display:flex;align-items:center;gap:12px;padding:12px 18px;background:#1D0F38;color:#e3dbff;font:700 12px Inter,sans-serif}.anbar input{flex:1;accent-color:#C3B2FF}.anbar .btn{background:#C3B2FF;border-color:#C3B2FF;color:#1D0F38}.anbar span{min-width:84px;text-align:right;font-variant-numeric:tabular-nums}
+.ansd{padding:18px 20px;display:grid;gap:10px;align-content:start;overflow:auto}.ansd h4{margin:6px 0 0;font:800 10.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a7590}
+.ansd .note{font:600 12.5px/1.45 Inter,sans-serif;background:#f4f1ff;border:1px solid #e2daff;border-radius:10px;padding:10px 12px;color:#2F1857}
+.anps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.anps button{display:grid;justify-items:center;gap:5px;border:1px solid #e5e2ef;background:#fff;border-radius:11px;padding:10px 4px 8px;cursor:pointer;font:700 11.5px Inter,sans-serif;color:#1f1a2e}.anps button:hover{border-color:#5b3fd1;background:#f6f3ff}
+.anpi{display:grid;gap:3px;width:40px;height:30px;align-content:center;justify-items:start;overflow:hidden}.anpi b{display:block;height:6px;border-radius:3px;background:#5b3fd1}.anpi b:nth-child(1){width:34px}.anpi b:nth-child(2){width:24px;background:#C3B2FF}.anpi b:nth-child(3){width:30px;background:#2F1857}
+.anps button:hover .anpi b{animation:anp-rise .9s cubic-bezier(.2,.8,.2,1) both}.anps button:hover .anpi b:nth-child(2){animation-delay:.12s}.anps button:hover .anpi b:nth-child(3){animation-delay:.24s}
+.anps button:hover .anpi-pop b{animation-name:anp-pop}.anps button:hover .anpi-fade b{animation-name:anp-fade}.anps button:hover .anpi-left b{animation-name:anp-left}.anps button:hover .anpi-zoom b{animation-name:anp-zoom}.anps button:hover .anpi-none b{animation:none}
+.anpi-none b{opacity:.35}
+@keyframes anp-rise{from{opacity:0;transform:translateY(10px)}}@keyframes anp-pop{0%{opacity:0;transform:scale(.3)}70%{transform:scale(1.15)}}@keyframes anp-fade{from{opacity:0}}@keyframes anp-left{from{opacity:0;transform:translateX(-16px)}}@keyframes anp-zoom{from{opacity:0;transform:scale(1.5)}}
+.anprog{position:relative;height:30px;border-radius:9px;background:#f2f0f8;overflow:hidden}.anprog i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#C3B2FF,#9d86ff);transition:width .2s}.anprog span{position:relative;display:block;padding:7px 10px;font:700 12px Inter,sans-serif;color:#1D0F38;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* inspector: animation tiles */
+.ang{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.anb{display:grid;justify-items:center;gap:3px;border:1px solid #e5e2ef;background:#fff;border-radius:10px;padding:8px 2px 6px;cursor:pointer;font:700 10.5px Inter,sans-serif;color:#4b4560;overflow:hidden}
+.anb i{display:grid;place-items:center;height:24px;font-style:normal}.anb i b{font:400 19px/1 Anton,sans-serif;color:#2F1857}
+.anb:hover{border-color:#a99ae0}.anb[aria-pressed=true]{border-color:#5b3fd1;background:#ece6ff;color:#2F1857}
+.anb:hover i b{animation:anp-fade .8s both}.anb-rise:hover i b{animation-name:anp-rise}.anb-drop:hover i b{animation-name:anb-drop}.anb-left:hover i b{animation-name:anp-left}.anb-right:hover i b{animation-name:anb-right}.anb-pop:hover i b{animation-name:anp-pop}.anb-zoom:hover i b{animation-name:anp-zoom}.anb-wipe:hover i b{animation-name:anb-wipe}.anb-none:hover i b{animation:none}.anb-type:hover i b{animation-name:anb-wipe;animation-timing-function:steps(3)}.anb-count i b::after{content:""}
+@keyframes anb-drop{from{opacity:0;transform:translateY(-10px)}}@keyframes anb-right{from{opacity:0;transform:translateX(16px)}}@keyframes anb-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+/* player photos */
+.fcg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fc{display:grid;gap:3px;border:0;background:none;padding:0;cursor:pointer;text-align:left;min-width:0;color:#1f1a2e}
+.fc img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 18%;border-radius:12px;background:#ebe8f3;border:1px solid #e5e2ef;transition:box-shadow .14s,border-color .14s}
+.fc:hover img{border-color:#C3B2FF;box-shadow:0 8px 20px #2f185726}
+.fc b{font:800 12px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fc small{font:600 10.5px Inter,sans-serif;color:#7a7590;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1200px){.hfmt{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:980px){
+  .rail .rcmd,.rail .grow{display:none}
+  .hhd{flex-wrap:wrap;gap:10px;padding:10px 14px}.hsr{order:3;flex-basis:100%;max-width:none}.hact .btn span{display:none}.hact .btn.pri span{display:inline}
+  .hhero{padding:24px 14px 4px}.hhero p{margin-bottom:16px}
+  .hfmt{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:118px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .hrow2{grid-template-columns:1fr;padding:0 14px;margin-top:16px}.hpack{flex-direction:column;align-items:stretch;gap:12px}.hpk-t b{font-size:26px}.hpk-a{justify-content:center}
+  .hsec{padding:0 14px;margin-top:24px}.hfil{top:104px}.hsel select{max-width:150px}
+  .hgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.hrec{grid-auto-columns:140px}.hrt{height:140px}
+  .pkw{grid-template-columns:1fr}.pkl{border-right:0;border-bottom:1px solid #eceaf3;padding:14px}.pkms{max-height:260px}.pkr{padding:14px}.pkp{grid-template-columns:1fr}
+  .anw{grid-template-columns:1fr;height:auto;max-height:calc(100dvh - 32px);overflow:auto}.ancv{height:46vh;padding:12px}.ansd{overflow:visible}
+  .mrg{grid-template-columns:1fr}
+  .cmdk{padding-top:8vh}
+}
+:where(.ovl,.cmdk,.mbox) svg{width:18px;height:18px;flex:none}
+.shome .sbox{display:flex;align-items:center;gap:8px;border:1px solid #d9dce3;border-radius:11px;padding:0 12px;height:42px}.shome .sbox input{flex:1;border:0;outline:0;background:transparent;font:600 14px Inter,sans-serif;min-width:0}
+.shome,.mbox,.cmdk,.ovl{--acc:#5b3fd1}
+:where(.shome,.mbox) .chips button[aria-selected=true]{color:#fff}
+.hsel .fld.inl{flex:none;gap:6px}.hsel .fld.inl>span{white-space:nowrap}.hsel select{width:auto;min-width:96px}
+.ovl.homeo>.shome{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0}
+.pkk{margin:2px 0 0;font:800 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7a7590}
+.ancv{position:relative}.ancv canvas{position:absolute;inset:0;margin:auto;max-width:calc(100% - 40px);max-height:calc(100% - 40px);width:auto;height:auto}
+@media(max-width:980px){.ancv canvas{max-width:calc(100% - 20px);max-height:calc(100% - 20px)}}
+.hrt img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+@media(max-width:980px){
+  .hhd{justify-content:space-between}.hact{margin-left:auto}
+  .hfil{position:static;padding:0}#hgrp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .hsel{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.hsel .fld.inl>span{display:none}.hsel select{min-width:0;max-width:none}
+}
+@media(max-width:980px){.anw{display:block}.anst{display:block}.ancv{height:46vh;min-height:300px}.ansd{padding:14px}}
+#hgrp button,.pkl .chips button{flex:none}
+
 </style>
 </head>
 <body class="g">
@@ -511,11 +666,11 @@ h3.k{color:#5b5670}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797727090"></script>
-<script src="acct.js?v=1797727090"></script>
-<script src="live.js?v=1797727090"></script>
-<script src="follow.js?v=1797727090"></script>
-<script src="pro.js?v=1797727090"></script>
+<script src="games.js?v=1797728592"></script>
+<script src="acct.js?v=1797728592"></script>
+<script src="live.js?v=1797728592"></script>
+<script src="follow.js?v=1797728592"></script>
+<script src="pro.js?v=1797728592"></script>
 <script>
 
 (() => {
@@ -1472,7 +1627,7 @@ function recolor(o) {
   if (!o.op) return;
   if (o.op.t) for (const [a, k] of Object.entries(o.op.t)) if (PT[k] != null) o.set(a, PT[k]);
   if (o.op.f && isText(o)) { const fam = o.op.f === "h" ? S.fh : S.fb; if (o.fontFamily !== fam) { o.set("fontFamily", fam); if (o.op.f === "h" && FONTW[fam] && !FONTW[fam].includes(+o.fontWeight)) o.set("fontWeight", FONTW[fam][0] === 400 && FONTW[fam].length === 1 ? 400 : o.fontWeight); o.initDimensions(); } }
-  if (o.op.g && !isText(o)) { const [w, h] = shapeWH(o); o.set("fill", gradFill(o.op.g, w, h)); }
+  if (o.op.g) { const [w, h] = isText(o) ? [o.width, o.height || o.fontSize] : shapeWH(o); o.set("fill", gradFill(o.op.g, w, h)); }
   if (o.op.hl) hlRecolor(o);
 }
 function hlRecolor(o) { for (const ln of Object.values(o.styles || {})) for (const s of Object.values(ln)) if (s.textBackgroundColor && s._hl !== 0) { s.textBackgroundColor = PT.acc; if (s.fill) s.fill = PT.accInk; } o.dirty = true; }
@@ -1878,6 +2033,9 @@ let MATCHES = [];   // recent + upcoming matches from data/matches.json
 let MXI = null;     // ids that have a match file (data/mxi.json), so we never ask for a missing one
 const mxGet = id => MXI && MXI.has(+id) ? getJ(`data/mx/${+id}.json`) : Promise.resolve(null);
 const MBY = new Map();
+/* player faces: our own crops of free-licence Wikimedia Commons photos (data/faces.json, pf/<id>.jpg); always shown with a credit */
+const facesGet = () => getJ("data/faces.json");
+const faceCredit = (F, id) => { const f = F && F.p && F.p[id]; return f ? `Photo: ${f[1] || "Wikimedia Commons"}, ${(F.lic && F.lic[f[0]]) || "free licence"}, via Wikimedia Commons (cropped)` : ""; };
 const COMPN = { "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
 const compName = c => LGS[c] || COMPN[c] || (TB && TB.comps.find(x => x.code === c) || {}).name || c;
 const SEASON = "2026/27";
@@ -1919,6 +2077,13 @@ async function mD(id) {
     const nm = pid => (x.pp && x.pp[pid] ? x.pp[pid][0] : "").split(" ").slice(-1)[0];
     const gs = [[], []]; x.ev.filter(e => e[0] === "g").forEach(e => { const own = /own/i.test(e[5] || ""), side = own ? 1 - e[2] : e[2]; gs[side].push(`${nm(e[3])} ${Math.floor(e[1])}'${/pen/i.test(e[5] || "") ? " (pen)" : own ? " (og)" : ""}`); });
     o.hs = gs[0].join("\n"); o.as = gs[1].join("\n");
+  }
+  Object.assign(o, { potm: "", potmL: "", potmr: "", potmid: "", potmt: "", potmteam: "", potmwhy: "", potmface: "", potmcredit: "" });
+  if (x && Array.isArray(x.pl) && fin) { // player of the match: best Overplay match rating (45+ minutes)
+    const best = x.pl.filter(p => p.r != null && p.min >= 45).sort((a, b) => b.r - a.r)[0];
+    if (best) { const nm = (x.pp && x.pp[best.id] ? x.pp[best.id][0] : "") || "", tid = best.s ? x.a.id : x.h.id, F = await facesGet(), f = F && F.p && F.p[best.id];
+      Object.assign(o, { potm: nm, potmL: nm.split(" ").slice(-1)[0], potmr: r1(best.r), potmid: best.id, potmt: tid, potmteam: best.s ? x.a.n : x.h.n, potmwhy: (best.why || []).filter(w => /^\+/.test(w)).slice(0, 3).map(w => w.replace(/^[+–-]\s*/, "")).join(" · "),
+        potmface: f ? `pf/${+best.id}.jpg` : "", potmcredit: f ? faceCredit(F, best.id) : "" }); }
   }
   return Object.fromEntries(Object.entries(o).map(([a, v]) => ["m." + a, v]));
 }
@@ -3441,6 +3606,7 @@ async function fillPage(entIn) {
     if (isText(o) && typeof b === "string") { if (o.op.ed) { kept++; return; } const v = fill(b, D); if (o.op.role === "title") setTitle(o, v); else { o.set("text", o.op.up ? v.toUpperCase() : v); o.initDimensions(); } }
     else if (isBlock(o) && o.op.k === "crest" && typeof b === "string") { o.op.id = +D[b] || 0; o.name = (teamName(o.op.id) || "Club") + " badge"; paint(o); }
     else if (isBlock(o) && o.op.k === "flag" && typeof b === "string") { o.op.code = D[b] || ""; paint(o); }
+    else if (isImg(o) && typeof b === "string") { if (!o.op.up) { o.op.src = D[b] || ""; o.op.ph = o.op.src ? "" : "player"; paint(o); } }
     else if (isLive(o) && typeof b === "object") { for (const [k, e] of Object.entries(b)) if (ent[e] != null) o.op.d[k] = ent[e]; paint(o); }
     else if (isDG(o) && typeof b === "object" && o.op.q) dgs.push(o);
   });
@@ -4310,7 +4476,7 @@ const IC = {
   txt: SV_('<path d="M5 6V4h14v2"/><path d="M12 4v16"/><path d="M9 20h6"/>'),
   up: SV_('<path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/>'),
   brand: SV_('<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.6-1.4-1.7-1.4-3 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/>'),
-  pages: SV_('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'),
+  pages: SV_('<rect x="7" y="3" width="13" height="16" rx="1.5"/><path d="M4 7v12.5A1.5 1.5 0 0 0 5.5 21H16"/>'),
   bg: SV_('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/>'),
   ai: SV_('<path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'),
   undo: SV_('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>'), redo: SV_('<path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>'),
@@ -4327,10 +4493,16 @@ const IC = {
   resize: SV_('<path d="M14 4h6v6"/><path d="M20 4l-7 7"/><path d="M10 20H4v-6"/><path d="M4 20l7-7"/>'), refresh: SV_('<path d="M20 11a8 8 0 0 0-14.3-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.5L20 16"/><path d="M20 20v-4h-4"/>'),
   share: SV_('<path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M5 13v6h14v-6"/>'), dropper: SV_('<path d="M15 4l5 5-2 2-5-5z"/><path d="M13 6l-8.5 8.5L4 20l5.5-.5L18 11"/>'),
   home: SV_('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'), play: SV_('<path d="M7 4l13 8-13 8z"/>'), notes: SV_('<path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>'), clock: SV_('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'), full: SV_('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>'), help: SV_('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.4"/><path d="M12 17h.01"/>'), chevL: SV_('<path d="M15 6l-6 6 6 6"/>'), tools: SV_('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>'), slides: SV_('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>'), prj: SV_('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+  lay: SV_('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'), cmd: SV_('<path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/>'), film: SV_('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>'), wand: SV_('<path d="M4 20L15 9"/><path d="M14 4v3M19 9h-3M17.5 5.5l-2 2M12 2.5v0M21.5 12v0"/><path d="M15 9l2 2"/>'), pack: SV_('<rect x="3" y="7" width="13" height="14" rx="1.5"/><path d="M7 7V4.5A1.5 1.5 0 0 1 8.5 3H19.5A1.5 1.5 0 0 1 21 4.5v11a1.5 1.5 0 0 1-1.5 1.5H16"/>'), face: SV_('<circle cx="12" cy="9" r="4"/><path d="M4 21c1-4.5 4.3-7 8-7s7 2.5 8 7"/>'),
   keyb: SV_('<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>')
 };
-const RAIL = [["tpl", "Templates"], ["el", "Elements"], ["txt", "Text"], ["bg", "Backgrounds"], ["brand", "Brand"], ["up", "Uploads"], ["data", "Data"], ["tools", "Tools"], ["slides", "Slides"], ["prj", "Projects"], ["pages", "Layers"]];
-const TABN = { tpl: "Templates", el: "Elements", txt: "Text", bg: "Backgrounds", brand: "Brand kit", up: "Uploads", data: "Overplay data", tools: "Tools", slides: "Slides", prj: "Projects", pages: "Pages and layers", ai: "Tools" };
+const RAIL = [["tpl", "Templates"], ["el", "Elements"], ["txt", "Text"], ["up", "Photos"], ["data", "Data"], ["brand", "Brand"], ["lay", "Layers"], ["pages", "Pages"]];
+/* one rail, grouped panels: a rail item can hold a few related panels shown as tabs at the top of the panel */
+const SUBS = { tpl: [["tpl", "Templates"], ["slides", "Slide layouts"]], el: [["el", "Graphics"], ["bg", "Backgrounds"], ["tools", "Boards"]], up: [["up", "Uploads"], ["faces", "Player photos"]], data: [["data", "Data blocks"], ["pack", "Matchday pack"], ["ai", "Overa"]] };
+const RAILOF = {}; Object.entries(SUBS).forEach(([r, l]) => l.forEach(([k]) => RAILOF[k] = r)); RAILOF.prj = "pages";
+const railOf = k => RAILOF[k] || k;
+const LASTSUB = {};
+const TABN = { tpl: "Templates", el: "Elements", txt: "Text", up: "Photos", data: "Data", brand: "Brand kit", lay: "Layers", pages: "Pages", prj: "Pages" };
 const esc2 = s => esc(String(s ?? ""));
 const seg = (k, opts, v, cls = "") => `<div class="seg ${cls}" role="group" data-seg="${k}">${opts.map(([val, l, t]) => `<button type="button" data-v='${esc2(JSON.stringify(val))}' aria-pressed="${JSON.stringify(val) === JSON.stringify(v)}"${t ? ` title="${esc2(t)}"` : ""}>${l}</button>`).join("")}</div>`;
 const fld = (label, inner, hint) => `<label class="fld"><span>${label}${hint ? `<em>${hint}</em>` : ""}</span>${inner}</label>`;
@@ -4340,17 +4512,19 @@ const fmtOptions = () => { const g = {}; Object.entries(FMT).forEach(([k, f]) =>
 
 const HTML_TOP = () => `<div class="stu" id="stu">
   <header class="tb">
-    <button class="btn ghost" id="designsB" type="button" title="All your designs">${IC.home}<span class="hide-s">Home</span></button>
+    <button class="btn ghost" id="designsB" type="button" title="Studio home: new designs, templates, recent designs (Alt H)">${IC.home}<span class="hide-s">Home</span></button>
     <button class="btn ghost" id="fileB" type="button" title="File: new, save version, history, export">File</button>
     <label class="fmtsel" title="Resize: every page re-flows">${IC.resize}<select id="fmtSel" aria-label="Design size">${fmtOptions()}</select></label>
     <span class="sep hide-s"></span>
     <div class="tools"><button class="btn ic ghost" id="undoB" type="button" title="Undo (Cmd/Ctrl Z)" aria-label="Undo">${IC.undo}</button><button class="btn ic ghost" id="redoB" type="button" title="Redo (Cmd/Ctrl Shift Z)" aria-label="Redo">${IC.redo}</button></div>
     <span id="saveSt" class="savest"></span>
     <div class="pname grow"><input id="ptitle" maxlength="120" aria-label="Design name" spellcheck="false"></div>
+    <button class="btn ghost hide-s" id="mresB" type="button" title="Magic resize: copy this design into many sizes at once">${IC.wand}<span>Magic resize</span></button>
+    <button class="btn ghost hide-s" id="animB" type="button" title="Animate and export video or GIF">${IC.film}<span>Animate</span></button>
     <button class="btn ghost hide-s" id="presB" type="button" title="Present full screen">${IC.play}<span>Present</span></button>
     <button class="btn pri" id="expB" type="button" title="Export or share (Cmd/Ctrl E)">${IC.dl}<span>Export</span></button>
   </header>
-  <nav class="rail" aria-label="Studio panels">${RAIL.map(([k, l]) => `<button type="button" data-tab="${k}" aria-pressed="${k === tab}" title="${TABN[k]}">${IC[k]}<span>${l}</span></button>`).join("")}</nav>
+  <nav class="rail" aria-label="Studio panels">${RAIL.map(([k, l]) => `<button type="button" data-tab="${k}" aria-pressed="${k === railOf(tab)}" title="${TABN[k]}">${IC[k]}<span>${l}</span></button>`).join("")}<span class="grow"></span><button type="button" class="rcmd" id="cmdB" title="Search every action, template and element (${/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "Cmd" : "Ctrl"} K)">${IC.search}<span>Search</span></button></nav>
   <aside class="lp" id="lp" aria-label="Add to the design"><div class="ph"><b id="lpT">Templates</b><button class="btn ic ghost sm" type="button" data-close aria-label="Close panel">${IC.x}</button></div><div class="lpb" id="lpb"></div></aside>
   <section class="stage" aria-label="Canvas">
     <button class="lpt" id="lpt" type="button" title="Hide or show the panel" aria-label="Hide or show the panel">${IC.chevL}</button>
@@ -4368,9 +4542,9 @@ const HTML_TOP = () => `<div class="stu" id="stu">
 </div><div id="busy" class="busy" hidden><span></span></div>`;
 function ui() {
   app.innerHTML = HTML_TOP();
-  $("undoB").onclick = undo; $("redoB").onclick = redo; $("expB").onclick = openExport; $("designsB").onclick = openDesigns; $("fileB").onclick = e => fileMenu(e.currentTarget);
+  $("undoB").onclick = undo; $("redoB").onclick = redo; $("expB").onclick = openExport; $("designsB").onclick = () => openHome(); $("fileB").onclick = e => fileMenu(e.currentTarget);
   $("presB").onclick = () => present(); $("fullB").onclick = () => present(); $("notesB").onclick = e => notesPop(e.currentTarget); $("timerB").onclick = timerToggle;
-  $("addpg").onclick = () => addPage(false); $("pgB").onclick = () => { const d = $("pdrawer"); d.hidden = !d.hidden; pagesUI(); }; $("pgGrid").onclick = () => { tab = "pages"; left(); openSheet("lp"); };
+  $("addpg").onclick = () => addPage(false); $("pgB").onclick = () => { const d = $("pdrawer"); d.hidden = !d.hidden; pagesUI(); }; $("pgGrid").onclick = () => { tab = "pages"; left(); openSheet("lp"); }; $("cmdB").onclick = () => openCmdK(); $("animB").onclick = () => openAnimate(); $("mresB").onclick = () => openMagicResize();
   $("lpt").onclick = () => isOpen("lp") ? closeSheets() : (left(), openSheet("lp"));
   $("zr").oninput = e => setZoom(+e.target.value / 100);
   $("fmtSel").onchange = e => setFormat(e.target.value);
@@ -4380,7 +4554,7 @@ function ui() {
   $("ptitle").onkeydown = e => { if (e.key === "Enter") e.target.blur(); };
   app.addEventListener("click", e => {
     const tb = e.target.closest(".rail [data-tab]");
-    if (tb) { const k = tb.dataset.tab; const open = isOpen("lp"); if (tab === k && open) { closeSheets(); return; } tab = k; left(); openSheet("lp"); return; }
+    if (tb) { const k = tb.dataset.tab; const open = isOpen("lp"); if (railOf(tab) === k && open) { closeSheets(); return; } tab = LASTSUB[k] || k; left(); openSheet("lp"); return; }
     if (e.target.closest("[data-close]")) closeSheets();
   });
   const lpb = $("lpb");
@@ -4395,6 +4569,7 @@ function ui() {
   document.addEventListener("pointerdown", e => { if (!e.target.closest(".cmenu,.pop")) closeMenus(); }, true);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && prjT) projSave(); });
   addEventListener("resize", () => { railSync(); ctxSoon(); });
+  proInit();
 }
 const mob = () => innerWidth <= 980;
 const isOpen = id => mob() ? $(id).classList.contains("open") : !$(id).classList.contains("shut");
@@ -4404,8 +4579,8 @@ const sheetDone = () => { if (mob()) closeSheets(); };
 let fitT; const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(() => { fit(); ctxSoon(); }, 230); };
 function railSync() {
   if (!$("lp")) return; const lo = isOpen("lp");
-  document.querySelectorAll(".rail [data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === tab && lo));
-  const t = $("lpT"); if (t) t.textContent = TABN[tab] || "";
+  document.querySelectorAll(".rail [data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === railOf(tab) && lo));
+  const t = $("lpT"); if (t) t.textContent = TABN[railOf(tab)] || "";
 }
 function gridSync() { const g = $("gridB"); if (g) g.setAttribute("aria-pressed", GRID); }
 function fmtSync() { const s = $("fmtSel"); if (s) s.value = FK; }
@@ -4425,7 +4600,7 @@ function promptBox(title, val, hint) {
     inp.addEventListener("keydown", e => { if (e.key === "Enter") done(inp.value); if (e.key === "Escape") done(null); }); inp.focus(); inp.select(); });
 }
 function showKeys() {
-  const K = [["Select several", "Shift + click, or drag a box"], ["Edit text / open a data block", "Double click or Enter"], ["Duplicate", "Cmd/Ctrl D"], ["Copy / cut / paste", "Cmd/Ctrl C / X / V"], ["Copy / paste style", "Cmd/Ctrl Alt C / V"], ["Paste an image", "Cmd/Ctrl V"], ["Delete", "Delete or Backspace"], ["Undo / redo", "Cmd/Ctrl Z / Shift Z"], ["Nudge 1 px / 10 px", "Arrows / Shift arrows"], ["Move without snapping", "Hold Alt while dragging"], ["Select all", "Cmd/Ctrl A"], ["Group / ungroup", "Cmd/Ctrl G / Shift G"], ["Lock", "Cmd/Ctrl L"], ["Forward / backward", "Cmd/Ctrl ] / ["], ["To front / to back", "Cmd/Ctrl Alt ] / ["], ["Flip horizontal / vertical", "Shift H / Shift V"], ["Crop a picture", "Double click it"], ["Add a text box", "T"], ["Rulers and grid", "Cmd/Ctrl '"], ["Zoom in / out / fit", "Cmd/Ctrl + / - / 0"], ["Save a version", "Cmd/Ctrl S"], ["Export", "Cmd/Ctrl E"], ["Deselect, leave crop", "Esc"], ["This list", "?"]];
+  const K = [["Select several", "Shift + click, or drag a box"], ["Edit text / open a data block", "Double click or Enter"], ["Duplicate", "Cmd/Ctrl D"], ["Copy / cut / paste", "Cmd/Ctrl C / X / V"], ["Copy / paste style", "Cmd/Ctrl Alt C / V"], ["Paste an image", "Cmd/Ctrl V"], ["Delete", "Delete or Backspace"], ["Undo / redo", "Cmd/Ctrl Z / Shift Z"], ["Nudge 1 px / 10 px", "Arrows / Shift arrows"], ["Move without snapping", "Hold Alt while dragging"], ["Select all", "Cmd/Ctrl A"], ["Group / ungroup", "Cmd/Ctrl G / Shift G"], ["Lock", "Cmd/Ctrl L"], ["Forward / backward", "Cmd/Ctrl ] / ["], ["To front / to back", "Cmd/Ctrl Alt ] / ["], ["Flip horizontal / vertical", "Shift H / Shift V"], ["Crop a picture", "Double click it"], ["Add a text box", "T"], ["Rulers and grid", "Cmd/Ctrl '"], ["Zoom in / out / fit", "Cmd/Ctrl + / - / 0"], ["Save a version", "Cmd/Ctrl S"], ["Export", "Cmd/Ctrl E"], ["Deselect, leave crop", "Esc"], ["Search actions, templates, elements", "Cmd/Ctrl K"], ["Preview the animation", "Alt P"], ["Studio home", "Alt H"], ["This list", "?"]];
   const d = modal(`<h3>Keyboard shortcuts</h3><div class="kl">${K.map(([a, b]) => `<span>${a}</span><kbd>${b}</kbd>`).join("")}</div><button class="btn" type="button" data-x>Close</button>`, "wide");
   const close = () => d.remove(); d.querySelector("[data-x]").onclick = close; d.onclick = e => { if (e.target === d) close(); }; d.addEventListener("keydown", e => { if (e.key === "Escape") close(); }); d.querySelector("[data-x]").focus();
 }
@@ -4618,7 +4793,10 @@ async function thPump() {
 
 /* ---------- the panels ---------- */
 function left() {
-  railSync(); const P = $("lpb"); if (!P) return; const f = (PANEL[tab] || PANEL.tpl); P.innerHTML = f(); P.scrollTop = 0; if (PANEL_AFTER[tab]) PANEL_AFTER[tab](P);
+  if (!PANEL[tab]) tab = "tpl"; const r = railOf(tab); if (SUBS[r]) LASTSUB[r] = tab;
+  railSync(); const P = $("lpb"); if (!P) return; const subs = SUBS[r];
+  const st = subs ? `<div class="subtabs" role="tablist">${subs.map(([k, l]) => `<button type="button" role="tab" data-sub="${k}" aria-selected="${k === tab}">${l}</button>`).join("")}</div>` : "";
+  P.innerHTML = st + PANEL[tab](); P.scrollTop = 0; if (PANEL_AFTER[tab]) PANEL_AFTER[tab](P);
 }
 function tplCards(list) {
   return list.length ? `<div class="gg">${list.map(t => { const [W, H] = t.fk ? FMT[t.fk].s : WH(); return `<div class="tc"><button type="button" class="tcb" data-tpl="${t.id}" title="Use ${esc2(t.n)}"><img class="th" data-th="${t.id}" alt="" style="aspect-ratio:${W / H}"><b>${esc2(t.n)}</b><small>${t.fk ? esc2(FMT[t.fk].n) : esc2(t.cat)}${t.need ? " · data" : ""}</small></button><button type="button" class="fav" data-fav="${t.id}" aria-pressed="${FAV.has(t.id)}" aria-label="${FAV.has(t.id) ? "Remove from favourites" : "Add to favourites"}" title="Favourite">${IC.star}</button></div>`; }).join("")}</div>`
@@ -4650,7 +4828,7 @@ const PANEL = {
     const pool = TP.filter(t => TGRP === "All" ? t.cat !== "Slides" : TGROUPS[TGRP].includes(t.cat));
     return `${searchBox("tq", "Search templates", TQ)}
       <div class="row2 tplbar"><label class="fld"><span>Style</span><select id="gstyle">${[["purple", "Overplay purple"], ["", "Each template's own style"], ...Object.entries(STYLES).filter(([k]) => k !== "club" && k !== "purple" && (k !== "brand" || BK))].map(([k, n]) => `<option value="${k}"${k === GSTYLE ? " selected" : ""}>${n}</option>`).join("")}</select></label><button type="button" class="btn sm" data-blank="1" title="Start an empty page">Blank page</button></div>
-      <div class="seg full tgrp" role="group">${["All", ...Object.keys(TGROUPS)].map(g => `<button type="button" data-tgrp="${g}" aria-pressed="${g === TGRP}">${g === "Social and data" ? "Social" : g === "Club and academy" ? "Club" : g}</button>`).join("")}</div>
+      <div class="seg full tgrp" role="group">${["All", ...Object.keys(TGROUPS).filter(g => g !== "Slides")].map(g => `<button type="button" data-tgrp="${g}" aria-pressed="${g === TGRP}">${g === "Social and data" ? "Social" : g === "Club and academy" ? "Club" : g}</button>`).join("")}</div>
       <div class="chips scroll" role="tablist">${cats.map(c => `<button type="button" role="tab" data-tcat="${esc2(c)}" aria-selected="${c === TCAT}">${esc2(c)} <em>${cnt(c)}</em></button>`).join("")}</div>
       ${tipOnce("tpl", "Templates start blank: no logo, no handle. Data templates fill from Overplay data; <b>Fill with data</b> in the page options swaps the player, match or club.")}
       <div id="tgrid">${tplCards(tplFiltered())}</div>`;
@@ -4707,17 +4885,20 @@ const PANEL = {
         <label class="tog">Add my logo when applying<input type="checkbox" data-kb="addLogo"${k.addLogo !== false ? " checked" : ""}></label><label class="tog">Add my handle when applying<input type="checkbox" data-kb="addHandle"${k.addHandle !== false ? " checked" : ""}></label><label class="tog">Apply to every new template<input type="checkbox" data-kb="auto"${k.auto ? " checked" : ""}></label></section>
       <section class="esec"><h3 class="k">Colours</h3>${col("c1", "Background", "#1D0F38")}${col("c2", "Accent", "#C3B2FF")}${col("c3", "Text", "#F4F2EE")}
         <div class="kextra">${(k.colors || []).map((c, i) => `<button type="button" class="sw" style="background:${c}" data-kxdel="${i}" title="${c}: click to remove" aria-label="Remove colour ${c}"></button>`).join("")}<label class="sw add" title="Add a brand colour">${IC.plus}<input type="color" id="kAdd" value="#e8b931" aria-label="Add a brand colour"></label></div></section>
+      <section class="esec"><h3 class="k">Colours from a club badge</h3><p class="hint">Pick a club: background, accent and text colours are taken from its badge.</p><div class="row2">${clubSelect(0, 'id="kCrest" aria-label="Club"')}<button type="button" class="btn sm" data-kcrest="1">Get colours</button></div></section>
       <section class="esec"><h3 class="k">Fonts</h3>${fsel("fh", "Headlines")}${fsel("fb", "Text and numbers")}<p class="hint">Curated Google Fonts, free for commercial use (SIL Open Font Licence).</p></section>`;
   },
   pages() {
     return `<div class="row2"><button type="button" class="btn pri sm" data-pgaddp="1">${IC.plus}Add page</button><button type="button" class="btn sm" data-pgdupp="1">${IC.dup}Duplicate page</button></div>
-      <h3 class="k">Pages <em>${PAGES.length}</em></h3><div class="pgl" id="pglist">${pagesList()}</div>
-      <h3 class="k">Layers on page ${PG + 1}</h3><p class="hint">Top of the list is in front. Drag the dots to reorder, double click a name to rename.</p><ol class="lyr" id="layers"></ol>`;
+      <h3 class="k">Pages in this design <em>${PAGES.length}</em></h3><div class="pgl" id="pglist">${pagesList()}</div>
+      <div class="row2"><button type="button" class="btn sm" data-pall="1">${IC.designs}All designs</button><button type="button" class="btn sm" data-gohome="1">${IC.home}Studio home</button></div>`;
+  },
+  lay() {
+    return `<p class="hint">Page ${PG + 1} of ${PAGES.length}. Top of the list is in front. Drag the dots to reorder, double click a name to rename, use the eye and lock to hide or lock.</p><ol class="lyr" id="layers"></ol>`;
   },
   tools() {
     const coach = Object.entries(COACH), more = [["qr", "QR code", "Links to your site, tickets or sign-up"], ["kitb", "Kit mock-up, back", "Name and number, any pattern"], ["kitf", "Kit mock-up, front", "Badge and sponsor"], ["php", "Photo placeholder", "A silhouette you replace with your photo"], ["phb", "Badge placeholder", "For your own club badge"]];
-    return `<section class="esec"><h3 class="k">Ask Overa</h3>${PANEL.ai()}</section>
-      <section class="esec"><h3 class="k">Drill and tactics board <em>${coach.length}</em></h3><p class="hint">Add a pitch, then players, cones and arrows. Drag them anywhere; colours and numbers change on the right.</p><div class="tiles">${coach.map(([k, v]) => `<button type="button" class="tile" data-coach="${k}" title="${v[0]}"><i class="c-${k}"></i><span>${v[0]}</span></button>`).join("")}</div></section>
+    return `<section class="esec"><h3 class="k">Drill and tactics board <em>${coach.length}</em></h3><p class="hint">Add a pitch, then players, cones and arrows. Drag them anywhere; colours and numbers change on the right.</p><div class="tiles">${coach.map(([k, v]) => `<button type="button" class="tile" data-coach="${k}" title="${v[0]}"><i class="c-${k}"></i><span>${v[0]}</span></button>`).join("")}</div></section>
       <section class="esec"><h3 class="k">Club tools</h3><div class="dl">${more.map(([k, n, d]) => `<button type="button" data-more="${k}"><b>${n}</b><small>${d}</small><em>${IC.plus}</em></button>`).join("")}</div></section>`;
   },
   slides() {
@@ -4747,7 +4928,7 @@ const PANEL_AFTER = {
   prj: async P => { const l = await projList(); const g = $("pgrid"); if (!g || tab !== "prj") return; g.innerHTML = l.length ? l.slice(0, 30).map(p => `<div class="tc"><button type="button" class="tcb" data-popen="${p.id}"><img class="th" alt="" ${p.thumb ? `src="${p.thumb}"` : ""} style="aspect-ratio:4/5;object-fit:cover"><b>${esc2(p.title)}</b><small>${(FMT[p.format] || FMT.post).n} · ${p.id === PRJ.id ? "open now" : ago(p.updated_at)}</small></button></div>`).join("") : `<div class="empty"><b>No designs yet</b><span>Pick a size under New design.</span></div>`; },
   tools: P => { const L = P; }, up: P => { P.querySelectorAll("img[data-ua]").forEach(im => assetURL(im.dataset.ua).then(u => { if (u) im.src = u; else im.closest(".u") && im.closest(".u").classList.add("miss"); })); },
   brand: P => { P.querySelectorAll("img[data-ua]").forEach(im => assetURL(im.dataset.ua).then(u => { if (u) im.src = u; })); },
-  pages: P => { const L = $("layers"); L.addEventListener("click", layerClick); L.addEventListener("dblclick", layerDbl); layerDrag(L); layersNow(); },
+  lay: P => { const L = $("layers"); L.addEventListener("click", layerClick); L.addEventListener("dblclick", layerDbl); layerDrag(L); layersNow(); },
   data: P => { if (DQ) dataSearch(DQ); bindDataPickers(P); }
 };
 function leftInput(e) {
@@ -4778,6 +4959,8 @@ async function leftChange(e) {
 }
 function leftClick(e) {
   const b = e.target.closest("button,[data-dres]"); if (!b) return; const ds = b.dataset;
+  if (ds.sub) { tab = ds.sub; left(); return; }
+  if (ds.gohome) return openHome();
   if (ds.tpl) { useTemplate(ds.tpl); sheetDone(); return; }
   if (ds.bgcat) { BGCAT = ds.bgcat; left(); return; }
   if (ds.bgx) { setPageBg({ id: ds.bgx, int: 100, sc: 1 }); document.querySelectorAll(".bgt").forEach(x => x.classList.toggle("on", x === b)); $("bgq") && null; return; }
@@ -4959,10 +5142,11 @@ const PPTX_URL = "https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bun
 const isSlides = () => FMT[FK] && FMT[FK].g === "Presentation";
 function fileMenu(anchor) {
   menu(anchor, [
-    ["New design…", () => openDesigns()], ["New presentation", () => startDeck()], ["Open a design…", () => openDesigns()], "-",
+    ["Studio home", () => openHome(), "Alt H"], ["New design…", () => openHome()], ["Open a design…", () => openDesigns()], ["New presentation", () => startDeck()], "-",
+    ["Matchday pack…", () => openPack()], ["Magic resize…", () => openMagicResize()], ["Animate, video and GIF…", () => openAnimate(), "Alt P"], "-",
     ["Save a version now", () => projSave({ version: "Saved by hand" }).then(() => toast("Version saved")), MOD + " S"], ["Version history", () => openVersions()],
     ["Duplicate this design", () => PRJ.id && dupProject(PRJ.id)], ["Rename", () => renameProject(PRJ.id)], "-",
-    ["Export…", () => openExport(), MOD + " E"], ["Present full screen", () => present()], ["Keyboard shortcuts", () => showKeys(), "?"]
+    ["Export…", () => openExport(), MOD + " E"], ["Present full screen", () => present()], ["Search all actions", () => openCmdK(), MOD + " K"], ["Keyboard shortcuts", () => showKeys(), "?"]
   ]);
 }
 function notesPop(anchor) {
@@ -5104,7 +5288,7 @@ function textSecs(o) {
     <div class="row2">${fld("Weight", `<select data-p="weight">${[[400, "Regular"], [500, "Medium"], [600, "Semibold"], [700, "Bold"], [800, "Extra bold"], [900, "Black"]].filter(([w]) => ws.includes(w) || w === 400 || w === 700).map(([w, l]) => `<option value="${w}"${fw === w ? " selected" : ""}>${l}</option>`).join("")}</select>`)}${fld("Size", `<div class="step"><button type="button" data-a="fs-" aria-label="Smaller">${IC.minus}</button><input type="number" data-p="size" value="${Math.round(st.fontSize || o.fontSize)}" min="6" max="900" inputmode="numeric"><button type="button" data-a="fs+" aria-label="Bigger">${IC.plus}</button></div>`)}</div>
     <div class="row5">${[["bold", "<b>B</b>", "Bold", fw >= 700], ["italic", "<i>I</i>", "Italic", it], ["underline", "<u>U</u>", "Underline", un], ["strike", "<s>S</s>", "Strikethrough", lt], ["upper", "Aa", "Change case", 0]].map(([a, l, t, on]) => `<button class="btn sm${on ? " on" : ""}" type="button" data-a="${a}" title="${t}" aria-label="${t}" aria-pressed="${!!on}">${l}</button>`).join("")}</div>
     ${dfld("Align", seg("t:align", [["left", "Left"], ["center", "Centre"], ["right", "Right"], ["justify", "Justify"]], o.textAlign, "full"))}
-    <div class="fld"><span>Colour</span>${colBtn("fill", sel ? (st.fill || curCol(o, "fill")) : curCol(o, "fill"), sel ? "Selected words" : "Text colour")}</div>
+    <div class="fld"><span>Colour${sel ? "" : "<em>solid or gradient</em>"}</span>${colBtn("fill", sel ? (st.fill || curCol(o, "fill")) : curCol(o, "fill"), sel ? "Selected words" : "Text colour", sel ? "" : ' data-grad="1"')}</div>
     ${rng("Letter spacing", "cs", -100, 800, o.charSpacing || 0, 10)}${rng("Line spacing", "lh", 60, 250, Math.round((o.lineHeight || 1) * 100), 1, "p", "%")}
     <label class="tog">Box grows with the text (auto width)<input type="checkbox" data-opc="aw"${o.op.aw ? " checked" : ""}></label>
     <div class="fld"><span>Marker highlight</span>${btnRow([["hl", sel ? "Highlight words" : "Highlight all", "Box the words in the accent colour"], ["nohl", "Remove", ""]], "row2")}</div>`, "text");
@@ -5200,6 +5384,7 @@ function pagePanel() {
     ${dfld("Background pattern", seg("p:bg", [["soft", "Gradient"], ["plain", "Solid"], ["rings", "Rings"], ["gradient", "Glow"], ["pitch", "Pitch"]], S.bg, "full"))}
     <div class="row2">${dfld("Headline font", `<button type="button" class="fbtn" data-fontb="fh" style="font-family:'${esc2(S.fh)}'">${esc2(S.fh)}<i>${SV_('<path d="M6 9l6 6 6-6"/>')}</i></button>`)}${dfld("Text font", `<button type="button" class="fbtn" data-fontb="fb" style="font-family:'${esc2(S.fb)}'">${esc2(S.fb)}<i>${SV_('<path d="M6 9l6 6 6-6"/>')}</i></button>`)}</div>
     ${BK ? `<button class="btn sm wide" type="button" data-pa="kit">${IC.brand}Apply my brand kit</button>` : `<button class="btn sm wide" type="button" data-pa="kitset">${IC.brand}Set up a brand kit</button>`}`, "style")}
+  ${pageAnimSec()}
   ${sec("Export", `<button class="btn pri wide" type="button" data-pa="export">${IC.dl}Export · ${WH().join(" × ")}</button><p class="hint">Tip: click any element on the canvas to edit it. Shift click or drag a box to select several. Right click for more.</p>`, "exp")}`;
 }
 function props() {
@@ -5212,7 +5397,7 @@ function props() {
       <div class="fld"><span>Spread evenly</span>${btnRow([["disth", "Horizontally"], ["distv", "Vertically"]], "row2")}</div>
       <div class="fld"><span>Align to page</span><div class="row6">${[["l", "Left"], ["ch", "Centre"], ["r", "Right"], ["t", "Top"], ["cv", "Middle"], ["b", "Bottom"]].map(([q, t]) => `<button class="btn sm" type="button" data-a="al-${q}">${t}</button>`).join("")}</div></div>
       ${btnRow([["group", "Group", `${MOD} G`], ["dup", "Duplicate", `${MOD} D`], ["lock", "Lock", `${MOD} L`], ["pstyle", "Paste style", ""], ["flipx", "Flip H", ""], ["del", "Delete", "Del"]])}`, "multi")
-      + positionSec(o).replace(/<details class="sec" open data-sec="pos">/, '<details class="sec" data-sec="pos">');
+      + positionSec(o).replace(/<details class="sec" open data-sec="pos">/, '<details class="sec" data-sec="pos">') + animSec(C.getActiveObjects());
     restoreOpen(P_, keepOpen); return;
   }
   T_.textContent = kindLabel(o);
@@ -5222,7 +5407,7 @@ function props() {
   else if (isText(o)) h += textSecs(o);
   else if (isBlock(o)) h += blockSecs(o);
   else h += shapeSecs(o);
-  h += positionSec(o);
+  h += positionSec(o); h += animSec([o]);
   P_.innerHTML = h; bindPickers(P_); restoreOpen(P_, keepOpen);
 }
 function restoreOpen(P_, m) { P_.querySelectorAll("details[data-sec]").forEach(d => { if (m[d.dataset.sec] != null) d.open = m[d.dataset.sec]; }); }
@@ -5451,6 +5636,7 @@ function openExport() {
     <div class="fld rng" id="eq_"${EXP.type === "jpg" ? "" : " hidden"}><span>JPG quality<em>${EXP.q}%</em></span><input type="range" id="eqR" min="50" max="100" value="${EXP.q}"></div>
     ${prn ? `<label class="tog">Add 3 mm bleed<input type="checkbox" id="eBleed"${EXP.bleed ? " checked" : ""}></label><label class="tog">Crop marks${f.print.shape ? " and cut line" : ""} (PDF)<input type="checkbox" id="eMarks"${EXP.marks ? " checked" : ""}></label>` : ""}
     <p class="hint" id="einfo"></p>
+    <button class="btn sm wide" type="button" data-anim>${IC.film}Animated: MP4 video or GIF…</button>
     ${prn ? `<p class="hint">Colours are exported as RGB. Most printers convert to CMYK; very bright purples, greens and oranges can print a little duller. Ask your printer for a proof for large runs.</p>` : fld("Suggested caption", `<textarea id="capTx" rows="3">${esc2(autoCap())}</textarea>`)}
     <div class="row3"><button class="btn" type="button" data-x>Close</button>${share && !prn ? `<button class="btn" type="button" data-share>${IC.share}Share</button>` : prn ? `<span></span>` : `<button class="btn" type="button" data-cap>${IC.cp}Copy caption</button>`}<button class="btn pri" type="button" data-go>${IC.dl}Download</button></div>`, "wide");
   const info = () => { const t = EXP.type, n = EXP.what === "pages" ? PAGES.length : 1, pl = printPlan(FK, EXP.bleed);
@@ -5462,6 +5648,7 @@ function openExport() {
     const b = e.target.closest("button"); if (e.target === d) return close(); if (!b) return;
     if (b.closest(".seg")) { const sg = b.parentNode.dataset.seg, v = JSON.parse(b.dataset.v); [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x === b)); if (sg === "ew") EXP.what = v; if (sg === "et") EXP.type = v; if ((EXP.type === "pdf" || EXP.type === "pptx") && EXP.what === "formats") { EXP.what = "page"; close(); openExport(); return; } info(); return; }
     if (b.dataset.x != null) return close();
+    if (b.dataset.anim != null) { close(); return openAnimate(); }
     if (b.dataset.cap != null) { try { await navigator.clipboard.writeText(d.querySelector("#capTx").value); toast("Caption copied"); } catch (err) { toast("Select the caption and copy it"); } return; }
     const o = { what: EXP.what, type: EXP.type === "tpng" ? "png" : EXP.type, transparent: EXP.type === "tpng", q: EXP.q / 100, share: b.dataset.share != null, bleed: prn && EXP.bleed, marks: prn && EXP.marks };
     close(); await exportRun(o);
@@ -5513,6 +5700,665 @@ async function openVersions() {
     if (b.dataset.vs != null) { d.remove(); await projSave({ version: "Saved by hand" }); toast("Version saved"); openVersions(); }
     if (b.dataset.vr) { d.remove(); verRestore(b.dataset.vr); } });
   d.addEventListener("keydown", e => { if (e.key === "Escape") d.remove(); });
+}
+
+/* ---- 89-pro.js ---- */
+/* =====================================================================================================
+   PRO LAYER: Studio home ("What will you design?"), command palette (Cmd/Ctrl K), Matchday pack (a fixture
+   from our data -> a coordinated set of posts and stories), Magic resize (many sizes at once), animation
+   (entrance animations per element, page transitions, preview, MP4/WebM via MediaRecorder and GIF with our own
+   encoder), player photos (our Wikimedia face crops, always credited) and brand colours from a club badge.
+   Everything runs in the browser, offline, with no paid service.
+   ===================================================================================================== */
+
+/* ---------- extra data templates used by the Matchday pack ---------- */
+tpl("t-lineup-a", "Starting XI, away", "Team of the week", "mf", "purple", async (X) => {
+  const y = head(X, { eb: "{m.comp} · {m.date}", title: "{m.a} *XI*", lines: 1 }), b = X.box(y);
+  await X.dg("pitch", { t: "lineup", side: 1 }, b.x, b.y, b.w, b.h, { id: "m" });
+}, "lineup formation away");
+tpl("m-potm", "Player of the match", "Match", "mf", "purple", async (X) => {
+  const u = X.u, W = X.W, H = X.H, D = X.D, face = D["m.potmface"] || "";
+  const photo = (x, y, s) => { const o = block({ k: "img", src: face, ph: face ? "" : "player", circle: 1, fy: .16, bw: Math.round(7 * u), bc: "tok:acc", b: "m.potmface" }, x, y, s, s, "Player photo"); return X.add(o); };
+  const badge = (cx, cy, r) => { X.circ(cx, cy, r, { fill: "acc", name: "Rating disc" }); X.t("{m.potmr}", { x: cx - r, y: cy - r * .62, w: r * 2, size: r * .92, f: "h", c: "accInk", align: "center", name: "Match rating" }); X.t("RATING", { x: cx - r, y: cy + r * .34, w: r * 2, size: r * .2, weight: 900, cs: 120, c: "accInk", align: "center", name: "Rating label" }); };
+  if (X.wide) {
+    const s = Math.min(H * .66, W * .36), px = X.pad, py = (H - s) / 2 + 20 * u; photo(px, py, s); badge(px + s * .86, py + s * .84, s * .17);
+    const x = px + s + 70 * u, w = W - x - X.pad; X.sticker("potm", x, X.top, 60 * u);
+    X.head("{m.potm}", { x, y: X.top + 100 * u, w, size: 110, lines: 2 });
+    X.t("{m.potmteam}", { x, y: H * .58, w, size: 34 * u, weight: 800, c: "acc", up: true, cs: 80, name: "Club" });
+    X.t("{m.potmwhy}", { x, y: H * .58 + 56 * u, w, size: 28 * u, weight: 600, c: "mute", name: "Why", lh: 1.35 });
+    X.t("{m.h} {m.hg}–{m.ag} {m.a} · {m.comp}", { x, y: X.bot - 40 * u, w, size: 24 * u, weight: 700, c: "mute", name: "Match", fit: true });
+    X.crest("m.potmt", W - X.pad - 110 * u, X.top, 110 * u);
+  } else {
+    X.sticker("potm", X.pad, X.top, 64 * u); X.crest("m.potmt", W - X.pad - 120 * u, X.top - 10 * u, 120 * u);
+    const s = Math.min(W * .62, H * (X.tall ? .36 : .4)), px = (W - s) / 2, py = X.top + (X.tall ? 170 : 110) * u; photo(px, py, s); badge(px + s * .88, py + s * .82, s * .16);
+    let y = py + s + 50 * u;
+    const t = X.head("{m.potm}", { x: X.pad, y, w: X.cw, size: 120, lines: 2, align: "center" }); y += t.height + 18 * u;
+    X.t("{m.potmteam}", { x: X.pad, y, w: X.cw, size: 34 * u, weight: 800, c: "acc", up: true, cs: 80, align: "center", name: "Club" }); y += 58 * u;
+    X.t("{m.potmwhy}", { x: X.pad, y, w: X.cw, size: 28 * u, weight: 600, c: "mute", align: "center", name: "Why", lh: 1.35 });
+    X.t("{m.h} {m.hg}–{m.ag} {m.a} · {m.comp}", { x: X.pad, y: X.bot - 40 * u, w: X.cw, size: 24 * u, weight: 700, c: "mute", align: "center", name: "Match", fit: true });
+  }
+  X.t("{m.potmcredit}", { x: X.pad, y: H - Math.max(26 * u, X.f.bot * .45), w: X.cw, size: Math.max(11, 15 * u), weight: 500, c: "mute", align: X.wide ? "left" : "center", name: "Photo credit" });
+}, "motm man of the match award rating photo");
+
+/* ---------- small helpers ---------- */
+const PMOD = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "Cmd" : "Ctrl";
+const nrm = s => OP.norm(String(s || ""));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function ovl(html, cls, label) { closeOverlay(); const o = document.createElement("div"); o.className = "ovl " + (cls || ""); o.setAttribute("role", "dialog"); o.setAttribute("aria-label", label || ""); o.innerHTML = html; document.body.append(o); return o; }
+function compEnt(lg) { // a sensible player, match, club and competition for a league, for template previews and starts
+  const top = (pred, k = "r") => (PL.filter(p => p.min >= 400 && p.lg === lg && pred(p)).sort((a, b) => (b[k] || 0) - (a[k] || 0))[0] || {}).id;
+  const e = { lg }; e.p = top(p => p.pos === "F", "g") || top(() => true); e.q = top(p => p.pos === "F" && p.id !== e.p, "g");
+  const ms = MATCHES.filter(m => m.comp === lg && (!MXI || MXI.has(+m.id)));
+  const fin = ms.filter(m => m.status === "FT").sort((a, b) => b.ts - a.ts)[0], up = ms.filter(m => m.status === "NS").sort((a, b) => a.ts - b.ts)[0];
+  e.mf = fin && fin.id; e.mu = up && up.id; const tb = TB.comps.find(c => c.code === lg); e.c = tb && tb.rows[0] ? rowTid(tb.rows[0]) : 0;
+  Object.keys(e).forEach(k => { if (!e[k]) delete e[k]; }); return e;
+}
+const entFor = (need, ce) => { if (!ce || !need) return {}; const e = {}; if (/p/.test(need) && ce.p) e.p = ce.p; if (need === "pp" && ce.q) e.q = ce.q; if (need === "mu" && ce.mu) e.m = ce.mu; if (need === "mf" && ce.mf) e.m = ce.mf; if (need === "c" && ce.c) e.c = ce.c; if (need === "lg") e.lg = ce.lg; return e; };
+
+/* =====================================================================================================
+   STUDIO HOME
+   ===================================================================================================== */
+const HOME_FMT = [
+  ["post", "Instagram post", "1080 × 1350", () => newProject("post")],
+  ["story", "Story or Reel", "1080 × 1920", () => newProject("story")],
+  ["a4", "Matchday poster", "Next fixture, real badges", () => startFrom("m-matchday", "post", "mu")],
+  ["post", "Line-up", "Starting XI from the data", () => startFrom("t-lineup", "post", "mf")],
+  ["square", "Result", "Full-time score", () => startFrom("m-final-bold", "post", "mf")],
+  ["post", "Stats post", "Top 10 from the data", () => startFrom("l-top10", "post", "lg")],
+  ["slides", "Presentation", "Slides 16:9", () => startDeck("slides")],
+  ["web", "Banner", "Website 1920 × 600", () => newProject("web")],
+  ["a4", "Print", "A4 poster at 300 dpi", () => newProject("a4")]
+];
+const HOME_IC = ["post", "story", "poster", "lineup", "result", "stats", "slides", "banner", "print"];
+const HGRP = { "All": null, "Social and data": TGROUPS["Social and data"], "Matchday": ["Matchday", "Match", "Countdown"], "Club and academy": ["Academy and camps", "Club admin", "Sponsors and kit", "Coaching"], "Print": ["Print and cards"], "Slides": ["Slides"] };
+const HST = { grp: "All", cat: "", fk: "", style: "", data: "", lg: "", q: "" };
+async function startFrom(id, fk, need) { const t = TPBY[id]; await newProject(t && t.fk || fk); await useTemplate(id, { replace: true, ent: need === "mu" || need === "mf" ? entFor(need, { mu: defEnt("mu").m, mf: defEnt("mf").m }) : {} }); }
+function homeList() {
+  const q = nrm(HST.q.trim()), g = HGRP[HST.grp];
+  return TP.filter(t => (g ? g.includes(t.cat) : t.cat !== "Slides" || HST.grp === "Slides")
+    && (!HST.cat || t.cat === HST.cat)
+    && (!HST.fk || (t.fk ? t.fk === HST.fk : !FMT[HST.fk].print || HST.fk === "a4"))
+    && (!HST.style || t.style === HST.style)
+    && (!HST.data || (HST.data === "d" ? !!t.need : !t.need))
+    && (!HST.lg || !!t.need)
+    && (!q || nrm(t.n + " " + t.cat + " " + t.tags + " " + (t.fk ? FMT[t.fk].n : "")).includes(q)));
+}
+function homeCards(list) {
+  const ce = HST.lg ? compEnt(HST.lg) : null;
+  if (!list.length) return `<div class="empty"><b>No templates match</b><span>Clear a filter or try another word: "matchday", "lineup", "result", "quote".</span></div>`;
+  return list.slice(0, 160).map(t => { const fk = t.fk || HST.fk || "post", [W, H] = FMT[fk].s; return `<button type="button" class="htc" data-htpl="${t.id}" title="Start with ${esc2(t.n)}"><span class="hth" style="aspect-ratio:${W / H}"><img alt="" data-hth="${t.id}" data-fk="${fk}"${ce ? ` data-ce="${esc2(JSON.stringify(entFor(t.need, ce)))}"` : ""}></span><b>${esc2(t.n)}</b><small>${esc2(FMT[fk].n)}${t.need ? ` · <i class="dtag">Live data</i>` : ""}</small></button>`; }).join("") + (list.length > 160 ? `<p class="hint">Showing 160 of ${list.length}. Search to narrow it down.</p>` : "");
+}
+const HTH = new Map(); let hIO = null, hQ = [], hRun = false;
+async function homeThumb(id, fk, ent) {
+  const key = [id, fk, JSON.stringify(ent || {}), BK ? [BK.c1, BK.c2].join() : ""].join("|"); if (HTH.has(key)) return HTH.get(key);
+  const t = TPBY[id], [W, H] = FMT[fk].s, k = 300 / Math.max(W, H) * (W > H ? 1.2 : 1);
+  const { list } = await buildTemplate(id, ent && Object.keys(ent).length ? ent : null, fk);
+  const ps = withStyle(GSTYLE || t.style, () => { const out = []; walk(list, o => { recolor(o); if (isBlock(o)) out.push(paint(o)); }); return out; }); await Promise.all(ps);
+  const sc = new fabric.StaticCanvas(document.createElement("canvas"), { width: Math.round(W * k), height: Math.round(H * k), renderOnAddRemove: false, enableRetinaScaling: false });
+  sc.setZoom(k); list.forEach(o => sc.add(o)); exporting = true; let u = "";
+  try { sc.renderAll(); u = sc.toDataURL({ format: "jpeg", quality: .8 }); } finally { exporting = false; sc.dispose(); }
+  HTH.set(key, u); return u;
+}
+function homeWatch(root) {
+  if (hIO) hIO.disconnect(); hQ = [];
+  hIO = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) { hIO.unobserve(en.target); hQ.push(en.target); } }); hPump(); }, { root: root.closest(".hscroll"), rootMargin: "400px" });
+  root.querySelectorAll("img[data-hth]").forEach(im => hIO.observe(im));
+}
+async function hPump() {
+  if (hRun) return; hRun = true;
+  while (hQ.length) { const im = hQ.shift(); if (!im.isConnected) continue; try { const u = await homeThumb(im.dataset.hth, im.dataset.fk, im.dataset.ce ? JSON.parse(im.dataset.ce) : null); if (im.isConnected) { im.src = u; im.closest(".hth").classList.add("ok"); } } catch (e) { console.warn("home thumb", im.dataset.hth, e && e.message); } await sleep(0); }
+  hRun = false;
+}
+async function openHome() {
+  if (prjT) await projSave();
+  const fmts = [...new Set(TP.map(t => t.fk).filter(Boolean))].concat(["post", "square", "story", "x"]).filter((v, i, a) => a.indexOf(v) === i && FMT[v]);
+  const styles = [...new Set(TP.map(t => t.style))].filter(s => STYLES[s]);
+  const lgs = [...new Set(TB.comps.map(c => c.code))].filter(c => PL.some(p => p.lg === c));
+  const opt = (v, l, cur) => `<option value="${esc2(v)}"${v === cur ? " selected" : ""}>${esc2(l)}</option>`;
+  const o = ovl(`<div class="shome hscroll">
+    <div class="hhd"><div class="hbrand"><b>OverPRO</b> Studio</div><div class="hsr">${searchBox("hq", "Search templates: matchday, lineup, result, quote…", HST.q)}</div>
+      <div class="hact"><button type="button" class="btn ghost" data-hcmd="1" title="Search every action (${PMOD} K)">${IC.search}<span>${PMOD} K</span></button><button type="button" class="btn ghost" data-hall="1">${IC.designs}<span>All designs</span></button><button type="button" class="btn pri" data-hx="1">${PRJ.id ? "Back to the editor" : "Open the editor"}</button></div></div>
+    <section class="hhero"><h1>What will you design?</h1><p>Posts, stories, posters and slides with live Overplay data, your brand kit and video export.</p>
+      <div class="hfmt">${HOME_FMT.map(([fk, n, sub], i) => { const [W, H] = FMT[fk].s, r = W / H; return `<button type="button" class="hf" data-hf="${i}"><span class="hfi"><i class="hfr hf-${HOME_IC[i]}" style="aspect-ratio:${r > 2.2 ? 2.2 : r < .5 ? .5 : r}"></i></span><b>${n}</b><small>${sub}</small></button>`; }).join("")}</div></section>
+    <section class="hrow2">
+      <button type="button" class="hpack" data-hpack="1"><span class="hpk-t"><em>New</em><b>Matchday pack</b><span>Pick a fixture: poster, line-up, full time, player of the match and match stats in post and story sizes, in your brand, in one click.</span></span><span class="hpk-a">${IC.pack}Build a pack</span></button>
+      <button type="button" class="hpack alt" data-hanim="1"><span class="hpk-t"><em>New</em><b>Animate and export video</b><span>Entrance animations, count-up scores and page transitions. Export MP4 or GIF for Reels and TikTok.</span></span><span class="hpk-a">${IC.film}Animate a design</span></button>
+    </section>
+    <section class="hsec"><div class="hsh"><h2>Recent designs</h2><button type="button" class="lnk" data-hall="1">See all</button></div><div class="hrec" id="hrec"><p class="hint">Loading…</p></div></section>
+    <section class="hsec"><div class="hsh"><h2>Templates</h2><span class="hcount" id="hcount"></span></div>
+      <div class="hfil">
+        <div class="chips" id="hgrp">${Object.keys(HGRP).map(g => `<button type="button" data-hgrp="${esc2(g)}" aria-selected="${g === HST.grp}">${esc2(g)}</button>`).join("")}</div>
+        <div class="hsel">
+          <label class="fld inl"><span>Category</span><select id="hcat"><option value="">All categories</option></select></label>
+          <label class="fld inl"><span>Format</span><select id="hfk">${opt("", "Any size", HST.fk)}${fmts.map(k => opt(k, FMT[k].n, HST.fk)).join("")}</select></label>
+          <label class="fld inl"><span>Competition</span><select id="hlg">${opt("", "All competitions", HST.lg)}${lgs.map(c => opt(c, compName(c), HST.lg)).join("")}</select></label>
+          <label class="fld inl"><span>Style</span><select id="hst">${opt("", "Any style", HST.style)}${styles.map(s => opt(s, STYLES[s], HST.style)).join("")}</select></label>
+          <label class="fld inl"><span>Data</span><select id="hdata">${opt("", "Data or not", HST.data)}${opt("d", "Fills from Overplay data", HST.data)}${opt("s", "Your own text", HST.data)}</select></label>
+          <button type="button" class="btn sm ghost" data-hclr="1">Clear filters</button>
+        </div></div>
+      <div class="hgrid" id="hgrid"></div></section>
+    <div class="hft">Templates start blank: no Overplay logo, no handle. Player photos come from free-licence Wikimedia Commons crops, credited on the design.</div>
+  </div>`, "homeo", "Studio home");
+  const catSync = () => { const g = HGRP[HST.grp], cats = TCATS.filter(c => g ? g.includes(c) : c !== "Slides"); if (HST.cat && !cats.includes(HST.cat)) HST.cat = ""; $("hcat").innerHTML = `<option value="">All categories</option>${cats.map(c => opt(c, c, HST.cat)).join("")}`; };
+  const grid = () => { const l = homeList(); $("hgrid").innerHTML = homeCards(l); $("hcount").textContent = `${l.length} template${l.length === 1 ? "" : "s"}${HST.lg ? " · filled with " + compName(HST.lg) : ""}`; homeWatch($("hgrid")); };
+  catSync(); grid();
+  projList().then(l => { const r = $("hrec"); if (!r) return; r.innerHTML = l.length ? l.slice(0, 12).map(p => `<button type="button" class="hrc${p.id === PRJ.id ? " on" : ""}" data-hopen="${p.id}"><span class="hrt">${p.thumb ? `<img src="${p.thumb}" alt="" loading="lazy">` : ""}</span><b title="${esc2(p.title)}">${esc2(p.title)}</b><small>${(FMT[p.format] || FMT.post).n} · ${p.id === PRJ.id ? "open now" : ago(p.updated_at)}</small></button>`).join("") : `<div class="empty"><b>No designs yet</b><span>Pick a size above to start.</span></div>`; });
+  o.addEventListener("click", async e => {
+    const b = e.target.closest("button"); if (!b) return; const ds = b.dataset;
+    if (ds.hx) return closeOverlay();
+    if (ds.hall) return openDesigns();
+    if (ds.hcmd) { closeOverlay(); return openCmdK(); }
+    if (ds.hpack) { closeOverlay(); return openPack(); }
+    if (ds.hanim) { closeOverlay(); return openAnimate(); }
+    if (ds.hopen) return openProject(ds.hopen);
+    if (ds.hf != null) { closeOverlay(); return HOME_FMT[+ds.hf][3](); }
+    if (ds.hgrp) { HST.grp = ds.hgrp; o.querySelectorAll("[data-hgrp]").forEach(x => x.setAttribute("aria-selected", x === b)); catSync(); grid(); return; }
+    if (ds.hclr) { Object.assign(HST, { grp: "All", cat: "", fk: "", style: "", data: "", lg: "", q: "" }); closeOverlay(); return openHome(); }
+    if (ds.htpl) { const t = TPBY[ds.htpl], fk = t.fk || HST.fk || "post", ce = HST.lg ? compEnt(HST.lg) : null; closeOverlay(); recentPush(t.id);
+      if (PAGES.length > 1 || !pageIsBlank() || FK !== fk) await newProject(fk); await useTemplate(t.id, { replace: true, ent: entFor(t.need, ce) }); return; }
+  });
+  o.addEventListener("change", e => { const id = e.target.id, v = e.target.value; const k = { hcat: "cat", hfk: "fk", hlg: "lg", hst: "style", hdata: "data" }[id]; if (k) { HST[k] = v; grid(); } });
+  o.querySelector("#hq").addEventListener("input", e => { HST.q = e.target.value; clearTimeout(openHome.t); openHome.t = setTimeout(grid, 120); });
+  o.addEventListener("keydown", e => { if (e.key === "Escape") closeOverlay(); });
+  setTimeout(() => { const q = $("hq"); if (q && !mob()) q.focus({ preventScroll: true }); }, 30);
+}
+
+/* =====================================================================================================
+   COMMAND PALETTE (Cmd/Ctrl K)
+   ===================================================================================================== */
+let CMDR = LS2.get("op.studio.cmdr", []);
+function cmdItems() {
+  const L = [], sel = () => C && C.getActiveObject(), one = () => { const o = sel(); return o && o.type !== "activeSelection" ? o : null; };
+  const add = (g, label, run, kw = "", hint = "", ok = true) => { if (ok) L.push({ g, label, run, kw, hint, id: g + ":" + label }); };
+  const o = sel(), multi = o && o.type === "activeSelection";
+  // what to make
+  add("Create", "Matchday pack from a fixture", () => openPack(), "match game day poster lineup result potm story set bundle", "");
+  add("Create", "Magic resize into many sizes", () => openMagicResize(), "resize formats copy story post banner print", "");
+  add("Create", "Animate and export video or GIF", () => openAnimate(), "mp4 webm gif reel tiktok motion animation transition", "Alt P");
+  add("Create", "Studio home", () => openHome(), "home start new templates", "Alt H");
+  add("Create", "New design…", () => openHome(), "new blank start");
+  add("Create", "All designs", () => openDesigns(), "projects folders open");
+  // selection
+  if (o) {
+    add("Selection", "Duplicate", () => act("dup"), "copy clone", PMOD + " D"); add("Selection", "Delete", () => act("del"), "remove", "Del");
+    add("Selection", "Copy", () => act("copy"), "", PMOD + " C"); add("Selection", "Copy style", () => act("cstyle"), "format painter", PMOD + " Alt C"); add("Selection", "Paste style", () => act("pstyle"), "format painter", PMOD + " Alt V", !!styleClip);
+    add("Selection", multi ? "Group" : "Ungroup", () => act(multi ? "group" : "ungroup"), "group", PMOD + (multi ? " G" : " Shift G"), multi || o.type === "group");
+    add("Selection", o.op && o.op.lock ? "Unlock" : "Lock", () => act("lock"), "lock freeze", PMOD + " L");
+    add("Selection", "Bring to front", () => act("top"), "order layer", PMOD + " Alt ]"); add("Selection", "Send to back", () => act("bottom"), "order layer", PMOD + " Alt [");
+    add("Selection", "Bring forward", () => act("front"), "order layer", PMOD + " ]"); add("Selection", "Send backward", () => act("back"), "order layer", PMOD + " [");
+    [["l", "left"], ["ch", "centre"], ["r", "right"], ["t", "top"], ["cv", "middle"], ["b", "bottom"]].forEach(([k, n]) => add("Selection", `Align ${n}${multi ? "" : " on the page"}`, () => act("al-" + k), "align position"));
+    add("Selection", "Spread evenly, horizontally", () => act("disth"), "distribute space", "", multi); add("Selection", "Spread evenly, vertically", () => act("distv"), "distribute space", "", multi);
+    add("Selection", "Centre on page", () => act("center"), "middle align", "", !multi);
+    add("Selection", "Flip horizontal", () => act("flipx"), "mirror", "Shift H"); add("Selection", "Flip vertical", () => act("flipy"), "mirror", "Shift V");
+    add("Selection", "Crop picture", () => act("crop"), "image photo", "", !!(one() && isImg(o))); add("Selection", "Replace picture", () => act("replace"), "image photo swap", "", !!(one() && isImg(o)));
+    add("Selection", "Cut out the background", () => act("cutout"), "remove background image", "", !!(one() && isImg(o) && o.op.up));
+    add("Selection", "Update numbers from data", () => act("refresh"), "refresh live data", "", !!(one() && (isDG(o) || isLive(o))));
+    ANIMS.forEach(([k, n]) => add("Animate", `Animate selection: ${n}`, () => { setAnim(C.getActiveObjects(), k); }, "animation entrance motion " + k, "", k !== "type" && k !== "count" || C.getActiveObjects().every(isText)));
+  }
+  // document
+  add("Design", "Undo", undo, "back", PMOD + " Z"); add("Design", "Redo", redo, "forward", PMOD + " Shift Z"); add("Design", "Select all", () => act("selall"), "", PMOD + " A"); add("Design", "Paste", () => act("paste"), "", PMOD + " V", !!clipObj);
+  add("Design", "Add a page", () => addPage(false), "new page slide"); add("Design", "Duplicate this page", () => addPage(true), "copy page"); add("Design", "Delete this page", () => delPage(PG), "remove page", "", PAGES.length > 1);
+  add("Design", "Rename this design", () => { const t = $("ptitle"); if (t) { t.focus(); t.select(); } }, "title name");
+  add("Design", "Apply my brand kit", () => applyKit(), "logo colours fonts handle", "", !!BK); add("Design", "Set up a brand kit", () => { tab = "brand"; left(); openSheet("lp"); }, "logo colours fonts", "", !BK);
+  add("Design", "Update all numbers from today's data", () => refreshData(), "refresh live data");
+  add("Design", "Fill with another player, match or club", () => { C.discardActiveObject(); C.requestRenderAll(); props(); openSheet("rp"); const d = document.querySelector('#props [data-sec="fill"]'); if (d) d.open = true; }, "data swap entity", "", pageNeeds().length > 0);
+  add("Design", "Rulers and grid", () => { GRID = !GRID; C.requestRenderAll(); gridSync(); }, "guides", PMOD + " '"); add("Design", "Zoom to fit", () => { ZM = "fit"; fit(); }, "zoom", PMOD + " 0"); add("Design", "Zoom 100%", () => setZoom(1), "zoom actual size");
+  add("Design", "Present full screen", () => present(), "slides show play"); add("Design", "Save a version", () => projSave({ version: "Saved by hand" }).then(() => toast("Version saved")), "save", PMOD + " S"); add("Design", "Version history", () => openVersions(), "restore history");
+  add("Design", "Keyboard shortcuts", () => showKeys(), "keys help", "?");
+  // export
+  add("Export", "Export…", () => openExport(), "download share", PMOD + " E");
+  add("Export", "Download PNG", () => exportRun({ what: "page", type: "png" }), "image download");
+  add("Export", "Download JPG", () => exportRun({ what: "page", type: "jpg", q: .92 }), "image download");
+  add("Export", "Download PDF", () => exportRun({ what: "pages", type: "pdf" }), "document print");
+  add("Export", "Download all pages as ZIP", () => exportRun({ what: "pages", type: "png" }), "carousel images", "", PAGES.length > 1);
+  add("Export", "Download every social size as ZIP", () => exportRun({ what: "formats", type: "png" }), "sizes formats", "", !FMT[FK].print);
+  add("Export", "Download PowerPoint", () => exportPPTX(), "pptx slides", "", isSlides());
+  add("Export", "Download video (MP4 or WebM)", () => openAnimate("video"), "mp4 webm reel tiktok animation");
+  add("Export", "Download animated GIF", () => openAnimate("gif"), "gif animation");
+  // panels
+  [["tpl", "Templates"], ["slides", "Slide layouts"], ["el", "Graphics: shapes, icons, badges, flags"], ["bg", "Backgrounds"], ["tools", "Drill board, kit, QR and club tools"], ["txt", "Text styles and font pairs"], ["up", "Your uploads"], ["faces", "Player photos"], ["data", "Data blocks"], ["pack", "Matchday pack panel"], ["ai", "Ask Overa (AI)"], ["brand", "Brand kit"], ["lay", "Layers"], ["pages", "Pages"]]
+    .forEach(([k, n]) => add("Open panel", n, () => { tab = k; left(); openSheet("lp"); }, "panel " + k));
+  // add things
+  const TXN = { head: "Heading", sub: "Subheading", body: "Body text", kick: "Label", hl: "Marker headline", hollow: "Hollow headline", stack: "Stacked headline", quote: "Quote", cap: "Source line", num: "Big number", score: "Score 2 – 1", curve: "Curved text" };
+  Object.keys(TXT).forEach(k => add("Add text", TXN[k] || k, () => place(TXT[k]()), "text type " + k));
+  Object.entries(SHP).forEach(([k, v]) => add("Add element", v[0], () => place(SHP[k][1](), k === "fade"), "shape"));
+  Object.entries(LINES).forEach(([k, v]) => add("Add element", v[0], () => place(mkLine(k)), "line arrow divider"));
+  Object.entries(ICONS).forEach(([k, v]) => add("Add element", v[0] + " icon", () => place(mkIcon(k)), "icon " + k));
+  Object.entries(STK).forEach(([k, s]) => add("Add element", s.n + " sticker", () => place(stickerBlock(k)), "sticker badge " + s.txt));
+  Object.entries(DECOS).forEach(([k, n]) => add("Add element", n, () => place(mkDeco(k)), "poster shape"));
+  Object.entries(COACH).forEach(([k, v]) => add("Add element", v[0], () => k === "lineup" ? addLineup() : place(COACH[k][1]()), "coaching drill tactics board"));
+  // templates and sizes
+  TP.forEach(t => add("Template", t.n, () => useTemplate(t.id), t.cat + " " + t.tags + (t.fk ? " " + FMT[t.fk].n : ""), t.cat));
+  Object.entries(FMT).forEach(([k, f]) => add("Resize to", f.n, () => setFormat(k), "size format " + f.g, (f.px || f.s).join("×"), k !== FK));
+  return L;
+}
+const CMD_SUGGEST = ["Create:Matchday pack from a fixture", "Create:Animate and export video or GIF", "Create:Magic resize into many sizes", "Add text:Heading", "Export:Download PNG", "Open panel:Templates", "Open panel:Player photos", "Design:Apply my brand kit", "Design:Keyboard shortcuts"];
+function openCmdK() {
+  if (document.querySelector(".cmdk")) { document.querySelector(".cmdk").remove(); return; }
+  closeMenus(); const items = cmdItems(), byId = new Map(items.map(i => [i.id, i]));
+  const d = document.createElement("div"); d.className = "cmdk"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Search actions");
+  d.innerHTML = `<div class="ckb"><div class="ckin">${IC.search}<input id="ckq" type="text" placeholder="Search actions, templates, elements, sizes…" autocomplete="off" spellcheck="false" aria-label="Search actions"><kbd>Esc</kbd></div><div class="ckl" id="ckl" role="listbox"></div><div class="ckf"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> run</span><span>${items.length} actions</span></div></div>`;
+  document.body.append(d);
+  let shown = [], cur = 0;
+  const score = (it, toks) => { const lab = nrm(it.label), all = lab + " " + nrm(it.g) + " " + nrm(it.kw); let s = 0; for (const t of toks) { if (!all.includes(t)) return -1; s += lab.startsWith(t) ? 6 : (" " + lab).includes(" " + t) ? 4 : lab.includes(t) ? 2 : 1; } return s + ({ Create: 3, Selection: 2.5, Animate: .5, Design: 2, Export: 2, "Open panel": 1.5 }[it.g] || 0); };
+  const draw = () => {
+    const q = nrm($("ckq").value.trim()), toks = q.split(/\s+/).filter(Boolean);
+    if (!toks.length) { const rec = CMDR.map(id => byId.get(id)).filter(Boolean).slice(0, 5); shown = rec.concat(CMD_SUGGEST.map(id => byId.get(id)).filter(x => x && !rec.includes(x))).map((x, i) => Object.assign({}, x, { gh: i < rec.length ? "Recent" : "Suggested" })); }
+    else shown = items.map(it => [it, score(it, toks)]).filter(x => x[1] >= 0).sort((a, b) => b[1] - a[1]).slice(0, 60).map(x => Object.assign({}, x[0], { gh: x[0].g }));
+    if (!toks.length || true) { const order = []; const grp = {}; shown.forEach(x => { if (!grp[x.gh]) { grp[x.gh] = []; order.push(x.gh); } grp[x.gh].push(x); }); shown = order.flatMap(g => grp[g]); }
+    cur = 0; let last = "";
+    $("ckl").innerHTML = shown.length ? shown.map((x, i) => { const h = x.gh !== last ? `<div class="ckg">${esc2(x.gh)}</div>` : ""; last = x.gh; return h + `<button type="button" role="option" class="cki" data-ck="${i}" aria-selected="${i === cur}"><span>${esc2(x.label)}</span>${x.hint ? `<kbd>${esc2(x.hint)}</kbd>` : ""}</button>`; }).join("") : `<div class="empty"><b>Nothing found</b><span>Try "export", "pack", "align", "story", "arrow".</span></div>`;
+  };
+  const mark = () => { d.querySelectorAll(".cki").forEach(b => b.setAttribute("aria-selected", +b.dataset.ck === cur)); const el = d.querySelector(`.cki[data-ck="${cur}"]`); if (el) el.scrollIntoView({ block: "nearest" }); };
+  const run = i => { const it = shown[i]; if (!it) return; d.remove(); CMDR = [it.id, ...CMDR.filter(x => x !== it.id)].slice(0, 8); LS2.set("op.studio.cmdr", CMDR); try { const r = it.run(); if (r && r.catch) r.catch(e => console.warn(e)); } catch (e) { console.warn(e); toast("That action is not available here"); } };
+  $("ckq").addEventListener("input", draw);
+  d.addEventListener("keydown", e => {
+    if (e.key === "Escape") { e.preventDefault(); d.remove(); return; }
+    if (e.key === "ArrowDown") { e.preventDefault(); cur = Math.min(shown.length - 1, cur + 1); mark(); }
+    if (e.key === "ArrowUp") { e.preventDefault(); cur = Math.max(0, cur - 1); mark(); }
+    if (e.key === "Enter") { e.preventDefault(); run(cur); }
+    e.stopPropagation();
+  });
+  d.addEventListener("click", e => { const b = e.target.closest("[data-ck]"); if (b) return run(+b.dataset.ck); if (e.target === d) d.remove(); });
+  d.addEventListener("mousemove", e => { const b = e.target.closest("[data-ck]"); if (b && +b.dataset.ck !== cur) { cur = +b.dataset.ck; mark(); } });
+  draw(); $("ckq").focus();
+}
+
+/* =====================================================================================================
+   MATCHDAY PACK
+   ===================================================================================================== */
+const PACK_UP = [["m-matchday", "Matchday poster"], ["m-preview", "Match preview"], ["c-count", "Countdown"], ["md-poster-data", "Poster with info rows"]];
+const PACK_FT = [["m-matchday", "Matchday poster"], ["t-lineup", "Home starting XI"], ["t-lineup-a", "Away starting XI"], ["m-final-bold", "Full-time score"], ["md-result", "Result with scorers"], ["m-potm", "Player of the match"], ["m-stats", "Match stats"]];
+const PACK_FMT = [["post", "Post 4:5"], ["story", "Story 9:16"], ["square", "Square 1:1"], ["x", "X / landscape 16:9"]];
+const PK = { m: null, q: "", lg: "", fk: ["post", "story"], on: {}, brand: true, anim: true, mx: null };
+function packMatches() {
+  const q = nrm(PK.q.trim()), now = Date.now() / 1000;
+  return MATCHES.filter(m => (!PK.lg || m.comp === PK.lg) && (!q || nrm(m.h + " " + m.a + " " + compName(m.comp)).includes(q)) && Math.abs(m.ts - now) < 86400 * 21)
+    .sort((a, b) => Math.abs(a.ts - now) - Math.abs(b.ts - now)).slice(0, 80);
+}
+function packRow(m) {
+  const fin = m.status === "FT" || m.status === "AET" || m.status === "PEN", live = !fin && m.status !== "NS";
+  return `<button type="button" class="pkm${PK.m === m.id ? " on" : ""}" data-pkm="${m.id}"><span class="pkc"><img src="${crestSrc(m.hid)}" alt="" loading="lazy"><img src="${crestSrc(m.aid)}" alt="" loading="lazy"></span><span class="pkt"><b>${esc2(m.h)} ${fin || live ? `${m.hg ?? 0}–${m.ag ?? 0}` : "v"} ${esc2(m.a)}</b><small>${esc2(compName(m.comp))} · ${dayS(m.ts)}${m.status === "NS" ? " · " + timeS(m.ts) : ""}</small></span><i class="pks ${fin ? "ft" : live ? "lv" : "ns"}">${fin ? "Result" : live ? "Live" : "Upcoming"}</i></button>`;
+}
+function packPieces() { const m = MBY.get(+PK.m); if (!m) return []; return m.status === "NS" ? PACK_UP : PACK_FT; }
+function packBody() {
+  const m = MBY.get(+PK.m), pcs = packPieces(), lgs = [...new Set(MATCHES.map(x => x.comp))];
+  const mx = PK.mx, has = id => id === "t-lineup" || id === "t-lineup-a" ? !!(mx && mx.lu && mx.lu.length) : id === "m-potm" ? !!(mx && mx.pl && mx.pl.length) : id === "m-stats" ? !!(mx && mx.stats) : true;
+  pcs.forEach(([id]) => { if (PK.on[id] == null) PK.on[id] = !["md-poster-data", "md-result", "t-lineup-a", "c-count"].includes(id); });
+  const n = pcs.filter(([id]) => PK.on[id] && has(id)).length * PK.fk.length;
+  return `<div class="pkw">
+    <div class="pkl"><h4 class="pkk">1 · Pick a fixture</h4>${searchBox("pkq", "Search a club or competition", PK.q)}
+      <div class="chips scroll"><button type="button" data-pklg="" aria-selected="${!PK.lg}">All</button>${lgs.map(c => `<button type="button" data-pklg="${c}" aria-selected="${c === PK.lg}">${esc2(LGSHORT[c] || compName(c))}</button>`).join("")}</div>
+      <div class="pkms" id="pkms">${packMatches().map(packRow).join("") || `<div class="empty"><b>No matches found</b><span>Try another club.</span></div>`}</div></div>
+    <div class="pkr">${m ? `<div class="pkhd"><img src="${crestSrc(m.hid)}" alt=""><div><b>${esc2(m.h)} ${m.status === "NS" ? "v" : (m.hg ?? 0) + "–" + (m.ag ?? 0)} ${esc2(m.a)}</b><small>${esc2(compName(m.comp))} · ${dayL(m.ts)}</small></div><img src="${crestSrc(m.aid)}" alt=""></div>
+      <h4 class="pkk">2 · What goes in the pack</h4><div class="pkp">${pcs.map(([id, n2]) => `<label class="pkpc${has(id) ? "" : " off"}"><input type="checkbox" data-pkon="${id}"${PK.on[id] && has(id) ? " checked" : ""}${has(id) ? "" : " disabled"}><span>${esc2(n2)}${has(id) ? "" : `<em>${mx ? "not in the data for this match" : "checking…"}</em>`}</span></label>`).join("")}</div>
+      ${m.status === "NS" ? `<p class="hint">Line-ups, the result and player of the match join the pack once the match is played.</p>` : ""}
+      <h4 class="pkk">3 · Sizes</h4><div class="pkp">${PACK_FMT.map(([k, l]) => `<label class="pkpc"><input type="checkbox" data-pkfk="${k}"${PK.fk.includes(k) ? " checked" : ""}><span>${l}</span></label>`).join("")}</div>
+      <label class="tog">Use my brand kit${BK ? "" : " (set one up in Brand first)"}<input type="checkbox" id="pkbr"${PK.brand && BK ? " checked" : ""}${BK ? "" : " disabled"}></label>
+      <label class="tog">Animate every page (ready for Reels and video export)<input type="checkbox" id="pkan"${PK.anim ? " checked" : ""}></label>
+      <button type="button" class="btn pri wide" data-pkgo="1"${n ? "" : " disabled"}>${IC.pack}Build ${n} page${n === 1 ? "" : "s"} in ${PK.fk.length} design${PK.fk.length === 1 ? "" : "s"}</button>
+      <p class="hint">Each size becomes its own design in Home. Every page stays fully editable and keeps its link to the data: Fill with data swaps the match later.</p>`
+    : `<div class="empty big"><b>Pick a fixture</b><span>Recent results and the next matches from Overplay data. A finished match gives the full set: poster, line-ups, full time, player of the match and stats.</span></div>`}</div></div>`;
+}
+async function packSelect(id, user) { PK.m = +id; PK.mx = null; PK.on = {}; packDraw(); PK.mx = (await mxGet(id)) || {}; if (PK.m === +id) packDraw(); if (user && mob()) { const r = document.querySelector(".pkbox .pkr"); r && r.scrollIntoView({ behavior: "smooth", block: "start" }); } }
+function packDraw() { const b = document.querySelector(".pkbox .pkbd"); if (!b) return; const sc = b.querySelector(".pkms") && b.querySelector(".pkms").scrollTop; b.innerHTML = packBody(); const ms = b.querySelector(".pkms"); if (ms && sc) ms.scrollTop = sc; }
+function openPack() {
+  closeMenus(); if (!PK.m) { const now = Date.now() / 1000, l = MATCHES.filter(m => m.status === "FT" && (!MXI || MXI.has(+m.id)) && now - m.ts < 86400 * 10).sort((a, b) => (TOP5.has(b.comp) - TOP5.has(a.comp)) || b.ts - a.ts); if (l[0]) PK.m = l[0].id; }
+  const d = modal(`<div class="pkbox"><div class="pkh"><h3>Matchday pack</h3><button class="btn ic ghost" type="button" data-x aria-label="Close">${IC.x}</button></div><div class="pkbd"></div></div>`, "xwide");
+  packDraw(); if (PK.m) packSelect(PK.m); d.querySelector("[data-x]").focus({ preventScroll: true });
+  d.addEventListener("click", async e => { const b = e.target.closest("button"); if (e.target === d) return d.remove(); if (!b) return; const ds = b.dataset;
+    if (ds.x != null) return d.remove();
+    if (ds.pkm) return packSelect(ds.pkm, true);
+    if (ds.pklg != null) { PK.lg = ds.pklg; packDraw(); return; }
+    if (ds.pkgo) { d.remove(); return packBuild(); } });
+  d.addEventListener("change", e => { const t = e.target; if (t.dataset.pkon) PK.on[t.dataset.pkon] = t.checked; if (t.dataset.pkfk) { PK.fk = PACK_FMT.map(x => x[0]).filter(k => k === t.dataset.pkfk ? t.checked : PK.fk.includes(k)); } if (t.id === "pkbr") PK.brand = t.checked; if (t.id === "pkan") PK.anim = t.checked; packDraw(); });
+  d.addEventListener("input", e => { if (e.target.id === "pkq") { PK.q = e.target.value; const l = $("pkms"); if (l) l.innerHTML = packMatches().map(packRow).join(""); } });
+  d.addEventListener("keydown", e => { if (e.key === "Escape") d.remove(); });
+}
+async function packBuild() {
+  const m = MBY.get(+PK.m); if (!m) return; const mx = PK.mx || {};
+  const has = id => id === "t-lineup" || id === "t-lineup-a" ? !!(mx.lu && mx.lu.length) : id === "m-potm" ? !!(mx.pl && mx.pl.length) : id === "m-stats" ? !!mx.stats : true;
+  const ids = packPieces().map(x => x[0]).filter(id => PK.on[id] && has(id)); if (!ids.length || !PK.fk.length) return;
+  const useBrand = !!(PK.brand && BK), made = []; let n = 0; const total = ids.length * PK.fk.length;
+  try {
+    for (const fk of PK.fk) {
+      setBusy(`Matchday pack: ${FMT[fk].n}…`);
+      await newProject(fk); PRJ.title = `${m.h} v ${m.a} · matchday pack · ${FMT[fk].n}`.slice(0, 120); titleSync();
+      for (const id of ids) {
+        n++; setBusy(`Matchday pack: page ${n} of ${total}…`);
+        S.theme = useBrand ? S.theme : (GSTYLE || "purple"); if (useBrand) kitSettings(); pageTheme();
+        const { list, ent } = await buildTemplate(id, { m: m.id }, FK);
+        if (!pageIsBlank()) { PAGES[PG].j = curJSON(); PAGES[PG].thumb = thumbURL(); PAGES.splice(PG + 1, 0, newPage()); PG++; }
+        await setScene(list); PAGES[PG].tp = { id, pristine: true }; PAGES[PG].ent = ent;
+        if (useBrand) await brandObjects();
+        if (PK.anim) { animPreset(objs(), "kinetic"); pageAnimSet({ tr: "slide" }); }
+        PAGES[PG].j = curJSON(); PAGES[PG].thumb = thumbURL();
+      }
+      PG = 0; await loadPageJ(); snap(true); await projSave(); made.push(PRJ.id);
+    }
+    if (made.length > 1) await openProject(made[0]);
+    props(); layers(); pagesUI(); left();
+    toast(`Matchday pack ready: ${total} pages in ${made.length} design${made.length > 1 ? "s" : ""}. The other sizes are in Home`);
+  } catch (e) { console.warn(e); toast("The pack could not be built completely"); }
+  setBusy("");
+}
+
+/* =====================================================================================================
+   MAGIC RESIZE
+   ===================================================================================================== */
+const MR_GROUPS = [["Social", ["post", "square", "story", "tiktok", "x", "yt", "whatsapp", "fbevent"]], ["Headers and banners", ["web", "xhead", "ytart", "linkedin", "email", "b300"]], ["Print", ["a4", "a3", "a5", "a6", "letter", "p50"]], ["Slides", ["slides", "slides43"]]];
+let MRSEL = new Set(LS2.get("op.studio.mr", ["square", "story", "x"])), MRMODE = "both";
+function openMagicResize() {
+  closeMenus();
+  const d = modal(`<h3>Magic resize</h3><p>Copy this design into every size you tick, in one go. Template pages are rebuilt for each size; your own layouts re-flow (blocks grow, gaps balance, headlines scale). This design stays as it is.</p>
+    <div class="mrg">${MR_GROUPS.map(([g, ks]) => `<div><h4>${g}</h4>${ks.filter(k => FMT[k] && k !== FK).map(k => { const [W, H] = FMT[k].s, r = W / H; return `<label class="mrc"><input type="checkbox" data-mr="${k}"${MRSEL.has(k) ? " checked" : ""}><i style="aspect-ratio:${clamp(r, .45, 3)}"></i><span><b>${esc2(FMT[k].n)}</b><small>${FMT[k].print ? FMT[k].print.mm.map(v => Math.round(v)).join(" × ") + " mm" : (FMT[k].px || FMT[k].s).join(" × ")}</small></span></label>`; }).join("")}</div>`).join("")}</div>
+    ${dfld("Then", seg("mrm", [["both", "New designs and a ZIP of PNGs"], ["new", "New designs only"], ["zip", "ZIP of PNGs only"]], MRMODE, "full"))}
+    <p class="hint" id="mrinfo"></p>
+    <div class="row2"><button class="btn" type="button" data-x>Cancel</button><button class="btn pri" type="button" data-go>${IC.wand}Resize</button></div>`, "wide");
+  setTimeout(() => d.querySelector("[data-go]").focus({ preventScroll: true }), 0);
+  const info = () => { const n = [...MRSEL].filter(k => k !== FK).length; d.querySelector("#mrinfo").textContent = n ? `${n} size${n > 1 ? "s" : ""} × ${PAGES.length} page${PAGES.length > 1 ? "s" : ""}.` : "Tick at least one size."; d.querySelector("[data-go]").disabled = !n; };
+  info();
+  d.addEventListener("change", e => { const k = e.target.dataset.mr; if (!k) return; e.target.checked ? MRSEL.add(k) : MRSEL.delete(k); LS2.set("op.studio.mr", [...MRSEL]); info(); });
+  d.addEventListener("click", async e => { const b = e.target.closest("button"); if (e.target === d) return d.remove(); if (!b) return;
+    if (b.closest(".seg")) { MRMODE = JSON.parse(b.dataset.v); [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x === b)); return; }
+    if (b.dataset.x != null) return d.remove();
+    if (b.dataset.go != null) { d.remove(); await magicResize([...MRSEL].filter(k => k !== FK && FMT[k]), MRMODE); } });
+  d.addEventListener("keydown", e => { if (e.key === "Escape") d.remove(); });
+}
+async function jsonThumb(j, W, H) {
+  const k = 300 / W, sc = offCanvas(Math.round(W * k), Math.round(H * k)); await loadJSON(sc, j); sc.setViewportTransform([k, 0, 0, k, 0, 0]);
+  exporting = true; let u = ""; try { sc.renderAll(); u = sc.toDataURL({ format: "jpeg", quality: .72 }); } finally { exporting = false; sc.dispose(); } return u.length < 60000 ? u : "";
+}
+async function saveNewDesign(title, fk, s, pages, thumb) {
+  const doc = { v: 4, fk, s, folder: PRJ.folder || "", pages: pages.map(p => ({ id: p.id, j: JSON.parse(p.j), tp: p.tp, ent: p.ent, notes: p.notes || "" })) };
+  const row = { title: title.slice(0, 120), format: fk, doc, thumb, updated_at: new Date().toISOString() };
+  if (LIB.cloudD) { if (LIB.folders) row.folder = PRJ.folder || null; const r = await SB.from("studio_designs").insert(Object.assign({ user_id: UID }, row)).select("id").single(); if (r.error) throw r.error; return r.data.id; }
+  const id = "l" + uid(); await IDB.put("designs", Object.assign({ id, folder: PRJ.folder || "" }, row)); return id;
+}
+async function magicResize(fks, mode) {
+  if (!fks.length) return; C.discardActiveObject(); C.requestRenderAll(); curPageJSON();
+  const src = PAGES.map(p => Object.assign({}, p)), fk0 = FK, s0 = pageS(), base = PRJ.title || "Untitled design", files = []; let made = 0;
+  try {
+    for (const fk of fks) {
+      setBusy(`Magic resize: ${FMT[fk].n}…`); const [W, H] = FMT[fk].s, pages = [];
+      for (const p of src) pages.push({ id: uid(), j: await pageInFormat(p, fk, fk0), tp: p.tp && p.tp.pristine ? p.tp : null, ent: p.ent, notes: p.notes || "" });
+      if (mode !== "zip") { await saveNewDesign(`${base} · ${FMT[fk].n}`, fk, s0, pages, await jsonThumb(pages[0].j, W, H)); made++; }
+      if (mode !== "new") { const pl = printPlan(fk, false); for (let i = 0; i < pages.length; i++) files.push({ name: `${fileBase()}-${slug(FMT[fk].n)}${pages.length > 1 ? "-" + (i + 1) : ""}-${W}x${H}.png`, blob: await renderJSON(pages[i].j, W, H, { type: "png", mult: pl ? Math.min(pl.mult, 2) : 1 }) }); }
+    }
+    pageTheme(); C.requestRenderAll();
+    if (files.length) saveBlob(await zip(files), `${fileBase()}-magic-resize.zip`);
+    toast(`Magic resize done: ${made ? made + " new design" + (made > 1 ? "s in Home" : " in Home") : ""}${made && files.length ? " and " : ""}${files.length ? files.length + " PNGs in a ZIP" : ""}`);
+  } catch (e) { console.warn(e); toast("Magic resize stopped. Please try again"); }
+  setBusy("");
+}
+
+/* =====================================================================================================
+   ANIMATION: model, presets, renderer, preview, MP4/WebM and GIF export
+   ===================================================================================================== */
+const ANIMS = [["none", "None"], ["fade", "Fade"], ["rise", "Rise"], ["drop", "Drop"], ["left", "From left"], ["right", "From right"], ["pop", "Pop"], ["zoom", "Zoom out"], ["wipe", "Wipe"], ["type", "Typewriter"], ["count", "Count up"]];
+const APRESETS = [["kinetic", "Kinetic", "Mixed, made for football: counts up numbers, pops badges, rises text"], ["rise", "Rise", "Everything rises in, one after another"], ["pop", "Pop", "Bouncy scale-in"], ["fade", "Fade", "Calm fade-in"], ["left", "Slide", "Slides in from the left"], ["zoom", "Zoom", "Settles in from slightly bigger"], ["none", "None", "Remove all animation"]];
+const ATRANS = [["cut", "Cut"], ["fade", "Fade"], ["slide", "Slide"], ["zoom", "Zoom"], ["wipe", "Wipe"]];
+const EZ = { out: t => 1 - Math.pow(1 - t, 3), back: t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }, io: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2 };
+const anOf = o => o && o.op && o.op.an && o.op.an.k && o.op.an.k !== "none" ? o.op.an : null;
+const hasNum = o => isText(o) && /\d/.test(o.text || "") && (o.text || "").replace(/[\d\s.,:–\-+%'’]/g, "").length <= 3;
+function setAnim(list, k, patch) {
+  list.filter(o => !isBg(o)).forEach((o, i) => { o.op = o.op || {}; if (k === "none") delete o.op.an; else { const a = Object.assign({ d: .7, at: 0 }, o.op.an || {}, { k }, patch || {}); if ((k === "type" || k === "count") && !isText(o)) a.k = "fade"; if (list.length > 1 && !patch) a.at = +(i * .12).toFixed(2); o.op.an = a; } });
+  snap(); props(); if (k !== "none") toast(`Animation: ${(ANIMS.find(a => a[0] === k) || [0, k])[1]}${list.length > 1 ? " on " + list.length + " elements" : ""}. Preview it with Animate`);
+}
+function animPreset(list, k) { // reading order, staggered; kinetic picks per element
+  const items = list.filter(o => !isBg(o) && o.visible !== false).map(o => { o.setCoords && o.setCoords(); const r = o.getBoundingRect(true, true); return { o, y: r.top, x: r.left, h: r.height }; }).sort((a, b) => (Math.abs(a.y - b.y) < 24 ? a.x - b.x : a.y - b.y));
+  items.forEach((it, i) => { const o = it.o; o.op = o.op || {}; if (k === "none") { delete o.op.an; return; }
+    let kk = k; if (k === "kinetic") kk = hasNum(o) ? "count" : isBlock(o) && ["crest", "sticker", "flag"].includes(o.op.k) ? "pop" : isImg(o) ? "zoom" : o.op.role === "title" ? "rise" : isText(o) && (o.fontSize || 0) * (o.scaleY || 1) < 30 ? "fade" : isDG(o) || isLive(o) ? "rise" : isText(o) ? "rise" : "fade";
+    o.op.an = { k: kk, d: kk === "count" ? 1.1 : kk === "type" ? 1.2 : .7, at: +Math.min(i * .14, 2.4).toFixed(2) }; });
+}
+function animPresetPage(i, k) { // another page: edit its JSON
+  const d = JSON.parse(PAGES[i].j); const sc = offCanvas(10, 10);
+  return new Promise(ok => sc.loadFromJSON(d, () => { sc.getObjects().forEach(decorate); animPreset(sc.getObjects(), k); PAGES[i].j = JSON.stringify(sc.toJSON(PROPS)); sc.dispose(); ok(); }));
+}
+function pageAnimSet(patch) { const bg = pageBg(); if (!bg) return; bg.op.pan = Object.assign({}, bg.op.pan || {}, patch); }
+const pageAnimGet = () => Object.assign({ dur: 0, tr: "fade" }, (pageBg() || { op: {} }).op.pan || {});
+function countTxt(txt, p) { return txt.replace(/\d[\d,]*(?:\.\d+)?/g, m => { const dec = (m.split(".")[1] || "").length, v = parseFloat(m.replace(/,/g, "")) * p, s = v.toFixed(dec); return m.includes(",") ? Number(s).toLocaleString("en", { minimumFractionDigits: dec, maximumFractionDigits: dec }) : s; }); }
+async function anScenes(idx, s) {
+  const [W, H] = WH(), out = []; curPageJSON();
+  for (const i of idx) {
+    const sc = offCanvas(Math.round(W * s), Math.round(H * s)); await loadJSON(sc, PAGES[i].j); sc.setViewportTransform([s, 0, 0, s, 0, 0]);
+    const items = sc.getObjects().filter(o => !isBg(o) && o.visible !== false).map(o => ({ o, b: { left: o.left, top: o.top, scaleX: o.scaleX, scaleY: o.scaleY, opacity: o.opacity ?? 1, text: isText(o) ? o.text : null, c: o.getCenterPoint() }, an: anOf(o) }));
+    const bg = sc.getObjects().find(isBg), pan = Object.assign({ dur: 0, tr: "fade" }, bg && bg.op.pan), end = Math.max(0, ...items.map(x => x.an ? x.an.at + x.an.d : 0));
+    out.push({ i, sc, items, dur: pan.dur ? Math.max(1, +pan.dur) : clamp(end + 1.8, 2.5, 20), tr: pan.tr || "fade", last: null });
+  }
+  return out;
+}
+function anApply(scn, t) {
+  const [W, H] = WH(), u = Math.min(W, H);
+  for (const it of scn.items) {
+    const { o, b, an } = it;
+    o.set({ left: b.left, top: b.top, scaleX: b.scaleX, scaleY: b.scaleY, opacity: b.opacity }); if (it.clip) { o.clipPath = null; o.dirty = true; }
+    if (b.text != null && o.text !== b.text) o.set("text", b.text);
+    if (!an) continue;
+    const raw = clamp((t - (+an.at || 0)) / Math.max(.05, +an.d || .7), 0, 1), k = an.k, p = (k === "pop" ? EZ.back : EZ.out)(raw);
+    let a = clamp(raw * 1.7, 0, 1), dx = 0, dy = 0, s = 1;
+    if (k === "fade") a = EZ.io(raw);
+    else if (k === "rise") dy = (1 - p) * u * .07; else if (k === "drop") dy = -(1 - p) * u * .07;
+    else if (k === "left") dx = -(1 - p) * u * .14; else if (k === "right") dx = (1 - p) * u * .14;
+    else if (k === "pop") { s = Math.max(.01, .35 + .65 * p); a = clamp(raw * 3, 0, 1); }
+    else if (k === "zoom") s = 1 + .3 * (1 - p);
+    else if (k === "type" && b.text != null) { o.set("text", b.text.slice(0, Math.round(b.text.length * raw))); a = raw > 0 ? 1 : 0; }
+    else if (k === "count" && b.text != null) { o.set("text", countTxt(b.text, EZ.out(raw))); a = raw > 0 ? 1 : 0; }
+    else if (k === "wipe") { a = raw > 0 ? 1 : 0; if (raw < 1) { const w = o.width, h = o.height; it.clip = it.clip || new fabric.Rect({ originX: "left", originY: "top", top: -h / 2 - 2, height: h + 4 }); it.clip.set({ left: -w / 2 - 2, width: Math.max(.01, (w + 4) * EZ.io(raw)) }); o.clipPath = it.clip; o.dirty = true; } }
+    o.set("opacity", b.opacity * a);
+    if (s !== 1) { o.set({ scaleX: b.scaleX * s, scaleY: b.scaleY * s }); o.setPositionByOrigin(new fabric.Point(b.c.x + dx, b.c.y + dy), "center", "center"); }
+    else if (dx || dy) o.set({ left: b.left + dx, top: b.top + dy });
+  }
+}
+function anRender(scn, t) { anApply(scn, t); exporting = true; try { scn.sc.renderAll(); } finally { exporting = false; } return scn.sc.getElement(); }
+function anTotal(scenes) { return scenes.reduce((s, x) => s + x.dur, 0); }
+const TR_D = .55;
+function anDraw(ctx, scenes, T, Wd, Hd) {
+  let i = 0, st = 0; while (i < scenes.length - 1 && T >= st + scenes[i].dur) { st += scenes[i].dur; i++; }
+  const scn = scenes[i], t = T - st;
+  if (i > 0 && scn.tr !== "cut" && t < TR_D) {
+    const prev = scenes[i - 1]; if (!prev.last) { const c = document.createElement("canvas"); c.width = Wd; c.height = Hd; c.getContext("2d").drawImage(anRender(prev, prev.dur + 5), 0, 0, Wd, Hd); prev.last = c; }
+    const q = EZ.io(t / TR_D), cur = anRender(scn, t);
+    ctx.save(); ctx.clearRect(0, 0, Wd, Hd);
+    if (scn.tr === "fade") { ctx.drawImage(prev.last, 0, 0); ctx.globalAlpha = q; ctx.drawImage(cur, 0, 0, Wd, Hd); }
+    else if (scn.tr === "slide") { ctx.drawImage(prev.last, -q * Wd, 0); ctx.drawImage(cur, (1 - q) * Wd, 0, Wd, Hd); }
+    else if (scn.tr === "zoom") { ctx.drawImage(prev.last, 0, 0); ctx.globalAlpha = q; const z = 1.18 - .18 * q; ctx.drawImage(cur, (Wd - Wd * z) / 2, (Hd - Hd * z) / 2, Wd * z, Hd * z); }
+    else { ctx.drawImage(prev.last, 0, 0); ctx.beginPath(); ctx.rect(0, 0, Wd * q, Hd); ctx.clip(); ctx.drawImage(cur, 0, 0, Wd, Hd); }
+    ctx.restore(); return i;
+  }
+  ctx.drawImage(anRender(scn, t), 0, 0, Wd, Hd); return i;
+}
+function anDispose(scenes) { (scenes || []).forEach(s => { try { s.sc.dispose(); } catch (e) {} }); }
+
+/* ---------- GIF encoder (median cut palette, LZW), loaded only when a GIF is exported ---------- */
+const GIFENC = () => {
+  function palette(frames, step) {
+    const hist = new Map();
+    for (const f of frames) for (let i = 0; i < f.length; i += 4 * step) { if (f[i + 3] < 128) continue; const k = (f[i] >> 3) << 10 | (f[i + 1] >> 3) << 5 | (f[i + 2] >> 3); hist.set(k, (hist.get(k) || 0) + 1); }
+    let boxes = [[...hist.entries()].map(([k, n]) => [(k >> 10 & 31) * 8 + 4, (k >> 5 & 31) * 8 + 4, (k & 31) * 8 + 4, n])];
+    const range = b => { let r = [0, 1, 2].map(c => { let lo = 255, hi = 0; for (const p of b) { if (p[c] < lo) lo = p[c]; if (p[c] > hi) hi = p[c]; } return hi - lo; }); return r; };
+    while (boxes.length < 256) {
+      let bi = -1, best = 0, bc = 0; boxes.forEach((b, i) => { if (b.length < 2) return; const r = range(b), c = r.indexOf(Math.max(...r)), w = r[c] * Math.sqrt(b.reduce((s, p) => s + p[3], 0)); if (w > best) { best = w; bi = i; bc = c; } });
+      if (bi < 0) break; const b = boxes[bi].sort((x, y) => x[bc] - y[bc]), tot = b.reduce((s, p) => s + p[3], 0); let acc = 0, cut = 1; for (let i = 0; i < b.length; i++) { acc += b[i][3]; if (acc >= tot / 2) { cut = Math.max(1, Math.min(b.length - 1, i + 1)); break; } }
+      boxes.splice(bi, 1, b.slice(0, cut), b.slice(cut));
+    }
+    return boxes.map(b => { const n = b.reduce((s, p) => s + p[3], 0) || 1; return [0, 1, 2].map(c => Math.round(b.reduce((s, p) => s + p[c] * p[3], 0) / n)); });
+  }
+  function lzw(ix, out) {
+    const min = 8, clear = 256, eoi = 257; let size = 9, next = 258, cur = 0, bits = 0, dict = new Map(); const buf = [];
+    const emit = c => { cur |= c << bits; bits += size; while (bits >= 8) { buf.push(cur & 255); cur >>>= 8; bits -= 8; } };
+    emit(clear); let pre = ix[0];
+    for (let i = 1; i < ix.length; i++) { const k = ix[i], key = pre << 8 | k, v = dict.get(key); if (v !== undefined) { pre = v; continue; } emit(pre);
+      if (next === 4096) { emit(clear); next = 258; size = 9; dict = new Map(); } else { if (next >= (1 << size)) size++; dict.set(key, next++); } pre = k; }
+    emit(pre); emit(eoi); if (bits > 0) buf.push(cur & 255);
+    out.push(min); for (let i = 0; i < buf.length; i += 255) { const n = Math.min(255, buf.length - i); out.push(n); for (let j = 0; j < n; j++) out.push(buf[i + j]); } out.push(0);
+  }
+  return async function encode(frames, w, h, delayCs, onP) {
+    const pal = palette(frames, Math.max(1, Math.round(frames.length * w * h / 1.5e6))); while (pal.length < 256) pal.push([0, 0, 0]);
+    const cache = new Int16Array(32768).fill(-1), near = (r, g, b) => { const k = (r >> 3) << 10 | (g >> 3) << 5 | (b >> 3); let v = cache[k]; if (v >= 0) return v; let bd = 1e9; for (let i = 0; i < 256; i++) { const p = pal[i], d = (p[0] - r) ** 2 * 2 + (p[1] - g) ** 2 * 4 + (p[2] - b) ** 2 * 3; if (d < bd) { bd = d; v = i; } } cache[k] = v; return v; };
+    const out = [], str = s => { for (const c of s) out.push(c.charCodeAt(0)); }, u16 = v => out.push(v & 255, v >> 8 & 255);
+    str("GIF89a"); u16(w); u16(h); out.push(0xF7, 0, 0); pal.forEach(p => out.push(p[0], p[1], p[2]));
+    out.push(0x21, 0xFF, 11); str("NETSCAPE2.0"); out.push(3, 1, 0, 0, 0);
+    for (let f = 0; f < frames.length; f++) {
+      const px = frames[f], ix = new Uint8Array(w * h); for (let i = 0, j = 0; j < ix.length; i += 4, j++) ix[j] = near(px[i], px[i + 1], px[i + 2]);
+      out.push(0x21, 0xF9, 4, 0x04); u16(f === frames.length - 1 ? delayCs * 12 : delayCs); out.push(0, 0);
+      out.push(0x2C); u16(0); u16(0); u16(w); u16(h); out.push(0); lzw(ix, out);
+      if (onP) onP((f + 1) / frames.length); await new Promise(r => setTimeout(r, 0));
+    }
+    out.push(0x3B); return new Blob([new Uint8Array(out)], { type: "image/gif" });
+  };
+};
+let gifEncode = null;
+async function exportGIF(idx, maxSide, onP) {
+  const [W, H] = WH(), s = Math.min(1, maxSide / Math.max(W, H)), Wd = Math.round(W * s / 2) * 2, Hd = Math.round(H * s / 2) * 2;
+  const scenes = await anScenes(idx, s), total = anTotal(scenes), fps = 12.5, n = Math.max(2, Math.ceil(total * fps)), frames = [];
+  const cv = document.createElement("canvas"); cv.width = Wd; cv.height = Hd; const ctx = cv.getContext("2d", { willReadFrequently: true });
+  try { for (let f = 0; f < n; f++) { ctx.fillStyle = "#000"; ctx.fillRect(0, 0, Wd, Hd); anDraw(ctx, scenes, Math.min(total, f / fps), Wd, Hd); frames.push(ctx.getImageData(0, 0, Wd, Hd).data); onP && onP(.5 * f / n); if (f % 4 === 3) await sleep(0); } }
+  finally { anDispose(scenes); }
+  if (!gifEncode) gifEncode = GIFENC();
+  return gifEncode(frames, Wd, Hd, 8, p => onP && onP(.5 + p * .5));
+}
+const VMIME = () => ["video/mp4;codecs=avc1.42E01F", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+async function exportVideo(idx, maxSide, onP) {
+  const mime = VMIME(); if (!mime) throw new Error("This browser cannot record video. Try Chrome, Edge or Safari 17+, or export a GIF.");
+  const [W, H] = WH(), s = Math.min(1, maxSide / Math.max(W, H)), Wd = Math.round(W * s / 2) * 2, Hd = Math.round(H * s / 2) * 2;
+  const scenes = await anScenes(idx, s), total = anTotal(scenes);
+  const cv = document.createElement("canvas"); cv.width = Wd; cv.height = Hd; cv.style.cssText = "position:fixed;left:-20000px;top:0;pointer-events:none"; document.body.append(cv);
+  const ctx = cv.getContext("2d"); anDraw(ctx, scenes, 0, Wd, Hd);
+  const stream = cv.captureStream(30), rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: Math.round(Wd * Hd * 30 * .2) }), chunks = [];
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); }; const stopped = new Promise(r => rec.onstop = r);
+  try {
+    rec.start(200); const t0 = performance.now();
+    await new Promise(res => { const tick = () => { const T = (performance.now() - t0) / 1000; anDraw(ctx, scenes, Math.min(T, total), Wd, Hd); onP && onP(Math.min(1, T / total)); if (T >= total + .25) return res(); setTimeout(tick, 1000 / 45); }; tick(); });
+    rec.stop(); await stopped;
+  } finally { anDispose(scenes); stream.getTracks().forEach(t => t.stop()); cv.remove(); }
+  return { blob: new Blob(chunks, { type: mime.split(";")[0] }), ext: mime.startsWith("video/mp4") ? "mp4" : "webm", w: Wd, h: Hd, secs: total };
+}
+
+/* ---------- Animate dialog: preview + presets + export ---------- */
+const AN = { all: true, scenes: null, raf: 0, t0: 0, play: true, pos: 0, gif: 640, vid: 1920, what: "all", busy: false };
+async function openAnimate(focus) {
+  closeMenus(); C.discardActiveObject(); C.requestRenderAll(); curPageJSON();
+  const pa = pageAnimGet(), anyAnim = PAGES.some(p => /"an":\{"k":"(?!none)/.test(p.j));
+  const d = modal(`<div class="anw"><div class="anst"><div class="ancv"><canvas id="anCv"></canvas></div>
+      <div class="anbar"><button type="button" class="btn ic sm" id="anPlay" aria-label="Pause">${SV_('<path d="M8 5v14M16 5v14"/>')}</button><input type="range" id="anPos" min="0" max="1000" value="0" aria-label="Timeline"><span id="anT">0.0 s</span></div></div>
+    <div class="ansd"><div class="pkh"><h3>Animate</h3><button class="btn ic ghost" type="button" data-x aria-label="Close">${IC.x}</button></div>
+      ${anyAnim ? "" : `<p class="note">Nothing moves yet. Pick a style below: it animates every element in reading order. Fine-tune any element: select it and open its Animate section.</p>`}
+      <h4>Style</h4><div class="anps">${APRESETS.map(([k, n, t]) => `<button type="button" data-anp="${k}" title="${esc2(t)}"><i class="anpi anpi-${k}"><b></b><b></b><b></b></i><span>${n}</span></button>`).join("")}</div>
+      ${PAGES.length > 1 ? `<label class="tog">Apply to all ${PAGES.length} pages<input type="checkbox" id="anAll"${AN.all ? " checked" : ""}></label>` : ""}
+      <h4>Page</h4>${dfld("Transition into this page", seg("antr", ATRANS, pa.tr || "fade", "full"))}
+      <div class="fld rng"><span>Page length<em id="anDurL">${pa.dur ? pa.dur + " s" : "Auto"}</em></span><input type="range" id="anDur" min="0" max="15" step=".5" value="${pa.dur || 0}"></div>
+      <h4>Export</h4>${dfld("Pages", seg("anw", [["all", `All pages (${PAGES.length})`], ["page", "This page"]], AN.what, "full"))}
+      <div class="row2"><button type="button" class="btn pri" data-anv="1">${IC.film}Video ${VMIME() && VMIME().startsWith("video/mp4") ? "MP4" : "WebM"}</button><button type="button" class="btn" data-ang="1">${IC.dl}GIF</button></div>
+      <div class="row2">${fld("Video size", `<select id="anVs"><option value="1920"${AN.vid === 1920 ? " selected" : ""}>Full HD (long side 1920)</option><option value="1280"${AN.vid === 1280 ? " selected" : ""}>Smaller (1280)</option></select>`)}${fld("GIF size", `<select id="anGs"><option value="480"${AN.gif === 480 ? " selected" : ""}>Small 480</option><option value="640"${AN.gif === 640 ? " selected" : ""}>Medium 640</option><option value="900"${AN.gif === 900 ? " selected" : ""}>Large 900</option></select>`)}</div>
+      <div class="anprog" id="anProg" hidden><i></i><span></span></div>
+      <p class="hint">Video records in real time in your browser, so it takes as long as the animation. Nothing is uploaded.</p></div></div>`, "anbox");
+  d.querySelector("[data-x]").focus({ preventScroll: true });
+  const cv = d.querySelector("#anCv"), ctx = cv.getContext("2d");
+  const [W, H] = WH(), box = d.querySelector(".ancv"), sMax = Math.min((box.clientWidth || 560) / W, (box.clientHeight || 560) / H, 1), ps = Math.max(.2, sMax);
+  cv.width = Math.round(W * ps); cv.height = Math.round(H * ps);
+  const idxs = () => AN.what === "page" ? [PG] : PAGES.map((_, i) => i);
+  const rebuild = async () => { cancelAnimationFrame(AN.raf); anDispose(AN.scenes); AN.scenes = await anScenes(idxs(), ps); AN.pos = 0; AN.t0 = performance.now(); loop(); };
+  const loop = () => { if (!d.isConnected) { anDispose(AN.scenes); AN.scenes = null; return; } const sc = AN.scenes; if (sc && sc.length) { const tot = anTotal(sc); if (AN.play) { AN.pos = ((performance.now() - AN.t0) / 1000) % (tot + .8); } const T = Math.min(AN.pos, tot); ctx.clearRect(0, 0, cv.width, cv.height); anDraw(ctx, sc, T, cv.width, cv.height); d.querySelector("#anPos").value = Math.round(T / tot * 1000); d.querySelector("#anT").textContent = `${T.toFixed(1)} / ${tot.toFixed(1)} s`; } AN.raf = requestAnimationFrame(loop); };
+  const prog = (p, txt) => { const el = d.querySelector("#anProg"); el.hidden = p == null; if (p != null) { el.querySelector("i").style.width = Math.round(p * 100) + "%"; el.querySelector("span").textContent = txt || ""; } };
+  const setPlay = v => { AN.play = v; if (v) AN.t0 = performance.now() - AN.pos * 1000; d.querySelector("#anPlay").innerHTML = v ? SV_('<path d="M8 5v14M16 5v14"/>') : IC.play; d.querySelector("#anPlay").setAttribute("aria-label", v ? "Pause" : "Play"); };
+  AN.play = true; await rebuild();
+  d.addEventListener("click", async e => { const b = e.target.closest("button"); if (e.target === d && !AN.busy) return d.remove(); if (!b) return; const ds = b.dataset;
+    if (ds.x != null) { if (!AN.busy) d.remove(); return; }
+    if (b.id === "anPlay") return setPlay(!AN.play);
+    if (b.closest(".seg")) { const sg = b.parentNode.dataset.seg, v = JSON.parse(b.dataset.v); [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x === b));
+      if (sg === "antr") { pageAnimSet({ tr: v }); curPageJSON(); snap(); await rebuild(); } if (sg === "anw") { AN.what = v; await rebuild(); } return; }
+    if (ds.anp) { setBusy("Animating…"); animPreset(objs(), ds.anp); if (AN.all) for (let i = 0; i < PAGES.length; i++) if (i !== PG) await animPresetPage(i, ds.anp); curPageJSON(); snap(); props(); setBusy(""); const n = d.querySelector(".note"); if (n) n.remove(); toast(ds.anp === "none" ? "Animation removed" : `${APRESETS.find(x => x[0] === ds.anp)[1]} animation on ${AN.all ? "every page" : "this page"}`); return rebuild(); }
+    if ((ds.anv || ds.ang) && !AN.busy) {
+      AN.busy = true; d.querySelectorAll("[data-anv],[data-ang]").forEach(x => x.disabled = true);
+      try {
+        if (ds.anv) { prog(0, "Recording video…"); const r = await exportVideo(idxs(), AN.vid, p => prog(p, `Recording video… ${Math.round(p * 100)}%`)); const name = `${fileBase()}-${r.w}x${r.h}.${r.ext}`; saveBlob(r.blob, name); LAST_EXPORT = { name, size: r.blob.size, type: r.blob.type }; prog(1, `Saved ${name} · ${(r.blob.size / 1048576).toFixed(1)} MB · ${r.secs.toFixed(1)} s`); }
+        else { prog(0, "Drawing frames…"); const bl = await exportGIF(idxs(), AN.gif, p => prog(p, p < .5 ? `Drawing frames… ${Math.round(p * 200)}%` : `Encoding GIF… ${Math.round((p - .5) * 200)}%`)); const name = `${fileBase()}.gif`; saveBlob(bl, name); LAST_EXPORT = { name, size: bl.size, type: bl.type }; prog(1, `Saved ${name} · ${(bl.size / 1048576).toFixed(1)} MB`); }
+      } catch (err) { console.warn(err); prog(null); toast(err && err.message && err.message.length < 120 ? err.message : "Export failed. Please try again"); }
+      AN.busy = false; d.querySelectorAll("[data-anv],[data-ang]").forEach(x => x.disabled = false);
+    } });
+  d.addEventListener("input", e => { const t = e.target;
+    if (t.id === "anPos") { setPlay(false); const tot = anTotal(AN.scenes || []); AN.pos = +t.value / 1000 * tot; }
+    if (t.id === "anDur") { d.querySelector("#anDurL").textContent = +t.value ? t.value + " s" : "Auto"; clearTimeout(openAnimate.t); openAnimate.t = setTimeout(async () => { pageAnimSet({ dur: +t.value }); curPageJSON(); snap(); await rebuild(); }, 250); } });
+  d.addEventListener("change", e => { const t = e.target; if (t.id === "anAll") AN.all = t.checked; if (t.id === "anVs") AN.vid = +t.value; if (t.id === "anGs") AN.gif = +t.value; });
+  d.addEventListener("keydown", e => { if (e.key === "Escape" && !AN.busy) d.remove(); if (e.key === " " && e.target.tagName !== "INPUT") { e.preventDefault(); setPlay(!AN.play); } });
+  if (focus === "video" || focus === "gif") { const b = d.querySelector(focus === "video" ? "[data-anv]" : "[data-ang]"); b && b.focus(); }
+}
+/* inspector sections */
+function animSec(list) {
+  const o = list[0], an = (o.op && o.op.an) || { k: "none", d: .7, at: 0 }, txt = list.every(isText);
+  return sec("Animate", `<div class="ang">${ANIMS.filter(([k]) => (k !== "type" && k !== "count") || txt).map(([k, l]) => `<button type="button" data-ank="${k}" aria-pressed="${(an.k || "none") === k}" class="anb anb-${k}"><i><b>Ag</b></i><span>${l}</span></button>`).join("")}</div>
+    ${an.k && an.k !== "none" ? `<div class="row2">${fld("Starts after", `<input type="number" data-anx="at" min="0" max="30" step="0.1" value="${an.at ?? 0}">`, "s")}${fld("Lasts", `<input type="number" data-anx="d" min="0.2" max="6" step="0.1" value="${an.d ?? .7}">`, "s")}</div>` : ""}
+    <button class="btn sm wide" type="button" data-anprev="1">${IC.play}Preview the animation</button>`, "anim", !!(an.k && an.k !== "none"));
+}
+function pageAnimSec() {
+  const n = objs().filter(anOf).length, pa = pageAnimGet();
+  return sec("Animation and video", `<p class="hint">${n ? `${n} animated element${n > 1 ? "s" : ""} on this page · transition: ${(ATRANS.find(x => x[0] === (pa.tr || "fade")) || [0, "Fade"])[1]}.` : "Make this design move for Reels, TikTok and Stories: pick a style, preview it, export MP4 or GIF."}</p>
+    <div class="row2"><button class="btn sm" type="button" data-anquick="kinetic">${IC.film}Animate (kinetic)</button><button class="btn sm" type="button" data-anprev="1">${IC.play}Preview and export</button></div>`, "panim", false);
+}
+
+/* =====================================================================================================
+   PLAYER PHOTOS (our Wikimedia face crops, credited) + COLOURS FROM A BADGE
+   ===================================================================================================== */
+let FQ = "", FACES = null; const TOP5 = new Set(["eng.1", "esp.1", "ita.1", "ger.1", "fra.1"]);
+PANEL.faces = () => {
+  if (!FACES) { facesGet().then(F => { FACES = F || { p: {} }; if (tab === "faces") left(); }); return `<p class="hint">Loading player photos…</p>`; }
+  const q = nrm(FQ.trim()), l = PL.filter(p => FACES.p[p.id] && (!q || nrm(p.full + " " + p.team).includes(q))).sort((a, b) => ((TOP5.has(b.lg) ? 100 : 0) + (b.r || 0) * Math.sqrt(b.min) / 10) - ((TOP5.has(a.lg) ? 100 : 0) + (a.r || 0) * Math.sqrt(a.min) / 10)).slice(0, q ? 60 : 48);
+  return `${searchBox("fq", "Search a player", FQ)}
+    <p class="hint">Free-licence photos from Wikimedia Commons, cropped by Overplay. A credit line is added with the photo: keep it on the design.</p>
+    ${l.length ? `<div class="fcg">${l.map(p => `<button type="button" class="fc" data-face="${p.id}" title="Add ${esc2(p.full)}"><img src="pf/${p.id}.jpg?${esc2(FACES.p[p.id][2] || FACES.v || "")}" alt="" loading="lazy"><b>${esc2(p.name || p.full)}</b><small>${esc2(p.team)}</small></button>`).join("")}</div>` : `<div class="empty"><b>No photo found</b><span>We only have free-licence photos for some players. Upload your own under Uploads if you have the rights.</span></div>`}`;
+};
+PANEL.pack = () => `<div class="pkside"><p class="hint">Pick a fixture and get a coordinated set in one click: matchday poster, starting XIs, full-time score, player of the match and match stats, in post and story sizes, in your brand kit. Every page stays editable.</p>
+  <button type="button" class="btn pri wide" data-pkopen="1">${IC.pack}Build a matchday pack</button>
+  <h3 class="k">Latest results</h3><div class="pkms sm">${MATCHES.filter(m => m.status === "FT").sort((a, b) => b.ts - a.ts).slice(0, 6).map(packRow).join("")}</div>
+  <h3 class="k">Next matches</h3><div class="pkms sm">${MATCHES.filter(m => m.status === "NS").sort((a, b) => a.ts - b.ts).slice(0, 6).map(packRow).join("")}</div></div>`;
+async function addFace(id) {
+  const p = P(id), F = await facesGet(); if (!p || !F || !F.p[id]) return;
+  const [W, H] = WH(), s = Math.round(Math.min(W, H) * .46);
+  const im = block({ k: "img", src: `pf/${+id}.jpg`, fy: .16, rad: 0 }, (W - s) / 2, (H - s) / 2 - 20, s, s, `${p.full} photo`);
+  const cr = mkText(faceCredit(F, id), { fontSize: Math.max(12, Math.round(Math.min(W, H) * .014)), fontWeight: 500, width: Math.round(Math.min(W - 80, s * 1.6)), name: "Photo credit", textAlign: "center", op: { t: { fill: "mute" } } });
+  cr.set({ left: (W - cr.width) / 2, top: H - FMT[FK].bot * .5 - 24 });
+  decorate(im); decorate(cr); C.add(im); C.add(cr); await paint(im); C.setActiveObject(im); C.requestRenderAll(); snap(); props(); layers();
+  toast("Photo added with its credit line. Use Frames on the right for a circle, shirt or badge shape");
+}
+async function crestColours(id) {
+  const im = await img(crestSrc(id)); if (!im) { toast("That badge could not be read"); return null; }
+  const c = document.createElement("canvas"), n = 64; c.width = n; c.height = n; const x = c.getContext("2d"); x.drawImage(im, 0, 0, n, n); const d = x.getImageData(0, 0, n, n).data, bins = new Map();
+  for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 200) continue; const r = d[i], g = d[i + 1], b = d[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mx > 235 && mn > 225) continue; const k = (r >> 4) << 8 | (g >> 4) << 4 | (b >> 4); const e = bins.get(k) || [0, 0, 0, 0]; e[0] += r; e[1] += g; e[2] += b; e[3]++; bins.set(k, e); }
+  const cols = [...bins.values()].filter(e => e[3] > 3).map(e => ({ r: e[0] / e[3], g: e[1] / e[3], b: e[2] / e[3], n: e[3] })).map(c2 => { const mx = Math.max(c2.r, c2.g, c2.b), mn = Math.min(c2.r, c2.g, c2.b); return Object.assign(c2, { sat: mx ? (mx - mn) / mx : 0, lum: (.299 * c2.r + .587 * c2.g + .114 * c2.b) / 255 }); });
+  if (!cols.length) return null;
+  const hex = c2 => "#" + [c2.r, c2.g, c2.b].map(v => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, "0")).join("");
+  const dist = (a, b) => Math.hypot(a.r - b.r, a.g - b.g, a.b - b.b);
+  const vivid = cols.slice().sort((a, b) => b.n * (b.sat + .15) - a.n * (a.sat + .15)), main = vivid[0];
+  const second = vivid.find(c2 => dist(c2, main) > 90 && c2.n > main.n * .05) || null;
+  const dark = c2 => ({ r: c2.r * .32, g: c2.g * .32, b: c2.b * .32 });
+  const bgC = main.lum < .35 ? main : second && second.lum < .35 ? second : dark(main), acc = bgC === main ? (second || { r: 255, g: 255, b: 255 }) : main;
+  const accL = acc.lum != null && acc.lum < .3 ? { r: acc.r + (255 - acc.r) * .55, g: acc.g + (255 - acc.g) * .55, b: acc.b + (255 - acc.b) * .55 } : acc;
+  return { c1: hex(bgC), c2: hex(accL), c3: "#F6F4F0", extra: cols.slice().sort((a, b) => b.n - a.n).slice(0, 4).map(hex) };
+}
+
+/* ---------- wiring ---------- */
+function proInit() {
+  document.addEventListener("keydown", e => {
+    const mod = e.metaKey || e.ctrlKey, k = (e.key || "").toLowerCase();
+    if (mod && k === "k") { e.preventDefault(); openCmdK(); return; }
+    if (document.querySelector(".modal,.ovl,.cmdk") || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.target.isContentEditable) return;
+    if (e.altKey && !mod && (e.code === "KeyP")) { e.preventDefault(); openAnimate(); }
+    if (e.altKey && !mod && (e.code === "KeyH")) { e.preventDefault(); openHome(); }
+  }, true);
+  $("lpb").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const ds = b.dataset;
+    if (ds.face) return addFace(+ds.face);
+    if (ds.pkopen) return openPack();
+    if (ds.pkm && !b.closest(".modal")) { PK.m = +ds.pkm; return openPack(); }
+    if (ds.kcrest) { const sel = $("kCrest"); const id = sel && +sel.value; if (!id) { toast("Pick a club first"); return; } crestColours(id).then(r => { if (!r) return; kitEdit(k2 => { k2.c1 = r.c1; k2.c2 = r.c2; k2.c3 = r.c3; k2.colors = [...new Set([...(k2.colors || []), ...r.extra])].slice(0, 8); }, true); toast(`Brand colours from the ${teamName(id)} badge. Apply the brand kit to use them`); }); return; }
+  });
+  $("lpb").addEventListener("input", e => { if (e.target.id === "fq") { FQ = e.target.value; clearTimeout(proInit.t); proInit.t = setTimeout(() => { const v = FQ; left(); const i = $("fq"); if (i) { i.focus(); i.setSelectionRange(v.length, v.length); } }, 160); } });
+  const PR = $("props");
+  PR.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const ds = b.dataset;
+    if (ds.ank) { const l = C.getActiveObjects(); if (l.length) setAnim(l, ds.ank); return; }
+    if (ds.anprev) return openAnimate();
+    if (ds.anquick) { animPreset(objs(), ds.anquick); snap(); props(); openAnimate(); return; } });
+  PR.addEventListener("change", e => { const k = e.target.dataset.anx; if (!k) return; const v = clamp(+e.target.value || 0, k === "d" ? .2 : 0, k === "d" ? 6 : 30); C.getActiveObjects().forEach(o => { if (o.op && o.op.an) o.op.an[k] = v; }); snap(); });
 }
 
 /* ---- 90-boot.js ---- */
@@ -5642,18 +6488,20 @@ async function boot() {
   // a post sent from Overplay AI / the quick post maker: open it as editable layers
   try {
     const sp = sessionStorage.getItem("op.studio.spec");
-    if (sp) { sessionStorage.removeItem("op.studio.spec"); sessionStorage.removeItem("op.studio.import"); sessionStorage.removeItem("op.studio.import.name"); await openSpec(JSON.parse(sp), "Overa"); }
+    if (sp) { sessionStorage.setItem("op.studio.home", "1"); sessionStorage.removeItem("op.studio.spec"); sessionStorage.removeItem("op.studio.import"); sessionStorage.removeItem("op.studio.import.name"); await openSpec(JSON.parse(sp), "Overa"); }
     const im = sessionStorage.getItem("op.studio.import");
-    if (im && im.startsWith("data:image/")) {
+    if (im && im.startsWith("data:image/")) { sessionStorage.setItem("op.studio.home", "1");
       const nm = (sessionStorage.getItem("op.studio.import.name") || "overplay-post.jpg").replace(/[^\w.-]+/g, "-").slice(0, 60);
       sessionStorage.removeItem("op.studio.import"); sessionStorage.removeItem("op.studio.import.name");
       const bl = await (await fetch(im)).blob(); await uploadFiles([new File([bl], nm, { type: bl.type })], null);
     }
   } catch (e) { console.warn("import skipped", e && e.message); }
   addEventListener("beforeunload", () => { try { localStorage.setItem("op.studio.v3.fk", FK); } catch (e) {} });
+  // a new visit starts at the Studio home (a reload in the same tab goes straight back to the editor)
+  try { if (!sessionStorage.getItem("op.studio.home") && !/[?&](edit|nohome)\b/.test(location.search)) { sessionStorage.setItem("op.studio.home", "1"); openHome(); } else sessionStorage.setItem("op.studio.home", "1"); } catch (e) {}
   // local test mode only (localhost + ?pro=1): a handle for the automated editor tests
   if (OP_PRO.dev()) window.__studio = { get C() { return C; }, get PAGES() { return PAGES; }, get PG() { return PG; }, get FK() { return FK; }, get S() { return S; }, get hist() { return hist; }, get hpos() { return hpos; }, get BK() { return BK; }, set BK(v) { BK = v; },
-    TP, TPBY, useTemplate, fillPage, setFormat, addPage, delPage, gotoPage, movePage, undo, redo, renderJSON, zip, pdf, exportRun, applyKit, kitSave, act, place, TXT, SHP, mkIcon, mkLine, stickerBlock, addDG, addLive, openSpec, thumbOne, curJSON, objs, allObjs, props, left, setTab: t => { tab = t; left(); openSheet("lp"); }, refreshData, uploadFiles, addImage, UP, copyStyle, pasteStyle, cropBegin, cropEnd, PL, CLUBS, MATCHES, projSave, projList, verList, openDesigns, openExport, openVersions, aiRun, docOut, setPageBg, BGS, printPlan, present, exportPPTX, startDeck, get LAST_EXPORT() { return LAST_EXPORT; }, get LAST_PDF() { return LAST_PDF; }, vectorPDF, cutout, pptSlide, FMT, addLineup, mkQR, mkKit, COACH, mkDeco, mkPhotoPH, replaceImage, get REPLACE() { return REPLACE; }, pageBg, isSlides };
+    TP, TPBY, useTemplate, fillPage, setFormat, addPage, delPage, gotoPage, movePage, undo, redo, renderJSON, zip, pdf, exportRun, applyKit, kitSave, act, place, TXT, SHP, mkIcon, mkLine, stickerBlock, addDG, addLive, openSpec, thumbOne, curJSON, objs, allObjs, props, left, setTab: t => { tab = t; left(); openSheet("lp"); }, refreshData, uploadFiles, addImage, UP, copyStyle, pasteStyle, cropBegin, openHome, openCmdK, openPack, packBuild, PK, openAnimate, exportVideo, exportGIF, magicResize, crestColours, animPreset, setAnim, anScenes, addFace, anDraw, anTotal, cropEnd, PL, CLUBS, MATCHES, projSave, projList, verList, openDesigns, openExport, openVersions, aiRun, docOut, setPageBg, BGS, printPlan, present, exportPPTX, startDeck, get LAST_EXPORT() { return LAST_EXPORT; }, get LAST_PDF() { return LAST_PDF; }, vectorPDF, cutout, pptSlide, FMT, addLineup, mkQR, mkKit, COACH, mkDeco, mkPhotoPH, replaceImage, get REPLACE() { return REPLACE; }, pageBg, isSlides };
 }
 boot();
 
