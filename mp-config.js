@@ -8,5 +8,5 @@ window.OP_MP = {
   // Studio backend parts that are live. Studio never calls anything missing here (no 404s in the console) and shows "being set up".
   // Add an edge function name once it is deployed ("overplay-ai", "overa-image", "photo-search"), or the number of a Supabase SQL
   // file once it has been run ("015" studio pro, "020" decks, "022" projects + templates). Remove the whole line to probe everything.
-  studioLive: []
+  studioLive: ["015", "020", "022"]
 };
