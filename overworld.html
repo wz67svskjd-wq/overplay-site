@@ -20,8 +20,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797781076">
-<link rel="stylesheet" href="games.css?v=1797781076">
+<link rel="stylesheet" href="site.css?v=1797781954">
+<link rel="stylesheet" href="games.css?v=1797781954">
 <style>
 
 html:has(body.owp){overflow:hidden;overscroll-behavior:none;height:100%}
@@ -61,11 +61,11 @@ body.owp footer.band{display:none}
 .ow-res li.ow-none{color:#a99bd0;cursor:default;font-size:14px}
 .ow-res .opf-fc{--s:24px}
 .ow-seg{display:inline-flex;background:#120b2bf2;border:1px solid #3a2c6e;border-radius:12px;padding:3px;box-shadow:0 10px 30px #0007;height:46px;box-sizing:border-box;flex:none}
-.ow-seg button{all:unset;cursor:pointer;padding:0 14px;border-radius:9px;font:600 13.5px Inter,sans-serif;color:#b9aed6;display:flex;align-items:center;gap:7px}
+.ow-seg button{all:unset;pointer-events:auto;cursor:pointer;padding:0 14px;border-radius:9px;font:600 13.5px Inter,sans-serif;color:#b9aed6;display:flex;align-items:center;gap:7px}
 .ow-seg button[aria-pressed=true]{background:#c3b2ff;color:#1d0f38}
 .ow-seg button:focus-visible{outline:2px solid #c3b2ff;outline-offset:2px}
 .ow-seg button svg{width:16px;height:16px}
-.ow-iconbtn{all:unset;cursor:pointer;flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#120b2bf2;border:1px solid #3a2c6e;box-shadow:0 10px 30px #0007;color:#c3b2ff;box-sizing:border-box}
+.ow-iconbtn{all:unset;pointer-events:auto;cursor:pointer;flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#120b2bf2;border:1px solid #3a2c6e;box-shadow:0 10px 30px #0007;color:#c3b2ff;box-sizing:border-box}
 .ow-iconbtn:hover{border-color:#c3b2ff}
 .ow-iconbtn:focus-visible{outline:2px solid #c3b2ff;outline-offset:2px}
 .ow-iconbtn svg{width:20px;height:20px}
@@ -97,7 +97,7 @@ body.owp footer.band{display:none}
 .ow-pbar .ow-close:focus-visible{outline:2px solid #c3b2ff;outline-offset:2px}
 .ow-pbar .ow-close svg{width:18px;height:18px}
 .ow-pbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 18px 28px;scroll-padding-top:56px}
-.ow-ph{padding:2px 0 14px}
+.ow-ph{padding:0 0 10px}
 .ow-kick{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .ow-kick{display:flex;align-items:center;gap:8px;margin:0;color:#a99bd0;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .ow-flag{border-radius:2px;box-shadow:0 0 0 1px #ffffff1f;object-fit:cover}
@@ -109,9 +109,10 @@ body.owp footer.band{display:none}
 .ow-st span{display:block;color:#a99bd0;font-size:11.5px;margin-top:3px;line-height:1.3}
 .ow-src{color:#c3b2ff}
 .ow-jump{position:sticky;top:0;z-index:2;display:flex;gap:4px;margin:14px -18px 0;padding:8px 18px;background:#0f0926f2;border-bottom:1px solid #2c1f5c;overflow-x:auto;scrollbar-width:none}
-.ow-jump a{flex:none;color:#cfc4ec;text-decoration:none;font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;border:1px solid #33265f}
-.ow-jump a:hover{border-color:#c3b2ff;color:#fff}
-.ow-sec{padding-top:20px}
+.ow-jump button{all:unset;cursor:pointer;flex:none;color:#cfc4ec;font:600 13px Inter,sans-serif;padding:7px 11px;border-radius:999px;border:1px solid #33265f}
+.ow-jump button:hover{border-color:#c3b2ff;color:#fff}
+.ow-jump button:focus-visible{outline:2px solid #c3b2ff;outline-offset:2px}
+.ow-sec{padding-top:18px}
 .ow-sec h3{margin:0 0 10px;font:800 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c3b2ff}
 .ow-sec h4{margin:16px 0 8px;font:700 13px Inter,sans-serif;color:#e9e4f7}
 .ow-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -136,9 +137,23 @@ body.owp footer.band{display:none}
 .ow-rt.none{background:transparent;color:#6f64a0;border:1px solid #33265f}
 .ow-rt.sm{min-width:30px;font-size:13px;line-height:20px;border-radius:6px;display:inline-block}
 .ow-pl .opf-fc{--s:40px}
+.ow-groups{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ow-grp{border:1px solid #2c1f5c;border-radius:12px;background:#120b2b;overflow:hidden}
+.ow-gh{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #2c1f5c;background:#170f36}
+.ow-gh a,.ow-gh>span:first-child{display:flex;align-items:center;gap:9px;min-width:0;color:#e9e4f7;text-decoration:none;flex:1}
+.ow-gh a:hover b{color:#c3b2ff}
+.ow-gh b{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ow-gh img{object-fit:contain;flex:none}
+.ow-gn{flex:none;font:700 12px Inter,sans-serif;color:#a99bd0;background:#231850;border-radius:999px;padding:2px 8px}
+.ow-grp .ow-list{gap:0;padding:2px 0}
+.ow-grp .ow-row{border-radius:0;min-height:50px}
+.ow-fb{position:relative;flex:none;display:inline-flex}
+.ow-badge{position:absolute;right:-5px;bottom:-3px;width:18px;height:18px;object-fit:contain;filter:drop-shadow(0 0 1.5px #0b0720) drop-shadow(0 0 1px #0b0720)}
 .ow-more{all:unset;cursor:pointer;display:block;margin:8px 0 0;padding:10px 12px;border-radius:10px;border:1px solid #33265f;color:#e9e4f7;font-weight:600;font-size:14px;text-align:center;width:100%;box-sizing:border-box}
 .ow-more:hover{border-color:#c3b2ff}
 .ow-note{color:#8f83b8;font-size:12px;line-height:1.45;margin:10px 0 0}
+.ow-cap{color:#a99bd0;font-size:12.5px;font-weight:600;margin:0 0 8px}
+#owxi .ow-cap{margin:8px 0 0}
 .ow-load{color:#8f83b8;font-size:14px;padding:10px 0}
 .ow-empty{color:#a99bd0;font-size:14px;padding:12px 14px;border-radius:10px;background:#140d30;border:1px dashed #33265f}
 .ow-tl{list-style:none;margin:0;padding:0 0 0 2px;display:grid;gap:0;border-left:2px solid #33265f}
@@ -161,10 +176,13 @@ body.owp footer.band{display:none}
 .ow-pitch{position:relative;aspect-ratio:68/88;border-radius:12px;background:linear-gradient(#17345a00,#17345a00),repeating-linear-gradient(0deg,#16103a 0 9%,#1a1344 9% 18%);border:1px solid #2c1f5c;overflow:hidden}
 .ow-pitch svg{position:absolute;inset:0;width:100%;height:100%}
 .ow-pitch svg *{fill:none;stroke:#c3b2ff33;stroke-width:.5;vector-effect:non-scaling-stroke}
-.ow-xp{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:76px;text-align:center;text-decoration:none;color:#fff}
-.ow-xp b{font-size:11.5px;font-weight:700;line-height:1.15;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px #000}
+.ow-xp{position:absolute;transform:translate(-50%,-38%);display:flex;flex-direction:column;align-items:center;gap:3px;width:86px;text-align:center;text-decoration:none;color:#fff}
+.ow-xp b{font-size:11px;font-weight:700;line-height:1.12;max-width:86px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;text-shadow:0 1px 3px #000}
 .ow-xp .opf-fc{--s:38px;box-shadow:0 0 0 2px #c3b2ff}
-.ow-xp.empty .ow-face{width:38px;height:38px;border-radius:50%;border:1.5px dashed #5b4a9a}
+.ow-nf{display:inline-grid;place-items:center;flex:none;border-radius:50%;background:#231850;overflow:hidden;color:#cfc4ec;font-family:Anton,Impact,sans-serif;letter-spacing:.02em}
+.ow-nf img{width:62%;height:62%;object-fit:contain}
+.ow-xp .ow-nf{box-shadow:0 0 0 2px #c3b2ff}
+.ow-xp .ow-nf.ow-open{box-shadow:none;border:1.5px dashed #4a3c86;background:transparent;color:#6f64a0;font-family:Inter,sans-serif;font-weight:700}
 .ow-xp.empty b{color:#8f83b8}
 a.ow-xp:hover b{color:#c3b2ff}
 .ow-foot{margin:26px 0 0;padding-top:14px;border-top:1px solid #2c1f5c;color:#8f83b8;font-size:12px;line-height:1.5}
@@ -301,11 +319,11 @@ a.ow-xp:hover b{color:#c3b2ff}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms.html#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797781076"></script>
-<script src="faces.js?v=1797781076"></script>
-<script src="acct.js?v=1797781076"></script>
-<script src="live.js?v=1797781076"></script>
-<script src="follow.js?v=1797781076"></script>
+<script src="games.js?v=1797781954"></script>
+<script src="faces.js?v=1797781954"></script>
+<script src="acct.js?v=1797781954"></script>
+<script src="live.js?v=1797781954"></script>
+<script src="follow.js?v=1797781954"></script>
 <script>
 document.body.classList.add("owp");
 (function(){const n=document.querySelector("nav[aria-label=Main]");const s=()=>document.documentElement.style.setProperty("--navh",(n&&n.offsetParent!==null?n.offsetHeight:0)+"px");s();addEventListener("resize",s);})();
@@ -562,7 +580,13 @@ window.OW_V="5c0e85cd54";
   function placeClubs(i) { const fam = new Set(family(i)); return D.cl.filter(c => fam.has(c[2])).sort((a, b) => (Math.min(a[7], 30) - Math.min(b[7], 30)) || vcap(b) - vcap(a) || a[1].localeCompare(b[1])); }
   function crest(t, nm, s = 28) { return t > 0 && club(t) && club(t)[3] ? `<img class="ow-cr" src="crests/${t}.png" alt="" width="${s}" height="${s}" loading="lazy">` : `<span class="ow-cr ow-cr0" style="width:${s}px;height:${s}px" aria-hidden="true"></span>`; }
   function clubLink(t, inner) { const c = club(t); return c && c[4] ? `<a href="club.html?id=${t}"${TGT}>${inner}</a>` : inner; }
-  function face(pid, nm, s = 40) { return window.OPFace ? OPFace.html(pid, nm, s) : `<span class="ow-face" style="width:${s}px;height:${s}px"></span>`; }
+  function face(pid, nm, s = 40, tid = 0) {
+    if (window.OPFace && OPFace.has(pid)) return OPFace.html(pid, nm, s);
+    const c = tid && D.cn && D.cn[tid];
+    if (c && c[1]) return `<span class="ow-nf" style="width:${s}px;height:${s}px" role="img" aria-label="${esc(nm)}"><img src="crests/${tid}.png" alt="" loading="lazy"></span>`;
+    const ini = String(nm || "?").trim().split(/\s+/).map(w => w[0]).filter(Boolean).slice(0, 2).join("").toUpperCase();
+    return `<span class="ow-nf ow-ini" style="width:${s}px;height:${s}px;font-size:${Math.round(s * 0.36)}px" role="img" aria-label="${esc(nm)}">${esc(ini)}</span>`;
+  }
   const POS = { G: "Goalkeeper", D: "Defender", M: "Midfielder", F: "Forward" };
 
   function openVenue(k) {
@@ -611,15 +635,15 @@ window.OW_V="5c0e85cd54";
         </div>
       </header>
       <div class="ow-stats">
-        ${stat(fmt(born), born === 1 ? "player born here" : "players born here")}
-        ${stat(fmt(p[13] || 0), "playing for clubs here now")}
-        ${stat(p[7] ? fmt(p[7]) : "–", `population${p[8] ? " (" + p[8] + ")" : ""}`, p[7] ? ["Wikidata", wd] : null)}
-        ${stat(fmt(cls.length), cls.length === 1 ? "club" : "clubs")}
-        ${stat(fmt(ven.length), ven.length === 1 ? "stadium" : "stadiums")}
-        ${stat(cap ? fmt(cap) : "–", "seats in total")}
+        ${stat(fmt(born), "born here")}
+        ${p[13] ? stat(fmt(p[13]), "play here now") : ""}
+        ${cls.length ? stat(fmt(cls.length), cls.length === 1 ? "club" : "clubs") : ""}
+        ${ven.length ? stat(fmt(ven.length), ven.length === 1 ? "stadium" : "stadiums") : ""}
+        ${cap ? stat(fmt(cap), "seats") : ""}
+        ${p[7] ? stat(fmt(p[7]), "population") : ""}
       </div>
       <nav class="ow-jump" aria-label="Sections">
-        ${ven.length ? '<a href="#ow-s-st">Stadiums</a>' : ""}${cls.length ? '<a href="#ow-s-cl">Clubs</a>' : ""}${born ? '<a href="#ow-s-pl">Players</a>' : ""}<a href="#ow-s-hi">History</a><a href="#ow-s-xi">Best XI</a>
+        ${ven.length ? '<button type="button" data-jump="ow-s-st">Stadiums</button>' : ""}${cls.length ? '<button type="button" data-jump="ow-s-cl">Clubs</button>' : ""}${born ? '<button type="button" data-jump="ow-s-pl">Players</button>' : ""}<button type="button" data-jump="ow-s-hi">History</button><button type="button" data-jump="ow-s-xi">Best XI</button>
       </nav>
       ${ven.length ? `<section id="ow-s-st" class="ow-sec"><h3>Stadiums</h3><ul class="ow-list">${ven.map(([v, k]) => `
         <li><button type="button" class="ow-row ow-ven${o.focusVenue === k ? " on" : ""}" data-v="${k}">
@@ -630,10 +654,10 @@ window.OW_V="5c0e85cd54";
         <li>${clubLink(c[0], `<span class="ow-row">${crest(c[0], c[1], 34)}<span class="ow-m"><b>${esc(c[1])}</b><small>${[D.comp[c[8]] || "", c[6] ? "founded " + c[6] : ""].filter(Boolean).map(esc).join(" · ")}</small></span></span>`)}</li>`).join("")}</ul></section>` : ""}
       <section id="ow-s-pl" class="ow-sec" ${born ? "" : "hidden"}><h3>Players born here</h3><div id="owpl" class="ow-load">Loading players…</div></section>
       <section id="ow-s-hi" class="ow-sec"><h3>History</h3><div id="owhi" class="ow-load">Loading…</div></section>
-      <section id="ow-s-xi" class="ow-sec"><h3>Best XI born nearby</h3>
+      <section id="ow-s-xi" class="ow-sec"><h3>Best XI</h3>
         <div class="ow-chips" role="radiogroup" aria-label="Distance">${[10, 25, 50, 100].map(r => `<button type="button" role="radio" aria-checked="${r === xiR}" data-r="${r}">${r} km</button>`).join("")}</div>
         <div id="owxi" class="ow-load">Loading…</div></section>
-      <p class="ow-foot">Places and birthplaces: <a href="${esc(wd)}" target="_blank" rel="noopener">Wikidata</a> and API-Football, checked by Overplay. <button type="button" class="ow-linkbtn" data-about>About this data</button></p>`;
+      <p class="ow-foot"><button type="button" class="ow-linkbtn" data-about>About this data</button> · <a href="${esc(wd)}" target="_blank" rel="noopener">${esc(p[1])} on Wikidata</a></p>`;
     $("#owkick").innerHTML = `${flag(p[2])}<span>${esc(ctry(p[2]))}</span>`;
     pbody.scrollTop = 0;
     $("#owptitle").focus({ preventScroll: true });
@@ -647,25 +671,44 @@ window.OW_V="5c0e85cd54";
     for (const k of family(i)) rows = rows.concat(P.byPlace.get(k) || []);
     return rows.sort((a, b) => (b[6] - a[6]) || (b[5] - a[5]) || a[1].localeCompare(b[1]));
   }
+  // every bank club (name, local crest, club page), for players at clubs that are not on the map
+  const cinfo = t => (D.cn && D.cn[t]) || null;
+  function badge(t, s) { const c = cinfo(t); return c && c[1] ? `<img class="ow-badge" src="crests/${t}.png" alt="" width="${s}" height="${s}" loading="lazy">` : ""; }
   function prow(r, hi) {
-    const c = club(r[7]), rt = r[5] ? (r[5] / 10).toFixed(1) : "";
+    const rt = r[5] ? (r[5] / 10).toFixed(1) : "";
     const sub = r[8] || "";
-    return `<li${hi ? ' class="hi"' : ""}><a class="ow-row" href="player.html?id=${r[0]}"${TGT}>${face(r[0], r[1], 40)}
-      <span class="ow-m"><b>${esc(r[1])}</b><small>${[POS[r[4]] || "", c ? c[1] : "", sub ? "born in " + sub : ""].filter(Boolean).map(esc).join(" · ")}</small></span>
+    return `<li${hi ? ' class="hi"' : ""}><a class="ow-row" href="player.html?id=${r[0]}"${TGT}><span class="ow-fb">${face(r[0], r[1], 40, (window.OPFace && OPFace.has(r[0])) ? 0 : r[7])}${window.OPFace && OPFace.has(r[0]) ? badge(r[7], 18) : ""}</span>
+      <span class="ow-m"><b>${esc(r[1])}</b><small>${[POS[r[4]] || "", sub ? "born in " + sub : ""].filter(Boolean).map(esc).join(" · ")}</small></span>
       ${rt ? `<span class="ow-rt${r[6] ? "" : " low"}" title="${r[6] ? "Overplay Rating this season" : "Overplay Rating, low minutes"}">${rt}</span>` : `<span class="ow-rt none" title="No rated games this season">–</span>`}</a></li>`;
+  }
+  // players grouped by their current club (crest + name + count), clubs ordered by their best player's rating
+  function groupsOf(rows) {
+    const g = new Map();
+    for (const r of rows) { const k = cinfo(r[7]) ? r[7] : 0; if (!g.has(k)) g.set(k, []); g.get(k).push(r); }
+    const best = a => Math.max(...a.map(r => r[6] * 1000 + r[5]));
+    return [...g.entries()].sort((a, b) => (a[0] === 0) - (b[0] === 0) || best(b[1]) - best(a[1]) || b[1].length - a[1].length);
+  }
+  function groupHtml([t, rs], focus) {
+    const c = cinfo(t), nm = t ? c[0] : "Other clubs";
+    const head = t ? `${badge(t, 22) || '<span class="ow-cr ow-cr0" style="width:22px;height:22px"></span>'}<b>${esc(nm)}</b>` : `<b>${nm}</b>`;
+    const link = t && c[2] ? `<a href="club.html?id=${t}"${TGT}>${head}</a>` : `<span>${head}</span>`;
+    return `<li class="ow-grp"><div class="ow-gh">${link}<span class="ow-gn">${rs.length}</span></div><ul class="ow-list ow-pl">${rs.map(r => prow(r, r[0] === +focus)).join("")}</ul></li>`;
   }
   function renderPlayers(i, focus) {
     const el = $("#owpl"); if (!el) return;
     const rows = playersOf(i);
     if (!rows.length) { el.className = "ow-empty"; el.textContent = "No current player in our database was born here."; return; }
-    const N = 12, fi = focus ? rows.findIndex(r => r[0] === +focus) : -1;
-    const show = rows.slice(0, Math.max(N, fi + 1));
+    const G = groupsOf(rows);
+    const fg = focus ? G.findIndex(([, rs]) => rs.some(r => r[0] === +focus)) : -1;
+    let shown = 0, cut = 0, n = 0;  // show whole clubs until about 10 players (at least 3 clubs), always including the focused one
+    for (const [, rs] of G) { if (cut >= 3 && n >= 10 && cut > fg) break; n += rs.length; cut++; }
+    shown = n;
     el.className = "";
-    el.innerHTML = `<ul class="ow-list ow-pl">${show.map(r => prow(r, r[0] === +focus)).join("")}</ul>${rows.length > show.length ? `<button type="button" class="ow-more" data-more>Show all ${rows.length} players</button>` : ""}
-      <p class="ow-note">Ordered by Overplay Rating this season (main competition). Grey ratings come from low minutes.</p>`;
+    el.innerHTML = `<p class="ow-cap">${fmt(rows.length)} ${rows.length === 1 ? "player" : "players"} · ${G.length} ${G.length === 1 ? "club" : "clubs"}</p><ul class="ow-groups">${G.slice(0, cut).map(g => groupHtml(g, focus)).join("")}</ul>${cut < G.length ? `<button type="button" class="ow-more" data-more>Show all ${rows.length} players (${G.length} clubs)</button>` : ""}
+`;
     const b = el.querySelector("[data-more]");
-    if (b) b.onclick = () => { el.querySelector("ul").innerHTML = rows.map(r => prow(r, r[0] === +focus)).join(""); b.remove(); };
-    if (fi >= 0) { const li = el.querySelector("li.hi"); if (li) setTimeout(() => scrollPanel(li, true), 400); }
+    if (b) b.onclick = () => { el.querySelector(".ow-groups").innerHTML = G.map(g => groupHtml(g, focus)).join(""); b.remove(); };
+    if (focus) { const li = el.querySelector("li.hi"); if (li) setTimeout(() => scrollPanel(li, true), 400); }
   }
 
   function renderHistory(i) {
@@ -683,10 +726,10 @@ window.OW_V="5c0e85cd54";
     let h = "";
     if (items.length) h += `<ol class="ow-tl">${items.join("")}</ol>`;
     if (ti.length) h += `<h4>League titles</h4><ul class="ow-ti">${ti.slice(0, 10).map(([c, t]) => `<li>${crest(c[0], "", 22)}<span><b>${esc(c[1])}</b> ${esc(t[0])}<small>${t[3] ? "since " + t[3] : ""}</small></span><span class="ow-tn">${t[1]}×<small>${t[2] ? "last " + esc(t[2]) : ""}</small></span></li>`).join("")}</ul>`;
-    if (top.length) h += `<h4>Highest rated players born here</h4><p class="ow-notable">${top.map(r => `<a href="player.html?id=${r[0]}"${TGT}>${esc(r[1])}</a> <span class="ow-rt sm">${(r[5] / 10).toFixed(1)}</span>`).join(" · ")}</p>`;
+    if (top.length) h += `<h4>Best rated now</h4><p class="ow-notable">${top.map(r => `<a href="player.html?id=${r[0]}"${TGT}>${esc(r[1])}</a> <span class="ow-rt sm">${(r[5] / 10).toFixed(1)}</span>`).join(" ")}</p>`;
     if (!h) { el.className = "ow-empty"; el.textContent = "No founding dates or titles on record for clubs here yet."; return; }
     el.className = "";
-    el.innerHTML = h + `<p class="ow-note">Founding and opening years: Wikidata. League titles: Overplay competition history (API-Football and Wikidata), for the leagues we cover.</p>`;
+    el.innerHTML = h;
   }
 
   // Best XI: current players born within the radius, 4-3-3, ranked by this season's Overplay Rating (official ratings first)
@@ -719,10 +762,10 @@ window.OW_V="5c0e85cd54";
     el.className = "";
     el.innerHTML = `<div class="ow-pitch" role="list" aria-label="Best XI within ${R} km">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="1.5"/><line x1="2" y1="50" x2="98" y2="50"/><circle cx="50" cy="50" r="9"/><rect x="28" y="82" width="44" height="16"/><rect x="40" y="92" width="20" height="6"/><rect x="28" y="2" width="44" height="16"/><rect x="40" y="2" width="20" height="6"/></svg>
-      ${SLOTS.map((s, j) => { const r = xi[j]; return r ? `<a role="listitem" class="ow-xp" style="left:${s[1]}%;top:${s[2]}%" href="player.html?id=${r[0]}"${TGT} title="${esc(r[1])}, born in ${esc(D.pl[r[2]][1])}">${face(r[0], r[1], 38)}<b>${esc(short(r[1]))}</b><span class="ow-rt sm${r[6] ? "" : " low"}">${(r[5] / 10).toFixed(1)}</span></a>`
-        : `<span role="listitem" class="ow-xp empty" style="left:${s[1]}%;top:${s[2]}%"><span class="ow-face"></span><b>${s[0]}</b><span class="ow-rt sm none">–</span></span>`; }).join("")}
+      ${SLOTS.map((s, j) => { const r = xi[j]; return r ? `<a role="listitem" class="ow-xp" style="left:${s[1]}%;top:${s[2]}%" href="player.html?id=${r[0]}"${TGT} title="${esc(r[1])}, born in ${esc(D.pl[r[2]][1])}">${face(r[0], r[1], 38, r[7])}<b>${esc(r[1])}</b><span class="ow-rt sm${r[6] ? "" : " low"}">${(r[5] / 10).toFixed(1)}</span></a>`
+        : `<span role="listitem" class="ow-xp empty" style="left:${s[1]}%;top:${s[2]}%"><span class="ow-nf ow-ini ow-open" style="width:38px;height:38px;font-size:12px">${s[0]}</span><b>&nbsp;</b></span>`; }).join("")}
     </div>
-    <p class="ow-note">${n < 11 ? `${11 - n} ${11 - n === 1 ? "spot is" : "spots are"} open: not enough rated players in that role were born within ${R} km. ` : ""}${pool.length} current ${pool.length === 1 ? "player was" : "players were"} born within ${R} km. Picked by Overplay Rating this season in a 4-3-3; official ratings (40% of team minutes) rank above low-minute ones.</p>`;
+    <p class="ow-cap">${fmt(pool.length)} ${pool.length === 1 ? "player" : "players"} born within ${R} km</p>`;
   }
   function scrollPanel(el, center) {
     const top = el.getBoundingClientRect().top - pbody.getBoundingClientRect().top + pbody.scrollTop;
@@ -816,14 +859,32 @@ window.OW_V="5c0e85cd54";
     map.setLayoutProperty("sat", "visibility", on ? "visible" : "none");
     const b = $("#owsat"); if (b) b.setAttribute("aria-pressed", String(on));
   }
-  function setMode(three) {
+  // Globe <-> Flat, any number of times, at any zoom: the same result as a fresh load in that mode.
+  // MapLibre's globe looks flat when zoomed in, so going back to Globe there brings back the 3D tilt.
+  let flatSaved = null;
+  function setMode(three, user) {
+    if (three === mode3d && user) return;
+    map.stop();
     mode3d = three;
     for (const b of document.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed", String((b.dataset.mode === "3d") === three));
-    map.setProjection({ type: three ? "globe" : "mercator" });
-    map.setLayoutProperty("building-3d", "visibility", three ? "visible" : "none");
-    map.setLayerZoomRange("building", 13, three ? 14.6 : 24);
-    if (!three) { map.easeTo({ pitch: 0, bearing: 0, duration: RM.matches ? 0 : 500 }); map.dragRotate.disable(); map.touchZoomRotate.disableRotation(); map.setMaxPitch(0); }
-    else { map.setMaxPitch(72); map.dragRotate.enable(); map.touchZoomRotate.enableRotation(); }
+    const z = map.getZoom(), dur = RM.matches ? 0 : 600;
+    if (!three) {
+      flatSaved = { pitch: map.getPitch(), bearing: map.getBearing() };
+      map.setMaxPitch(60);  // keep the current pitch valid while it eases to flat
+      map.setProjection({ type: "mercator" });
+      map.setLayoutProperty("building-3d", "visibility", "none");
+      map.setLayerZoomRange("building", 13, 24);
+      map.dragRotate.disable(); map.touchZoomRotate.disableRotation(); map.touchPitch.disable(); map.keyboard.disableRotation();
+      map.once("moveend", () => { if (!mode3d) map.setMaxPitch(0); });
+      map.easeTo({ pitch: 0, bearing: 0, duration: dur });
+    } else {
+      map.setMaxPitch(72);
+      map.setProjection({ type: "globe" });
+      map.setLayoutProperty("building-3d", "visibility", "visible");
+      map.setLayerZoomRange("building", 13, 14.6);
+      map.dragRotate.enable(); map.touchZoomRotate.enableRotation(); map.touchPitch.enable(); map.keyboard.enableRotation();
+      if (user && z >= 7) map.easeTo({ pitch: flatSaved && flatSaved.pitch > 10 ? flatSaved.pitch : (z >= 14 ? 55 : 45), bearing: flatSaved && flatSaved.pitch > 10 ? flatSaved.bearing : -12, duration: dur });
+    }
     try { localStorage.setItem("ow-mode", three ? "3d" : "2d"); } catch (_) {}
   }
 
@@ -846,10 +907,10 @@ window.OW_V="5c0e85cd54";
         move({ center: [q[2], q[1]], zoom: 16.2, pitch: mode3d ? 60 : 0, bearing: mode3d ? -20 : 0, padding: padding() }); if (PHONE()) sheet("peek"); return; }
       const r = e.target.closest("[data-r]");
       if (r) { xiR = +r.dataset.r; pbody.querySelectorAll("[data-r]").forEach(b => b.setAttribute("aria-checked", String(b === r))); renderXI(cur); return; }
-      const j = e.target.closest(".ow-jump a");
-      if (j) { e.preventDefault(); const t = $(j.getAttribute("href")); if (t) { if (PHONE()) sheet("full"); scrollPanel(t, false); } }
+      const j = e.target.closest("[data-jump]");  // section tabs scroll inside the panel; they never touch the address or history
+      if (j) { e.preventDefault(); const t = document.getElementById(j.dataset.jump); if (t) { if (PHONE()) sheet("full"); scrollPanel(t, false); } }
     });
-    document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode === "3d")));
+    document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode === "3d", true)));
     if (SAT) { const seg = $(".ow-seg"), b = document.createElement("button"); b.type = "button"; b.id = "owsat"; b.setAttribute("aria-pressed", "false"); b.textContent = "Satellite";
       b.addEventListener("click", () => setSatellite(b.getAttribute("aria-pressed") !== "true")); seg.append(b); }
     $("#owhome").addEventListener("click", () => { closePanel(); move({ center: map.getCenter(), zoom: PHONE() ? 0.95 : 1.85, pitch: 0, bearing: 0, padding: { top: 0, bottom: 0, left: 0, right: 0 } }); });
@@ -890,10 +951,11 @@ window.OW_V="5c0e85cd54";
       D.vcl = {}; D.cl.forEach(c => { if (c[5] >= 0) (D.vcl[c[5]] = D.vcl[c[5]] || []).push(c[0]); });
       D.ve.forEach((v, k) => v[8] = (D.vcl[k] || []).find(t => club(t) && club(t)[3]) || 0);
       $("#owcount").textContent = `${fmt(D.stats.places)} places · ${fmt(D.stats.placed)} players · ${fmt(D.stats.venues)} stadiums`;
-      try { if (localStorage.getItem("ow-mode") === "2d") mode3d = false; } catch (_) {}
+      let startFlat = false;
+      try { startFlat = localStorage.getItem("ow-mode") === "2d"; } catch (_) {}
       initMap();
       wire();
-      if (!mode3d) map.once("load", () => setMode(false));
+      if (startFlat) map.once("load", () => setMode(false));
       sheet("peek");
     }).catch(() => say("Overworld could not load its data. Please refresh the page."));
   }
