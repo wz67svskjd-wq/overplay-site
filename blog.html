@@ -578,7 +578,7 @@ const byline = a => `<span class="mt"><b>${esc(a.author || "Overplay")}</b> · $
 const card = (a, i = 0) => `<a class="cd" href="#a=${a.slug}">${post(a, i % 2 ? "pod" : "stat", "w169")}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${byline(a)}</div></a>`;
 const row = (a, i = 0) => `<a class="rw" href="#a=${a.slug}">${post(a, i % 2 ? "mini" : "stat", "sq")}<div class="tx"><h3 class="hd">${esc(a.title)}</h3><p>${esc(a.dek)}</p>${byline(a)}</div></a>`;
 
-const okPhoto = ph => ph && typeof ph.src === "string" && (/^https:\/\/upload\.wikimedia\.org\//.test(ph.src) || (ph.source === "Pexels" && /^https:\/\/images\.pexels\.com\/photos\/\d+\//.test(ph.src)) || (ph.source === "Pixabay" && /^blog-img\/pixabay-\d+\.(jpg|png)$/.test(ph.src)) || (ph.source === "Unsplash" && /^blog-img\/unsplash-[\w-]+\.jpg$/.test(ph.src)));
+const okPhoto = ph => ph && typeof ph.src === "string" && (/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(ph.src) || (ph.source === "Pexels" && /^https:\/\/images\.pexels\.com\/photos\/\d+\//.test(ph.src)) || (ph.source === "Pixabay" && /^blog-img\/pixabay-\d+\.(jpg|png)$/.test(ph.src)) || (ph.source === "Unsplash" && /^blog-img\/unsplash-[\w-]+\.jpg$/.test(ph.src)));
 const pbURL = u => typeof u === "string" && /^https:\/\/pixabay\.com\//.test(u) ? u : "https://pixabay.com/";
 const pxURL = u => typeof u === "string" && /^https:\/\/www\.pexels\.com\//.test(u) ? u : "https://www.pexels.com/";
 const phPos = ph => /^\d{1,3}% \d{1,3}%$/.test(ph.pos || "") ? ` style="object-position:${ph.pos}"` : "";
