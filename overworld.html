@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797849780">
-<link rel="stylesheet" href="mobile.css?v=1797849780">
-<link rel="stylesheet" href="games.css?v=1797849780">
+<link rel="stylesheet" href="site.css?v=1797850135">
+<link rel="stylesheet" href="mobile.css?v=1797850135">
+<link rel="stylesheet" href="games.css?v=1797850135">
 <style>
 
 html:has(body.owp){overflow:hidden;overscroll-behavior:none;height:100%}
@@ -350,6 +350,7 @@ a.ow-row:hover b{color:#c3b2ff}
 .owapp .maplibregl-popup-content{background:#120b2b;color:#f4f2ee;border:1px solid #3a2c6e;border-radius:12px;padding:12px 14px;font:14px Inter,sans-serif;box-shadow:0 14px 34px #000a}
 .owapp .maplibregl-popup-tip{border-top-color:#3a2c6e!important;border-bottom-color:#3a2c6e!important}
 .owapp .maplibregl-popup-close-button{color:#a99bd0;font-size:18px;width:28px;height:28px}
+.ow-nr{font:500 10px Inter,sans-serif;color:#8f83b8}
 .ow-lp b{display:block;font-size:15px}
 .ow-lp .ow-lsc{font:700 22px Inter,sans-serif;margin:4px 0}
 .ow-lp a{color:#c3b2ff}
@@ -416,7 +417,7 @@ a.ow-row:hover b{color:#c3b2ff}
         <li>A player is shown in a town when his Wikidata entry gives that place of birth and it matches the birth country (and town, where given) from API-Football; or when API-Football's birth town matches exactly one populated place of that name in that country on Wikidata.</li>
         <li>When the two sources name different towns in the same country no more than 30 km apart (often where he was born and where he grew up), he is shown at his Wikidata place of birth. When API-Football has no birth data at all, he is shown only if his Wikidata entry matches his full name, exact birth date and current club.</li>
         <li>Players whose birthplace is unclear (for example a town name shared by several places) are left off the map rather than guessed.</li>
-        <li>10,667 of 17,085 players in our database are placed. Search finds every player; those not on the map link to their player page.</li>
+        <li>13,490 of 39,754 players in our database are placed. Search finds every player; those not on the map link to their player page.</li>
       </ul>
       <h3>Places, clubs and stadiums</h3>
       <ul>
@@ -447,16 +448,16 @@ a.ow-row:hover b{color:#c3b2ff}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797849780"></script>
-<script src="faces.js?v=1797849780"></script>
-<script src="acct.js?v=1797849780"></script>
-<script src="back.js?v=1797849780"></script>
-<script src="live.js?v=1797849780"></script>
-<script src="follow.js?v=1797849780"></script>
+<script src="games.js?v=1797850135"></script>
+<script src="faces.js?v=1797850135"></script>
+<script src="acct.js?v=1797850135"></script>
+<script src="back.js?v=1797850135"></script>
+<script src="live.js?v=1797850135"></script>
+<script src="follow.js?v=1797850135"></script>
 <script>
 document.body.classList.add("owp");
 (function(){const n=document.querySelector("nav[aria-label=Main]");const s=()=>document.documentElement.style.setProperty("--navh",(n&&n.offsetParent!==null?n.offsetHeight:0)+"px");s();addEventListener("resize",s);})();
-window.OW_V="b852102344";
+window.OW_V="93b3ad5846";
 (function start(){if(!window.maplibregl){return setTimeout(start,30)}
 /* Overworld (overworld): the football map of the world.
    MapLibre GL JS (self-hosted, vendor/maplibre) + OpenFreeMap vector tiles (OpenMapTiles schema, OpenStreetMap data).
@@ -595,8 +596,12 @@ window.OW_V="b852102344";
       P.forEach((r, k) => { P.byId.set(r[0], r); const a = P.byPlace.get(r[2]) || []; a.push(r); P.byPlace.set(r[2], a); });
       return P;
     });
-    if (!unReady) unReady = fetch(`data/ow/un.json?v=${V}`).then(r => r.ok ? r.json() : null).then(d => { U = d ? d.p : []; U.n = {}; if (sbox.value && document.activeElement === sbox) search(sbox.value); return U; }).catch(() => { U = []; U.n = {}; });
     return playersReady;
+  }
+  // players not on the map (search only): loaded the first time the search box is used
+  function loadUn() {
+    if (!unReady) unReady = fetch(`data/ow/un.json?v=${V}`).then(r => r.ok ? r.json() : null).then(d => { U = d ? d.p : []; U.n = {}; if (sbox.value && document.activeElement === sbox) search(sbox.value); return U; }).catch(() => { U = []; U.n = {}; });
+    return unReady;
   }
 
   // places that roll up into a bigger place (districts of a city) count for it
@@ -818,7 +823,7 @@ window.OW_V="b852102344";
     const sub = r[8] || "", cn = withClub && cinfo(r[7]) ? cinfo(r[7])[0] : "";
     return `<li${hi ? ' class="hi"' : ""}><a class="ow-row" href="player?id=${r[0]}"${TGT}><span class="ow-fb">${face(r[0], r[1], 40, (window.OPFace && OPFace.has(r[0])) ? 0 : r[7])}${window.OPFace && OPFace.has(r[0]) ? badge(r[7], 18) : ""}</span>
       <span class="ow-m"><b>${esc(r[1])}</b><small>${[cn, POS[r[4]] || "", sub ? "born in " + sub : ""].filter(Boolean).map(esc).join(" · ")}</small></span>
-      ${rt ? `<span class="ow-rt${r[6] ? "" : " low"}" title="${r[6] ? "Overplay Rating this season" : "Overplay Rating, low minutes"}">${rt}</span>` : `<span class="ow-rt none" title="No rated games this season">–</span>`}</a></li>`;
+      ${rt ? `<span class="ow-rt${r[6] ? "" : " low"}" title="${r[6] ? "Overplay Rating this season" : "Overplay Rating, low minutes"}">${rt}</span>` : ""}</a></li>`;
   }
   // players grouped by their current club (crest + name + count), clubs ordered by their best player's rating
   function groupsOf(rows) {
@@ -880,7 +885,7 @@ window.OW_V="b852102344";
   const GROUP = { GK: "G", LB: "D", CB: "D", RB: "D", CM: "M", LW: "F", ST: "F", RW: "F" };
   function pickXI(pool) {
     const used = new Set(), out = [];
-    pool = pool.filter(r => r[5]).sort((a, b) => (b[6] - a[6]) || (b[5] - a[5]));
+    pool = pool.slice().sort((a, b) => ((b[5] > 0) - (a[5] > 0)) || (b[6] - a[6]) || (b[5] - a[5]));  // rated players first; unrated ones only fill places
     // two passes: exact role first, then same position group
     for (const pass of [0, 1]) SLOTS.forEach((s, k) => {
       if (out[k]) return;
@@ -897,17 +902,17 @@ window.OW_V="b852102344";
       for (const r of P) { const q = D.pl[r[2]]; if (!q) continue; const dy = (q[3] - lat) * 111.2, dx = (q[4] - lon) * 111.2 * cosl; if (dx * dx + dy * dy <= R * R) out.push(r); }
       return out; };
     // the default: "Born here" when at least 7 rated players were born in the place, else the smallest radius that fills all 11 places
-    if (xiR == null) { const here = poolOf(0).filter(r => r[5]).length; xiR = here >= 7 ? 0 : ([10, 25, 50].find(R => pickXI(poolOf(R)).filter(Boolean).length === 11) || 100); }
+    if (xiR == null) { const here = poolOf(0).length; xiR = here >= 7 ? 0 : ([10, 25, 50].find(R => pickXI(poolOf(R)).filter(Boolean).length === 11) || 100); }
     const R = xiR;
     pbody.querySelectorAll("[data-r]").forEach(b => b.setAttribute("aria-checked", String(+b.dataset.r === R)));
     const pool = poolOf(R);
     const where = R ? `within ${R} km` : `in ${p[1]}`;
     const xi = pickXI(pool), n = xi.filter(Boolean).length;
-    if (!n) { el.className = "ow-empty"; el.textContent = `No rated current player was born ${where}.`; return; }
+    if (!n) { el.className = "ow-empty"; el.textContent = `No current player in our database was born ${where}.`; return; }
     el.className = "";
     el.innerHTML = `<div class="ow-pitch" role="list" aria-label="Best XI of players born ${where}">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="1.5"/><line x1="2" y1="50" x2="98" y2="50"/><circle cx="50" cy="50" r="9"/><rect x="28" y="82" width="44" height="16"/><rect x="40" y="92" width="20" height="6"/><rect x="28" y="2" width="44" height="16"/><rect x="40" y="2" width="20" height="6"/></svg>
-      ${SLOTS.map((s, j) => { const r = xi[j]; return r ? `<a role="listitem" class="ow-xp" style="left:${s[1]}%;top:${s[2]}%" href="player?id=${r[0]}"${TGT} aria-label="${esc(r[1])}, born in ${esc(D.pl[r[2]][1])}">${face(r[0], r[1], 38, r[7])}<b>${esc(r[1])}</b><span class="ow-rt sm${r[6] ? "" : " low"}">${(r[5] / 10).toFixed(1)}</span></a>`
+      ${SLOTS.map((s, j) => { const r = xi[j]; return r ? `<a role="listitem" class="ow-xp" style="left:${s[1]}%;top:${s[2]}%" href="player?id=${r[0]}"${TGT} aria-label="${esc(r[1])}, born in ${esc(D.pl[r[2]][1])}">${face(r[0], r[1], 38, r[7])}<b>${esc(r[1])}</b>${r[5] ? `<span class="ow-rt sm${r[6] ? "" : " low"}">${(r[5] / 10).toFixed(1)}</span>` : `<span class="ow-nr">no rating</span>`}</a>`
         : `<span role="listitem" class="ow-xp empty" style="left:${s[1]}%;top:${s[2]}%"><span class="ow-nf ow-ini ow-open" style="width:38px;height:38px;font-size:12px">${s[0]}</span><b>&nbsp;</b></span>`; }).join("")}
     </div>
     <p class="ow-cap">${fmt(pool.length)} ${pool.length === 1 ? "player" : "players"} born ${where}</p>`;
@@ -1039,7 +1044,7 @@ window.OW_V="b852102344";
   function wire() {
     sbox.addEventListener("input", () => search(sbox.value));
     { let t = 0, last = ""; sbox.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { const q = sbox.value.trim().toLowerCase(); if (q.length < 2 || q === last) return; last = q; const n = sItems.length; window.opTrack && opTrack("search", { game: "overworld", val: n ? (n <= 5 ? "1-5" : "6+") : "0" }); }, 1500); }); }  // one event per typed query, no query text
-    sbox.addEventListener("focus", () => { if (sbox.value) search(sbox.value); loadPlayers(); });
+    sbox.addEventListener("focus", () => { if (sbox.value) search(sbox.value); loadPlayers(); loadUn(); });
     sbox.addEventListener("keydown", e => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!sItems.length) return; sIdx = (sIdx + (e.key === "ArrowDown" ? 1 : -1) + sItems.length) % sItems.length;
         sres.querySelectorAll("li").forEach((li, j) => li.classList.toggle("on", j === sIdx)); sbox.setAttribute("aria-activedescendant", "owr" + sIdx); }
