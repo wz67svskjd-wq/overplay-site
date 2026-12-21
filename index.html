@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797807858">
-<link rel="stylesheet" href="mobile.css?v=1797807858">
-<link rel="stylesheet" href="games.css?v=1797807858">
+<link rel="stylesheet" href="site.css?v=1797815488">
+<link rel="stylesheet" href="mobile.css?v=1797815488">
+<link rel="stylesheet" href="games.css?v=1797815488">
 <style>
 
 .cgm,.cgall{display:none}
@@ -228,11 +228,11 @@ body .tabs a.tl.home{--lg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.or
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797807858"></script>
-<script src="acct.js?v=1797807858"></script>
-<script src="back.js?v=1797807858"></script>
-<script src="live.js?v=1797807858"></script>
-<script src="follow.js?v=1797807858"></script>
+<script src="games.js?v=1797815488"></script>
+<script src="acct.js?v=1797815488"></script>
+<script src="back.js?v=1797815488"></script>
+<script src="live.js?v=1797815488"></script>
+<script src="follow.js?v=1797815488"></script>
 <script>
 
 // main calls to action (anonymous counts: which one was clicked, nothing else)
@@ -251,7 +251,7 @@ const FOLLOWS = () => MY.length + MYCO.length + MYP.length;
 const FACE = () => window["OP" + "Face"];
 let facesP = null;
 const loadFaces = () => FACE() ? FACE().ready : (facesP = facesP || new Promise(r => { const sc = document.createElement("script"); sc.src = "faces.js"; sc.onload = () => (FACE() ? FACE().ready : Promise.resolve()).then(r, r); sc.onerror = () => r(); document.head.append(sc); }));
-const ABBR = { "eng.1": "PL", "eng.2": "CH", "esp.1": "LL", "esp.2": "LL2", "ita.1": "SA", "ger.1": "BL", "fra.1": "L1", "ned.1": "ERE", "por.1": "LP", "bel.1": "JPL", "tur.1": "TSL", "gre.1": "SLG", "bra.1": "BSA", "arg.1": "LPF", "usa.1": "MLS", "mex.1": "LMX", "col.1": "COL", "uru.1": "URU", "ind.1": "ISL", "blr.1": "BLR", "est.1": "EST", "fro.1": "FRO", "isl.1": "ISL", "irl.1": "LOI", "kos.1": "KOS", "lux.1": "LUX", "mkd.1": "MKD", "mlt.1": "MLT", "mda.1": "MDA", "mne.1": "MNE", "nir.1": "NIFL", "smr.1": "SMR", "wal.1": "CYM", "cze.1": "CZL", "nor.1": "ELI", "pol.1": "EKS", "den.1": "DSL", "aut.1": "ABL", "sui.1": "SSL", "sco.1": "SPFL", "swe.1": "ALL", "isr.1": "LHA", "cyp.1": "CYP", "cro.1": "HNL", "srb.1": "SRB", "hun.1": "NB1", "ukr.1": "UPL", "svn.1": "PRV", "svk.1": "SVK", "rou.1": "ROU", "aze.1": "AZE", "bul.1": "BUL", "kaz.1": "KAZ", "bih.1": "BIH", "arm.1": "ARM", "lva.1": "VIR", "alb.1": "ALB", "ltu.1": "ALY", "fin.1": "VEI", "geo.1": "GEO", "gib.1": "GIB", "and.1": "AND", "uefa.champions": "UCL", "uefa.europa": "UEL", "uefa.europa.conf": "UECL" };
+const ABBR = { "eng.1": "PL", "eng.2": "CH", "esp.1": "LL", "esp.2": "LL2", "ita.1": "SA", "ger.1": "BL", "fra.1": "L1", "ned.1": "ERE", "por.1": "LP", "bel.1": "JPL", "tur.1": "TSL", "gre.1": "SLG", "bra.1": "BSA", "arg.1": "LPF", "usa.1": "MLS", "mex.1": "LMX", "col.1": "COL", "uru.1": "URU", "ind.1": "ISL", "blr.1": "BLR", "est.1": "EST", "fro.1": "FRO", "isl.1": "ISL", "irl.1": "LOI", "kos.1": "KOS", "lux.1": "LUX", "mkd.1": "MKD", "mlt.1": "MLT", "mda.1": "MDA", "mne.1": "MNE", "nir.1": "NIFL", "smr.1": "SMR", "wal.1": "CYM", "cze.1": "CZL", "nor.1": "ELI", "pol.1": "EKS", "den.1": "DSL", "aut.1": "ABL", "sui.1": "SSL", "sco.1": "SPFL", "swe.1": "ALL", "isr.1": "LHA", "cyp.1": "CYP", "cro.1": "HNL", "srb.1": "SRB", "hun.1": "NB1", "ukr.1": "UPL", "svn.1": "PRV", "svk.1": "SVK", "rou.1": "ROU", "aze.1": "AZE", "bul.1": "BUL", "kaz.1": "KAZ", "bih.1": "BIH", "arm.1": "ARM", "lva.1": "VIR", "alb.1": "ALB", "ltu.1": "ALY", "fin.1": "VEI", "geo.1": "GEO", "gib.1": "GIB", "and.1": "AND", "uefa.champions": "UCL", "uefa.europa": "UEL", "uefa.europa.conf": "UECL", "ita.2": "SB", "ger.2": "BL2", "fra.2": "L2", "ksa.1": "SPL", "jpn.1": "J1", "eng.fa": "FAC", "eng.league_cup": "EFL", "esp.copa_del_rey": "CDR", "ger.dfb_pokal": "DFB", "ita.coppa_italia": "CI", "fra.coupe_de_france": "CDF", "conmebol.libertadores": "LIB", "conmebol.sudamericana": "SUD" };
 
 // ---------- helpers
 const crestUrl = id => LC.has(Number(id)) ? `crests/${Number(id)}.png` : `https://media.api-sports.io/football/teams/${Number(id)}.png`;

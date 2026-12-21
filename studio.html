@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797814155">
-<link rel="stylesheet" href="mobile.css?v=1797814155">
-<link rel="stylesheet" href="games.css?v=1797814155">
+<link rel="stylesheet" href="site.css?v=1797815488">
+<link rel="stylesheet" href="mobile.css?v=1797815488">
+<link rel="stylesheet" href="games.css?v=1797815488">
 <style>
 /* Overplay creator studio. Spacing scale: 4 8 12 16 24. One accent (lavender), deep purple surfaces. */
 .g main{padding:10px max(1vw,8px) 0;display:block}
@@ -1253,10 +1253,10 @@ details.sec.flash>summary{animation:secflash 1s ease-out}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797814155"></script>
-<script src="acct.js?v=1797814155"></script>
-<script src="back.js?v=1797814155"></script>
-<script src="pro.js?v=1797814155"></script>
+<script src="games.js?v=1797815488"></script>
+<script src="acct.js?v=1797815488"></script>
+<script src="back.js?v=1797815488"></script>
+<script src="pro.js?v=1797815488"></script>
 <script>
 
 (() => {
@@ -2628,7 +2628,7 @@ const facesGet = () => getJ("data/faces.json");
 let FACEIDS = null; facesGet().then(F => { if (F && F.p) FACEIDS = new Set(Object.keys(F.p).map(Number)); });
 async function faceD(k, id, D) { const F = await facesGet(), f = F && F.p && F.p[id]; D[k + ".face"] = f ? `pf/${+id}.jpg` : ""; D[k + ".credit"] = f ? faceCredit(F, id) : ""; }
 const faceCredit = (F, id) => { const f = F && F.p && F.p[id]; return f ? `Photo: ${f[1] || "Wikimedia Commons"}, ${(F.lic && F.lic[f[0]]) || "free licence"}, via Wikimedia Commons (cropped)` : ""; };
-const COMPN = { "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
+const COMPN = { "ita.2": "Serie B", "ger.2": "2. Bundesliga", "fra.2": "Ligue 2", "ksa.1": "Saudi Pro League", "jpn.1": "J1 League", "eng.fa": "FA Cup", "eng.league_cup": "EFL Cup", "esp.copa_del_rey": "Copa del Rey", "ger.dfb_pokal": "DFB-Pokal", "ita.coppa_italia": "Coppa Italia", "fra.coupe_de_france": "Coupe de France", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League", "conmebol.libertadores": "Copa Libertadores", "conmebol.sudamericana": "Copa Sudamericana" };  // cups and the leagues outside the ten (names for match and table templates)
 const compName = c => LGS[c] || COMPN[c] || (TB && TB.comps.find(x => x.code === c) || {}).name || c;
 const SEASON = "2026/27";
 const fmtN = v => v == null ? "–" : Number(v).toLocaleString("en");

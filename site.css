@@ -194,6 +194,19 @@ body .tabs button[data-c="esp.2"]{--lg:url(https://media.api-sports.io/football/
 body .tabs button[data-c="uefa.champions"]{--lg:url(https://media.api-sports.io/football/leagues/2.png)}
 body .tabs button[data-c="uefa.europa"]{--lg:url(https://media.api-sports.io/football/leagues/3.png)}
 body .tabs button[data-c="uefa.europa.conf"]{--lg:url(https://media.api-sports.io/football/leagues/848.png)}
+body .tabs button[data-c="ita.2"]{--lg:url(https://media.api-sports.io/football/leagues/136.png)}
+body .tabs button[data-c="ger.2"]{--lg:url(https://media.api-sports.io/football/leagues/79.png)}
+body .tabs button[data-c="fra.2"]{--lg:url(https://media.api-sports.io/football/leagues/62.png)}
+body .tabs button[data-c="ksa.1"]{--lg:url(https://media.api-sports.io/football/leagues/307.png)}
+body .tabs button[data-c="jpn.1"]{--lg:url(https://media.api-sports.io/football/leagues/98.png)}
+body .tabs button[data-c="eng.fa"]{--lg:url(https://media.api-sports.io/football/leagues/45.png)}
+body .tabs button[data-c="eng.league_cup"]{--lg:url(https://media.api-sports.io/football/leagues/48.png)}
+body .tabs button[data-c="esp.copa_del_rey"]{--lg:url(https://media.api-sports.io/football/leagues/143.png)}
+body .tabs button[data-c="ger.dfb_pokal"]{--lg:url(https://media.api-sports.io/football/leagues/81.png)}
+body .tabs button[data-c="ita.coppa_italia"]{--lg:url(https://media.api-sports.io/football/leagues/137.png)}
+body .tabs button[data-c="fra.coupe_de_france"]{--lg:url(https://media.api-sports.io/football/leagues/66.png)}
+body .tabs button[data-c="conmebol.libertadores"]{--lg:url(https://media.api-sports.io/football/leagues/13.png)}
+body .tabs button[data-c="conmebol.sudamericana"]{--lg:url(https://media.api-sports.io/football/leagues/11.png)}
 @media(max-width:760px){
   body .tabs{margin-left:-16px;margin-right:-16px;padding:0 16px 2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
   body .tabs button{min-width:68px;font-size:11.5px}
