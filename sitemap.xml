@@ -2,6 +2,33 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://overplay.info/</loc></url>
   <url><loc>https://overplay.info/competition</loc></url>
+  <url><loc>https://overplay.info/competition?c=eng.3</loc></url>
+  <url><loc>https://overplay.info/competition?c=eng.4</loc></url>
+  <url><loc>https://overplay.info/competition?c=eng.5</loc></url>
+  <url><loc>https://overplay.info/competition?c=esp.3.1</loc></url>
+  <url><loc>https://overplay.info/competition?c=esp.3.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=ita.3.1</loc></url>
+  <url><loc>https://overplay.info/competition?c=ita.3.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=ita.3.3</loc></url>
+  <url><loc>https://overplay.info/competition?c=ger.3</loc></url>
+  <url><loc>https://overplay.info/competition?c=ned.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=por.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=bel.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=tur.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=cze.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=nor.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=pol.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=den.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=aut.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=sui.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=sco.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=sco.3</loc></url>
+  <url><loc>https://overplay.info/competition?c=swe.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=bra.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=arg.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=usa.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=mex.2</loc></url>
+  <url><loc>https://overplay.info/competition?c=jpn.2</loc></url>
   <url><loc>https://overplay.info/competition?c=eng.1</loc></url>
   <url><loc>https://overplay.info/competition?c=eng.2</loc></url>
   <url><loc>https://overplay.info/competition?c=esp.1</loc></url>

@@ -37,7 +37,7 @@
     player: { t: "player_follows", col: "player_id", max: 100, many: "players", one: "this player", ck: "op.follows.player",
       why: "Their latest Overplay Ratings then show on your Home page.", soon: "Then their latest Overplay Ratings show on your Home page." },
   };
-  const COMP_RE = /^[a-z]{3}\.(\d|[a-z_]+)$|^(uefa|conmebol)\.[a-z.]+$/;  // leagues (eng.1), domestic cups (eng.fa, esp.copa_del_rey), continental cups
+  const COMP_RE = /^[a-z]{3}\.(\d(\.\d)?|[a-z_]+)$|^(uefa|conmebol)\.[a-z.]+$/;  // leagues (eng.1), domestic cups (eng.fa, esp.copa_del_rey), continental cups
   const kindOf = b => K[b && b.dataset && b.dataset.kind] ? b.dataset.kind : "club";
   const norm = (kind, v) => kind === "comp" ? String(v == null ? "" : v) : Number(v);
   const valid = (kind, v) => kind === "comp" ? COMP_RE.test(v) : Number.isInteger(v) && v > 0;
