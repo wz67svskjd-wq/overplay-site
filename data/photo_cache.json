@@ -54,5 +54,21 @@
   "artist": "ProtoplasmaKid",
   "licence": "CC BY 4.0",
   "licence_url": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "Atlético Madrid|P115": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Wanda-Metropolitano.jpg/1920px-Wanda-Metropolitano.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wanda-Metropolitano.jpg",
+  "file": "Wanda-Metropolitano.jpg",
+  "artist": "Fernandopascullo",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "Real Sociedad|P115": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Anoeta_00%2C_Donostia%2C_Gipuzkoa%2C_Euskal_Herria.jpg/1920px-Anoeta_00%2C_Donostia%2C_Gipuzkoa%2C_Euskal_Herria.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Anoeta_00,_Donostia,_Gipuzkoa,_Euskal_Herria.jpg",
+  "file": "Anoeta 00, Donostia, Gipuzkoa, Euskal Herria.jpg",
+  "artist": "Bhgh543bgf",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
  }
 }

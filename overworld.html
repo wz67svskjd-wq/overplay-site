@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797807858">
-<link rel="stylesheet" href="mobile.css?v=1797807858">
-<link rel="stylesheet" href="games.css?v=1797807858">
+<link rel="stylesheet" href="site.css?v=1797849780">
+<link rel="stylesheet" href="mobile.css?v=1797849780">
+<link rel="stylesheet" href="games.css?v=1797849780">
 <style>
 
 html:has(body.owp){overflow:hidden;overscroll-behavior:none;height:100%}
@@ -299,7 +299,62 @@ a.ow-row:hover b{color:#c3b2ff}
 .ow-tl{border-left-color:#2a1d58}
 .ow-tl li::before{border-color:#8f83b8}
 .ow-yr{color:#cfc4ec}
-@media(prefers-reduced-motion:reduce){.ow-panel,.ow-intro,.ow-loading{transition:none}}
+/* calm pass (21 Dec): name, one sentence, crests, one number; everything else behind section rows that open one at a time */
+.ow-kick{text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:#b9aed6}
+.ow-ph{padding:4px 0 18px}
+.ow-ph h2{margin:0;font:700 30px/1.15 Inter,system-ui,sans-serif;text-transform:none;letter-spacing:-.01em}
+.ow-lede{margin:8px 0 0;font:400 15px/1.5 Inter,system-ui,sans-serif;color:#cfc4ec;max-width:none}
+.ow-crestrow{margin:14px 0 0;gap:12px}
+.ow-key{margin:12px 0 0;font-size:14px;color:#a99bd0}
+.ow-acc{border-top:1px solid #241a4e}
+.ow-ac{border-bottom:1px solid #241a4e}
+.ow-ac h3{margin:0}
+.ow-ach{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:54px;display:flex;align-items:center;gap:10px;font:600 15.5px Inter,sans-serif;color:#f4f2ee}
+.ow-ach>span:first-child{flex:1}
+.ow-acn{color:#8f83b8;font-weight:500;font-size:14px}
+.ow-ach svg{width:18px;height:18px;color:#8f83b8;transition:transform .2s}
+.ow-ach[aria-expanded=true] svg{transform:rotate(90deg)}
+.ow-ach:hover>span:first-child{color:#c3b2ff}
+.ow-ach:focus-visible{outline:2px solid #c3b2ff;outline-offset:-2px;border-radius:8px}
+.ow-acb{padding:0 0 22px}
+.ow-acb .ow-hero{margin:0 0 12px;border-radius:10px;overflow:hidden}
+.ow-acb .ow-hero figcaption{padding:6px 0 0}
+.ow-club:first-child{padding-top:4px}
+.ow-ground{margin:4px 0 0 48px;width:calc(100% - 48px);padding:4px 0}
+.ow-go{border:0;padding:0;font:500 13px Inter,sans-serif;letter-spacing:0;color:#c3b2ff}
+.ow-acb .ow-list.ow-pl{gap:0}
+.ow-acb .ow-more{margin-top:10px}
+.ow-foot{margin:20px 0 0;padding-top:0;border-top:0}
+@media(max-width:759px){
+ .ow-panel{height:212px}
+ .owapp.has-panel .maplibregl-ctrl-bottom-right{bottom:220px}
+ .ow-ph h2{font-size:26px}
+ .ow-pbar{padding:20px 10px 0 16px}
+ .ow-pbar .ow-close{height:36px}
+}
+/* live matches: a soft pulsing ring on the stadium, a "Live now" list */
+.ow-livewrap{position:relative;flex:none}
+.ow-livebtn{width:auto;padding:0 14px;gap:8px;display:flex;align-items:center;font:600 13.5px Inter,sans-serif;color:#e9e4f7}
+.ow-livebtn b{font-weight:700}
+.ow-ldot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c3b2ff;box-shadow:0 0 0 3px #c3b2ff33}
+.ow-livelist{position:absolute;top:52px;left:0;min-width:280px;margin:0;padding:6px;list-style:none;background:#120b2b;border:1px solid #3a2c6e;border-radius:12px;box-shadow:0 18px 40px #000a;max-height:min(380px,60vh);overflow:auto;z-index:6}
+.ow-livelist li button,.ow-livelist li a{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:8px;font-size:14px;color:#f4f2ee}
+.ow-livelist li button:hover,.ow-livelist li a:hover,.ow-livelist li button:focus-visible{background:#231850}
+.ow-livelist .ow-lm{flex:1;min-width:0}
+.ow-livelist .ow-lm small{display:block;color:#a99bd0;font-size:12px}
+.ow-lmin{color:#c3b2ff;font-weight:600;font-size:13px}
+.ow-live{all:unset;cursor:pointer;position:relative;width:16px;height:16px;border-radius:50%;background:#c3b2ff;box-shadow:0 0 0 2px #0b0720}
+.ow-live::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #c3b2ff;animation:owpulse 1.8s ease-out infinite;pointer-events:none}
+@keyframes owpulse{0%{transform:scale(1);opacity:.85}100%{transform:scale(3.4);opacity:0}}
+.ow-live:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.owapp .maplibregl-popup-content{background:#120b2b;color:#f4f2ee;border:1px solid #3a2c6e;border-radius:12px;padding:12px 14px;font:14px Inter,sans-serif;box-shadow:0 14px 34px #000a}
+.owapp .maplibregl-popup-tip{border-top-color:#3a2c6e!important;border-bottom-color:#3a2c6e!important}
+.owapp .maplibregl-popup-close-button{color:#a99bd0;font-size:18px;width:28px;height:28px}
+.ow-lp b{display:block;font-size:15px}
+.ow-lp .ow-lsc{font:700 22px Inter,sans-serif;margin:4px 0}
+.ow-lp a{color:#c3b2ff}
+@media(max-width:759px){.ow-livewrap{order:3}.ow-livebtn{height:42px;padding:0 12px}.ow-lt{display:none}.ow-livelist{position:fixed;top:auto;left:10px;right:10px;min-width:0;margin-top:6px}}
+@media(prefers-reduced-motion:reduce){.ow-panel,.ow-intro,.ow-loading,.ow-ach svg{transition:none}.ow-live::after{animation:none;display:none}}
 
 </style>
 </head>
@@ -337,6 +392,7 @@ a.ow-row:hover b{color:#c3b2ff}
       <button type="button" data-mode="2d" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Flat</span></button>
     </div>
     <button type="button" class="ow-iconbtn ow-world" id="owhome" aria-label="Back to the whole world" title="Whole world"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.4h4.4"/></svg><span>World</span></button>
+    <div class="ow-livewrap" id="owlivewrap" hidden><button type="button" class="ow-iconbtn ow-livebtn" id="owlive" aria-expanded="false" aria-controls="owlivelist"><i class="ow-ldot" aria-hidden="true"></i><span><span class="ow-lt">Live now · </span><b id="owliven">0</b><span class="sr"> matches live</span></span></button><ul id="owlivelist" class="ow-livelist" hidden></ul></div>
     <button type="button" class="ow-iconbtn" id="owembedx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="width:16px;height:16px"><path d="M6 6l12 12M18 6 6 18"/></svg>Close map</button>
   </div>
   <div class="ow-intro">
@@ -354,17 +410,18 @@ a.ow-row:hover b{color:#c3b2ff}
     <div>
       <button type="button" class="ow-x" data-x aria-label="Close">&#x2715;</button>
       <h2 id="owabt">About this data</h2>
-      <p>Overworld places a player only where his birthplace is certain. Updated 20 December 2026.</p>
+      <p>Overworld places a player only where his birthplace is certain. Updated 21 December 2026.</p>
       <h3>Birthplaces</h3>
       <ul>
         <li>A player is shown in a town when his Wikidata entry gives that place of birth and it matches the birth country (and town, where given) from API-Football; or when API-Football's birth town matches exactly one populated place of that name in that country on Wikidata.</li>
+        <li>When the two sources name different towns in the same country no more than 30 km apart (often where he was born and where he grew up), he is shown at his Wikidata place of birth. When API-Football has no birth data at all, he is shown only if his Wikidata entry matches his full name, exact birth date and current club.</li>
         <li>Players whose birthplace is unclear (for example a town name shared by several places) are left off the map rather than guessed.</li>
-        <li>10,375 of 17,085 players in our database are placed.</li>
+        <li>10,667 of 17,085 players in our database are placed. Search finds every player; those not on the map link to their player page.</li>
       </ul>
       <h3>Places, clubs and stadiums</h3>
       <ul>
         <li>Place names, coordinates and population: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0).</li>
-        <li>Town outlines: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL), simplified by Overplay. A dashed circle means we only know the town's centre.</li>
+        <li>Town outlines: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL), simplified by Overplay: the boundary linked from the town's Wikidata entry, or the OpenStreetMap boundary or place area tagged with the town's Wikidata ID. A faint circle means OpenStreetMap has no outline for that town yet, so we only know its centre.</li>
         <li>Stadiums: each club's home ground on Wikidata, with its location, capacity and opening year. Club founding years: Wikidata.</li>
         <li>Titles: Overplay's competition history. Ratings: the <a href="engine">Overplay Rating</a> for this season.</li>
         <li>Player stats and birth data: API-Football (licensed). Player photos: Wikimedia Commons (see <a href="credits">credits</a>). Crests belong to their clubs and are shown for identification only.</li>
@@ -390,15 +447,16 @@ a.ow-row:hover b{color:#c3b2ff}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797807858"></script>
-<script src="faces.js?v=1797807858"></script>
-<script src="acct.js?v=1797807858"></script>
-<script src="live.js?v=1797807858"></script>
-<script src="follow.js?v=1797807858"></script>
+<script src="games.js?v=1797849780"></script>
+<script src="faces.js?v=1797849780"></script>
+<script src="acct.js?v=1797849780"></script>
+<script src="back.js?v=1797849780"></script>
+<script src="live.js?v=1797849780"></script>
+<script src="follow.js?v=1797849780"></script>
 <script>
 document.body.classList.add("owp");
 (function(){const n=document.querySelector("nav[aria-label=Main]");const s=()=>document.documentElement.style.setProperty("--navh",(n&&n.offsetParent!==null?n.offsetHeight:0)+"px");s();addEventListener("resize",s);})();
-window.OW_V="cb57646839";
+window.OW_V="b852102344";
 (function start(){if(!window.maplibregl){return setTimeout(start,30)}
 /* Overworld (overworld): the football map of the world.
    MapLibre GL JS (self-hosted, vendor/maplibre) + OpenFreeMap vector tiles (OpenMapTiles schema, OpenStreetMap data).
@@ -418,8 +476,8 @@ window.OW_V="cb57646839";
   if (EMBED) document.documentElement.classList.add("ow-embed");
 
   const app = $("#owapp"), mapEl = $("#owmap"), panel = $("#owpanel"), pbody = $("#owpbody"), sbox = $("#owq"), sres = $("#owres"), status = $("#owstatus");
-  let D = null, P = null, map = null, mode3d = true, cur = -1, curFocus = null, hoverId = null, selId = null, shapesLoaded = {}, shapeFeats = [], xiR = 50;
-  let playersReady = null;
+  let D = null, P = null, map = null, mode3d = true, cur = -1, curFocus = null, hoverId = null, selId = null, shapesLoaded = {}, shapeFeats = [], xiR = null;
+  let playersReady = null, unReady = null, U = null;
   const say = t => { status.textContent = t || ""; status.hidden = !t; };
 
   // ------------------------------------------------------------------ style (Overplay look: quiet night base, lavender data)
@@ -472,9 +530,9 @@ window.OW_V="cb57646839";
         // basemap labels stay quiet; ours sit above everything
         { id: "water-name", type: "symbol", source: "omt", "source-layer": "water_name", minzoom: 3, layout: { "text-field": NAME, "text-font": ["Noto Sans Italic"], "text-size": 11, "text-max-width": 6 }, paint: { "text-color": "#4a3f78" } },
         { id: "road-name", type: "symbol", source: "omt", "source-layer": "transportation_name", minzoom: 14, layout: { "symbol-placement": "line", "text-field": NAME, "text-font": ["Noto Sans Regular"], "text-size": 11 }, paint: { "text-color": "#7d72a8", "text-halo-color": C.land, "text-halo-width": 1.2 } },
-        { id: "base-place", type: "symbol", source: "omt", "source-layer": "place", minzoom: 4, filter: ["in", ["get", "class"], ["literal", ["city", "town", "village", "suburb"]]], layout: {
+        { id: "base-place", type: "symbol", source: "omt", "source-layer": "place", minzoom: 6, filter: ["step", ["zoom"], ["==", ["get", "class"], "city"], 9, ["in", ["get", "class"], ["literal", ["city", "town"]]], 11, ["in", ["get", "class"], ["literal", ["city", "town", "village", "suburb"]]]], layout: {
           "text-field": NAME, "text-font": ["Noto Sans Regular"], "text-size": ["interpolate", ["linear"], ["zoom"], 4, 10, 12, ["match", ["get", "class"], "city", 14, "town", 12.5, 11]], "text-max-width": 8,
-          "symbol-sort-key": ["coalesce", ["get", "rank"], 30] }, paint: { "text-color": C.lab, "text-halo-color": C.land, "text-halo-width": 1.2, "text-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5, 0.85] } },
+          "symbol-sort-key": ["coalesce", ["get", "rank"], 30] }, paint: { "text-color": C.lab, "text-halo-color": C.land, "text-halo-width": 1.2, "text-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0, 7, 0.7] } },
         { id: "base-country", type: "symbol", source: "omt", "source-layer": "place", maxzoom: 6, filter: ["==", ["get", "class"], "country"], layout: {
           "text-field": NAME, "text-font": ["Noto Sans Bold"], "text-size": ["interpolate", ["linear"], ["zoom"], 1, 9, 5, 13], "text-transform": "uppercase", "text-letter-spacing": 0.12, "text-max-width": 7 },
           paint: { "text-color": "#6f64a0", "text-halo-color": C.land, "text-halo-width": 1 } },
@@ -492,7 +550,7 @@ window.OW_V="cb57646839";
           "symbol-sort-key": ["-", 0, ["get", "cap"]], "symbol-z-order": "source" }, paint: { "icon-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5, 1] } },
         { id: "venue-name", type: "symbol", source: "venues", minzoom: 13.5, filter: ["!", ["has", "point_count"]], layout: { "text-field": ["get", "nm"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-anchor": "top", "text-offset": [0, 0.5], "text-max-width": 10 },
           paint: { "text-color": "#efeaff", "text-halo-color": "#0b0720", "text-halo-width": 1.6 } },
-        { id: "place-label", type: "symbol", source: "places", filter: [">=", ["get", "n"], ["step", ["zoom"], 12, 2.2, 6, 3.2, 3, 4.5, 2, 5.5, 1]], layout: {
+        { id: "place-label", type: "symbol", source: "places", filter: [">=", ["get", "n"], ["step", ["zoom"], 20, 3, 10, 4.5, 5, 6, 2, 7.5, 1]], layout: {
           "text-field": ["get", "nm"], "text-font": ["Noto Sans Bold"], "text-max-width": 9, "symbol-sort-key": ["-", 0, ["get", "n"]],
           "text-size": ["interpolate", ["linear"], ["zoom"], 1, ["interpolate", ["linear"], ["get", "n"], 1, 9.5, 40, 12], 8, ["interpolate", ["linear"], ["get", "n"], 1, 13, 40, 17], 14, 18],
           "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": ["interpolate", ["linear"], ["zoom"], 6, 0.55, 9, 0], "text-padding": 3 },
@@ -537,6 +595,7 @@ window.OW_V="cb57646839";
       P.forEach((r, k) => { P.byId.set(r[0], r); const a = P.byPlace.get(r[2]) || []; a.push(r); P.byPlace.set(r[2], a); });
       return P;
     });
+    if (!unReady) unReady = fetch(`data/ow/un.json?v=${V}`).then(r => r.ok ? r.json() : null).then(d => { U = d ? d.p : []; U.n = {}; if (sbox.value && document.activeElement === sbox) search(sbox.value); return U; }).catch(() => { U = []; U.n = {}; });
     return playersReady;
   }
 
@@ -548,7 +607,7 @@ window.OW_V="cb57646839";
     const start = PHONE() ? { center: [5, 28], zoom: 0.95 } : { center: [2, 30], zoom: 1.85 };
     map = new maplibregl.Map({ container: mapEl, style: style(), ...start, minZoom: 0.3, maxZoom: 18.5, maxPitch: 72, attributionControl: false,
       renderWorldCopies: false, fadeDuration: 180, dragRotate: true, touchPitch: true, pitchWithRotate: true, keyboard: true, locale: { "NavigationControl.ZoomIn": "Zoom in", "NavigationControl.ZoomOut": "Zoom out", "NavigationControl.ResetBearing": "Reset north" } });
-    map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '<a href="#" data-about>Overworld data: Overplay, Wikidata (CC0), API-Football</a>' }), "bottom-left");
+    map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: '<a href="#" data-about>Overworld data: Overplay, Wikidata (CC0), API-Football, town outlines © OpenStreetMap contributors (ODbL)</a>' }), "bottom-left");
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
     map.on("styleimagemissing", e => { const m = /^cr-(-?\d+)$/.exec(e.id); if (m) crestIcon(+m[1]); });
     map.on("load", onLoad);
@@ -577,6 +636,7 @@ window.OW_V="cb57646839";
     if (at && PHONE()) at.classList.remove("maplibregl-compact-show");
     map.once("movestart", () => app.classList.add("moved"));
     route(true);
+    wireLive();
     requestIdleCallback ? requestIdleCallback(() => loadPlayers()) : setTimeout(loadPlayers, 1500);
   }
 
@@ -608,7 +668,7 @@ window.OW_V="cb57646839";
     map.flyTo(Object.assign({ speed: 1.15, curve: 1.42 }, o));
   }
   function padding() {
-    if (PHONE()) return { top: 70, bottom: Math.round(innerHeight * 0.46), left: 20, right: 20 };
+    if (PHONE()) return { top: 110, bottom: 230, left: 20, right: 20 };
     return { top: 80, bottom: 40, left: 60, right: (panel.hidden ? 60 : panel.offsetWidth + 40) };
   }
 
@@ -692,51 +752,57 @@ window.OW_V="cb57646839";
   }
 
   function renderPanel(i, o) {
+    xiR = null;
     const p = plc(i), fam = family(i);
     const ven = placeVenues(i), cls = placeClubs(i);
-    const cap = ven.reduce((s, [v]) => s + (v[3] || 0), 0);
     const born = fam.reduce((s, k) => s + D.pl[k][5], 0);
     const wd = `https://www.wikidata.org/wiki/${p[0]}`;
     const plural = (n, a, b) => `${fmt(n)} ${n === 1 ? a : b}`;
-    const facts = [born ? plural(born, "player born here", "players born here") : "", cls.length ? plural(cls.length, "club", "clubs") : "",
-      ven.length ? plural(ven.length, "stadium", "stadiums") : "", cap ? `${fmt(cap)} seats` : ""].filter(Boolean);
     const vOf = c => c[5] >= 0 ? [D.ve[c[5]], c[5]] : null;
-    const long = born > 8 || cls.length > 3;
     // one plain sentence written from the data
     const names = cls.map(c => c[1]);
     const list = a => a.length <= 1 ? a.join("") : a.length === 2 ? a.join(" and ") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
     const main = ven.length ? ven[0][0] : null;
-    const words = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
-    const bornTxt = born ? `${born <= 10 ? words[born] : fmt(born)} ${born === 1 ? "player in our leagues was" : "players in our leagues were"} born here.` : "";
-    const homeTxt = names.length ? `Home of ${list(names.length > 4 ? names.slice(0, 3).concat([`${names.length - 3} more clubs`]) : names)}${main ? `, playing at the ${main[0]}${main[3] ? ` (${fmt(main[3])} seats)` : ""}` : ""}.` : "";
-    const lede = [homeTxt, bornTxt].filter(Boolean).join(" ") || "Birthplace of players in our leagues.";
     const img = main && main[8 + 1] ? main : null;  // [.., 9]=photo file, [10]=author, [11]=licence, [12]=licence url
+    // one key number only: players born here, else the population
+    const key = born ? plural(born, "player born here", "players born here") : p[7] ? `Population ${fmt(p[7])}${p[8] ? ` (${p[8]})` : ""}` : "";
+    const home = names.length ? `Home of ${list(names.length > 3 ? names.slice(0, 2).concat([`${names.length - 2} more clubs`]) : names)}.` : "";
+    const sent = home || (born ? "Birthplace of players in our leagues." : "");
+    const sec = (k, title, n, inner) => `<section class="ow-ac" data-k="${k}"><h3><button type="button" class="ow-ach" aria-expanded="false" aria-controls="ow-b-${k}" data-acc="${k}"><span>${title}</span>${n ? `<span class="ow-acn">${n}</span>` : ""}<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></h3><div class="ow-acb" id="ow-b-${k}" hidden>${inner}</div></section>`;
     pbody.innerHTML = `
-      ${img ? `<figure class="ow-hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(img[9])}?width=840" alt="${esc(img[0])}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"><figcaption>${esc(img[0])}. Photo: ${esc(img[10] || "Wikimedia Commons")}, ${img[12] ? `<a href="${esc(img[12])}" target="_blank" rel="noopener">${esc(img[11])}</a>` : esc(img[11] || "")}, via <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(img[9])}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>` : ""}
       <header class="ow-ph">
         <h2 id="owptitle" tabindex="-1">${esc(p[1])}</h2>
-        <p class="ow-lede">${esc(lede)}</p>
+        ${sent ? `<p class="ow-lede">${esc(sent)}</p>` : ""}
         ${cls.length ? `<div class="ow-crestrow">${cls.slice(0, 8).map(c => clubLink(c[0], crest(c[0], c[1], 34))).join("")}</div>` : ""}
-        ${p[7] ? `<p class="ow-pop">Population ${fmt(p[7])}${p[8] ? ` (${p[8]})` : ""}</p>` : ""}
+        ${key ? `<p class="ow-key">${esc(key)}</p>` : ""}
       </header>
-      ${long ? `<nav class="ow-jump" aria-label="Sections">${cls.length ? '<button type="button" data-jump="ow-s-cl">Clubs</button>' : ""}${born ? '<button type="button" data-jump="ow-s-pl">Players</button>' : ""}<button type="button" data-jump="ow-s-xi">Best XI</button><button type="button" data-jump="ow-s-hi">History</button></nav>` : ""}
-      ${cls.length ? `<section id="ow-s-cl" class="ow-sec"><h3>Clubs and stadiums</h3><ul class="ow-clubs">${cls.map(c => { const vv = vOf(c); return `
+      <div class="ow-acc">
+      ${cls.length ? sec("cl", "Clubs and stadiums", cls.length, `
+        ${img ? `<figure class="ow-hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(img[9])}?width=840" alt="${esc(img[0])}" loading="lazy" decoding="async" onerror="this.parentNode.remove()"><figcaption>${esc(img[0])}. Photo: ${esc(img[10] || "Wikimedia Commons")}, ${img[12] ? `<a href="${esc(img[12])}" target="_blank" rel="noopener">${esc(img[11])}</a>` : esc(img[11] || "")}, via <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(img[9])}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>` : ""}
+        <ul class="ow-clubs">${cls.map(c => { const vv = vOf(c); return `
         <li class="ow-club${vv && o.focusVenue === vv[1] ? " on" : ""}">
-          ${clubLink(c[0], `<span class="ow-ch">${crest(c[0], c[1], 40)}<span class="ow-m"><b>${esc(c[1])}</b><small>${[D.comp[c[8]] || "", c[6] ? "Founded " + c[6] : ""].filter(Boolean).map(esc).join(" · ")}</small></span></span>`)}
-          ${vv ? `<button type="button" class="ow-ground" data-v="${vv[1]}"><svg class="ow-stad" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="12" rx="9.5" ry="6"/><ellipse cx="12" cy="12" rx="5" ry="2.6"/><path d="M12 6v12"/></svg><span class="ow-m"><b>${esc(vv[0][0])}</b><small>${[vv[0][3] ? fmt(vv[0][3]) + " seats" : "", vv[0][5] ? "opened " + vv[0][5] : ""].filter(Boolean).join(" · ")}</small></span><span class="ow-go" aria-hidden="true">3D</span><span class="sr">Show the stadium in 3D</span></button>` : ""}
-        </li>`; }).join("")}</ul></section>` : ""}
-      <section id="ow-s-pl" class="ow-sec" ${born ? "" : "hidden"}><h3>Born here</h3><div id="owpl" class="ow-load">Loading players…</div></section>
-      <section id="ow-s-xi" class="ow-sec"><h3>Best XI born nearby</h3>
-        <div class="ow-chips" role="radiogroup" aria-label="Distance">${[10, 25, 50, 100].map(r => `<button type="button" role="radio" aria-checked="${r === xiR}" data-r="${r}">${r} km</button>`).join("")}</div>
-        <div id="owxi" class="ow-load">Loading…</div></section>
-      <section id="ow-s-hi" class="ow-sec"><h3>History</h3><div id="owhi" class="ow-load">Loading…</div></section>
-      <p class="ow-foot"><button type="button" class="ow-linkbtn" data-about>About this data</button> · <a href="${esc(wd)}" target="_blank" rel="noopener">${esc(p[1])} on Wikidata</a></p>`;
+          ${clubLink(c[0], `<span class="ow-ch">${crest(c[0], c[1], 36)}<span class="ow-m"><b>${esc(c[1])}</b><small>${[D.comp[c[8]] || "", c[6] ? "Founded " + c[6] : ""].filter(Boolean).map(esc).join(" · ")}</small></span></span>`)}
+          ${vv ? `<button type="button" class="ow-ground" data-v="${vv[1]}"><span class="ow-m"><b>${esc(vv[0][0])}</b><small>${[vv[0][3] ? fmt(vv[0][3]) + " seats" : "", vv[0][5] ? "opened " + vv[0][5] : ""].filter(Boolean).join(" · ")}</small></span><span class="ow-go">View in 3D</span></button>` : ""}
+        </li>`; }).join("")}</ul>`) : ""}
+      ${born ? sec("pl", "Born here", born, '<div id="owpl" class="ow-load">Loading players…</div>') : ""}
+      ${sec("xi", "Best XI", "", `<div class="ow-chips" role="radiogroup" aria-label="Players born">${[0, 10, 25, 50, 100].map(r => `<button type="button" role="radio" aria-checked="false" data-r="${r}">${r ? r + " km" : "Born here"}</button>`).join("")}</div><div id="owxi" class="ow-load">Loading…</div>`)}
+      ${sec("hi", "History", "", '<div id="owhi" class="ow-load">Loading…</div>')}
+      </div>
+      <p class="ow-foot"><button type="button" class="ow-linkbtn" data-about>About this data</button> · <a href="${esc(wd)}" target="_blank" rel="noopener">Wikidata</a></p>`;
     $("#owkick").innerHTML = `${flag(p[2])}<span>${esc(ctry(p[2]))}</span>`;
     pbody.scrollTop = 0;
     $("#owptitle").focus({ preventScroll: true });
+    if (o.player && born) openSec("pl", false); else if (o.focusVenue != null || o.club) openSec("cl", false);
     loadPlayers().then(() => { if (cur === i) { renderPlayers(i, o.player); renderHistory(i); renderXI(i); } }).catch(() => {
       for (const id of ["owpl", "owhi", "owxi"]) { const el = $("#" + id); if (el) { el.className = "ow-empty"; el.textContent = "Could not load the players. Try again later."; } }
     });
+  }
+  // sections open one at a time (accordion); opening one on a phone lifts the sheet
+  function openSec(k, user) {
+    pbody.querySelectorAll(".ow-ac").forEach(s => { const on = s.dataset.k === k && (user ? s.querySelector(".ow-ach").getAttribute("aria-expanded") !== "true" : true);
+      s.querySelector(".ow-ach").setAttribute("aria-expanded", String(on)); s.querySelector(".ow-acb").hidden = !on; s.classList.toggle("open", on); });
+    const s = pbody.querySelector(`.ow-ac[data-k="${k}"].open`);
+    if (s && user) { if (PHONE()) sheet("full"); setTimeout(() => scrollPanel(s, false), 30); }
   }
 
   function playersOf(i) {
@@ -775,12 +841,16 @@ window.OW_V="cb57646839";
     const multi = G.filter(([t, rs]) => t && rs.length > 1);
     const singles = G.filter(([t, rs]) => !(t && rs.length > 1)).flatMap(([, rs]) => rs).sort((a, b) => (b[6] - a[6]) || (b[5] - a[5]));
     const all = () => multi.map(g => groupHtml(g, focus)).join("") + (singles.length ? `<li class="ow-grp ow-singles">${multi.length ? '<div class="ow-gh"><span><b>Other clubs</b></span></div>' : ""}<ul class="ow-list ow-pl">${singles.map(r => prow(r, r[0] === +focus, true)).join("")}</ul></li>` : "");
-    const total = rows.length, many = total > 12;
+    const total = rows.length;
+    const full = () => { el.innerHTML = `<ul class="ow-groups">${all()}</ul>`; };
     el.className = "";
-    el.innerHTML = `<ul class="ow-groups${many ? " ow-clip" : ""}">${all()}</ul>${many ? `<button type="button" class="ow-more" data-more>Show all ${total}</button>` : ""}`;
-    const b = el.querySelector("[data-more]");
-    if (b) b.onclick = () => { el.querySelector(".ow-groups").classList.remove("ow-clip"); b.remove(); };
-    if (focus) { const li = el.querySelector("li.hi"); if (li) { el.querySelector(".ow-groups").classList.remove("ow-clip"); if (b) b.remove(); setTimeout(() => scrollPanel(li, true), 400); } }
+    const top5 = rows.slice(0, 5), inTop = !focus || top5.some(r => r[0] === +focus);
+    if (total <= 5 || !inTop) full();
+    else {
+      el.innerHTML = `<ul class="ow-list ow-pl">${top5.map(r => prow(r, r[0] === +focus, true)).join("")}</ul><button type="button" class="ow-more" data-more>Show all ${total}</button>`;
+      el.querySelector("[data-more]").onclick = full;
+    }
+    if (focus && !(PHONE() && panel.dataset.s !== "full")) { const li = el.querySelector("li.hi"); if (li) setTimeout(() => scrollPanel(li, true), 400); }
   }
 
   function renderHistory(i) {
@@ -821,27 +891,30 @@ window.OW_V="cb57646839";
   }
   function renderXI(i) {
     const el = $("#owxi"); if (!el) return;
-    const p = plc(i), lat = p[3], lon = p[4], R = xiR;
+    const p = plc(i), lat = p[3], lon = p[4];
     const k = Math.PI / 180, cosl = Math.cos(lat * k);
-    const pool = [];
-    for (const r of P) {
-      const q = D.pl[r[2]]; if (!q) continue;
-      const dy = (q[3] - lat) * 111.2, dx = (q[4] - lon) * 111.2 * cosl;
-      if (dx * dx + dy * dy <= R * R) pool.push(r);
-    }
+    const poolOf = R => { if (!R) return playersOf(i); const out = [];  // 0 = born in the place itself (a city with districts: the whole city)
+      for (const r of P) { const q = D.pl[r[2]]; if (!q) continue; const dy = (q[3] - lat) * 111.2, dx = (q[4] - lon) * 111.2 * cosl; if (dx * dx + dy * dy <= R * R) out.push(r); }
+      return out; };
+    // the default: "Born here" when at least 7 rated players were born in the place, else the smallest radius that fills all 11 places
+    if (xiR == null) { const here = poolOf(0).filter(r => r[5]).length; xiR = here >= 7 ? 0 : ([10, 25, 50].find(R => pickXI(poolOf(R)).filter(Boolean).length === 11) || 100); }
+    const R = xiR;
+    pbody.querySelectorAll("[data-r]").forEach(b => b.setAttribute("aria-checked", String(+b.dataset.r === R)));
+    const pool = poolOf(R);
+    const where = R ? `within ${R} km` : `in ${p[1]}`;
     const xi = pickXI(pool), n = xi.filter(Boolean).length;
-    if (!n) { el.className = "ow-empty"; el.textContent = `No rated current player was born within ${R} km.`; return; }
+    if (!n) { el.className = "ow-empty"; el.textContent = `No rated current player was born ${where}.`; return; }
     el.className = "";
-    el.innerHTML = `<div class="ow-pitch" role="list" aria-label="Best XI within ${R} km">
+    el.innerHTML = `<div class="ow-pitch" role="list" aria-label="Best XI of players born ${where}">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="1.5"/><line x1="2" y1="50" x2="98" y2="50"/><circle cx="50" cy="50" r="9"/><rect x="28" y="82" width="44" height="16"/><rect x="40" y="92" width="20" height="6"/><rect x="28" y="2" width="44" height="16"/><rect x="40" y="2" width="20" height="6"/></svg>
-      ${SLOTS.map((s, j) => { const r = xi[j]; return r ? `<a role="listitem" class="ow-xp" style="left:${s[1]}%;top:${s[2]}%" href="player?id=${r[0]}"${TGT} title="${esc(r[1])}, born in ${esc(D.pl[r[2]][1])}">${face(r[0], r[1], 38, r[7])}<b>${esc(r[1])}</b><span class="ow-rt sm${r[6] ? "" : " low"}">${(r[5] / 10).toFixed(1)}</span></a>`
+      ${SLOTS.map((s, j) => { const r = xi[j]; return r ? `<a role="listitem" class="ow-xp" style="left:${s[1]}%;top:${s[2]}%" href="player?id=${r[0]}"${TGT} aria-label="${esc(r[1])}, born in ${esc(D.pl[r[2]][1])}">${face(r[0], r[1], 38, r[7])}<b>${esc(r[1])}</b><span class="ow-rt sm${r[6] ? "" : " low"}">${(r[5] / 10).toFixed(1)}</span></a>`
         : `<span role="listitem" class="ow-xp empty" style="left:${s[1]}%;top:${s[2]}%"><span class="ow-nf ow-ini ow-open" style="width:38px;height:38px;font-size:12px">${s[0]}</span><b>&nbsp;</b></span>`; }).join("")}
     </div>
-    <p class="ow-cap">${fmt(pool.length)} ${pool.length === 1 ? "player" : "players"} born within ${R} km</p>`;
+    <p class="ow-cap">${fmt(pool.length)} ${pool.length === 1 ? "player" : "players"} born ${where}</p>`;
   }
   function scrollPanel(el, center) {
     const top = el.getBoundingClientRect().top - pbody.getBoundingClientRect().top + pbody.scrollTop;
-    const jump = pbody.querySelector(".ow-jump"), off = (jump ? jump.offsetHeight : 0) + 8;
+    const off = 8;
     pbody.scrollTo({ top: Math.max(0, center ? top - pbody.clientHeight / 2 + el.offsetHeight / 2 : top - off), behavior: RM.matches ? "auto" : "smooth" });
   }
   function short(n) { const w = n.split(" "); return w.length > 1 && n.length > 13 ? w.slice(1).join(" ") : n; }
@@ -867,6 +940,7 @@ window.OW_V="cb57646839";
     const out = [];
     D.pl.forEach((p, i) => { const s = D.pn[i]; const k = s.startsWith(n) ? 0 : s.includes(" " + n) ? 1 : s.includes(n) ? 2 : -1; if (k >= 0) out.push([k, -(p[5] + p[6] * 3), "p", i]); });
     if (P) P.forEach(r => { const s = P.n[r[0]] || (P.n[r[0]] = nrm(r[1])); const k = s.startsWith(n) ? 0 : s.includes(" " + n) ? 1 : -1; if (k >= 0) out.push([k + 0.5, -(r[5] || 0), "r", r]); });
+    if (U) U.forEach(r => { const s = U.n[r[0]] || (U.n[r[0]] = nrm(r[1])); const k = s.startsWith(n) ? 0 : s.includes(" " + n) ? 1 : -1; if (k >= 0) out.push([k + 0.6, 0, "u", r]); });
     D.cl.forEach(c => { const s = D.cnn[c[0]]; const k = s.startsWith(n) ? 0 : s.includes(" " + n) ? 1 : -1; if (k >= 0 && c[2] >= 0) out.push([k + 0.2, -1000, "c", c]); });
     out.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     sItems = out.slice(0, 8);
@@ -874,8 +948,9 @@ window.OW_V="cb57646839";
     sres.innerHTML = sItems.length ? sItems.map((x, j) => {
       if (x[2] === "p") { const p = D.pl[x[3]]; return `<li role="option" id="owr${j}" data-j="${j}">${flag(p[2])}<span><b>${esc(p[1])}</b><small>${esc(ctry(p[2]))}${p[5] ? " · " + p[5] + (p[5] === 1 ? " player" : " players") : ""}</small></span></li>`; }
       if (x[2] === "c") { const c = x[3]; return `<li role="option" id="owr${j}" data-j="${j}">${crest(c[0], "", 22)}<span><b>${esc(c[1])}</b><small>Club · ${esc(D.pl[c[2]][1])}</small></span></li>`; }
+      if (x[2] === "u") { const r = x[3], cn = (D.cn[r[2]] || [""])[0]; return `<li role="option" id="owr${j}" data-j="${j}">${face(r[0], r[1], 24, r[2])}<span><b>${esc(r[1])}${cn ? " · " + esc(cn) : ""}</b><small>Birthplace not on the map yet · open player page</small></span></li>`; }
       const r = x[3], p = D.pl[r[2]]; return `<li role="option" id="owr${j}" data-j="${j}">${face(r[0], r[1], 24)}<span><b>${esc(r[1])}</b><small>Born in ${esc(p[1])}, ${esc(ctry(p[2]))}</small></span></li>`;
-    }).join("") : `<li class="ow-none" role="option" aria-disabled="true">No place, club or player found${P ? "" : " (players still loading)"}</li>`;
+    }).join("") : `<li class="ow-none" role="option" aria-disabled="true">No place, club or player found${P && U ? "" : " (players still loading)"}</li>`;
     sres.hidden = false; sbox.setAttribute("aria-expanded", "true");
   }
   function pick(j) {
@@ -883,6 +958,7 @@ window.OW_V="cb57646839";
     sres.hidden = true; sbox.setAttribute("aria-expanded", "false"); sbox.blur();
     if (x[2] === "p") { sbox.value = D.pl[x[3]][1]; openPlace(x[3], { push: true }); }
     else if (x[2] === "c") { sbox.value = x[3][1]; openClub(x[3][0], true); }
+    else if (x[2] === "u") { (EMBED ? window.top : window).location.href = "player?id=" + x[3][0]; }
     else { sbox.value = x[3][1]; openPlace(x[3][2], { push: true, player: x[3][0] }); }
   }
   function openClub(t, push) {
@@ -979,9 +1055,9 @@ window.OW_V="cb57646839";
         map.getSource("focus").setData({ type: "Feature", geometry: { type: "Point", coordinates: [q[2], q[1]] }, properties: {} });
         move({ center: [q[2], q[1]], zoom: 16.2, pitch: mode3d ? 60 : 0, bearing: mode3d ? -20 : 0, padding: padding() }); if (PHONE()) sheet("peek"); return; }
       const r = e.target.closest("[data-r]");
-      if (r) { xiR = +r.dataset.r; pbody.querySelectorAll("[data-r]").forEach(b => b.setAttribute("aria-checked", String(b === r))); renderXI(cur); return; }
-      const j = e.target.closest("[data-jump]");  // section tabs scroll inside the panel; they never touch the address or history
-      if (j) { e.preventDefault(); const t = document.getElementById(j.dataset.jump); if (t) { if (PHONE()) sheet("full"); scrollPanel(t, false); } }
+      if (r) { xiR = +r.dataset.r; renderXI(cur); return; }
+      const j = e.target.closest("[data-acc]");  // section rows open in place; they never touch the address or history
+      if (j) { e.preventDefault(); openSec(j.dataset.acc, true); }
     });
     document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode === "3d", true)));
     if (SAT) { const seg = $(".ow-seg"), b = document.createElement("button"); b.type = "button"; b.id = "owsat"; b.setAttribute("aria-pressed", "false"); b.textContent = "Satellite";
@@ -1008,6 +1084,52 @@ window.OW_V="cb57646839";
     grip.addEventListener("pointerup", end); grip.addEventListener("pointercancel", end);
     grip.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sheet(panel.dataset.s === "full" ? "peek" : "full"); } });
   }
+  // ------------------------------------------------------------------ live matches (live.js: window.OPLIVE, Supabase live_matches + Realtime)
+  const LV = { marks: new Map(), rows: [], pop: null };
+  function liveVenue(r) { const c = club(r.home_id); return c && c[5] >= 0 ? c[5] : -1; }
+  function liveScore(r) { return `${r.home_goals ?? 0}–${r.away_goals ?? 0}`; }
+  function livePopup(r) {
+    const k = liveVenue(r); if (k < 0) return;
+    const v = D.ve[k], L = window.OPLIVE;
+    if (LV.pop) LV.pop.remove();
+    LV.pop = new maplibregl.Popup({ offset: 16, closeButton: true, closeOnClick: false, maxWidth: "260px" }).setLngLat([v[2], v[1]])
+      .setHTML(`<div class="ow-lp"><b>${esc(r.home_name || "")} – ${esc(r.away_name || "")}</b><div class="ow-lsc">${esc(liveScore(r))} <span class="ow-lmin">${esc(L.label(r))}</span></div><small>${esc(v[0])}</small><br><a href="match?id=${r.fixture_id}"${TGT}>Open match</a></div>`).addTo(map);
+  }
+  function updateLive(rows) {
+    const L = window.OPLIVE; if (!L || !D || !map) return;
+    const live = [...rows.values()].filter(r => L.isLive(r));
+    LV.rows = live;
+    const want = new Map();
+    for (const r of live) { const k = liveVenue(r); if (k >= 0 && !want.has(k)) want.set(k, r); }
+    for (const [k, m] of LV.marks) if (!want.has(k)) { m.remove(); LV.marks.delete(k); }  // full time: the pulse goes
+    for (const [k, r] of want) {
+      let m = LV.marks.get(k);
+      if (!m) {
+        const el = document.createElement("button"); el.type = "button"; el.className = "ow-live";
+        el.addEventListener("click", e => { e.stopPropagation(); const rr = LV.rows.find(x => liveVenue(x) === k); if (rr) livePopup(rr); });
+        m = new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([D.ve[k][2], D.ve[k][1]]).addTo(map);
+        LV.marks.set(k, m);
+      }
+      m.getElement().setAttribute("aria-label", `Live: ${r.home_name || ""} ${liveScore(r)} ${r.away_name || ""}, ${L.label(r)}`);
+    }
+    const wrap = $("#owlivewrap");
+    wrap.hidden = !live.length;
+    $("#owliven").textContent = live.length;
+    $("#owlivelist").innerHTML = live.map(r => { const k = liveVenue(r);
+      const inner = `<span class="ow-lm">${esc(r.home_name || "")} ${esc(liveScore(r))} ${esc(r.away_name || "")}<small>${k >= 0 ? esc(D.ve[k][0]) : "Stadium not on the map"}</small></span><span class="ow-lmin">${esc(L.label(r))}</span>`;
+      return `<li>${k >= 0 ? `<button type="button" data-fx="${r.fixture_id}">${inner}</button>` : `<a href="match?id=${r.fixture_id}"${TGT}>${inner}</a>`}</li>`; }).join("");
+    if (LV.pop && !live.length) { LV.pop.remove(); LV.pop = null; }
+  }
+  function wireLive() {
+    const btn = $("#owlive"), list = $("#owlivelist");
+    btn.addEventListener("click", () => { const on = list.hidden; list.hidden = !on; btn.setAttribute("aria-expanded", String(on)); });
+    list.addEventListener("click", e => { const b = e.target.closest("[data-fx]"); if (!b) return;
+      const r = LV.rows.find(x => x.fixture_id === +b.dataset.fx); list.hidden = true; btn.setAttribute("aria-expanded", "false"); if (!r) return;
+      const v = D.ve[liveVenue(r)]; move({ center: [v[2], v[1]], zoom: 14.5, pitch: mode3d ? 50 : 0, padding: padding() }); livePopup(r); });
+    document.addEventListener("click", e => { if (!e.target.closest(".ow-livewrap")) { list.hidden = true; btn.setAttribute("aria-expanded", "false"); } });
+    const start = () => { if (!window.OPLIVE) return false; OPLIVE.realtime(); OPLIVE.on(rows => updateLive(rows)); return true; };
+    if (!start()) { let n = 0; const t = setInterval(() => { if (start() || ++n > 40) clearInterval(t); }, 250); }
+  }
   function sheet(s) { panel.dataset.s = s; $("#owgrip").setAttribute("aria-expanded", String(s === "full")); }
 
   // ------------------------------------------------------------------ boot
@@ -1032,7 +1154,7 @@ window.OW_V="cb57646839";
       sheet("peek");
     }).catch(() => say("Overworld could not load its data. Please refresh the page."));
   }
-  window.OWDebug = { get map() { return map; }, get data() { return D; }, get players() { return P; } };
+  window.OWDebug = { get map() { return map; }, get data() { return D; }, get players() { return P; }, live: rows => updateLive(rows) };
   boot();
 })();
 
