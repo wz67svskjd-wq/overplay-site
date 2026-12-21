@@ -180,7 +180,7 @@ window.OP = (() => {
     return close;
   }
   function backBar() {
-    const GAME_PAGES = /(^|\/)(career|higher-lower|whoami|guess|grid|blind|budget|wordle|connections|tictactoe|career-path|missing-xi|world-domination)(\.html)?$/;  // only real game pages get the back button
+    const GAME_PAGES = /(^|\/)(career|higher-lower|whoami|guess|grid|blind|budget|wordle|connections|tictactoe|career-path|missing-xi|world-domination|half-a-yard)(\.html)?$/;  // only real game pages get the back button
     if (!document.body.classList.contains("g") || !GAME_PAGES.test(location.pathname) || document.querySelector(".gback")) return;
     document.body.classList.add("gp");
     const home = document.querySelector("nav .home"); if (!home) return;

@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
+<title>Half a Yard · Overplay Games</title>
+<meta name="description" content="Half a Yard: a daily football tactics game. Stop the goal by moving one defender the shortest distance, or build your own play.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Overplay">
+<meta property="og:title" content="Half a Yard · Overplay Games">
+<meta property="og:description" content="Half a Yard: a daily football tactics game. Stop the goal by moving one defender the shortest distance, or build your own play.">
+<meta property="og:url" content="https://overplay.info/half-a-yard">
+<meta property="og:image" content="https://overplay.info/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Overplay">
+<meta name="twitter:card" content="summary_large_image">
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=1797864107">
+<link rel="stylesheet" href="mobile.css?v=1797864107">
+<link rel="stylesheet" href="games.css?v=1797864107">
+<style>
+#hay{color-scheme:dark;--p:#2f1857;--pd:#1d0f38;--pl:#3b2178;--lav:#c3b2ff;--night:#07051a;--card:#1f1140;--ink:#f4f2ee;--mute:#b9aed6;--rule:#3a2766;--r:#ff5c6c;--o:#ff9f43}
+#hay *{box-sizing:border-box;min-width:0}
+#hay{background:var(--night);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+#hay h1,#hay h2,#hay h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-transform:uppercase}
+#hay p{margin:0}
+#hay a{color:var(--lav)}
+#hay button{font:600 15px/1.2 Inter,system-ui,sans-serif;color:var(--ink);background:var(--p);border:1px solid var(--rule);border-radius:999px;min-height:44px;padding:10px 16px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .18s,border-color .18s,color .18s,transform .12s,opacity .18s}
+#hay button:hover{border-color:var(--lav)}
+#hay button:active:not(:disabled){transform:scale(.97)}
+#hay button:disabled{opacity:.4;cursor:default;border-color:var(--rule)}
+#hay button.main{background:var(--lav);color:var(--pd);border-color:var(--lav);font-weight:800}
+#hay button.main:hover{background:#d6caff}
+#hay :focus-visible{outline:3px solid var(--o);outline-offset:2px}
+#hay .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+#hay [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#hay *,#hay *::before,#hay *::after{animation:none!important;transition:none!important}}
+#hay #game{display:grid;gap:12px;padding-top:12px;padding-bottom:28px;grid-template-areas:"head" "pitch" "side"}
+#hay .head{grid-area:head}
+#hay .pitchbox{grid-area:pitch}
+#hay .side{grid-area:side}
+#hay .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#hay .head h1{font-size:clamp(32px,8.6vw,56px);white-space:nowrap}
+#hay .howlink{background:none;border:0;color:var(--lav);padding:8px 0;min-height:40px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#hay .mode{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--pd);border:1px solid var(--rule);border-radius:14px;padding:4px;margin-top:10px}
+#hay .mode::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:var(--lav);transition:transform .32s cubic-bezier(.3,1.2,.4,1)}
+#hay .mode.atk::before{transform:translateX(100%)}
+#hay .mode button{position:relative;background:none;border:0;border-radius:10px;min-height:52px;padding:6px 10px;display:grid;gap:1px;text-align:center;color:var(--mute)}
+#hay .mode b{font-size:16px;font-weight:800}
+#hay .mode small{font-size:12px;font-weight:500}
+#hay .mode button[aria-pressed=true]{color:var(--pd)}
+#hay .five{display:flex;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+#hay .five li{flex:1;border-radius:8px;background:var(--pd);border:1px solid var(--rule);padding:4px;text-align:center;font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;transition:background .4s,border-color .4s,color .4s}
+#hay .five li.on{border-color:var(--lav);color:var(--ink)}
+#hay .five li.ok{background:var(--lav);border-color:var(--lav);color:var(--pd)}
+#hay .five li.no{background:#4a1630;border-color:#4a1630;color:#ffd5da}
+#hay .pitchbox{margin:0 -16px}
+#hay .stage{position:relative;overflow:hidden}
+#hay #pitch{display:block;width:100%;aspect-ratio:78/49;touch-action:manipulation;background:var(--pd);user-select:none;-webkit-user-select:none}
+#hay #stamp{position:absolute;left:0;right:0;bottom:7%;text-align:center;pointer-events:none;font:400 clamp(30px,8vw,60px)/1 Anton,Impact,sans-serif;text-transform:uppercase;opacity:0;transform:translateY(14px);transition:opacity .22s,transform .32s cubic-bezier(.2,1.4,.4,1)}
+#hay #stamp.up{opacity:1;transform:none}
+#hay #stamp span{display:inline-block;padding:.14em .4em .18em;background:var(--night);color:var(--ink)}
+#hay #stamp.good span{background:var(--lav);color:var(--pd)}
+#hay #stamp.bad span{background:var(--r);color:#26060b}
+#hay .key{display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 16px 0;font-size:13px;color:var(--mute)}
+#hay .key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#hay .key s{display:inline-block;width:18px;height:0;border-top:2px solid var(--lav);margin-right:5px;vertical-align:3px;text-decoration:none}
+#hay .key s.pass{border-top:2px dashed var(--o)}
+#hay .key s.ghost{border-top:2px dashed var(--ink)}
+#hay .time{display:flex;align-items:center;gap:10px;padding:4px 16px 0}
+#hay .time button{flex:none;min-height:40px;padding:6px 14px;font-size:14px}
+#hay #clock{flex:none;width:4.4em;text-align:right;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+#hay input[type=range]{--v:0%;flex:1;min-width:60px;height:40px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:none}
+#hay input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--lav) var(--v),var(--pl) var(--v))}
+#hay input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--lav) var(--v),var(--pl) var(--v))}
+#hay input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--lav);margin-top:-9.5px;border:0}
+#hay input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--lav);border:0}
+#hay .side{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px}
+#hay .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px;padding:0;list-style:none;counter-reset:s}
+#hay .steps li{counter-increment:s;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;line-height:1.2;color:var(--mute);padding:6px 6px 7px;border-radius:10px;background:var(--pd);border:1px solid transparent;transition:background .25s,border-color .25s,color .25s}
+#hay .steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pl);color:var(--ink);font-size:12px;font-weight:800}
+#hay .steps li.done::before{content:"✓";background:var(--lav);color:var(--pd)}
+#hay .steps li.now{border-color:var(--lav);color:var(--ink);background:var(--p)}
+#hay .steps li.now::before{background:var(--o);color:#2a1200}
+#hay .side h2{font-size:25px}
+#hay #say{color:var(--mute);font-size:15px;line-height:1.45;margin-top:4px;min-height:4.35em}
+#hay #say b{color:var(--ink)}
+#hay .lab{font-size:13px;font-weight:700;color:var(--mute);margin:12px 0 6px}
+#hay .chips{display:flex;gap:5px}
+#hay .chips button{flex:1 1 0;min-height:40px;padding:6px 0;font-size:15px}
+#hay .chips button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#2a1200;font-weight:800}
+#hay .fine{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;margin-top:12px}
+#hay #loupe{width:150px;height:150px;border-radius:50%;touch-action:none;cursor:grab;display:block;border:2px solid var(--rule)}
+#hay #yd{font:400 40px/1 Anton,Impact,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+#hay #yd small{font-size:18px;color:var(--mute)}
+#hay #warm{text-align:center;font-size:13px;font-weight:700;min-height:1.4em;margin-top:4px;color:var(--mute)}
+#hay #warm.w1{color:var(--o)}
+#hay #warm.w2{color:var(--lav)}
+#hay .pad{display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,40px);gap:4px;justify-content:center;margin-top:8px}
+#hay .pad button{min-height:0;padding:0;font-size:17px;border-radius:10px}
+#hay .pad .u{grid-column:2}
+#hay .pad .l{grid-column:1;grid-row:2}
+#hay .pad .d{grid-column:2;grid-row:2}
+#hay .pad .r{grid-column:3;grid-row:2}
+#hay #resetD{display:block;margin:8px auto 0;min-height:36px;padding:6px 16px;font-size:14px}
+#hay .playline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:40px;font-size:14px}
+#hay .playline span{padding:6px 10px;border-radius:999px;background:var(--pd);border:1px solid var(--rule);font-weight:600}
+#hay .playline span.ball{border-color:var(--lav)}
+#hay .playline span.shot{background:var(--o);border-color:var(--o);color:#2a1200}
+#hay .playline span.todo{border-style:dashed;color:var(--mute);font-weight:500}
+#hay .playline em{color:var(--mute);font-style:normal}
+#hay .rule{font-size:13px;color:var(--mute);margin-top:10px}
+#hay .tools{display:flex;gap:8px;margin-top:10px}
+#hay .tools button{flex:1;min-height:40px;padding:6px 10px;font-size:14px}
+#hay .acts{display:flex;gap:8px;margin-top:14px}
+#hay .acts button{flex:1 1 0;padding:10px 8px;white-space:nowrap}
+@media(max-width:620px){#hay .pitchbox{margin-top:-2px}
+#hay .side{padding:12px}
+#hay .steps li{font-size:12px;padding:5px 4px;gap:5px;justify-content:center}
+#hay .steps{margin-bottom:10px}
+#hay .mode button{min-height:46px}
+#hay .five{margin-top:8px}
+#hay .lab{margin-top:8px}
+#hay .fine{grid-template-columns:136px minmax(0,1fr);gap:10px}
+#hay #loupe{width:136px;height:136px}
+#hay #say{font-size:14px;min-height:4.4em}
+#hay .acts{position:sticky;bottom:0;z-index:2;background:var(--card);margin:10px -12px -12px;padding:10px 12px 12px;border-radius:0 0 16px 16px;box-shadow:0 -10px 16px -10px rgba(7,5,26,.9)}}
+@media(min-width:860px){#hay #game{grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto 1fr;grid-template-areas:"pitch head" "pitch side";column-gap:28px;padding-top:22px}
+#hay .pitchbox{margin:0}
+#hay .stage{border-radius:16px}
+#hay .key,#hay .time{padding-left:0;padding-right:0}
+#hay .side{align-self:start}}
+#hay #end{padding-top:28px;padding-bottom:48px;animation:rise .45s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+#hay .endgrid{display:grid;gap:28px}
+#hay #end h1{font-size:clamp(34px,8vw,56px)}
+#hay .total{font:400 clamp(96px,30vw,200px)/.95 Anton,Impact,sans-serif;color:var(--lav);font-variant-numeric:tabular-nums}
+#hay .total small{font-size:.28em;color:var(--mute);margin-left:.1em}
+#hay #endsay{font-size:17px;max-width:44ch}
+#hay #endbest{margin-top:10px;font-size:15px;color:var(--mute);max-width:44ch}
+#hay #endbest b{color:var(--ink)}
+#hay #end .acts{flex-wrap:wrap;max-width:460px}
+#hay #end .acts .main{flex:1 0 100%}
+#hay .rows{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+#hay .rows .t{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+#hay .rows .t span:last-child{font-variant-numeric:tabular-nums}
+#hay .rows .b{height:12px;border-radius:3px;background:var(--pl);margin-top:6px}
+#hay .rows .b.me{background:var(--lav)}
+#hay .rows .b.x{background:var(--r)}
+#hay .rows .s{font-size:14px;color:var(--mute);margin-top:5px}
+#hay #copied{min-height:1.5em;margin-top:8px;white-space:pre-line;color:var(--mute);font-size:14px}
+@media(min-width:860px){#hay .endgrid{grid-template-columns:1fr 1fr;gap:56px;align-items:center}}
+#hay .how{background:var(--lav);color:var(--pd);padding:40px 0 48px}
+#hay .how h2{font-size:clamp(32px,7vw,48px);margin-bottom:22px}
+#hay .how .cols{display:grid;gap:30px}
+#hay .how h3{font-size:26px;margin-bottom:10px}
+#hay .how ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
+#hay .how li{max-width:52ch}
+#hay .how li::marker{font-weight:800}
+#hay .how .note{margin-top:12px;font-size:15px;max-width:52ch}
+#hay .hay-note{padding:22px 0 32px;color:var(--mute);font-size:14px}
+@media(min-width:800px){#hay .how .cols{grid-template-columns:1fr 1fr;gap:48px}}
+#hay{margin:0;padding:0}
+#hay .how a{color:var(--pd)}
+</style>
+</head>
+<body class="g">
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
+    <div class="links" id="navlinks">
+      <a href="competition">Competitions</a>
+      <a href="rating">Rating</a>
+      <a href="players">Players</a>
+      <a href="games" aria-current="page">Games</a>
+      <a href="blog">Blog</a>
+      <a href="engine">Engine</a>
+      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a class="cta" href="about#collaborate">Work with us</a>
+      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
+      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+    </div>
+  </div>
+</nav>
+<main id="hay">
+<div class="wrap" id="game">
+ <div class="head">
+  <div class="top"><h1>Half a Yard</h1><button class="howlink" id="howbtn" type="button">How to play</button></div>
+  <div class="mode" id="mode" role="group" aria-label="Choose a side">
+   <button type="button" data-m="defend" aria-pressed="true"><b>Defend</b><small>Stop the goal</small></button>
+   <button type="button" data-m="attack" aria-pressed="false"><b>Attack</b><small>Build your own play</small></button>
+  </div>
+  <ol class="five" id="five" aria-label="Today's five"></ol>
+ </div>
+ <div class="pitchbox">
+  <div class="stage"><canvas id="pitch" role="img" aria-label="Pitch seen from above. Your team is lavender."></canvas><div id="stamp"></div></div>
+  <div class="key" id="key"></div>
+  <div class="time"><button id="orig" type="button">Replay</button><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Move through the play"><span id="clock">0.0 s</span></div>
+ </div>
+ <section class="side">
+  <ol class="steps" id="steps"><li></li><li></li><li></li><li></li></ol>
+  <h2 id="task">Half a Yard</h2>
+  <p id="say" role="status">Setting up.</p>
+  <div id="ctlD">
+   <div class="lab">Pick a defender</div>
+   <div class="chips" id="pickD" role="group" aria-label="Defenders"></div>
+   <div class="fine">
+    <canvas id="loupe" role="img" aria-label="Close-up. Drag your player to where he should be. Arrow keys also work." tabindex="0"></canvas>
+    <div>
+     <div id="yd">0.00 <small>yd</small></div>
+     <div id="warm" aria-live="polite"></div>
+     <div class="pad" id="pad"><button class="u" type="button" data-v="0,-1" aria-label="Move up">↑</button><button class="l" type="button" data-v="-1,0" aria-label="Move left">←</button><button class="d" type="button" data-v="0,1" aria-label="Move down">↓</button><button class="r" type="button" data-v="1,0" aria-label="Move right">→</button></div>
+     <button id="resetD" type="button">Reset</button>
+    </div>
+   </div>
+  </div>
+  <div id="ctlA" hidden>
+   <div class="lab">Your play</div>
+   <div class="playline" id="playline"></div>
+   <p class="rule">Everyone starts running at once. The man on the ball passes or shoots when he reaches the end of his arrow.</p>
+   <div class="tools"><button id="undo" type="button">Undo</button><button id="clearA" type="button">Start again</button></div>
+  </div>
+  <div class="acts" id="acts"></div>
+ </section>
+</div>
+
+<section class="wrap" id="end" hidden>
+ <div class="endgrid">
+  <div>
+   <h1 id="endh">Full time</h1>
+   <div class="total" id="total"></div>
+   <p id="endsay"></p>
+   <p id="endbest"></p>
+   <div class="acts"><button class="main" id="other" type="button">Play attack</button><button id="share" type="button">Copy result</button><button id="more" type="button">Five extra</button></div>
+   <p id="copied" role="status"></p>
+  </div>
+  <ol class="rows" id="rows"></ol>
+ </div>
+</section>
+
+<section class="how" id="how"><div class="wrap">
+ <h2>How to play</h2>
+ <div class="cols">
+  <div>
+   <h3>Defend: stop the goal</h3>
+   <ol>
+    <li><b>Watch</b> the goal go in.</li>
+    <li><b>Pick a defender</b> with the number buttons, or tap him on the pitch.</li>
+    <li><b>Move him.</b> Drag him in the close-up circle, drag him on the pitch, or use the arrows. You shift his whole run, start to finish.</li>
+    <li><b>Play it.</b> If the ball touches him, he wins it: a tackle, an interception, a block or a save. Moving the back line up can also catch the scorer offside.</li>
+   </ol>
+   <p class="note">The shorter the move, the better. Three tries per goal; your shortest win counts, and a goal you can't stop costs 3.00 yards. Lowest total wins.</p>
+  </div>
+  <div>
+   <h3>Attack: build your own play</h3>
+   <ol>
+    <li><b>Draw runs.</b> Drag any of your players to where he should run. Drag the end of an arrow to change it, or drag it back onto him to remove it.</li>
+    <li><b>Pass.</b> Tap teammates in the order the ball should go. Passes are played into a runner's path.</li>
+    <li><b>Shoot.</b> Tap a spot inside the goal.</li>
+    <li><b>Play it.</b> The defence reacts. They hold their shape and the offside line, press the ball, and go for any pass they can reach.</li>
+   </ol>
+   <p class="note">Score on your first try for 3 points, the second for 2 and the third for 1. If all three fail, you see one way through. Shots from inside about 15 yards beat the keeper far more often.</p>
+  </div>
+ </div>
+</div></section>
+<div class="wrap hay-note">Half a Yard by Overplay. The moves are invented, so they match no real game or player.</div>
+
+</main>
+<script id="engine">
+/* ---------- Match engine ----------
+   Units are yards and seconds. x runs 0-74 across the pitch, d is the distance from the goal line.
+   Every player follows a fixed run. A nudge shifts one player's whole run. Nobody else reacts. */
+const W = 74, HALF = 57.4, PR = 1.4, GR = 1.9, BR = 0.5, MAX = 3, FEET = -0.9;
+const rad = p => p.gk ? GR : PR;
+const TAU = Math.PI * 2;
+
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hash(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13;
+  return h >>> 0;
+}
+
+/* position of player p at time t, with nudge g = {id, dx, dd}. With g.aim = [t0, t1] the nudge is a pass
+   aimed elsewhere: the receiver bends his run while the ball travels, then carries on from there. */
+function at(p, t, g) {
+  const k = p.path;
+  let x, d;
+  if (t <= k[0][0]) { x = k[0][1]; d = k[0][2]; }
+  else if (t >= k[k.length - 1][0]) { x = k[k.length - 1][1]; d = k[k.length - 1][2]; }
+  else {
+    let i = 1;
+    while (k[i][0] < t) i++;
+    const a = k[i - 1], b = k[i], s = (t - a[0]) / (b[0] - a[0]);
+    x = a[1] + (b[1] - a[1]) * s; d = a[2] + (b[2] - a[2]) * s;
+  }
+  if (g && g.id === p.id) {
+    const f = g.aim ? Math.max(0, Math.min(1, (t - g.aim[0]) / (g.aim[1] - g.aim[0]))) : 1;
+    x += g.dx * f; d += g.dd * f;
+  }
+  return [x, d];
+}
+
+/* The ball's journey as straight pieces: {t0,t1,a,b,kind,ev,by}. Ignores contacts.
+   A pass always goes to its receiver's feet, so moving an attacker bends the ball's whole route. */
+function journey(L, g) {
+  const out = [];
+  let hold = L.byId[L.ev[0].by], t = 0;
+  const feet = (p, time) => { const q = at(p, time, g); return [q[0], q[1] + FEET]; };
+  for (const e of L.ev) {
+    const ks = [t, ...hold.path.map(k => k[0]).filter(k => k > t && k < e.t0), e.t0];
+    for (let i = 1; i < ks.length; i++) {
+      if (ks[i] <= ks[i - 1]) continue;
+      out.push({ t0: ks[i - 1], t1: ks[i], a: feet(hold, ks[i - 1]), b: feet(hold, ks[i]), kind: 'carry', ev: e, by: hold });
+    }
+    const pass = e.kind === 'pass', next = pass ? L.byId[e.rec] : null;
+    out.push({ t0: e.t0, t1: e.t1, a: feet(hold, e.t0), b: pass ? feet(next, e.t1) : e.to, kind: e.kind, loft: e.loft, ev: e, by: hold });
+    if (pass) { hold = next; t = e.t1; }
+  }
+  return out;
+}
+function ballAt(J, t) {
+  let s = J[J.length - 1];
+  for (const q of J) if (t <= q.t1) { s = q; break; }
+  const u = Math.max(0, Math.min(1, (t - s.t0) / (s.t1 - s.t0 || 1)));
+  const h = s.loft ? 4 * u * (1 - u) : 0;
+  return [s.a[0] + (s.b[0] - s.a[0]) * u, s.a[1] + (s.b[1] - s.a[1]) * u, h, s];
+}
+
+/* closest approach and first contact between player p and one ball piece */
+function meet(p, s, g, R) {
+  let lo = s.t0, hi = s.t1, best = 1e9, bt = lo, hit = null;
+  const T = s.t1 - s.t0 || 1e-6;
+  const spans = s.loft ? [[lo, lo + T * 0.12], [hi - T * 0.12, hi]] : [[lo, hi]];
+  for (const [A, B] of spans) {
+    let prev = A, i = 0, P1 = at(p, A, g);
+    const path = p.path;
+    while (i < path.length && path[i][0] <= A) i++;
+    for (let more = true; more; i++) {
+      let b = B;
+      if (i < path.length && path[i][0] < B) b = path[i][0]; else more = false;
+      const P0 = P1; P1 = at(p, b, g); const u0 = (prev - s.t0) / T, u1 = (b - s.t0) / T;
+      const rx = s.a[0] + (s.b[0] - s.a[0]) * u0 - P0[0], ry = s.a[1] + (s.b[1] - s.a[1]) * u0 - P0[1];
+      const vx = s.a[0] + (s.b[0] - s.a[0]) * u1 - P1[0] - rx, vy = s.a[1] + (s.b[1] - s.a[1]) * u1 - P1[1] - ry;
+      const aa = vx * vx + vy * vy, bb = rx * vx + ry * vy, cc = rx * rx + ry * ry;
+      const m = aa > 1e-12 ? Math.max(0, Math.min(1, -bb / aa)) : 0;
+      const dm = Math.sqrt(Math.max(0, cc + 2 * bb * m + aa * m * m));
+      if (dm < best) { best = dm; bt = prev + (b - prev) * m; }
+      if (hit === null && dm <= R) {
+        const q = cc - R * R;
+        const s0 = q <= 0 ? 0 : (-bb - Math.sqrt(Math.max(0, bb * bb - aa * q))) / aa;
+        hit = prev + (b - prev) * s0;
+      }
+      prev = b;
+    }
+  }
+  return { gap: best - R, t: bt, hit };
+}
+
+/* Offside at the moment of a pass. by > 0 means offside by that many yards. Front edges are compared. */
+function offside(L, e, ball, g) {
+  if (e.throwIn) return { by: -99, why: 'throw' };
+  const r = L.byId[e.rec], rd = at(r, e.t0, g)[1] - PR;
+  const ds = L.def.map(p => [at(p, e.t0, g)[1] - rad(p), p]).sort((a, b) => a[0] - b[0]);
+  const line = ds[1][0];
+  const m = [[line - rd, 'line'], [ball[1] - BR - rd, 'ball'], [HALF - rd, 'half']].sort((a, b) => a[0] - b[0]);
+  return { by: m[0][0], why: m[0][1], line, rd, last: ds[1][1], rec: r };
+}
+
+/* could this player's run come anywhere near this ball piece? */
+function near(p, s, R) {
+  let b = p.box;
+  if (!b) {
+    b = p.box = [99, -99, 99, -99];
+    for (const k of p.path) { b[0] = Math.min(b[0], k[1]); b[1] = Math.max(b[1], k[1]); b[2] = Math.min(b[2], k[2]); b[3] = Math.max(b[3], k[2]); }
+  }
+  return Math.max(s.a[0], s.b[0]) > b[0] - R && Math.min(s.a[0], s.b[0]) < b[1] + R && Math.max(s.a[1], s.b[1]) > b[2] - R && Math.min(s.a[1], s.b[1]) < b[3] + R;
+}
+/* Play it out. Returns what happened and when. */
+function play(L, g) {
+  const J = journey(L, g);
+  let flag = null;
+  for (const s of J) {
+    if (s.kind === 'pass') {
+      const o = offside(L, s.ev, s.a, g);
+      flag = o.by > 1e-9 ? { ...o, t: s.t0, ev: s.ev } : null;
+    }
+    let first = null;
+    for (const p of L.def) {
+      if (!near(p, s, rad(p) + BR + (g && g.id === p.id ? MAX + .1 : .1))) continue;
+      const m = meet(p, s, g, rad(p) + BR);
+      if (m.hit !== null && (!first || m.hit < first.t)) first = { t: m.hit, p };
+    }
+    if (first) return { goal: false, spare: -meet(first.p, s, g, rad(first.p) + BR).gap, kind: s.kind === 'carry' ? 'tackle' : s.kind === 'shot' ? (first.p.gk ? 'save' : 'block') : 'cut', t: first.t, p: first.p, ev: s.ev, J };
+    if (s.kind === 'pass') {
+      if (flag) return { goal: false, kind: 'offside', t: s.t1, flag, p: flag.rec, ev: s.ev, J };
+    }
+  }
+  return { goal: true, kind: 'goal', t: J[J.length - 1].t1, ev: L.ev[L.ev.length - 1], J };
+}
+const won = (L, r) => L.mode === 'stop' ? !r.goal : r.goal;
+
+/* How near the nudged player came to changing it. Used for the feedback line. */
+function nearest(L, g) {
+  const J = journey(L, g), p = L.byId[g.id], c = [];
+  if (p.team === 'D') {
+    for (const s of J) { const m = meet(p, s, g, rad(p) + BR); c.push({ gap: m.gap, t: m.t, kind: s.kind, ev: s.ev }); }
+    for (const s of J) if (s.kind === 'pass') {
+      const o = offside(L, s.ev, s.a, g);
+      if (o.why === 'line' && o.last === p) c.push({ gap: -o.by, t: s.t0, kind: 'offside', ev: s.ev });
+    }
+  }
+  return c.sort((a, b) => a.gap - b.gap)[0];
+}
+
+/* Exact answer for a defender. Shifting a run by g shifts his path relative to the ball by g, so the
+   shortest shift that meets the ball is the closest approach, and the shortest one that plays a
+   runner offside is straight up the pitch by the amount he was level. */
+function exact(L, p, J) {
+  const R = rad(p) + BR;
+  let best = { r: 1e9 };
+  for (const s of J) {
+    const m = meet(p, s, null, R);
+    if (m.gap < best.r) {
+      const b = ballAt([s], m.t), q = at(p, m.t), l = dist(b, q) || 1;
+      best = { r: m.gap, dx: (b[0] - q[0]) / l, dd: (b[1] - q[1]) / l };
+    }
+    if (s.kind === 'pass' && !s.ev.throwIn) {
+      const rd = at(L.byId[s.ev.rec], s.t0)[1] - PR;
+      if (rd >= s.a[1] - BR || rd >= HALF) continue;
+      const deep = L.def.filter(q => at(q, s.t0)[1] - rad(q) <= rd + 1e-9);
+      const up = rd - (at(p, s.t0)[1] - rad(p));
+      if (deep.length === 2 && deep.includes(p) && up < best.r) best = { r: up, dx: 0, dd: 1 };
+    }
+  }
+  if (best.r > MAX) return null;
+  const r = best.r + 1e-4, g = { id: p.id, dx: best.dx * r, dd: best.dd * r };
+  return { r, g, p, res: play(L, g) };
+}
+/* An attacker's move changes the ball too, so search for his shortest one */
+function search(L, p, cap, aim) {
+  const ok = (a, r) => scores(L, { id: p.id, aim, dx: Math.cos(a) * r, dd: Math.sin(a) * r });
+  const squeeze = (a, lo, hi) => { for (let k = 0; k < 16; k++) { const m = (lo + hi) / 2; ok(a, m) ? hi = m : lo = m; } return hi; };
+  let best = null;
+  const N = 96, step = 0.06;
+  for (let i = 0; i < N; i++) {
+    const a = i / N * TAU, top = best ? best.r - .001 : cap;
+    for (let r = Math.min(step, top), was = 0; ; was = r, r = Math.min(r + step, top)) {
+      if (ok(a, r)) { best = { r: squeeze(a, was, r), a }; break; }
+      if (r >= top) break;
+    }
+  }
+  if (!best) return null;
+  for (let w = TAU / N, k = 0; k < 16; k++, w *= 0.6) for (const s of [-1, 1]) {
+    const a = best.a + s * w;
+    if (ok(a, best.r)) best = { r: squeeze(a, Math.max(0, best.r - .1), best.r), a };
+  }
+  const g = { id: p.id, aim, dx: Math.cos(best.a) * best.r, dd: Math.sin(best.a) * best.r };
+  return { r: best.r, g, p, aim: !!aim, res: play(L, g) };
+}
+
+/* yes or no only, for the searches below. Tries the defender who broke it up last time first. */
+function scores(L, g) {
+  const J = journey(L, g), D = L.def;
+  for (const s of J) if (s.kind === 'pass' && offside(L, s.ev, s.a, g).by > 1e-9) return false;
+  for (let n = 0; n < D.length; n++) {
+    const p = D[n], R = rad(p) + BR;
+    for (const s of J) if (near(p, s, R + .1) && meet(p, s, null, R).hit !== null) {
+      if (n) { D.splice(n, 1); D.unshift(p); }
+      return false;
+    }
+  }
+  return true;
+}
+
+/* ---------- Goal writer: builds new goals from a seed ---------- */
+const dist = (a, b) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2);
+const toward = (a, b, m) => { const l = dist(a, b) || 1, s = Math.min(1, m / l); return [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s]; };
+
+const SHAPES = {
+  through(R) {
+    const tp = R(.8, 1.2), x0 = R(27, 47), c = [x0 + R(-3, 3), R(29, 33)], to = [c[0] + R(-13, 13), R(12, 16)], t1 = tp + dist(c, to) / 18;
+    const ts = t1 + R(.35, .7), sh = [to[0] + (37 - to[0]) * .25, to[1] - R(3, 5)];
+    return { name: 'Through ball', ev: [PASSEV(10, 9, tp, t1, to), SHOTEV(9, ts, sh, R)],
+      att: { 10: [[0, x0, c[1] + 6], [tp, ...c], [ts + .6, c[0], c[1] - 6]],
+        9: [[0, to[0] + R(-5, 5), R(23, 26)], [tp, to[0] + R(-2, 2), to[1] + R(6.5, 8.5)], [t1, ...to], [ts, ...sh], [ts + .5, sh[0], sh[1] - 1.5]] } };
+  },
+  cutback(R) {
+    const tp = R(.6, 1), c = [R(24, 34), R(27, 32)], to = [R(8, 13), R(13, 17)], t1 = tp + dist(c, to) / 18, t2 = t1 + R(.7, 1), by = [to[0] + R(4, 7), R(4.5, 7)];
+    const to2 = [R(33, 42), R(10, 14)], t3 = t2 + dist(by, to2) / 20;
+    return { name: 'Cut-back', ev: [PASSEV(8, 11, tp, t1, to), PASSEV(11, 9, t2, t3, to2), SHOTEV(9, t3 + R(.1, .25), [to2[0], to2[1] - .6], R)],
+      att: { 8: [[0, c[0] + 2, c[1] + 4], [tp, ...c], [t3 + .6, c[0] + 5, c[1] - 9]],
+        11: [[0, R(6, 10), R(27, 30)], [tp, to[0] - 1, to[1] + R(6, 8)], [t1, ...to], [t2, ...by], [t3 + .6, by[0] + 1, by[1] - 1]],
+        9: [[0, to2[0] + R(-4, 4), R(27, 31)], [t2, to2[0] + R(-2, 2), to2[1] + R(5, 7)], [t3, ...to2], [t3 + .3, to2[0], to2[1] - .8]] } };
+  },
+  long(R) {
+    const tp = R(.5, .9), c = [R(24, 50), R(50, 56)], to = [R(26, 48), R(17, 22)], t1 = tp + dist(c, to) / 19, ts = t1 + R(.7, 1.1), sh = [to[0] + (37 - to[0]) * .4, to[1] - R(6, 8)];
+    return { name: 'Over the top', ev: [PASSEV(6, 9, tp, t1, to, 1), SHOTEV(9, ts, sh, R)],
+      att: { 6: [[0, c[0], c[1] + 2], [tp, ...c], [ts + .6, c[0], c[1] - 8]],
+        9: [[0, to[0] + R(-6, 6), R(37, 40)], [tp, to[0] + R(-3, 3), to[1] + R(12, 14.5)], [t1, ...to], [ts, ...sh], [ts + .5, sh[0], sh[1] - 1.5]] } };
+  },
+  onetwo(R) {
+    const tp = R(.5, .8), c = [R(27, 47), R(27, 31)], w = [c[0] + (R(0, 1) < .5 ? -1 : 1) * R(6, 10), R(20, 23)], t1 = tp + dist(c, w) / 17, t2 = t1 + R(.12, .3);
+    const to = [c[0] + R(-4, 4), R(12, 15)], t3 = t2 + dist(w, to) / 15, ts = t3 + R(.15, .4), sh = [to[0], to[1] - R(1, 2.5)];
+    return { name: 'One-two', ev: [PASSEV(10, 9, tp, t1, w), PASSEV(9, 10, t2, t3, to), SHOTEV(10, ts, sh, R)],
+      att: { 10: [[0, c[0], c[1] + 4], [tp, ...c], [t2, c[0] + (to[0] - c[0]) * .5, to[1] + R(5, 6.5)], [t3, ...to], [ts, ...sh], [ts + .5, sh[0], sh[1] - 1]],
+        9: [[0, w[0] + R(-2, 2), w[1] - 2], [t1, ...w], [t2, w[0], w[1]], [ts + .6, w[0] + 2, w[1] - 5]] } };
+  },
+  cross(R) {
+    const tp = R(.6, .9), c = [R(20, 30), R(30, 35)], to = [R(7, 12), R(20, 25)], t1 = tp + dist(c, to) / 18, t2 = t1 + R(.6, .9), cr = [to[0] + R(-1, 3), to[1] - R(5, 7)];
+    const to2 = [R(34, 45), R(6, 9)], t3 = t2 + dist(cr, to2) / 21;
+    return { name: 'Cross and header', ev: [PASSEV(8, 7, tp, t1, to), PASSEV(7, 9, t2, t3, to2, 1), SHOTEV(9, t3 + .06, to2, R)],
+      att: { 8: [[0, c[0], c[1] + 4], [tp, ...c], [t3 + .5, c[0] + 5, c[1] - 8]],
+        7: [[0, R(5, 9), R(31, 35)], [tp, to[0] - 1, to[1] + R(5, 7)], [t1, ...to], [t2, ...cr], [t3 + .5, cr[0], cr[1] - 2]],
+        9: [[0, to2[0] + R(-6, 2), R(24, 28)], [t2, to2[0] + R(-3, 1), to2[1] + R(5.5, 8)], [t3, ...to2], [t3 + .3, to2[0], to2[1] - .6]] } };
+  },
+  switch(R) {
+    const tp = R(.5, .8), c = [R(12, 22), R(32, 37)], to = [R(60, 66), R(15, 19)], t1 = tp + dist(c, to) / 24, t2 = t1 + R(.4, .7), sq = [to[0] - R(3, 5), to[1] - R(4, 6)];
+    const to2 = [R(35, 43), sq[1] - R(2, 4.5)], t3 = t2 + dist(sq, to2) / 21;
+    return { name: 'Switch and square', ev: [PASSEV(8, 11, tp, t1, to, 1), PASSEV(11, 9, t2, t3, to2), SHOTEV(9, t3 + R(.06, .2), [to2[0], to2[1] - .4], R)],
+      att: { 8: [[0, c[0], c[1] + 3], [tp, ...c], [t3 + .5, c[0] + 7, c[1] - 8]],
+        11: [[0, R(62, 68), R(31, 35)], [tp, to[0] + R(0, 2), to[1] + R(9, 12)], [t1, ...to], [t2, ...sq], [t3 + .5, sq[0], sq[1] - 1]],
+        9: [[0, to2[0] + R(-5, 5), R(28, 32)], [t2, to2[0] + R(-2, 2), to2[1] + R(5, 7)], [t3, ...to2], [t3 + .3, to2[0], to2[1] - .6]] } };
+  },
+  throwin(R) {
+    const tp = R(.6, .9), c = [.6, R(20, 27)], to = [R(9, 14), R(9, 14)], t1 = tp + dist(c, to) / 14, t2 = t1 + R(.4, .7), cr = [to[0] + R(3, 5), to[1] - R(3, 5)];
+    const to2 = [R(33, 41), R(8, 12)], t3 = t2 + dist(cr, to2) / 20;
+    return { name: 'Quick throw', ev: [{ ...PASSEV(2, 7, tp, t1, to, 1), throwIn: 1 }, PASSEV(7, 9, t2, t3, to2), SHOTEV(9, t3 + R(.06, .2), [to2[0], to2[1] - .4], R)],
+      att: { 2: [[0, c[0], c[1]], [tp, ...c], [t3 + .5, 5, c[1] - 6]],
+        7: [[0, to[0] - R(0, 4), to[1] + 5], [tp, to[0] - 1, to[1] + R(3, 5)], [t1, ...to], [t2, ...cr], [t3 + .5, cr[0], cr[1] - 1]],
+        9: [[0, to2[0] + R(-4, 4), R(24, 28)], [t2, to2[0] + R(-2, 2), to2[1] + R(5, 7)], [t3, ...to2], [t3 + .3, to2[0], to2[1] - .6]] } };
+  }
+};
+const PASSEV = (by, rec, t0, t1, p, loft) => ({ kind: 'pass', by: 'A' + by, rec: 'A' + rec, t0, t1, loft: !!loft });
+const SHOTEV = (by, t0, p, R) => { const x = R(0, 1) < .5 ? R(33.5, 34.6) : R(39.4, 40.5); return { kind: 'shot', by: 'A' + by, t0, t1: t0 + dist(p, [x, 0]) / 30, to: [x, -.6] }; };
+
+function attempt(seed, shape, mode, wish) {
+  const r = rng(seed), R = (a, b) => a + (b - a) * r();
+  const T = SHAPES[shape](R), flip = r() < .5;
+  const end = T.ev[T.ev.length - 1].t1, att = [], def = [];
+  for (const n in T.att) att.push({ id: 'A' + n, n: +n, team: 'A', path: T.att[n] });
+  const L = { shape, name: T.name, mode, ev: T.ev, att, def, end, seed };
+  L.byId = Object.fromEntries(att.map(p => [p.id, p]));
+  const J = journey(L), tp = T.ev[0].t0, key = T.ev.filter(e => e.kind === 'pass');
+  /* the line is judged at the pass that can be offside: the last non-throw forward pass to a runner ahead of the ball */
+  const risky = key.filter(e => !e.throwIn && at(L.byId[e.rec], e.t0)[1] < ballAt(J, e.t0)[1])[0];
+  const tl = risky ? risky.t0 : tp, rd = risky ? at(L.byId[risky.rec], tl)[1] : R(14, 18);
+  const flagged = mode === 'score' && wish === 'offside';
+  if (flagged && !risky) return null;
+  const want = !flagged ? rd - R(.25, 1.9) : rd + R(.3, .95);
+  const bx = ballAt(J, tl)[0], fin = ballAt(J, end - .3), deep = Math.floor(r() * 4);
+  const clear = (p, others) => {
+    if (p.team !== 'D' || p.n !== bad) for (const s of J) if (meet(p, s, null, rad(p) + BR).gap < .22) return false;
+    for (const q of others) for (let t = 0; t <= end; t += .2) if (dist(at(p, t), at(q, t)) < (q.team === p.team ? 4 : 2.2)) return false;
+    return true;
+  };
+  const gkx = 37 + (37 - T.ev[T.ev.length - 1].to[0]) * .25;
+  /* in attack, one defender is sent to break the move up in the wished way */
+  const bad = mode === 'score' && !flagged ? (wish === 'save' ? 1 : [3, 5, 4, 2, 6, 8][Math.floor(r() * 6)]) : 0;
+  const spoil = gk => {
+    const ss = J.filter(s => s.kind === { save: 'shot', block: 'shot', cut: 'pass', tackle: 'carry' }[wish] && s.t0 > tp - .01 && s.t1 - s.t0 > .08);
+    if (!ss.length) return null;
+    const s = ss[Math.floor(r() * ss.length)], u = s.t0 + (s.t1 - s.t0) * (s.loft ? R(.9, .98) : gk ? R(.7, .85) : wish === 'block' ? R(.2, .6) : R(.25, .85));
+    const b = ballAt(J, u), a = R(0, TAU), m = (gk ? GR : PR) + BR - R(.2, .95), p = [b[0] + Math.cos(a) * m, b[1] + Math.sin(a) * m];
+    const v = gk ? [R(-1.5, 1.5), R(-.5, .5)] : [R(-5, 5), R(-6, 1.5)];
+    return [[0, p[0] - v[0] * u, p[1] - v[1] * u], [u, ...p], [end, p[0] + v[0] * (end - u), p[1] + v[1] * (end - u)]];
+  };
+  const roles = [
+    { n: 1, gk: 1, mk: () => { const d0 = R(2.4, 5), x = 37 + (bx - 37) * .12; return [[0, x, d0], [tl, x, d0], [end, gkx + R(-1.2, 1.2), R(2, 4.5)]]; } },
+    ...[[3, 13], [5, 28], [4, 45], [2, 61]].map(([n, x], i) => ({ n, mk: () => {
+      const px = x + (bx - 37) * .38 + R(-5, 5), d = i === deep ? want : want + R(.1, 4.5), p = [px, d], drift = R(-3.5, 3.5);
+      const go = toward(p, [fin[0] + (px - fin[0]) * R(.2, .8), fin[1] + R(-4, 3)], (end - tl) * R(4, 7));
+      return [[0, px + R(-2, 2), d + drift], [tl, ...p], [end, ...go]];
+    } })),
+    ...[6, 8].map(n => ({ n, mk: () => {
+      const b = ballAt(J, tp), p = [b[0] + R(-13, 13), b[1] + R(-10, 4)], go = toward(p, [fin[0] + R(-10, 10), fin[1] + R(2, 10)], (end - tp) * R(3.5, 6.5));
+      return [[0, p[0] + R(-3, 3), p[1] + R(0, 4)], [tp, ...p], [end, ...go]];
+    } }))
+  ];
+  if (bad) roles.sort((a, b) => (b.n === bad) - (a.n === bad));
+  for (const o of roles) {
+    let p, ok = false;
+    for (let k = 0; k < 50 && !ok; k++) {
+      const path = o.n === bad ? spoil(o.gk) : o.mk();
+      if (!path) return null;
+      p = { id: 'D' + o.n, n: o.n, gk: !!o.gk, team: 'D', path };
+      ok = p.path.every(k => k[1] > 1.5 && k[1] < W - 1.5 && k[2] > 1.2 && k[2] < 61) && clear(p, [...att, ...def]);
+    }
+    if (!ok) return null;
+    def.push(p);
+  }
+  /* two supporting runners who never touch it */
+  const free = mode === 'score' ? [] : [7, 11, 8, 10, 6].filter(n => !T.att[n]).slice(0, 2);
+  for (const n of free) {
+    let p, ok = false;
+    for (let k = 0; k < 40 && !ok; k++) {
+      const a = [R(8, 66), R(20, 40)];
+      p = { id: 'A' + n, n, team: 'A', path: [[0, ...a], [end, a[0] + R(-5, 5), Math.max(6, a[1] - R(6, 14))]] };
+      ok = clear(p, [...att, ...def]);
+    }
+    if (ok) { att.push(p); L.byId[p.id] = p; }
+  }
+  for (const p of def) L.byId[p.id] = p;
+  if (flip) {
+    for (const p of [...att, ...def]) p.path = p.path.map(k => [k[0], W - k[1], k[2]]);
+    for (const e of T.ev) if (e.to) e.to = [W - e.to[0], e.to[1]];
+  }
+  /* no one runs faster than a real footballer */
+  for (const p of [...att, ...def]) for (let i = 1; i < p.path.length; i++) {
+    const a = p.path[i - 1], b = p.path[i];
+    if (b[0] - a[0] > .05 && dist([a[1], a[2]], [b[1], b[2]]) / (b[0] - a[0]) > 10.2) return null;
+  }
+  for (const p of def) delete p.box;
+  const base = play(L);
+  if (mode === 'stop' ? !base.goal : base.kind !== wish) return null;
+  /* only players who touch the ball in the move can change it */
+  L.movable = mode === 'stop' ? def : att.filter(p => T.ev.some(e => e.by === p.id || e.rec === p.id));
+  L.base = base;
+  return L;
+}
+
+function solve(L) {
+  const J = L.mode === 'stop' ? journey(L) : null;
+  if (J) return L.def.map(p => exact(L, p, J)).filter(Boolean).sort((a, b) => a.r - b.r);
+  let cap = 9, out = [];
+  for (let i = 0; i < L.routes.length; i++) cap = Math.min(cap, rough(L.routes[i], cap));
+  if (cap > 8 || cap < .31) return [];
+  L.routes.forEach((R, route) => {
+    const e = R.ev[R.key];
+    for (const [p, aim] of [...R.movable.map(p => [p]), [R.byId[e.rec], [e.t0, e.t1]]]) {
+      const s = search(R, p, cap, aim);
+      if (s) { out.push({ ...s, route }); cap = Math.min(cap, s.r); }
+    }
+  });
+  return out.sort((a, b) => a.r - b.r);
+}
+/* a quick look round each player: the rough size of the smallest winning nudge, .3 if it is too easy */
+function rough(R, cap) {
+  for (let m = .3; m <= 1.81 && m < cap; m += .25) for (const p of R.movable) for (let i = 0; i < 16; i++)
+    if (scores(R, { id: p.id, dx: Math.cos(i / 16 * TAU) * m, dd: Math.sin(i / 16 * TAU) * m })) return m;
+  return 9;
+}
+
+/* ---------- Choosing the pass ----------
+   The pass before the break can go to any teammate. Whoever gets it drives at goal and shoots. */
+function routeTo(L, k, q) {
+  const e = L.ev[k], by = at(L.byId[e.by], e.t0), from = [by[0], by[1] + FEET];
+  let t1 = e.t0 + .8, to, len;
+  for (let i = 0; i < 14; i++) { const p = at(q, t1); to = [p[0], p[1] + FEET]; len = dist(from, to); t1 = e.t0 + len / (len > 26 ? 20 : 18); }
+  if (len < 6 || len > 46) return null;
+  const p = at(q, t1), far = Math.max(1, Math.min(13, p[1] - 13)), spot = toward(p, [37 + (p[0] - 37) * .4, p[1] - far], Math.max(far, 1)), ts = t1 + Math.max(.2, dist(p, spot) / 7.6);
+  const path = [...q.path.filter(n => n[0] < t1 - .02), [t1, ...p], [ts, ...spot], [ts + .5, spot[0], Math.max(2, spot[1] - 1)]];
+  const man = { ...q, path }, att = L.att.map(a => a === q ? man : a), gk = L.def.find(d => d.gk), kx = at(gk, ts)[0];
+  const hit = [kx > 37 ? 33.9 : 40.1, 0], end = ts + dist(spot, hit) / 30;
+  const ev = [...L.ev.slice(0, k), { ...e, rec: q.id, t1, loft: len > 26 || !!e.throwIn }, { kind: 'shot', by: q.id, t0: ts, t1: end, to: [hit[0], -.6] }];
+  const R = { ...L, ev, att, end, key: k, byId: { ...L.byId, [q.id]: man } };
+  R.movable = att.filter(a => ev.some(v => v.by === a.id || v.rec === a.id));
+  return R;
+}
+const landing = R => { const e = R.ev[R.key], p = at(R.byId[e.rec], e.t1); return [p[0], p[1] + FEET]; };
+/* Find supporting runners that make the choice of pass worth having. None of the passes may score by itself. */
+function addRoutes(L, seed, own) {
+  const r = rng(hash(seed + '#')), R = (a, b) => a + (b - a) * r(), wantAlt = r() < .6;
+  const chain = L.movable, J = journey(L), nums = [7, 11, 8, 10, 6].filter(n => !chain.some(p => p.n === n)).slice(0, 2);
+  const brk = L.base.ev, k = brk.kind === 'pass' && L.base.kind !== 'tackle' ? L.ev.indexOf(brk) : L.ev.indexOf(brk) - 1;
+  const e = L.ev[k], bx = at(L.byId[e.by], e.t0);
+  for (const p of L.def) { const z = p.path[p.path.length - 1]; p.path.push([L.end + 1.8, ...(p.gk ? [z[1], z[2]] : toward([z[1], z[2]], [37 + (z[1] - 37) * .3, 10], 7))]); delete p.box; }
+  for (let j = 0; j < 60; j++) {
+    const extra = [];
+    for (const n of nums) for (let q = 0; q < 12; q++) {
+      const a = [R(6, 68), Math.max(13, Math.min(44, bx[1] + R(-14, 6)))], z = [a[0] + R(-5, 5), Math.max(9, a[1] - R(5, 13))];
+      const p = { id: 'A' + n, n, team: 'A', path: [[0, ...a], [L.end, ...z]] };
+      let ok = z[0] > 3 && z[0] < 71 && J.every(s => meet(p, s, null, PR + BR).gap > .3);
+      for (const o of [...L.def, ...chain, ...extra]) for (let t = 0; t <= L.end && ok; t += .25) if (dist(at(p, t), at(o, t)) < 3) ok = false;
+      if (ok) { extra.push(p); break; }
+    }
+    if (extra.length < 2) continue;
+    const M = { ...L, att: [...chain, ...extra], key: k, movable: chain, byId: { ...L.byId } };
+    for (const p of extra) M.byId[p.id] = p;
+    M.routes = [M];
+    let fair = true;
+    for (const q of M.att) {
+      if (q.id === e.by || q.id === e.rec) continue;
+      const N = routeTo(M, k, q);
+      if (!N || M.routes.some(o => dist(landing(o), landing(N)) < 4.5)) continue;
+      const free = rough(N, .31);
+      if (play(N).goal || free < 9) { if (chain.includes(q)) continue; fair = false; break; }
+      M.routes.push(N);
+    }
+    if (!fair || M.routes.length < 3) continue;
+    if (wantAlt && j < 40 && !M.routes.slice(1).some(N => rough(N, own - .06) < own - .06)) continue;
+    return M;
+  }
+  return null;
+}
+
+/* a winning spot must be hittable by hand: going a little too far, or a little to either side, still wins */
+function roomy(R, b) {
+  const ux = b.g.dx / b.r, uy = b.g.dd / b.r;
+  for (const [f, w] of [[.05, 0], [.12, 0], [.2, 0], [.12, .08], [.12, -.08]])
+    if (!scores(R, { ...b.g, dx: ux * (b.r + f) - uy * w, dd: uy * (b.r + f) + ux * w })) return false;
+  return true;
+}
+/* Keep drawing from the seed until a goal is fair: solvable, not trivial, with real alternatives.
+   wish is the kind of answer we would like; it is dropped if the seed is slow to give one.
+   lo/hi: the range the shortest move must fall in, so the five goals get harder one by one. */
+function makeGoal(seed, shape, mode, wish, lo, hi) {
+  lo = lo || .3; hi = hi || 1.8;
+  for (let i = 0; i < 6000; i++) {
+    /* if the wanted band is slow to come, widen it rather than give up */
+    const a = i < 2500 ? lo : .3, b = i < 2500 ? hi : 1.8;
+    let L = attempt(hash(seed + ':' + i), shape, mode, wish);
+    if (!L) continue;
+    if (mode === 'score') {
+      const own = rough(L, 9);
+      if (own < .31) continue;
+      L = addRoutes(L, seed + i, Math.min(own, 1.8));
+      if (!L) continue;
+    } else L.routes = [L];
+    const s = solve(L);
+    if (!s.length || s[0].r < a || s[0].r > b) continue;
+    if (mode === 'stop') {
+      if (s.length < 3 || s[1].r - s[0].r < .12) continue;
+      const k = s[0].p.gk ? 'keeper' : s[0].res.kind;
+      if (i < 600 && wish && k !== wish) continue;
+      if (k === 'keeper' && wish !== 'keeper') continue;
+      /* a winning spot must be hittable by hand: a hair further still wins */
+      const u = s[0].r + .03, gg = { id: s[0].g.id, dx: s[0].g.dx / s[0].r * u, dd: s[0].g.dd / s[0].r * u };
+      if (play(L, gg).goal) continue;
+    }
+    if (mode === 'score' && !roomy(L.routes[s[0].route], s[0])) continue;
+    for (const R of L.routes) { R.best = s[0]; R.routes = L.routes; }
+    L.tries = i + 1;
+    return L;
+  }
+  return null;
+}
+/* Five goals for a key. Defend: goals to stop. Attack: moves that broke down, to turn into goals.
+   Defend goals get harder from 1 to 5: the shortest move gets smaller, so it is harder to find. */
+const BANDS = [[.9, 1.8], [.7, 1.5], [.5, 1.25], [.4, 1.05], [.3, .9]];
+function fixtures(key, attack) {
+  if (attack) return attackFixtures(key);
+  const r = rng(hash(key)), mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const wishes = mix(['offside', 'cut', 'tackle', r() < .5 ? 'block' : 'keeper']);
+  const save = 1 + Math.floor(r() * 4), used = [], pool = mix(Object.keys(SHAPES));
+  const fit = { offside: ['through', 'long', 'onetwo', 'cutback', 'switch', 'cross'], tackle: ['through', 'long', 'cross', 'cutback', 'switch', 'throwin'], cut: ['through', 'cutback', 'switch', 'onetwo', 'throwin', 'cross'], block: pool, keeper: pool, stand: ['through', 'long', 'onetwo', 'cutback'] };
+  const slots = [0, 1, 2, 3, 4].map(i => i === save ? 'stand' : wishes.pop());
+  const out = [];
+  for (const i of [save, 0, 1, 2, 3, 4]) {
+    if (out[i]) continue;
+    const w = slots[i], shape = pool.find(s => !used.includes(s) && fit[w].includes(s)) || pool.find(s => !used.includes(s));
+    used.push(shape);
+    out[i] = { seed: key + '/' + i, shape, mode: 'stop', wish: w, lo: BANDS[i][0], hi: BANDS[i][1] };
+  }
+  out[save].wish = ['cut', 'tackle', 'offside'][Math.floor(r() * 3)];
+  return out;
+}
+function attackFixtures(key) {
+  const r = rng(hash(key)), mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pool = mix(Object.keys(SHAPES).filter(s => s !== 'throwin')), used = [];
+  const fit = { tackle: ['long', 'through', 'cross', 'cutback', 'switch'], cut: ['through', 'cutback', 'switch', 'onetwo', 'cross'], offside: pool, block: pool, save: pool };
+  const wishes = ['tackle', 'cut', 'offside', r() < .5 ? 'block' : 'save', ['cut', 'tackle', 'offside', 'block'][Math.floor(r() * 4)]];
+  return mix(wishes.map(w => { const shape = pool.find(s => !used.includes(s) && fit[w].includes(s)) || pool.find(s => !used.includes(s)); used.push(shape); return { shape, mode: 'score', wish: w }; }))
+    .map((f, i) => ({ ...f, seed: key + '/' + i }));
+}
+
+/* ---------- Attack: build your own play ----------
+   You draw each attacker's run and choose the passes. Attackers follow your plan exactly.
+   Defenders react, zonally: they hold a shape that shifts with the ball, pick up anyone who runs
+   into their area, the nearest one presses the ball, the back four hold the offside line,
+   and anyone goes for a pass or shot he can reach. */
+const RUN = 8.5, DRIB = 6.5, DV = 7, INT = 4.5, GKV = 6, DIVE = 4, GKR = .25, GKHAND = .9, BODY = 1.1, PASS = 22, LOFT = 17, SHOT = 28;
+const DT = .05, REACT = .4, PRESS = .3, CTRL = .25, REACH = 20, TACKLE = 1.8, MARK = 2.5, ZONE = 7, SHIFT = .45, GOALC = [37, 0];
+const unit = (a, b) => { const l = dist(a, b) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
+const inside = p => [Math.max(1.5, Math.min(W - 1.5, p[0])), Math.max(1.5, Math.min(60, p[1]))];
+const stepTo = (p, q, s) => { const l = dist(p, q); return l <= s ? [q[0], q[1]] : [p[0] + (q[0] - p[0]) / l * s, p[1] + (q[1] - p[1]) / l * s]; };
+/* a run can be at most REACH yards long and stays on the pitch */
+const runEnd = (from, to) => inside(stepTo(from, to, REACH));
+const shotX = x => Math.max(33.6, Math.min(40.4, x));
+
+function flight(f, s) {
+  const u = Math.max(0, Math.min(1, (s - f.t0) / (f.t1 - f.t0 || 1)));
+  return [f.from[0] + (f.to[0] - f.from[0]) * u, f.from[1] + (f.to[1] - f.from[1]) * u, f.loft ? 4 * u * (1 - u) : 0, u];
+}
+const touchable = (f, s) => { const u = flight(f, s)[3]; return !f.loft || u < .15 || u > .85; };
+
+/* plan = { runs: {id: [x, d]}, passes: [receiver ids in order], shot: x on the goal line }
+   o.rec keeps every frame for the replay. o.ghost ignores contacts, to show the plan's timing. */
+function simulate(S, plan, o = {}) {
+  const A = S.att.map(a => ({ id: a.id, n: a.n, p: a.p.slice(), end: (plan.runs[a.id] || a.p).slice(), hist: [a.p.slice()] }));
+  const D = S.def.map(d => ({ id: d.id, n: d.n, gk: !!d.gk, p: d.p.slice(), home: d.p.slice(), r: d.gk ? GR : PR, back: false }));
+  const aBy = Object.fromEntries(A.map(a => [a.id, a])), out = D.filter(d => !d.gk), b0 = aBy[S.holder].p.slice();
+  let presser = null;
+  [...out].sort((x, y) => x.p[1] - y.p[1]).slice(0, 4).forEach(d => d.back = true);
+  const line0 = Math.min(...out.filter(d => d.back).map(d => d.p[1]));
+  let t = 0, got = 0, holder = aBy[S.holder], ready = CTRL, ci = 0, ball = null, last = holder, close = 9, closeBy = null, end = null;
+  const ev = [], frames = [];
+  const snap = () => { if (o.rec) { const b = ball ? flight(ball, t) : [holder.p[0], holder.p[1], 0]; frames.push({ a: A.map(a => a.p.slice()), d: D.map(d => d.p.slice()), b: b.slice(0, 3), h: holder ? holder.id : null }); } };
+  const lag = Math.round(REACT / DT);
+  snap();
+  while (!end && t < 15) {
+    t += DT;
+    for (const a of A) { a.p = stepTo(a.p, a.end, (a === holder ? DRIB : RUN) * DT); a.hist.push(a.p.slice()); }
+    /* the man on the ball plays when he reaches the end of his arrow */
+    if (holder && t >= ready && dist(holder.p, holder.end) < 1e-6) {
+      const from = holder.p.slice();
+      if (ci < plan.passes.length) {
+        const rcv = aBy[plan.passes[ci]], fut = s => stepTo(rcv.p, rcv.end, RUN * s);
+        let loft = false, s1 = 0;
+        for (const sp of [PASS, LOFT]) {
+          let lo = 0, hi = 0;
+          for (let s = .02; s <= 8; s += .02) { if (dist(fut(s), from) <= sp * s) { hi = s; break; } lo = s; }
+          for (let k = 0; k < 12; k++) { const m = (lo + hi) / 2; dist(fut(m), from) <= sp * m ? hi = m : lo = m; }
+          s1 = hi; loft = sp === LOFT;
+          if (dist(fut(hi), from) <= 26) break;
+        }
+        const ds = D.map(d => d.p[1] - d.r).sort((x, y) => x - y), line = ds[1], rd = rcv.p[1] - PR, by = Math.min(line, from[1] - BR) - rd;
+        const flag = by > 1e-9 && rcv.p[1] < HALF ? { rcv: rcv.id, by, line } : null;
+        ball = { from, to: fut(s1), t0: t, t1: t + s1, loft, rcv, kind: 'pass', by: holder.id, flag };
+      } else if (plan.shot === null || plan.shot === undefined) {
+        end = { kind: 'unfinished' }; break;
+      } else {
+        const to = [plan.shot, -.6];
+        ball = { from, to, t0: t, t1: t + dist(from, to) / SHOT, loft: false, rcv: null, kind: 'shot', by: holder.id };
+      }
+      ev.push({ kind: ball.kind, t0: ball.t0, t1: ball.t1, from: ball.from, to: ball.to, loft: ball.loft, by: ball.by, rcv: ball.rcv && ball.rcv.id, flag: ball.flag || null });
+      last = holder; holder = null;
+    }
+    /* defenders */
+    const bp = ball ? flight(ball, t) : holder.p, LD = holder ? Math.min(line0, Math.max(5, holder.p[1] - 9)) : 0;
+    /* the nearest outfield man presses the ball, once the new holder has had a moment */
+    if (!holder) presser = null;
+    else if (t - got >= PRESS) {
+      const near = out.map(d => [dist(d.p, holder.p), d]).sort((x, y) => x[0] - y[0])[0];
+      if (!presser || near[1] !== presser && near[0] < dist(presser.p, holder.p) - 2) presser = near[0] < 14 ? near[1] : null;
+    }
+    const seen = A.map(a => a.hist[Math.max(0, a.hist.length - 1 - lag)]);
+    for (const d of D) {
+      let target = null, v = d.gk ? GKV : DV;
+      if (ball && t - ball.t0 >= (ball.rcv ? REACT : d.gk ? GKR : .3)) {
+        /* go for the first point of the ball's path he can reach in time. Worked out every 0.1 s. */
+        if (d.it === undefined || d.itb !== ball || ++d.itn >= 2) {
+          d.itb = ball; d.itn = 0; d.it = null;
+          const sp = d.gk && !ball.rcv ? DIVE : INT, reach = (d.gk ? GKHAND : BODY) + BR, T = ball.t1 - ball.t0;
+          const fx = ball.from[0], fy = ball.from[1], vx = (ball.to[0] - fx) / T, vy = (ball.to[1] - fy) / T;
+          for (let s = t; s <= ball.t1 + 1e-9; s += .1) {
+            const u = (s - ball.t0) / T;
+            if (ball.loft && u >= .15 && u <= .85) continue;
+            const qx = fx + vx * (s - ball.t0), qy = fy + vy * (s - ball.t0);
+            if (qy < -.2) break;
+            const dd = Math.hypot(d.p[0] - qx, d.p[1] - qy);
+            if (dd - reach > sp * (s - t) + 1e-9) continue;
+            if (ball.rcv && dd >= dist(stepTo(ball.rcv.p, ball.rcv.end, RUN * (s - t)), [qx, qy])) continue;
+            d.it = [qx, qy]; d.itv = sp; break;
+          }
+        }
+        if (d.it) { target = d.it; v = d.itv; }
+      }
+      if (!target) {
+        if (d.gk) {
+          if (holder && dist(holder.p, GOALC) < 10) target = holder.p;
+          else { const u = unit(GOALC, bp); target = [37 + u[0] * 1.4, Math.max(.8, u[1] * 1.4)]; }
+        } else if (d === presser) target = holder.p;
+        else {
+          /* hold the shape, shifted toward the ball */
+          const z = [d.home[0] + (bp[0] - b0[0]) * SHIFT, d.back ? (holder ? LD + (d.home[1] - line0) : Math.max(4, d.home[1] - 6)) : d.home[1] + (bp[1] - b0[1]) * .6];
+          /* pick up the most dangerous man in the area, from where he was a moment ago */
+          let best = null, bv = 0;
+          A.forEach((a, i) => { if (a === holder) return; const w = 1 - dist(seen[i], z) / ZONE; if (w > bv) { bv = w; best = seen[i]; } });
+          target = z;
+          if (best) { const u = unit(best, GOALC), m = [best[0] + u[0] * MARK, best[1] + u[1] * MARK], w = Math.min(1, bv * 1.6); target = [z[0] + (m[0] - z[0]) * w, z[1] + (m[1] - z[1]) * w]; }
+          if (d.back && holder) target[1] = Math.max(target[1], LD);
+        }
+      }
+      d.p = inside(stepTo(d.p, target, v * DT));
+    }
+    /* contacts */
+    if (holder) for (const d of D) {
+      const gap = dist(d.p, holder.p) - (d.gk ? GR + .4 : TACKLE);
+      if (gap < close) { close = gap; closeBy = d.id; }
+      if (gap <= 0 && !o.ghost) { end = { kind: d.gk ? 'claim' : 'tackle', by: d.id, who: holder.id }; break; }
+    }
+    if (ball && !end && (!ball.loft || Math.abs((t - ball.t0) / (ball.t1 - ball.t0) - .5) > .35)) {
+      const q = flight(ball, t), mine = ball.rcv ? dist(ball.rcv.p, q) : -99;
+      for (const d of D) {
+        /* the receiver gets to a ball before a defender who is further from it */
+        const gap = Math.max(dist(d.p, q) - ((d.gk ? GKHAND : BODY) + BR), mine - dist(d.p, q));
+        if (gap < close) { close = gap; closeBy = d.id; }
+        if (gap <= 0 && !o.ghost && q[1] > -.2) { end = { kind: ball.rcv ? 'cut' : d.gk ? 'save' : 'block', by: d.id, who: ball.by, rcv: ball.rcv && ball.rcv.id }; break; }
+      }
+    }
+    if (!end && ball && t >= ball.t1) {
+      if (ball.rcv) {
+        if (ball.flag && !o.ghost) end = { kind: 'offside', who: ball.rcv.id, flag: ball.flag };
+        else { holder = ball.rcv; ready = t + CTRL; got = t; ci++; ball = null; }
+      } else end = { kind: 'goal', who: ball.by };
+    }
+    snap();
+  }
+  end = end || { kind: 'stuck' };
+  return { ...end, goal: end.kind === 'goal', t, close: Math.max(0, close), closeBy, ev, frames, line0 };
+}
+
+/* a starting moment: our No. 10 has the ball about 35 yards out */
+function scene(seed) {
+  const r = rng(seed), R = (a, b) => a + (b - a) * r(), line = R(14, 20), h = [R(24, 50), R(30, 40)];
+  const att = [[10, h], [9, [R(30, 44), line + R(1.5, 4)]], [7, [R(5, 14), R(line + 2, 30)]], [11, [R(60, 69), R(line + 2, 30)]], [8, [h[0] + R(-17, -8), h[1] + R(-9, 1)]], [6, [h[0] + R(8, 17), h[1] + R(-9, 1)]]];
+  const def = [[1, [37, R(1.5, 3)]], [3, [R(12, 21), line + R(-1, 1)]], [5, [R(27, 34), line + R(-.8, .8)]], [4, [R(40, 47), line + R(-.8, .8)]], [2, [R(53, 62), line + R(-1, 1)]], [6, [h[0] + R(-8, -1), h[1] - R(4, 8)]], [8, [h[0] + R(1, 8), h[1] - R(5, 10)]]];
+  const flip = r() < .5, fx = p => flip ? [W - p[0], p[1]] : p;
+  const S = { holder: 'A10', att: att.map(([n, p]) => ({ id: 'A' + n, n, p: fx(p) })), def: def.map(([n, p]) => ({ id: 'D' + n, n, gk: n === 1, p: fx(p) })) };
+  const all = [...S.att, ...S.def];
+  for (const a of all) { if (a.p[0] < 3 || a.p[0] > W - 3) return null; for (const b of all) if (a !== b && dist(a.p, b.p) < 3.5) return null; }
+  return S;
+}
+/* the sort of play a person might try: forward runs, one to three passes, a shot from the last man */
+function randomPlan(S, r) {
+  const runs = {}, passes = [];
+  for (const a of S.att) {
+    const mine = a.id === S.holder;
+    if (r() < (mine ? .3 : .8)) { const g = -Math.PI / 2 + (r() - .5) * 2.4, l = mine ? 2 + r() * 5 : 4 + r() * 16; runs[a.id] = runEnd(a.p, [a.p[0] + Math.cos(g) * l, a.p[1] + Math.sin(g) * l]); }
+  }
+  let cur = S.holder;
+  for (let k = 1 + Math.floor(r() * 3); k > 0; k--) { const o = S.att.filter(a => a.id !== cur); cur = o[Math.floor(r() * o.length)].id; passes.push(cur); }
+  const x = r() < .5 ? 33.6 + r() * 1.2 : 39.2 + r() * 1.2;
+  return { runs, passes, shot: x };
+}
+/* Keep drawing until a moment is as hard as wanted: the share of random plays that score */
+const LEVELS = [[.05, .12], [.025, .05], [.01, .025]];
+function makeScene(seed, level) {
+  const [lo, hi] = LEVELS[level];
+  let easiest = null;
+  for (let i = 0; i < 300; i++) {
+    const S = scene(hash(seed + ':' + i));
+    if (!S || simulate(S, { runs: {}, passes: [], shot: 34 }).goal || simulate(S, { runs: {}, passes: [], shot: 40 }).goal) continue;
+    const r = rng(hash(seed + '#' + i)), N = 400;
+    let ok = 0, best = null, k = 0;
+    for (; k < N; k++) {
+      const P = randomPlan(S, r), res = simulate(S, P);
+      if (res.goal) {
+        ok++;
+        const v = res.close - P.passes.length * .25 - Object.keys(P.runs).length * .05;
+        if (!best || v > best.v) best = { v, plan: P };
+      }
+      /* stop early when it is clearly too easy or too hard */
+      if (k === 150 && (ok / 151 > hi * 1.8 || ok / 151 < lo * .3)) break;
+    }
+    if (best && (!easiest || Math.abs(ok / (k || 1) - lo) < Math.abs(easiest.rate - lo))) { easiest = S; S.rate = ok / (k || 1); S.example = best.plan; S.level = level; S.tries = i + 1; }
+    if (k < N || ok / N < lo || ok / N > hi) continue;
+    S.rate = ok / N; S.example = best.plan; S.level = level; S.tries = i + 1;
+    return S;
+  }
+  /* never come back empty: the nearest moment to the wanted level, so the game can't hang */
+  return easiest;
+}
+function playbook(key) {
+  return [0, 0, 1, 1, 2].map((level, i) => ({ seed: key + '/' + i, level }));
+}
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const C = { you: '#c3b2ff', them: '#f4f2ee', dark: '#1d0f38', ball: '#ff9f43', red: '#ff5c6c', line: 'rgba(195,178,255,.38)' };
+const KEY = 'overplay-half-a-yard-1';
+const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const now = new Date(), pad2 = n => String(n).padStart(2, '0');
+const today = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+const dayNo = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(2026, 11, 20)) / 864e5) + 1;
+const yd = n => n.toFixed(2);
+/* a win is never shown as shorter than it was */
+const up = n => Math.ceil(n * 100 - 1e-6) / 100;
+const blank = () => ({ runs: {}, passes: [], shot: null });
+const track = (ev, val) => { try { window.opTrack && opTrack(ev, val === undefined ? { game: 'half-a-yard' } : { game: 'half-a-yard', val }); } catch (e) {} };
+
+/* L: the defend goal on screen. S: the attack moment. plan: the play being built.
+   ghost: the plan played with nobody tackling, to show its timing. res: the play as it happened. */
+let game = null, L = null, g = null, S = null, plan = blank(), ghost = null, res = null, t = 0, phase = 'load', turn = 0, kept = null, undos = [], tried = null;
+const atk = () => game && game.side === 'attack';
+
+/* ---------- Saved progress: one slot per side, per day ---------- */
+function load() {
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  if (!d || d.day !== today) return {};
+  return d.res ? { day: d.day, defend: { res: d.res, tries: d.tries, best: d.best } } : d;
+}
+function save() {
+  if (!game || !game.daily) return;
+  const d = load();
+  d.day = today;
+  d[atk() ? 'build' : 'defend'] = atk() ? { res: game.res, tries: game.tries, plan } : { res: game.res, tries: game.tries, best: game.best };
+  try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+}
+
+/* ---------- Goals and moments are built off the main thread ---------- */
+const jobs = {};
+let worker = null;
+const local = j => setTimeout(() => { let x = null; try { x = self[j.fn](...j.args); } catch (e) {} j.done(x); }, 20);
+try {
+  worker = new Worker(URL.createObjectURL(new Blob([$('engine').textContent + '\nonmessage=e=>{let out=null;try{out=self[e.data.fn](...e.data.args)}catch(x){}postMessage({id:e.data.id,out})}'], { type: 'text/javascript' })));
+  worker.onmessage = e => { const j = jobs[e.data.id]; if (j) j.done(e.data.out); };
+  worker.onerror = () => { worker = null; for (const j of Object.values(jobs)) if (!j.ready) local(j); };
+} catch (e) { worker = null; }
+function job(fn, args) {
+  const id = fn + JSON.stringify(args);
+  if (jobs[id]) return jobs[id].p;
+  const j = jobs[id] = { fn, args };
+  j.p = new Promise(ok => j.done = x => { if (!j.ready) { j.ready = true; ok(x); } });
+  worker ? worker.postMessage({ id, fn, args }) : local(j);
+  /* if the worker goes quiet, build it here instead so the game never hangs */
+  if (worker) setTimeout(() => { if (!j.ready) local(j); }, 25000);
+  return j.p;
+}
+const fetchOne = f => atk() ? job('makeScene', [f.seed, f.level]) : job('makeGoal', [f.seed, f.shape, f.mode, f.wish, f.lo, f.hi]);
+
+/* ---------- Shared bits of the panel ---------- */
+const soft = el => { if (!RM && el.animate) el.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'ease-out' }); };
+function put(el, s, html) { if (el.innerHTML !== s) { html ? el.innerHTML = s : el.textContent = s; soft(el); } }
+const say = (a, b) => { put($('task'), a); put($('say'), b, true); };
+function acts(list) {
+  const box = $('acts');
+  while (box.children.length < 2) { const b = document.createElement('button'); b.type = 'button'; box.append(b); }
+  [...box.children].forEach((b, i) => {
+    const a = list[i];
+    b.hidden = !a; if (!a) return;
+    b.textContent = a[0]; b.onclick = a[1]; b.disabled = !!a[2]; b.className = i || a[3] ? '' : 'main';
+  });
+}
+function steps(now, done) {
+  const names = atk() ? ['Runs', 'Passes', 'Shot', 'Play it'] : ['Watch', 'Pick', 'Move', 'Play it'];
+  [...$('steps').children].forEach((li, i) => { li.textContent = names[i]; li.className = i === now ? 'now' : done && done[i] ? 'done' : ''; });
+}
+function stamp(s, cls) {
+  const el = $('stamp');
+  if (!s) return el.classList.remove('up');
+  el.className = cls || ''; el.innerHTML = `<span>${s}</span>`; void el.offsetWidth; el.classList.add('up');
+}
+function strip() {
+  const ol = $('five');
+  if (ol.children.length !== 5) ol.innerHTML = '<li></li>'.repeat(5);
+  const cur = phase === 'done' ? game.res.length - 1 : game.res.length;
+  [...ol.children].forEach((li, i) => {
+    const r = game.res[i];
+    li.className = r ? (r.won ? 'ok' : 'no') : i === cur ? 'on' : '';
+    li.textContent = r ? (atk() ? r.pts + ' pt' + (r.pts === 1 ? '' : 's') : yd(r.yd)) : i + 1;
+    i === cur ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current');
+  });
+}
+function key() {
+  $('key').innerHTML = '<span><i style="background:var(--lav)"></i>Your team</span><span><i style="background:var(--ink)"></i>Opponents</span><span><i style="background:var(--o)"></i>Ball</span>' +
+    (atk() ? '<span><s></s>Run</span><span><s class="pass"></s>Pass</span>' : '<span><s></s>Your run</span>');
+}
+
+/* ---------- Flow ---------- */
+function newGame(side, daily, from) {
+  const k = daily ? (side === 'attack' ? 'build ' : 'day ') + today : (from && from.key) || side + ' ' + Math.floor(Math.random() * 1e9);
+  from = from || {};
+  turn++; anim = null; mo = null; flash = null; trail = []; tried = null;
+  game = { side, daily, key: k, list: side === 'attack' ? playbook(k) : fixtures(k), res: from.res || [], tries: from.tries || 0, best: from.best || null };
+  plan = from.plan || blank(); undos = [];
+  $('mode').classList.toggle('atk', side === 'attack');
+  for (const b of $('mode').children) b.setAttribute('aria-pressed', b.dataset.m === side);
+  $('ctlD').hidden = side === 'attack'; $('ctlA').hidden = side !== 'attack';
+  key();
+  if (game.res.length >= 5) return finish();
+  $('end').hidden = true; $('game').hidden = false;
+  game.list.slice(game.res.length).forEach(fetchOne);
+  start();
+}
+async function start() {
+  const me = ++turn, i = game.res.length;
+  phase = 'load'; strip(); stamp(''); flash = null; anim = null; trail = []; steps(-1); tried = null;
+  if (!game.tracked) { game.tracked = 1; track('game_start', game.side + '-' + (game.daily ? 'daily' : 'extra')); }
+  const wait = setTimeout(() => { if (me === turn) { say('Setting up', (atk() ? 'Building play ' : 'Getting goal ') + (i + 1) + ' ready.'); acts([['One moment', null, 1]]); } }, 100);
+  let next = await fetchOne(game.list[i]);
+  /* a seed that gives nothing fair: draw another one */
+  for (let k = 1; !next && k < 4 && me === turn; k++) next = await fetchOne({ ...game.list[i], seed: game.list[i].seed + '+' + k });
+  clearTimeout(wait);
+  if (me !== turn) return;
+  if (!next) { say('Something went wrong', 'This one would not load. Try again.'); acts([['Try again', () => start()]]); return; }
+  const from = snap();
+  t = 0;
+  if (atk()) {
+    S = next; L = null; res = null;
+    const deep = Math.max(...[...S.att, ...S.def].map(p => p.p[1]));
+    base.z = Math.min(1, 49 / (deep + 8));
+    morph(from, .5); build();
+  } else {
+    L = next; S = null; g = kept = null;
+    /* a try saved mid-goal stays: show where he went last time */
+    const deep = Math.max(...[...L.def, ...L.att].flatMap(p => p.path.map(k => k[2])));
+    base.z = Math.min(1, 49 / (Math.max(46, Math.min(60, deep + 3)) + 3));
+    morph(from, .5); watch();
+  }
+}
+
+/* ---------- Defend ---------- */
+function watch() {
+  const me = ++turn;
+  phase = 'watch'; flash = null; stamp('');
+  say(L.name, 'Watch how the goal went in. Then you get to change it.');
+  steps(0); acts([['Skip to my turn', () => edit(), 0, 1]]); panelD();
+  run(L.base, () => setTimeout(() => { if (phase === 'watch' && me === turn) edit(); }, 900), game.res.length ? .2 : .4);
+}
+/* stay: keep the moment on screen, because a player has just been grabbed there */
+function edit(stay) {
+  turn++;
+  const from = snap();
+  if (kept) { if (!stay) g = kept; kept = null; }
+  phase = 'edit'; anim = null; flash = null; trail = []; stamp(''); strip();
+  if (!stay) { t = L.ev[0].t0; morph(from, .45); }
+  panelD(); need();
+}
+const mag = n => n ? Math.sqrt(n.dx * n.dx + n.dd * n.dd) : 0;
+/* warm or cold, never the answer: how near his new run comes to the ball (or to the offside line) */
+function warmth() {
+  const el = $('warm');
+  if (phase !== 'edit' || !g || mag(g) < .005) { el.textContent = ''; el.className = ''; return; }
+  const c = nearest(L, g), gap = c ? c.gap : 9;
+  const [s, cls] = gap < .35 ? ['Very close', 'w2'] : gap < 1.2 ? ['Getting close', 'w1'] : gap < 3 ? ['Not close', ''] : ['Far off', ''];
+  if (el.textContent !== s) { el.textContent = s; el.className = cls; }
+}
+function panelD() {
+  if (atk()) return;
+  const on = phase === 'edit', p = g && L && L.byId[g.id], m = mag(g), left = 3 - game.tries;
+  const chips = $('pickD');
+  if (L && chips.dataset.for !== L.seed + game.res.length) {
+    chips.dataset.for = L.seed + game.res.length;
+    chips.innerHTML = L.def.slice().sort((a, b) => a.n - b.n).map(d => `<button type="button" data-id="${d.id}">${d.gk ? 'GK' : d.n}</button>`).join('');
+  }
+  for (const b of chips.children) { b.setAttribute('aria-pressed', !!g && b.dataset.id === g.id); b.disabled = !on && phase !== 'after'; }
+  $('yd').firstChild.nodeValue = yd(up(m)) + ' ';
+  for (const b of $('pad').children) b.disabled = !on || !g;
+  $('resetD').disabled = !on || m < .005;
+  warmth();
+  if (!on) return;
+  steps(!g ? 1 : m < .005 ? 2 : 3, [1, !!g, m >= .005]);
+  const tries = left === 1 ? 'Last try.' : left + ' tries left.';
+  if (!g) say('Stop this goal', 'Pick one defender with the buttons below, or tap a lavender player on the pitch. ' + tries);
+  else if (m < .005) say('Move ' + (p.gk ? 'the keeper' : 'No. ' + p.n), 'Drag him in the circle, drag him on the pitch, or use the arrows. Use the slider to check any moment. ' + tries);
+  else say(yd(up(m)) + ' yards', 'Happy with it? Press <b>Play it</b>. Smaller moves score better. ' + tries);
+  acts([['Play it', tryIt, m < .005], ...(game.best ? [['Keep ' + yd(game.best.yd) + ' yd', settleD]] : [])]);
+}
+const tag = p => p.gk ? 'the keeper' : 'No. ' + p.n;
+const Tag = p => p.gk ? 'The keeper' : 'No. ' + p.n;
+function story(r) {
+  const p = r.p && Tag(r.p), n = r.ev && r.ev.throwIn ? 'throw' : 'pass';
+  return { goal: 'Nobody gets near it.', cut: `${p} cuts out the ${n}.`, tackle: `${p} takes the ball off ${r.ev && tag(L.byId[r.ev.by])}.`, block: `${p} blocks the shot.`, save: `${p} gets across and saves it.`,
+    offside: r.flag && `${Tag(r.flag.rec)} is offside by ${yd(Math.max(.01, r.flag.by))} yd when the pass is played.` }[r.kind] || '';
+}
+const WORD = { goal: 'Goal', cut: 'Cut out', tackle: 'Tackled', block: 'Blocked', save: 'Saved', offside: 'Offside', claim: 'Keeper’s ball', stuck: 'No goal', unfinished: 'No goal' };
+function verdictD(r, d) {
+  const best = game.best && game.best.yd < d ? ' Your best is still ' + yd(game.best.yd) + ' yd.' : '';
+  if (won(L, r)) return story(r) + best;
+  const c = nearest(L, g), me = Tag(L.byId[g.id]);
+  if (!c || c.gap > 4) return `It still goes in. ${me} was never close to it.`;
+  const by = yd(up(c.gap));
+  return `It still goes in. ${me} ` + { carry: `was ${by} yd from tackling ${tag(L.byId[c.ev.by])}.`, pass: `was ${by} yd from cutting out the ${c.ev.throwIn ? 'throw' : 'pass'}.`, shot: `was ${by} yd from the shot.`, offside: `still played ${c.ev.rec && tag(L.byId[c.ev.rec])} onside by ${by} yd.` }[c.kind];
+}
+function tryIt() {
+  if (phase !== 'edit' || mag(g) < .005) return;
+  turn++;
+  const from = snap(), me = L.byId[g.id], r = play(L, g), ok = won(L, r), d = up(mag(g));
+  phase = 'run'; game.tries++; tried = { ...g };
+  if (ok && (!game.best || d < game.best.yd)) game.best = { yd: d, n: me.n, g: { ...g } };
+  save(); steps(3, [1, 1, 1]);
+  say(Tag(me) + ', ' + yd(d) + ' yd', 'Same goal, one change.');
+  acts([['Skip', () => { if (anim) anim.skip = true; need(); }, 0, 1]]); panelD();
+  morph(from, .4);
+  run(r, () => {
+    const left = 3 - game.tries;
+    phase = 'after'; steps(-1, [1, 1, 1, 1]); panelD();
+    say(ok ? 'Goal stopped' : 'Still a goal', verdictD(r, d));
+    if (!left) acts([['See the shortest move', settleD]]);
+    else if (ok) acts([['Keep ' + yd(game.best.yd) + ' yd', settleD], [`Go shorter (${left} left)`, () => edit()]]);
+    else acts([[left === 1 ? 'Last try' : `Try again (${left} left)`, () => edit()], ...(game.best ? [['Keep ' + yd(game.best.yd) + ' yd', settleD]] : [])]);
+  }, .15);
+}
+function settleD() {
+  turn++;
+  const b = game.best, s = L.best, par = Math.min(up(s.r), b ? b.yd : 9);
+  game.res.push({ yd: b ? b.yd : MAX, won: !!b, par, name: L.name, who: Tag(s.p), kind: s.res.kind, by: b ? b.n : 0 });
+  /* in the replay of the shortest move, your best move shows as a ghost */
+  tried = b && b.g ? { ...b.g } : tried;
+  game.best = null; game.tries = 0; phase = 'done'; save(); strip(); stamp('');
+  const why = s.res.kind === 'offside' ? `Moving ${tag(s.p)} up leaves ${tag(s.res.p)} offside.` : story(s.res);
+  say(b && b.yd - par < .011 ? 'You found the shortest' : `Shortest: ${yd(par)} yd`, `${why} ${b ? 'You took ' + yd(b.yd) + '.' : 'This one costs you 3.00.'}`);
+  const last = game.res.length >= 5, show = d => { const from = snap(); g = { ...s.g }; phase = 'done'; stamp(''); panelD(); morph(from, .45); run(s.res, null, d); };
+  acts([[last ? 'See your total' : 'Next goal', () => { anim = null; last ? finish(true) : start(); }], ['Watch it', () => show(.1)]]);
+  steps(-1, [1, 1, 1, 1]);
+  show(.5);
+}
+
+/* ---------- Attack: build a play ---------- */
+var who = id => S.att.find(a => a.id === id);
+const holderNow = () => plan.passes.length ? plan.passes[plan.passes.length - 1] : S.holder;
+const corner = x => x < 35.6 ? 'left corner' : x > 38.4 ? 'right corner' : 'middle';
+function change(fn) {
+  undos.push(JSON.stringify(plan));
+  if (undos.length > 60) undos.shift();
+  fn(); replan();
+}
+function replan() { ghost = simulate(S, plan, { ghost: true, rec: true }); save(); panelA(); need(); }
+function build(stay) {
+  turn++;
+  phase = 'build'; anim = null; flash = null; trail = []; stamp(''); res = null; strip();
+  if (!stay) t = 0;
+  replan();
+}
+function playline(P) {
+  const runs = Object.keys(P.runs).length, shot = P.shot !== null && P.shot !== undefined;
+  const pl = [`<span class="ball">No. ${who(S.holder).n}</span>`, ...P.passes.map(id => `<em>→</em><span>No. ${who(id).n}</span>`),
+    shot ? `<em>→</em><span class="shot">Shot, ${corner(P.shot)}</span>` : '<em>→</em><span class="todo">tap the goal</span>'].join('');
+  put($('playline'), pl + (runs ? `<em>· ${runs} run${runs > 1 ? 's' : ''} drawn</em>` : ''), true);
+}
+function panelA() {
+  if (!atk() || !S) return;
+  const on = phase === 'build', runs = Object.keys(plan.runs).length, n = plan.passes.length, shot = plan.shot !== null, left = 3 - game.tries;
+  if (on || phase === 'run' || phase === 'after') playline(plan);
+  $('undo').disabled = !on || !undos.length; $('clearA').disabled = !on || !runs && !n && !shot;
+  if (!on) return;
+  steps(!runs ? 0 : !n ? 1 : !shot ? 2 : 3, [runs > 0, n > 0, shot]);
+  const off = ghost && ghost.ev.find(e => e.flag), tries = left === 1 ? 'Last try.' : left + ' tries left.';
+  const last = who(holderNow());
+  if (!runs && !n && !shot) say('Build your play', `<b>No. ${who(S.holder).n}</b> has the ball. Start by dragging any lavender player to draw where he runs. ` + tries);
+  else if (!n && !shot) say('Now the passes', `Tap the teammates you want to pass to, in order. Or tap the goal to shoot straight away. ` + tries);
+  else if (!shot) say('Finish it', `Tap a spot inside the goal. <b>No. ${last.n}</b> shoots there when he reaches the end of his arrow. ` + tries);
+  else if (off) say('Watch the offside line', `<b>No. ${who(off.flag.rcv).n}</b> is offside when the pass is played. Shorten his run or pass sooner. ` + tries);
+  else say('Ready', 'Press <b>Play it</b> to see how the defence reacts. You can still change anything. ' + tries);
+  acts([[shot ? 'Play it' : 'Aim the shot first', playA, !shot], ['Preview', previewA, 0, 1]]);
+}
+function previewA() {
+  if (phase !== 'build') return;
+  t = 0; anim = { end: ghost.t, done: () => { anim = null; }, hold: 0, sp: .3, ghost: true }; need();
+}
+function verdictA(r) {
+  const D = id => { const d = S.def.find(x => x.id === id); return d.gk ? 'The keeper' : 'No. ' + d.n; };
+  const A = id => 'No. ' + who(id).n;
+  const say = {
+    goal: () => `Goal. The closest a defender got was ${yd(r.close)} yd.`,
+    cut: () => `${D(r.by)} cuts out the pass to ${A(r.rcv)}.`, tackle: () => `${D(r.by)} wins the ball off ${A(r.who)}.`, claim: () => `The keeper comes out and takes it off ${A(r.who)}.`,
+    block: () => `${D(r.by)} blocks ${A(r.who)}'s shot.`, save: () => `The keeper saves ${A(r.who)}'s shot. Try to shoot from closer, or into the other corner.`,
+    offside: () => `${A(r.who)} is offside by ${yd(Math.max(.01, r.flag.by))} yd when the pass is played.`, stuck: () => 'The play never finished.'
+  }[r.kind];
+  return say ? say() : '';
+}
+function playA() {
+  if (phase !== 'build' || plan.shot === null) return;
+  turn++;
+  const from = snap();
+  phase = 'run'; game.tries++; save();
+  res = simulate(S, plan, { rec: true });
+  steps(3, [1, 1, 1]);
+  say('Here it goes', 'Same moment, your play. Watch the defence react.');
+  acts([['Skip', () => { if (anim) anim.skip = true; need(); }, 0, 1]]); panelA();
+  morph(from, .3);
+  run(res, () => {
+    const left = 3 - game.tries;
+    phase = 'after'; steps(-1, [1, 1, 1, 1]); panelA();
+    if (res.goal) return settleA(true);
+    say('No goal', verdictA(res));
+    acts(left ? [[left === 1 ? 'Change the play (last try)' : `Change the play (${left} left)`, () => build(true)], ['Watch again', () => rerun(res)]] : [['See one way through', () => settleA(false)], ['Watch again', () => rerun(res)]]);
+  }, .1);
+}
+function rerun(r) { const from = snap(); stamp(''); morph(from, .3); run(r, null, .1); }
+function settleA(won) {
+  turn++;
+  const i = game.res.length, pts = won ? 4 - game.tries : 0;
+  game.res.push({ pts, won, name: 'Play ' + (i + 1), tries: game.tries, kind: won ? 'goal' : res.kind });
+  playline(won ? plan : S.example);
+  game.tries = 0; phase = 'done'; plan = blank(); undos = []; save(); strip();
+  const last = game.res.length >= 5, nextB = [last ? 'See your total' : 'Next play', () => { anim = null; last ? finish(true) : start(); }];
+  steps(-1, [1, 1, 1, 1]);
+  if (won) {
+    say(pts === 3 ? 'Goal, first time' : 'Goal', verdictA(res) + ` ${pts} point${pts > 1 ? 's' : ''}.`);
+    const mine = res; acts([nextB, ['Watch again', () => rerun(mine)]]);
+  } else {
+    const ex = simulate(S, S.example, { rec: true });
+    say('One way through', 'Not this time, so here is a play that works. No points for this one.');
+    res = ex; acts([nextB, ['Watch again', () => rerun(ex)]]);
+    stamp(''); morph(snap(), .3); run(ex, null, .4);
+  }
+}
+
+/* ---------- End of the day ---------- */
+function finish(fresh) {
+  turn++; phase = 'end'; anim = null;
+  $('game').hidden = true; $('end').hidden = false;
+  const a = atk(), n = game.res.filter(r => r.won).length, o = a ? 'defend' : 'attack', od = load()[a ? 'defend' : 'build'], odone = od && od.res && od.res.length >= 5;
+  $('endh').textContent = (a ? 'Attack' : 'Defence') + (game.daily ? ', day ' + dayNo : ', extra');
+  let val;
+  if (a) {
+    const pts = game.res.reduce((s, r) => s + r.pts, 0);
+    val = pts + '/15';
+    $('total').innerHTML = pts + '<small>/ 15</small>';
+    $('endsay').textContent = `You scored ${n} of 5.` + (game.daily ? ' New plays at midnight.' : " Extra plays don't change your daily score.");
+    const f = game.res.filter(r => r.pts === 3).length;
+    $('endbest').innerHTML = f ? `<b>${f}</b> scored at the first try.` : '';
+    $('rows').innerHTML = game.res.map(r => `<li><div class="t"><span>${r.name}</span><span>${r.pts} pts</span></div><div class="b me${r.won ? '' : ' x'}" style="width:${(r.won ? r.pts : 3) / 3 * 100}%"></div><div class="s">${r.won ? 'Scored on try ' + r.tries : WORD[r.kind] || 'No goal'}</div></li>`).join('');
+  } else {
+    const sum = k => game.res.reduce((s, r) => s + r[k], 0);
+    val = yd(sum('yd')) + ' yd';
+    $('total').innerHTML = yd(sum('yd')) + '<small>yd</small>';
+    $('endsay').textContent = `You stopped ${n} of 5 goals. The best possible total was ${yd(sum('par'))} yd.` + (game.daily ? ' Five new goals at midnight.' : " Extra goals don't change your daily total.");
+    const wins = game.res.map((r, i) => ({ ...r, i })).filter(r => r.won).sort((x, y) => (x.yd - x.par) - (y.yd - y.par));
+    const b = wins[0];
+    $('endbest').innerHTML = b ? `Best stop: <b>goal ${b.i + 1}, ${b.name.toLowerCase()}</b>. ${yd(b.yd)} yd` + (b.yd - b.par < .011 ? ', the shortest there is.' : `, ${yd(b.yd - b.par)} off the shortest.`) : '';
+    $('rows').innerHTML = game.res.map((r, i) => `<li><div class="t"><span>${i + 1}. ${r.name}</span><span>${yd(r.yd)} yd</span></div><div class="b me${r.won ? '' : ' x'}" style="width:${r.yd / 3 * 100}%"></div><div class="b" style="width:${r.par / 3 * 100}%"></div><div class="s">Shortest ${yd(r.par)}: ${r.who}, ${(WORD[r.kind] || '').toLowerCase()}</div></li>`).join('');
+  }
+  if (fresh) track('game_end', val);
+  $('other').textContent = (odone ? 'See today\'s ' : 'Play today\'s ') + (a ? 'defence' : 'attack');
+  $('other').onclick = () => { track('game_again', o); go(o); };
+  $('copied').textContent = '';
+  scrollTo(0, 0);
+}
+$('share').onclick = async () => {
+  const a = atk(), tot = a ? game.res.reduce((s, r) => s + r.pts, 0) + '/15 pts' : yd(game.res.reduce((s, r) => s + r.yd, 0)) + ' yd';
+  const row = game.res.map(r => a ? ['⬛', '🟨', '🟩', '🟪'][r.pts] : !r.won ? '⬛' : r.yd - r.par < .1 ? '🟪' : r.yd - r.par < .5 ? '🟩' : '🟨').join('');
+  const txt = `Half a Yard, ${a ? 'attack' : 'defence'}${game.daily ? ' #' + dayNo : ''}: ${tot}\n${row}\noverplay.info/half-a-yard`;
+  try { await navigator.clipboard.writeText(txt); $('copied').textContent = 'Copied. Paste it anywhere.'; } catch (e) { $('copied').textContent = txt; }
+};
+$('more').onclick = () => { track('game_again', game.side + '-extra'); newGame(game.side, false); };
+
+/* ---------- Motion: one loop draws everything, only while something moves ---------- */
+let anim = null, mo = null, glide = null, flash = null, trail = [], raf = 0, lastTs = 0, dragging = false;
+const base = { z: 1 }, cam = { z: 1, x: 37, d: 21.5 }, eye = { x: 37, d: 20 };
+const ease = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const need = () => { if (!raf) raf = requestAnimationFrame(frame); };
+function frame(ts) {
+  raf = 0;
+  const dt = lastTs ? Math.min(.05, (ts - lastTs) / 1000) : .016; lastTs = ts;
+  const busy = step(dt);
+  draw(); syncTime();
+  if (busy) need(); else lastTs = 0;
+}
+/* where everything sits on screen right now, so the next state can flow out of it */
+function snap() {
+  if (atk() ? !S : !L) return null;
+  const out = { ball: shownBall() };
+  for (const p of people()) out[p.id] = shown(p);
+  return out;
+}
+function morph(from, d) { mo = from && !RM ? { from, d, s: 0 } : null; need(); }
+const mix = (a, b) => { const e = ease(Math.min(1, mo.s)); return [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e]; };
+const people = () => atk() ? [...S.def, ...S.att] : [...L.def, ...L.att];
+/* the attack frame on screen: the real play, the ghost of the plan, or the start */
+function fr() {
+  const R = phase === 'build' ? ghost : res;
+  if (!R || !R.frames.length) return null;
+  const f = Math.min(R.frames.length - 1, t / DT), i = Math.floor(f), j = Math.min(R.frames.length - 1, i + 1), u = f - i, A = R.frames[i], B = R.frames[j];
+  const l = (a, b) => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, (a[2] || 0) + ((b[2] || 0) - (a[2] || 0)) * u];
+  return { a: A.a.map((p, k) => l(p, B.a[k])), d: A.d.map((p, k) => l(p, B.d[k])), b: l(A.b, B.b) };
+}
+function posA(p) {
+  const f = fr(), ia = S.att.indexOf(p);
+  if (phase === 'build' && ia < 0) return p.p;
+  if (!f) return p.p;
+  return ia >= 0 ? f.a[ia] : f.d[S.def.indexOf(p)];
+}
+function raw(p) { return atk() ? posA(p) : at(p, t, g); }
+function shown(p) { const q = raw(p); return mo && mo.from && mo.from[p.id] ? mix(mo.from[p.id], q) : q; }
+function rawBall() {
+  if (atk()) { const f = fr(); return f ? f.b : [...who(S.holder).p, 0]; }
+  return ballAt(journey(L, g), t);
+}
+function shownBall() { const b = rawBall(); if (!mo || !mo.from) return b; const m = mix(mo.from.ball, b); return [m[0], m[1], b[2] * mo.s]; }
+function run(r, done, delay) { t = 0; trail = []; flash = null; glide = null; anim = { r, end: r.t, done, hold: delay || 0, froze: false, sp: .4 }; need(); }
+function step(dt) {
+  let busy = false;
+  if (mo) { mo.s += dt / mo.d; if (mo.s >= 1) mo = null; busy = true; }
+  if (glide) { glide.s += dt / .35; t = glide.a + (glide.b - glide.a) * ease(Math.min(1, glide.s)); if (glide.s >= 1) glide = null; busy = true; }
+  if (anim) { if (!mo || anim.skip) advance(dt); busy = true; }
+  if (flash && flash.s < 1) { flash.s = Math.min(1, flash.s + dt * 3.2); busy = true; }
+  /* camera: leans in on the deciding moment, then eases back */
+  let z = base.z, fx = 37, fd = 0;
+  if (flash && !RM && (phase === 'after' || phase === 'done' || phase === 'watch')) {
+    const f = flash.at || (flash.flag && flash.flag.at);
+    if (f) { z = base.z * (flash.flag ? 1.2 : 1.4); fx = f[0]; fd = f[1]; }
+  }
+  const hw = 39 / z, hh = 24.5 / z, cxx = z === base.z ? 37 : Math.max(-2 + hw, Math.min(76 - hw, fx)), cd = z === base.z ? -3 + hh : Math.max(-3 + hh, fd);
+  const k = RM ? 1 : 1 - Math.exp(-dt * 5);
+  cam.z += (z - cam.z) * k; cam.x += (cxx - cam.x) * k; cam.d += (cd - cam.d) * k;
+  if (Math.abs(z - cam.z) + Math.abs(cxx - cam.x) + Math.abs(cd - cam.d) > .01) busy = true;
+  if (L && !atk()) {
+    const o = g && phase === 'edit' ? at(L.byId[g.id], t) : shownBall(), e = RM ? 1 : 1 - Math.exp(-dt * 16);
+    eye.x += (o[0] - eye.x) * e; eye.d += (o[1] - eye.d) * e;
+    if (Math.abs(o[0] - eye.x) + Math.abs(o[1] - eye.d) > .01) busy = true;
+  }
+  return busy;
+}
+function advance(dt) {
+  const a = anim, r = a.r, f = !atk() && r && r.flag;
+  if (a.skip) { t = a.end; a.hold = 0; a.froze = true; }
+  if (a.hold > 0) { a.hold -= dt; return; }
+  const close = a.ghost ? false : r && !r.goal && a.end - t < .32 || f && Math.abs(f.t - t) < .25;
+  a.sp += ((close ? .28 : a.ghost ? .7 : .95) - a.sp) * (1 - Math.exp(-dt * 10));
+  t += dt * a.sp;
+  if (f && !a.froze && t >= f.t) { t = f.t; a.froze = true; a.hold = 1.5; a.sp = .3; flash = { flag: f, s: 0 }; return; }
+  if (t >= a.end) {
+    t = a.end; anim = null;
+    if (a.ghost) { if (a.done) a.done(); return; }
+    const b = rawBall();
+    if (atk() && r.kind === 'offside') flash = { flag: { line: r.flag.line, at: b }, s: 0 };
+    else if (r.kind !== 'offside') flash = { at: b, good: atk() ? r.goal : won(L, r), s: 0 };
+    else if (!flash) flash = { flag: f, s: 0 };
+    const good = phase === 'watch' ? '' : (atk() ? r.goal : won(L, r)) ? 'good' : 'bad';
+    stamp(!atk() && r.goal && phase === 'run' ? 'Still a goal' : WORD[r.kind], good);
+    if (a.done) a.done();
+    return;
+  }
+  const b = rawBall(); trail.push([b[0], b[1], b[2] || 0]); if (trail.length > 16) trail.shift();
+}
+function syncTime() {
+  const s = $('scrub'), end = atk() ? (phase === 'build' ? ghost && ghost.t : res && res.t) : L && L.end, v = end ? Math.min(1, t / end) : 0;
+  if (!dragging) s.value = v * 1000;
+  s.style.setProperty('--v', v * 100 + '%');
+  $('clock').textContent = t.toFixed(1) + ' s';
+}
+
+/* ---------- Drawing ---------- */
+const cv = $('pitch'), cx = cv.getContext('2d'), lp = $('loupe'), lx = lp.getContext('2d');
+let K = 8, X0 = 0, Y0 = 0;
+function fit(c) {
+  const r = Math.min(2.5, devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight;
+  if (!w) return 0;
+  if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); }
+  c.getContext('2d').setTransform(r, 0, 0, r, 0, 0);
+  return w;
+}
+function turf(c, k, X, Y) {
+  for (let i = -2; i < 12; i++) { c.fillStyle = i % 2 ? '#22104a' : '#1c0d3e'; c.fillRect(X(-40), Y(i * 6), 154 * k, 6 * k + 1); }
+  c.strokeStyle = C.line; c.lineWidth = Math.max(1, k * .13);
+  const box = (x, w, h) => c.strokeRect(X(x), Y(0), w * k, h * k);
+  c.strokeRect(X(0), Y(0), W * k, 115 * k);
+  box(15, 44, 18); box(27, 20, 6);
+  c.beginPath(); c.moveTo(X(0), Y(HALF)); c.lineTo(X(W), Y(HALF)); c.stroke();
+  c.beginPath(); c.arc(X(37), Y(HALF), 10 * k, 0, TAU); c.stroke();
+  c.beginPath(); c.arc(X(37), Y(12), 10 * k, Math.asin(.6), Math.PI - Math.asin(.6)); c.stroke();
+  c.fillStyle = C.line; for (const d of [12, HALF]) { c.beginPath(); c.arc(X(37), Y(d), k * .3, 0, TAU); c.fill(); }
+  c.strokeStyle = 'rgba(244,242,238,.3)'; c.lineWidth = 1; c.beginPath();
+  for (let i = 0; i <= 8; i++) { c.moveTo(X(33 + i), Y(0)); c.lineTo(X(33 + i), Y(-2)); }
+  for (let i = 0; i <= 2; i++) { c.moveTo(X(33), Y(-i)); c.lineTo(X(41), Y(-i)); }
+  c.stroke();
+  c.strokeStyle = '#f4f2ee'; c.lineWidth = Math.max(2, k * .35); c.beginPath(); c.moveTo(X(33), Y(-2)); c.lineTo(X(33), Y(0)); c.moveTo(X(41), Y(0)); c.lineTo(X(41), Y(-2)); c.stroke();
+}
+const mine = p => atk() ? p.id[0] === 'A' : p.team === 'D';
+const radOf = p => p.gk ? GR : PR;
+function arrow(c, a, b, k, X, Y, w, col, dash) {
+  c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.setLineDash(dash || []);
+  c.beginPath(); c.moveTo(X(a[0]), Y(a[1])); c.lineTo(X(b[0]), Y(b[1])); c.stroke(); c.setLineDash([]);
+  const l = dist(a, b); if (l < 1) return;
+  const ux = (b[0] - a[0]) / l, uy = (b[1] - a[1]) / l, s = Math.max(.9, 9 / k);
+  c.beginPath(); c.moveTo(X(b[0] - ux * s - uy * s * .75), Y(b[1] - uy * s + ux * s * .75)); c.lineTo(X(b[0]), Y(b[1])); c.lineTo(X(b[0] - ux * s + uy * s * .75), Y(b[1] - uy * s - ux * s * .75)); c.stroke();
+}
+function runLine(c, p, n, X, Y) {
+  c.beginPath();
+  p.path.forEach((k, i) => { const q = at(p, k[0], n); i ? c.lineTo(X(q[0]), Y(q[1])) : c.moveTo(X(q[0]), Y(q[1])); });
+  c.stroke();
+  const m = p.path.length - 1, a = at(p, p.path[m - 1][0], n), b = at(p, p.path[m][0], n), l = dist(a, b);
+  if (l < 1) return;
+  const ux = (b[0] - a[0]) / l, uy = (b[1] - a[1]) / l;
+  c.beginPath(); c.moveTo(X(b[0] - ux * .9 - uy * .7), Y(b[1] - uy * .9 + ux * .7)); c.lineTo(X(b[0]), Y(b[1])); c.lineTo(X(b[0] - ux * .9 + uy * .7), Y(b[1] - uy * .9 - ux * .7)); c.stroke();
+}
+function disc(c, p, q, k, X, Y, sel, alpha) {
+  const r = radOf(p) * k, x = X(q[0]), y = Y(q[1]);
+  c.globalAlpha = alpha || 1;
+  c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = mine(p) ? C.you : C.them; c.fill();
+  if (sel) { c.lineWidth = Math.max(2.5, k * .3); c.strokeStyle = C.ball; c.stroke(); }
+  c.fillStyle = C.dark; c.font = `800 ${Math.max(8, r * 1.05)}px Inter,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(p.gk ? '1' : p.n, x, y + r * .07);
+  c.globalAlpha = 1;
+}
+/* your last try (or, after a goal, your best move) as a dashed outline, so you see how near you were */
+function ghostOf(c, k, X, Y) {
+  if (!tried || !L || !(phase === 'edit' || phase === 'after' || phase === 'done')) return;
+  const p = L.byId[tried.id]; if (!p) return;
+  if (phase === 'edit' && g && g.id === tried.id && Math.abs(g.dx - tried.dx) + Math.abs(g.dd - tried.dd) < .01) return;
+  if (phase === 'after') return;
+  const q = at(p, t, tried);
+  c.save(); c.globalAlpha = .8; c.setLineDash([3, 3]); c.lineWidth = Math.max(1.5, k * .18); c.strokeStyle = C.them;
+  c.beginPath(); c.arc(X(q[0]), Y(q[1]), rad(p) * k, 0, TAU); c.stroke();
+  c.globalAlpha = .35; runLine(c, p, tried, X, Y); c.restore();
+  label(c, phase === 'done' ? 'You' : 'Last try', X(q[0]), Y(q[1]) - rad(p) * k - 12, C.dark, C.them);
+}
+function ballLine(c, J, k, X, Y, wide) {
+  for (const s of J) {
+    c.beginPath(); c.moveTo(X(s.a[0]), Y(s.a[1])); c.lineTo(X(s.b[0]), Y(s.b[1]));
+    if (wide) { c.setLineDash([]); c.lineWidth = BR * 2 * k; c.strokeStyle = s.loft ? 'rgba(255,159,67,.08)' : 'rgba(255,159,67,.2)'; }
+    else { c.setLineDash(s.loft ? [k * .5, k * .9] : s.kind === 'carry' ? [1, 4] : []); c.lineWidth = Math.max(1.2, k * .16); c.strokeStyle = 'rgba(255,159,67,.6)'; }
+    c.stroke();
+  }
+  c.setLineDash([]);
+}
+function drawBall(c, b, k, X, Y) {
+  const r = BR * k, h = b[2] || 0;
+  if (h > 0) { c.beginPath(); c.arc(X(b[0]), Y(b[1]), r * 1.1, 0, TAU); c.fillStyle = 'rgba(0,0,0,.45)'; c.fill(); }
+  c.beginPath(); c.arc(X(b[0]), Y(b[1]) - h * 2.2 * k, Math.max(2.8, r * (1 + h * .5)), 0, TAU); c.fillStyle = C.ball; c.fill(); c.lineWidth = Math.max(1, k * .12); c.strokeStyle = '#2a1200'; c.stroke();
+}
+function label(c, s, x, y, col, bg) {
+  c.font = '700 12px Inter,sans-serif'; const w = c.measureText(s).width + 10;
+  c.fillStyle = bg; c.beginPath(); c.roundRect ? c.roundRect(x - w / 2, y - 9, w, 18, 9) : c.rect(x - w / 2, y - 9, w, 18); c.fill();
+  c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y + .5);
+}
+function draw() {
+  const w = fit(cv); if (!w) return;
+  const h = cv.clientHeight, k = K = w / 78 * cam.z, X = x => w / 2 + (x - cam.x) * k, Y = d => h / 2 + (d - cam.d) * k, c = cx;
+  X0 = w / 2 - cam.x * k; Y0 = h / 2 - cam.d * k;
+  turf(c, k, X, Y);
+  if (atk() ? S : L) {
+    if (flash && flash.flag) {
+      const f = flash.flag, y = Y(atk() ? f.line : f.why === 'ball' ? f.rd + f.by : f.why === 'half' ? HALF : f.line), e = ease(flash.s);
+      c.fillStyle = 'rgba(255,92,108,.16)'; c.fillRect(X(0), Y(0), W * k * e, y - Y(0));
+      c.fillStyle = C.red; c.fillRect(X(0), y - 1, W * k * e, 2);
+    }
+    atk() ? drawA(c, k, X, Y) : drawD(c, k, X, Y);
+    for (let i = 1; i < trail.length; i++) {
+      const a = trail[i - 1], b = trail[i];
+      c.beginPath(); c.moveTo(X(a[0]), Y(a[1] - a[2] * 2.2)); c.lineTo(X(b[0]), Y(b[1] - b[2] * 2.2)); c.lineCap = 'round'; c.lineWidth = k * .9 * i / trail.length; c.strokeStyle = `rgba(255,159,67,${.45 * i / trail.length})`; c.stroke();
+    }
+    drawBall(c, shownBall(), k, X, Y);
+    if (flash && flash.at) { c.globalAlpha = Math.min(1, flash.s * 2); c.beginPath(); c.arc(X(flash.at[0]), Y(flash.at[1]), k * (6 - 3.2 * ease(flash.s)), 0, TAU); c.lineWidth = Math.max(2, k * .3); c.strokeStyle = phase === 'watch' || !flash.good ? C.red : C.you; c.stroke(); c.globalAlpha = 1; }
+  }
+  if (!atk() && L) loupe();
+}
+function drawD(c, k, X, Y) {
+  const J = journey(L, g), editing = phase === 'edit', all = [...L.def, ...L.att];
+  if (editing) {
+    c.globalAlpha = mo ? mo.s : 1; ballLine(c, J, k, X, Y); c.lineCap = c.lineJoin = 'round';
+    for (const p of all) { c.lineWidth = Math.max(1, k * .14); c.strokeStyle = mine(p) ? 'rgba(195,178,255,.32)' : 'rgba(244,242,238,.2)'; runLine(c, p, g, X, Y); }
+    if (g) { c.lineWidth = Math.max(2, k * .3); c.strokeStyle = C.you; runLine(c, L.byId[g.id], g, X, Y); }
+    c.globalAlpha = 1;
+  }
+  if (g && !mo && mag(g) > .005) { const p = L.byId[g.id], q = at(p, t); c.beginPath(); c.arc(X(q[0]), Y(q[1]), rad(p) * k, 0, TAU); c.setLineDash([3, 3]); c.lineWidth = 1.3; c.strokeStyle = C.you; c.stroke(); c.setLineDash([]); }
+  if (!mo) ghostOf(c, k, X, Y);
+  for (const p of all) if (!g || p.id !== g.id) disc(c, p, shown(p), k, X, Y);
+  if (g) disc(c, L.byId[g.id], shown(L.byId[g.id]), k, X, Y, true);
+}
+function drawA(c, k, X, Y) {
+  const building = phase === 'build';
+  if (building && ghost) {
+    const fade = mo ? mo.s : 1;
+    c.globalAlpha = fade;
+    /* the offside line as it stands now */
+    const ln = Math.min(...S.def.filter(d => !d.gk).map(d => d.p[1])) - PR;
+    c.setLineDash([6, 6]); c.strokeStyle = 'rgba(255,92,108,.55)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X(0), Y(ln)); c.lineTo(X(W), Y(ln)); c.stroke(); c.setLineDash([]);
+    label(c, 'Offside line', X(W) - 46, Y(ln) - 12, '#ffd5da', 'rgba(74,22,48,.9)');
+    /* runs */
+    for (const a of S.att) { const e = plan.runs[a.id]; if (e) { arrow(c, a.p, e, k, X, Y, Math.max(2.2, k * .32), C.you); c.beginPath(); c.arc(X(e[0]), Y(e[1]), Math.max(6, k * .75), 0, TAU); c.fillStyle = 'rgba(195,178,255,.25)'; c.fill(); c.strokeStyle = C.you; c.lineWidth = 1.5; c.stroke(); } }
+    /* passes and shot, from the plan's timing */
+    ghost.ev.forEach((e, i) => {
+      const col = e.flag ? C.red : C.ball;
+      arrow(c, e.from, e.to, k, X, Y, Math.max(2, k * .26), col, e.kind === 'pass' ? [k * .9, k * .7] : []);
+      if (e.kind === 'pass') {
+        c.beginPath(); c.arc(X(e.to[0]), Y(e.to[1]), PR * k, 0, TAU); c.setLineDash([3, 3]); c.strokeStyle = col; c.lineWidth = 1.5; c.stroke(); c.setLineDash([]);
+        const m = [(e.from[0] + e.to[0]) / 2, (e.from[1] + e.to[1]) / 2];
+        label(c, e.flag ? 'Offside' : String(i + 1), X(m[0]), Y(m[1]), e.flag ? '#26060b' : '#2a1200', col);
+      }
+    });
+    if (plan.shot === null) {
+      const p = .5 + .5 * Math.sin(performance.now() / 300);
+      c.fillStyle = `rgba(255,159,67,${.15 + .2 * p})`; c.fillRect(X(33), Y(-2), 8 * k, 2 * k);
+      need();
+    } else {
+      const x = X(plan.shot), y = Y(-.6), r = Math.max(7, k * 1.1);
+      c.strokeStyle = C.ball; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r, 0, TAU);
+      for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { c.moveTo(x + a * r * .5, y + b * r * .5); c.lineTo(x + a * r * 1.5, y + b * r * 1.5); }
+      c.stroke();
+    }
+    c.globalAlpha = 1;
+  }
+  const hold = building ? (t ? null : S.holder) : null;
+  for (const d of S.def) disc(c, d, shown(d), k, X, Y, false, building && t > 0 ? .35 : 1);
+  for (const a of S.att) disc(c, a, shown(a), k, X, Y, a.id === hold || a.id === grabId);
+  /* drawn last, below the six-yard box, so the keeper never covers it */
+  if (building && ghost && plan.shot === null && !mo) label(c, 'Tap the goal to shoot', X(37), Y(-2) > 14 ? Y(-2) - 12 : Y(7.5), '#2a1200', C.ball);
+}
+/* the close-up: centred where your player was, so dragging him there is moving him */
+const LR = () => lp.clientWidth / 2, LS = () => LR() / (MAX + .7);
+function loupe() {
+  const w = fit(lp); if (!w) return;
+  const c = lx, k = LS(), editing = phase === 'edit' && g;
+  const o = editing ? at(L.byId[g.id], t) : [eye.x, eye.d], X = x => w / 2 + (x - o[0]) * k, Y = d => w / 2 + (d - o[1]) * k;
+  turf(c, k, X, Y);
+  ballLine(c, journey(L, g), k, X, Y, true);
+  if (editing) {
+    c.beginPath(); c.arc(w / 2, w / 2, MAX * k, 0, TAU); c.setLineDash([2, 5]); c.lineWidth = 1; c.strokeStyle = C.you; c.stroke(); c.setLineDash([]);
+    c.beginPath(); c.arc(w / 2, w / 2, rad(L.byId[g.id]) * k, 0, TAU); c.setLineDash([4, 4]); c.lineWidth = 1.5; c.stroke(); c.setLineDash([]);
+    c.lineWidth = 2; c.strokeStyle = 'rgba(195,178,255,.6)'; runLine(c, L.byId[g.id], g, X, Y);
+  }
+  for (const p of [...L.def, ...L.att]) if (!g || p.id !== g.id) disc(c, p, shown(p), k, X, Y);
+  if (g) disc(c, L.byId[g.id], shown(L.byId[g.id]), k, X, Y, true);
+  drawBall(c, shownBall(), k, X, Y);
+  if (!editing) { c.fillStyle = 'rgba(29,15,56,.6)'; c.fillRect(0, 0, w, w); if (phase === 'edit') { c.fillStyle = '#f4f2ee'; c.font = '600 13px Inter,sans-serif'; c.textAlign = 'center'; c.fillText('Pick a defender', w / 2, w / 2 + 4); } }
+}
+
+/* ---------- Input ---------- */
+let grabId = null;
+const toPitch = (x, y) => [(x - X0) / K, (y - Y0) / K];
+const spot = (el, e) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const canEditD = () => L && !atk() && (phase === 'edit' || phase === 'watch' || phase === 'after' && game.tries < 3);
+function pickD(id) {
+  if (g && g.id === id) return;
+  if (mag(g) > .005) morph(snap(), .22);
+  g = { id, dx: 0, dd: 0 };
+}
+function setNudge(dx, dd) {
+  const m = Math.sqrt(dx * dx + dd * dd), s = m > MAX ? MAX / m : 1;
+  g.dx = dx * s; g.dd = dd * s; panelD(); need();
+}
+function underD(x, y) {
+  if (!canEditD()) return null;
+  const n = L.def.map(p => { const q = shown(p); return [Math.hypot(X0 + q[0] * K - x, Y0 + q[1] * K - y), p]; }).sort((a, b) => a[0] - b[0])[0];
+  return n[0] <= Math.max(30, K * 2.8) ? n[1] : null;
+}
+function underA(x, y) {
+  if (!S || phase !== 'build') return null;
+  const c = [];
+  for (const a of S.att) {
+    const e = plan.runs[a.id];
+    if (e) c.push({ m: Math.hypot(X0 + e[0] * K - x, Y0 + e[1] * K - y) - 4, a, end: true });
+    c.push({ m: Math.hypot(X0 + a.p[0] * K - x, Y0 + a.p[1] * K - y), a });
+  }
+  const n = c.sort((p, q) => p.m - q.m)[0];
+  if (n && n.m <= Math.max(26, K * 2.4)) return n;
+  const p = toPitch(x, y);
+  if (p[1] < 4 && p[0] > 30.5 && p[0] < 43.5) return { goal: p[0] };
+  return null;
+}
+/* one handler for the pitch: what happens depends on the side and on what is under the finger */
+let press = null;
+cv.addEventListener('pointerdown', e => {
+  const [x, y] = spot(cv, e);
+  if (atk()) {
+    const u = underA(x, y); if (!u) return;
+    if (t) { t = 0; anim = null; }
+    press = { u, x, y, moved: false, before: JSON.stringify(plan) };
+  } else {
+    const p = underD(x, y); if (!p) return;
+    if (phase !== 'edit') edit(true);
+    pickD(p.id);
+    const q = at(p, t, g);
+    press = { off: [X0 + q[0] * K - x, Y0 + q[1] * K - y], id: p.id };
+    panelD();
+  }
+  try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+  cv.style.cursor = 'grabbing'; need();
+});
+cv.addEventListener('pointermove', e => {
+  const [x, y] = spot(cv, e);
+  if (!press) {
+    if (e.pointerType === 'mouse') cv.style.cursor = (atk() ? underA(x, y) : underD(x, y)) ? 'pointer' : '';
+    return;
+  }
+  if (atk()) {
+    const u = press.u;
+    if (!u.a) return;
+    if (!press.moved && Math.hypot(x - press.x, y - press.y) < 8) return;
+    press.moved = true; grabId = u.a.id;
+    const p = toPitch(x, y), end = runEnd(u.a.p, p);
+    if (dist(end, u.a.p) < 1.6) delete plan.runs[u.a.id]; else plan.runs[u.a.id] = end;
+    ghost = simulate(S, plan, { ghost: true, rec: true }); panelA(); need();
+  } else if (phase === 'edit' && g) {
+    const p = toPitch(x + press.off[0], y + press.off[1]), o = at(L.byId[g.id], t);
+    setNudge(p[0] - o[0], p[1] - o[1]);
+  }
+});
+function release() {
+  if (!press) return;
+  const p = press; press = null; grabId = null; cv.style.cursor = '';
+  if (!atk()) return;
+  const u = p.u;
+  if (p.moved) { undos.push(p.before); replan(); return; }
+  if (u.goal !== undefined) return change(() => { plan.shot = shotX(u.goal); });
+  if (u.end) return;
+  const cur = holderNow();
+  if (u.a.id === cur) { say('He has the ball', plan.passes.length ? `Tap another teammate to pass to him next, or tap the goal to shoot.` : `<b>No. ${u.a.n}</b> starts with the ball. Tap a teammate to pass to him, or drag No. ${u.a.n} to dribble first.`); return; }
+  if (plan.passes.length >= 4) { say('That is plenty', 'Four passes is the most. Tap the goal to finish, or press Undo.'); return; }
+  change(() => plan.passes.push(u.a.id));
+}
+cv.addEventListener('pointerup', release);
+cv.addEventListener('pointercancel', () => { if (press && press.before) plan = JSON.parse(press.before); press = null; grabId = null; cv.style.cursor = ''; replanSoft(); });
+function replanSoft() { if (atk() && S && phase === 'build') replan(); }
+/* a finger on something you can move moves it; a finger anywhere else still scrolls the page */
+let touchHold = false;
+cv.addEventListener('touchstart', e => { const c = e.touches[0], [x, y] = spot(cv, c); touchHold = e.touches.length === 1 && !!(atk() ? underA(x, y) : underD(x, y)); if (touchHold) e.preventDefault(); }, { passive: false });
+cv.addEventListener('touchmove', e => { if (touchHold) e.preventDefault(); }, { passive: false });
+cv.addEventListener('touchend', () => { touchHold = false; });
+
+/* close-up: put your player where he should be */
+let lpOn = false;
+function loupeAt(e) {
+  if (!g) return;
+  const [x, y] = spot(lp, e), k = LS();
+  setNudge((x - LR()) / k, (y - LR()) / k);
+}
+lp.addEventListener('pointerdown', e => {
+  if (!g || !canEditD() || phase === 'watch') return;
+  if (phase !== 'edit') edit(true);
+  lpOn = true; try { lp.setPointerCapture(e.pointerId); } catch (_) {}
+  loupeAt(e);
+});
+lp.addEventListener('pointermove', e => { if (lpOn && phase === 'edit') loupeAt(e); });
+for (const n of ['pointerup', 'pointercancel']) lp.addEventListener(n, () => { lpOn = false; });
+lp.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+
+/* arrows: press and hold to keep moving */
+let rep = null;
+const stopRep = () => { clearTimeout(rep); rep = null; };
+$('pad').addEventListener('pointerdown', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled || !g) return;
+  e.preventDefault(); stopRep();
+  const [vx, vy] = b.dataset.v.split(',').map(Number);
+  let n = 0;
+  const go = () => { if (phase !== 'edit' || !g) return stopRep(); setNudge(g.dx + vx * .05, g.dd + vy * .05); rep = setTimeout(go, n++ ? 55 : 350); };
+  go();
+});
+for (const n of ['pointerup', 'pointerleave', 'pointercancel']) $('pad').addEventListener(n, stopRep);
+$('pad').addEventListener('click', e => { if (e.detail === 0) { const b = e.target.closest('button'); if (b && g && phase === 'edit') { const [vx, vy] = b.dataset.v.split(',').map(Number); setNudge(g.dx + vx * .05, g.dd + vy * .05); } } });
+$('pickD').onclick = e => { const b = e.target.closest('button'); if (!b || !L || b.disabled) return; if (phase !== 'edit') edit(true); pickD(b.dataset.id); panelD(); need(); };
+$('resetD').onclick = () => { if (!g) return; morph(snap(), .25); g = { id: g.id, dx: 0, dd: 0 }; panelD(); need(); };
+$('undo').onclick = () => { if (phase !== 'build' || !undos.length) return; plan = JSON.parse(undos.pop()); replan(); };
+$('clearA').onclick = () => { if (phase === 'build') change(() => { plan = blank(); }); };
+
+/* timeline */
+const sc = $('scrub');
+sc.onpointerdown = () => { dragging = true; }; sc.onpointerup = sc.onpointercancel = sc.onchange = () => { dragging = false; };
+sc.oninput = () => {
+  const v = sc.value / 1000;
+  if (atk()) {
+    if (!S || phase === 'run' || phase === 'load') return;
+    const R = phase === 'build' ? ghost : res; if (!R) return;
+    anim = null; mo = null; flash = null; trail = []; stamp(''); t = v * R.t; need(); return;
+  }
+  if (!L || phase === 'run' || phase === 'load') return;
+  if (phase === 'watch') edit(true);
+  if (phase === 'done') anim = null;
+  mo = null; glide = null; flash = null; trail = []; stamp('');
+  t = v * L.end; need();
+};
+$('orig').onclick = () => {
+  if (phase === 'run' || phase === 'load') return;
+  if (atk()) { if (phase === 'build') previewA(); else if (res) rerun(res); return; }
+  if (!L) return;
+  if (phase === 'done') return $('acts').children[1].click();
+  const from = snap();
+  kept = g; g = null; watch(); morph(from, .4);
+};
+addEventListener('keydown', e => {
+  if (e.target.matches('input,textarea,select,[contenteditable]')) return;
+  if (!game || $('game').hidden) return;
+  if (!atk() && phase === 'edit' && g) {
+    if (e.key === 'Enter' && !e.target.matches('button,a')) return tryIt();
+    const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (m && (e.target === lp || e.target === document.body || e.target.closest('#hay'))) { e.preventDefault(); const s = e.shiftKey ? .01 : .05; setNudge(g.dx + m[0] * s, g.dd + m[1] * s); }
+  }
+  if (atk() && phase === 'build' && (e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); $('undo').click(); }
+});
+$('howbtn').onclick = () => $('how').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+new ResizeObserver(need).observe(cv);
+if (document.fonts) document.fonts.ready.then(need);
+
+/* ---------- Start: #attack and #defend open that side directly ---------- */
+function go(side, push) {
+  if (push !== false) try { history.replaceState(history.state, '', location.pathname + location.search + '#' + side); } catch (e) {}
+  const d = load();
+  newGame(side, true, d[side === 'attack' ? 'build' : 'defend']);
+}
+$('mode').onclick = e => { const b = e.target.closest('button'); if (b && game && (b.dataset.m !== game.side || !game.daily)) go(b.dataset.m); };
+const hashSide = () => ({ '#attack': 'attack', '#defend': 'defend' })[location.hash];
+addEventListener('hashchange', () => { const s = hashSide(); if (s && game && s !== game.side) go(s, false); });
+/* a new day while the page is open: start the new day's goals when you come back to it */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !game || !game.daily) return;
+  const d = new Date(), k = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  if (k !== today) location.reload();
+});
+go(hashSide() || 'defend', false);
+}
+
+</script>
+<footer class="band">
+  <div class="wrap">
+    <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
+    <p>overplay.info · © 2026 Overplay</p>
+    <p class="flinks"><a href="about">About</a><a href="terms">Terms of use</a><a href="terms#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
+    <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
+  </div>
+</footer>
+<script src="games.js?v=1797864107"></script>
+<script src="acct.js?v=1797864107"></script>
+<script src="back.js?v=1797864107"></script>
+<script src="live.js?v=1797864107"></script>
+<script src="follow.js?v=1797864107"></script>
+<script>
+
+</script>
+</body>
+</html>
