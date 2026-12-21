@@ -3,11 +3,11 @@
 <head>
 <script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <title>World Domination · Overplay Games</title>
-<meta name="description" content="World Domination: pick a club and conquer a real map of England & Wales or Spain. Spin to draw a neighbour, beat them to take their land and one of their top players. Four lives per run.">
+<meta name="description" content="World Domination: pick a club and conquer a real map: England & Wales, Spain, Germany, USA & Canada, India, or Europe with the Champions League or Europa League clubs. Spin to draw a neighbour, beat them to take their land and one of their top players. Four lives per run.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="World Domination · Overplay Games">
-<meta property="og:description" content="World Domination: pick a club and conquer a real map of England & Wales or Spain. Spin to draw a neighbour, beat them to take their land and one of their top players. Four lives per run.">
+<meta property="og:description" content="World Domination: pick a club and conquer a real map: England & Wales, Spain, Germany, USA & Canada, India, or Europe with the Champions League or Europa League clubs. Spin to draw a neighbour, beat them to take their land and one of their top players. Four lives per run.">
 <meta property="og:url" content="https://overplay.info/world-domination">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797807858">
-<link rel="stylesheet" href="mobile.css?v=1797807858">
-<link rel="stylesheet" href="games.css?v=1797807858">
+<link rel="stylesheet" href="site.css?v=1797813393">
+<link rel="stylesheet" href="mobile.css?v=1797813393">
+<link rel="stylesheet" href="games.css?v=1797813393">
 <style>
 
 main.wd{padding:0}
@@ -38,13 +38,28 @@ body.wd-playing footer.band{display:none}
 .wm-lede{color:#cfc4ec;font-size:17px;line-height:1.5;max-width:44ch;margin:18px 0 22px}
 .wm-ctl{display:grid;gap:12px;justify-items:start}
 .wm-ctl .diff{margin:0}
-.wm-maps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.wm-map{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-rows:auto auto;border-radius:20px;background:radial-gradient(120% 90% at 50% 20%,#1d1446,#0b0722 70%);border:2px solid #2c1d57;overflow:hidden;transition:border-color .15s,transform .15s}
-.wm-map:hover:not(:disabled){border-color:#6b55b8}
+.wm-maps{display:grid;gap:12px;min-width:0}
+.wm-feat{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}
+.wm-feat:has(.wm-arr[hidden]){grid-template-columns:minmax(0,1fr)}
+.wm-arr{all:unset;box-sizing:border-box;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#1a1240;border:2px solid #3a2766;color:var(--lav);transition:border-color .15s,background .15s}
+.wm-arr:hover{border-color:var(--lav);background:#241a55}
+.wm-arr:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+.wm-arr[hidden]{display:none}
+.wm-map{box-sizing:border-box;position:relative;display:grid;grid-template-rows:auto auto;border-radius:20px;background:radial-gradient(120% 90% at 50% 20%,#1d1446,#0b0722 70%);border:2px solid #2c1d57;overflow:hidden;min-width:0}
 .wm-map.on{border-color:var(--lav);box-shadow:0 0 0 4px #c3b2ff22}
-.wm-map:disabled{opacity:.38;cursor:default}
-.wm-map:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
-.wm-art{display:grid;place-items:center;aspect-ratio:1;padding:14px}
+.wm-n{background:#2a1d5c!important;color:var(--lav)!important}
+.wm-chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:2px 0 4px;margin:0 52px}
+.wm-chips::-webkit-scrollbar{display:none}
+.wm-chip{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr;justify-items:center;align-items:center;gap:4px;padding:7px 3px 6px;border-radius:14px;background:#120c30;border:2px solid #2c1d57;transition:border-color .15s}
+.wm-chip img{width:40px;height:40px;object-fit:contain}
+.wm-chip span{font:700 10.5px/1.15 Inter,sans-serif;color:#cfc4ec;text-align:center;overflow-wrap:anywhere}
+.wm-chip:hover:not(:disabled){border-color:#6b55b8}
+.wm-chip[aria-checked="true"]{border-color:var(--lav);background:#1f1650}
+.wm-chip[aria-checked="true"] span{color:var(--w)}
+.wm-chip:disabled{opacity:.35;cursor:default}
+.wm-chip:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.wm-rot{margin:0;color:#8f80bf;font-size:12.5px;text-align:center}
+.wm-art{display:grid;place-items:center;aspect-ratio:5/4;padding:14px}
 .wm-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 18px #c3b2ff22)}
 .wm-mt{display:grid;gap:3px;padding:0 16px 16px}
 .wm-mt b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;line-height:1}
@@ -55,8 +70,8 @@ body.wd-playing footer.band{display:none}
 .wm-go .gbtn{min-width:260px}
 .wm-note{color:#a99bd0;font-size:14px;margin:0;max-width:60ch}
 .wm-note b{color:var(--w)}
-@media(max-width:860px){.wm{grid-template-columns:1fr;padding-bottom:0}.wm-go{position:sticky;bottom:0;z-index:5;margin:0 calc(-1 * max(4vw,14px));padding:12px max(4vw,14px) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#07051a00,#07051a 28%)}.wm-go .gbtn{width:100%}.wm-note{font-size:13px}.wm-title{font-size:clamp(50px,15vw,76px)}.wm-lede{font-size:15px;margin:12px 0 16px}.wm-art{aspect-ratio:16/11;padding:8px}.wm-mt{padding:0 12px 12px}}
-@media(max-width:420px){.wm-mt b{font-size:22px}.wm-art{padding:8px}}
+@media(max-width:860px){.wm{grid-template-columns:1fr;padding-bottom:0}.wm-go{position:sticky;bottom:0;z-index:5;margin:0 calc(-1 * max(4vw,14px));padding:12px max(4vw,14px) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#07051a00,#07051a 28%)}.wm-go .gbtn{width:100%}.wm-note{font-size:13px}.wm-title{font-size:clamp(50px,15vw,76px)}.wm-lede{font-size:15px;margin:12px 0 16px}.wm-art{aspect-ratio:16/11;padding:8px}.wm-feat{grid-template-columns:38px minmax(0,1fr) 38px;gap:6px}.wm-arr{width:38px;height:38px}.wm-chips{order:-1;display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:max(4vw,14px);margin:0 calc(-1 * max(4vw,14px));padding:2px max(4vw,14px) 6px}.wm-chips::-webkit-scrollbar{display:none}.wm-chip{flex:0 0 78px}.wm-chip span{font-size:11px}.wm-mt{padding:0 12px 12px}}
+@media(max-width:420px){.wm-mt b{font-size:22px}.wm-art{padding:8px}.wm-feat{grid-template-columns:minmax(0,1fr)}.wm-arr{position:absolute;top:calc(50% - 40px);z-index:2;background:#1a1240e6}.wm-arr[data-d="-1"]{left:6px}.wm-arr[data-d="1"]{right:6px}}
 .wd-src{max-width:1100px;margin:0 auto;padding:6px max(4vw,14px) 34px;color:#7d6db3;font-size:12px;line-height:1.5}
 .wd-src a{color:inherit}
 /* ---------- stage ---------- */
@@ -68,6 +83,7 @@ body.wd-playing footer.band{display:none}
 .mapw.moving .map{will-change:transform}
 .map .glow{fill:none;stroke:#c3b2ff;stroke-opacity:.16;stroke-width:9px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .map .shadow{fill:#020108}
+.map .nl{fill:#1a1340;stroke:#30265f;stroke-width:.8px;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none}
 .map .u{stroke-width:.7px;vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:fill .35s}
 .map .hz{fill:url(#hatch);pointer-events:none}
 .map .b{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
@@ -419,11 +435,12 @@ body.wd-playing footer.band{display:none}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797807858"></script>
-<script src="faces.js?v=1797807858"></script>
-<script src="acct.js?v=1797807858"></script>
-<script src="live.js?v=1797807858"></script>
-<script src="follow.js?v=1797807858"></script>
+<script src="games.js?v=1797813393"></script>
+<script src="faces.js?v=1797813393"></script>
+<script src="acct.js?v=1797813393"></script>
+<script src="back.js?v=1797813393"></script>
+<script src="live.js?v=1797813393"></script>
+<script src="follow.js?v=1797813393"></script>
 <script>
 document.body.classList.add("wd-body");
 (function(){const n=document.querySelector("nav");const s=()=>document.documentElement.style.setProperty("--navh",(n?n.offsetHeight:64)+"px");s();addEventListener("resize",s);})();
@@ -544,9 +561,15 @@ const ICON = {
   save: SV('<path d="M7 21v-8l-2-5a1.5 1.5 0 0 1 2.7-1.3L9 9V4.5a1.5 1.5 0 0 1 3 0V9V3.5a1.5 1.5 0 0 1 3 0V9V5a1.5 1.5 0 0 1 3 0v9a7 7 0 0 1-7 7z" fill="#2fbf71" stroke="#0b3d24" stroke-width="1"/>')
 };
 const MAPS = {
-  eng: { name: "England & Wales", leagues: "Premier League and Championship" },
-  esp: { name: "Spain", leagues: "LaLiga and LaLiga Hypermotion" }
+  eng: { name: "England & Wales", chip: "England", leagues: "Premier League and Championship" },
+  esp: { name: "Spain", leagues: "LaLiga and LaLiga Hypermotion" },
+  ger: { name: "Germany", leagues: "Bundesliga" },
+  ucl: { name: "Champions League", chip: "Champions L.", leagues: "Europe · the 36 league-phase clubs", cup: 1 },
+  usa: { name: "USA & Canada", leagues: "MLS, including its Canadian clubs" },
+  ind: { name: "India", leagues: "Indian Super League" },
+  uel: { name: "Europa League", chip: "Europa L.", leagues: "Europe · the 36 league-phase clubs", cup: 1 }
 };
+const MAPK = Object.keys(MAPS);
 // Difficulty picks the band your club comes from (the map's clubs in thirds by team rating) and how aggressive the
 // other clubs are. The match engine is the same on every level: home advantage and form are the only lifts, for everyone.
 // band: 0 strongest third, 1 middle third, 2 weakest third; aiMax/aiP: AI attacks a round and how likely each club moves;
@@ -577,14 +600,24 @@ function bankExtras(teamId, have, lg) {
     return { id: q[0], name: q[1], full: q[1], teamId, pos: q[6], role: BANK_ROLE[d] || undefined, side, r, g: st[3] || 0, a: st[4] || 0, lg, age: q[4], flag: q[3] || "", nat: "", apps: st[1] || 0, min: mins, low: 1 };
   }).filter(Boolean);
 }
+// Europe maps: clubs from many leagues meet, and an Overplay Rating is graded within its own league, so each rating is lowered
+// by how much weaker its league is than the strongest league on the map. League strength is the Overplay match model's "ell"
+// (data/league_strength.json, learnt from European cup results; Premier League 1.67, Norway 0.68, Azerbaijan 0.07):
+//   rating = r - LS_K * (ellTop - ell(player's league)), ellTop = the strongest league among the map's clubs.
+// LS_K = 0.45 puts a Norwegian or Austrian side about 0.45 below a Premier League side with the same ratings, in line with
+// TIER2 below for the Championship. Real form counts less in a weaker league too (a +2 goal difference per game in Azerbaijan
+// is not a +2 in Spain): the domestic form lift is multiplied by clip(1 - LS_FORM * (ellTop - ell), 0.3, 1).
+// A league missing from the table (Liga Portugal 2 for Torreense) counts as its top flight minus 1.
+const LS_K = .45, LS_FORM = .35;
 const TIER2 = .5;  // second-division ratings are graded within their own league; measured on this season, the Championship's top three
 // rate about 0.4 above the Premier League's bottom three before this, so 0.5 brings them level with the top flight's weakest
-const NAMES = { "Atletico Madrid": "Atlético Madrid", "Deportivo La Coruna": "Deportivo", "Cordoba": "Córdoba", "Cadiz": "Cádiz", "Malaga": "Málaga", "Almeria": "Almería", "Alaves": "Alavés", "Leganes": "Leganés", "Sporting Gijon": "Sporting Gijón", "AD Ceuta FC": "Ceuta", "Celta de Vigo II": "Celta B", "Real Sociedad II": "Real Sociedad B", "Granada CF": "Granada", "FC Andorra": "Andorra", "Celta Vigo": "Celta", "Oviedo": "Real Oviedo", "Manchester United": "Man United", "Manchester City": "Man City", "Nottingham Forest": "Nott'm Forest" };
+const NAMES = { "Paris Saint Germain": "PSG", "Bayern München": "Bayern", "Borussia Dortmund": "Dortmund", "Borussia Mönchengladbach": "Gladbach", "Bayer Leverkusen": "Leverkusen", "1899 Hoffenheim": "Hoffenheim", "Eintracht Frankfurt": "Frankfurt", "FSV Mainz 05": "Mainz", "SC Paderborn 07": "Paderborn", "Werder Bremen": "Werder Bremen", "FC Schalke 04": "Schalke", "FC Augsburg": "Augsburg", "SC Freiburg": "Freiburg", "SV Elversberg": "Elversberg", "VfB Stuttgart": "Stuttgart", "1. FC Köln": "Köln", "Club Brugge KV": "Club Brugge", "Lask Linz": "LASK", "Bodo/Glimt": "Bodø/Glimt", "Slavia Praha": "Slavia Prague", "AEK Athens FC": "AEK Athens", "Sabah FA": "Sabah", "Ferencvarosi TC": "Ferencváros", "Union St. Gilloise": "Union SG", "Olympiakos Piraeus": "Olympiacos", "Red Bull Salzburg": "Salzburg", "Plzen": "Viktoria Plzeň", "Sparta Praha": "Sparta Prague", "Lillestrom": "Lillestrøm", "Lech Poznan": "Lech Poznań", "Omonia Nicosia": "Omonia", "Hapoel Beer Sheva": "Hapoel Be'er Sheva", "PSV Eindhoven": "PSV", "ATK Mohun Bagan": "Mohun Bagan", "East Bengal II": "East Bengal", "Minerva Punjab": "Punjab FC", "Goa": "FC Goa", "Odisha": "Odisha FC", "Bengaluru": "Bengaluru FC", "Atlanta United FC": "Atlanta United", "Austin": "Austin FC", "CF Montreal": "CF Montréal", "Charlotte": "Charlotte FC", "DC United": "D.C. United", "Los Angeles FC": "LAFC", "Los Angeles Galaxy": "LA Galaxy", "Minnesota United FC": "Minnesota United", "New York City FC": "NYCFC", "New York Red Bulls": "NY Red Bulls", "Orlando City SC": "Orlando City", "San Diego": "San Diego FC", "Sporting Kansas City": "Sporting KC", "Atletico Madrid": "Atlético Madrid", "Deportivo La Coruna": "Deportivo", "Cordoba": "Córdoba", "Cadiz": "Cádiz", "Malaga": "Málaga", "Almeria": "Almería", "Alaves": "Alavés", "Leganes": "Leganés", "Sporting Gijon": "Sporting Gijón", "AD Ceuta FC": "Ceuta", "Celta de Vigo II": "Celta B", "Real Sociedad II": "Real Sociedad B", "Granada CF": "Granada", "FC Andorra": "Andorra", "Celta Vigo": "Celta", "Oviedo": "Real Oviedo", "Manchester United": "Man United", "Manchester City": "Man City", "Nottingham Forest": "Nott'm Forest" };
 const nm = c => NAMES[c.name] || c.name;
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const WIDEQ = matchMedia("(min-width: 900px), (min-width: 640px) and (orientation: landscape)"), wide = () => WIDEQ.matches;
 const S = { mode: store.get("wd.mode", "daily"), map: store.get("wd.map", "eng"), lv: LVS[store.get("wd.lv", "medium")] ? store.get("wd.lv", "medium") : "medium", speed: [1, 2, 4].includes(store.get("wd.speed", 1)) ? store.get("wd.speed", 1) : 1 };
 if (!MAPS[S.map]) S.map = "eng";
+let LSTR = null;  // league strength (data/league_strength.json), for the Europe maps
 let PLAYERS = null, D = null, CL = {}, OWN = [], G = null;
 // every random draw that shapes the run goes through R, which counts its calls: a saved run stores the seed and the count
 let RB = Math.random, RN = 0;
@@ -603,7 +636,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const f2 = v => v.toFixed(2);
 const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 const terrWord = n => plural(n, "territory", "territories");
-const dailyMap = () => (OP.today() % 2 ? "esp" : "eng");
+const dailyMap = () => MAPK[((OP.today() % MAPK.length) + MAPK.length) % MAPK.length];  // a different map each day, all seven in turn
 const pickR = a => a[Math.floor(R() * a.length)];
 const pickWR = (a, wf) => { const w = a.map(wf); let x = R() * w.reduce((s, v) => s + v, 0), i = 0; while ((x -= w[i]) > 0 && i < a.length - 1) i++; return a[i]; };
 const shuffleR = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -744,15 +777,21 @@ function menu() {
         <div class="diff"><div class="pills" role="radiogroup" aria-label="Difficulty">${Object.entries(LVS).map(([k, v]) => `<button type="button" role="radio" data-l="${k}" aria-checked="${k === S.lv}" tabindex="${k === S.lv ? 0 : -1}">${v.name}</button>`).join("")}</div><span class="hint">${LVS[S.lv].hint}</span></div>
       </div>
     </div>
-    <div class="wm-maps" role="radiogroup" aria-label="Map">
-      ${Object.keys(MAPS).map(k => `<button type="button" class="wm-map${k === mk ? " on" : ""}" data-map="${k}" role="radio" aria-checked="${k === mk}" ${daily && k !== dm ? "disabled" : ""}>
-        <span class="wm-art"><img src="wd-${k}.svg" alt="" width="300" height="300"></span>
-        <span class="wm-mt"><b>${MAPS[k].name}</b><small>${MAPS[k].leagues}</small>${daily && k === dm ? `<i class="wm-today">Today's map</i>` : ""}${bestLine(k)}</span>
-      </button>`).join("")}
+    <div class="wm-maps">
+      <div class="wm-feat">
+        <button type="button" class="wm-arr" data-d="-1" aria-label="Previous map"${daily ? " hidden" : ""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="wm-map on">
+          <span class="wm-art"><img src="wd-${mk}.svg" alt="Map of ${MAPS[mk].name}" width="300" height="300"></span>
+          <span class="wm-mt"><b>${MAPS[mk].name}</b><small>${MAPS[mk].leagues}</small>${daily ? `<i class="wm-today">Today's map</i>` : `<i class="wm-today wm-n">${MAPK.indexOf(mk) + 1} / ${MAPK.length}</i>`}${bestLine(mk)}</span>
+        </div>
+        <button type="button" class="wm-arr" data-d="1" aria-label="Next map"${daily ? " hidden" : ""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="wm-chips" role="radiogroup" aria-label="Map">${MAPK.map(k => `<button type="button" class="wm-chip" data-map="${k}" role="radio" aria-checked="${k === mk}" tabindex="${k === mk ? 0 : -1}" ${daily && k !== dm ? "disabled" : ""}><img src="wd-${k}.svg" alt="" width="60" height="60" loading="lazy"><span>${MAPS[k].chip || MAPS[k].name}</span></button>`).join("")}</div>
+      ${daily ? `<p class="wm-rot">A new map every day. Free play has all ${MAPK.length}.</p>` : ""}
     </div>
     ${sv ? `<div class="wm-sv">${crestImg(sv.me, "wm-svc")}<div><b>Saved run: ${esc(sv.clubName || "")}</b><small>${MAPS[sv.map].name} · ${LVS[sv.lv].name}${sv.mode === "daily" ? " · Daily" : ""} · ${terrWord(sv.own.filter(o => o === sv.me).length)} · round ${sv.round}</small></div><button class="gbtn" id="resume" type="button">Resume</button></div>` : ""}
     <div class="wm-go"><button class="gbtn${sv ? " ghost" : ""}" id="go" type="button">${daily ? "Play today's map" : "Choose your club"}</button>
-      <p class="wm-note">${sv ? "A new run replaces your saved one once you pick a club. " : ""}${daily ? `Everyone gets the same map, the same three clubs to pick from and the same luck today.` : "Either map, as many runs as you like. Your difficulty decides which clubs you can start with."}${daily && td ? ` Today you took <b>${td.n} of ${td.of}</b> territories with ${esc(td.club)}.` : ""}</p></div>
+      <p class="wm-note">${sv ? "A new run replaces your saved one once you pick a club. " : ""}${daily ? `Everyone gets the same map, the same three clubs to pick from and the same luck today.` : "Any map, as many runs as you like. Your difficulty decides which clubs you can start with."}${daily && td ? ` Today you took <b>${td.n} of ${td.of}</b> territories with ${esc(td.club)}.` : ""}</p></div>
   </section>`;
   void svTxt;
   app.querySelector(".gmodes").onclick = e => { const b = e.target.closest("button"); if (!b) return; S.mode = b.dataset.mode; store.set("wd.mode", S.mode); menu(); app.querySelector(`[data-mode="${S.mode}"]`).focus(); };
@@ -760,8 +799,17 @@ function menu() {
   pills.onclick = e => { const b = e.target.closest("button"); if (!b) return; S.lv = b.dataset.l; store.set("wd.lv", S.lv); menu(); app.querySelector(`.pills [data-l="${S.lv}"]`).focus(); };
   pills.onkeydown = e => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; const ks = Object.keys(LVS), n = ks[(ks.indexOf(S.lv) + (e.key === "ArrowRight" ? 1 : 2)) % 3]; e.preventDefault(); S.lv = n; store.set("wd.lv", n); menu(); app.querySelector(`.pills [data-l="${n}"]`).focus(); };
   const maps = app.querySelector(".wm-maps");
-  maps.onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; S.map = b.dataset.map; store.set("wd.map", S.map); menu(); app.querySelector(`.wm-map[data-map="${S.map}"]`).focus(); };
-  maps.onkeydown = e => { if (daily || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return; e.preventDefault(); S.map = S.map === "eng" ? "esp" : "eng"; store.set("wd.map", S.map); menu(); app.querySelector(`.wm-map[data-map="${S.map}"]`).focus(); };
+  const setMap = (k, sel) => { S.map = k; store.set("wd.map", k); menu(); const f = app.querySelector(sel || `.wm-chip[data-map="${k}"]`); if (f) f.focus(); const c = app.querySelector(`.wm-chip[data-map="${k}"]`); if (c && c.scrollIntoView) c.scrollIntoView({ block: "nearest", inline: "nearest" }); };
+  const step = d => MAPK[(MAPK.indexOf(S.map) + d + MAPK.length) % MAPK.length];
+  maps.onclick = e => {
+    const a = e.target.closest(".wm-arr"); if (a) { if (!daily) setMap(step(+a.dataset.d), `.wm-arr[data-d="${a.dataset.d}"]`); return; }
+    const b = e.target.closest(".wm-chip"); if (!b || b.disabled) return; setMap(b.dataset.map);
+  };
+  maps.onkeydown = e => { if (daily || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return; e.preventDefault(); const d = e.key === "ArrowRight" ? 1 : -1, onArr = e.target.closest(".wm-arr"); setMap(step(d), onArr ? `.wm-arr[data-d="${onArr.dataset.d}"]` : null); };
+  // swipe the big map on a phone to change it
+  const ft = maps.querySelector(".wm-map"); let sx = null;
+  ft.addEventListener("touchstart", e => { sx = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  ft.addEventListener("touchend", e => { if (sx == null || daily) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) setMap(step(dx < 0 ? 1 : -1)); }, { passive: true });
   $("go").onclick = () => { SND.tap(); start(mk); };
   if ($("resume")) $("resume").onclick = () => { window.opTrack && opTrack("game_start", { game: "world-domination", val: "resume" }); SND.tap(); start(sv.map, sv); };
   loadMap(mk).catch(() => {});  // warm the map while the player reads
@@ -769,6 +817,39 @@ function menu() {
 }
 
 /* ---------- game setup ---------- */
+// England and Spain keep the game pool they launched with (OP.load: saved runs replay the same squads); the other maps need
+// every player in the bank (MLS, the Indian Super League and many Europe clubs are kept out of the daily-puzzle pool)
+const loadPlayers = mk => mk === "eng" || mk === "esp" ? OP.load() : OP.loadAll();
+// league strength of a competition code on a Europe map (a league missing from the table: its top flight one level down)
+function ellOf(lg) {
+  const e = (LSTR && LSTR.ell) || {};
+  if (e[lg] != null) return e[lg];
+  const top = e[String(lg).replace(/\.\d+$/, ".1")];
+  return top != null ? top - 1 : Math.min(0, ...Object.values(e));
+}
+let ELLTOP = 0;
+// the clubs of map D with their squads (the club's own players, plus low-minute players from the bank)
+function makeClubs(mk) {
+  CL = {};
+  const cup = !!MAPS[mk].cup;
+  if (cup) ELLTOP = Math.max(...Object.values(D.clubs).map(c => ellOf(c[1])));
+  // a rating's discount: Europe maps by league strength (LS_K above), domestic maps a flat TIER2 for the second division
+  const cut = (plg, lg) => cup ? LS_K * Math.max(0, ELLTOP - ellOf(plg && !/^uefa/.test(plg) ? plg : lg)) : /\.2$/.test(plg || lg) ? TIER2 : 0;
+  for (const id in D.clubs) {
+    const [name, lg, venue, lat, lon, x, y, col, k2] = D.clubs[id];
+    CL[id] = { id: +id, name, lg, venue, x, y, col, k2, tone: mix(col, "#150c33", .2), squad: (() => { const main = PLAYERS.filter(p => p.teamId === +id && p.r > 0); return main.concat(bankExtras(+id, new Set(main.map(p => p.id)), lg)); })().map(p => Object.assign({}, p, { r0: p.r, r: p.r - cut(p.lg, lg) })), alive: true, signed: [], wins: 0 };
+  }
+}
+// real form (league goal difference per game in this season's domestic table) and each club's best XI
+function rateClubs(mk) {
+  const GDPG = {}, cup = !!MAPS[mk].cup;
+  ((TABLES && TABLES.comps) || []).filter(c => !/^uefa/.test(c.code)).forEach(c => (c.rows || []).concat(...(c.groups || []).map(g => g.rows || [])).forEach(r => { const m = /teams\/(\d+)/.exec(r.logo || ""); if (m && r.p && GDPG[m[1]] === undefined) GDPG[m[1]] = (r.gd || 0) / r.p; }));  // domestic league only (MLS: both conferences)
+  for (const id in CL) {
+    const lg = CL[id].lg, k = cup ? clip(1 - LS_FORM * (ELLTOP - ellOf(lg)), .3, 1) : /\.2$/.test(lg) ? .5 : 1;  // goal difference in the second tier counts half
+    CL[id].tf = clip((GDPG[id] || 0) * REAL_FORM * k, -REAL_FORM_MAX, REAL_FORM_MAX);
+  }
+  Object.values(CL).forEach(bestXI);
+}
 async function start(mk, sv) {
   const tok = ++RUN; stopFx();
   document.body.classList.add("wd-playing");
@@ -783,8 +864,8 @@ async function start(mk, sv) {
   </div>`;
   sndBtn(); $("rules").onclick = rules;
   try {
-    const [pl, d, tb, bk] = await Promise.all([PLAYERS || OP.load(), loadMap(mk), TABLES || fetch("data/tables.json").then(r => r.ok ? r.json() : null).catch(() => null), BANK || fetch("data/players.json").then(r => r.ok ? r.json() : null).catch(() => null)]);
-    PLAYERS = pl; D = d; TABLES = tb; BANK = bk;
+    const [pl, d, tb, bk, ls] = await Promise.all([loadPlayers(mk), loadMap(mk), TABLES || fetch("data/tables.json").then(r => r.ok ? r.json() : null).catch(() => null), BANK || fetch("data/players.json").then(r => r.ok ? r.json() : null).catch(() => null), MAPS[mk].cup ? LSTR || fetch("data/league_strength.json").then(r => r.ok ? r.json() : null).catch(() => null) : LSTR]);
+    PLAYERS = pl; D = d; TABLES = tb; BANK = bk; LSTR = ls;
   } catch (e) {
     if (tok !== RUN) return;
     $("dockin").innerHTML = `<p class="loading">Couldn't load the map. Check your connection and try again.</p><button class="gbtn wide" type="button" id="retry">Try again</button>`;
@@ -794,11 +875,7 @@ async function start(mk, sv) {
   if (tok !== RUN) return;
   const mode = sv ? sv.mode : S.mode, lv = sv ? sv.lv : S.lv;
   const seed = sv ? sv.seed : mode === "daily" ? OP.daySeed("worldmap", mk + lv) : (Math.random() * 2147483647) | 0;
-  CL = {};
-  for (const id in D.clubs) {
-    const [name, lg, venue, lat, lon, x, y, col, k2] = D.clubs[id];
-    CL[id] = { id: +id, name, lg, venue, x, y, col, k2, tone: mix(col, "#150c33", .2), squad: (() => { const main = PLAYERS.filter(p => p.teamId === +id && p.r > 0); return main.concat(bankExtras(+id, new Set(main.map(p => p.id)), lg)); })().map(p => Object.assign({}, p, { r0: p.r, r: p.r - (/\.2$/.test(p.lg || lg) ? TIER2 : 0) })), alive: true, signed: [], wins: 0 };
-  }
+  makeClubs(mk);
   OWN = D.terr.map(t => t.c);
   G = { tok, map: mk, lv, mode, day: OP.today(), seed, me: null, round: 1, wins: 0, lives: LVS[lv].lives, phase: "pick", sel: null, log: [], over: false, hist: [], moves: [], pending: null };
   seedR(seed);
@@ -810,11 +887,7 @@ async function start(mk, sv) {
     Object.assign(G, { me: sv.me, round: sv.round, wins: sv.wins, lives: sv.lives, hist: sv.hist || [], moves: sv.moves.slice(), log: sv.log || [], day: sv.day });
     seedR(seed, sv.n);
   }
-  // real form: league goal difference per game from this season's table
-  const GDPG = {};
-  ((TABLES && TABLES.comps) || []).filter(c => !/^uefa/.test(c.code)).forEach(c => (c.rows || []).forEach(r => { const m = /teams\/(\d+)/.exec(r.logo || ""); if (m && r.p && GDPG[m[1]] === undefined) GDPG[m[1]] = (r.gd || 0) / r.p; }));  // domestic league only
-  for (const id in CL) CL[id].tf = clip((GDPG[id] || 0) * REAL_FORM * (/\.2$/.test(CL[id].lg) ? .5 : 1), -REAL_FORM_MAX, REAL_FORM_MAX);  // goal difference in the second tier counts half
-  Object.values(CL).forEach(bestXI);
+  rateClubs(mk);
   // the clubs you can start with: your difficulty's third of the map; the daily run offers three of them, the same for everyone
   if (!sv) {
     const bd = band(lv);
@@ -850,9 +923,10 @@ function buildMap() {
   el("rect", { x: -W * 2, y: -H * 2, width: W * 5, height: H * 5, fill: "url(#seaG)" }, svg);
   el("rect", { x: -W * 2, y: -H * 2, width: W * 5, height: H * 5, fill: "url(#grid)" }, svg);
   const all = D.units.map(u => u[2]).join("");
+  if (D.land) el("path", { d: D.land.map(l => l[1]).join(""), class: "nl" }, svg);  // countries with no club in this competition
   el("path", { d: all, class: "glow" }, svg);
   el("path", { d: all, class: "shadow", transform: "translate(2.4 3.4)" }, svg);
-  if (D.inset) { const [x, y, w, h] = D.inset; el("rect", { x, y, width: w, height: h, class: "inset", rx: 4 }, svg); const t = el("text", { x: x + 6, y: y + h - 6, class: "inset-t" }, svg); t.textContent = "Canary Islands"; }
+  if (D.inset) { const [x, y, w, h] = D.inset; el("rect", { x, y, width: w, height: h, class: "inset", rx: 4 }, svg); const t = el("text", { x: x + 6, y: y + h - 6, class: "inset-t" }, svg); t.textContent = D.insetName || "Canary Islands"; }
   const gU = el("g", { id: "gU" }, svg), gH = el("g", { id: "gH" }, svg);
   UNITS = []; TU = D.terr.map(() => []);
   D.units.forEach(([name, t, d], i) => {
@@ -1134,7 +1208,7 @@ function rules() {
     <li><b>Lose</b> and you lose one of your four lives. Every third win gives one back. Lose them all and the run ends.</li>
     <li><b>The other clubs</b> fight after each of your turns. On Medium and Hard a rival may attack you: lose at home and they take a territory.</li>
     <li><b>Difficulty</b> sets your starting club: Easy one of the strongest third on the map, Medium the middle third, Hard the weakest third.</li>
-    <li class="wd-fine">Matches use the Budget XI engine with each club's best XI from this season's Overplay Ratings, on every difficulty. The home side gets +${HOME.toFixed(2)}; every win adds +${FORM.toFixed(2)} form, up to +${FORM_MAX.toFixed(2)}, for you and for every other club. Second-division ratings count ${TIER2.toFixed(2)} lower so the leagues compare fairly. How each club is really playing counts too: its league goal difference per game this season adds or takes up to ${REAL_FORM_MAX.toFixed(2)}. Your score is the territories you hold at the end.</li></ul>`);
+    <li class="wd-fine">Matches use the Budget XI engine with each club's best XI from this season's Overplay Ratings, on every difficulty. The home side gets +${HOME.toFixed(2)}; every win adds +${FORM.toFixed(2)} form, up to +${FORM_MAX.toFixed(2)}, for you and for every other club. ${G && MAPS[G.map] && MAPS[G.map].cup ? `Clubs here come from many leagues, so each rating is lowered by how much weaker its league is than the strongest league on the map (league strength learnt from European cup results), and real form counts less in weaker leagues.` : `Second-division ratings count ${TIER2.toFixed(2)} lower so the leagues compare fairly.`} How each club is really playing counts too: its league goal difference per game this season adds or takes up to ${REAL_FORM_MAX.toFixed(2)}. Your score is the territories you hold at the end.</li></ul>`);
 }
 function sndBtn() {
   const b = $("snd"); if (!b) return;
