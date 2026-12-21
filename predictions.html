@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
-<title>Predictions and track record · Overplay</title>
-<meta name="description" content="How often the Overplay match estimate picks the winner, and the OverPRO prediction game with weekly and season leaderboards.">
+<title>Predictions · Overplay</title>
+<meta name="description" content="Chances for your teams' next matches with probable line-ups and likely scorers, the OverPRO prediction game and the Overplay track record.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
-<meta property="og:title" content="Predictions and track record · Overplay">
-<meta property="og:description" content="How often the Overplay match estimate picks the winner, and the OverPRO prediction game with weekly and season leaderboards.">
+<meta property="og:title" content="Predictions · Overplay">
+<meta property="og:description" content="Chances for your teams' next matches with probable line-ups and likely scorers, the OverPRO prediction game and the Overplay track record.">
 <meta property="og:url" content="https://overplay.info/predictions">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797807858">
-<link rel="stylesheet" href="mobile.css?v=1797807858">
-<link rel="stylesheet" href="games.css?v=1797807858">
+<link rel="stylesheet" href="site.css?v=1797812545">
+<link rel="stylesheet" href="mobile.css?v=1797812545">
+<link rel="stylesheet" href="games.css?v=1797812545">
 <style>
 
 /* page parts */
@@ -66,46 +66,133 @@
 .hint-empty{padding:34px 18px;text-align:center;color:#b9aed6}
 .pro-skel{height:120px;border-radius:12px;background:#ffffff08}
 @media(max-width:560px){.pro-tbl .pro-pl b,.pro-tbl .pro-pl small{white-space:normal;overflow-wrap:break-word}.pro-tbl th{white-space:normal}.pro-tbl td:has(.pro-pl){min-width:128px}.pro-tbl td,.pro-tbl th{padding-left:5px;padding-right:5px}.pro-tbl .pro-pl{gap:8px}}
-
-.rec{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px}
-.big{padding:20px;border-radius:16px;background:#120a2b;border:1px solid #2c1d57}
-.big b{display:block;font:400 clamp(48px,6vw,72px)/1 Anton,Impact,sans-serif;color:var(--w);margin:8px 0 6px}
-.big p{color:#b9aed6;font-size:14px;line-height:1.45}
-.big.key b{display:inline-block;padding:6px 18px;border-radius:999px;box-shadow:inset 0 0 0 3px var(--lav)}
-.cbar{display:grid;gap:8px}
-.cbar div{display:grid;grid-template-columns:minmax(0,170px) 1fr 54px;gap:10px;align-items:center;font-size:14px}
-.cbar .t{height:10px;border-radius:5px;background:#1f1442;position:relative;overflow:hidden}
-.cbar .t i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:#4a3590}
-.cbar .t i.hi{background:var(--lav)}
-.cbar .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
-.lst{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.lst li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#0c0620;font-size:14px}
-.lst a{color:var(--w);text-decoration:none}.lst a:hover{text-decoration:underline}
-.lst small{display:block;color:#9d90c6;font-size:12px;margin-top:2px}
-.ok{color:#5fd69a;font-weight:800}.no{color:#ff8f9a;font-weight:800}
-.gm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px;border-radius:12px;background:#0c0620}
-.gm .tm{font-weight:700;color:var(--w);line-height:1.35}
-.gm small{display:block;color:#9d90c6;font-size:12px;margin-top:3px}
+body.g{background:var(--paper);color:var(--ink)}
+.pv-hero{background:#2f1857;color:#fff;padding:18px max(4vw,16px) 30px}
+.pv-hero .wrap,.pv .wrap{max-width:1080px;margin:0 auto}
+.pback{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px 0 12px;border-radius:999px;border:1.5px solid #c3b2ff66;color:#fff;font:700 14px Inter,sans-serif;text-decoration:none;background:#ffffff0d}
+.pback:hover{background:#c3b2ff;color:#1d0f38;border-color:#c3b2ff}
+.pback svg{width:16px;height:16px}
+.pv-hero h1{font:400 clamp(44px,6vw,72px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin:22px 0 10px;letter-spacing:.005em}
+.pv-hero h1 em{font-style:normal;color:var(--lav)}
+.pv-hero p{color:#d8cff3;font-size:16px;line-height:1.5;max-width:56ch;margin:0}
+.pv{padding:8px max(4vw,16px) 72px}
+.pv section{margin-top:44px}
+.pv h2{font:400 clamp(28px,3.4vw,38px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 6px;color:var(--ink)}
+.pv .lead{color:var(--mute);font-size:15px;line-height:1.5;margin:0 0 18px;max-width:62ch}
+.pv a{color:inherit}
+.muted{color:var(--mute)}
+.cr{width:22px;height:22px;object-fit:contain;flex:none;vertical-align:middle}
+/* your matches */
+.day{font:700 13px Inter,sans-serif;color:var(--mute);margin:22px 0 8px}
+.day:first-child{margin-top:0}
+.mrow{border-top:1px solid var(--rule)}
+.mrow:last-child{border-bottom:1px solid var(--rule)}
+.mhd{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) 210px 26px;gap:14px;align-items:center;padding:14px 4px}
+.mhd:hover .tms b{text-decoration:underline;text-underline-offset:3px}
+.mhd:focus-visible{outline:2px solid var(--p);outline-offset:2px;border-radius:8px}
+.mhd .tm{font:600 14px Inter,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.tms{display:grid;gap:6px;min-width:0}
+.tms span{display:flex;align-items:center;gap:9px;min-width:0}
+.tms b{font:700 15px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tms small{font-size:12px;color:var(--mute)}
+.hbar{display:grid;gap:6px}
+.hbar .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--rule)}
+.hbar .bar i{display:block;height:100%}
+.hbar .bar i:nth-child(1){background:#2f1857}.hbar .bar i:nth-child(2){background:#b9b0cc}.hbar .bar i:nth-child(3){background:#8c6ce0}
+.hbar .nums{display:flex;justify-content:space-between;font:700 12px Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.hbar .nums span{color:var(--mute);font-weight:600}
+.chev{width:22px;height:22px;color:var(--mute);transition:transform .2s}
+.mrow.open .chev{transform:rotate(180deg)}
+.mbody{padding:4px 4px 26px}
+.mbody[hidden]{display:none}
+.note{color:var(--mute);font-size:13px;line-height:1.5}
+.empty{padding:22px 0;color:var(--mute);font-size:15px;line-height:1.5}
+.pcta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:14px;background:color-mix(in srgb,var(--lav) 16%,var(--paper))}
+.pcta p{margin:0;flex:1;min-width:220px;font-size:15px;line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:999px;background:#2f1857;color:#fff !important;font:700 14px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#3b2178}
+.btn.ghost{background:transparent;color:var(--ink) !important;box-shadow:inset 0 0 0 1.5px var(--rule)}
+/* prediction view */
+.pvw{display:grid;gap:26px}
+.blk h3{font:700 16px Inter,sans-serif;margin:0 0 10px}
+.blk h3 small{font-weight:500;color:var(--mute);font-size:13px;margin-left:6px}
+.fs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}
+.fs div{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--lav) 12%,var(--paper))}
+.fs div.top{box-shadow:inset 0 0 0 2px #2f1857}
+.fs b{display:block;font:400 30px/1 Anton,Impact,sans-serif}
+.fs span{font-size:13px;color:var(--mute)}
+.sc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sc span{padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--rule);font:700 14px Inter,sans-serif;font-variant-numeric:tabular-nums}
+.sc span small{font-weight:600;color:var(--mute);margin-left:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.side h4{display:flex;align-items:center;gap:8px;font:700 15px Inter,sans-serif;margin:0 0 4px}
+.side .sub{font-size:13px;color:var(--mute);margin-bottom:10px}
+.xi{list-style:none;margin:0;padding:0}
+.xi li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--rule) 60%,transparent);font-size:14px}
+.xi li:last-child{border-bottom:0}
+.xi .ps{font:700 11px Inter,sans-serif;color:var(--mute)}
+.xi a{text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xi a:hover{text-decoration:underline}
+.cf{display:inline-flex;align-items:center;gap:6px;font:600 12px Inter,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.cf i{display:inline-flex;gap:2px}.cf i b{width:5px;height:10px;border-radius:2px;background:var(--rule)}.cf i b.on{background:#2f1857}
+.outs{margin-top:10px;font-size:13px;color:var(--mute);line-height:1.5}
+.outs b{color:var(--ink);font-weight:600}
+.pl5{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.pl5 li{display:grid;grid-template-columns:minmax(0,1fr) 92px 40px;gap:10px;align-items:center;font-size:14px}
+.pl5 li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl5 .t{height:6px;border-radius:3px;background:var(--rule);overflow:hidden}
+.pl5 .t i{display:block;height:100%;background:#8c6ce0;border-radius:3px}
+.pl5 b{text-align:right;font-variant-numeric:tabular-nums}
+.lockv{position:relative;border-radius:14px;overflow:hidden}
+.lockv .ghost{filter:blur(5px);opacity:.5;pointer-events:none;user-select:none}
+.lockv .over{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--paper) 55%,transparent)}
+.lockv .card{max-width:420px;text-align:center;background:var(--paper);border-radius:14px;padding:20px 22px;box-shadow:0 0 0 1px var(--rule),0 10px 30px #1d0f381f}
+.lockv .card b{display:block;font:700 17px Inter,sans-serif;margin-bottom:6px}
+.lockv .card p{margin:0 0 14px;color:var(--mute);font-size:14px;line-height:1.5}
+.lockv .card .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+/* game */
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;align-items:start}
+.gm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
+.gm:last-child{border-bottom:1px solid var(--rule)}
+.gm .t{font:700 15px Inter,sans-serif;line-height:1.35}
+.gm .t a{text-decoration:none}.gm .t a:hover{text-decoration:underline}
+.gm small{display:block;color:var(--mute);font-size:12px;margin-top:3px}
 .hda{display:flex;gap:6px}
-.hda button{all:unset;cursor:pointer;min-width:54px;height:48px;border-radius:10px;display:grid;place-items:center;background:#ffffff08;box-shadow:inset 0 0 0 1.5px #3a2766;color:#e9e4f7;font:800 14px Inter,sans-serif;text-align:center;line-height:1.1}
-.hda button small{display:block;font-size:10px;font-weight:700;color:#9d90c6;margin:0}
-.hda button:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--lav)}
-.hda button[aria-pressed=true]{background:var(--lav);color:var(--pd);box-shadow:none}
-.hda button[aria-pressed=true] small{color:var(--pd)}
-.hda button:disabled{cursor:default;opacity:.55}
-.games{display:grid;gap:8px}
-.lb{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:l}
-.lb li{counter-increment:l;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;background:#0c0620;font-size:14px}
-.lb li::before{content:counter(l);font:400 20px Anton,Impact,sans-serif;color:#9d90c6;text-align:center}
-.lb li:first-child::before{color:var(--lav)}
-.lb b{color:var(--w)}
-.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#0c0620}
-.tabs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:9px;font:800 13px Inter,sans-serif;color:#b9aed6}
-.tabs button[aria-selected=true]{background:#2a1a5a;color:var(--w)}
-.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}
-.cols>div{display:grid;gap:16px;min-width:0}
-@media(max-width:900px){.rec{grid-template-columns:1fr}.cols{grid-template-columns:1fr}}
-@media(max-width:480px){.gm{grid-template-columns:1fr}.hda button{flex:1}}
+.hda button{all:unset;cursor:pointer;min-width:52px;height:46px;border-radius:10px;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--rule);color:var(--ink);font:800 14px Inter,sans-serif;text-align:center;line-height:1.1}
+.hda button small{display:block;font-size:10px;font-weight:600;color:var(--mute);margin:0}
+.hda button:hover:not(:disabled){box-shadow:inset 0 0 0 1.5px #2f1857}
+.hda button[aria-pressed=true]{background:#2f1857;color:#fff;box-shadow:none}
+.hda button[aria-pressed=true] small{color:#d8cff3}
+.hda button:disabled{cursor:default;opacity:.6}
+.more{all:unset;cursor:pointer;margin-top:12px;font:700 14px Inter,sans-serif;color:var(--p);text-decoration:underline;text-underline-offset:3px}
+.lb{list-style:none;margin:0;padding:0;counter-reset:l}
+.lb li{counter-increment:l;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--rule);font-size:14px}
+.lb li::before{content:counter(l);font:400 18px Anton,Impact,sans-serif;color:var(--mute)}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--rule);margin-bottom:12px}
+.seg button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;font:700 13px Inter,sans-serif;color:var(--mute)}
+.seg button[aria-selected=true]{background:#2f1857;color:#fff}
+/* record */
+.nums3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.nums3 div{padding:18px 20px 18px 0}
+.nums3 div+div{padding-left:20px;border-left:1px solid var(--rule)}
+.nums3 b{display:block;font:400 clamp(40px,5vw,56px)/1 Anton,Impact,sans-serif;color:#2f1857;margin-bottom:6px}
+.nums3 span{display:block;font:700 14px Inter,sans-serif;margin-bottom:4px}
+.nums3 p{margin:0;color:var(--mute);font-size:13px;line-height:1.45}
+.calls{list-style:none;margin:0;padding:0}
+.calls li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--rule);font-size:14px}
+.calls li:last-child{border-bottom:1px solid var(--rule)}
+.calls a{text-decoration:none;font-weight:700}.calls a:hover{text-decoration:underline}
+.calls small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.tag{font:700 12px Inter,sans-serif;padding:5px 10px;border-radius:999px;white-space:nowrap;background:color-mix(in srgb,var(--rule) 55%,transparent);color:var(--ink)}
+.tag.ok{background:#2fbf711f;color:light-dark(#137a43,#6fe0a3)}
+.cbar{display:grid;gap:8px;margin-top:6px}
+.cbar div{display:grid;grid-template-columns:minmax(0,190px) 1fr 44px;gap:12px;align-items:center;font-size:14px}
+.cbar .t{height:8px;border-radius:4px;background:var(--rule);overflow:hidden}
+.cbar .t i{display:block;height:100%;background:#8c6ce0;border-radius:4px}
+.cbar .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+details.bc summary{cursor:pointer;font:700 14px Inter,sans-serif;color:var(--p);margin-top:18px}
+@media(max-width:860px){.cols,.two{grid-template-columns:1fr}.mhd{grid-template-columns:44px minmax(0,1fr) 26px;row-gap:10px}.mhd .tm{grid-column:1;grid-row:1}.mhd .tms{grid-column:2;grid-row:1}.mhd .chev{grid-column:3;grid-row:1}.mhd .hbar{grid-column:2;grid-row:2}}
+@media(max-width:560px){.nums3{grid-template-columns:1fr}.nums3 div,.nums3 div+div{padding:14px 0;border-left:0}.nums3 div+div{border-top:1px solid var(--rule)}.gm{grid-template-columns:1fr}.hda button{flex:1}.fs b{font-size:26px}.cbar div{grid-template-columns:minmax(0,130px) 1fr 40px}}
 
 </style>
 </head>
@@ -128,13 +215,18 @@
     </div>
   </div>
 </nav>
-<main>
+<header class="pv-hero">
   <div class="wrap">
-    <div class="pro-head">
-      <div><span class="pro-chip">Predictions</span><h1 class="gtitle">Who will <em>win</em>?</h1><p class="gsub">The Overplay estimate gives every match a chance for a home win, a draw and an away win, made only from earlier matches. Here is how often it gets it right, and the OverPRO prediction game.</p></div>
-    </div>
-    <section id="rec"><div class="pro-skel" aria-hidden="true"></div></section>
-    <div class="cols"><div id="left"></div><div id="right"></div></div>
+    <a class="pback" id="back" href="/"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg><span>Back</span></a>
+    <h1>Who will <em>win</em>?</h1>
+    <p>Chances for every match, made only from earlier matches. Your teams first, then the prediction game and how often we get it right.</p>
+  </div>
+</header>
+<main class="pv">
+  <div class="wrap">
+    <section id="mine" aria-labelledby="mine-h"><h2 id="mine-h">Your matches</h2><div id="mine-b"><p class="empty">Loading…</p></div></section>
+    <section id="game" aria-labelledby="game-h"></section>
+    <section id="rec" aria-labelledby="rec-h"></section>
   </div>
 </main>
 <footer class="band">
@@ -145,49 +237,137 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797807858"></script>
-<script src="acct.js?v=1797807858"></script>
-<script src="live.js?v=1797807858"></script>
-<script src="follow.js?v=1797807858"></script>
-<script src="pro.js?v=1797807858"></script>
+<script src="games.js?v=1797812545"></script>
+<script src="acct.js?v=1797812545"></script>
+<script src="back.js?v=1797812545"></script>
+<script src="live.js?v=1797812545"></script>
+<script src="follow.js?v=1797812545"></script>
+<script src="pro.js?v=1797812545"></script>
 <script>
 
 const $ = id => document.getElementById(id), esc = OP.esc;
 const LGN = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "tur.1": "Süper Lig", "gre.1": "Super League Greece", "bra.1": "Brasileirão Série A", "arg.1": "Liga Profesional", "usa.1": "Major League Soccer", "mex.1": "Liga MX", "col.1": "Primera A", "uru.1": "Primera División Uruguay", "ind.1": "Indian Super League", "blr.1": "Belarusian Premier League", "est.1": "Meistriliiga", "fro.1": "Betri deildin", "isl.1": "Besta deild", "irl.1": "League of Ireland Premier Division", "kos.1": "Kosovo Superliga", "lux.1": "BGL Ligue", "mkd.1": "Macedonian First League", "mlt.1": "Maltese Premier League", "mda.1": "Moldovan Super Liga", "mne.1": "Montenegrin First League", "nir.1": "NIFL Premiership", "smr.1": "Campionato Sammarinese", "wal.1": "Cymru Premier", "cze.1": "Chance Liga", "nor.1": "Eliteserien", "pol.1": "Ekstraklasa", "den.1": "Danish Superliga", "aut.1": "Austrian Bundesliga", "sui.1": "Swiss Super League", "sco.1": "Scottish Premiership", "swe.1": "Allsvenskan", "isr.1": "Ligat ha'Al", "cyp.1": "Cypriot First Division", "cro.1": "SuperSport HNL", "srb.1": "Serbian SuperLiga", "hun.1": "Hungarian NB I", "ukr.1": "Ukrainian Premier League", "svn.1": "Slovenian PrvaLiga", "svk.1": "Slovak Niké liga", "rou.1": "Romanian SuperLiga", "aze.1": "Azerbaijan Premier League", "bul.1": "Bulgarian First League", "kaz.1": "Kazakhstan Premier League", "bih.1": "Premijer Liga BiH", "arm.1": "Armenian Premier League", "lva.1": "Virslīga", "alb.1": "Kategoria Superiore", "ltu.1": "A Lyga", "fin.1": "Veikkausliiga", "geo.1": "Erovnuli Liga", "gib.1": "Gibraltar Football League", "and.1": "Primera Divisió", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
 const pc = x => Math.round(x * 100) + "%";
+const pcs = x => x < 0.01 ? "<1%" : pc(x);
+const hm = ts => new Date(ts * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 const when = ts => new Date(ts * 1000).toLocaleString("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-let ST = null, PICKS = {}, scope = "week";
-function record(R) {
-  const a = R.all, s = R.strong, bt = (R.backtest || {}).All;
-  const comps = Object.entries(R.comps).filter(([, v]) => v.n >= 20).sort((x, y) => y[1].acc - x[1].acc);
-  $("rec").innerHTML = `<div class="rec">
-    <div class="big key"><span class="pro-eyb">Track record · this season</span><b>${pc(a.acc)}</b><p>Our favourite won ${a.hits.toLocaleString("en-GB")} of ${a.n.toLocaleString("en-GB")} matches, every estimate made before kick-off.${bt ? ` Always backing the home side would win about ${pc(bt.base_acc)}.` : ""}</p></div>
-    <div class="big"><span class="pro-eyb">When we were confident</span><b>${s.n ? pc(s.acc) : "–"}</b><p>Matches where the favourite had 60% or more: ${s.hits} of ${s.n} won.</p></div>
-    <div class="big"><span class="pro-eyb">Accuracy score</span><b>${a.brier != null ? a.brier.toFixed(3) : "–"}</b><p>Brier score of every estimate (0 is perfect, lower is better)${bt ? `; a no-skill estimate scores ${bt.base_brier.toFixed(3)}` : ""}.</p></div>
-  </div>
-  <div class="cols" style="margin-top:16px"><div><section class="pro-card"><div class="ch"><div><h2>By competition</h2><p>How often the favourite won (20+ matches)</p></div></div><div class="cbar">${comps.map(([c, v], i) => `<div><span>${esc(LGN[c] || R.names[c] || c)}</span><span class="t"><i class="${i === 0 ? "hi" : ""}" style="width:${Math.round(v.acc * 100)}%"></i></span><span class="num">${pc(v.acc)}</span></div>`).join("")}</div></section></div>
-  <div><section class="pro-card"><div class="ch"><div><h2>Latest calls</h2><p>Favourite before kick-off and the result</p></div></div><ul class="lst">${R.last.map(m => `<li><a href="match?id=${m.id}">${esc(m.h)} ${m.sc[0]}–${m.sc[1]} ${esc(m.a)}<small>${esc(LGN[m.lg] || "")} · favourite: ${m.fav === 1 ? "draw" : esc(m.fav === 0 ? m.h : m.a)} ${pc(m.p[m.fav])}</small></a><span class="${m.hit ? "ok" : "no"}">${m.hit ? "Right" : "Wrong"}</span></li>`).join("")}</ul></section></div></div>`;
-}
-async function upcoming() {
-  let m; try { m = await (await fetch("data/matches.json")).json(); } catch (e) { m = { comps: [] }; }
+const dkey = ts => { const d = new Date(ts * 1000); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+const dayName = ts => { const k = dkey(ts), t = dkey(Date.now() / 1000), tm = dkey(Date.now() / 1000 + 86400); return k === t ? "Today" : k === tm ? "Tomorrow" : new Date(ts * 1000).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }); };
+let ST = null, PICKS = {}, scope = "week", LC = new Set(), UP = [], ALLG = false;
+const crest = id => `<img class="cr" src="${LC.has(Number(id)) ? `crests/${Number(id)}.png` : `https://media.api-sports.io/football/teams/${Number(id)}.png`}" alt="" loading="lazy" width="22" height="22">`;
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+// back: to the previous page when it was ours, otherwise home
+$("back").onclick = e => { try { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } } catch (er) {} };
+
+async function getJ(u) { try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch (e) { return null; } }
+async function loadUpcoming() {
+  const m = await getJ("data/matches.json") || { comps: [] };
   const now = Date.now() / 1000;
-  const L = m.comps.flatMap(c => c.matches.map(x => ({ ...x, c: c.code }))).filter(x => x.status === "NS" && x.ts > now && x.ts < now + 8 * 86400).sort((a, b) => a.ts - b.ts).slice(0, 30);
-  await Promise.all(L.map(async x => { try { const r = await fetch(`data/mx/${x.id}.json`); if (r.ok) { const d = await r.json(); x.p = d.pred && d.pred.p; } } catch (e) {} }));
-  return L;
+  UP = m.comps.flatMap(c => c.matches.map(x => ({ ...x, c: c.code }))).filter(x => x.status === "NS" && x.ts > now && x.ts < now + 9 * 86400).sort((a, b) => a.ts - b.ts || a.id - b.id);
 }
-function games(L) {
+const PUB = {};
+function pubPred(id) { if (!(id in PUB)) PUB[id] = getJ(`data/mx/${id}.json`).then(d => d && d.pred && d.pred.p || null); return PUB[id]; }
+
+// ---------------- your matches ----------------
+function hbar(p, h, a) {
+  if (!p) return `<div class="hbar"><span class="note">Chances not ready yet</span></div>`;
+  return `<div class="hbar" aria-label="${esc(h)} win ${pc(p[0])}, draw ${pc(p[1])}, ${esc(a)} win ${pc(p[2])}"><div class="bar"><i style="width:${p[0] * 100}%"></i><i style="width:${p[1] * 100}%"></i><i style="width:${p[2] * 100}%"></i></div><div class="nums"><b>${pc(p[0])}</b><span>Draw ${pc(p[1])}</span><b>${pc(p[2])}</b></div></div>`;
+}
+async function myClubs() {
+  if (OP_PRO.dev()) { try { return { clubs: JSON.parse(localStorage.getItem("op.dev.myclubs") || "[40,49,541,157]"), comps: [], signed: true }; } catch (e) { return { clubs: [], comps: [], signed: true }; } }
+  await OPFOLLOW.ready;
+  return { clubs: OPFOLLOW.list(), comps: OPFOLLOW.comps(), signed: OPFOLLOW.signedIn() };
+}
+async function mine() {
+  const el = $("mine-b"), F = await myClubs();
+  if (!F.signed) {
+    el.innerHTML = `<p class="lead">Follow your clubs and their next matches show here, each with the full prediction.</p><div class="pcta"><p>Sign in, then tap the star next to any club or competition.</p><a class="btn" href="account">Sign in</a></div>`; return;
+  }
+  const clubs = new Set(F.clubs.map(Number)), comps = new Set(F.comps);
+  if (!clubs.size && !comps.size) {
+    el.innerHTML = `<p class="lead">You don't follow any clubs yet.</p><div class="pcta"><p>Tap the star next to a club or competition. Their next matches then show here with the full prediction.</p><a class="btn" href="competition#table">Find your clubs</a></div>`; return;
+  }
+  const club = UP.filter(m => clubs.has(m.hid) || clubs.has(m.aid));
+  const ids = new Set(club.map(m => m.id));
+  const comp = UP.filter(m => comps.has(m.c) && !ids.has(m.id)).slice(0, Math.max(0, 16 - club.length));
+  const L = [...club.slice(0, 16), ...comp].sort((a, b) => a.ts - b.ts || a.id - b.id);
+  if (!L.length) { el.innerHTML = `<p class="lead">Upcoming matches of the clubs and competitions you follow.</p><p class="empty">None of your teams play in the next nine days.</p>`; return; }
+  const P = await Promise.all(L.map(m => pubPred(m.id)));
+  let html = `<p class="lead">The next matches of the clubs${comps.size ? " and competitions" : ""} you follow. Open one for the likely score, probable line-ups and who is most likely to score.</p>`, last = null;
+  L.forEach((m, i) => {
+    const k = dkey(m.ts);
+    if (k !== last) { if (last !== null) html += `</div>`; html += `<div class="day">${esc(dayName(m.ts))}</div><div class="dgroup">`; last = k; }
+    html += `<div class="mrow" data-id="${m.id}"><button type="button" class="mhd" data-open="${m.id}" aria-expanded="false" aria-controls="pv-${m.id}"><span class="tm">${hm(m.ts)}</span><span class="tms"><span>${crest(m.hid)}<b>${esc(m.h)}</b></span><span>${crest(m.aid)}<b>${esc(m.a)}</b></span><small>${esc(LGN[m.c] || "")}</small></span>${hbar(P[i], m.h, m.a)}${CHEV}</button><div class="mbody" id="pv-${m.id}" hidden></div></div>`;
+  });
+  el.innerHTML = html + `</div>`;
+  const want = +new URLSearchParams(location.search).get("m");
+  if (want && L.some(m => m.id === want)) toggle(want, true);
+}
+function conf(st, of) { let s = ""; for (let i = 0; i < of; i++) s += `<b class="${i < st ? "on" : ""}"></b>`; return `<span class="cf" title="Started ${st} of the last ${of}"><i>${s}</i>${st}/${of}</span>`; }
+const POS = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
+function sideXI(t, name, id) {
+  if (!t) return `<div class="side"><h4>${crest(id)}${esc(name)}</h4><p class="note">Not enough recent matches for a probable line-up.</p></div>`;
+  return `<div class="side"><h4>${crest(id)}${esc(name)}</h4><div class="sub">${t.f ? esc(t.f) + " · " : ""}from the last ${t.n} starts</div><ol class="xi">${t.xi.map(p => `<li><span class="ps">${POS[p[2]] || ""}</span><a href="player?id=${p[0]}">${esc(p[1] || "Player")}</a>${conf(p[3], p[4])}</li>`).join("")}</ol>${t.out && t.out.length ? `<p class="outs"><b>Missing:</b> ${t.out.map(o => `${esc(o[1] || "Player")} (${esc(String(o[2]).toLowerCase())})`).join(", ")}</p>` : ""}</div>`;
+}
+function top5(rows, name, id, key) {
+  if (!rows || !rows.length) return `<div class="side"><h4>${crest(id)}${esc(name)}</h4><p class="note">No estimate.</p></div>`;
+  const mx = Math.max(...rows.map(r => r[2]), 0.01);
+  return `<div class="side"><h4>${crest(id)}${esc(name)}</h4><ol class="pl5">${rows.map(r => `<li><span><a href="player?id=${r[0]}" style="text-decoration:none">${esc(r[1] || "Player")}</a>${r[4] ? "" : ` <small class="muted">off the bench</small>`}</span><span class="t"><i style="width:${Math.round(r[2] / mx * 100)}%"></i></span><b>${pcs(r[2])}</b></li>`).join("")}</ol></div>`;
+}
+function view(m, d) {
+  const p = d.p, i0 = p.indexOf(Math.max(...p));
+  const fs = `<div class="blk"><h3>Final score</h3><div class="fs">${[[m.h + " win", p[0]], ["Draw", p[1]], [m.a + " win", p[2]]].map(([l, v], i) => `<div class="${i === i0 ? "top" : ""}"><b>${pc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+    <div class="sc" aria-label="Most likely scores">${d.sc.map(s => `<span>${s[0]}–${s[1]}<small>${pc(s[2])}</small></span>`).join("")}</div>
+    <p class="note" style="margin-top:10px">Expected goals ${d.xg[0].toFixed(1)} – ${d.xg[1].toFixed(1)}. The three most likely scores.</p></div>`;
+  const t = d.t || [];
+  const lu = `<div class="blk"><h3>Probable line-ups <small>based on recent starts</small></h3><div class="two">${sideXI(t[0], m.h, m.hid)}${sideXI(t[1], m.a, m.aid)}</div>
+    <p class="note" style="margin-top:12px">Picked from who started the last five league matches, newest first, in the usual formation. Players with a reported injury or a suspension are left out and the player who replaced them last time comes in.${d.side ? ` Injury news as of ${esc(new Date(d.side).toLocaleDateString("en-GB", { day: "numeric", month: "short" }))}.` : ""} The bars show how many of the last five each player started.</p></div>`;
+  const g = `<div class="blk"><h3>Chance to score</h3><div class="two">${top5(t[0] && t[0].g, m.h, m.hid)}${top5(t[1] && t[1].g, m.a, m.aid)}</div></div>`;
+  const a = `<div class="blk"><h3>Chance to assist</h3><div class="two">${top5(t[0] && t[0].a, m.h, m.hid)}${top5(t[1] && t[1].a, m.a, m.aid)}</div>
+    <p class="note" style="margin-top:12px">From the team's expected goals and each player's share of the team's goals and assists this season while on the pitch, adjusted for expected minutes.</p></div>`;
+  return `<div class="pvw">${fs}${lu}${g}${a}<p class="note"><a href="match?id=${m.id}">Match page</a></p></div>`;
+}
+function locked(m) {
+  const ghost = `<div class="fs"><div><b>48%</b><span>Home win</span></div><div><b>27%</b><span>Draw</span></div><div><b>25%</b><span>Away win</span></div></div><div class="two" style="margin-top:20px"><ol class="xi">${"<li><span class='ps'>MID</span><span>Player name</span><span class='cf'>5/5</span></li>".repeat(5)}</ol><ol class="xi">${"<li><span class='ps'>FWD</span><span>Player name</span><span class='cf'>4/5</span></li>".repeat(5)}</ol></div>`;
+  return `<div class="lockv"><div class="ghost" aria-hidden="true">${ghost}</div><div class="over"><div class="card"><b>The full prediction is part of OverPRO</b><p>Likely scores, probable line-ups for both teams and each player's chance to score or assist.</p><div class="row"><a class="btn" href="account#upgrade">Get OverPRO</a>${ST.signedIn ? "" : `<a class="btn ghost" href="account">Sign in</a>`}</div></div></div></div>`;
+}
+async function toggle(id, scroll) {
+  const row = document.querySelector(`.mrow[data-id="${id}"]`); if (!row) return;
+  const b = row.querySelector(".mhd"), body = row.querySelector(".mbody"), open = !row.classList.contains("open");
+  row.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open)); body.hidden = !open;
+  if (!open || body.dataset.done) { if (open && scroll) row.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
+  const m = UP.find(x => x.id === id);
+  if (!ST.creator) { body.innerHTML = locked(m); body.dataset.done = 1; return; }
+  body.innerHTML = `<p class="empty">Loading the prediction…</p>`;
+  const d = await OP_PRO.match(id);
+  body.innerHTML = d && d.pred ? view(m, d.pred) : `<p class="empty">The full prediction for this match is not ready yet. It is made each morning for matches in the coming days.</p>`;
+  body.dataset.done = 1;
+  if (scroll) row.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+
+// ---------------- prediction game ----------------
+async function game() {
   const can = ST.creator;
-  return `<section class="pro-card"><div class="ch"><div><span class="pro-eyb">OverPRO prediction game</span><h2>Your picks</h2><p>${can ? "Pick home, draw or away before kick-off. 1 point for every correct pick. You can change a pick until kick-off. Small numbers under each button: the Overplay estimate." : "OverPRO members pick results before kick-off and climb the leaderboard."}</p></div></div>
-    ${can ? "" : `<div style="margin-bottom:14px">${OP_PRO.lock({ title: "Play against other OverPRO members", text: "Pick results before kick-off, collect points and see your name on the weekly and season leaderboard.", signedIn: ST.signedIn, compact: true })}</div>`}
-    ${L.length ? `<div class="games">${L.map(x => { const p = x.p, pk = PICKS[x.id]; const b = (k, i, lbl) => `<button type="button" data-pick="${k}" data-fx="${x.id}" aria-pressed="${pk === k}"${can ? "" : " disabled"} aria-label="${esc(lbl)}">${k === "H" ? "1" : k === "D" ? "X" : "2"}${p ? `<small>${pc(p[i])}</small>` : ""}</button>`;
-      return `<div class="gm"><div><div class="tm"><a href="match?id=${x.id}" style="color:inherit;text-decoration:none">${esc(x.h)} – ${esc(x.a)}</a></div><small>${esc(LGN[x.c] || "")} · ${esc(when(x.ts))}</small></div><div class="hda" role="group" aria-label="Your pick for ${esc(x.h)} against ${esc(x.a)}">${b("H", 0, x.h + " win")}${b("D", 1, "Draw")}${b("A", 2, x.a + " win")}</div></div>`; }).join("")}</div>` : `<p class="pro-empty">No matches in the next eight days. Check back soon.</p>`}</section>`;
+  const L = UP.slice(0, 40);
+  const P = await Promise.all(L.map(m => pubPred(m.id)));
+  L.forEach((m, i) => (m.p = P[i]));
+  const shown = ALLG ? L : L.slice(0, 10);
+  const row = x => { const p = x.p, pk = PICKS[x.id]; const b = (k, i, lbl) => `<button type="button" data-pick="${k}" data-fx="${x.id}" aria-pressed="${pk === k}"${can ? "" : " disabled"} aria-label="${esc(lbl)}">${k === "H" ? "1" : k === "D" ? "X" : "2"}${p ? `<small>${pc(p[i])}</small>` : ""}</button>`;
+    return `<div class="gm"><div><div class="t"><a href="match?id=${x.id}">${esc(x.h)} – ${esc(x.a)}</a></div><small>${esc(LGN[x.c] || "")} · ${esc(when(x.ts))}</small></div><div class="hda" role="group" aria-label="Your pick for ${esc(x.h)} against ${esc(x.a)}">${b("H", 0, x.h + " win")}${b("D", 1, "Draw")}${b("A", 2, x.a + " win")}</div></div>`; };
+  $("game").innerHTML = `<h2 id="game-h">Prediction game</h2><p class="lead">${can ? "Pick home, draw or away before kick-off. Every correct pick scores a point, and you can change a pick until kick-off. The small numbers are our chances." : "OverPRO members pick results before kick-off and compete on a weekly and a season leaderboard."}</p>
+    <div class="cols"><div>${can ? "" : `<div class="pcta" style="margin-bottom:16px"><p>Join OverPRO to play against other members.</p><a class="btn" href="account#upgrade">Get OverPRO</a></div>`}
+      ${L.length ? `<div id="gl">${shown.map(row).join("")}</div>${!ALLG && L.length > 10 ? `<button type="button" class="more" id="gmore">Show ${L.length - 10} more matches</button>` : ""}` : `<p class="empty">No matches in the next nine days.</p>`}</div>
+      <div><h3 style="font:700 16px Inter,sans-serif;margin:0 0 10px">Leaderboard</h3><div class="seg" role="tablist"><button type="button" role="tab" data-scope="week" aria-selected="${scope === "week"}">This week</button><button type="button" role="tab" data-scope="season" aria-selected="${scope === "season"}">Season</button></div><div id="board"><p class="note">Loading…</p></div>
+      <p class="note" style="margin-top:16px">Picks lock at kick-off and score after the final whistle. The week runs Monday to Sunday (Amsterdam time); the season from 1 July.</p></div></div>`;
+  board();
 }
 async function board() {
   const el = $("board"); if (!el) return;
   let rows = null;
   if (!OP_PRO.dev()) { try { const s = await ACCT.ready; if (s.sb) { const { data, error } = await s.sb.rpc("pro_leaderboard", { p_scope: scope }); rows = error ? null : data; } } catch (e) {} }
   else rows = [];
-  el.innerHTML = rows == null ? `<p class="pro-empty">The leaderboard opens with the first scored picks.</p>` : rows.length ? `<ol class="lb">${rows.map(r => `<li><b>@${esc(r.username)}</b><span class="pro-note">${r.settled} settled</span><b>${r.points} pt${r.points === 1 ? "" : "s"}</b></li>`).join("")}</ol>` : `<p class="pro-empty">No scored picks ${scope === "week" ? "this week" : "this season"} yet. Be the first.</p>`;
+  el.innerHTML = rows == null ? `<p class="note">The leaderboard opens with the first scored picks.</p>` : rows.length ? `<ol class="lb">${rows.map(r => `<li><b>@${esc(r.username)}</b><span class="note">${r.settled} settled</span><b>${r.points} pt${r.points === 1 ? "" : "s"}</b></li>`).join("")}</ol>` : `<p class="note">No scored picks ${scope === "week" ? "this week" : "this season"} yet.</p>`;
 }
 async function loadPicks() {
   if (!ST.creator) return;
@@ -203,19 +383,41 @@ async function setPick(fx, k) {
   if (r.error) { OP.toast(/row-level|policy|violates/i.test(r.error.message || "") ? "Picks close at kick-off" : "Could not save your pick"); return false; }
   PICKS[fx] = k; return true;
 }
+
+// ---------------- track record ----------------
+function callTag(m) {
+  const y = m.sc[0] > m.sc[1] ? 0 : m.sc[0] === m.sc[1] ? 1 : 2, nm = i => i === 0 ? m.h : m.a;
+  if (m.hit) return `<span class="tag ok">${y === 1 ? "Draw, as expected" : esc(nm(y)) + " won, as expected"}</span>`;
+  if (y === 1) return `<span class="tag">Draw · we gave it ${pc(m.p[1])}</span>`;
+  return `<span class="tag">${m.p[m.fav] >= 0.5 ? "Upset · " : ""}${esc(nm(y))} won · we gave ${pc(m.p[y])}</span>`;
+}
+function record(R) {
+  const a = R.all, s = R.strong, bt = (R.backtest || {}).All;
+  const comps = Object.entries(R.comps).filter(([, v]) => v.n >= 20).sort((x, y) => y[1].acc - x[1].acc);
+  const bar = ([c, v]) => `<div><span>${esc(LGN[c] || R.names[c] || c)}</span><span class="t"><i style="width:${Math.round(v.acc * 100)}%"></i></span><span class="n">${pc(v.acc)}</span></div>`;
+  $("rec").innerHTML = `<h2 id="rec-h">Track record</h2><p class="lead">Every chance on this site is saved before kick-off. This season so far, ${a.n.toLocaleString("en-GB")} matches.</p>
+  <div class="nums3">
+    <div><b>${pc(a.acc)}</b><span>Favourite won</span><p>${a.hits.toLocaleString("en-GB")} of ${a.n.toLocaleString("en-GB")} matches.${bt ? ` Always picking the home side: ${pc(bt.base_acc)}.` : ""}</p></div>
+    <div><b>${s.n ? pc(s.acc) : "–"}</b><span>When we were confident</span><p>Favourite at 60% or more: ${s.hits.toLocaleString("en-GB")} of ${s.n.toLocaleString("en-GB")} won.</p></div>
+    <div><b>${a.brier != null ? a.brier.toFixed(3) : "–"}</b><span>Brier score</span><p>Lower is better, 0 is perfect.${bt ? ` Guessing blind scores ${bt.base_brier.toFixed(3)}.` : ""}</p></div>
+  </div>
+  <div class="cols" style="margin-top:32px"><div><h3 style="font:700 16px Inter,sans-serif;margin:0 0 4px">Latest results</h3><p class="note" style="margin:0 0 10px">What happened, and the chance we gave it before kick-off.</p><ul class="calls">${R.last.map(m => `<li><span><a href="match?id=${m.id}">${esc(m.h)} ${m.sc[0]}–${m.sc[1]} ${esc(m.a)}</a><small>${esc(LGN[m.lg] || "")}</small></span>${callTag(m)}</li>`).join("")}</ul></div>
+  <div><h3 style="font:700 16px Inter,sans-serif;margin:0 0 4px">By competition</h3><p class="note" style="margin:0 0 10px">How often the favourite won (20+ matches).</p><div class="cbar">${comps.slice(0, 10).map(bar).join("")}</div>${comps.length > 10 ? `<details class="bc"><summary>All ${comps.length} competitions</summary><div class="cbar" style="margin-top:12px">${comps.slice(10).map(bar).join("")}</div></details>` : ""}</div></div>`;
+}
+
 document.addEventListener("click", async e => {
+  const o = e.target.closest("[data-open]"); if (o) { toggle(+o.dataset.open); return; }
   const b = e.target.closest("[data-pick]");
   if (b && !b.disabled) { const fx = +b.dataset.fx, k = b.dataset.pick; if (await setPick(fx, k)) { document.querySelectorAll(`[data-fx="${fx}"]`).forEach(x => x.setAttribute("aria-pressed", String(x.dataset.pick === k))); OP.toast("Pick saved"); } return; }
+  if (e.target.closest("#gmore")) { ALLG = true; game(); return; }
   const t = e.target.closest("[data-scope]"); if (t) { scope = t.dataset.scope; document.querySelectorAll("[data-scope]").forEach(x => x.setAttribute("aria-selected", String(x === t))); board(); }
 });
 (async () => {
-  fetch("data/predrec.json").then(r => r.ok ? r.json() : null).then(R => { if (R && R.all && R.all.n) record(R); else $("rec").innerHTML = `<div class="pro-card"><p class="pro-empty">The track record appears after the first matches.</p></div>`; }).catch(() => { $("rec").innerHTML = ""; });
-  ST = await OP_PRO.status();
-  const [L] = await Promise.all([upcoming(), loadPicks()]);
-  $("left").innerHTML = games(L);
-  $("right").innerHTML = `<section class="pro-card"><div class="ch"><div><h2>Leaderboard</h2><p>OverPRO members only · usernames and points</p></div><div class="tabs" role="tablist"><button type="button" role="tab" data-scope="week" aria-selected="true">This week</button><button type="button" role="tab" data-scope="season" aria-selected="false">Season</button></div></div><div id="board"><div class="pro-skel" style="height:80px"></div></div></section>
-    <section class="pro-card"><div class="ch"><div><h2>How it works</h2></div></div><p class="pro-note" style="font-size:14px">Picks are saved to your account and lock at kick-off. After the final whistle every correct pick scores 1 point. The weekly board runs Monday to Sunday (Amsterdam time); the season board since 1 July. The Overplay estimate is shown as a guide; it is not betting advice.</p></section>`;
-  board();
+  getJ("data/predrec.json").then(R => { if (R && R.all && R.all.n) record(R); else $("rec").innerHTML = `<h2 id="rec-h">Track record</h2><p class="empty">The track record appears after the first matches.</p>`; });
+  const [hj] = await Promise.all([getJ("data/home.json"), loadUpcoming(), OP_PRO.status().then(s => (ST = s))]);
+  (hj && hj.lc || []).forEach(i => LC.add(Number(i)));
+  await loadPicks();
+  await Promise.all([mine(), game()]);
 })();
 
 </script>
