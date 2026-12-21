@@ -184,8 +184,9 @@ window.OP = (() => {
     if (!document.body.classList.contains("g") || !GAME_PAGES.test(location.pathname) || document.querySelector(".gback")) return;
     document.body.classList.add("gp");
     const home = document.querySelector("nav .home"); if (!home) return;
-    const a = document.createElement("a"); a.className = "gback"; a.href = "games"; a.innerHTML = '<span aria-hidden="true">←</span> All games';
+    const a = document.createElement("a"); a.className = "gback"; a.href = "games"; a.innerHTML = '<span aria-hidden="true">←</span> <span class="ob-l">All games</span>';  // back.js: history back when you came from this site
     home.after(a);
+    if (window.OPBack) OPBack.wire(a);
     a.addEventListener("click", () => { try { window.dispatchEvent(new Event("op:leave")); } catch (e) {} });
     // long descriptions become a "How to play" button that opens a bottom sheet, so the board fits on one screen
     const fold = () => document.querySelectorAll(".ghead .gsub").forEach(p => {

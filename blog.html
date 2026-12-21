@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797807858">
-<link rel="stylesheet" href="mobile.css?v=1797807858">
-<link rel="stylesheet" href="games.css?v=1797807858">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="games.css">
 <style>
 a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;text-underline-offset:3px}
 .pimg{margin:12px 0 4px}.pimg img{display:block;width:100%;max-height:560px;object-fit:cover;border-radius:12px;background:#eee}
@@ -324,6 +324,7 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
 @media(max-width:960px){.side{position:static}}
 /* article */
 .art{max-width:1060px;margin:0 auto}
+.bback{margin:0 0 16px}
 .crumb{display:flex;gap:10px;align-items:center;font:800 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
 .crumb a{text-decoration:none;color:var(--mu)}.crumb a:hover{color:var(--pu)}
 .crumb .tg{cursor:pointer;text-decoration:none}
@@ -456,10 +457,10 @@ mark.mk{background:linear-gradient(transparent 58%,#c3b2ff 58%,#c3b2ff 92%,trans
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797807858"></script>
-<script src="acct.js?v=1797807858"></script>
-<script src="live.js?v=1797807858"></script>
-<script src="follow.js?v=1797807858"></script>
+<script src="games.js"></script>
+<script src="acct.js"></script>
+<script src="live.js"></script>
+<script src="follow.js"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -583,7 +584,7 @@ function partnerArticle(id) {
   if (a.title) document.title = a.title + " · Overplay";
   const rel = PART.filter(x => x.id !== id).slice(0, 3);
   const words = a.html.replace(/<[^>]+>/g, " ").split(/\s+/).length;
-  app.innerHTML = `<article class="art"><header class="ahd"><div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="articles">From ${esc(a.publisher)}</a></div>
+  app.innerHTML = `<article class="art"><header class="ahd">${window.OPBack ? OPBack.html("#", "Blog", "bback") : ""}<div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="articles">From ${esc(a.publisher)}</a></div>
   <h1 class="hd">${esc(a.title)}</h1><p class="dek">${esc(a.dek)}</p>
   <div class="byl"><span class="who"><span class="mt">By <b>${esc(a.author)}</b>${a.role ? ", " + esc(a.role) : ""}</span><span class="mt">${fdate(a.date, true)} · ${Math.max(1, Math.round(words / 230))} min read</span></span></div></header>
   ${okPhoto(a.photo) ? `<figure class="pfig"><img src="${esc(a.photo.src)}" alt="" loading="lazy"><figcaption>${photoCredit(a.photo)}. Illustrative photo chosen by Overplay.</figcaption></figure>` : ""}
@@ -794,7 +795,7 @@ function article(slug) {
   document.title = a.title + " · Overplay";
   const nw = isNews(a), m = nw ? null : model(a), firstP = a.sections.findIndex(s => s.p);
   const rel = nw ? [...NEWS.filter(x => x.slug !== a.slug), ...OFF].slice(0, 3) : [...OFF.filter(x => x.tag === a.tag && x.slug !== a.slug), ...OFF.filter(x => x.tag !== a.tag)].slice(0, 3);
-  app.innerHTML = `<article class="art"><header class="ahd"><div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="${nw ? "news" : a.tag.toLowerCase()}">${esc(a.tag)}</a></div>
+  app.innerHTML = `<article class="art"><header class="ahd">${window.OPBack ? OPBack.html("#", "Blog", "bback") : ""}<div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="${nw ? "news" : a.tag.toLowerCase()}">${esc(a.tag)}</a></div>
   <h1 class="hd">${esc(a.title)}</h1>${nw ? "" : `<p class="dek">${esc(a.dek)}</p>`}
   <div class="byl"><span class="ow"><img src="favicon.png" alt=""></span><span class="who"><span class="mt">By <b>${esc(a.author || "Overplay")}</b></span><span class="mt">${fdate(a.date, true)} · ${readMins(a)} min read</span></span>${shareBar(a)}</div>${nw && (a.tags || []).length ? `<div class="ntags" aria-label="Tags">${a.tags.map(t => t.t === "club" ? `<a class="ntag" href="club?id=${Number(t.id)}"><img src="crests/${Number(t.id)}.png" alt="" loading="lazy" onerror="this.remove()">${esc(t.n)}</a>` : t.code ? `<a class="ntag lg" href="competition?c=${encodeURIComponent(t.code)}">${esc(t.n)}</a>` : `<span class="ntag lg">${esc(t.n)}</span>`).join("")}</div>` : ""}</header>
   ${nw && okPhoto(a.photo) ? `<figure class="pfig" style="margin-top:22px"><img src="${esc(a.photo.src)}" alt="" loading="lazy"${phPos(a.photo)}><figcaption>${photoCredit(a.photo)}</figcaption></figure>` : ""}
@@ -809,7 +810,7 @@ async function postView(id) {
   if (!READY) { app.innerHTML = `<div class="ld">Loading post</div>`; return; }
   const p = COM.find(x => x.id === id); if (!p) return feed();
   if (p.title) document.title = p.title + " · Overplay";
-  app.innerHTML = `<div class="read"><div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="community">Community</a></div><div style="margin-top:16px">${postCard(p, true)}</div>
+  app.innerHTML = `<div class="read">${window.OPBack ? OPBack.html("#", "Blog", "bback") : ""}<div class="crumb"><a href="#">Blog</a><span>/</span><a class="tg" href="#" data-f="community">Community</a></div><div style="margin-top:16px">${postCard(p, true)}</div>
   <div class="cmts"><h2 class="hd">Comments</h2><div id="cm" style="display:grid;gap:10px"></div></div>
   <form id="cf" class="cform"><input id="ct" maxlength="1000" placeholder="${S.user ? "Write a comment" : "Sign in to comment"}"><button class="wbtn">Send</button></form></div>`;
   bindPosts(); if (p.poll_options) showVotes(app.querySelector(".post"), id); S.sb.rpc("count_view", { pid: id });

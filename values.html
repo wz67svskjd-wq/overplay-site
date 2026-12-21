@@ -21,75 +21,146 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797807858">
-<link rel="stylesheet" href="mobile.css?v=1797807858">
-<link rel="stylesheet" href="games.css?v=1797807858">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="games.css">
 <style>
 
-/* page parts */
-.pro-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.pro-head .gtitle{margin-top:8px}
-.pro-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#c3b2ff1a;color:var(--lav);font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-.pro-card{background:#120a2b;border:1px solid #2c1d57;border-radius:16px;padding:clamp(16px,2.4vw,24px)}
-.pro-card h2{font:400 clamp(24px,3vw,32px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
-.pro-card .ch{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.pro-card .ch p{color:#b9aed6;font-size:14px;margin-top:4px}
-.pro-grid{display:grid;gap:16px}
-.pro-note{color:#9d90c6;font-size:13px;line-height:1.5}
-.pro-empty{color:#b9aed6;font-size:15px;padding:18px 0}
+body.g.pl{background:var(--paper);color:var(--ink)}
+body.pl{--acc:light-dark(#2f1857,#c3b2ff);--acc-ink:light-dark(#fff,#1d0f38);--soft:light-dark(#f6f3fc,#24154a);--soft2:light-dark(#efe9fb,#2d1b5c);--line:light-dark(#ebe6f3,#33215f)}
+body.pl main{padding-bottom:72px}
+.pro-top{margin:6px 0 28px}
+.pro-top .opback{margin-bottom:22px}
+.pro-top-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap}
+.pro-h1{font:400 clamp(38px,5vw,56px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;color:var(--ink);letter-spacing:.005em}
+.pro-lede{color:var(--mute);font-size:16px;line-height:1.55;margin:12px 0 0;max-width:62ch}
+.pro-meta{color:var(--mute);font-size:13px;line-height:1.5}
+.pro-top .pro-meta{margin-top:10px}
+.pro-meta b{color:var(--ink);font-weight:600}
+.pro-tag{display:inline-block;font:600 12px/1 Inter,sans-serif;color:var(--acc);background:var(--soft2);border-radius:999px;padding:5px 9px;vertical-align:middle}
+.pro-sec{margin-top:44px;min-width:0}
+.pro-sec:first-child{margin-top:0}
+.pro-sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin:0 0 14px}
+.pro-sh h2{font:700 20px/1.25 Inter,sans-serif;text-transform:none;margin:0;color:var(--ink);letter-spacing:-.01em}
+.pro-sh p{color:var(--mute);font-size:14px;line-height:1.45;margin:4px 0 0;flex-basis:100%}
+.pro-sh .pro-link{margin-left:auto}
+.pro-link{color:var(--acc);font:600 14px Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.pro-link:hover{text-decoration:underline}
+.pro-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.2vw,22px);min-width:0}
+.pro-tabs{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin:0 0 22px}
+.pro-tabs::-webkit-scrollbar{display:none}
+.pro-tabs button,.pro-tabs a{all:unset;box-sizing:border-box;cursor:pointer;flex:none;padding:12px 0 11px;font:600 15px Inter,sans-serif;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.pro-tabs button:hover,.pro-tabs a:hover{color:var(--ink)}
+.pro-tabs [aria-selected=true],.pro-tabs [aria-current]{color:var(--ink);border-bottom-color:var(--acc)}
+.pro-tabs button:focus-visible{outline:2px solid #c3b2ff;outline-offset:2px}
+.pro-tabs small{font:600 12px Inter,sans-serif;color:var(--mute);margin-left:6px}
+.pro-seg{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--soft)}
+.pro-seg button{all:unset;cursor:pointer;padding:7px 13px;border-radius:8px;font:600 13px Inter,sans-serif;color:var(--mute);white-space:nowrap}
+.pro-seg button:hover{color:var(--ink)}
+.pro-seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #1d0f381f}
+.pro-seg button:focus-visible{outline:2px solid #c3b2ff}
+.pro-empty{color:var(--mute);font-size:15px;line-height:1.5;padding:14px 0}
+.pro-note{color:var(--mute);font-size:13px;line-height:1.5}
+.pro-note a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pro-skel{height:140px;border-radius:14px;background:var(--soft)}
+/* list rows */
+.pro-list{list-style:none;margin:0;padding:0}
+.pro-list>li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.pro-list>li:last-child{border-bottom:0}
+/* tables */
 .pro-tbl{width:100%;border-collapse:collapse;font-size:14px}
-.pro-tbl th{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6;text-align:left;padding:8px 8px;border-bottom:1px solid #2c1d57;white-space:nowrap}
-.pro-tbl td{padding:10px 8px;border-bottom:1px solid #1f1442;vertical-align:middle}
+.pro-tbl th{font:600 12px Inter,sans-serif;color:var(--mute);text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.pro-tbl td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--ink)}
+.pro-tbl tbody tr:hover td{background:var(--soft)}
 .pro-tbl tr:last-child td{border-bottom:0}
 .pro-tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pro-tbl th.num{text-align:right}
 .pro-tbl button.sort{all:unset;cursor:pointer}
-.pro-tbl button.sort:hover{color:var(--w)}
-.pro-tbl button.sort[aria-sort]{color:var(--lav)}
-.pro-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
-.pro-pl{display:flex;align-items:center;gap:10px;min-width:0;color:var(--w);text-decoration:none}
-.pro-pl b{font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pro-pl small{display:block;color:#9d90c6;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pro-tbl button.sort:hover{color:var(--ink)}
+.pro-tbl button.sort[aria-sort]{color:var(--ink)}
+.pro-tbl button.sort:focus-visible{outline:2px solid #c3b2ff}
+.pro-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.pro-pl{display:flex;align-items:center;gap:10px;min-width:0;color:var(--ink);text-decoration:none}
+.pro-pl b{font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pro-pl small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pro-pl:hover b{text-decoration:underline}
-.pro-pl .crest{width:24px;height:24px}
-.up{color:#5fd69a}.dn{color:#ff8f9a}
+.pro-pl .crest{width:24px;height:24px;flex:none}
+.up{color:light-dark(#1a7f4b,#5fd69a)}.dn{color:light-dark(#b3303e,#ff8f9a)}
+/* form fields */
 .pro-fld{display:flex;flex-direction:column;gap:6px;min-width:0}
-.pro-fld>span{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6}
-.pro-fld select,.pro-fld input{width:100%;min-height:44px;font:600 16px Inter,sans-serif;padding:8px 12px;border-radius:10px;border:1.5px solid #2c1d57;background:#07051a;color:var(--w);outline:none;-webkit-appearance:none;appearance:none}
-.pro-fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239d90c6' stroke-width='2'/%3E%3C/svg%3E");background-position:calc(100% - 12px) 50%;background-repeat:no-repeat;padding-right:34px}
-.pro-fld select:focus,.pro-fld input:focus{border-color:var(--lav)}
-.pro-star{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:8px;color:#6f60a6}
-.pro-star:hover{background:#ffffff0d;color:var(--w)}
-.pro-star[aria-pressed=true]{color:var(--lav)}
-.pro-star svg{width:20px;height:20px}
-.cmp-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.hint-empty{padding:34px 18px;text-align:center;color:#b9aed6}
-.pro-skel{height:120px;border-radius:12px;background:#ffffff08}
-@media(max-width:560px){.pro-tbl .pro-pl b,.pro-tbl .pro-pl small{white-space:normal;overflow-wrap:break-word}.pro-tbl th{white-space:normal}.pro-tbl td:has(.pro-pl){min-width:128px}.pro-tbl td,.pro-tbl th{padding-left:5px;padding-right:5px}.pro-tbl .pro-pl{gap:8px}}
+.pro-fld>span{font:600 13px Inter,sans-serif;color:var(--mute)}
+.pro-fld select,.pro-fld input{width:100%;min-height:44px;font:500 15px Inter,sans-serif;padding:8px 12px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;box-sizing:border-box}
+.pro-fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a7db6' stroke-width='2'/%3E%3C/svg%3E");background-position:calc(100% - 12px) 50%;background-repeat:no-repeat;padding-right:34px}
+.pro-fld select:focus,.pro-fld input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,#c3b2ff 40%,transparent)}
+.pro-search{position:relative}
+.pro-search input{padding-left:38px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a7db6' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") 12px 50% no-repeat}
+.pro-star{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;color:light-dark(#cfc6e2,#5b4a8f)}
+.pro-star:hover{background:var(--soft);color:var(--ink)}
+.pro-star[aria-pressed=true]{color:light-dark(#2f1857,#c3b2ff)}
+.pro-star svg{width:19px;height:19px}
+.pro-star:focus-visible{outline:2px solid #c3b2ff}
+details.pro-more>summary{cursor:pointer;margin-right:6px;list-style:none;display:inline-flex;align-items:center;gap:6px;color:var(--acc);font:600 14px Inter,sans-serif;padding:6px 0}
+details.pro-more>summary::-webkit-details-marker{display:none}
+details.pro-more>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+details.pro-more[open]>summary::after{transform:rotate(-135deg) translate(-1px,-1px)}
+/* player search (OP.search in games.js) in the light look */
+body.pl .find input{font:500 16px Inter,sans-serif;padding:12px 14px 12px 40px;border-radius:12px;border:1px solid var(--rule);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a7db6' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") 14px 50% no-repeat;color:var(--ink)}
+body.pl .find input:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,#c3b2ff 40%,transparent)}
+body.pl .find ul{background:var(--card);border:1px solid var(--rule);color:var(--ink);box-shadow:0 12px 30px #1d0f3826}
+body.pl .find li[aria-selected=true],body.pl .find li:hover{background:var(--soft)}
+body.pl .find li b{color:var(--ink)}
+body.pl .find li small{color:var(--mute)}
+/* buttons and the lock from pro.js, in the light look */
+body.pl .pro-eyb{font:600 13px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute)}
+body.pl .pro-btn{background:var(--acc);color:var(--acc-ink);min-height:44px;font:600 15px Inter,sans-serif;border-radius:10px}
+body.pl .pro-btn:hover{background:light-dark(#3b2178,#d6c9ff)}
+body.pl .pro-btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+body.pl .pro-btn.ghost:hover{background:var(--soft);box-shadow:inset 0 0 0 1px light-dark(#c3b2ff,#6f60a6)}
+body.pl .pro-btn.sm{min-height:36px;padding:0 13px;font-size:13.5px}
+body.pl .pro-lock{display:block;padding:clamp(24px,4vw,40px);border-radius:18px;background:var(--soft);box-shadow:none;max-width:720px}
+body.pl .pro-lock-ic{display:none}
+body.pl .pro-lock .pro-eyb{display:none}
+body.pl .pro-lock h3{font:700 22px/1.25 Inter,sans-serif;text-transform:none;margin:0 0 8px;color:var(--ink);letter-spacing:-.01em}
+body.pl .pro-lock p{color:var(--mute);font-size:15px;line-height:1.55;margin:0 0 20px}
+body.pl .pro-lock-bt{display:flex;gap:10px;flex-wrap:wrap}
+.pro-gets{list-style:none;margin:18px 0 22px;padding:0;display:grid;gap:10px}
+.pro-gets li{position:relative;padding-left:26px;color:var(--ink);font-size:15px;line-height:1.45}
+.pro-gets li::before{content:"";position:absolute;left:2px;top:.45em;width:10px;height:6px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+@media(max-width:760px){
+  .pro-top{margin-bottom:22px}
+  .pro-top .opback{margin-bottom:16px}
+  .pro-lede{font-size:15px}
+  .pro-sec{margin-top:34px}
+  .pro-tabs{gap:20px;margin-left:-16px;margin-right:-16px;padding:0 16px}
+  .pro-tbl td,.pro-tbl th{padding-left:6px;padding-right:6px}
+  .pro-tbl .pro-pl b,.pro-tbl .pro-pl small{white-space:normal;overflow-wrap:anywhere}
+  body.pl .pro-lock-bt .pro-btn{flex:1}
+}
 
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.tile{padding:16px;border-radius:14px;background:#120a2b;border:1px solid #2c1d57}
-.tile b{display:block;font:400 34px/1 Anton,Impact,sans-serif;color:var(--w);margin-top:6px}
-.tile small{color:#9d90c6;font-size:12px}
-.mv{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
-.mvl{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.mvl li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:9px 10px;border-radius:10px;background:#0c0620}
-.mvl .num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
-.flt{display:grid;grid-template-columns:2fr repeat(5,1fr);gap:10px;margin-bottom:14px}
-.agef{display:flex;gap:6px}
-.vtbl td.v{font:400 20px Anton,Impact,sans-serif;letter-spacing:.01em}
-.vtbl .rg{color:#9d90c6;font:600 12px Inter,sans-serif;white-space:nowrap}
-.more{display:flex;justify-content:center;margin-top:14px}
-.cnt{color:#9d90c6;font-size:13px}
-.prev .pv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.prev .pv div{padding:16px;border-radius:12px;background:#0c0620;border:1px solid #241850;color:#cfc4ec;font-size:14px}
-.prev .pv b{display:block;color:var(--w);font-size:16px;margin-bottom:4px}
-@media(max-width:900px){.tiles{grid-template-columns:1fr 1fr}.flt{grid-template-columns:1fr 1fr}.flt .q{grid-column:1/-1}.mv{grid-template-columns:1fr}.prev .pv{grid-template-columns:1fr}}
-.show-s{display:none}@media(max-width:560px){.vtbl .hide-s{display:none}.vtbl .show-s{display:inline}.vtbl .rg{display:none}}
+.vbar{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-bottom:6px}
+.vbar details.pro-more{align-self:center}
+.vxtra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 4px;max-width:640px}
+.vcnt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 0 4px}
+.vtbl td.v{font-weight:700;font-size:15px}
+.vtbl .rg{color:var(--mute);font:500 12px Inter,sans-serif;white-space:nowrap;margin-top:2px}
+.vtbl td.st{width:40px;padding-right:0}
+.more{display:flex;justify-content:center;margin-top:18px}
+.mv2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.mv2 h3{font:600 15px Inter,sans-serif;margin:0 0 6px}
+.mv2 .pro-list>li{grid-template-columns:minmax(0,1fr) auto auto}
+.mv2 .num,.folw .num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.folw .pro-list>li{grid-template-columns:minmax(0,1fr) auto auto 34px}
+@media(max-width:760px){
+  .vbar{grid-template-columns:1fr 1fr}.vbar .q{grid-column:1/-1}.vbar details.pro-more{grid-column:1/-1}
+  .vxtra{grid-template-columns:1fr 1fr}.vxtra .cl{grid-column:1/-1}
+  .mv2{grid-template-columns:1fr;gap:28px}
+  .vtbl .hide-s{display:none}
+}
 
 </style>
 </head>
-<body class="g">
+<body class="g pl">
 <nav aria-label="Main">
   <div class="wrap">
     <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
@@ -110,10 +181,7 @@
 </nav>
 <main>
   <div class="wrap">
-    <div class="pro-head">
-      <div><span class="pro-chip">OverPRO</span><h1 class="gtitle">Overplay <em>Value</em> tracker</h1><p class="gsub">Every player with a solid Overplay estimate: what a club would pay today, from a model trained on real transfer fees. Risers and fallers after every update. Not an official market value.</p></div>
-      <div class="cmp-actions" id="acts" hidden><button class="pro-btn sm" type="button" id="post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5L5 21"/></svg>Make a post</button></div>
-    </div>
+    <header class="pro-top"><a class="opback" href="creator"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span>OverPRO</span></a><div class="pro-top-row"><div><h1 class="pro-h1">Overplay Value</h1><p class="pro-lede">What a club would pay for a player today, from a model trained on real transfer fees. An estimate, not an official market value.</p><p class="pro-meta" id="meta"> </p></div><button class="pro-btn ghost sm" type="button" id="post" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5L5 21"/></svg>Make a post</button></div></header>
     <div id="out"><div class="pro-skel" aria-hidden="true"></div></div>
   </div>
 </main>
@@ -125,16 +193,16 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797807858"></script>
-<script src="acct.js?v=1797807858"></script>
-<script src="live.js?v=1797807858"></script>
-<script src="follow.js?v=1797807858"></script>
-<script src="pro.js?v=1797807858"></script>
+<script src="games.js"></script>
+<script src="acct.js"></script>
+<script src="live.js"></script>
+<script src="follow.js"></script>
+<script src="pro.js"></script>
 <script>
 
 const $ = id => document.getElementById(id), esc = OP.esc, money = OP_PRO.money, STAR = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg>`;
 const POSN = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
-let D = null, FOL = new Set(), shown = 50, sortK = "v", sortD = -1;
+let D = null, FOL = new Set(), shown = 50, sortK = "v", sortD = -1, tab = "all", HASCH = false, HASR = false;
 const F = { q: "", lg: "", pos: "", club: "", amin: "", amax: "" };
 function filtered() {
   const q = OP.norm(F.q.trim());
@@ -142,45 +210,63 @@ function filtered() {
     && (!F.amin || (p.age && p.age >= +F.amin)) && (!F.amax || (p.age && p.age <= +F.amax)) && (!q || OP.norm(p.n).includes(q) || OP.norm(p.t || "").includes(q)))
     .sort((a, b) => { const x = a[sortK] ?? (sortD < 0 ? -1e12 : 1e12), y = b[sortK] ?? (sortD < 0 ? -1e12 : 1e12); return sortD * (x > y ? 1 : x < y ? -1 : 0) || b.v - a.v; });
 }
-const chg = p => p.dv == null || p.dv === 0 ? `<span class="pro-note">–</span>` : `<span class="${p.dv > 0 ? "up" : "dn"}">${p.dv > 0 ? "+" : "−"}${money(Math.abs(p.dv))}</span>`;
-const plk = p => `<a class="pro-pl" href="player?id=${p.id}">${OP.crest(p.ti)}<span><b>${esc(p.n)}</b><small>${esc(p.t || "")}${p.lg && D.lgs[p.lg] ? " · " + esc(D.lgs[p.lg]) : ""}</small></span></a>`;
+const chg = p => !p.dv ? "" : `<span class="${p.dv > 0 ? "up" : "dn"}">${p.dv > 0 ? "+" : "−"}${money(Math.abs(p.dv))}</span>`;
+const plk = p => `<a class="pro-pl" href="player?id=${p.id}">${OP.crest(p.ti)}<span><b>${esc(p.n)}</b><small>${esc(p.t || "")}${POSN[p.pos] ? " · " + POSN[p.pos] : ""}</small></span></a>`;
 const star = p => `<button class="pro-star" type="button" data-fol="${p.id}" aria-pressed="${FOL.has(p.id)}" aria-label="${FOL.has(p.id) ? "Unfollow" : "Follow"} ${esc(p.n)}">${STAR}</button>`;
 function table() {
   const L = filtered(), th = (k, l, cls) => `<th class="${cls || ""}"><button class="sort" type="button" data-sort="${k}"${sortK === k ? ` aria-sort="${sortD < 0 ? "descending" : "ascending"}"` : ""}>${l}${sortK === k ? (sortD < 0 ? " ↓" : " ↑") : ""}</button></th>`;
-  $("tb").innerHTML = `<div class="pro-scroll"><table class="pro-tbl vtbl"><thead><tr><th></th><th>Player</th>${th("pos", "Pos", "hide-s")}${th("age", "Age", "num hide-s")}${th("r", "Rating", "num hide-s")}${th("v", `<span class="hide-s">Overplay estimate</span><span class="show-s">Value</span>`, "num")}${th("dv", "Change", "num")}</tr></thead><tbody>
-    ${L.slice(0, shown).map(p => `<tr><td style="width:40px">${star(p)}</td><td>${plk(p)}</td><td class="hide-s">${POSN[p.pos] || ""}</td><td class="num hide-s">${p.age ?? "–"}</td><td class="num hide-s">${p.r != null ? p.r.toFixed(1) : "–"}</td><td class="num v">${money(p.v)}<div class="rg">${money(p.lo)} – ${money(p.hi)}</div></td><td class="num">${chg(p)}</td></tr>`).join("") || `<tr><td colspan="7" class="pro-empty">No players match these filters.</td></tr>`}
-  </tbody></table></div>${L.length > shown ? `<div class="more"><button class="pro-btn ghost" type="button" id="more">Show more (${L.length - shown} left)</button></div>` : ""}`;
+  $("tb").innerHTML = `<div class="pro-scroll"><table class="pro-tbl vtbl"><thead><tr><th><span class="sr-only">Follow</span></th><th>Player</th>${th("age", "Age", "num hide-s")}${HASR ? th("r", "Rating", "num hide-s") : ""}${th("v", "Value", "num")}${HASCH ? th("dv", "Change", "num") : ""}</tr></thead><tbody>
+    ${L.slice(0, shown).map(p => `<tr><td class="st">${star(p)}</td><td>${plk(p)}</td><td class="num hide-s">${p.age ?? ""}</td>${HASR ? `<td class="num hide-s">${p.r != null ? p.r.toFixed(1) : ""}</td>` : ""}<td class="num v">${money(p.v)}<div class="rg">${money(p.lo)} – ${money(p.hi)}</div></td>${HASCH ? `<td class="num">${chg(p)}</td>` : ""}</tr>`).join("") || `<tr><td colspan="6" class="pro-empty">No players match these filters.</td></tr>`}
+  </tbody></table></div>${L.length > shown ? `<div class="more"><button class="pro-btn ghost" type="button" id="more">Show ${Math.min(100, L.length - shown)} more</button></div>` : ""}`;
   $("cnt").textContent = `${L.length.toLocaleString("en-GB")} player${L.length === 1 ? "" : "s"}`;
 }
 function movers() {
   const ch = D.players.filter(p => p.dv);
-  if (!ch.length) return `<section class="pro-card" style="margin-bottom:16px"><div class="ch"><div><h2>Risers and fallers</h2><p>${D.prev ? "No value changed since " + esc(D.prev) + "." : `Tracking starts with this update (${esc(D.updated)}). Risers and fallers appear after the next daily update.`}</p></div></div></section>`;
-  const up = ch.filter(p => p.dv > 0).sort((a, b) => b.dv - a.dv).slice(0, 8), dn = ch.filter(p => p.dv < 0).sort((a, b) => a.dv - b.dv).slice(0, 8);
-  const li = p => `<li>${plk(p)}<span class="num">${money(p.v)}</span><span class="num ${p.dv > 0 ? "up" : "dn"}">${p.dv > 0 ? "+" : "−"}${money(Math.abs(p.dv))}${p.dp != null ? ` (${p.dp > 0 ? "+" : ""}${p.dp}%)` : ""}</span></li>`;
-  return `<div class="mv"><section class="pro-card"><div class="ch"><div><h2>Risers</h2><p>Since ${esc(D.prev)}</p></div></div><ol class="mvl">${up.map(li).join("") || `<li class="pro-note">None</li>`}</ol></section><section class="pro-card"><div class="ch"><div><h2>Fallers</h2><p>Since ${esc(D.prev)}</p></div></div><ol class="mvl">${dn.map(li).join("") || `<li class="pro-note">None</li>`}</ol></section></div>`;
+  const up = ch.filter(p => p.dv > 0).sort((a, b) => b.dv - a.dv).slice(0, 10), dn = ch.filter(p => p.dv < 0).sort((a, b) => a.dv - b.dv).slice(0, 10);
+  const li = p => `<li>${plk(p)}<span class="num">${money(p.v)}</span><span class="num ${p.dv > 0 ? "up" : "dn"}">${p.dv > 0 ? "+" : "−"}${money(Math.abs(p.dv))}${p.dp != null ? ` <small>(${p.dp > 0 ? "+" : ""}${p.dp}%)</small>` : ""}</span></li>`;
+  return `<p class="pro-note" style="margin:0 0 16px">Changes since the update of ${esc(D.prev || "")}.</p><div class="mv2"><div><h3>Risers</h3><ol class="pro-list">${up.map(li).join("") || `<li class="pro-note">None this time.</li>`}</ol></div><div><h3>Fallers</h3><ol class="pro-list">${dn.map(li).join("") || `<li class="pro-note">None this time.</li>`}</ol></div></div>`;
 }
 function following() {
   const L = D.players.filter(p => FOL.has(p.id));
-  return `<section class="pro-card" style="margin-bottom:16px" id="folc"><div class="ch"><div><h2>Following</h2><p>${L.length ? `${L.length} player${L.length === 1 ? "" : "s"} · also on your OverPRO hub` : "Tap the star next to a player to follow his value."}</p></div></div>${L.length ? `<ol class="mvl">${L.map(p => `<li>${plk(p)}<span class="num">${money(p.v)}</span><span class="num">${chg(p)}</span></li>`).join("")}</ol>` : ""}</section>`;
+  if (!L.length) return `<p class="pro-empty">You don't follow anyone yet. Tap the star next to a player in the list to follow their value. Followed players also show on your OverPRO hub.</p>`;
+  return `<div class="folw"><ol class="pro-list">${L.map(p => `<li>${plk(p)}<span class="num">${money(p.v)}</span><span class="num">${chg(p)}</span>${star(p)}</li>`).join("")}</ol></div>`;
 }
 function clubs() {
   const m = new Map(); D.players.filter(p => !F.lg || p.lg === F.lg).forEach(p => { if (p.ti && p.t) m.set(String(p.ti), p.t); });
   return [...m].sort((a, b) => a[1].localeCompare(b[1]));
 }
+function tabs() {
+  const nf = D.players.filter(p => FOL.has(p.id)).length;
+  const T = [["all", "All players"]].concat(HASCH ? [["mov", "Risers and fallers"]] : []).concat([["fol", `Following${nf ? `<small>${nf}</small>` : ""}`]]);
+  $("vtabs").innerHTML = T.map(([k, t]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${k === tab}">${t}</button>`).join("");
+  ["all", "mov", "fol"].forEach(k => { const el = $("p-" + k); if (el) el.hidden = k !== tab; });
+  if (tab === "mov") $("p-mov").innerHTML = movers();
+  if (tab === "fol") $("p-fol").innerHTML = following();
+}
 function render() {
-  const tot = D.players.reduce((t, p) => t + p.v, 0), up = D.players.filter(p => p.dv > 0).length, dn = D.players.filter(p => p.dv < 0).length;
-  $("out").innerHTML = `<div class="tiles"><div class="tile"><small>Players valued</small><b>${D.players.length.toLocaleString("en-GB")}</b></div><div class="tile"><small>Combined estimate</small><b>${money(tot)}</b></div><div class="tile"><small>Up / down since last update</small><b>${up} / ${dn}</b></div><div class="tile"><small>Updated</small><b>${esc(new Date(D.updated + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }))}</b></div></div>
-    ${movers()}<div id="fol">${following()}</div>
-    <section class="pro-card"><div class="ch"><div><h2>All players</h2><p class="cnt" id="cnt"></p></div></div>
-    <div class="flt">
-      <label class="pro-fld q"><span>Search</span><input id="fq" type="search" placeholder="Player or club" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-      <label class="pro-fld"><span>League</span><select id="flg"><option value="">All leagues</option>${Object.entries(D.lgs).filter(([k]) => !k.startsWith("uefa")).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select></label>
-      <label class="pro-fld"><span>Club</span><select id="fclub"></select></label>
-      <label class="pro-fld"><span>Position</span><select id="fpos"><option value="">All</option><option value="G">Goalkeepers</option><option value="D">Defenders</option><option value="M">Midfielders</option><option value="F">Forwards</option></select></label>
-      <label class="pro-fld"><span>Min age</span><input id="famin" type="number" inputmode="numeric" min="15" max="45" placeholder="Any"></label>
-      <label class="pro-fld"><span>Max age</span><input id="famax" type="number" inputmode="numeric" min="15" max="45" placeholder="Any"></label>
-    </div><div id="tb"></div><p class="pro-note" style="margin-top:12px">${esc(D.note)} Shown only when the estimate is solid (enough minutes this season or last); ranges show the likely band.</p></section>`;
-  fillClubs(); table();
+  HASCH = D.players.some(p => p.dv); HASR = D.players.some(p => p.r != null);
+  const upd = new Date(D.updated + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+  $("meta").innerHTML = `<b>${D.players.length.toLocaleString("en-GB")}</b> players valued · updated ${esc(upd)}${HASCH ? "" : " · risers and fallers appear after the next update"}`;
+  $("out").innerHTML = `<div class="pro-tabs" role="tablist" aria-label="Value views" id="vtabs"></div>
+    <div id="p-all">
+      <div class="vbar">
+        <label class="pro-fld q pro-search"><span>Search</span><input id="fq" type="search" placeholder="Player or club" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label class="pro-fld"><span>League</span><select id="flg"><option value="">All leagues</option>${Object.entries(D.lgs).filter(([k]) => !k.startsWith("uefa")).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select></label>
+        <label class="pro-fld"><span>Position</span><select id="fpos"><option value="">All positions</option><option value="G">Goalkeepers</option><option value="D">Defenders</option><option value="M">Midfielders</option><option value="F">Forwards</option></select></label>
+        <details class="pro-more" id="xf"><summary>More filters</summary></details>
+      </div>
+      <div class="vxtra" id="vx" hidden>
+        <label class="pro-fld cl"><span>Club</span><select id="fclub"></select></label>
+        <label class="pro-fld"><span>Min age</span><input id="famin" type="number" inputmode="numeric" min="15" max="45" placeholder="Any"></label>
+        <label class="pro-fld"><span>Max age</span><input id="famax" type="number" inputmode="numeric" min="15" max="45" placeholder="Any"></label>
+      </div>
+      <div class="vcnt"><span class="pro-meta" id="cnt"></span></div>
+      <div id="tb"></div>
+      <p class="pro-note" style="margin-top:16px">${esc(D.note)} A player is listed only when the estimate is solid (enough minutes this season or last). The small line under each value is the likely range.${HASR ? " Rating is blank when a player has too few rated minutes this season." : ""}</p>
+    </div>
+    <div id="p-mov" hidden></div><div id="p-fol" hidden></div>`;
+  tabs(); fillClubs(); table();
+  $("xf").addEventListener("toggle", e => { $("vx").hidden = !e.target.open; });
   $("fq").addEventListener("input", e => { F.q = e.target.value; shown = 50; table(); });
   $("flg").addEventListener("change", e => { F.lg = e.target.value; F.club = ""; fillClubs(); shown = 50; table(); });
   $("fclub").addEventListener("change", e => { F.club = e.target.value; shown = 50; table(); });
@@ -190,10 +276,11 @@ function render() {
 }
 function fillClubs() { $("fclub").innerHTML = `<option value="">All clubs</option>` + clubs().map(([id, n]) => `<option value="${id}"${F.club === id ? " selected" : ""}>${esc(n)}</option>`).join(""); }
 document.addEventListener("click", async e => {
+  const tb = e.target.closest("[data-tab]"); if (tb) { tab = tb.dataset.tab; tabs(); return; }
   const s = e.target.closest("[data-sort]"); if (s) { const k = s.dataset.sort; if (sortK === k) sortD = -sortD; else { sortK = k; sortD = k === "age" ? 1 : -1; } table(); return; }
   if (e.target.id === "more") { shown += 100; table(); return; }
   const f = e.target.closest("[data-fol]");
-  if (f) { const on = await OP_PRO.follows.toggle(+f.dataset.fol); document.querySelectorAll(`[data-fol="${f.dataset.fol}"]`).forEach(b => b.setAttribute("aria-pressed", String(on))); $("fol").innerHTML = following(); OP.toast(on ? "Following" : "Unfollowed"); }
+  if (f) { const on = await OP_PRO.follows.toggle(+f.dataset.fol); FOL = await OP_PRO.follows.list(); document.querySelectorAll(`[data-fol="${f.dataset.fol}"]`).forEach(b => b.setAttribute("aria-pressed", String(on))); tabs(); OP.toast(on ? "Following" : "Unfollowed"); }
 });
 $("post").addEventListener("click", () => {
   const byChange = sortK === "dv";
@@ -205,13 +292,14 @@ $("post").addEventListener("click", () => {
 (async () => {
   const st = await OP_PRO.status();
   if (!st.creator) {
-    $("out").innerHTML = `<div class="prev">${OP_PRO.lock({ title: "The Value tracker is for OverPRO members", text: "See the Overplay estimate for every player with real minutes, its range, risers and fallers after every update, filters by league, club, position and age, and follow the players you post about.", signedIn: st.signedIn })}
-      <div class="pv"><div><b>Around 2,800 players</b>Valued by a model trained on real transfer fees, with a range for each.</div><div><b>Risers and fallers</b>Who moved since the last update, and by how much.</div><div><b>Follow and post</b>Track your players on your hub and turn any list into a post.</div></div></div>`;
+    $("meta").hidden = true;
+    $("out").innerHTML = OP_PRO.lock({ title: "Overplay Value is part of OverPRO", text: "Members see what every player is worth and how that changes.", signedIn: st.signedIn })
+      .replace('<div class="pro-lock-bt">', `<ul class="pro-gets"><li>A value and a likely range for thousands of players</li><li>Filter by league, club, position and age</li><li>Risers and fallers after every update</li><li>Follow players and turn any list into a post</li></ul><div class="pro-lock-bt">`);
     return;
   }
   const [d, fol] = await Promise.all([OP_PRO.file("values/latest.json"), OP_PRO.follows.list()]);
-  if (!d) { $("out").innerHTML = `<div class="pro-card hint-empty"><p class="pro-empty">The Value tracker could not be loaded right now. Try again in a minute.</p></div>`; return; }
-  D = d; FOL = fol; $("acts").hidden = false; render();
+  if (!d) { $("meta").hidden = true; $("out").innerHTML = `<p class="pro-empty">Overplay Value could not be loaded right now. Try again in a minute.</p>`; return; }
+  D = d; FOL = fol; $("post").hidden = false; render();
 })();
 
 </script>

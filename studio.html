@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797807858">
-<link rel="stylesheet" href="mobile.css?v=1797807858">
-<link rel="stylesheet" href="games.css?v=1797807858">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="games.css">
 <style>
 /* Overplay creator studio. Spacing scale: 4 8 12 16 24. One accent (lavender), deep purple surfaces. */
 .g main{padding:10px max(1vw,8px) 0;display:block}
@@ -343,10 +343,20 @@ h3.k em,.chips em{font-style:normal;color:#6b6880;font-weight:700;letter-spacing
 .dt:hover{outline:2px solid #a99ae0}
 .dm{display:flex;justify-content:space-between;gap:6px;align-items:flex-start}.dm div{min-width:0}.dm b{font:700 13px Inter,sans-serif;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dm small{font:500 11.5px Inter,sans-serif;color:#6b6880}
 /* locked view */
-.lockw{max-width:1040px;margin:24px auto;display:grid;gap:20px}
-.lockprev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.lockprev img{width:100%;height:auto;border-radius:12px;box-shadow:0 20px 50px #0008}
-.lockf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.lockf li{display:grid;gap:4px;padding:14px;border-radius:12px;background:#ffffff;border:1px solid #e5e7eb}.lockf b{font:800 14px Inter,sans-serif;color:#1d0f38}.lockf span{color:#4b4560;font-size:13px;line-height:1.45}
+body.sgate{background:var(--paper);color:var(--ink)}
+.lockw{max-width:1000px;margin:8px auto 40px;display:grid;gap:26px;justify-items:start}
+.lockhd h1{font:400 clamp(38px,5vw,56px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;color:var(--ink)}
+.lockhd p{color:var(--mute);font-size:16px;line-height:1.55;margin:12px 0 0;max-width:60ch}
+.lockprev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%}.lockprev img{width:100%;height:auto;border-radius:12px;box-shadow:0 14px 34px #1d0f3826}
+.lockbox{width:100%;max-width:680px;padding:clamp(22px,4vw,34px);border-radius:18px;background:light-dark(#f6f3fc,#24154a)}
+.lockf{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.lockf li{position:relative;padding-left:26px;color:var(--ink);font-size:15px;line-height:1.45}
+.lockf li::before{content:"";position:absolute;left:2px;top:.42em;width:10px;height:6px;border-left:2px solid light-dark(#2f1857,#c3b2ff);border-bottom:2px solid light-dark(#2f1857,#c3b2ff);transform:rotate(-45deg)}
+.lockbt{display:flex;gap:10px;flex-wrap:wrap}
+.lkp,.lkg{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font:600 15px Inter,sans-serif;text-decoration:none}
+.lkp{background:light-dark(#2f1857,#c3b2ff);color:light-dark(#fff,#1d0f38)}.lkp:hover{background:light-dark(#3b2178,#d6c9ff)}
+.lkg{color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}.lkg:hover{background:color-mix(in srgb,#c3b2ff 16%,transparent)}
+.lockpr{color:var(--mute);font-size:14px;margin:12px 0 0}
 .panel.lock{max-width:560px;margin:40px auto;text-align:center;padding:30px}
 
 /* ===== light editor theme: purple top bar, white panels, neutral canvas surround ===== */
@@ -778,7 +788,7 @@ h3.k{color:#5b5670}
 /* ---------- Studio home v4: calm header, big search, colourful format row, category tiles, sections ---------- */
 .ovl.homeo{background:#fafafb}
 .shome .hhd{background:#fff;color:#1f1a2e;border-bottom:1px solid #ecebf1;box-shadow:none;padding:12px max(24px,4vw)}
-.shome .hbrand{font:800 17px Inter,sans-serif;color:#1f1a2e}.shome .hbrand b{color:#5b3fd1}
+.shome .hbrand{font:800 17px Inter,sans-serif;color:#1f1a2e;display:flex;align-items:center;gap:14px}.shome .shback{color:#1f1a2e;border-color:#e2ddef;font-size:13.5px;min-height:36px}.shome .hbrand b{color:#5b3fd1}
 .shome .hact{margin-left:auto;display:flex;gap:8px}.shome .hhd .btn.ghost{color:#3a3550}
 .shome .hhero{padding:44px max(24px,4vw) 6px;text-align:center;background:radial-gradient(80% 120% at 50% 0,#efeafd 0,#fafafb 70%)}
 .shome .hhero h1{font:800 clamp(30px,3.6vw,46px)/1.1 Inter,sans-serif;text-transform:none;letter-spacing:-.02em;color:#1f1a2e;margin:0 0 20px}
@@ -1243,9 +1253,9 @@ details.sec.flash>summary{animation:secflash 1s ease-out}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797807858"></script>
-<script src="acct.js?v=1797807858"></script>
-<script src="pro.js?v=1797807858"></script>
+<script src="games.js"></script>
+<script src="acct.js"></script>
+<script src="pro.js"></script>
 <script>
 
 (() => {
@@ -7645,7 +7655,7 @@ async function openHome() {
   const fmts = ["post", "story", "square", "x", "a4", "slides", "web"].filter(k => FMT[k]);
   const styles = [...FAMORD, "purple", "night", "light", "bold", "minimal"].filter(s => TP.some(t => t.style === s));
   const o = ovl(`<div class="shome hscroll">
-    <div class="hhd"><div class="hbrand"><b>OverPRO</b> Studio</div>
+    <div class="hhd"><div class="hbrand">${window.OPBack ? OPBack.html("creator", "OverPRO", "shback") : ""}<b>OverPRO</b> Studio</div>
       <div class="hact"><button type="button" class="btn ghost" data-hcmd="1" title="Search every action (${PMOD} K)">${IC.search}<span>${PMOD} K</span></button><button type="button" class="btn ghost" data-hall="1">${IC.designs}<span>All designs</span></button><button type="button" class="btn pri" data-hx="1">${PRJ.id ? "Back to the editor" : "Open the editor"}</button></div></div>
     <section class="hhero"><h1>What will you design today?</h1>
       <div class="hbig">${searchBox("hq", "Search hundreds of templates: matchday, result, birthday, welcome…", HST.q)}</div>
@@ -7670,6 +7680,7 @@ async function openHome() {
       <div id="hbody"></div></section>
     <div class="hft">Templates start blank: no Overplay logo, no handle. Player photos are free-licence Wikimedia Commons crops, credited on the design.</div>
   </div>`, "homeo", "Studio home");
+  { const bk = o.querySelector(".opback"); if (bk && window.OPBack) OPBack.wire(bk); }  // back.js: history back when you came from this site, else the OverPRO hub
   const lbl = { fk: k => FMT[k].n, col: k => (HCOL.find(c => c[0] === k) || [])[1], style: k => STYLES[k], lg: k => "Filled with " + compName(k), data: k => k === "d" ? "Live data" : "Your own text", uc: k => UCBY[k][1] };
   const sync = () => {
     o.querySelectorAll("[data-huc]").forEach(b => b.setAttribute("aria-pressed", b.dataset.huc === HST.uc));
@@ -8323,10 +8334,17 @@ async function aiRun() {
 
 /* ---------- creators-only gate ---------- */
 function lockView(st) {
+  // calm, light preview for non-members: back pill, one line, three real examples, one Get OverPRO button
   const samples = [1, 2, 3].map(i => `<img src="icons/studio-sample-${i}.jpg" alt="Example post made in the studio" loading="lazy" width="540" height="675">`).join("");
-  app.innerHTML = `<div class="lockw">${window.OP_PRO ? OP_PRO.lock({ title: "OverPRO Studio", text: "Available with OverPRO: the football design studio for posts, posters, presentations, reels and print, with 400+ templates, live Overplay stats, a photo and icon library, your brand kit and print-ready export.", signedIn: !!st.signedIn }) : ""}
+  document.body.classList.add("sgate");
+  app.innerHTML = `<div class="lockw">${window.OPBack ? OPBack.html("creator", "OverPRO") : ""}
+    <header class="lockhd"><h1>Studio</h1><p>The football design studio in OverPRO. Posts, stories, slides and print, with templates that fill themselves from Overplay data.</p></header>
     <div class="lockprev">${samples}</div>
-    <ul class="lockf"><li><b>Templates that fill themselves</b><span>Pick a player, match or club and every number updates.</span></li><li><b>Edit everything</b><span>Layers, guides, crop, filters, curved text, icons.</span></li><li><b>Your brand, one click</b><span>Logo, colours, fonts and handle on any design.</span></li><li><b>Every format</b><span>Post, story, TikTok, X, YouTube and carousels, exported at full size.</span></li><li><b>Reels and slides</b><span>Video with live score graphics and captions. Presentations to present or save as PDF.</span></li></ul></div>`;
+    <div class="lockbox"><ul class="lockf"><li>Pick a player, match or club and every number in the template updates</li><li>Edit every layer: text, shapes, icons, photos, crop and filters</li><li>Your logo, colours, fonts and handle on any design in one click</li><li>Every format, from Instagram posts and stories to X, YouTube, slides and print</li></ul>
+    <div class="lockbt"><a class="lkp" href="account#upgrade" data-lk="1">Get OverPRO</a>${st.signedIn ? "" : `<a class="lkg" href="account">Sign in</a>`}</div><p class="lockpr">€9.99 a month, cancel any time.</p></div></div>`;
+  const bk = app.querySelector(".opback"); if (bk && window.OPBack) OPBack.wire(bk);
+  const cta = app.querySelector("[data-lk]"); if (cta) cta.addEventListener("click", () => { window.opTrack && opTrack("cta", { game: "studio", val: "pro-lock" }); });
+  window.opTrack && opTrack("pro_view", { game: "studio", val: "lock" });
 }
 async function boot() {
   if (typeof RESTYLE !== "undefined") for (const t of TP) if (RESTYLE[t.id] && FAM[RESTYLE[t.id]]) t.style = RESTYLE[t.id];

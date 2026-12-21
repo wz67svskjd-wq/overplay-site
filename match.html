@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797808912">
-<link rel="stylesheet" href="mobile.css?v=1797808912">
-<link rel="stylesheet" href="games.css?v=1797808912">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="games.css">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.mp{padding:0 max(4vw,16px) 64px}
@@ -256,7 +256,7 @@ a.pl:hover .nm{text-decoration:underline;text-underline-offset:2px}
 .plab{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;font-size:13px;color:var(--mute);font-weight:600}
 .plab span:last-child{text-align:right}
 .txt{font-size:15px;line-height:1.6;margin-top:14px}
-.tag{display:inline-block;font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1d0f38;background:#c3b2ff;border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:2px}
+.tag{display:inline-block;font:600 12px Inter,sans-serif;letter-spacing:0;color:light-dark(#2f1857,#1d0f38);background:light-dark(#efe9fb,#c3b2ff);border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:2px}
 details.how{margin-top:12px;font-size:13px;color:var(--mute)}
 details.how summary{cursor:pointer;font-weight:700;color:var(--ink)}
 details.how p{margin-top:6px}
@@ -279,20 +279,28 @@ details.how p{margin-top:6px}
 .tp small{display:block;color:var(--mute);font-size:12px}
 .empty2{background:var(--card);border-radius:14px;padding:24px;color:var(--mute)}
 .empty2 a{color:var(--ink);font-weight:700}
-/* creator */
-.lock{border-radius:16px;margin-bottom:16px;background:#1d0f38;color:#fff;box-shadow:inset 0 0 0 1.5px #c3b2ff80;padding:22px}
-.lock h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,4vw,36px);line-height:1;margin:10px 0 8px;color:#fff}
-.lock p{color:#d8cdfa;max-width:60ch}
-.lock ul{margin:12px 0 18px;padding:0;list-style:none;display:grid;gap:8px}
-.lock li{position:relative;padding-left:20px;font-size:14px;color:#e9e4f7}
-.lock li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:2px;background:#c3b2ff}
+/* creator (OverPRO analysis): light and calm; the sections show one at a time (proSections) */
+.lock{border-radius:18px;margin-bottom:16px;background:light-dark(#f6f3fc,#24154a);color:var(--ink);padding:clamp(22px,4vw,36px)}
+.lock h2{font:700 22px/1.25 Inter,sans-serif;text-transform:none;letter-spacing:-.01em;margin:10px 0 8px;color:var(--ink)}
+.lock p{color:var(--mute);max-width:62ch;font-size:15px;line-height:1.55}
+.lock ul{margin:16px 0 22px;padding:0;list-style:none;display:grid;gap:9px}
+.lock li{position:relative;padding-left:26px;font-size:14.5px;color:var(--ink);line-height:1.45}
+.lock li::before{content:"";position:absolute;left:2px;top:.42em;width:10px;height:6px;border-left:2px solid light-dark(#2f1857,#c3b2ff);border-bottom:2px solid light-dark(#2f1857,#c3b2ff);transform:rotate(-45deg)}
 .lock .tag{margin-left:0}
-.lock .gbtn{min-height:48px;font-size:19px}
-.prohead{background:#1d0f38;color:#fff;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:inset 0 0 0 1.5px #c3b2ff80}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;background:light-dark(#2f1857,#c3b2ff);color:light-dark(#fff,#1d0f38)!important;font:600 15px Inter,sans-serif;text-decoration:none!important}
+.pbtn:hover{background:light-dark(#3b2178,#d6c9ff)}
+.pbtn.sm{min-height:38px;padding:0 15px;font-size:14px}
+.prohead{margin:4px 0 14px}
 .prohead .tag{margin-left:0}
-.prohead h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,4vw,36px);line-height:1;margin:10px 0 6px}
-.prohead p{color:#d8cdfa;font-size:14px}
-.card.pro{box-shadow:inset 3px 0 0 #c3b2ff}
+.prohead h2{font:700 22px/1.25 Inter,sans-serif;text-transform:none;letter-spacing:-.01em;margin:8px 0 4px;color:var(--ink)}
+.prohead p{color:var(--mute);font-size:14px;line-height:1.5;max-width:76ch}
+.pnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 16px}
+.pnav::-webkit-scrollbar{display:none}
+.pnav button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:light-dark(#f3f0f9,#24154a);color:var(--mute);font:600 13.5px Inter,sans-serif;cursor:pointer}
+.pnav button:hover{color:var(--ink)}
+.pnav button[aria-pressed=true]{background:light-dark(#2f1857,#c3b2ff);color:light-dark(#fff,#1d0f38)}
+@media(max-width:760px){.pnav{margin:0 -16px;padding:2px 16px 14px}}
+.card.pro{}
 .grid2.in{margin-top:14px}
 .scores{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:14px}
 @media(max-width:560px){.scores{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -379,14 +387,13 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
 @media(max-width:560px){.rtop{gap:8px}.rtt{padding:10px}.rtt b{font-size:13px}.seg button{padding:0 10px;font-size:12.5px}}
 /* OverPRO analysis: timing labels, post-match visuals */
 .ptags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.ptime{display:inline-flex;align-items:center;gap:6px;font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
+.ptime{display:inline-flex;align-items:center;gap:6px;font:600 12px Inter,sans-serif;border-radius:999px;padding:3px 9px}
 .ptime::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .ptime.pr{background:color-mix(in srgb,#5b8cff 18%,transparent);color:light-dark(#2a4fb0,#a9c1ff)}
 .ptime.po{background:color-mix(in srgb,#2fbf71 18%,transparent);color:light-dark(#137a43,#7fe0ab)}
-.prohead .ptime.pr,.lock .ptime.pr{background:#5b8cff33;color:#c9d8ff}.prohead .ptime.po,.lock .ptime.po{background:#2fbf7133;color:#a6f0c6}
 .card .ptags{margin-bottom:8px}
-.prohead .pnote{margin-top:10px;padding:10px 12px;border-radius:10px;background:#ffffff12;color:#fff;font-size:13.5px}
-.prot{box-shadow:inset 3px 0 0 #c3b2ff}
+.prohead .pnote{margin-top:10px;padding:10px 12px;border-radius:10px;background:light-dark(#f3f0f9,#24154a);color:var(--ink);font-size:13.5px}
+.prot{}
 .protf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:10px}
 .gbtn.sm{min-height:42px;font-size:16px;padding:0 18px}
 .kv.pk{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0}
@@ -475,11 +482,11 @@ details.prefull[open]>summary{margin-bottom:16px}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797808912"></script>
-<script src="acct.js?v=1797808912"></script>
-<script src="pro.js?v=1797808912"></script>
-<script src="live.js?v=1797808912"></script>
-<script src="follow.js?v=1797808912"></script>
+<script src="games.js"></script>
+<script src="acct.js"></script>
+<script src="pro.js"></script>
+<script src="live.js"></script>
+<script src="follow.js"></script>
 <script>
 
 const { esc } = OP;
@@ -513,7 +520,7 @@ function when(ts, long) {
   const d = new Date(ts * 1000);
   return d.toLocaleDateString("en-GB", long ? { weekday: "long", day: "numeric", month: "long", year: "numeric" } : { weekday: "short", day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 }
-$("back").onclick = e => { try { if (document.referrer && new URL(document.referrer).origin === location.origin && /\/(matches|competition)(\.html)?([?#]|$)/.test(document.referrer) && history.length > 1) { e.preventDefault(); history.back(); } } catch (er) {} };
+// back: back.js (shared helper) goes back in history when you came from this site, else to the competition
 
 function notFound(msg) {
   $("sb").innerHTML = `<h1 class="sr">Match</h1>`;
@@ -552,6 +559,7 @@ function header() {
   document.title = (done || live ? `${d.h.n} ${d.hg}–${d.ag} ${d.a.n}` : `${d.h.n} v ${d.a.n}`) + " · Overplay";
   $("meta").innerHTML = `<b>${esc(d.cn)}</b> · ${esc(roundName(d.r))}<br>${when(d.ts, true)}${d.v ? " · " + esc(d.v) : ""}`;
   $("back").href = "competition?c=" + d.c + "#matches";
+  if (window.OPBack) OPBack.set($("back").getAttribute("href"), d.cn || "Matches", $("back"));
   let mid;
   if (done || live) {
     const lab = live ? (d.st === "HT" ? "Half time" : d.lv ? OPLIVE.label(d.lv) : (d.min ? d.min + "'" : "Live")) : d.st === "AET" ? "After extra time" : d.st === "PEN" ? "Penalties" : "Full time";
@@ -940,8 +948,29 @@ const goTab = t => `href="#${t}" onclick="var b=document.querySelector('[data-t=
 function fillPro() {
   const tz = $("proteaser"); if (tz) tz.innerHTML = PRO === undefined ? "" : teaser();
   const el = $("pro"); if (!el) return;
-  try { el.innerHTML = PRO === undefined ? `<div class="empty2">Loading the OverPRO analysis…</div>` : PRO ? proView() : locked(); }
+  try { el.innerHTML = PRO === undefined ? `<div class="empty2">Loading the OverPRO analysis…</div>` : PRO ? proView() : locked(); if (PRO) proSections(el); }
   catch (e) { console.warn(e); el.innerHTML = `<div class="empty2">The OverPRO analysis could not be shown.</div>`; }
+}
+// one section of the analysis at a time: a row of section pills under the heading instead of a long wall of cards
+let PSEC = "";
+function proSections(el) {
+  const kids = [...el.children].filter(c => !c.classList.contains("prohead"));
+  if (kids.length < 4) return;
+  const groups = [];
+  kids.forEach(c => {
+    const h = c.matches("details") ? null : c.querySelector("h2");
+    if (!h && groups.length) { groups[groups.length - 1].els.push(c); return; }  // the "full pre-match analysis" fold goes with the card before it
+    const t = h ? ([...h.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("").trim() || h.textContent.trim()) : "More";
+    groups.push({ t: t.replace(/^(The|What we expected) /, m => m === "The " ? "" : "Expected ").replace(/^./, x => x.toUpperCase()), els: [c] });
+  });
+  if (groups.length < 3) return;
+  if (!groups.some(g => g.t === PSEC)) PSEC = groups[0].t;
+  const nav = document.createElement("div"); nav.className = "pnav"; nav.setAttribute("role", "tablist"); nav.setAttribute("aria-label", "Analysis sections");
+  nav.innerHTML = groups.map((g, i) => `<button type="button" role="tab" data-ps="${i}" aria-pressed="${g.t === PSEC}">${esc(g.t)}</button>`).join("");
+  const head = el.querySelector(".prohead"); head ? head.after(nav) : el.prepend(nav);
+  const show = () => groups.forEach(g => g.els.forEach(x => { x.hidden = g.t !== PSEC; }));
+  show();
+  nav.addEventListener("click", e => { const b = e.target.closest("[data-ps]"); if (!b) return; PSEC = groups[+b.dataset.ps].t; nav.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); show(); });
 }
 function anaTab() { return `<div id="pro"></div>`; }
 // when the pre-match analysis was made, in words
@@ -974,7 +1003,7 @@ function teaser() {
     : ph === "live" ? "Made before kick-off, frozen while the match is played: simulation, likely XIs, key matchups and players to watch. The post-match analysis follows at full time."
     : "Simulation, likely XIs, key matchups, form and players to watch, frozen at kick-off.";
   const link = $("tabs") && !$("tabs").hidden && document.querySelector("[data-t=ana]") ? `<a class="plk" ${goTab("ana")}><b>${PRO ? "Open the analysis →" : "See what is inside →"}</b></a>` : "";
-  return `<section class="card prot"><h2>${title} <span class="tag">OverPRO</span></h2><p class="note" style="margin-top:0">${what}</p><div class="protf">${PRO ? "" : `<a class="gbtn sm" href="account#upgrade">Unlock with OverPRO</a>`}${link}</div></section>`;
+  return `<section class="card prot"><h2>${title} <span class="tag">OverPRO</span></h2><p class="note" style="margin-top:0">${what}</p><div class="protf">${link}${PRO ? "" : `<a class="pbtn sm" href="account#upgrade">Get OverPRO</a>`}</div></section>`;
 }
 function locked() {
   const ph = phase();
@@ -985,7 +1014,7 @@ function locked() {
   const sub = isPost ? "Built after full time from the final match data, followed by the pre-match simulation we made before kick-off and how it compared."
     : ph === "live" ? "Made before kick-off and frozen at kick-off. At full time it is joined by the post-match analysis."
     : "The full Overplay breakdown of this match, built from every match both teams have played this season, and frozen at kick-off.";
-  return `<section class="lock"><div class="lock-in"><div class="ptags"><span class="tag">OverPRO</span><span class="ptime ${isPost ? "po" : "pr"}">${isPost ? "After full time" : "Before kick-off"}</span></div><h2>${title}</h2><p>${sub}</p><ul>${(isPost ? post : pre).map(t => `<li>${t}</li>`).join("")}</ul><a class="gbtn" href="account#upgrade">Unlock with OverPRO</a></div></section>`;
+  return `<section class="lock"><div class="lock-in"><div class="ptags"><span class="tag">OverPRO</span><span class="ptime ${isPost ? "po" : "pr"}">${isPost ? "After full time" : "Before kick-off"}</span></div><h2>${title}</h2><p>${sub}</p><ul>${(isPost ? post : pre).map(t => `<li>${t}</li>`).join("")}</ul><a class="pbtn" href="account#upgrade">Get OverPRO</a></div></section>`;
 }
 
 /* ---------- post-match analysis (from the match data on this page: D.ev, D.stats, D.pl, D.lu) ---------- */
