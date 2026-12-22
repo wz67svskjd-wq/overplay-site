@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797904012">
-<link rel="stylesheet" href="mobile.css?v=1797904012">
-<link rel="stylesheet" href="games.css?v=1797904012">
+<link rel="stylesheet" href="site.css?v=1797906187">
+<link rel="stylesheet" href="mobile.css?v=1797906187">
+<link rel="stylesheet" href="games.css?v=1797906187">
 <style>
 /* Overplay creator studio. Spacing scale: 4 8 12 16 24. One accent (lavender), deep purple surfaces. */
 .g main{padding:10px max(1vw,8px) 0;display:block}
@@ -1223,6 +1223,34 @@ details.sec.flash>summary{animation:secflash 1s ease-out}
 }
 .ctool.ovf{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
 
+/* thumbnail maker */
+.tmk{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff;color:#1b1628}
+.tmk-h{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;border-bottom:1px solid #ececf2}.tmk-h b{display:block;font:800 19px Inter,sans-serif}.tmk-h span{font:500 13px Inter,sans-serif;color:#6d6880}
+.tmk .btn.ghost{color:#1b1628;border-color:#dcdbe6}
+.tmk-b{flex:1;min-height:0;display:grid;grid-template-columns:330px minmax(0,1fr)}
+.tmk-l{overflow:auto;padding:18px 20px 26px;border-right:1px solid #ececf2;display:flex;flex-direction:column;gap:14px}
+.tmk-l .fld>span{color:#4a4560;font:700 12.5px Inter,sans-serif}.tmk-l textarea,.tmk-l input[type=text]{width:100%;background:#fff;color:#1b1628;border:1px solid #cfcddb;border-radius:9px;padding:10px 11px;font:500 14px Inter,sans-serif}.tmk-l textarea:focus,.tmk-l input:focus{outline:2px solid #6a3fd1;outline-offset:0;border-color:transparent}
+.tmk-l .hint{color:#6d6880;margin:6px 0 0}.tmk-l .btn:not(.pri){background:#f4f3f8;color:#1b1628;border-color:#e2e0ec}
+.tmk-l .seg{background:#f1f0f6}.tmk-l .seg button{color:#4a4560}.tmk-l .seg button[aria-pressed=true]{background:#2F1857;color:#fff}
+.tmk-i{display:grid;gap:2px}.tmk-i button{text-align:left;border:0;background:none;color:#4b2fa0;font:500 13px Inter,sans-serif;padding:5px 2px;cursor:pointer;border-radius:6px}.tmk-i button:hover{background:#f4f1fd}
+.tmk-c{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;padding:3px 4px 3px 6px;border:1px solid #dcdbe6;border-radius:8px;font:600 13px Inter,sans-serif}.tmk-c img{width:24px;height:26px;object-fit:cover;object-position:50% 0}.tmk-c button{border:0;background:none;font-size:17px;line-height:1;width:24px;height:24px;cursor:pointer;color:#6d6880}
+.tmk-n{display:block;font:500 13px Inter,sans-serif;color:#6d6880;padding:2px 0 8px}
+.tmk-r{display:grid}.tmk-r button{display:grid;grid-template-columns:34px 1fr;column-gap:9px;text-align:left;align-items:center;border:0;background:none;padding:5px;border-radius:8px;cursor:pointer;color:#1b1628}.tmk-r button:hover{background:#f4f3f8}.tmk-r img,.tmk-r i{grid-row:1/3;width:34px;height:36px;object-fit:cover;object-position:50% 0}.tmk-r b{font:600 13px Inter,sans-serif}.tmk-r small{font:500 12px Inter,sans-serif;color:#6d6880}
+.tmk-g{overflow:auto;padding:18px 20px 40px;background:#f7f7fa}
+.tmk-w{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}.tmk-w.tall{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.tmk-t{position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;background:#e7e6ee;cursor:pointer;display:block;width:100%}.tmk-t img{width:100%;height:100%;object-fit:cover;display:block}
+.tmk-t em{position:absolute;left:10px;bottom:10px;background:#fff;color:#1b1628;font:700 12.5px Inter,sans-serif;padding:7px 11px;border-radius:8px;opacity:0;transition:opacity .15s}.tmk-t:hover em,.tmk-t:focus-visible em{opacity:1}.tmk-t:hover,.tmk-t:focus-visible{box-shadow:0 0 0 3px #6a3fd1}
+.tmk-m{display:flex;justify-content:center;padding:20px}.tmk-m .btn{background:#fff;color:#1b1628;border-color:#cfcddb}
+.cutg .fc img{object-fit:cover;object-position:50% 0;background:linear-gradient(#d9d2f3,#f4f2fb)}
+@media (max-width:820px){.tmk{overflow:auto}.tmk-b{display:block;flex:none}.tmk-l{border-right:0;overflow:visible}.tmk-g{overflow:visible}.tmk-w{grid-template-columns:1fr}.tmk-w.tall{grid-template-columns:1fr 1fr}.tmk-h span{display:none}}
+
+.vlooks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.vlook{display:grid;gap:4px;justify-items:stretch;border:1px solid #e5e7eb;background:#fff;border-radius:9px;padding:5px;font:600 11.5px Inter,sans-serif;color:#3d3752;cursor:pointer}.vlook i{height:34px;border-radius:5px;background:linear-gradient(180deg,#8fc3ee 0 48%,#4da64f 48%)}.vlook[aria-pressed=true]{border-color:#6a3fd1;box-shadow:0 0 0 1px #6a3fd1}
+.lk-cine i{filter:contrast(1.15) saturate(.8) hue-rotate(-8deg) brightness(.85)}.lk-night i{filter:brightness(.5) saturate(.7) hue-rotate(20deg)}.lk-punchy i{filter:contrast(1.25) saturate(1.5)}.lk-warm i{filter:sepia(.5) saturate(1.5)}.lk-cold i{filter:hue-rotate(25deg) saturate(.8)}.lk-bw i{filter:grayscale(1) contrast(1.2)}.lk-film i{filter:sepia(.8) contrast(.9)}.lk-vhs i{background:repeating-linear-gradient(0deg,#0002 0 2px,#0000 2px 4px),linear-gradient(180deg,#a99cf0 0 48%,#58b089 48%)}
+.vmoves{display:flex;flex-wrap:wrap;gap:6px}.vwcut{max-height:46vh;overflow:auto}.vwcut .fc.on{outline:3px solid #6a3fd1;outline-offset:-1px}
+.vtr-flash i{background:linear-gradient(90deg,#2F1857,#fff 50%,#C3B2FF)}.vtr-blur i{filter:blur(2px)}.vtr-push i{background:linear-gradient(0deg,#C3B2FF 50%,#2F1857 50%)}.vtr-wipe i{background:linear-gradient(110deg,#C3B2FF 50%,#2F1857 50%)}.vtr-spin i{transform:rotate(-12deg)}.vtr-glitch i{background:repeating-linear-gradient(0deg,#2F1857 0 4px,#C3B2FF 4px 7px,#ff0040 7px 8px)}
+.vfi-spot{background:linear-gradient(140deg,#d4004b,#40001a);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='5'/%3E%3Cpath d='M3 22a9 7 0 0 1 18 0z'/%3E%3C/svg%3E")}
+.vfi-duel{background:linear-gradient(110deg,#1546ff 50%,#e10613 50%);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='6' cy='8' r='4'/%3E%3Ccircle cx='18' cy='8' r='4'/%3E%3Cpath d='M0 21a6 7 0 0 1 11 0zM13 21a6 7 0 0 1 11 0z'/%3E%3C/svg%3E")}
+
 </style>
 </head>
 <body class="g">
@@ -1253,10 +1281,10 @@ details.sec.flash>summary{animation:secflash 1s ease-out}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797904012"></script>
-<script src="acct.js?v=1797904012"></script>
-<script src="back.js?v=1797904012"></script>
-<script src="pro.js?v=1797904012"></script>
+<script src="games.js?v=1797906187"></script>
+<script src="acct.js?v=1797906187"></script>
+<script src="back.js?v=1797906187"></script>
+<script src="pro.js?v=1797906187"></script>
 <script>
 
 (() => {
@@ -2148,7 +2176,7 @@ const slug = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").repl
 function pageTheme() {
   const b = liveBlocks()[0], tp = b ? TPL[b.op.tpl] : {};
   PT = theme(tp, b ? b.op.d : {});
-  TSIG = JSON.stringify([S.theme, S.accent, S.bg, S.club, S.bgc, S.bgg, PT.bg1, PT.bg2, PT.acc, PT.acc2, PT.ink]);
+  TSIG = JSON.stringify([S.theme, S.accent, S.bg, S.club, S.kc, S.bgc, S.bgg, PT.bg1, PT.bg2, PT.acc, PT.acc2, PT.ink]);
   return PT;
 }
 function blockT(o) {
@@ -2415,7 +2443,7 @@ function paint(o) {
     o._cache = cv; o._k = k; o._full = tgt._full; o._p = null; o.dirty = true; if (o.group) o.group.dirty = true; C && C.requestRenderAll();
   })();
 }
-const bleed = (op, w, h) => op.k === "data" ? Math.round(Math.max(24, Math.min(w, h) * .08)) : 0;
+const bleed = (op, w, h) => op.k === "img" && op.cut && (op.out || op.glow) ? Math.round(Math.max(w, h) * .06) : op.k === "data" ? Math.round(Math.max(24, Math.min(w, h) * .08)) : 0;
 const paintAll = (cv = C) => Promise.all(allObjs(cv).filter(isBlock).map(paint));
 function defineBlock() {
   fabric.OpBlock = fabric.util.createClass(fabric.Rect, {
@@ -3257,7 +3285,7 @@ async function setFamily(k) {
 let FAMQ = Promise.resolve(); var FAMSWAP = null; // one at a time; pageS() reads the real page settings while a swap is on
 function withFam(style, fn) { const run = FAMQ.then(() => withFam0(style, fn)); FAMQ = run.catch(() => {}); return run; }
 async function withFam0(style, fn) {
-  const keep = { fh: S.fh, fb: S.fb, fs: S.fs };
+  const keep = { fh: S.fh, fb: S.fb, fs: S.fs, kc: S.kc };
   if (FAM[style]) { const f = famFonts(style); await Promise.all([loadFont(f.fh), loadFont(f.fb), loadFont(f.fs)]);
     for (const fam of [f.fh, f.fs]) if (fam && document.fonts && !document.fonts.check(`400 40px "${fam}"`)) await Promise.race([document.fonts.load(`400 40px "${fam}"`), new Promise(r => setTimeout(r, 4000))]).catch(() => {}); // a slow font: wait once more so a thumbnail is not cached in a fallback font
     S.fh = f.fh; S.fb = f.fb; S.fs = f.fs; }
@@ -3321,6 +3349,166 @@ function drawTex(c, W, H, T, k) {
   else if (k === "rings") { c.strokeStyle = al(T.acc, .1); c.lineWidth = 3 * u; for (let i = 1; i < 9; i++) { c.beginPath(); c.arc(W * 1.02, H * .98, m * i * .11, 0, 7); c.stroke(); } glow(W * .9, H * .05, m * .7, T.acc, .16); }
 }
 STYLES.purple = "Purple classic";
+
+/* ---- 39-signature.js ---- */
+/* =====================================================================================================
+   SIGNATURE ENGINE: what the signature collection and the thumbnail maker are built from.
+   - real player cut-outs (studio-lib/c/<id>.webp, free-licence Wikimedia Commons photos, credited on the design)
+     drawn with grading, rim light, outline, glow and a fade into the page
+   - our own texture sheets (studio-lib/x), tinted to the page colours
+   - three palettes that follow the club in the design (S.kc = "home1|home2|away1|away2")
+   - type that is measured on its capital height, so it sits exactly where the layout puts it
+   ===================================================================================================== */
+FONTS.push(["Six Caps", "Display", [400]], ["Dela Gothic One", "Display", [400]], ["Unbounded", "Display", [400, 700, 900]], ["Instrument Serif", "Serif", [400]], ["Bowlby One", "Display", [400]]);
+FONTS.slice(-5).forEach(f => { FONTW[f[0]] = f[2]; });
+PAGE_KEYS.push("kc");
+const CUTS = new Map(), CUTORD = [];
+const cutsGet = () => getJ("studio-lib/cutouts.json").then(j => { if (j && j.p && !CUTS.size) j.p.forEach(r => { const [id, w, h, fx, fy, fh, cr, a, l, u] = r; CUTS.set(+id, { id: +id, w, h, fx, fy, fh, cr, a, l, u }); CUTORD.push(+id); }); return CUTS; });
+const cutSrc = id => CUTS.has(+id) ? `studio-lib/c/${+id}.webp` : "";
+const cutCredit = id => { const k = CUTS.get(+id); return k ? `Photo: ${k.a || "Unknown author"}, ${k.l}, via Wikimedia Commons (cut out)` : ""; };
+
+const PHC = {}; // credits of the library photos the signature designs use
+const phcReady = getJ("studio-lib/media.json").then(j => { if (j && j.photos) j.photos.forEach(p => { PHC[p.id] = p; }); });
+/* ---------- club colours ---------- */
+let KCI = null, KCA = null; const kcReady = Promise.all([getJ("data/kit_colors.json"), getJ("data/colors.json"), cutsGet(), phcReady]).then(([a, b]) => { KCI = a || {}; KCA = b || {}; });
+const clubHex = id => (KCI && KCI[id]) || KIT[teamName(id)] || (KCA && KCA[id]) || ["#2F1857", "#C3B2FF"];
+function kcFor(e) {
+  if (!e) return ""; let a = 0, b = 0;
+  if (e.m) { const m = MBY.get(+e.m); if (m) { a = m.hid; b = m.aid; } }
+  else if (e.p) { a = (P(e.p) || {}).teamId; if (e.q) b = (P(e.q) || {}).teamId; }
+  else if (e.c) a = e.c; else if (e.lg) { const t = ranked("g", PL.filter(p => p.lg === e.lg))[0]; a = t && t[0].teamId; }
+  if (!a) return ""; const x = clubHex(a), y = b ? clubHex(b) : x; return [...x.slice(0, 2), ...y.slice(0, 2)].join("|");
+}
+const hex6 = v => /^#[0-9a-f]{6}$/i.test(v || "");
+function satUp(h, k) { const [r, g, b] = rgb(h), L = .2126 * r + .7152 * g + .0722 * b; return hex([r, g, b].map(v => clamp(Math.round(L + (v - L) * k), 0, 255))); }
+const chroma = h => { const c = rgb(h); return Math.max(...c) - Math.min(...c); };
+function toward(c, bg, min) { // lift or drop a colour until it reads on the background
+  const t = lum(bg) < .3 ? "#ffffff" : "#000000"; let x = c, k = 0; while (con(x, bg) < min && k < 1) { k += .08; x = mix(c, t, k); } return x;
+}
+function sigPal(mode) {
+  let [a, b, c, d] = String(S.kc || "").split("|"); if (!hex6(a)) { a = "#2F1857"; b = "#C3B2FF"; } if (!hex6(b)) b = "#ffffff"; if (!hex6(c)) c = a; if (!hex6(d)) d = b;
+  const lead = chroma(a) > 40 || lum(a) < .5 ? a : chroma(b) > 40 ? b : a, t2 = (x, y) => lum(x) > .72 && lum(y) < .6 ? y : x; // the colour that carries the club: a white shirt hands over to its trim
+  const L = t2(lead, b), k = { c1: L, c1b: L === a ? b : a, c2: t2(c, d), c2b: t2(c, d) === c ? d : c };
+  if (mode === "kit") {
+    const bg = lum(L) > .6 ? mix(L, "#ffffff", .1) : L, dark = lum(bg) < .42, ink = dark ? "#ffffff" : "#0b0b0f", o = [a, b].find(x => x !== L && con(x, bg) >= 2.4 && chroma(x) > 50);
+    return Object.assign({ bg1: bg, bg2: satUp(mix(bg, "#000000", dark ? .5 : .3), 1.25), ink, mute: mix(ink, bg, dark ? .22 : .3), acc: o || ink, hi: dark ? mix(bg, "#ffffff", .3) : mix(bg, "#ffffff", .5), acc2: dark ? "#ffffff" : "#0b0b0f", dark }, k);
+  }
+  if (mode === "paper") { const acc = toward(satUp(L, 1.05), "#f4f4f5", 3.4); return Object.assign({ bg1: "#f4f4f5", bg2: "#e6e6ea", ink: "#0c0c10", mute: "#55555f", acc, acc2: "#0c0c10", dark: false }, k); }
+  const bg = mix(L, "#07070a", .88); return Object.assign({ bg1: bg, bg2: "#050507", ink: "#ffffff", mute: "#a8a8b4", acc: toward(satUp(L, 1.15), "#0a0a0d", 4), acc2: "#ffffff", dark: true }, k);
+}
+const SIGF = { sigk: ["Club colours", "kit", "Anton", "Barlow Condensed", "Instrument Serif", "club colours kit bold"], sign: ["Floodlight", "night", "Anton", "Barlow Condensed", "Instrument Serif", "dark night stadium black"], sigw: ["Clean white", "paper", "Archivo Black", "Barlow", "Instrument Serif", "white clean minimal light"] };
+const sigFam = k => !!SIGF[k];
+Object.entries(SIGF).forEach(([k, [n, m, fh, fb, fs, tag]]) => { FAM[k] = { n, fh, fb, fs, tex: "", ph: "full", al: "left", tag, k, get c() { return sigPal(m); } }; STYLES[k] = n; });
+FAMORD.unshift("sigk", "sign", "sigw");
+{ const th0 = theme; theme = function (tp, d) { const T = th0(tp, d); if (!T.hi) T.hi = mix(toHex(T.bg1), "#ffffff", .3); if (!T.c1) { T.c1 = T.acc; T.c1b = T.ink; T.c2 = T.acc2; T.c2b = T.ink; } return T; }; }
+
+/* ---------- block: texture sheet, tinted ---------- */
+const TXS = { smoke: "Smoke", fog: "Fog", wear: "Worn ink", embers: "Embers", bokeh: "Dust", shafts: "Light rays", brush1: "Brush stroke 1", brush2: "Brush stroke 2", brush3: "Brush stroke 3", brush4: "Brush stroke 4", paper: "Paper grain", confetti: "Confetti" };
+KINDS.tx = { n: "Texture", draw: async (c, w, h, op, T) => {
+  const im = await img(`studio-lib/x/${op.t}.webp`); if (!im) return; const L = document.createElement("canvas"); L.width = w; L.height = h; const x = L.getContext("2d"); x.imageSmoothingQuality = "high";
+  if (op.fh) { x.translate(w, 0); x.scale(-1, 1); } if (op.fv) { x.translate(0, h); x.scale(1, -1); }
+  if (/^brush/.test(op.t)) x.drawImage(im, 0, 0, w, h); else { const r = Math.max(w / im.width, h / im.height) * (op.z || 1), dw = im.width * r, dh = im.height * r; x.drawImage(im, (w - dw) * (op.fx ?? .5), (h - dh) * (op.fy ?? .5), dw, dh); }
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = rc(op.col || "tok:ink", T); x.fillRect(0, 0, w, h); c.drawImage(L, 0, 0);
+} };
+/* block: gradient veil from a page colour to nothing (blends photos into the page) */
+KINDS.veil = { n: "Fade", draw: (c, w, h, op, T) => {
+  const col = rc(op.col || "tok:bgc", T), hx = toHex(col), a = op.a ?? 1, s = op.s ?? 0, d = op.d || "up"; let g;
+  if (d === "rad") { g = c.createRadialGradient(w * (op.x ?? .5), h * (op.y ?? .5), 0, w * (op.x ?? .5), h * (op.y ?? .5), Math.max(w, h) * (op.r ?? .6)); g.addColorStop(0, al(hx, a)); g.addColorStop(.5, al(hx, a * .38)); g.addColorStop(1, al(hx, 0)); }
+  else { g = d === "up" ? c.createLinearGradient(0, h, 0, 0) : d === "down" ? c.createLinearGradient(0, 0, 0, h) : d === "left" ? c.createLinearGradient(0, 0, w, 0) : c.createLinearGradient(w, 0, 0, 0);
+    g.addColorStop(0, al(hx, a)); if (s) g.addColorStop(s, al(hx, a)); for (let i = 1; i < 8; i++) { const t = i / 8; g.addColorStop(s + (1 - s) * t, al(hx, a * (1 - t * t * (3 - 2 * t)))); } g.addColorStop(1, al(hx, 0)); }
+  c.fillStyle = g; c.fillRect(0, 0, w, h);
+} };
+/* block: diagonal split of the page in two colours */
+KINDS.split = { n: "Colour split", draw: (c, w, h, op, T) => { const a = op.a ?? .58, b = op.b2 ?? .42; c.fillStyle = rc(op.col || "tok:c2", T); c.beginPath(); if (op.hz) { c.moveTo(0, h * a); c.lineTo(w, h * b); c.lineTo(w, h); c.lineTo(0, h); } else { c.moveTo(w * a, 0); c.lineTo(w, 0); c.lineTo(w, h); c.lineTo(w * b, h); } c.closePath(); c.fill(); } };
+
+/* ---------- block: the player cut-out (an image block with op.cut) ---------- */
+const newC = (w, h) => { const v = document.createElement("canvas"); v.width = Math.max(1, Math.round(w)); v.height = Math.max(1, Math.round(h)); return v; };
+async function drawCut(c, w, h, op, T, o) {
+  const url = op.up ? await assetURL(op.up) : op.src || "", im = url ? await img(url) : null; if (o) o._full = null;
+  if (!im) { dropZone(c, w, h, T, op); return; }
+  const m = CUTS.get(+((String(url).match(/\/c\/(\d+)\.webp/) || [])[1])), M = c._m || 0;
+  if (/(^|\/)pf\//.test(url)) { // no cut-out of this player yet: the small portrait in a ring
+    const s = Math.min(w, h) * .5, x = (w - s) / 2, y = h - s - h * .06; c.save(); c.beginPath(); c.arc(w / 2, y + s / 2, s / 2, 0, 7); c.clip(); c.drawImage(im, x, y, s, s); c.restore(); c.strokeStyle = T.acc; c.lineWidth = s * .025; c.beginPath(); c.arc(w / 2, y + s / 2, s / 2, 0, 7); c.stroke(); return; }
+  const L = newC(w + 2 * M, h + 2 * M), x = L.getContext("2d"); x._m = M; x.imageSmoothingQuality = "high"; x.translate(M, M);
+  let r, dx, dy;
+  if (m) { const fsz = op.fsz || .3, cy = op.cy ?? .3, cx = op.cx ?? .5, fx = op.fh ? 1 - m.fx : m.fx; r = h * fsz / (m.fh * im.height); r = Math.min(Math.max(r, h * (1 - cy) / ((1 - m.fy) * im.height)), r * 1.45); 
+    const cl = op.fh ? m.cr & 2 : m.cr & 1, cr = op.fh ? m.cr & 1 : m.cr & 2; if (cl && cr && !op.free) r = Math.max(r, Math.min(w / im.width * 1.02, r * 1.4)); // shoulders the photo cut off run out of the frame
+    dx = w * cx - fx * im.width * r; dy = h * cy - m.fy * im.height * r; const dw = im.width * r; if (!op.free) { if (cl && cr && dw >= w) dx = clamp(dx, w - dw, 0); else if (cl && !cr) dx = Math.min(dx, 0); else if (cr && !cl) dx = Math.max(dx, w - dw); if (dy < 0) dy = 0; if (m.cr & 4 && dy + im.height * r < h) dy = h - im.height * r; } }
+  else { r = Math.min(w / im.width, h / im.height) * (op.zoom || 1); dx = (w - im.width * r) * (op.fx ?? .5); dy = h - im.height * r; }
+  const dw = im.width * r, dh = im.height * r;
+  x.save(); if (op.fh) { x.translate(dx + dw, 0); x.scale(-1, 1); x.drawImage(im, 0, dy, dw, dh); } else x.drawImage(im, dx, dy, dw, dh); x.restore();
+  const crop = m ? m.cr : 0, cutL = op.fh ? crop & 2 : crop & 1, cutR = op.fh ? crop & 1 : crop & 2;
+  const er = (gx0, gx1, rx, rw, x) => { const g = x.createLinearGradient(gx0, 0, gx1, 0); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(.15, "rgba(0,0,0,.92)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.globalCompositeOperation = "destination-out"; x.fillStyle = g; x.fillRect(rx, -M, rw, h + 2 * M); x.globalCompositeOperation = "source-over"; };
+  const f = dw * .16; const melt = z => { const o2 = op.out || 0; if (!op.hard) { if (cutL && dx > -M + 2) er(dx, dx + f, dx - 2 - o2, f + 2 + o2, z); if (cutR && dx + dw < w + M - 2) er(dx + dw, dx + dw - f, dx + dw - f, f + 2 + o2, z); }
+    if (op.fe) { const g = op.fe === "l" ? [0, w * .14, -M, w * .14 + M] : [w, w * .86, w * .86, w * .14 + M]; er(g[0], g[1], g[2], g[3], z); } }; // the block ends inside the page: melt that side
+  if (!op.out) melt(x);
+  x._m = 0; adjust(x, L.width, L.height, Object.assign({}, op, { blur: 0, vig: 0 }), T); x._m = M;
+  const sil = col => { const s = newC(L.width, L.height), y = s.getContext("2d"); y.drawImage(L, 0, 0); y.globalCompositeOperation = "source-in"; y.fillStyle = col; y.fillRect(0, 0, s.width, s.height); return s; };
+  const over = (mode, a, fn) => { const keep = newC(L.width, L.height); keep.getContext("2d").drawImage(L, 0, 0); x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = mode; x.globalAlpha = a; fn(x, L.width, L.height); x.globalAlpha = 1; x.globalCompositeOperation = "destination-in"; x.drawImage(keep, 0, 0); x.restore(); };
+  if (op.tone) over("soft-light", op.ta ?? .55, (y, W, H) => { y.fillStyle = rc(op.tone, T); y.fillRect(0, 0, W, H); });
+  if (op.rim) { // a coloured light from one or both sides, only on the edge of the body
+    const col = rc(op.rim, T), k = w * (op.rw || .02), R0 = sil(col), side = s => { const e = newC(L.width, L.height), y = e.getContext("2d"); y.drawImage(R0, 0, 0); y.globalCompositeOperation = "destination-out"; for (let i = 0; i < 6; i++) { y.globalAlpha = .34; y.drawImage(L, s * k * (i + 1) / 3, k * .25 * (i + 1) / 3); } return e; };
+    const s = op.rs || 1; over("screen", .95, y => { y.drawImage(side(s), 0, 0); if (op.rim2) { y.globalAlpha = .6; y.drawImage(side(-s), 0, 0); } }); }
+  if (op.shade) over("multiply", 1, (y, W, H) => { const g = y.createLinearGradient(0, H * (1 - (op.sh0 || .55)), 0, H), k = toHex(rc(op.shade, T)); g.addColorStop(0, "#ffffff"); g.addColorStop(1, k); y.fillStyle = g; y.fillRect(0, 0, W, H); });
+  if (op.fade) { const y0 = h * (1 - op.fade), g = x.createLinearGradient(0, y0, 0, h); for (let i = 0; i <= 8; i++) { const t = i / 8; g.addColorStop(t, `rgba(0,0,0,${t * t * (3 - 2 * t)})`); } x.globalCompositeOperation = "destination-out"; x.fillStyle = g; x.fillRect(-M, y0, w + 2 * M, h - y0 + M); x.globalCompositeOperation = "source-over"; }
+  const c0 = c, Z = op.out ? newC(L.width, L.height) : null; if (Z) { c = Z.getContext("2d"); c._m = M; c.translate(M, M); }
+  if (op.glow) { c.save(); c.shadowColor = rc(op.glow, T); c.shadowBlur = Math.min(w, h) * (op.gw || .06); c.drawImage(L, -M, -M); c.drawImage(L, -M, -M); c.restore(); }
+  if (op.drop) { c.save(); c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = w * .04; c.shadowOffsetX = w * .012; c.shadowOffsetY = w * .012; c.drawImage(L, -M, -M); c.restore(); }
+  if (op.out) { const s = sil(rc(op.oc || "#ffffff", T)), k = op.out; for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; c.drawImage(s, -M + Math.cos(a) * k, -M + Math.sin(a) * k); } }
+  c.drawImage(L, -M, -M);
+  if (Z) { melt(c); c0.drawImage(Z, -M, -M); }
+}
+{ const d0 = KINDS.img.draw; KINDS.img.draw = (c, w, h, op, T, o) => op.cut ? drawCut(c, w, h, op, T, o) : d0(c, w, h, op, T, o); }
+
+/* ---------- data: cut-outs behind the same bindings as the numbers ---------- */
+const starOf = (tid, i = 0) => { const l = CUTORD.filter(id => (P(id) || {}).teamId == tid); return l[i] || 0; };
+{ const e0 = entData; entData = async function (ent) {
+  await kcReady; const D = await e0(ent), put = (k, id) => { D[k + ".cut"] = cutSrc(id) || (id && D[k + ".face"]) || ""; D[k + ".cutc"] = cutCredit(id) || (D[k + ".cut"] ? D[k + ".credit"] : ""); };
+  if (ent && ent.p) put("p", ent.p); if (ent && ent.q) put("q", ent.q);
+  if (ent && ent.m && D["m.hid"]) { for (const [s, t] of [["h", D["m.hid"]], ["a", D["m.aid"]]]) { const id = starOf(t); D[`m.${s}cut`] = cutSrc(id); D[`m.${s}star`] = id ? P(id).name : ""; D[`m.${s}cutc`] = cutCredit(id); }
+    D["m.potmcut"] = cutSrc(D["m.potmid"]) || D["m.potmface"] || ""; D["m.potmcutc"] = cutCredit(D["m.potmid"]) || D["m.potmcredit"] || "";
+    const win = +D["m.hg"] > +D["m.ag"] ? "h" : +D["m.ag"] > +D["m.hg"] ? "a" : D["m.hcut"] ? "h" : "a"; D["m.wcut"] = D[`m.${win}cut`] || D["m.potmcut"]; D["m.wcutc"] = D[`m.${win}cut`] ? D[`m.${win}cutc`] : D["m.potmcutc"]; D["m.winner"] = +D["m.hg"] === +D["m.ag"] ? "Draw" : D[`m.${win}`]; D["m.day"] = String(D["m.dateL"] || "").split(" ")[0]; }
+  if (ent && ent.c) { const id = starOf(ent.c); D["c.cut"] = cutSrc(id); D["c.star"] = id ? P(id).full : ""; D["c.cutc"] = cutCredit(id); }
+  if (ent && ent.lg) { const l = ranked("g", PL.filter(p => p.lg === ent.lg)).slice(0, 10).map(r => r[0].id), id = l.find(i => CUTS.has(i)); D["lg.cut"] = cutSrc(id); D["lg.cutn"] = id ? P(id).full : ""; D["lg.cutc"] = cutCredit(id); }
+  return D;
+}; }
+
+/* ---------- layout helpers ---------- */
+const SG = {
+  cap(f, s, w = 400) { meas.font = `${w} ${s}px "${f}"`; return meas.measureText("H").actualBoundingBoxAscent || s * .72; },
+  wid(t, f, s, w, cs) { meas.font = `${w} ${s}px "${f}"`; return meas.measureText(t).width + (cs || 0) / 1000 * s * t.length; },
+  // the biggest size at which the words fit the box, breaking into at most `n` lines; returns [size, lines]
+  best(txt, w, h, n, f, wt, cs, lh) {
+    const ws = txt.split(/\s+/).filter(Boolean), out = [0, txt]; const hard = txt.includes("\n") ? txt.split("\n") : null;
+    const test = ls => { const wm = Math.max(...ls.map(l => SG.wid(l, f, 100, wt, cs))) / 100, ch = SG.cap(f, 100, wt) / 100, s = Math.min(w / wm, h / (ch + (ls.length - 1) * lh * 1.13)); if (s > out[0] * 1.04) { out[0] = s; out[1] = ls.join("\n"); } };
+    if (hard) { test(hard); return out; }
+    const rec = (i, ls) => { if (i === ws.length) return test(ls); if (ls.length && i) rec(i + 1, [...ls.slice(0, -1), ls[ls.length - 1] + " " + ws[i]]); if (ls.length < n) rec(i + 1, [...ls, ws[i]]); };
+    if (ws.length <= 9) rec(0, []); else { for (let k = 1; k <= n; k++) { const tot = SG.wid(txt, f, 100, wt, cs) / k, ls = [""]; ws.forEach(q => { const l = ls[ls.length - 1], c = l ? l + " " + q : q; if (l && SG.wid(c, f, 100, wt, cs) > tot * 1.08 && ls.length < k) ls.push(q); else ls[ls.length - 1] = c; }); test(ls); } }
+    return out;
+  },
+  /* text set in a box, sized to fill it, positioned on its capitals: y is the top of the capitals. Returns {o, y, b, s} */
+  box(X, str, x, y, w, h, o = {}) {
+    const f = o.f || "h", fam = f === "h" ? S.fh : f === "s" ? S.fs : S.fb, wt = o.weight ?? (f === "b" ? 800 : 400), lh = o.lh || (f === "h" ? .84 : .95), up = o.up !== false && f !== "s", cs = o.cs || 0;
+    const t = X.t(str, { x, y, w, size: 40, f, weight: wt, lh, cs, up, c: o.c || "ink", align: o.al || "left", name: o.name || "Headline" });
+    t.op.sf = { w, h, n: o.n || 1, wt, cs, lh, max: o.max || 0, va: o.va || "top", y, x, flat: o.flat || 0 }; SG.refit(t); if (o.ghost) { t.op.t = { stroke: o.c || "ink" }; t.set({ fill: "rgba(0,0,0,0)", strokeWidth: Math.max(1.5, t.fontSize * (o.gw || .012)), paintFirst: "fill" }); recolor(t); }
+    if (o.a != null) t.set("opacity", o.a); const n = t.text.split("\n").length, ch = SG.cap(t.fontFamily, t.fontSize, wt), hh = ch + (n - 1) * t.fontSize * lh * 1.13, yy = t.top + t.fontSize * .879 - ch; return { o: t, y: yy, b: yy + hh, h: hh, s: t.fontSize, w: Math.max(...t.text.split("\n").map(l => SG.wid(l, t.fontFamily, t.fontSize, wt, cs))) };
+  },
+  refit(t) { const q = t.op.sf, fam = t.fontFamily, txt = t.text.replace(/\n+/g, q.n > 1 && !/\{[^}]*\}\n/.test(t.op.b || "") && t.op.b ? " " : "\n"); if (!txt.trim()) { t.initDimensions(); return; }
+    let [s, l] = SG.best(txt, q.w * .995, q.h, q.n, fam, q.wt, q.cs, q.lh); if (q.max) s = Math.min(s, q.max); s = Math.max(8, Math.floor(s)); t.set({ fontSize: s, text: l, width: q.w + 4, lineHeight: q.lh }); t.initDimensions();
+    while (t.textLines && t.textLines.length > l.split("\n").length && s > 8) { s -= 1; t.set("fontSize", s); t.initDimensions(); }
+    const ch = SG.cap(fam, s, q.wt), n = l.split("\n").length, hh = ch + (n - 1) * s * q.lh * 1.13, dia = /[\u0300-\u030c]/.test((t.op.up ? l.toUpperCase() : l).split("\n")[0].normalize("NFD")) && q.va === "top" && !q.flat ? ch * .2 : 0, y = q.va === "bot" ? q.y + q.h - hh : q.va === "mid" ? q.y + (q.h - hh) / 2 : q.y + dia; t.set("top", y + ch - s * .879); t.setCoords(); },
+  // small text on its capitals
+  sm(X, str, x, y, w, size, o = {}) { if (!o.tiny) size = Math.max(size, 31); const u = X.u, t = X.t(str, { x, y, w, size: size * u, weight: o.weight ?? 700, cs: o.cs ?? 0, c: o.c || "ink", up: o.up, align: o.al || "left", name: o.name || "Text", fit: o.fit !== false, lh: o.lh || 1.15, f: o.f }); const ch = SG.cap(t.fontFamily, t.fontSize, t.fontWeight); t.set("top", y + ch - t.fontSize * .879); t.setCoords(); if (o.a != null) t.set("opacity", o.a); const n = (t.textLines || [1]).length; return { o: t, y, b: y + ch + (n - 1) * t.fontSize * (o.lh || 1.15) * 1.13, s: t.fontSize }; },
+  cut(X, bind, x, y, w, h, o = {}) { const src = bind ? X.D[bind] || "" : ""; if (X.wide && !o.fe) { const l = x > 4, r = x + w < X.W - 4; if (l && !r) o = Object.assign({ fe: "l" }, o); else if (r && !l) o = Object.assign({ fe: "r" }, o); } return X.add(block(Object.assign({ k: "img", cut: 1, src, ph: src ? "" : "player", b: bind, gray: 1, ct: 14, br: 2 }, o), Math.round(x), Math.round(y), Math.round(w), Math.round(h), o.n || "Player")); },
+  // the star of a club in a match design; without a cut-out the club badge takes the place
+  star(X, bind, tid, x, y, w, h, o) { if (X.D[bind]) return SG.cut(X, bind, x, y, w, h, o); const s = Math.min(w * .62, h * .42); const b = X.crest(tid, x + (w - s) / 2 + (o.bx || 0) * w, y + h * .16, s); b.name = "Club badge"; return b; },
+  tx(X, t, x, y, w, h, col, a = 1, o = {}) { const b = block(Object.assign({ k: "tx", t, col: col || "tok:ink" }, o), Math.round(x), Math.round(y), Math.round(w), Math.round(h), TXS[t]); b.set("opacity", a); if (o.bm) b.set("globalCompositeOperation", o.bm); if (o.an) b.set("angle", o.an); return X.add(b); },
+  veil(X, d, x, y, w, h, col, a = 1, o = {}) { const b = block(Object.assign({ k: "veil", d, col: col || "tok:bgc", a }, o), Math.round(x), Math.round(y), Math.round(w), Math.round(h), "Fade"); if (o.bm) b.set("globalCompositeOperation", o.bm); return X.add(b); },
+  photo(X, id, x, y, w, h, o = {}) { const p = (typeof LIBX !== "undefined" && LIBX.pby && LIBX.pby[id]) || null; const b = block(Object.assign({ k: "img", src: `studio-lib/p/${id}.webp`, lib: id }, o), Math.round(x), Math.round(y), Math.round(w), Math.round(h), o.n || "Background photo"); if (o.a != null) b.set("opacity", o.a); if (o.bm) b.set("globalCompositeOperation", o.bm); X.phs = X.phs || []; X.phs.push(id); return X.add(b); },
+  // one quiet credit line for everything on the page
+  credit(X, keys, o = {}) { const u = X.u, W = X.W, H = X.H, lib = (X.phs || []).map(i => PHC[i]).filter(Boolean).map(p => `${p.a}, ${p.l}`), str = [...keys.map(k => `{${k}}`), ...(lib.length ? [(keys.length ? "Background: " : "Photo: ") + lib.join("; ") + ", via Wikimedia Commons"] : [])].join(" · ");
+    if (!str) return; const s = Math.max(9, 11.5 * u), y = o.y ?? H - 20 * u, t = X.t(str, { x: o.x ?? X.pad, y, w: o.w ?? W - 2 * X.pad, size: s, weight: 500, c: o.c || "mute", align: o.al || "left", name: "Photo credit", fit: true }); t.set({ top: y - t.fontSize, opacity: .8 }); return t; }
+};
 
 /* ---- 40-templates.js ---- */
 /* =====================================================================================================
@@ -3724,7 +3912,8 @@ let TPBY = {};
 function entFull(ent) { const e = Object.assign({}, ent); if (e.c) { const cl = CLUBS.find(c => c.id == e.c); if (cl) e.clg = cl.lg; } return e; }
 /* build a template into objects for the current format */
 async function buildTemplate(id, ent, fk = FK) {
-  const t = TPBY[id], [W, H] = FMT[fk].s, e = entFull(Object.assign(defEnt(t.need), ent || {}));
+  await kcReady; const t = TPBY[id], [W, H] = FMT[fk].s, e = entFull(Object.assign(defEnt(t.need), t.who ? await t.who() : {}, ent || {}));
+  if (t.kc !== undefined || t.sig) { const k = t.kc || kcFor(e); if (k && !(PAGES.length > 1 && S.kc && !FAMSWAP)) S.kc = k; if (sigFam(S.theme)) pageTheme(); }
   const D = await entData(e), X = tctx(W, H, fk, D); X.ent = e;
   await loadFont(S.fh); await loadFont(S.fb); if (S.fs) await loadFont(S.fs);
   await t.build(X);
@@ -4636,6 +4825,349 @@ const RESTYLE = {
 TCATS.splice(TCATS.indexOf("Quotes"), 0, "Birthday", "Season review");
 TGROUPS["Social and data"].push("Birthday", "Season review");
 
+/* ---- 48-signature.js ---- */
+/* =====================================================================================================
+   SIGNATURE COLLECTION: the designs a creator sees first. Every layout is composed around a real player
+   cut-out or a real photo, in the colours of the club in the design. Layouts are composed per format
+   (portrait, story, square, wide). sig(id, name, category, need, families, build, tags, options)
+   ===================================================================================================== */
+const SIGLIST = [];
+function sig(id, n, cat, need, fams, build, tags, o = {}) {
+  fams.forEach((f, i) => { const tid = `s-${id}-${f.slice(3)}`; tpl(tid, `${n}, ${FAM[f].n}`, cat, need, f, async X => { X.fam = f; await build(X, f); }, `${tags} signature player photo cut out ${FAM[f].tag}`, o.fk); const t = TP[TP.length - 1]; t.noflow = 1; t.sig = 1; t.sk = "s-" + id; if (need || o.who) t.who = () => o.potm ? sigPotm(i) : sigWho(need, (o.w || 0) + i); if (o.kc) t.kc = o.kc[i % o.kc.length]; SIGLIST.push(tid); });
+}
+// who a design shows before the creator picks: well-known players we hold a cut-out of, so the gallery is varied
+const WHO = [278, 386828, 1100, 184, 762, 129718, 1496, 2937, 133609, 203224, 9, 153, 19617, 290, 502, 22224, 1622, 44];
+function sigWho(need, i) {
+  const l = WHO.filter(id => CUTS.has(id) && P(id)), at = k => l[((k % l.length) + l.length) % l.length]; if (!l.length) return {};
+  if (need === "p") return { p: at(i) }; if (need === "pp") { const pr = [[386828, 278], [1100, 184], [129718, 133609], [762, 1496]].filter(x => x.every(q => l.includes(q))); const x = pr[i % pr.length]; return x ? { p: x[0], q: x[1] } : {}; }
+  if (need === "c") { const c = [...new Set(l.map(id => P(id).teamId))]; return { c: c[i % c.length] }; }
+  if (need === "lg") return { lg: ["eng.1", "esp.1", "ger.1", "ita.1", "fra.1"][i % 5] };
+  if (need === "mu" || need === "mf") { const up = need === "mu", rk = t => { const k = CUTORD.findIndex(id => (P(id) || {}).teamId == t); return k < 0 ? 999 : k; };
+    const ms = MATCHES.filter(m => m.status === (up ? "NS" : "FT") && (!MXI || MXI.has(+m.id))).map(m => [m, rk(m.hid) + rk(m.aid)]).sort((a, b) => a[1] - b[1]); const m = ms[i % Math.min(ms.length, 6)]; return m ? { m: m[0].id } : {}; }
+  return {};
+}
+// a finished match whose best player we hold a cut-out of
+let POTML = null; function sigPotm(i) { return (POTML = POTML || (async () => { const out = [], ms = MATCHES.filter(m => m.status === "FT" && (!MXI || MXI.has(+m.id))).map(m => [m, Math.min(...[m.hid, m.aid].map(t => { const k = CUTORD.findIndex(id => (P(id) || {}).teamId == t); return k < 0 ? 999 : k; }))]).filter(x => x[1] < 999).sort((a, b) => a[1] - b[1]).slice(0, 24);
+  for (const [m] of ms) { const x = await mxGet(m.id), b = x && x.pl && x.pl.filter(p => p.r != null && p.min >= 45).sort((a, b) => b.r - a.r)[0]; if (b && CUTS.has(+b.id)) out.push(m.id); if (out.length > 3) break; } return out; })()).then(l => l.length ? { m: l[i % l.length] } : sigWho("mf", i)); }
+const night = f => f === "sign", paper = f => f === "sigw";
+const CROWD = "pdd06919273", CROWD2 = "p3ec93fdfe3", STAND = "pd62ffc05a3", BOWL = "p3c87f58b41", LIGHTS = "p79ea194c84", NIGHT = "pf74ea3a7bf", DARKCROWD = "pf8b5af5da0", BALL = "p988ab7d860", BALL2 = "p6bc670f96f", GRASS = "p303001ab79", GOALN = "p1667312d14", NET = "pd40efa4eb8", SEATS = "p05882bb4f9";
+// atmosphere behind a player: crowd or stadium in the club colour, light from above, smoke below
+function atmos(X, f, o = {}) {
+  const { W, H } = X, ph = o.ph || CROWD;
+  if (paper(f)) { SG.photo(X, ph, 0, 0, W, H, { gray: 1, ct: 20, br: 60, a: .16 }); SG.veil(X, "up", 0, H * .35, W, H * .65, "tok:bg1", 1); SG.veil(X, "down", 0, 0, W, H * .3, "tok:bg1", .9); return; }
+  SG.photo(X, ph, 0, 0, W, H, { duo: 1, d1: night(f) ? "#040406" : "tok:bg2", d2: night(f) ? "tok:acc" : "tok:bg1", ct: 24, a: night(f) ? .55 : .8 });
+  SG.veil(X, "up", 0, H * .25, W, H * .75, night(f) ? "#040406" : "tok:bg2", 1); SG.veil(X, "down", 0, 0, W, H * .4, night(f) ? "#040406" : "tok:bg1", night(f) ? .85 : .9);
+  if (o.light !== 0) SG.tx(X, "shafts", 0, -H * .05, W, H * .8, "#ffffff", night(f) ? .3 : .34, { bm: "screen" });
+}
+const rimOf = f => paper(f) ? {} : { rim: night(f) ? "tok:acc" : "#ffffff", rw: .016 };
+const shadeOf = f => paper(f) ? { shade: "#c9c9d2" } : { shade: night(f) ? "#0a0a10" : "tok:bg2" };
+const grit = (X, f, a) => SG.tx(X, "wear", 0, 0, X.W, X.H, paper(f) ? "#ffffff" : "#000000", a ?? .16);
+// a tidy row of facts: value over label, thin rules between
+function facts(X, L, x, y, w, o = {}) { const u = X.u, n = L.length, cw = w / n, vs = o.vs || 66; L.forEach(([v, l], i) => { const xx = x + cw * i; if (i) X.r(xx - 1, y, Math.max(2, 2 * u), (vs * .75 + 40) * u, { fill: "line", name: "Rule" }); const px = xx + (i ? 24 * u : 0), a = SG.box(X, v, px, y, cw - 40 * u, vs * .74 * u, { max: vs * u, c: o.c || "ink", name: "Value" }); SG.sm(X, l, px, y + (vs * .74 + 16) * u, cw - 36 * u, 21, { c: "mute", up: true, cs: 40, name: "Label" }); }); return y + (vs * .75 + 40) * u; }
+
+/* ---------- 1. Player poster: surname behind the player, facts in front ---------- */
+sig("hero", "Player poster", "Player", "p", ["sigk", "sign", "sigw"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad; atmos(X, f, { ph: night(f) ? DARKCROWD : CROWD });
+  if (wide) {
+    const pw = W * .56; const n = SG.box(X, "{p.last}", p, H * .2, W * .47, H * .4, { n: 1 });
+    SG.cut(X, "p.cut", W - pw, 0, pw, H, Object.assign({ fsz: .33, cy: .36, cx: .54 }, rimOf(f), shadeOf(f)));
+    SG.sm(X, "{p.team}", p, H * .1, W * .4, 30, { up: true, cs: 60, c: "acc" }); SG.sm(X, "{p.pos} · {p.nat}", p, n.b + 30 * u, W * .4, 32, { c: "mute" });
+    facts(X, [["{p.g}", "Goals"], ["{p.a}", "Assists"], ["{p.r}", "Rating"]], p, H * .74, W * .42, { vs: 96 }); SG.credit(X, ["p.cutc"]); return; }
+  const top = X.top, nb = SG.box(X, "{p.last}", p, top + 62 * u, W - 2 * p, H * (tall ? .2 : .26), { n: 1, c: paper(f) ? "acc" : "ink" });
+  grit(X, f); SG.cut(X, "p.cut", 0, nb.y + nb.h * .42, W, H - nb.y - nb.h * .42, Object.assign({ fsz: tall ? .26 : .3, cy: tall ? .24 : .27, fade: .3 }, rimOf(f), shadeOf(f)));
+  SG.veil(X, "up", 0, H * .62, W, H * .38, paper(f) ? "tok:bg1" : night(f) ? "#040406" : "tok:bg2", 1, { s: .3 });
+  SG.sm(X, "{p.full}", p, top, W * .5, 30, { weight: 800 }); SG.sm(X, "{p.team}", W * .5, top, W * .5 - p, 30, { al: "right", c: "ink" });
+  const fy = X.bot - (tall ? 150 : 132) * u; facts(X, [["{p.g}", "Goals"], ["{p.a}", "Assists"], ["{p.apps}", "Matches"], ["{p.r}", "Rating"]], p, fy, W - 2 * p, { vs: 92 });
+  SG.credit(X, ["p.cutc"]);
+}, "player poster surname season stats");
+
+/* ---------- 2. Signing ---------- */
+sig("sign", "New signing", "Transfers and news", "p", ["sigk", "sign"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad; atmos(X, f, { ph: STAND });
+  const cw = wide ? W * .5 : W, cx = wide ? W * .5 : 0;
+  // the word repeated down the page, one row filled
+  const rows = wide ? 3 : tall ? 5 : 4, rh = H / (rows + .35); for (let i = 0; i < rows; i++) { const b = SG.box(X, "WELCOME", -W * .02, rh * (i + .2), W * 1.04, rh * .86, { ghost: i !== (wide ? 0 : 1), c: i === (wide ? 0 : 1) ? "acc" : "ink", gw: .006, a: i === (wide ? 0 : 1) ? 1 : wide ? .16 : .32, name: "Welcome" }); if (wide) b.o.set({ left: b.o.left }); }
+  grit(X, f); SG.cut(X, "p.cut", cx - (wide ? W * .04 : 0), H * (wide ? .02 : .1), cw, H * (wide ? .98 : .9), Object.assign({ fsz: tall ? .24 : .3, cy: .3 }, rimOf(f), shadeOf(f)));
+  if (!wide) SG.veil(X, "up", 0, H * .55, W, H * .45, night(f) ? "#040406" : "tok:bg2", 1, { s: .22 }); else SG.veil(X, "left", 0, 0, W * .62, H, night(f) ? "#040406" : "tok:bg2", .9, { s: .2 });
+  const nw = wide ? W * .46 : W - 2 * p - 190 * u, y1 = wide ? H * .76 : X.bot - 66 * u; const n = SG.box(X, "{p.full}", p, y1 - 230 * u, nw, 230 * u, { n: 2, va: "bot", name: "Name" });
+  SG.sm(X, "{p.pos} · {p.age} · {p.nat}", p, y1 + 26 * u, nw, 32, { weight: 600, c: "ink" }); X.crest("p.teamId", W - p - (wide ? 0 : 150 * u) - (wide ? 130 * u : 0), wide ? p : y1 - 124 * u, (wide ? 130 : 150) * u);
+  SG.credit(X, ["p.cutc"]);
+}, "welcome signing transfer official announcement", { w: 3 });
+
+/* ---------- 3. Big number behind the player ---------- */
+sig("num", "The number", "Stat facts", "p", ["sigk", "sigw", "sign"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad;
+  if (!paper(f)) SG.veil(X, "rad", 0, 0, W, H, night(f) ? "tok:acc" : "#ffffff", night(f) ? .42 : .24, { x: wide ? .7 : .5, y: .35, r: .62 });
+  if (wide) { SG.box(X, "{p.kv}", W * .36, H * .08, W * .64, H * .84, { c: paper(f) ? "acc" : "ink", al: "center", name: "Number" });
+    SG.cut(X, "p.cut", W * .4, 0, W * .6, H, Object.assign({ fsz: .32, cy: .37 }, rimOf(f), shadeOf(f))); const n = SG.box(X, "{p.last}", p, H * .16, W * .36, H * .2, { n: 2, name: "Name" });
+    SG.box(X, "{p.kL}", p, n.b + 40 * u, W * .34, 120 * u, { n: 2, c: "acc", max: 80 * u, name: "What it counts" }); SG.sm(X, "{p.team} · {p.lg}\n{season}", p, H * .8, W * .34, 28, { c: "mute", fit: false }); SG.credit(X, ["p.cutc"]); return; }
+  const nb = SG.box(X, "{p.kv}", p * .5, X.top + 40 * u, W - p, H * (tall ? .44 : .56), { al: "center", c: paper(f) ? "acc" : "ink", name: "Number" });
+  if (!paper(f)) grit(X, f); SG.cut(X, "p.cut", 0, H * (tall ? .22 : .18), W, H * (tall ? .78 : .82), Object.assign({ fsz: tall ? .24 : .28, cy: .29 }, rimOf(f), shadeOf(f)));
+  SG.veil(X, "up", 0, H * .6, W, H * .4, night(f) ? "#050507" : "tok:bg2", 1, { s: .36 });
+  const n = SG.box(X, "{p.kL}", p, X.bot - 270 * u, W - 2 * p, 120 * u, { c: "ink", max: 190 * u, name: "What it counts", va: "bot" });
+  SG.sm(X, "{p.full}, {p.team}", p, n.b + 34 * u, W - 2 * p, 38, { weight: 700 }); SG.sm(X, "{p.apps} matches in the {p.lg} · {season}", p, n.b + 86 * u, W - 2 * p, 28, { weight: 500, c: "mute" });
+  SG.credit(X, ["p.cutc"]);
+}, "stat number goals fact", { w: 2 });
+
+/* ---------- 4. Player of the match ---------- */
+sig("potm", "Player of the match", "Match", "mf", ["sign", "sigk"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad; atmos(X, f, { ph: LIGHTS, light: 0 }); SG.tx(X, "embers", 0, 0, W, H, night(f) ? "tok:acc" : "#ffffff", .7, { bm: "screen" });
+  if (wide) { SG.cut(X, "m.potmcut", W * .44, 0, W * .56, H, Object.assign({ fsz: .33, cy: .37 }, rimOf(f), shadeOf(f))); const a = SG.box(X, "Player of\nthe match", p, X.top, W * .4, H * .24, { n: 2, c: "acc" }); const n = SG.box(X, "{m.potm}", p, a.b + 50 * u, W * .48, H * .28, { n: 2, name: "Name" });
+    SG.box(X, "{m.potmr}", p, H * .72, W * .2, H * .16, { name: "Rating" }); SG.sm(X, "Overplay rating\n{m.h} {m.hg}–{m.ag} {m.a}", p + W * .15, H * .73, W * .32, 32, { fit: false, c: "ink" }); SG.credit(X, ["m.potmcutc"]); return; }
+  SG.box(X, "Player of\nthe match", p, X.top, W - 2 * p, H * (tall ? .24 : .3), { n: 2, lh: .82 });
+  grit(X, f); SG.cut(X, "m.potmcut", 0, H * (tall ? .22 : .17), W, H * (tall ? .78 : .83), Object.assign({ fsz: tall ? .25 : .29, cy: .3 }, rimOf(f), shadeOf(f)));
+  SG.veil(X, "up", 0, H * .58, W, H * .42, night(f) ? "#040406" : "tok:bg2", 1, { s: .3 });
+  const y = X.bot - 206 * u, rw = 250 * u; X.r(W - p - rw, y - 20 * u, rw, 226 * u, { fill: "acc", name: "Rating box" }); SG.box(X, "{m.potmr}", W - p - rw + 24 * u, y + 6 * u, rw - 48 * u, 120 * u, { c: "accInk", al: "center", name: "Rating" }); SG.sm(X, "Rating", W - p - rw, y + 152 * u, rw, 28, { al: "center", c: "accInk", weight: 700 });
+  const n = SG.box(X, "{m.potm}", p, y - 16 * u, W - 2 * p - rw - 40 * u, 130 * u, { n: 2, name: "Name" }); SG.sm(X, "{m.h} {m.hg}–{m.ag} {m.a}", p, n.b + 28 * u, W - 2 * p - rw - 40 * u, 32, { weight: 700 }); SG.sm(X, "{m.potmwhy}", p, n.b + 76 * u, W - 2 * p - rw - 40 * u, 24, { weight: 500, c: "mute" });
+  SG.credit(X, ["m.potmcutc"]);
+}, "man of the match motm potm award rating", { potm: 1 });
+
+/* ---------- 5. Matchday: two stars, two colours ---------- */
+sig("day", "Matchday", "Match", "mu", ["sigk", "sign"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad, bg = X.out[0]; const N = night(f);
+  X.add(block({ k: "split", col: "tok:c1", a: 1.2, b2: 1.2 }, 0, 0, 10, 10, "x")); X.out.pop();
+  if (!N) { const L = X.r(0, 0, W, H, { fill: "c1", name: "Home colour" }); X.add(block({ k: "split", col: "tok:c2", a: wide ? .56 : .66, b2: wide ? .44 : .34 }, 0, 0, W, H, "Away colour")); }
+  SG.photo(X, CROWD2, 0, 0, W, H, { gray: 1, ct: 40, a: N ? .28 : .3, bm: N ? "source-over" : "multiply" }); if (N) { SG.veil(X, "rad", 0, 0, W, H, "tok:c1", .8, { x: 0, y: .35, r: .7 }); SG.veil(X, "rad", 0, 0, W, H, "tok:c2", .8, { x: 1, y: .35, r: .7 }); }
+  const cw = wide ? W * .5 : W * .74, cy = wide ? 0 : H * (tall ? .16 : .1), ch = wide ? H : H * (tall ? .72 : .78), fz = tall ? .26 : .28;
+  SG.star(X, "m.acut", "m.aid", W - cw + (wide ? W * .04 : W * .1), cy, cw, ch, { fsz: fz * .94, cy: .27, rim: "#ffffff", rw: .014, rs: -1, shade: "#08080c", n: "Away player", bx: -.02 });
+  SG.star(X, "m.hcut", "m.hid", wide ? -W * .04 : -W * .1, cy + ch * .04, cw, ch * .96, { fsz: fz, cy: .3, rim: "#ffffff", rw: .014, shade: "#08080c", drop: 1, n: "Home player" });
+  SG.veil(X, "up", 0, H * (wide ? .4 : .5), W, H * (wide ? .6 : .5), "#050507", 1, { s: .26 });
+  const D = X.D, by = X.bot - (wide ? 250 : 330) * u;
+  const t = SG.box(X, wide ? "{m.h} v {m.a}" : "{m.h}\n{m.a}", p, by, W - 2 * p - (wide ? 340 : 0) * u, (wide ? 150 : 240) * u, { n: wide ? 1 : 2, c: "#ffffff", name: "Teams" }); t.o.op.t = {}; t.o.set("fill", "#ffffff");
+  const s = (wide ? 130 : 120) * u; X.crest("m.hid", W - p - s * 2.15, wide ? by : by - s - 40 * u, s); X.crest("m.aid", W - p - s, wide ? by : by - s - 40 * u, s);
+  const l = SG.sm(X, "{m.dateL}", p, X.bot - 50 * u, W * .55, 36, { weight: 700 }); l.o.op.t = {}; l.o.set("fill", "#ffffff"); const r = SG.sm(X, "{m.time} · {m.venue}", W * .5, X.bot - 50 * u, W * .5 - p, 36, { al: "right", weight: 700 }); r.o.op.t = {}; r.o.set("fill", "#ffffff");
+  const e = SG.sm(X, "{m.comp}", p, X.top * (tall ? 1 : .9), W - 2 * p, 32, { weight: 700 }); e.o.op.t = {}; e.o.set("fill", "#ffffff"); SG.credit(X, ["m.hcutc", "m.acutc"], { c: "ink" });
+}, "matchday preview fixture versus poster two players");
+
+/* ---------- 6. Full time ---------- */
+sig("ft", "Full-time score", "Match", "mf", ["sigk", "sign", "sigw"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad; atmos(X, f, { ph: BOWL });
+  if (wide) { SG.cut(X, "m.wcut", W * .5, 0, W * .5, H, Object.assign({ fsz: .32, cy: .37 }, rimOf(f), shadeOf(f))); const e = SG.sm(X, "Full time · {m.comp}", p, X.top, W * .5, 32, { c: "acc", weight: 700 }); SG.box(X, "{m.hg}–{m.ag}", p, e.b + 46 * u, W * .5, H * .44, { name: "Score" });
+    const s = 84 * u, y = H * .66; [["m.hid", "{m.h}", "{m.hs}"], ["m.aid", "{m.a}", "{m.as}"]].forEach(([k, n], i) => { X.crest(k, p, y + i * (s + 26 * u), s); SG.box(X, n, p + s + 30 * u, y + i * (s + 26 * u) + 14 * u, W * .38, s - 28 * u, { name: "Team" }); }); SG.credit(X, ["m.wcutc"]); return; }
+  const sc = SG.box(X, "{m.hg}–{m.ag}", p, X.top + 70 * u, W - 2 * p, H * (tall ? .3 : .36), { al: "center", name: "Score" }); SG.sm(X, "Full time", p, X.top, W * .5, 34, { weight: 800 }); SG.sm(X, "{m.comp}", W * .4, X.top, W * .6 - p, 34, { weight: 600, al: "right", c: "ink" });
+  grit(X, f); SG.cut(X, "m.wcut", 0, H * (tall ? .3 : .26), W, H * (tall ? .7 : .74), Object.assign({ fsz: tall ? .24 : .28, cy: .29 }, rimOf(f), shadeOf(f)));
+  SG.veil(X, "up", 0, H * .56, W, H * .44, paper(f) ? "tok:bg1" : night(f) ? "#040406" : "tok:bg2", 1, { s: .34 });
+  const nl = Math.min(8, Math.max(1, ...["m.hs", "m.as"].map(k => String(X.D[k] || "").split("\n").length))), y = X.bot - (118 + nl * 38) * u, half = (W - 2 * p - 40 * u) / 2, s = 84 * u; [["m.hid", "{m.h}", "{m.hs}", p], ["m.aid", "{m.a}", "{m.as}", p + half + 40 * u]].forEach(([k, n, g, x], i) => { X.crest(k, x, y, s); SG.box(X, n, x + s + 22 * u, y + 14 * u, half - s - 22 * u, s - 28 * u, { n: 1, max: 74 * u, va: "mid", name: "Team" }); X.t(g, { x, y: y + s + 24 * u, w: half, size: 27 * u, weight: 600, lh: 1.24, c: "ink", name: "Scorers" }); });
+  SG.credit(X, ["m.wcutc"]);
+}, "result full time score scorers final");
+
+/* ---------- 7. Head to head ---------- */
+sig("vs", "Head to head", "X vs Y", "pp", ["sigk", "sign"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad, N = night(f);
+  if (!N) { X.r(0, 0, W, H, { fill: "c1", name: "Left colour" }); X.add(block({ k: "split", col: "tok:c2", a: .5, b2: .5 }, 0, 0, W, H, "Right colour")); SG.tx(X, "smoke", 0, 0, W, H, "#000000", .25); } else { SG.veil(X, "rad", 0, 0, W, H, "tok:c1", .75, { x: .05, y: .3, r: .6 }); SG.veil(X, "rad", 0, 0, W, H, "tok:c2", .75, { x: .95, y: .3, r: .6 }); }
+  const ch = H * (wide ? 1 : tall ? .56 : .62), cw = wide ? W * .33 : W * .62;
+  SG.cut(X, "q.cut", W - cw + (wide ? 0 : W * .06), 0, cw, ch, { fsz: wide ? .3 : .33, cy: .4, rim: "#ffffff", rw: .014, rs: -1, shade: "#08080c", n: "Right player" }); SG.cut(X, "p.cut", wide ? 0 : -W * .06, 0, cw, ch, { fsz: wide ? .3 : .33, cy: .4, rim: "#ffffff", rw: .014, shade: "#08080c", n: "Left player" });
+  const x0 = wide ? W * .335 : p, w = wide ? W * .33 : W - 2 * p, y0 = wide ? H * .16 : ch - 130 * u; if (!wide) SG.veil(X, "up", 0, ch - H * .3, W, H * .3 + H - ch, "#050507", 1, { s: (H - ch) / (H * .3 + H - ch) }); else SG.veil(X, "rad", W * .1, -H * .2, W * .8, H * 1.4, "#050507", 1, { r: .5 });
+  const wh = o => { o.o.op.t = {}; o.o.set("fill", "#ffffff"); return o; };
+  wh(SG.box(X, "{p.last}", x0, y0, w * .47, 92 * u, { va: "bot", name: "Left name" })); wh(SG.box(X, "{q.last}", x0 + w * .53, y0, w * .47, 92 * u, { al: "right", va: "bot", name: "Right name" }));
+  const D = X.D, ks = [["g", "Goals"], ["a", "Assists"], ["kp", "Key passes"], ["drs", "Dribbles won"], ["r", "Rating"]], y1 = y0 + 140 * u, rh = ((wide ? H * .9 : X.bot - 30 * u) - y1) / ks.length;
+  ks.forEach(([k, l], i) => { const a = +D["p." + k] || 0, b = +D["q." + k] || 0, y = y1 + i * rh, m = Math.max(a, b) || 1, fs = Math.min(56 * u, rh * .52); 
+    wh(SG.box(X, `{p.${k}}`, x0, y, w * .2, fs, { name: l })); wh(SG.box(X, `{q.${k}}`, x0 + w * .8, y, w * .2, fs, { al: "right", name: l })); wh(SG.sm(X, l, x0 + w * .22, y + fs * .3, w * .56, 28, { al: "center", weight: 600 }));
+    const by = y + fs + 14 * u, bh = 8 * u, hw = w / 2 - 6 * u, la = hw * a / (a + b || 1) * 1.0, lb = hw * b / (a + b || 1); const g = X.r(x0, by, w, bh, { fill: null, name: "Bar track" }); g.set("fill", "rgba(255,255,255,.16)"); const A = X.r(x0 + hw - la * 1, by, la, bh, { fill: null, name: "Left bar" }); A.set("fill", a >= b ? "#ffffff" : "rgba(255,255,255,.45)"); const B = X.r(x0 + w / 2 + 6 * u, by, lb, bh, { fill: null, name: "Right bar" }); B.set("fill", b >= a ? "#ffffff" : "rgba(255,255,255,.45)"); });
+  SG.credit(X, ["p.cutc", "q.cutc"], { c: "ink" });
+}, "versus comparison duel who is better");
+
+/* ---------- 8. Top five with the leader ---------- */
+sig("top", "Top scorers", "Top lists", "lg", ["sigk", "sign", "sigw"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad; if (!paper(f)) atmos(X, f, { ph: night(f) ? DARKCROWD : STAND });
+  const q = await DGQ.leaders({ lg: X.ent.lg, stat: "g", n: tall ? 7 : 5 }), rows = q.rows;
+  SG.cut(X, "lg.cut", wide ? W * .5 : W * .36, 0, wide ? W * .5 : W * .74, wide ? H : H * (tall ? .5 : .56), Object.assign({ fsz: wide ? .33 : .36, cy: .4, cx: .52, fe: "l" }, rimOf(f), shadeOf(f)));
+  const ly = wide ? H * .42 : H * (tall ? .47 : .5); if (!wide) SG.veil(X, "up", 0, ly - H * .16, W, H - ly + H * .16, paper(f) ? "tok:bg1" : night(f) ? "#050507" : "tok:bg2", 1, { s: (H - ly - 40 * u) / (H - ly + H * .16) });
+  SG.box(X, "Top\nscorers", p, X.top, W * (wide ? .42 : .43), H * (wide ? .27 : tall ? .16 : .24), { n: 2, lh: .82 }); SG.sm(X, "{lg.name}", p, wide ? H * .35 : X.top + H * (tall ? .16 : .24) + 34 * u, W * .4, 32, { weight: 700, c: "ink" });
+  const lw = wide ? W * .5 : W - 2 * p, rh = (X.bot - 30 * u - ly) / rows.length; rows.forEach(([n, name, team, v, tid], i) => { const y = ly + rh * i, m = y + rh / 2, on = i === 0; if (on) X.r(p - 24 * u, y, lw + 48 * u, rh, { fill: "ink", name: "Leader row" }); else if (i > 1) X.r(p, y, lw, Math.max(1.5, 1.5 * u), { fill: "line", name: "Rule" });
+    const lk = paper(f) ? "bg1" : "bg2", c = on ? lk : "ink", s = rh * .56; X.crest(+tid, p, m - s / 2, s); SG.box(X, name, p + s + 28 * u, m - rh * .19, lw * .52, rh * .38, { c, va: "mid", max: rh * .56, name: "Player" }); SG.sm(X, team, p + s + 28 * u + lw * .54, m - 10 * u, lw * .2, 25, { c: on ? lk : "mute", weight: 600 }); SG.box(X, String(v), p + lw - 150 * u, m - rh * .25, 150 * u, rh * .5, { c, al: "right", name: "Goals" }); });
+  SG.credit(X, ["lg.cutc"]);
+}, "top scorers golden boot list ranking leaders");
+
+/* ---------- 9. Quote ---------- */
+sig("quote", "Player quote", "Quotes", "p", ["sigw", "sign", "sigk"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad; if (!paper(f)) SG.veil(X, "rad", 0, 0, W, H, night(f) ? "tok:acc" : "#ffffff", night(f) ? .34 : .2, { x: .8, y: .6, r: .6 });
+  if (paper(f)) X.r(wide ? W * .62 : 0, wide ? 0 : H * .62, wide ? W * .38 : W, wide ? H : H * .38, { fill: "acc", name: "Colour field" });
+  SG.cut(X, "p.cut", wide ? W * .48 : W * .16, wide ? 0 : H * .36, wide ? W * .52 : W * .84, wide ? H : H * .64, Object.assign({ fsz: wide ? .32 : .32, cy: wide ? .38 : .34 }, rimOf(f), shadeOf(f)));
+  const qm = X.t("“", { x: p - 10 * u, y: X.top - 60 * u, w: 200 * u, size: 300 * u, f: "h", c: "acc", name: "Quote mark" }); SG.box(X, "Write what the player said here", p, X.top + 130 * u, wide ? W * .46 : W - 2 * p, H * (wide ? .46 : tall ? .22 : .25), { n: 4, up: false, max: 120 * u, lh: .96, name: "Quote" });
+  const y = wide ? H * .8 : X.bot - 110 * u; if (!wide && !paper(f)) SG.veil(X, "up", 0, H * .74, W, H * .26, night(f) ? "#050507" : "tok:bg2", 1, { s: .3 }); if (!wide && paper(f)) SG.veil(X, "up", 0, H * .74, W, H * .26, "tok:acc", 1, { s: .3 }); const c = paper(f) && !wide ? "accInk" : "ink"; const n = SG.box(X, "{p.full}", p, y, wide ? W * .4 : W * .7, 62 * u, { c, name: "Name" }); SG.sm(X, "{p.team}", p, n.b + 24 * u, W * .4, 30, { c, weight: 600 }); SG.credit(X, ["p.cutc"], { c: paper(f) && !wide ? "accInk" : "mute" });
+}, "quote interview words said", { w: 5 });
+
+/* ---------- 10. News ---------- */
+sig("news", "Transfer news", "Transfers and news", "p", ["sign", "sigk", "sigw"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad; atmos(X, f, { ph: SEATS, light: 0 }); 
+  SG.cut(X, "p.cut", wide ? W * .44 : 0, 0, wide ? W * .56 : W, wide ? H : H * (tall ? .74 : .8), Object.assign({ fsz: wide ? .36 : .36, cy: wide ? .4 : .37 }, paper(f) ? { gray: 0, ct: 6 } : rimOf(f), shadeOf(f)));
+  if (!wide) SG.veil(X, "up", 0, H * .38, W, H * .62, paper(f) ? "tok:bg1" : night(f) ? "#040406" : "tok:bg2", 1, { s: .42 });
+  const w = wide ? W * .52 : W - 2 * p, h = wide ? H * .42 : H * .22, yb = X.bot - 90 * u, t = SG.box(X, "Write your *headline* about {p.last} here".replace(/\*/g, ""), p, yb - h, w, h, { n: wide ? 4 : 3, va: "bot", max: 170 * u, name: "Headline" });
+  const l = X.r(p, t.y - 92 * u, 10, 58 * u, { fill: "acc", name: "Label" }), tx = SG.sm(X, "Transfer news", p + 24 * u, t.y - 77 * u, 600 * u, 34, { c: "accInk", weight: 800 }); l.set("width", tx.o.calcTextWidth() + 48 * u);
+  SG.sm(X, "Add your source", p, t.b + 32 * u, w, 28, { c: "mute", weight: 600, name: "Source" }); X.crest("p.teamId", W - p - 110 * u, X.top, 110 * u); SG.credit(X, ["p.cutc"]);
+}, "news headline breaking transfer rumour report", { w: 7 });
+
+/* ---------- 11. Goal ---------- */
+sig("goal", "Goal", "Match", "p", ["sigk", "sign"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad; atmos(X, f, { ph: DARKCROWD, light: 0 }); SG.tx(X, "smoke", 0, 0, W, H, night(f) ? "tok:acc" : "#ffffff", .5, { bm: "screen" });
+  const g = SG.box(X, "GOAL", wide ? p : -W * .015, wide ? H * .12 : X.top, wide ? W * .5 : W * 1.03, H * (wide ? .56 : tall ? .34 : .44), { name: "Goal" }); grit(X, f, .2);
+  if (tall) SG.box(X, "GOAL", -W * .015, g.b + 26 * u, W * 1.03, g.h, { ghost: 1, gw: .008, a: .5, name: "Goal outline" });
+  SG.cut(X, "p.cut", wide ? W * .42 : 0, wide ? 0 : H * (tall ? .26 : .2), wide ? W * .58 : W, wide ? H : H * (tall ? .74 : .8), Object.assign({ fsz: wide ? .33 : tall ? .27 : .3, cy: wide ? .37 : .3 }, rimOf(f), shadeOf(f)));
+  if (!wide) SG.veil(X, "up", 0, H * .6, W, H * .4, night(f) ? "#040406" : "tok:bg2", 1, { s: .3 });
+  const y = X.bot - 116 * u, m = SG.box(X, "67’", p, y, 190 * u, 116 * u, { c: "acc", name: "Minute" }), x = p + m.w + 40 * u; SG.box(X, "{p.full}", x, y, (wide ? W * .5 : W - p) - x, 74 * u, { name: "Name" }); SG.sm(X, "{p.team} 1–0 Opponent", x, y + 92 * u, W * .5, 30, { weight: 600, name: "Score line" }); SG.credit(X, ["p.cutc"]);
+}, "goal alert scored live minute", { w: 1 });
+
+/* ---------- 12. Line-up ---------- */
+sig("xi", "Starting XI", "Team of the week", "mf", ["sigk", "sign", "sigw"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad; atmos(X, f, { ph: BOWL, light: 0 });
+  const x = await mxGet(X.ent.m), lu = x && x.lu && x.lu[0], sub = x && x.pp || {}, L = lu ? lu.xi.slice(0, 11).map(r => [r[1], (sub[r[0]] || [""])[0].split(" ").slice(-1)[0], (P(r[0]) || {}).no]) : Array.from({ length: 11 }, (_, i) => ["", "Player " + (i + 1)]);
+  SG.star(X, "m.hcut", "m.hid", wide ? W * .46 : W * .3, wide ? 0 : H * .12, wide ? W * .54 : W * .84, wide ? H : H * .88, Object.assign({ fsz: wide ? .32 : tall ? .22 : .27, cy: wide ? .37 : .3, cx: .56 }, rimOf(f), shadeOf(f))); SG.veil(X, "left", 0, 0, W * .86, H, paper(f) ? "tok:bg1" : night(f) ? "#050507" : "tok:bg2", .97, { s: .42 });
+  const t = SG.box(X, "Starting XI", p, X.top, wide ? W * .44 : W - 2 * p - 170 * u, H * (wide ? .15 : .12), { name: "Headline" }); X.crest("m.hid", W - p - 130 * u, X.top - 10 * u, 130 * u); SG.sm(X, "{m.h} v {m.a}", p, t.b + 26 * u, W * .6, 32, { weight: 600, c: "ink" });
+  const y0 = t.b + 100 * u, rh = (X.bot - 20 * u - y0) / 11; L.forEach(([pos, n], i) => { const y = y0 + rh * i; SG.sm(X, String(pos || ""), p, y + rh * .32, 44 * u, 24, { c: "acc", weight: 800, name: "Position" }); SG.box(X, n, p + 52 * u, y + rh * .12, W * (wide ? .32 : .46), rh * .62, { max: rh * .94, flat: 1, name: "Player" }); }); SG.credit(X, ["m.hcutc"]);
+}, "lineup line-up team sheet formation eleven");
+
+/* ---------- 13. Table ---------- */
+sig("table", "League table", "Tables", "lg", ["sigk", "sign", "sigw"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad; atmos(X, f, { ph: NIGHT, light: 0 }); const comp = TB.comps.find(c => c.code === X.ent.lg); if (!comp) return; const R = comp.rows.slice(0, tall ? 14 : wide ? 8 : 10);
+  const t = SG.box(X, "{lg.name}", p, X.top, W - 2 * p, H * (wide ? .15 : .12), { name: "Headline" }), y0 = t.b + 84 * u, rh = (X.bot - 10 * u - y0) / R.length, w = W - 2 * p, cx = [w * .7, w * .82, w * .9];
+  [["P", w * .66], ["GD", w * .77], ["Pts", w * .88]].forEach(([l, x]) => SG.sm(X, l, p + x, y0 - 40 * u, w * .1, 24, { c: "mute", al: "right", name: "Column" })); 
+  R.forEach((r, i) => { const y = y0 + rh * i, m = y + rh / 2, on = !i, c = on ? (paper(f) ? "bg1" : "bg2") : "ink"; if (on) X.r(p - 24 * u, y, w + 48 * u, rh, { fill: "ink", name: "Leader row" }); else if (i > 1) X.r(p, y, w, Math.max(1.5, 1.5 * u), { fill: "line", name: "Rule" });
+    const s = rh * .6, fs = rh * .36, by = m - fs / 2; SG.box(X, String(r.rank), p, by, w * .07, fs, { c, name: "Position" }); X.crest(rowTid(r), p + w * .08, m - s / 2, s); SG.box(X, r.team, p + w * .08 + s + 22 * u, by, w * .46, fs, { c, name: "Team" }); SG.box(X, String(r.p ?? r.w + r.d + r.l), p + w * .66, by, w * .1, fs, { c, al: "right", name: "Played" }); SG.box(X, (r.gd > 0 ? "+" : "") + r.gd, p + w * .77, by, w * .1, fs, { c, al: "right", name: "Goal difference" }); SG.box(X, String(r.pts), p + w * .88, by, w * .12, fs, { c, al: "right", name: "Points" }); }); SG.credit(X, []);
+}, "standings league table positions points");
+
+/* ---------- 14. Countdown ---------- */
+sig("count", "Countdown", "Countdown", "mu", ["sigk", "sign"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad; atmos(X, f, { ph: LIGHTS, light: 0 }); const n = SG.box(X, "{m.days}", wide ? W * .5 : p, X.top + (wide ? 0 : 110 * u), wide ? W * .5 - p : W - 2 * p, H * (wide ? .8 : tall ? .42 : .5), { al: "center", c: "acc", name: "Days" }); grit(X, f);
+  const t = SG.box(X, "{m.daysL}", p, wide ? H * .2 : X.top, wide ? W * .42 : W - 2 * p, (wide ? 200 : 74) * u, { n: wide ? 2 : 1, name: "Days to go" }), y = wide ? H * .58 : n.b + 60 * u, s = (wide ? 150 : 190) * u; X.crest("m.hid", p, y, s); X.crest("m.aid", p + s + 40 * u, y, s);
+  SG.box(X, "{m.h}\n{m.a}", wide ? p : p + 2 * s + 90 * u, wide ? y + s + 30 * u : y + 10 * u, wide ? W * .4 : W - 2 * p - 2 * s - 90 * u, wide ? 110 * u : s - 20 * u, { n: 2, name: "Teams" }); SG.sm(X, "{m.dateL} · {m.time} · {m.venue}", p, X.bot - 40 * u, W - 2 * p, 32, { weight: 600 }); SG.credit(X, []);
+}, "days to go countdown derby big match");
+
+/* ---------- 15. Birthday ---------- */
+sig("bday", "Birthday", "Birthday", "p", ["sigk", "sigw"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad; if (!paper(f)) SG.veil(X, "rad", 0, 0, W, H, "#ffffff", .26, { x: .5, y: .4, r: .6 });
+  const n = SG.box(X, "{p.age}", wide ? W * .45 : p, X.top + (wide ? 0 : 40 * u), wide ? W * .55 - p : W - 2 * p, H * (wide ? .8 : tall ? .4 : .5), { al: "center", c: "acc", name: "Age" }); SG.tx(X, "confetti", 0, 0, W, H * .8, paper(f) ? "tok:acc" : "#ffffff", .9);
+  SG.cut(X, "p.cut", wide ? W * .42 : 0, wide ? 0 : H * (tall ? .2 : .17), wide ? W * .58 : W, wide ? H : H * (tall ? .8 : .83), Object.assign({ fsz: wide ? .33 : .28, cy: wide ? .37 : .3 }, rimOf(f), shadeOf(f))); if (!wide) SG.veil(X, "up", 0, H * .6, W, H * .4, paper(f) ? "tok:bg1" : "tok:bg2", 1, { s: .34 });
+  const s = X.t("Happy birthday", { x: p, y: wide ? H * .28 : X.bot - 250 * u, w: wide ? W * .36 : W - 2 * p, size: 96 * u, f: "s", c: "ink", name: "Greeting", fit: true }); SG.box(X, "{p.full}", p, wide ? H * .46 : X.bot - 126 * u, wide ? W * .36 : W - 2 * p, 126 * u, { n: wide ? 2 : 1, name: "Name" }); SG.credit(X, ["p.cutc"]);
+}, "happy birthday celebration age", { w: 4 });
+
+/* ---------- 16. Carousel cover ---------- */
+sig("cover", "Carousel cover", "Carousel", "", ["sign", "sigk", "sigw"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad; atmos(X, f, { ph: CROWD, light: 0 }); const ids = [[1100, 386828, 278], [129718, 762, 184], [133609, 203224, 2937]][night(f) ? 0 : paper(f) ? 2 : 1].filter(i => CUTS.has(i));
+  const cw = wide ? W * .3 : W * .62, base = wide ? W * .3 : 0, ch = wide ? H : H * (tall ? .56 : .64), y0 = wide ? 0 : H * .04; [[0, -.02, .92], [2, .4, .92], [1, .19, 1]].forEach(([k, dx, s]) => { const id = ids[k]; if (!id) return; const h = ch * s, b = SG.cut(X, "", base + (wide ? W * .68 : W) * dx * 1, y0 + ch - h, cw * (wide ? 1.15 : 1), h, Object.assign({ src: cutSrc(id), ph: "", fsz: .34, cy: .4, drop: k === 1 ? 1 : 0, n: P(id) ? P(id).name : "Player" }, rimOf(f), k === 1 ? shadeOf(f) : { shade: paper(f) ? "#a5a5b0" : "#0a0a10", sh0: 1 })); delete b.op.b; });
+  if (!wide) SG.veil(X, "up", 0, H * .3, W, H * .7, paper(f) ? "tok:bg1" : night(f) ? "#040406" : "tok:bg2", 1, { s: .46 }); else SG.veil(X, "left", 0, 0, W * .7, H, paper(f) ? "tok:bg1" : night(f) ? "#040406" : "tok:bg2", 1, { s: .4 });
+  const h = SG.box(X, "Five players to watch this weekend", p, wide ? H * .2 : X.bot - H * .3 - 60 * u, wide ? W * .42 : W - 2 * p, wide ? H * .5 : H * .3, { n: 4, va: wide ? "top" : "bot", name: "Headline" }); SG.sm(X, "Swipe", p, wide ? h.b + 50 * u : X.bot - 26 * u, 200 * u, 32, { weight: 700, c: "acc" }); X.add(block({ k: "arrow", head: "end", lw: Math.round(6 * u), col: "tok:acc", dash: "" }, p + 110 * u, (wide ? h.b + 50 * u : X.bot - 26 * u) - 8 * u, 130 * u, 40 * u, "Arrow"));
+  const c = ids.map(i => (CUTS.get(i) || {})).map(k => `${k.a}, ${k.l}`); SG.credit(X, []); const t = X.t(`Photos: ${[...new Set(c)].join("; ")}, via Wikimedia Commons (cut out)`, { x: W * .4, y: H - 20 * u, w: W * .6 - p, size: Math.max(9, 11.5 * u), weight: 500, c: "mute", align: "right", name: "Photo credit", fit: true }); t.set({ top: H - 36 * u - t.fontSize, opacity: .8 });
+}, "carousel cover first slide swipe list trio", { kc: ["#1a2a6c|#ffffff|#1a2a6c|#ffffff", "#0b6b3a|#ffffff|#0b6b3a|#ffffff", "#e3263a|#ffffff|#e3263a|#ffffff"] });
+
+/* ---------- 17. Club: badge, star and season ---------- */
+sig("club", "Club season card", "Season review", "c", ["sigk", "sign"], async (X, f) => {
+  const { W, H, u, wide, tall } = X, p = X.pad; atmos(X, f, { ph: CROWD2 }); const s = wide ? H * 1.1 : W * 1.1, b = X.crest("c.id", wide ? W * .42 : W * .28, -s * .12, s); b.set("opacity", .16);
+  SG.cut(X, "c.cut", wide ? W * .44 : 0, wide ? 0 : H * (tall ? .12 : .06), wide ? W * .56 : W, wide ? H : H * (tall ? .88 : .94), Object.assign({ fsz: wide ? .33 : tall ? .25 : .29, cy: wide ? .37 : .33 }, rimOf(f), shadeOf(f))); if (!wide) SG.veil(X, "up", 0, H * .45, W, H * .55, night(f) ? "#040406" : "tok:bg2", 1, { s: .42 });
+  const y = wide ? H * .4 : X.bot - 330 * u, w = wide ? W * .46 : W - 2 * p; X.crest("c.id", p, wide ? X.top : y - 40 * u - 110 * u, 110 * u); const n = SG.box(X, "{c.name}", p, y, w, 170 * u, { n: 1, name: "Club" }); facts(X, [["{c.pos}", "{c.lg}"], ["{c.pts}", "Points"], ["{c.w}", "Wins"], ["{c.gd}", "Goal difference"]], p, wide ? H * .72 : X.bot - 118 * u, w, { vs: 86 }); SG.credit(X, ["c.cutc"]);
+}, "club team season record position points");
+
+/* ---------- 18-22. Your own club: photo posters with your text ---------- */
+const OWNC = ["#c8102e|#ffffff|#c8102e|#ffffff", "#0b5d3b|#e9ff5c|#0b5d3b|#e9ff5c", "#12337f|#ffffff|#12337f|#ffffff"];
+function own(id, n, cat, ph, fams, T, tags, o = {}) {
+  sig(id, n, cat, "", fams, async (X, f) => { const { W, H, u, wide, tall } = X, p = X.pad;
+    SG.photo(X, ph, 0, 0, W, H, Object.assign(paper(f) ? { gray: 1, ct: 22 } : { duo: 1, d1: night(f) ? "#040406" : "tok:bg2", d2: night(f) ? "#dfe3ee" : "tok:hi", ct: 34 }, o.ph || {})); const vc = paper(f) ? "tok:bg1" : night(f) ? "#040406" : "tok:bg2"; SG.veil(X, "up", 0, H * .2, W, H * .8, vc, 1, { s: wide ? .3 : .36 }); if (!paper(f)) SG.veil(X, "down", 0, 0, W, H * .3, vc, .7);
+    const w = wide ? W * .6 : W - 2 * p, fh = 150 * u, h = H * (wide ? .42 : tall ? .26 : .3), y = X.bot - fh - h; X.add(block({ k: "img", ph: "badge", fit: "contain" }, p, X.top, 130 * u, 130 * u, "Your badge")); SG.sm(X, "Your club name", p + 160 * u, X.top + 50 * u, W * .6, 36, { weight: 700 });
+    const t = SG.box(X, T[0], p, y, w, h, { n: 3, va: "bot", c: paper(f) ? "acc" : "ink", name: "Headline" }); if (T[1]) SG.sm(X, T[1], p, t.y - 62 * u, w, 38, { c: "ink", weight: 700, name: "Line above" });
+    facts(X, T[2], p, X.bot - 96 * u, W - 2 * p, { vs: 62 }); SG.credit(X, []); }, tags + " your club academy grassroots", { kc: OWNC.slice(o.k || 0).concat(OWNC) }); }
+own("trials", "Open trials", "Academy and camps", BALL, ["sigk", "sign"], ["Open trials", "Show us what you can do", [["14 Feb", "Saturday"], ["10:00", "Main pitch"], ["U12–U16", "Age groups"]]], "trials recruitment football youth");
+own("camp", "Holiday camp", "Academy and camps", BALL2, ["sigk", "sigw"], ["Holiday football camp", "Five days, one ball each", [["3–7 Aug", "Dates"], ["09:00", "Daily start"], ["6–14", "Ages"]]], "camp holiday summer kids", { k: 1 });
+own("home", "Home game", "Matchday", "pee3696c4c7", ["sigk", "sign"], ["Under the lights", "Next home game", [["Fri 6 Feb", "Date"], ["19:45", "Kick-off"], ["€5", "Entry"]]], "home game tickets night match", { k: 2 });
+own("season", "Season tickets", "Club admin", SEATS, ["sigk", "sigw"], ["Your seat is waiting", "Season tickets", [["€90", "Adults"], ["€45", "Under 18"], ["Now", "On sale"]]], "season tickets membership sale", { k: 2 });
+own("train", "Training is back", "Academy and camps", "p7aadb43f72", ["sigk", "sign"], ["Back to work", "Training starts again", [["Mon", "First session"], ["18:30", "Start"], ["Pitch 2", "Where"]]], "training pre-season return", { k: 1 });
+own("sponsor", "Thank you, sponsor", "Sponsors and kit", STAND, ["sign", "sigw"], ["Better together", "Official club partner", [["2026/27", "Season"], ["Partner", "Company name"], ["Thank you", "From all of us"]]], "sponsor partner thank you announcement");
+own("keeper", "Keepers wanted", "Academy and camps", GOALN, ["sign", "sigk"], ["We need a keeper", "Join the team", [["U15", "Team"], ["Tue, Thu", "Training"], ["Message us", "To join"]]], "goalkeeper recruitment wanted join", { k: 2 });
+
+/* one template as a picture at any width (gallery previews, thumbnail variants, tests) */
+async function tplPicture(id, fk, wpx, ent, type = "jpeg", q = .86) {
+  const t = TPBY[id], [W, H] = FMT[fk].s, k = wpx / W;
+  const list = await withFam(GSTYLE || t.style, async () => { const { list } = await buildTemplate(id, ent, fk); const ps = withStyle(GSTYLE || t.style, () => { const a = []; walk(list, o => { recolor(o); if (isBlock(o)) a.push(paint(o)); }); return a; }); await Promise.all(ps); return list; });
+  const sc = new fabric.StaticCanvas(document.createElement("canvas"), { width: Math.round(W * k), height: Math.round(H * k), renderOnAddRemove: false, enableRetinaScaling: false }); sc.setZoom(k); list.forEach(o => sc.add(o)); exporting = true;
+  try { sc.renderAll(); return sc.toDataURL({ format: type, quality: q }); } finally { exporting = false; sc.dispose(); }
+}
+
+/* ---- 49-thumbs.js ---- */
+/* =====================================================================================================
+   THUMBNAILS AND STREAM SCREENS: YouTube, Shorts, Twitch. Built to be read at 160 pixels wide: one face or
+   two, two to five words, one colour that shouts. The maker (openThumbs) turns a sentence into finished,
+   editable options with real player cut-outs; it runs on this device and is free.
+   ===================================================================================================== */
+addFmt("twoff", "Twitch offline screen", "Twitch", 1920, 1080); addFmt("twvod", "Twitch video thumbnail", "Twitch", 1280, 720); addFmt("twban", "Twitch profile banner", "Twitch", 1200, 480); addFmt("twpan", "Twitch panel", "Twitch", 640, 320);
+const THF = {
+  thred: ["Thumbnail red", "#e10613", "#5a0008", "#ffffff", "#ffe600", "#111111"], thyel: ["Thumbnail yellow", "#ffd400", "#ff9d00", "#0a0a0a", "#e10613", "#ffffff"], thblu: ["Thumbnail blue", "#0b5cff", "#03123f", "#ffffff", "#ffe600", "#111111"],
+  thgrn: ["Thumbnail green", "#00a651", "#013a1d", "#ffffff", "#d8ff2f", "#0b1a08"], thpur: ["Thumbnail purple", "#6a1bff", "#17023f", "#ffffff", "#2ff3ff", "#0a0a1a"], thblk: ["Thumbnail black", "#17171c", "#000000", "#ffffff", "#ff2d2d", "#ffffff"], thorg: ["Thumbnail orange", "#ff5a00", "#6b1200", "#ffffff", "#ffffff", "#111111"]
+};
+Object.entries(THF).forEach(([k, [n, a, b, ink, acc, ai]]) => { FAM[k] = { n, k, fh: "Anton", fb: "Barlow Condensed", fs: "Permanent Marker", tex: "", ph: "full", al: "left", tag: "thumbnail bold youtube twitch", c: { bg1: a, bg2: b, ink, mute: mix(ink, a, .25), acc, accInk0: ai, acc2: ink, hi: mix(a, "#ffffff", .3), dark: lum(a) < .45, c1: a, c1b: acc, c2: acc, c2b: ink } }; STYLES[k] = n; FAMORD.push(k); });
+const TH = {
+  back(X, k = "rays") { const { W, H } = X; SG.veil(X, "rad", 0, 0, W, H, "tok:hi", .95, { x: .66, y: .42, r: .55 });
+    if (k === "rays") X.add(block({ k: "burst2", col: "tok:bg2", n: 18, x: .66, y: .45 }, 0, 0, W, H, "Rays")).set("opacity", .34);
+    if (k === "dots") X.add(block({ k: "dots2", col: "tok:bg2" }, 0, 0, W, H, "Dots")).set("opacity", .5);
+    if (k === "crowd") { SG.photo(X, CROWD, 0, 0, W, H, { duo: 1, d1: "tok:bg2", d2: "tok:bg1", ct: 40, a: .9 }); }
+    if (k === "stadium") { SG.photo(X, STAND, 0, 0, W, H, { duo: 1, d1: "tok:bg2", d2: "tok:hi", ct: 36, a: .9 }); }
+    SG.veil(X, "left", 0, 0, W * .7, H, "tok:bg2", .72); SG.veil(X, "up", 0, H * .6, W, H * .4, "tok:bg2", .6); },
+  who(X, id, x, y, w, h, o = {}) { const u = X.u, b = SG.cut(X, "", x, y, w, h, Object.assign({ src: cutSrc(id), ph: cutSrc(id) ? "" : "player", gray: 0, ct: 14, sat: 16, br: 4, br2: 0, fsz: .46, cy: .42, out: Math.round(9 * u), oc: "#ffffff", glow: "tok:acc", gw: .05, n: P(id) ? P(id).name : "Player" }, o)); delete b.op.b; X.crs = X.crs || []; if (CUTS.has(+id)) X.crs.push(CUTS.get(+id)); return b; },
+  // heavy text: thick dark outline, hard shadow
+  word(X, s, x, y, w, h, o = {}) { const t = SG.box(X, s, x, y, w, h, Object.assign({ lh: .86, name: "Words" }, o)); const k = t.s * (o.sw ?? .1); t.o.set({ stroke: o.st || (o.c === "acc" || lum((FAM[X.fam] || { c: { ink: "#ffffff" } }).c.ink) > .4 ? "#000000" : "#ffffff"), strokeWidth: k, paintFirst: "stroke", strokeLineJoin: "round", shadow: new fabric.Shadow({ color: "rgba(0,0,0,.55)", blur: 0, offsetX: t.s * .035, offsetY: t.s * .05 }) }); if (o.an) t.o.set("angle", o.an); return t; },
+  // words on a solid block
+  tag(X, s, x, y, w, h, o = {}) { const u = X.u, pd = h * .2; const r = X.r(x, y, 10, h, { fill: o.bg || "acc", name: "Block" }); r.set({ skewX: -7, shadow: new fabric.Shadow({ color: "rgba(0,0,0,.4)", blur: 0, offsetX: 7 * u, offsetY: 9 * u }) }); const t = SG.box(X, s, x + pd * 1.2, y + pd, w - pd * 2.4, h - pd * 2, { c: o.c || "accInk", va: "mid", name: "Words" }); r.set("width", Math.round(t.w + pd * 2.4)); return { r, t, b: y + h, w: t.w + pd * 2.4 }; },
+  credit(X) { const { W, H, u } = X, c = [...new Set((X.crs || []).map(k => `${k.a}, ${k.l}`))], l = (X.phs || []).map(i => PHC[i]).filter(Boolean).map(p => `${p.a}, ${p.l}`), a = [...new Set([...c, ...l])]; if (!a.length) return; const t = X.t("Photos: " + a.join("; ") + ", Wikimedia Commons (cut out)", { x: W * .02, y: H - 14 * u, w: W * .8, size: 11 * u, weight: 600, c: "ink", name: "Photo credit", fit: true }); t.set({ opacity: .55, top: H - 8 * u - t.height }); }
+};
+KINDS.burst2 = { n: "Rays", draw: (c, w, h, op, T) => { const n = op.n || 16, cx = w * (op.x ?? .5), cy = h * (op.y ?? .5), R = Math.hypot(w, h); c.fillStyle = rc(op.col, T); for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.lineTo(cx + Math.cos(a + Math.PI / n) * R, cy + Math.sin(a + Math.PI / n) * R); c.fill(); } } };
+KINDS.dots2 = { n: "Dots", draw: (c, w, h, op, T) => { const s = Math.min(w, h) / 26; c.fillStyle = rc(op.col, T); for (let y = 0; y * s < h + s; y++) for (let x = 0; x * s < w + s; x++) { const px = x * s + (y % 2 ? s / 2 : 0), py = y * s, k = clamp(1 - Math.abs(px / w - .1) * 1.15 + (py / h - .5) * .3, 0, 1); if (k > .05) { c.beginPath(); c.arc(px, py, s * .5 * k, 0, 7); c.fill(); } } } };
+
+const THL = [], THWHO = [278, 386828, 1100, 184, 762, 129718, 133609, 203224, 1496, 2937, 1460, 306];
+const thw = (X, i, d) => +((X.ent.pl || [])[i]) || THWHO.filter(x => CUTS.has(x))[(d ?? i) % THWHO.length];
+const txt = (X, i, d) => ((X.ent.tx || [])[i] ?? d) || "";
+/* th(id, name, styles, players it uses, default words, build) */
+function th(id, n, fams, np, def, build, o = {}) { fams.forEach((f, i) => { const tid = `t-${id}-${f.slice(2)}`; tpl(tid, `${n}, ${THF[f][0].replace("Thumbnail ", "")}`, o.cat || "Thumbnails", "", f, async X => { X.fam = f; X.vi = i; await ((X.H > X.W * 1.15 && THP[id]) || build)(X, f); if (!o.nocr) TH.credit(X); }, `thumbnail youtube twitch miniature miniatura ${o.tags || ""}`, o.fk || "yt"); const t = TP[TP.length - 1]; t.noflow = 1; t.sk = "t-" + id; t.th = { id, np, def }; if (!o.fk) THL.push(tid); }); }
+
+/* tall versions (Shorts, Reels, TikTok): words in the upper part, player filling the lower two thirds, nothing under the app buttons */
+const THP = (() => { const tall = (back, dw, o = {}) => async X => { const { W, H } = X; await back(X); TH.who(X, thw(X, 0, X.vi + (o.d || 0)), -W * .06, H * .27, W * 1.12, H * .73, Object.assign({ fsz: .4, cy: .37 }, o.who || {})); if (o.veil !== 0) SG.veil(X, "up", 0, H * .78, W, H * .22, "tok:bg2", .85);
+    const a = TH.word(X, txt(X, 0, dw[0]), W * .06, H * .085, W * .88, H * (dw[1] ? .17 : .22), { n: 2, c: o.c || "ink" }); const t2 = txt(X, 1, dw[1]); if (t2 && dw[1]) TH.tag(X, t2, W * .06, Math.min(a.b + H * .015, H * .28), W * .8, H * .062); },
+  ray = X => TH.back(X, "rays"), dot = X => TH.back(X, "dots"), crowd = X => TH.back(X, "crowd"),
+  duo = (dw, vs) => async X => { const { W, H } = X, A = thw(X, 0, X.vi * 2), B = thw(X, 1, X.vi * 2 + 1), mid = H * .54, wh = { glow: "", fade: 0 }; X.r(0, 0, W, H, { fill: "bg1", name: "Top side" }); X.add(block({ k: "dots2", col: "#000000" }, 0, 0, W, H, "Dots")).set("opacity", .14); TH.who(X, A, 0, H * .2, W, mid - H * .2, Object.assign({ fsz: .6, cy: .5 }, wh)); X.r(0, mid, W, H - mid, { fill: "acc", name: "Bottom side" }); TH.who(X, B, 0, mid + H * .015, W, H - mid - H * .015, Object.assign({ fsz: .45, cy: .4 }, wh)); SG.veil(X, "up", 0, H * .82, W, H * .18, "#000000", .7);
+    const v = TH.word(X, vs ? txt(X, 1, "?–?") : "VS", W * .6, mid - H * .05, W * .36, H * .1, { al: "center", c: "ink", sw: .14, st: "#000000" }); v.o.set("fill", "#ffffff"); const t = TH.word(X, txt(X, 0, dw), W * .06, H * .06, W * .88, H * .135, { al: "center", n: 2 }); t.o.op.t = {}; t.o.set("fill", "#ffffff"); };
+  return { shock: tall(ray, ["He did it", "Again"]), stat: tall(dot, ["100", "How?"], { d: 2 }), ep: tall(crowd, ["Episode 12", "Title decider"], { d: 6 }), move: tall(X => TH.back(X, "stadium"), ["Where next?"], { d: 4, c: "acc" }), me: tall(ray, ["I tried it"], { c: "acc" }),
+    why: tall(X => { const { W, H } = X; SG.photo(X, "p1667312d14", 0, 0, W, H, { duo: 1, d1: "tok:bg2", d2: "tok:bg1", ct: 40 }); SG.tx(X, "smoke", 0, 0, W, H, X.fam !== "thyel" ? "tok:acc" : "#ffffff", .5, { bm: "screen" }); }, ["What went", "wrong?"], { d: 5, who: { gray: 1, ct: 34, sat: 0, out: 0, glow: "", rim: "tok:acc", rim2: 1, rw: .02 } }),
+    mystery: async X => { await tall(dot, ["Guess", "Who"], { d: 3, veil: 0, who: { duo: 1, d1: "#050508", d2: "#050508", sat: 0, oc: "tok:acc", glow: "" } })(X); TH.word(X, "?", X.W * .3, X.H * .43, X.W * .4, X.H * .25, { al: "center", c: "acc", sw: .06 }); },
+    versus: duo("Who is better?"), score: duo("My prediction", 1), live: async X => { await tall(crowd, ["Watch along"], { d: 2 })(X); TH.tag(X, "Live", X.W * .06, X.H * .035, X.W * .3, X.H * .04); },
+    top: async X => { const { W, H } = X; TH.back(X, "rays"); const w = (i, x, y, k) => TH.who(X, thw(X, i, X.vi * 3 + i), x, y, W * k, H - y, { fsz: .3, cy: .3, glow: i ? "" : undefined }); w(1, -W * .3, H * .38, .95); w(2, W * .35, H * .38, .95); w(0, 0, H * .42, 1); SG.veil(X, "up", 0, H * .72, W, H * .28, "tok:bg2", .85); const a = TH.word(X, txt(X, 0, "10"), W * .06, H * .08, W * .88, H * .22, { c: "acc", sw: .06 }); TH.tag(X, txt(X, 1, "Best players"), W * .06, a.b + H * .015, W * .86, H * .065, { bg: "ink", c: "bg2" }); },
+    tier: async X => { const { W, H } = X, L = ["S", "A", "B", "C"], col = ["#ff4d4d", "#ffb020", "#ffe14d", "#5fd35f"], rh = W * .195, x0 = W * .06; const F = await facesGet(), ids = THWHO.concat(CUTORD.slice(0, 40)).filter((v, i, a) => a.indexOf(v) === i && F && F.p && F.p[v]); let k = 0; SG.veil(X, "rad", 0, 0, W, H, "tok:hi", .5, { x: .5, y: .5, r: .6 }); const t0 = TH.word(X, txt(X, 0, "Ranking everyone"), W * .06, H * .1, W * .88, H * .17, { n: 2, c: "acc", sw: .1 });
+      L.forEach((l, i) => { const y = Math.max(t0.b + H * .03, H * .3) + i * (rh + H * .01), r = X.r(x0, y, W * .88, rh, { fill: null, name: "Row" }); r.set("fill", "rgba(255,255,255,.1)"); const b = X.r(x0, y, rh, rh, { fill: null, name: "Tier" }); b.set("fill", col[i]); const t = SG.box(X, l, x0, y + rh * .2, rh, rh * .6, { al: "center", name: "Tier" }); t.o.op.t = {}; t.o.set("fill", "#0a0a0a"); for (let j = 0; j < [3, 3, 3, 2][i]; j++) { const id = ids[k++]; if (!id) break; X.add(block({ k: "img", src: `pf/${id}.jpg`, fy: .2 }, Math.round(x0 + rh * (1.06 + j)), Math.round(y + rh * .04), Math.round(rh * .92), Math.round(rh * .92), P(id) ? P(id).name : "Player")); } }); } }; })();
+
+th("shock", "Big face", ["thred", "thblu", "thyel", "thpur"], 1, ["He did it", "Again"], async X => { const { W, H, u } = X; TH.back(X, "rays"); TH.who(X, thw(X, 0, X.vi), W * .42, 0, W * .6, H, { fsz: .52, cy: .43 });
+  const a = TH.word(X, txt(X, 0, "He did it"), W * .035, H * .09, W * .5, H * .5, { n: 2, c: "ink" }); if (txt(X, 1, "Again")) TH.tag(X, txt(X, 1, "Again"), W * .035, Math.min(a.b + H * .06, H * .68), W * .52, H * .24); }, { tags: "face reaction shock" });
+th("versus", "Versus", ["thblk", "thred", "thblu"], 2, ["Who is better?"], async X => { const { W, H, u } = X; const A = thw(X, 0, X.vi * 2), B = thw(X, 1, X.vi * 2 + 1); X.r(0, 0, W, H, { fill: "bg1", name: "Left side" }); X.add(block({ k: "split", col: "tok:acc", a: .56, b2: .44 }, 0, 0, W, H, "Right side")); X.add(block({ k: "dots2", col: "#000000" }, 0, 0, W, H, "Dots")).set("opacity", .18);
+  TH.who(X, B, W * .47, 0, W * .56, H, { fsz: .48, cy: .4, glow: "", fh: 0 }); TH.who(X, A, -W * .03, 0, W * .56, H, { fsz: .48, cy: .4, glow: "" }); SG.veil(X, "up", 0, H * .62, W, H * .38, "#000000", .85); TH.word(X, "VS", W * .4, H * .3, W * .2, H * .26, { al: "center", c: "ink", sw: .14, st: "#000000" }).o.set("fill", "#ffffff"); const t = TH.word(X, txt(X, 0, "Who is better?"), W * .04, H * .74, W * .92, H * .19, { al: "center" }); t.o.op.t = {}; t.o.set("fill", "#ffffff"); }, { tags: "vs versus compare" });
+th("mystery", "Mystery player", ["thpur", "thyel", "thblk"], 1, ["Guess", "Who"], async X => { const { W, H, u } = X; TH.back(X, "dots"); const id = thw(X, 0, X.vi + 3); TH.who(X, id, W * .4, 0, W * .6, H, { fsz: .48, cy: .43, duo: 1, d1: "#050508", d2: "#050508", sat: 0, oc: "tok:acc", glow: "" }); const q = TH.word(X, "?", W * .6, H * .2, W * .22, H * .52, { al: "center", c: "acc", sw: .06 });
+  const a = TH.word(X, txt(X, 0, "Guess"), W * .035, H * .1, W * .46, H * .36, { n: 2 }); if (txt(X, 1, "Who")) TH.tag(X, txt(X, 1, "Who"), W * .035, H * .56, W * .46, H * .3); }, { tags: "mystery guess who quiz silhouette" });
+th("top", "Top list", ["thblu", "thorg", "thgrn"], 3, ["10", "Best players"], async X => { const { W, H, u } = X; TH.back(X, "rays"); TH.who(X, thw(X, 1, X.vi * 3 + 1), W * .34, H * .06, W * .4, H * .94, { fsz: .36, cy: .4, glow: "" }); TH.who(X, thw(X, 2, X.vi * 3 + 2), W * .66, H * .06, W * .4, H * .94, { fsz: .36, cy: .4, glow: "" }); TH.who(X, thw(X, 0, X.vi * 3), W * .46, 0, W * .48, H, { fsz: .42, cy: .42 });
+  SG.veil(X, "up", 0, H * .7, W, H * .3, "tok:bg2", .8); TH.word(X, txt(X, 0, "10"), W * .03, H * .08, W * .36, H * .56, { c: "acc", sw: .06 }); TH.tag(X, txt(X, 1, "Best players"), W * .03, H * .73, W * .7, H * .2, { bg: "ink", c: "bg2" }); }, { tags: "top 10 ranking best list" });
+th("tier", "Tier list", ["thblk", "thpur"], 5, ["Ranking everyone"], async X => { const { W, H, u } = X; const L = ["S", "A", "B", "C"], col = ["#ff4d4d", "#ffb020", "#ffe14d", "#5fd35f"], rh = H * .17, x0 = W * .035, y0 = H * .045, w = W * .6; const F = await facesGet(), ids = THWHO.concat(CUTORD.slice(0, 40)).filter((v, i, a) => a.indexOf(v) === i && F && F.p && F.p[v]); let k = 0; SG.veil(X, "rad", 0, 0, W, H, "tok:hi", .6, { x: .8, y: .4, r: .5 });
+  L.forEach((l, i) => { const y = y0 + i * (rh + H * .012), r = X.r(x0, y, w, rh, { fill: null, name: "Row" }); r.set("fill", "rgba(255,255,255,.1)"); const b = X.r(x0, y, rh, rh, { fill: null, name: "Tier" }); b.set("fill", col[i]); const t = SG.box(X, l, x0, y + rh * .2, rh, rh * .6, { al: "center", name: "Tier" }); t.o.op.t = {}; t.o.set("fill", "#0a0a0a"); for (let j = 0; j < [3, 4, 4, 2][i]; j++) { const id = ids[k++]; if (!id) break; const im = block({ k: "img", src: `pf/${id}.jpg`, fy: .2 }, Math.round(x0 + rh * (1.06 + j)), Math.round(y + rh * .04), Math.round(rh * .92), Math.round(rh * .92), P(id) ? P(id).name : "Player"); X.add(im); } });
+  TH.who(X, thw(X, 0, 0), W * .56, 0, W * .48, H, { fsz: .46, cy: .42 }); SG.veil(X, "up", 0, H * .7, W, H * .3, "tok:bg2", .9); TH.word(X, txt(X, 0, "Ranking everyone"), W * .035, H * .81, W * .9, H * .14, { c: "acc", sw: .1 }); }, { tags: "tier list ranking s tier" });
+th("move", "Transfer", ["thgrn", "thblk", "thblu"], 1, ["Where next?"], async X => { const { W, H, u } = X; TH.back(X, "stadium"); const id = thw(X, 0, X.vi + 4), p = P(id), cl = (X.ent.cl || [])[0], s = H * .36; TH.who(X, id, W * .22, 0, W * .56, H, { fsz: .46, cy: .42 }); SG.veil(X, "up", 0, H * .64, W, H * .36, "#000000", .85);
+  const wh = X.circ(W * .13, H * .33, s * .56, { fill: null, name: "Badge plate" }); wh.set("fill", "#ffffff"); X.crest(p ? p.teamId : 0, W * .13 - s * .4, H * .33 - s * .4, s * .8); const w2 = X.circ(W * .87, H * .33, s * .56, { fill: null, name: "Badge plate" }); w2.set("fill", "#ffffff"); if (cl && cl !== (p || {}).teamId) X.crest(+cl, W * .87 - s * .4, H * .33 - s * .4, s * .8); else { const q = SG.box(X, "?", W * .87 - s * .3, H * .33 - s * .32, s * .6, s * .64, { al: "center", name: "Question mark" }); q.o.op.t = {}; q.o.set("fill", "#e10613"); }
+  const t = TH.word(X, txt(X, 0, "Where next?"), W * .04, H * .73, W * .92, H * .2, { al: "center", c: "acc" }); }, { tags: "transfer move rumour badge" });
+th("score", "Prediction", ["thblk", "thred", "thpur"], 2, ["My prediction"], async X => { const { W, H, u } = X; X.r(0, 0, W, H, { fill: "bg1", name: "Colour" }); SG.photo(X, CROWD, 0, 0, W, H, { gray: 1, ct: 40, a: .4, bm: "multiply" }); const A = thw(X, 0, 0), B = thw(X, 1, 2); TH.who(X, A, -W * .06, 0, W * .5, H, { fsz: .44, cy: .4 }); TH.who(X, B, W * .56, 0, W * .5, H, { fsz: .44, cy: .4 }); SG.veil(X, "up", 0, H * .6, W, H * .4, "#000000", .85);
+  const cl = X.ent.cl || [], s = H * .2; X.crest(+cl[0] || (P(A) || {}).teamId || 0, W * .5 - s * 1.15, H * .07, s); X.crest(+cl[1] || (P(B) || {}).teamId || 0, W * .5 + s * .15, H * .07, s); TH.word(X, txt(X, 1, "?–?"), W * .33, H * .33, W * .34, H * .3, { al: "center", c: "acc", sw: .1 }); const t = TH.word(X, txt(X, 0, "My prediction"), W * .04, H * .76, W * .92, H * .17, { al: "center" }); }, { tags: "prediction score match" });
+th("why", "The story", ["thblk", "thorg", "thyel"], 1, ["What went", "wrong?"], async X => { const { W, H, u } = X, dk = X.fam !== "thyel"; SG.photo(X, "p1667312d14", 0, 0, W, H, { duo: 1, d1: "tok:bg2", d2: "tok:bg1", ct: 40 }); SG.tx(X, "smoke", 0, 0, W, H, dk ? "tok:acc" : "#ffffff", .55, { fh: 1, bm: "screen" }); TH.who(X, thw(X, 0, X.vi + 5), W * .4, 0, W * .62, H, { fsz: .52, cy: .43, gray: 1, ct: 34, sat: 0, out: 0, glow: "", rim: "tok:acc", rim2: 1, rw: .022, fe: "l" }); SG.veil(X, "left", 0, 0, W * .66, H, "tok:bg2", .9, { s: .2 });
+  const a = SG.box(X, txt(X, 0, "What went"), W * .045, H * .2, W * .46, H * .3, { n: 2, name: "Words" }); const b = SG.box(X, txt(X, 1, "wrong?"), W * .045, a.b + H * .05, W * .46, H * .3, { n: 2, c: "acc", name: "Words" }); }, { tags: "documentary story analysis essay dark" });
+th("ep", "Career mode episode", ["thgrn", "thblu", "thorg"], 1, ["Episode 12", "Title decider"], async X => { const { W, H, u } = X; TH.back(X, "crowd"); const id = thw(X, 0, X.vi + 6), p = P(id), cl = +(X.ent.cl || [])[0] || (p || {}).teamId; TH.who(X, id, W * .44, 0, W * .58, H, { fsz: .47, cy: .42 }); X.crest(cl, W * .04, H * .07, H * .26); TH.tag(X, txt(X, 0, "Episode 12"), W * .04 + H * .3, H * .11, W * .34, H * .17); TH.word(X, txt(X, 1, "Title decider"), W * .04, H * .42, W * .52, H * .5, { n: 2 }); }, { tags: "career mode episode series manager fc gaming" });
+th("stat", "Crazy number", ["thyel", "thred", "thgrn"], 1, ["100", "How?"], async X => { const { W, H, u } = X; TH.back(X, "dots"); const n = TH.word(X, txt(X, 0, "100"), W * .03, H * .1, W * .56, H * .56, { sw: .05 }); TH.who(X, thw(X, 0, X.vi + 2), W * .44, 0, W * .6, H, { fsz: .5, cy: .43 }); TH.tag(X, txt(X, 1, "How?"), W * .035, H * .72, W * .48, H * .21); }, { tags: "number stat record crazy" });
+th("live", "Live stream", ["thpur", "thred"], 2, ["Watch along", "Live"], async X => { const { W, H, u } = X; TH.back(X, "crowd"); TH.who(X, thw(X, 1, 3), W * .62, 0, W * .42, H, { fsz: .4, cy: .4, glow: "" }); TH.who(X, thw(X, 0, 2), W * .4, 0, W * .46, H, { fsz: .44, cy: .42 }); const r = X.r(W * .035, H * .08, 10, H * .15, { fill: null, name: "Live label", r: 8 * u }); r.set("fill", "#ff1f3d"); const c = X.circ(W * .035 + H * .075, H * .155, H * .025, { fill: null, name: "Dot" }); c.set("fill", "#ffffff"); const t = SG.box(X, "Live", W * .035 + H * .125, H * .115, W * .2, H * .08, { name: "Live" }); t.o.op.t = {}; t.o.set("fill", "#ffffff"); r.set("width", H * .165 + t.w); TH.word(X, txt(X, 0, "Watch along"), W * .035, H * .34, W * .5, H * .56, { n: 2 }); }, { tags: "live stream watch along" });
+th("me", "You and a player", ["thblu", "thyel", "thblk"], 1, ["I tried it"], async X => { const { W, H, u } = X; TH.back(X, "rays"); TH.who(X, thw(X, 0, X.vi), W * .56, 0, W * .46, H, { fsz: .44, cy: .42, glow: "" }); const b = block({ k: "img", cut: 1, ph: "player", out: Math.round(9 * u), oc: "#ffffff" }, Math.round(W * .03), Math.round(H * .08), Math.round(W * .36), Math.round(H * .92), "Your photo"); if (X.ent.me) { b.op.up = X.ent.me; delete b.op.ph; } X.add(b); SG.veil(X, "up", 0, H * .62, W, H * .38, "#000000", .85); const t = TH.word(X, txt(X, 0, "I tried it"), W * .04, H * .72, W * .92, H * .21, { al: "center", c: "acc" }); }, { tags: "you creator face reaction" });
+
+/* ---------- Twitch and stream screens ---------- */
+const TWK = "#1a2a6c|#ffffff|#1a2a6c|#ffffff";
+function tw(id, n, fk, fams, build, tags) { fams.forEach((f, i) => { const tid = `w-${id}-${f.slice(2)}`; tpl(tid, `${n}, ${THF[f][0].replace("Thumbnail ", "")}`, "Stream screens", "", f, async X => { X.vi = i; await build(X, f); TH.credit(X); }, "twitch stream overlay screen " + tags, fk); const t = TP[TP.length - 1]; t.noflow = 1; t.sk = "w-" + id; }); }
+const scr = (a, b, sub) => async X => { const { W, H, u } = X, p = W * .06; SG.photo(X, X.vi ? BOWL : CROWD, 0, 0, W, H, { duo: 1, d1: "tok:bg2", d2: "tok:bg1", ct: 36 }); SG.veil(X, "left", 0, 0, W, H, "tok:bg2", 1, { s: .3 }); SG.tx(X, "embers", 0, 0, W, H, "tok:acc", .6, { bm: "screen" }); const t = SG.box(X, a, p, H * .28, W * .66, H * .36, { n: 2, name: "Headline" }); SG.sm(X, b, p, H * .2, W * .5, 40, { c: "acc", weight: 700 }); SG.sm(X, sub, p, t.b + H * .06, W * .6, 44, { weight: 600 }); X.r(p, H * .86, W - 2 * p, 6 * u, { fill: "line", name: "Track" }); X.r(p, H * .86, (W - 2 * p) * .4, 6 * u, { fill: "acc", name: "Progress" }); };
+tw("soon", "Starting soon", "twoff", ["thpur", "thblu", "thblk"], scr("Starting soon", "Your channel name", "Grab a drink, kick-off in five minutes"), "starting soon intro"); tw("brb", "Be right back", "twoff", ["thpur", "thred"], scr("Back after the break", "Your channel name", "Half-time talk in progress"), "brb break pause"); tw("off", "Offline screen", "twoff", ["thblk", "thpur", "thgrn"], scr("Currently offline", "Your channel name", "Live every Tuesday, Thursday and Sunday at 20:00"), "offline"); tw("end", "Stream over", "twoff", ["thblk", "thred"], scr("Full time", "Thanks for watching", "Follow so you never miss a match"), "ending outro thanks");
+tw("ban", "Profile banner", "twban", ["thpur", "thblk", "thred"], async X => { const { W, H, u } = X; TH.back(X, "crowd"); TH.who(X, thw(X, 0, X.vi), W * .66, 0, W * .36, H, { fsz: .42, cy: .42, out: 0, glow: "", rim: "tok:acc" }); const t = SG.box(X, "Your channel", W * .05, H * .24, W * .56, H * .32, { name: "Channel name" }); SG.sm(X, "Football, live three nights a week", W * .05, t.b + H * .09, W * .56, 66, { c: "acc", weight: 600 }); }, "banner header channel");
+["About me", "Schedule", "Rules", "Discord", "Support", "My setup"].forEach((s, i) => tw("p" + i, `${s} panel`, "twpan", i < 2 ? ["thpur", "thblk"] : ["thpur"], async X => { const { W, H, u } = X; X.r(0, H * .86, W, H * .14, { fill: "acc", name: "Bar" }); SG.tx(X, "wear", 0, 0, W, H, "#000000", .25); SG.box(X, s, W * .07, H * .22, W * .86, H * .4, { va: "mid", name: "Panel title" }); }, "panel " + s));
+/* ---------- the older designs that no longer meet the bar: out of the galleries, still there for saved designs ---------- */
+const KEEP_OLD = new Set("p-profile v-bars l-bars tb-full m-stats md-fixtures md-results md-teamsheet md-tickets md-banner ca-timetable ca-cert ca-cert-season ca-member ca-bcard ca-ticket ca-wrist ca-menu ca-agm ca-volunteers ca-tournament ca-bracket ca-newsletter ca-web ca-sig sk-thanks sk-kitlaunch sk-shirt sk-sponsor sk-scarf sk-sticker sk-sticker-sq sk-rollup sk-banner co-session co-drill co-tactics co-matchplan co-rondo pc-invite pc-flyer pc-postcard pc-medal pc-podcast pc-ytart pc-xhead pc-linkedin pc-fbevent".split(" "));
+const KEEP_G = /^g-(mdC|mdD|ftC|sgB|sgC|pmA|psB|psC|qtB|srA|cvA|cvB|bdA)-(derby|retro|led|gold|card|swiss|brutal|editorial|neon|halftone|torn|chalk)$/;
+TP.forEach(t => { if (t.sig || t.th || /^w-/.test(t.id) || t.cat === "Slides" || KEEP_OLD.has(t.id) || KEEP_G.test(t.id)) return; t.old = 1; });
+TP.sort((a, b) => (b.sig || b.th ? 1 : 0) - (a.sig || a.th ? 1 : 0)); // the signature work leads every list
+const TPV = () => TP.filter(t => !t.old);
+TCATS.splice(0, 0, "Thumbnails", "Stream screens"); TGROUPS["YouTube and Twitch"] = ["Thumbnails", "Stream screens"];
+
 /* ---- 50-doc.js ---- */
 /* =====================================================================================================
    DOCUMENT: pages (carousel), undo/redo history over the whole document, scene loading, format changes
@@ -4713,7 +5245,7 @@ async function useTemplate(id, opts = {}) {
   const t = TPBY[id]; if (!t) return;
   setBusy(`Building ${t.n}…`);
   try {
-    if (t.fk && t.fk !== FK && FMT[t.fk]) { if (PAGES.length > 1 || !pageIsBlank()) { setBusy(""); await newProject(t.fk); setBusy(`Building ${t.n}…`); } else { FK = t.fk; fit(); fmtSync(); } toast(`New ${FMT[t.fk].n} design`); }
+    if (t.fk && t.fk !== FK && FMT[t.fk] && !opts.fk) { if (PAGES.length > 1 || !pageIsBlank()) { setBusy(""); await newProject(t.fk); setBusy(`Building ${t.n}…`); } else { FK = t.fk; fit(); fmtSync(); } toast(`New ${FMT[t.fk].n} design`); }
     await setFamily(GSTYLE || t.style); if (BK && BK.auto) kitSettings(); pageTheme();
     const keepEnt = PAGES[PG].ent && Object.keys(PAGES[PG].ent).length ? PAGES[PG].ent : null;
     const ent = Object.assign({}, keepEnt && t.need && needKeys(t.need).every(k => keepEnt[k]) ? keepEnt : {}, opts.ent || {});
@@ -4745,7 +5277,7 @@ async function fillPage(entIn) {
   const dgs = [];
   walk(objs(), o => {
     const b = o.op && o.op.b; if (!b) return;
-    if (isText(o) && typeof b === "string") { if (o.op.ed) { kept++; return; } const v = fill(b, D); if (o.op.role === "title") setTitle(o, v); else { o.set("text", o.op.up ? v.toUpperCase() : v); o.initDimensions(); } }
+    if (isText(o) && typeof b === "string") { if (o.op.ed) { kept++; return; } const v = fill(b, D); if (o.op.role === "title") setTitle(o, v); else { o.set("text", o.op.up ? v.toUpperCase() : v); if (o.op.sf) SG.refit(o); else o.initDimensions(); } }
     else if (isBlock(o) && o.op.k === "crest" && typeof b === "string") { o.op.id = +D[b] || 0; o.name = (teamName(o.op.id) || "Club") + " badge"; paint(o); }
     else if (isBlock(o) && o.op.k === "flag" && typeof b === "string") { o.op.code = D[b] || ""; paint(o); }
     else if (isImg(o) && typeof b === "string") { if (!o.op.up) { o.op.src = D[b] || ""; o.op.ph = o.op.src ? "" : "player"; paint(o); } }
@@ -4753,7 +5285,7 @@ async function fillPage(entIn) {
     else if (isDG(o) && typeof b === "object" && o.op.q) dgs.push(o);
   });
   for (const g of dgs) { const q2 = Object.assign({}, g.op.q); for (const [k, e] of Object.entries(g.op.b)) if (ent[e] != null) q2[k] = ent[e]; await dgRefresh(g, q2); }
-  PAGES[PG].ent = ent; if (S.theme === "club") applyStyle();
+  PAGES[PG].ent = ent; if (sigFam(S.theme) && kcFor(ent)) { S.kc = kcFor(ent); applyStyle(); } if (S.theme === "club") applyStyle();
   C.requestRenderAll(); snap(true); props(); layers();
   toast(kept ? `Filled with ${entLabel(ent)}. ${kept} text${kept > 1 ? "s" : ""} you edited stayed as they are` : `Filled with ${entLabel(ent)}`);
 }
@@ -6021,7 +6553,7 @@ const searchBox = (id, ph, v) => `<div class="sbox">${IC.search}<input type="sea
 /* ---------- template thumbnails (rendered from the real template, lazily) ---------- */
 const TTH = new Map(); let thQ = [], thRun = false, thIO = null;
 const thKey = (id, fk = FK) => [id, fk, GSTYLE || TPBY[id].style, (GSTYLE || TPBY[id].style) === "brand" ? S.fh + S.fb : "", BK ? [BK.c1, BK.c2, BK.c3].join() : ""].join("|");
-function withStyle(style, fn) { const s0 = S.theme, p0 = PT, t0 = TSIG; S.theme = style; PT = theme({}, {}); TSIG = JSON.stringify([style, S.accent, S.bg, S.bgc, PT.bg1, PT.acc, PT.ink, "th"]); try { return fn(); } finally { S.theme = s0; PT = p0; TSIG = t0; } }
+function withStyle(style, fn) { const s0 = S.theme, p0 = PT, t0 = TSIG; S.theme = style; PT = theme({}, {}); TSIG = JSON.stringify([style, S.accent, S.bg, S.bgc, S.kc, PT.bg1, PT.acc, PT.ink, "th"]); try { return fn(); } finally { S.theme = s0; PT = p0; TSIG = t0; } }
 async function thumbOne(id, fk) {
   fk = fk || TPBY[id].fk || (FMT[FK].print && !TPBY[id].fk ? FK : FK); const key = thKey(id, fk); if (TTH.has(key)) return TTH.get(key);
   const t = TPBY[id], [W, H] = FMT[fk].s, k = 260 / W;
@@ -6057,7 +6589,7 @@ function tplCards(list) {
 }
 function tplFiltered() {
   const q = OP.norm(TQ.trim());
-  let l = TP.filter(t => (TGRP === "All" || TGROUPS[TGRP].includes(t.cat)) && t.cat !== "Slides" || TGRP === "Slides" && t.cat === "Slides").filter(t => TCAT === "All" || (TCAT === "Favourites" ? FAV.has(t.id) : TCAT === "Recent" ? RECENT.includes(t.id) : t.cat === TCAT));
+  let l = TP.filter(t => !t.old || FAV.has(t.id) && TCAT === "Favourites" || RECENT.includes(t.id) && TCAT === "Recent").filter(t => (TGRP === "All" || TGROUPS[TGRP].includes(t.cat)) && t.cat !== "Slides" || TGRP === "Slides" && t.cat === "Slides").filter(t => TCAT === "All" || (TCAT === "Favourites" ? FAV.has(t.id) : TCAT === "Recent" ? RECENT.includes(t.id) : t.cat === TCAT));
   if (TCAT === "Recent") l.sort((a, b) => RECENT.indexOf(a.id) - RECENT.indexOf(b.id));
   if (q) l = l.filter(t => OP.norm(t.n + " " + t.cat + " " + t.tags).includes(q));
   return l;
@@ -6076,9 +6608,9 @@ const PANEL = {
       ${list.length ? `<div class="bgg">${list.map(b => `<button type="button" class="bgt${b.id === cur ? " on" : ""}" data-bgx="${b.id}" title="${esc2(b.n)}" aria-label="${esc2(b.n)} background"><img alt="" data-bgth="${b.id}" style="aspect-ratio:${W / H}"><span>${esc2(b.n)}</span></button>`).join("")}</div>` : `<div class="empty"><b>No backgrounds found</b><span>Try "pitch", "grain" or "purple".</span></div>`}`;
   },
   tpl() {
-    const cnt = c => { const P2 = TP.filter(t => TGRP === "All" ? t.cat !== "Slides" : TGROUPS[TGRP].includes(t.cat)); return c === "All" ? P2.length : c === "Favourites" ? P2.filter(t => FAV.has(t.id)).length : c === "Recent" ? P2.filter(t => RECENT.includes(t.id)).length : P2.filter(t => t.cat === c).length; };
+    const cnt = c => { const P2 = TPV().filter(t => TGRP === "All" ? t.cat !== "Slides" : TGROUPS[TGRP].includes(t.cat)); return c === "All" ? P2.length : c === "Favourites" ? P2.filter(t => FAV.has(t.id)).length : c === "Recent" ? P2.filter(t => RECENT.includes(t.id)).length : P2.filter(t => t.cat === c).length; };
     const inG = c => TGRP === "All" ? c !== "Slides" : TGROUPS[TGRP].includes(c), cats = ["All", ...(RECENT.length ? ["Recent"] : []), ...(FAV.size ? ["Favourites"] : []), ...TCATS.filter(inG)];
-    const pool = TP.filter(t => TGRP === "All" ? t.cat !== "Slides" : TGROUPS[TGRP].includes(t.cat));
+    const pool = TPV().filter(t => TGRP === "All" ? t.cat !== "Slides" : TGROUPS[TGRP].includes(t.cat));
     return `${searchBox("tq", "Search templates", TQ)}
       <div class="row2 tplbar"><label class="fld"><span>Style</span><select id="gstyle">${[["", "Each template's own style"], ...Object.entries(STYLES).filter(([k]) => k !== "club" && (k !== "brand" || BK))].map(([k, n]) => `<option value="${k}"${k === GSTYLE ? " selected" : ""}>${n}</option>`).join("")}</select></label><button type="button" class="btn sm" data-blank="1" title="Start an empty page">Blank page</button></div>
       <div class="seg full tgrp" role="group">${["All", ...Object.keys(TGROUPS).filter(g => g !== "Slides")].map(g => `<button type="button" data-tgrp="${g}" aria-pressed="${g === TGRP}">${g === "Social and data" ? "Social" : g === "Club and academy" ? "Club" : g}</button>`).join("")}</div>
@@ -7559,17 +8091,19 @@ const HFI = {
   print: `<rect x="32" y="6" width="56" height="76" rx="4" fill="#fff" stroke="#dfe3ee"/><rect x="38" y="12" width="44" height="26" rx="2" fill="#2f6fff"/><rect x="38" y="44" width="34" height="4" rx="2" fill="#2b2b38"/><rect x="38" y="52" width="40" height="3" rx="1.5" fill="#b9bfcf"/><rect x="38" y="58" width="30" height="3" rx="1.5" fill="#b9bfcf"/><rect x="58" y="66" width="38" height="18" rx="5" fill="#1f1a2e"/><text x="77" y="78.5" font-family="Inter,sans-serif" font-weight="800" font-size="8.5" fill="#fff" text-anchor="middle">Print</text>`,
   video: `<defs><linearGradient id="hg-vd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2bd6"/><stop offset="1" stop-color="#7a2cff"/></linearGradient></defs><rect x="20" y="14" width="80" height="62" rx="12" fill="url(#hg-vd)"/><circle cx="60" cy="45" r="16" fill="#fff"/><path d="M55 37l13 8-13 8z" fill="#c21fb5"/><rect x="28" y="66" width="64" height="4" rx="2" fill="#fff" opacity=".45"/><rect x="28" y="66" width="26" height="4" rx="2" fill="#fff"/>`,
   carousel: `<rect x="44" y="18" width="50" height="58" rx="6" fill="#ffd400" transform="rotate(8 69 47)"/><rect x="36" y="16" width="50" height="58" rx="6" fill="#C3B2FF" transform="rotate(3 61 45)"/><rect x="26" y="14" width="50" height="58" rx="6" fill="#2F1857"/><text x="40" y="52" font-family="Anton,Impact,sans-serif" font-size="30" fill="#e4ff1a">5</text><rect x="56" y="58" width="14" height="4" rx="2" fill="#fff"/>`,
+  thumb: `<rect x="8" y="16" width="104" height="58" rx="8" fill="#e10613"/><circle cx="84" cy="38" r="14" fill="#ffd9b8"/><path d="M60 74c0-14 10-20 24-20s24 6 24 20z" fill="#0b5cff"/><rect x="16" y="26" width="40" height="13" rx="2" fill="#fff"/><rect x="16" y="44" width="30" height="13" rx="2" fill="#ffe600"/>`,
   more: `<rect x="24" y="14" width="72" height="62" rx="14" fill="#eef0f5"/><path d="M60 32v26M47 45h26" stroke="#4a4a5a" stroke-width="5" stroke-linecap="round"/>`
 };
 const HOME_FMT = [
   ["post", "Instagram post", "1080 × 1350", () => newProject("post")],
   ["story", "Story", "1080 × 1920", () => newProject("story")],
+  ["thumb", "Thumbnail maker", "YouTube, Shorts, Twitch", () => openThumbs()],
   ["video", "Video or Reel", "Animate, export MP4", async () => { await newProject("tiktok"); openAnimate(); }],
-  ["carousel", "Carousel", "Swipe posts", () => startFrom("g-cvA-neon", "post", "")],
-  ["poster", "Matchday poster", "Next fixture, real badges", () => startFrom("g-mdA-electric", "post", "mu")],
-  ["lineup", "Line-up", "Starting XI from the data", () => startFrom("g-luA-pitch", "post", "mf")],
-  ["result", "Result", "Full-time score", () => startFrom("g-ftA-gold", "post", "mf")],
-  ["stats", "Stats post", "Top 10 from the data", () => startFrom("g-tlA-electric", "post", "lg")],
+  ["carousel", "Carousel", "Swipe posts", () => startFrom("s-cover-n", "post", "")],
+  ["poster", "Matchday poster", "Next fixture, real badges", () => startFrom("s-day-k", "post", "mu")],
+  ["lineup", "Line-up", "Starting XI from the data", () => startFrom("s-xi-k", "post", "mf")],
+  ["result", "Result", "Full-time score", () => startFrom("s-ft-k", "post", "mf")],
+  ["stats", "Stats post", "Top 10 from the data", () => startFrom("s-top-k", "post", "lg")],
   ["slides", "Presentation", "Slides 16:9", () => startDeck("slides")],
   ["banner", "Banner", "Website 1920 × 600", () => newProject("web")],
   ["print", "Print", "A4 poster at 300 dpi", () => newProject("a4")],
@@ -7578,22 +8112,24 @@ const HOME_FMT = [
 const hfIcon = k => `<svg viewBox="0 0 120 90" aria-hidden="true">${HFI[k]}</svg>`;
 /* use cases: the visual category tiles, and the sections of the default view */
 const UC = [
-  ["matchday", "Matchday", "#1546ff", t => ["Matchday", "Countdown"].includes(t.cat) && (t.need || /^g-/.test(t.id) || /poster|story|torn|banner|tickets/.test(t.id)) || /^m-(matchday|preview)/.test(t.id), "g-mdA-electric"],
-  ["results", "Results", "#e3263a", t => /^(g-ft|m-final|md-result|md-results|md-ht|m-stats)/.test(t.id), "g-ftA-gold"],
-  ["lineups", "Line-ups", "#1d8a46", t => t.cat === "Team of the week", "g-luA-pitch"],
-  ["transfers", "Transfers", "#ff7a1a", t => t.cat === "Transfers and news", "g-sgA-electric"],
-  ["players", "Player cards", "#7a2cff", t => ["Player", "X vs Y"].includes(t.cat) || /^g-(pm|gl)/.test(t.id) || /potm/.test(t.id), "g-psB-card"],
-  ["stats", "Stats", "#0f6e74", t => ["Stat facts", "Top lists", "Tables"].includes(t.cat), "g-psA-neon"],
-  ["birthdays", "Birthdays", "#ff5ea8", t => t.cat === "Birthday", "g-bdA-pop"],
-  ["quotes", "Quotes", "#2b2b30", t => t.cat === "Quotes", "g-qtB-brutal"],
-  ["season", "Season review", "#b8913f", t => t.cat === "Season review", "g-srA-gold"],
-  ["carousel", "Carousels", "#e0b600", t => t.cat === "Carousel", "g-cvA-pop"],
-  ["club", "Club and academy", "#2b3cff", t => ["Academy and camps", "Club admin", "Sponsors and kit", "Coaching"].includes(t.cat) || (t.cat === "Matchday" && !t.need && !/^g-/.test(t.id)), "ac-camp"],
+  ["thumbs", "Thumbnails", "#e10613", t => t.cat === "Thumbnails", "t-versus-blk"],
+  ["matchday", "Matchday", "#1546ff", t => /^s-(day|count|home)-/.test(t.id) || ["Matchday", "Countdown"].includes(t.cat) && (t.need || /^g-/.test(t.id) || /poster|story|torn|banner|tickets/.test(t.id)) || /^m-(matchday|preview)/.test(t.id), "s-day-k"],
+  ["results", "Results", "#e3263a", t => /^(s-ft|g-ft|m-final|md-result|md-results|md-ht|m-stats)/.test(t.id), "s-ft-k"],
+  ["lineups", "Line-ups", "#1d8a46", t => t.cat === "Team of the week", "s-xi-n"],
+  ["transfers", "Transfers", "#ff7a1a", t => t.cat === "Transfers and news", "s-sign-k"],
+  ["players", "Player cards", "#7a2cff", t => ["Player", "X vs Y"].includes(t.cat) || /^(s-(potm|goal)|g-(pm|gl))/.test(t.id) || /potm/.test(t.id), "s-hero-k"],
+  ["stats", "Stats", "#0f6e74", t => ["Stat facts", "Top lists", "Tables"].includes(t.cat), "s-num-w"],
+  ["birthdays", "Birthdays", "#ff5ea8", t => t.cat === "Birthday", "s-bday-k"],
+  ["quotes", "Quotes", "#2b2b30", t => t.cat === "Quotes", "s-quote-n"],
+  ["season", "Season review", "#b8913f", t => t.cat === "Season review", "s-club-k"],
+  ["carousel", "Carousels", "#e0b600", t => t.cat === "Carousel", "s-cover-k"],
+  ["club", "Club and academy", "#2b3cff", t => ["Academy and camps", "Club admin", "Sponsors and kit", "Coaching"].includes(t.cat) || (t.cat === "Matchday" && !t.need && !/^g-/.test(t.id)), "s-trials-k"],
   ["print", "Posters and print", "#08234a", t => t.cat === "Print and cards" || (t.fk && FMT[t.fk] && FMT[t.fk].print), "md-poster"],
+  ["stream", "Twitch and stream", "#6a1bff", t => t.cat === "Stream screens", "w-soon-pur"],
   ["slides", "Presentations", "#ff7a1a", t => t.cat === "Slides", "sl-title"]
 ];
 const UCBY = Object.fromEntries(UC.map(u => [u[0], u]));
-const TRENDING = ["g-mdA-electric", "g-sgA-gold", "g-ftA-pitch", "g-pmA-neon", "g-mdC-derby", "g-bdA-pop", "g-glA-electric", "g-psB-card", "g-mdB-torn", "g-qtB-brutal", "g-mdD-retro", "g-ftC-led", "g-sgB-halftone", "g-cvA-neon", "g-luA-chalk", "g-psA-swiss"];
+const TRENDING = ["s-hero-k", "t-versus-blk", "s-ft-k", "s-sign-n", "s-num-w", "t-shock-red", "s-day-k", "s-potm-n", "s-quote-w", "t-top-blu", "s-top-k", "s-vs-n", "s-goal-k", "t-why-blk", "s-cover-n", "s-xi-k", "s-news-n", "s-bday-k"];
 const HCOL = [["blue", "Blue", "#1546ff"], ["red", "Red", "#e3263a"], ["green", "Green", "#1d8a46"], ["yellow", "Yellow and orange", "#ffb000"], ["pink", "Pink", "#ff5ea8"], ["purple", "Purple", "#6a3fd1"], ["black", "Black", "#111111"], ["light", "Light", "#f1efe9"]];
 function styleColour(st) { // which colour group a style family belongs to (gallery colour filter)
   const f = FAM[st], bg = f ? f.c.bg1 : { purple: "#2F1857", night: "#130b2e", light: "#F4F2EE", bold: "#C3B2FF", minimal: "#FFFFFF" }[st] || "#2F1857";
@@ -7607,7 +8143,7 @@ async function startFrom(id, fk, need) { const t = TPBY[id]; await newProject(t 
 const homeFiltered = () => !!(HST.q.trim() || HST.uc || HST.fk || HST.style || HST.col || HST.data || HST.lg);
 function homeList() {
   const q = nrm(HST.q.trim()), uc = UCBY[HST.uc];
-  return TP.filter(t => (uc ? uc[3](t) : HST.q.trim() || t.cat !== "Slides")
+  return TPV().filter(t => (uc ? uc[3](t) : HST.q.trim() || t.cat !== "Slides")
     && (!HST.fk || (t.fk ? t.fk === HST.fk : !FMT[HST.fk].print || HST.fk === "a4"))
     && (!HST.style || t.style === HST.style)
     && (!HST.col || styleColour(t.style) === HST.col)
@@ -7694,9 +8230,9 @@ async function openHome() {
     sync(); const b = $("hbody");
     if (homeFiltered()) { const l = homeMix(homeList()); b.innerHTML = `<div class="hgrid">${homeCards(l)}</div>`; $("hcount").textContent = `${l.length} template${l.length === 1 ? "" : "s"}`; }
     else {
-      const rows = [["Trending", TRENDING.map(id => TPBY[id]).filter(Boolean), ""], ...["matchday", "results", "transfers", "players", "birthdays", "stats", "club", "slides"].map(k => [k === "club" ? "For your club" : UCBY[k][1], homeMix(TP.filter(UCBY[k][3])).slice(0, 16), k])];
+      const rows = [["Trending", TRENDING.map(id => TPBY[id]).filter(Boolean), ""], ...["thumbs", "matchday", "results", "transfers", "players", "birthdays", "stats", "club", "stream", "slides"].map(k => [k === "club" ? "For your club" : UCBY[k][1], homeMix(TPV().filter(UCBY[k][3])).slice(0, 16), k])];
       b.innerHTML = rows.map(([n, l, k]) => `<div class="hrowsec"><div class="hsh2"><h3>${esc2(n)}</h3>${k ? `<button type="button" class="lnk" data-huc="${k}">See all</button>` : ""}</div><div class="hrowwrap"><button type="button" class="harr l" data-hscroll="-1" aria-label="Scroll left">‹</button><div class="hrowt">${l.map(homeCard).join("")}</div><button type="button" class="harr r" data-hscroll="1" aria-label="Scroll right">›</button></div></div>`).join("");
-      $("hcount").textContent = `${TP.length} templates · ${FAMORD.length} styles`;
+      $("hcount").textContent = `${TPV().length} templates · ${FAMORD.length} styles`;
     }
     homeWatch(o);
   };
@@ -8371,7 +8907,7 @@ async function boot() {
   const list = await projList(); let cur = null; try { cur = localStorage.getItem("op.studio.v3.cur"); } catch (e) {}
   const pick = list.find(p => p.id === cur) || list[0], doc = pick ? await projGet(pick.id) : null;
   let opened = false; if (doc && doc.doc) opened = await loadDoc(doc);
-  if (!opened) { PAGES = [newPage()]; PG = 0; await loadPageJ(); resetHistory(); await useTemplate("p-card", { replace: true }); resetHistory(); projSave(); }
+  if (!opened) { PAGES = [newPage()]; PG = 0; await loadPageJ(); resetHistory(); await useTemplate("s-hero-k", { replace: true }); resetHistory(); projSave(); }
   left(); props(); layersNow(); bar(); fit(); pagesUI();
   window.opTrack && opTrack("studio_open", { game: "studio", val: opened ? "saved" : "new" });
   // a post sent from Overplay AI / the quick post maker: open it as editable layers
@@ -8391,7 +8927,7 @@ async function boot() {
   if (!sent && !/[?&](edit|nohome)\b/.test(location.search)) openHome();
   // local test mode only (localhost + ?pro=1): a handle for the automated editor tests
   if (OP_PRO.dev()) window.__studio = { get C() { return C; }, get PAGES() { return PAGES; }, get PG() { return PG; }, get FK() { return FK; }, get S() { return S; }, get hist() { return hist; }, get hpos() { return hpos; }, get BK() { return BK; }, set BK(v) { BK = v; },
-    TP, TPBY, useTemplate, buildTemplate, withFam, FAM, fillPage, setFormat, addPage, delPage, gotoPage, movePage, undo, redo, renderJSON, zip, pdf, exportRun, applyKit, kitSave, act, place, TXT, SHP, mkIcon, mkLine, stickerBlock, addDG, addLive, openSpec, thumbOne, curJSON, objs, allObjs, props, left, setTab: t => { tab = t; left(); openSheet("lp"); }, refreshData, uploadFiles, addImage, UP, copyStyle, pasteStyle, cropBegin, openHome, openCmdK, openPack, packBuild, PK, openAnimate, exportVideo, exportGIF, magicResize, crestColours, animPreset, setAnim, anScenes, addFace, anDraw, anTotal, cropEnd, PL, CLUBS, MATCHES, projSave, projList, verList, openDesigns, openExport, openVersions, aiRun, docOut, setPageBg, BGS, printPlan, present, exportPPTX, startDeck, get LAST_EXPORT() { return LAST_EXPORT; }, get LAST_PDF() { return LAST_PDF; }, vectorPDF, cutout, pptSlide, FMT, addLineup, mkQR, mkKit, COACH, mkDeco, mkPhotoPH, replaceImage, get REPLACE() { return REPLACE; }, pageBg, isSlides };
+    TP, TPBY, useTemplate, buildTemplate, withFam, FAM, fillPage, setFormat, addPage, delPage, gotoPage, movePage, undo, redo, renderJSON, zip, pdf, exportRun, applyKit, kitSave, act, place, TXT, SHP, mkIcon, mkLine, stickerBlock, addDG, addLive, openSpec, thumbOne, curJSON, objs, allObjs, props, left, setTab: t => { tab = t; left(); openSheet("lp"); }, refreshData, uploadFiles, addImage, UP, copyStyle, pasteStyle, cropBegin, openHome, tplPicture, openThumbs, VM, vmFlow: async (k, d) => { await vmNew("916", true); vmFlowOpen(k); Object.assign(WF.d, d); await vmFlowBuild(); document.querySelector(".vwfm").remove(); }, vmDraw, vmAddFile, vmClipFor, vmFreeze, vmChanged, vmSelect, vmSelObj, vmProps, vmSeek, vmDur, vmExportTest: async (res) => { VMX.res = res || 360; VMX.fps = 15; const c = await vmCodecs(); return vmExportWC(c, () => {}, { aborted: false }); }, TM, tmBuild, TPV, addCut, SIGLIST, CUTS, openCmdK, openPack, packBuild, PK, openAnimate, exportVideo, exportGIF, magicResize, crestColours, animPreset, setAnim, anScenes, addFace, anDraw, anTotal, cropEnd, PL, CLUBS, MATCHES, projSave, projList, verList, openDesigns, openExport, openVersions, aiRun, docOut, setPageBg, BGS, printPlan, present, exportPPTX, startDeck, get LAST_EXPORT() { return LAST_EXPORT; }, get LAST_PDF() { return LAST_PDF; }, vectorPDF, cutout, pptSlide, FMT, addLineup, mkQR, mkKit, COACH, mkDeco, mkPhotoPH, replaceImage, get REPLACE() { return REPLACE; }, pageBg, isSlides };
 }
 boot();
 
@@ -11447,6 +11983,113 @@ function psBind() {
   document.head.append(st);
 })();
 
+/* ---- 96-thumbmaker.js ---- */
+/* =====================================================================================================
+   THUMBNAIL MAKER: one sentence in, a wall of finished thumbnails out. Reads the players, clubs and the kind of
+   video from the sentence (same parser as Overa), writes short words from that sentence only, and lays them out with
+   real cut-outs. Free, on this device. Also: the player cut-out panel, and the inspector sections for cut-outs,
+   textures and light.
+   ===================================================================================================== */
+const TM = { q: "", w1: "", w2: "", fk: "yt", pl: [], cl: [], me: "", list: [], run: 0, more: 0, find: "", touched: 0, sel: "" };
+const TM_IDEAS = ["Haaland vs Mbappé: who is better?", "Top 10 midfielders in the world", "Guess the player from his career", "What went wrong for Real Madrid this season", "Career mode episode 12: the title decider", "Yamal is only getting better"];
+const TMSTOP = new Set("the a an is are was were be been of in on at to for and or but with from by this that these those my your his her their our it its i we you he she they how why what who when where do does did has have had will would can could should just only so very really about into over under than then there here video thumbnail youtube twitch make me please want new football soccer".split(" "));
+function tmPlan(text) { // -> { kinds: [layout ids, best first], heads: [[line 1, line 2]] }
+  const n = ovNorm(text), q = ovParse(text), pl = TM.pl.map(id => P(id)).filter(Boolean), last = p => ovNorm(p.name || p.full).split(" ").pop() && String(p.name || p.full).replace(/^[A-Z]\.\s*/, "").split(" ").pop();
+  const quoted = (text.match(/["“”']([^"“”']{2,40})["“”']/) || [])[1], num = (n.match(/\b(\d{1,4})\b/) || [])[1], ep = (n.match(/\b(?:episode|ep|part)\s*(\d{1,3})/) || [])[1], H = [], K = []; const add = (...k) => k.forEach(x => K.includes(x) || K.push(x));
+  const after = (re) => { const m = text.match(re); return m ? m[1].trim().split(/\s+/).slice(0, 3).join(" ") : ""; };
+  const L = pl.map(last);
+  if (/\b(vs|versus|or|better|compare|comparison)\b/.test(n) && pl.length > 1 || /\bvs\b/.test(n)) { add("versus", "score", "live"); if (L.length > 1) H.push([`${L[0]} or ${L[1]}?`, "You decide"]); H.push(["Who is better?", "The full comparison"], ["Pick one", L.length > 1 ? `${L[0]} vs ${L[1]}` : "No draws"]); }
+  if (/\b(top|best|worst)\b/.test(n) && num || /\btop\s*\d/.test(n)) { const what = after(/\b\d{1,3}\s+(.+?)(?:\s+(?:in|of|this|right|for|at|ever|from)\b|[.:!?]|$)/i) || "Players"; add("top", "tier", "stat"); H.push([num, `${/worst/.test(n) ? "Worst" : "Best"} ${what.replace(/^(best|worst)\s+/i, "")}`], [`Top ${num}`, what]); }
+  if (/\b(tier|rank|ranking|ranked)\b/.test(n)) { add("tier", "top"); H.push(["Ranking everyone", "Tier list"], ["Who is S tier?", "Tier list"]); }
+  if (/\b(guess|quiz|mystery|who am i)\b/.test(n)) { add("mystery", "top"); H.push(["Guess", "The player"], ["Who is", "This?"], ["Can you", "Name him?"]); }
+  if (/\b(transfer|move|moving|sign|signing|join|joining|leaving|leave|bid)\b/.test(n)) { add("move", "shock", "why"); H.push(["Where next?", "Transfer news"], ["The big move", "Explained"]); }
+  if (/\b(predict|prediction|preview|who wins)\b/.test(n)) { add("score", "versus", "live"); H.push(["My prediction", "?–?"], ["Who wins?", "?–?"]); }
+  if (ep || /\b(career mode|career|save|manager)\b/.test(n) && !/guess/.test(n)) { add("ep", "stat", "shock"); const t = after(/(?:episode|ep|part)\s*\d+\s*[:\-–,]?\s*(.+)$/i); H.push([ep ? `Episode ${ep}` : "Career mode", t || "The story so far"]); }
+  if (/\b(wrong|collapse|downfall|flop|fall|failed|problem|crisis|why|rise|story|truth|happened)\b/.test(n)) { add("why", "shock", "stat"); H.push(/\brise|story\b/.test(n) ? ["The rise of", L[0] || "a star"] : /\bhappened\b/.test(n) ? ["What", "Happened?"] : /\bwhy\b/.test(n) ? ["The real", "Reason"] : ["What went", "Wrong?"]); }
+  if (/\b(live|stream|watch along|watchalong|reaction|react)\b/.test(n)) { add("live", "me", "score"); H.push([/react/.test(n) ? "My reaction" : "Watch along", "Live"]); }
+  if (/\b(i tried|challenge|tried|vs me|me vs)\b/.test(n)) { add("me", "shock"); H.push(["I tried it", "Challenge"]); }
+  const w = text.replace(/[^\p{L}\p{N}\s'’&-]/gu, " ").split(/\s+/).filter(x => x && !TMSTOP.has(x.toLowerCase()));
+  // the person's own sentence, whole words in their order, broken into two lines of about the same length
+  const own = (() => { const cl = text.replace(/["“”]/g, "").split(/\s*[:.!]\s+|\s+[-–]\s+|,\s+/).map(x => x.trim()).filter(Boolean), c = cl.find(x => x.split(/\s+/).length > 1 && x.split(/\s+/).length < 8 && !/^(episode|ep|part)\b/i.test(x)); if (!c) return null; const v = c.replace(/[.,;:]+$/, "").split(/\s+/); if (v.length < 3) return [c, L[0] && !ovNorm(c).includes(ovNorm(L[0])) ? L[0] : ""]; let b = 1, bd = 1e9; for (let k = 1; k < v.length; k++) { const d = Math.abs(v.slice(0, k).join(" ").length - v.slice(k).join(" ").length) + (/^(the|a|an|of|in|to|for|and|is|his|her|this|my|our)$/i.test(v[k - 1]) ? 6 : 0) + (k > 1 && /^\p{Lu}/u.test(v[k - 1]) && /^\p{Lu}/u.test(v[k]) ? 12 : 0); if (d < bd) { bd = d; b = k; } } return Object.assign([v.slice(0, b).join(" "), v.slice(b).join(" ")], { j: 1 }); })();
+  if (/\b(wrong|collapse|downfall|flop|fall|failed|problem|crisis|why|rise|happened)\b/.test(n)) { const sub = TM.cl.length ? teamName(TM.cl[0]) : L[0]; if (sub) H.push([sub, /\bwhy\b/.test(n) ? "Explained" : /\brise\b/.test(n) ? "The rise" : /\bhappened\b/.test(n) ? "What happened?" : "What went wrong?"]); }
+  H.forEach(h => { if (/^(the real|what went|what|guess|who is|can you|the rise of)$/i.test(h[0])) h.j = 1; });
+  if (own && !/\bvs\b|\bversus\b/.test(n)) H.splice(H.length ? 1 : 0, 0, own); if (!H.length && w.length) H.push([w.slice(0, 2).join(" "), w.slice(2, 4).join(" ")]);
+  if (quoted) H.unshift(quoted.split(" ").length > 3 ? [quoted.split(" ").slice(0, 2).join(" "), quoted.split(" ").slice(2).join(" ")] : [quoted, L[0] || ""]);
+  if (num && !K.length) { add("stat"); H.unshift([num, w.filter(x => x !== num).slice(0, 2).join(" ")]); }
+  add("shock", "why", "stat", "live"); if (TM.pl.length > 1) add("versus", "top"); if (TM.me) K.unshift(...K.splice(K.indexOf("me") >= 0 ? K.indexOf("me") : (K.push("me"), K.length - 1), 1));
+  return { kinds: K, heads: H.length ? H : [["Your title", "Here"]] };
+}
+function tmBuild() {
+  const { kinds, heads } = tmPlan(TM.q), out = [], own = TM.touched && (TM.w1 || TM.w2) ? [[TM.w1, TM.w2]] : null, one = new Set(["versus", "tier", "move", "me"]);
+  const have = TM.pl.filter(id => CUTS.has(id)).length, two = new Set(["versus", "score", "live"]); const variants = k => two.has(k) && TM.pl.length && have < 2 ? [] : TP.filter(t => t.th && t.th.id === k).map(t => t.id), n = TM.more ? 24 : 12;
+  const seen = new Set(); for (let r = 0; out.length < n && r < 9; r++) for (const [i, k] of kinds.entries()) { const v = variants(k); if (!v.length || out.length >= n) continue; const lap = Math.floor(r / v.length), hi = (r + i + lap) % heads.length, id = v[(r + i) % v.length]; if (lap && own) continue; const h = (own || heads)[own ? 0 : hi].map(x => x || ""), hj = !own && heads[hi].j;
+    let tx = h; if (k === "stat" && !/\d/.test(h[0])) { const m = (TM.q.match(/\d{1,4}/) || [])[0]; if (!m) continue; tx = [m, h[0]]; } if (k === "top" && !own && !/\d/.test(h[0])) { const m = (TM.q.match(/\d{1,3}/) || [])[0]; if (!m) continue; tx = [m, h[1] || h[0]]; } if (k === "score") tx = [h[0], /\d|\?/.test(h[1] || "") && /[–-]/.test(h[1]) ? h[1] : "?–?"]; if (k === "ep" && !own) { const e = heads.find(x => /episode|career/i.test(x[0])); if (e) tx = e; } if (one.has(k) || k === "live") tx = [hj ? h.join(" ").trim() : h[0]];
+    const sk = id + "|" + tx.join("|"); if (seen.has(sk)) continue; seen.add(sk); out.push({ id, ent: { pl: TM.pl.slice(), cl: TM.cl.slice(), tx, me: TM.me || "" } }); }
+  return out;
+}
+const tmBox = () => { const [W, H] = FMT[TM.fk].s; return W / H; };
+function openThumbs(text) {
+  if (typeof text === "string" && text !== TM.q) { TM.q = text; TM.pl = []; TM.cl = []; TM.touched = 0; TM.w1 = TM.w2 = ""; } TM.more = 0; TM.sel = "";
+  const o = ovl(`<div class="tmk"><header class="tmk-h"><div><b>Thumbnail maker</b><span>Say what the video is about. Every result is a full design you can change.</span></div><button type="button" class="btn ghost" data-tm="x">Close</button></header>
+    <div class="tmk-b"><aside class="tmk-l">
+      <label class="fld"><span>What is the video about?</span><textarea id="tmQ" rows="3" maxlength="200" placeholder="${esc2(TM_IDEAS[0])}">${esc2(TM.q)}</textarea></label>
+      <div class="tmk-i">${TM_IDEAS.map(x => `<button type="button" data-tmi="${esc2(x)}">${esc2(x)}</button>`).join("")}</div>
+      <div class="fld"><span>Players on it</span><div id="tmP"></div><input type="text" id="tmF" placeholder="Add a player" autocomplete="off" aria-label="Add a player"><div id="tmR" class="tmk-r"></div></div>
+      <div class="row2"><label class="fld"><span>Words</span><input type="text" id="tm1" maxlength="40" value="${esc2(TM.w1)}" placeholder="Automatic"></label><label class="fld"><span>Second line</span><input type="text" id="tm2" maxlength="40" value="${esc2(TM.w2)}" placeholder="Automatic"></label></div>
+      <div class="fld"><span>Size</span><div class="seg full">${[["yt", "YouTube"], ["twvod", "Twitch"], ["story", "Shorts"], ["x", "X"]].map(([k, l]) => `<button type="button" data-tmf="${k}" aria-pressed="${TM.fk === k}">${l}</button>`).join("")}</div></div>
+      <div class="fld"><span>Your own face</span><div class="row2"><button type="button" class="btn sm" data-tm="me">${TM.me ? "Change photo" : "Add your photo"}</button>${TM.me ? `<button type="button" class="btn sm" data-tm="nome">Remove</button>` : ""}</div><input type="file" id="tmU" accept="image/png,image/jpeg,image/webp" hidden><p class="hint">Best with a photo that already has no background. You can cut it out in the editor.</p></div>
+      <button type="button" class="btn pri wide" data-tm="go">Make thumbnails</button>
+    </aside><section class="tmk-g"><div id="tmG" class="tmk-w"></div><div class="tmk-m"><button type="button" class="btn" data-tm="more">Show more</button></div></section></div></div>`, "tmk-o", "Thumbnail maker");
+  const $q = s => o.querySelector(s);
+  const chips = () => { $q("#tmP").innerHTML = TM.pl.map(id => { const p = P(id); return p ? `<span class="tmk-c">${CUTS.has(id) ? `<img src="${cutSrc(id)}" alt="">` : ""}${esc2(p.name || p.full)}<button type="button" data-tmx="${id}" aria-label="Remove ${esc2(p.full)}">×</button></span>` : ""; }).join("") || `<small class="tmk-n">Name a player above, or add one here.</small>`; };
+  const read = () => { const q = ovParse(TM.q); const sn = p => ovNorm(p.full).split(" ").pop(); TM.pl = q.players.filter((p, i, a) => !a.some((x, j) => j !== i && sn(x) === sn(p) && !ovHas(q.n, ovNorm(p.full)) && ((CUTS.has(+x.id) - CUTS.has(+p.id)) || (x.min || 0) - (p.min || 0) || i - j) > 0)).sort((a, b) => q.n.indexOf(sn(a)) - q.n.indexOf(sn(b))).slice(0, 4).map(p => +p.id); TM.cl = q.clubs.map(c => +c.id); if (!TM.pl.length && TM.cl.length) TM.pl = TM.cl.map(c => starOf(c)).filter(Boolean).map(Number); chips(); };
+  const go = async () => { const run = ++TM.run, g = $q("#tmG"); await kcReady; TM.list = tmBuild(); g.className = "tmk-w" + (tmBox() < 1 ? " tall" : ""); g.innerHTML = TM.list.map((x, i) => `<button type="button" class="tmk-t" data-tmu="${i}" style="aspect-ratio:${tmBox()}" title="Open in the editor"><i></i></button>`).join(""); $q(".tmk-m").hidden = !!TM.more;
+    for (let i = 0; i < TM.list.length; i++) { if (run !== TM.run || !o.isConnected) return; const x = TM.list[i]; try { const u = await tplPicture(x.id, TM.fk, 560, x.ent, "image/jpeg", .86); if (run !== TM.run) return; const b = g.querySelector(`[data-tmu="${i}"]`); if (b) b.innerHTML = `<img src="${u}" alt="Option ${i + 1}: ${esc2((x.ent.tx || []).join(" "))}"><em>Open and edit</em>`; } catch (e) { console.warn("thumb", x.id, e); const b = g.querySelector(`[data-tmu="${i}"]`); if (b) b.remove(); } } };
+  o.addEventListener("input", e => { const t = e.target; if (t.id === "tmQ") { TM.q = t.value; clearTimeout(TM.t); TM.t = setTimeout(() => { read(); go(); }, 650); } if (t.id === "tm1") { TM.w1 = t.value; TM.touched = 1; } if (t.id === "tm2") { TM.w2 = t.value; TM.touched = 1; } if (t.id === "tm1" || t.id === "tm2") { clearTimeout(TM.t); TM.t = setTimeout(go, 500); }
+    if (t.id === "tmF") { const q = nrm(t.value.trim()); $q("#tmR").innerHTML = q.length < 2 ? "" : PL.filter(p => nrm(p.full + " " + p.name).includes(q)).sort((a, b) => (CUTS.has(+b.id) - CUTS.has(+a.id)) || b.min - a.min).slice(0, 6).map(p => `<button type="button" data-tma="${p.id}">${CUTS.has(+p.id) ? `<img src="${cutSrc(p.id)}" alt="">` : "<i></i>"}<b>${esc2(p.full)}</b><small>${esc2(p.team)}${CUTS.has(+p.id) ? "" : " · no cut-out"}</small></button>`).join("") || `<small class="tmk-n">No player found.</small>`; } });
+  o.addEventListener("change", async e => { if (e.target.id === "tmU" && e.target.files[0]) { const a = await uploadFiles([e.target.files[0]], null, { noPlace: true }); if (a) { TM.me = a.id; openThumbs(); } } });
+  o.addEventListener("click", async e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+    if (d.tm === "x") return closeOverlay(); if (d.tm === "go") { TM.more = 0; if (innerWidth < 760) setTimeout(() => $q("#tmG").scrollIntoView({ behavior: "smooth" }), 60); return go(); } if (d.tm === "more") { TM.more = 1; return go(); } if (d.tm === "me") return $q("#tmU").click(); if (d.tm === "nome") { TM.me = ""; return openThumbs(); }
+    if (d.tmi) { TM.q = d.tmi; TM.touched = 0; TM.w1 = TM.w2 = ""; $q("#tmQ").value = d.tmi; $q("#tm1").value = $q("#tm2").value = ""; read(); return go(); }
+    if (d.tmx) { TM.pl = TM.pl.filter(x => x !== +d.tmx); chips(); return go(); } if (d.tma) { TM.pl = TM.pl.filter(x => x !== +d.tma).concat(+d.tma).slice(-4); $q("#tmF").value = ""; $q("#tmR").innerHTML = ""; chips(); return go(); }
+    if (d.tmf) { TM.fk = d.tmf; o.querySelectorAll("[data-tmf]").forEach(x => x.setAttribute("aria-pressed", x.dataset.tmf === TM.fk)); return go(); }
+    if (d.tmu != null) { const x = TM.list[+d.tmu]; TM.run++; closeOverlay(); await newProject(TM.fk); await useTemplate(x.id, { replace: true, ent: x.ent, fk: TM.fk }); } });
+  if (TM.q && !TM.pl.length) read(); else chips(); go(); setTimeout(() => $q("#tmQ") && $q("#tmQ").focus(), 60); return o;
+}
+// Overa understands "thumbnail"
+{ const s0 = ovSend; ovSend = async function (textIn) { const t = String(textIn ?? OV.prompt).trim(); if (/\b(thumbnail|thumbnails|miniature|miniatures|miniatura|miniaturas|thumb)\b/i.test(t) && !OV.busy) { OV.prompt = ""; ovSay("me", esc2(t)); ovSay("ova", "Here is a set of thumbnails. Pick one to edit it."); TM.pl = []; TM.cl = []; TM.touched = 0; TM.w1 = TM.w2 = ""; const q = t.replace(/\b(make|create|design|generate|me|a|an|some|please)\b\s*/gi, "").replace(/\b(youtube|twitch)?\s*(thumbnails?|miniatures?|miniaturas?|thumb)\b\s*(for|about|of|with)?\s*(my|a)?\s*(video|stream)?\s*(about|on)?\s*/i, "").trim(); if (/twitch/i.test(t)) TM.fk = "twvod"; openThumbs(q || t); return; } return s0(textIn); }; }
+
+/* ---------- panel: player cut-outs ---------- */
+let CQ = ""; SUBS.ph.unshift(["cuts", "Players"]); RAILOF.cuts = "ph"; LASTSUB.ph = "cuts"; if (typeof TABN === "object") TABN.cuts = "Players";
+PANEL.cuts = () => { if (!CUTS.size) { kcReady.then(() => { if (tab === "cuts") left(); }); return `<p class="hint">Loading players…</p>`; }
+  const q = nrm(CQ.trim()), l = CUTORD.map(id => P(id)).filter(p => p && (!q || nrm(p.full + " " + p.team + " " + p.nat).includes(q))).slice(0, q ? 90 : 60);
+  return `${searchBox("cq", "Search a player or club", CQ)}<p class="hint">${CUTS.size} players without background. Free-licence photos from Wikimedia Commons; the credit is added for you, keep it on the design.</p>${l.length ? `<div class="fcg cutg">${l.map(p => `<button type="button" class="fc" data-cut="${p.id}" title="Add ${esc2(p.full)}"><img src="${cutSrc(p.id)}" alt="" loading="lazy"><b>${esc2(p.name || p.full)}</b><small>${esc2(p.team)}</small></button>`).join("")}</div>` : `<div class="empty"><b>No cut-out found</b><span>We only have free-licence photos of some players. Look under Player photos, or upload your own.</span></div>`}`; };
+async function addCut(id) { const p = P(id), k = CUTS.get(+id); if (!p || !k) return; const [W, H] = WH(), sel = C.getActiveObject();
+  if (sel && sel.op && sel.op.cut) { sel.op.src = cutSrc(id); delete sel.op.up; delete sel.op.b; delete sel.op.ph; sel.name = p.full; await paint(sel); await cutCreditAdd(id); C.requestRenderAll(); snap(); props(); layers(); return; }
+  const h = Math.round(H * (W > H ? .96 : .7)), w = Math.round(Math.min(W, h * .95)), b = block({ k: "img", cut: 1, src: cutSrc(id), fsz: .4, cy: .38 }, Math.round((W - w) / 2), H - h, w, h, p.full); decorate(b); C.add(b); await paint(b); await cutCreditAdd(id); C.setActiveObject(b); C.requestRenderAll(); snap(); props(); layers(); }
+async function cutCreditAdd(id) { const [W, H] = WH(), line = cutCredit(id), o0 = objs().find(o => isText(o) && /photo credit/i.test(o.name || "")); if (o0) { if (!o0.text.includes(CUTS.get(+id).a)) { o0.set("text", o0.text + "\n" + line); o0.initDimensions(); o0.set("top", Math.min(o0.top, H - o0.height - 8)); } return; }
+  const t = mkText(line, { fontSize: Math.max(11, Math.round(Math.min(W, H) * .012)), fontWeight: 500, width: Math.round(W * .7), name: "Photo credit", op: { t: { fill: "mute" } } }); t.set({ left: W * .03, top: H - t.height - H * .012 }); decorate(t); C.add(t); }
+
+/* ---------- inspector: cut-outs, textures, light, split ---------- */
+{ const i0 = imageSecs; imageSecs = function (o) { const op = o.op; if (!op.cut) return i0(o);
+    const look = op.duo ? "duo" : op.gray ? "bw" : "col", edge = op.out ? "out" : op.rim ? "rim" : op.glow ? "glow" : "none";
+    return sec("Player", `<button type="button" class="btn wide" data-cutpick="1">Change player</button>${btnRow([["replace", "Use my photo", "Works best without a background"], ["cutout", "Cut out", "Remove the background of your own photo"]], "row2")}
+      ${rng("Size", "fsz", 12, 90, Math.round((op.fsz || .3) * 100), 1, "cu", "%")}${rng("Left and right", "cx", 0, 100, Math.round((op.cx ?? .5) * 100), 1, "cu", "%")}${rng("Up and down", "cy", 5, 80, Math.round((op.cy ?? .3) * 100), 1, "cu", "%")}`, "cutp")
+      + sec("Look", `<div class="fld"><span>Colours</span><div class="seg full">${[["col", "Original"], ["bw", "Black and white"], ["duo", "Two colours"]].map(([k, l]) => `<button type="button" data-cul="${k}" aria-pressed="${look === k}">${l}</button>`).join("")}</div></div>${op.duo ? `<div class="row2">${colBtn("d1", op.d1 || "tok:bgc", "Shadows")}${colBtn("d2", op.d2 || "tok:acc", "Highlights")}</div>` : ""}
+      <div class="fld"><span>Edge</span><div class="seg full">${[["none", "None"], ["out", "Outline"], ["rim", "Light"], ["glow", "Glow"]].map(([k, l]) => `<button type="button" data-cue="${k}" aria-pressed="${edge === k}">${l}</button>`).join("")}</div></div>
+      ${edge === "out" ? rng("Outline width", "out", 1, 40, op.out, 1, "cu") + colBtn("oc", op.oc || "#ffffff", "Outline colour") : ""}${op.rim ? colBtn("rim", op.rim, "Light colour") : ""}${op.glow ? colBtn("glow", op.glow, "Glow colour") : ""}
+      ${rng("Fade at the bottom", "fade", 0, 80, Math.round((op.fade || 0) * 100), 1, "cu", "%")}${rng("Contrast", "ct", -60, 60, op.ct || 0, 1, "op")}${rng("Brightness", "br", -60, 60, op.br || 0, 1, "op")}${rng("Saturation", "sat", -100, 100, op.sat || 0, 1, "op")}
+      <label class="tog">Shadow behind the player<input type="checkbox" data-opc="drop"${op.drop ? " checked" : ""}></label>`, "cutl"); }; }
+{ const b0 = blockSecs; blockSecs = function (o) { const k = o.op.k, nm = { tx: "Texture", veil: "Fade", split: "Colour side", burst2: "Rays", dots2: "Dots" }[k]; return nm ? sec(nm, `<div class="fld"><span>Colour</span>${colBtn("col", o.op.col || "#ffffff", nm)}</div><p class="hint">Use Transparency below to make it softer.</p>`, "tx") : b0(o); }; }
+{ const p0 = proInit; proInit = function () { p0(); const PR = $("props"); const cut = () => { const o = C.getActiveObject(); return o && o.op && o.op.cut ? o : null; }; let t = 0;
+  PR.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.cu, o = k && cut(); if (!o) return; const v = +e.target.value; if (!isFinite(v)) return; o.op[k] = k === "out" ? v : v / 100; const w = e.target.closest(".rng"); if (w) w.querySelectorAll("input").forEach(x => { if (x !== e.target) x.value = v; }); paint(o).then(() => C.requestRenderAll()); clearTimeout(t); t = setTimeout(() => snap(), 400); });
+  PR.addEventListener("click", async e => { const b = e.target.closest("button"), d = b && b.dataset, o = cut(); if (!d || !o) return; const op = o.op;
+    if (d.cutpick) { tab = "cuts"; left(); openSheet("lp"); const i = $("cq"); if (i) i.focus(); toast("Pick a player to swap in"); return; }
+    if (d.cul) { op.gray = d.cul === "bw" ? 1 : 0; op.duo = d.cul === "duo" ? 1 : 0; if (op.duo) { op.d1 = op.d1 || "tok:bg2"; op.d2 = op.d2 || "tok:acc"; } } else if (d.cue) { op.out = d.cue === "out" ? op.out || Math.round(Math.min(...WH()) * .012) : 0; op.oc = op.oc || "#ffffff"; op.rim = d.cue === "rim" ? op.rim || "tok:acc" : ""; op.glow = d.cue === "glow" ? op.glow || "tok:acc" : ""; } else return;
+    await paint(o); C.requestRenderAll(); snap(); props(); });
+  $("lpb").addEventListener("click", e => { const b = e.target.closest("[data-cut]"); if (b) addCut(+b.dataset.cut); });
+  $("lpb").addEventListener("input", e => { if (e.target.id !== "cq") return; CQ = e.target.value; clearTimeout(t); t = setTimeout(() => { const v = CQ; left(); const i = $("cq"); if (i) { i.focus(); i.setSelectionRange(v.length, v.length); } }, 160); }); }; }
+
 /* ---- 97-video.js ---- */
 /* =====================================================================================================
    VIDEO MODE (TikTok, Reels, Shorts): a calm timeline editor inside Studio.
@@ -11886,7 +12529,7 @@ function vmDuckSpans() {
 function vmDuckAt(t, spans) { const D = VM.vp.duck; if (!D || !D.on) return 1; let k = 1; for (const [s, e] of spans) { const a = s - .25, b = e + .35; if (t >= a && t <= b) { const f = t < s ? (t - a) / .25 : t > e ? 1 - (t - e) / .35 : 1; k = Math.min(k, 1 - (1 - D.lvl) * clamp(f, 0, 1)); } } return k; }
 function vmAudEnv(a, t) { const len = a.out - a.in, lt = t - a.s; let g = a.vol ?? .8; if (a.fi > 0 && lt < a.fi) g *= clamp(lt / a.fi, 0, 1); if (a.fo > 0 && lt > len - a.fo) g *= clamp((len - lt) / a.fo, 0, 1); return g; }
 function vmSync(t, playing) {
-  if (!VM.vp) return; const fps = VM.vp.fps || 30, L = vmLay();
+  if (!VM.vp) return; const fps = VM.vp.fps || 30, L = vmLayA();
   for (const r of L) {
     const c = r.c; if (c.kind !== "video") continue; const el = vmEl(c); if (!el || !el.src) continue;
     const act = t >= r.s && t < r.e;
@@ -12008,7 +12651,7 @@ async function vmCoverThumb() { // the design's thumbnail is the cover frame
 }
 async function vmStillSources(t) { // exact frames for a still at time t (cover, PNG): seek a private element per clip
   const out = new Map();
-  for (const r of vmLay().filter(r => t >= r.s && t < r.e)) {
+  for (const r of vmLayA().filter(r => t >= r.s && t < r.e)) {
     const m = VM.vp.media[r.c.mid]; if (!m) continue; const u = await vmURL(m); if (!u) continue;
     if (m.kind === "image") { const i = new Image(); i.crossOrigin = "anonymous"; i.src = u; await i.decode().catch(() => {}); out.set(r.c.id, i); continue; }
     const v = document.createElement("video"); v.muted = true; v.preload = "auto"; v.crossOrigin = "anonymous"; v.src = u;
@@ -12058,7 +12701,7 @@ function vmHTML() {
   <section class="vtl" id="vTl" aria-label="Timeline">
     <div class="vtlbar">
       <div class="vgrp"><button class="btn ic ghost sm" type="button" data-vact="start" title="Go to start (Home)" aria-label="Go to start">${VIC.back}</button><button class="btn ic vplay" id="vPlay" type="button" title="Play or pause (Space)" aria-label="Play">${VIC.play}</button><button class="btn ic ghost sm" type="button" data-vact="end" title="Go to end (End)" aria-label="Go to end">${VIC.fwd}</button><span class="vtime" id="vTime">0:00.00</span></div>
-      <div class="vgrp vtools"><button class="btn ghost sm" type="button" data-vact="split" title="Split at the playhead (S)">${VIC.split}<span>Split</span></button><button class="btn ghost sm" type="button" data-vact="dup" title="Duplicate (${MOD} D)">${VIC.dup}<span class="hide-s2">Duplicate</span></button><button class="btn ghost sm" type="button" data-vact="del" title="Delete (Delete). On the video track the gap closes">${VIC.del}<span class="hide-s2">Delete</span></button><button class="btn ghost sm hide-s2" type="button" data-vact="mark" title="Beat marker at the playhead (M)">${VIC.mark}<span>Marker</span></button></div>
+      <div class="vgrp vtools"><button class="btn ghost sm" type="button" data-vact="split" title="Split at the playhead (S)">${VIC.split}<span>Split</span></button><button class="btn ghost sm" type="button" data-vact="freeze" title="Freeze the frame at the playhead">${VIC.media}<span class="hide-s2">Freeze</span></button><button class="btn ghost sm" type="button" data-vact="dup" title="Duplicate (${MOD} D)">${VIC.dup}<span class="hide-s2">Duplicate</span></button><button class="btn ghost sm" type="button" data-vact="del" title="Delete (Delete). On the video track the gap closes">${VIC.del}<span class="hide-s2">Delete</span></button><button class="btn ghost sm hide-s2" type="button" data-vact="mark" title="Beat marker at the playhead (M)">${VIC.mark}<span>Marker</span></button></div>
       <div class="vgrp vzoom"><button class="btn ic ghost sm" type="button" data-vact="zout" aria-label="Zoom out the timeline">${VIC.zout}</button><input type="range" id="vZoom" min="0" max="100" value="45" aria-label="Timeline zoom"><button class="btn ic ghost sm" type="button" data-vact="zin" aria-label="Zoom in the timeline">${VIC.zin}</button><button class="btn ghost sm hide-s2" type="button" data-vact="zfit" title="Fit the whole video">Fit</button></div>
     </div>
     <div class="vtlsc" id="vTlSc"><div class="vtlin" id="vTlIn"></div></div>
@@ -12328,7 +12971,7 @@ function vmSplit() {
   if (!s || !under(o)) { const r = vmLay().filter(r => t > r.s + f && t < r.e - f).pop(); if (!r) { toast("Move the playhead over a clip to split it"); return; } s = { ty: "clip", id: r.c.id }; o = r.c; }
   const c = clone(o); c.id = vmId();
   if (s.ty === "clip") { const r = vmLay().find(r => r.c === o); if (o.kind === "video") { const st = o.in + (t - r.s) * (o.speed || 1); o.out = st; c.in = st; } else { o.dur = t - r.s; c.dur = r.d - o.dur; } c.tr = { k: "cut" }; vp.clips.splice(vp.clips.indexOf(o) + 1, 0, c); }
-  else if (s.ty === "ov") { c.s = t; c.d = o.s + o.d - t; o.d = t - o.s; o.an = Object.assign({}, o.an, { out: "none" }); c.an = Object.assign({}, c.an, { in: "none" }); vp.ovs.push(c); }
+  else if (s.ty === "ov") { if (o.k === "pip") c.in = (o.in || 0) + (t - o.s) * (o.speed || 1); c.s = t; c.d = o.s + o.d - t; o.d = t - o.s; o.an = Object.assign({}, o.an, { out: "none" }); c.an = Object.assign({}, c.an, { in: "none" }); vp.ovs.push(c); }
   else if (s.ty === "aud") { const st = o.in + (t - o.s); c.s = t; c.in = st; o.out = st; o.fo = 0; c.fi = 0; vp.auds.push(c); }
   else if (s.ty === "cap") { const ws = o.w || []; c.w = ws.filter(w => w.s >= t); o.w = ws.filter(w => w.s < t); if (!c.w.length || !o.w.length) { toast("Put the playhead between two words to split this caption"); return; } o.e = t; c.s = t; vp.caps.lines.splice(vp.caps.lines.indexOf(o) + 1, 0, c); }
   VM.sel = { ty: s.ty, id: c.id }; vmChanged("Split"); toast("Split at " + vmT(t));
@@ -12499,7 +13142,7 @@ async function vmGoalsOf(id) {
   const m = MBY.get(+id), x = await mxGet(id); if (!m || !x || !Array.isArray(x.ev)) return [];
   const nm = pid => (x.pp && x.pp[pid] ? x.pp[pid][0] : "") || ""; let hg = 0, ag = 0;
   return x.ev.filter(e => e[0] === "g").map(e => { const own = /own/i.test(e[5] || ""), pen = /pen/i.test(e[5] || ""), side = own ? 1 - e[2] : e[2]; side ? ag++ : hg++;
-    return { min: Math.floor(e[1]), name: nm(e[3]) + (pen ? " (pen)" : ""), assist: own ? "" : nm(e[4]), own, tid: side ? m.aid : m.hid, hg, ag, sub: (own ? "Own goal" : e[4] ? "Assist: " + nm(e[4]) : "") + `${own || e[4] ? " · " : ""}${m.h} ${hg}–${ag} ${m.a}` }; });
+    return { min: Math.floor(e[1]), pid: e[3], name: nm(e[3]) + (pen ? " (pen)" : ""), assist: own ? "" : nm(e[4]), own, tid: side ? m.aid : m.hid, hg, ag, sub: (own ? "Own goal" : e[4] ? "Assist: " + nm(e[4]) : "") + `${own || e[4] ? " · " : ""}${m.h} ${hg}–${ag} ${m.a}` }; });
 }
 const VM_STROWS = [["poss", "Possession %"], ["xg", "Expected goals"], ["sh", "Shots"], ["sot", "On target"], ["cor", "Corners"], ["pas", "Passes"], ["fouls", "Fouls"]];
 async function vmDD(kind, ref) { // data snapshot for one overlay kind
@@ -12571,7 +13214,7 @@ function vmPClip(c) {
   let h = "";
   if (c.kind === "video") h += vSec("Clip", `<p class="vmeta">${vmE(m.name || "")} · ${vmTs(m.dur)}${m.lib ? " · library, credited" : String(m.src).startsWith("vm:") ? " · on this device" : ""}</p>${vmMissing.has(c.mid) ? `<button type="button" class="btn sm pri" data-vpa="relink">Re-link the missing file</button>` : ""}
       <div class="vrow2">${vNum("Start in source", "in", c.in, .05)}${vNum("End in source", "out", c.out, .05)}</div>
-      <div class="fld"><span>Speed</span>${vSeg("speed", VM_SPEEDS.map(v => [v, v + "x"]), c.speed || 1)}</div>
+      <div class="fld"><span>Speed</span><div class="vmoves">${VM_SPEEDS.map(v => `<button type="button" class="vchip" data-vset="speed" data-v="${v}" aria-pressed="${(c.speed || 1) === v}">${v}x</button>`).join("")}</div></div>
       <div class="vrow2 vvol">${vR("Volume", "vol", c.vol ?? 1, 0, 2, .01, "pct")}<button type="button" class="btn ic sm${c.mute ? " on" : ""}" data-vpa="mute" aria-label="${c.mute ? "Unmute" : "Mute"}" title="${c.mute ? "Unmute" : "Mute"}">${c.mute ? VIC.mute : VIC.vol}</button></div>
       ${vChk("Speech: lower the music under this clip", "speech", c.speech)}`, "clip");
   else if (c.kind === "image") h += vSec("Picture", `<p class="vmeta">${vmE(m.name || "")}</p>${vNum("Duration (s)", "dur", c.dur, .1)}${vChk("Slow zoom (Ken Burns)", "kb", c.kb)}`, "clip");
@@ -12974,7 +13617,7 @@ async function vmCoverPNG() {
 /* audio mixdown: every sound at its place, speed, volume, fades, transitions and ducking (OfflineAudioContext) */
 async function vmMix(sr, ch, opts = {}) {
   const vp = VM.vp, D = vmDur(), ac = new OfflineAudioContext(ch, Math.max(1, Math.ceil(D * sr)), sr), spans = vmDuckSpans(); let n = 0;
-  for (const r of vmLay()) { const c = r.c; if (c.kind !== "video" || c.mute || (c.vol ?? 1) <= 0) continue; const m = vp.media[c.mid]; if (!m) continue; const buf = await vmAudioBuf(m); if (!buf) continue;
+  for (const r of vmLayA()) { const c = r.c; if (c.kind !== "video" || c.mute || (c.vol ?? 1) <= 0) continue; const m = vp.media[c.mid]; if (!m) continue; const buf = await vmAudioBuf(m); if (!buf) continue;
     const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = buf; src.playbackRate.value = c.speed || 1; src.connect(g); g.connect(ac.destination); const v = c.vol ?? 1;
     g.gain.setValueAtTime(r.tr ? 0 : v, r.s); if (r.tr) g.gain.linearRampToValueAtTime(v, r.s + r.tr); const nx = vmLay()[r.i + 1]; if (nx && nx.tr) { g.gain.setValueAtTime(v, nx.s); g.gain.linearRampToValueAtTime(0, r.e); }
     src.start(r.s, c.in, Math.max(.01, c.out - c.in)); n++; }
@@ -13025,7 +13668,7 @@ function vmSeekSource(url) { // any format: seek a private element frame by fram
 }
 async function vmSources(signal) { // one per clip; MP4 / MOV through the decoder when WebCodecs can play the codec
   const map = new Map(), dmCache = new Map();
-  for (const r of vmLay()) { const c = r.c, m = VM.vp.media[c.mid]; if (!m) continue; if (signal.aborted) throw new DOMException("cancelled", "AbortError");
+  for (const r of vmLayA()) { const c = r.c, m = VM.vp.media[c.mid]; if (!m) continue; if (signal.aborted) throw new DOMException("cancelled", "AbortError");
     if (m.kind === "image") { const u = await vmURL(m); const i = new Image(); i.crossOrigin = "anonymous"; i.src = u; await i.decode().catch(() => {}); map.set(c.id, { frameAt: async () => i, close() {} }); continue; }
     if (m.kind !== "video") continue; let src = null;
     if (window.VideoDecoder && !/webm/i.test(m.name || "") ) { try { let dm = dmCache.get(m.id); if (dm === undefined) { const b = await vmBytes(m); dm = b ? await vmDemux(b) : null; if (dm && dm.cfg) { const ok = await VideoDecoder.isConfigSupported(dm.cfg).catch(() => ({ supported: false })); if (!ok.supported) dm = null; } dmCache.set(m.id, dm); } if (dm) src = vmDecSource(dm); } catch (e) { console.warn("demux fallback", e && e.message); } }
@@ -13048,9 +13691,9 @@ async function vmExportWC(cod, onP, signal) {
   try {
     for (let n = 0; n < N; n++) {
       if (signal.aborted) throw new DOMException("cancelled", "AbortError"); if (err) throw err;
-      const t = n / fps, act = vmLay().filter(r => t >= r.s && t < r.e), got = new Map();
+      const t = n / fps, act = vmLayA().filter(r => t >= r.s && t < r.e), got = new Map();
       for (const r of act) { const s = srcs.get(r.c.id); if (s) got.set(r.c.id, await s.frameAt(clamp(r.c.kind === "video" ? r.c.in + (t - r.s) * (r.c.speed || 1) : 0, 0, ((VM.vp.media[r.c.mid] || {}).dur || 1e9) - .001))); }
-      vmLay().forEach(r => { if (r.e < t - .5) { const s = srcs.get(r.c.id); if (s && !vmLay().some(q => q.c.id === r.c.id && q.e > t)) { s.close(); srcs.delete(r.c.id); } } });
+      vmLayA().forEach(r => { if (r.e < t - .5) { const s = srcs.get(r.c.id); if (s && !vmLayA().some(q => q.c.id === r.c.id && q.e > t)) { s.close(); srcs.delete(r.c.id); } } });
       ctx.setTransform(sc, 0, 0, sc, 0, 0); vmFrame(ctx, t, W, H, r => got.get(r.c.id) || null);
       const fr = new VideoFrame(cv, { timestamp: Math.round(n * 1e6 / fps), duration: Math.round(1e6 / fps) }); venc.encode(fr, { keyFrame: n % (fps * 2) === 0 }); fr.close();
       while (venc.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 2));
@@ -13245,6 +13888,143 @@ addEventListener("resize", () => { if (VM.on) { vmFitCanvas(); vmTLSoon(); } });
 document.addEventListener("paste", e => { if (VM.on && $("vEd") && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || "")) { e.stopImmediatePropagation(); const fs = [...(e.clipboardData && e.clipboardData.files || [])]; if (fs.length) { e.preventDefault(); vmImport(fs); } } }, true);
 /* local test mode only (localhost + ?pro=1): a handle for the automated tests */
 setTimeout(() => { try { if (window.OP_PRO && OP_PRO.dev()) window.__video = { VMV, find: q => PL.filter(p => nrm(p.full).includes(nrm(q))).sort((a, b) => b.min - a.min).slice(0, 3).map(p => ({ id: p.id, full: p.full, team: p.team, teamId: p.teamId })), club: q => CLUBS.filter(c => nrm(c.name).includes(nrm(q))).slice(0, 3), match: (q, st) => vmMatches(q, st).slice(0, 3).map(m => ({ id: m.id, h: m.h, a: m.a, status: m.status })), VM, VMX, vmNew, vmOpen, vmImport, vmAddFile, vmPlace, vmChanged, vmSeek, vmPlay, vmAct, vmSplit, vmSelect, vmFlowOpen, vmFlowBuild, get WF() { return WF; }, vmExportWC, vmExportMR, vmCodecs, vmMix, vmTranscribe, vmGroupWords, vmDataAdd, VMD, vmDD, vmAddOv, vmDataOv, vmTxtPreset, vmDetectBeats, vmBeatCut, vmSetAR, vmDur, vmLay, vmOpenExport, vmCoverPNG, vmFrame, vmStillSources, vmCapAutoDlg, vmSources, vmLeft, vmProps, vmTL, vmZoomFit, vmUndo }; } catch (e) {} }, 0);
+
+/* ---- 98-videofx.js ---- */
+/* =====================================================================================================
+   VIDEO, PART TWO: looks, camera moves, more transitions, freeze frame, picture in picture, player cut-outs,
+   living scenes in club colours, and the one-click films built from them. Same drawing code for preview and export.
+   ===================================================================================================== */
+VM_TR.push(["flash", "Flash"], ["blur", "Blur"], ["push", "Push up"], ["wipe", "Wipe"], ["spin", "Spin"], ["glitch", "Glitch"]);
+VM_SPEEDS.unshift(.25); VM_SPEEDS.push(3, 4);
+VMKN.cut = "Player"; VMKN.pip = "Picture in picture"; VMKN.shade = "Fade";
+const VM_LOOK = [["", "None"], ["cine", "Cinema"], ["night", "Night match"], ["punchy", "Punchy"], ["warm", "Golden hour"], ["cold", "Cold"], ["bw", "Black and white"], ["film", "Old film"], ["vhs", "VHS"]];
+const VM_LK = { cine: { ct: 1.14, sat: .9, br: .96, a: ["#0b3a4a", .42], b: ["#ffb070", .2], vig: .5 }, night: { ct: 1.22, sat: .8, br: .84, a: ["#0a1a5a", .5], vig: .66 }, punchy: { ct: 1.2, sat: 1.35, br: 1.03, vig: .25 }, warm: { ct: 1.05, sat: 1.12, br: 1.03, a: ["#ff9a3c", .34], vig: .3 }, cold: { ct: 1.08, sat: .85, br: 1.02, a: ["#4aa3ff", .32], vig: .25 }, bw: { ct: 1.25, sat: 0, br: .98, vig: .45, grain: .1 }, film: { ct: .95, sat: .55, br: 1.03, a: ["#c98a4a", .4], vig: .55, grain: .2 }, vhs: { ct: 1.08, sat: 1.25, br: 1.02, a: ["#7a2cff", .16], vig: .3, grain: .13, lines: 1 } };
+const VM_MO = [["", "Still"], ["in", "Push in"], ["out", "Pull out"], ["left", "Pan left"], ["right", "Pan right"], ["punch", "Punch on beat"], ["shake", "Handheld"]];
+let VMGR = null; function vmGrain() { if (VMGR) return VMGR; const c = document.createElement("canvas"); c.width = c.height = 256; const x = c.getContext("2d"), d = x.createImageData(256, 256); let s = 7; for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = s % 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return VMGR = c; }
+function vmLookOver(ctx, k, t, W, H) { const L = VM_LK[k]; if (!L) return; ctx.save();
+  if (L.a) { ctx.globalCompositeOperation = "soft-light"; ctx.globalAlpha = L.a[1]; ctx.fillStyle = L.a[0]; ctx.fillRect(0, 0, W, H); } if (L.b) { ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = L.b[1] * .5; const g = ctx.createRadialGradient(W * .5, H * .35, 0, W * .5, H * .35, Math.max(W, H) * .6); g.addColorStop(0, L.b[0]); g.addColorStop(1, "#000"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  ctx.globalCompositeOperation = "source-over"; if (L.vig) { ctx.globalAlpha = 1; const g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.hypot(W, H) * .56); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, `rgba(0,0,0,${L.vig})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  if (L.grain) { ctx.globalCompositeOperation = "overlay"; ctx.globalAlpha = L.grain * 1.6; const n = Math.floor(t * 24), ox = (n * 97) % 256, oy = (n * 53) % 256, z = 2; for (let y = -oy * z; y < H; y += 256 * z) for (let x = -ox * z; x < W; x += 256 * z) ctx.drawImage(vmGrain(), x, y, 256 * z, 256 * z); }
+  if (L.lines) { ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = .1; ctx.fillStyle = "#000"; for (let y = 0; y < H; y += 6) ctx.fillRect(0, y, W, 2); ctx.globalAlpha = .1; ctx.fillStyle = "#fff"; ctx.fillRect(0, ((t * .22) % 1) * H * 1.2 - H * .1, W, H * .05); }
+  ctx.restore(); }
+
+/* ---------- pictures made here: player cut-outs and scene backgrounds, cached like any other picture ---------- */
+const VMPH = { crowd: "pdd06919273", stadium: "pd62ffc05a3", bowl: "p3c87f58b41", dark: "pf8b5af5da0" };
+{ const i0 = vmImg; vmImg = function (src) { const s = String(src || ""); if (!/^(cut|sc):/.test(s)) return i0(src); let e = VMIMG.get(s); if (e) return e.im; e = { im: null }; VMIMG.set(s, e);
+    if (VMIMG.size > 260) { for (const [k] of VMIMG) if (/^(cut|sc):/.test(k) && k !== s) { VMIMG.delete(k); break; } }
+    const j = JSON.parse(s.slice(s.indexOf(":") + 1)); e.p = (s[0] === "c" ? vmMakeCut(j) : vmMakeScene(j)).then(c => { e.im = c; VM.on && vmPaint(); }, x => { e.bad = 1; console.warn("video picture", x); }); return null; }; }
+async function vmMakeCut(j) { await kcReady; const c = document.createElement("canvas"), M = Math.round(j.w * .06); c.width = j.w + 2 * M; c.height = j.h + M; const x = c.getContext("2d"); x.translate(M, M); x._m = M; await drawCut(x, j.w, j.h, Object.assign({ cut: 1 }, j.op), Object.assign({}, theme()), null); return c; }
+async function vmMakeScene(j) { const c = document.createElement("canvas"), W = c.width = j.w, H = c.height = j.h, x = c.getContext("2d"); x.fillStyle = j.b; x.fillRect(0, 0, W, H); const im = await img(`studio-lib/p/${VMPH[j.ph] || VMPH.crowd}.webp`);
+  if (im) { const k = Math.max(W / im.width, H / im.height); x.drawImage(im, (W - im.width * k) / 2, (H - im.height * k) * .4, im.width * k, im.height * k); x.globalCompositeOperation = "saturation"; x.fillStyle = "#808080"; x.fillRect(0, 0, W, H); x.globalCompositeOperation = "multiply"; x.fillStyle = mix(j.a, "#ffffff", .12); x.fillRect(0, 0, W, H); x.globalCompositeOperation = "source-over"; }
+  if (j.c) { x.save(); x.beginPath(); x.moveTo(W * .58, 0); x.lineTo(W, 0); x.lineTo(W, H); x.lineTo(W * .42, H); x.clip(); x.fillStyle = j.d || "#000"; x.fillRect(0, 0, W, H); if (im) { const k = Math.max(W / im.width, H / im.height); x.drawImage(im, (W - im.width * k) / 2, (H - im.height * k) * .4, im.width * k, im.height * k); x.globalCompositeOperation = "saturation"; x.fillStyle = "#808080"; x.fillRect(0, 0, W, H); x.globalCompositeOperation = "multiply"; x.fillStyle = mix(j.c, "#ffffff", .12); x.fillRect(0, 0, W, H); } x.restore(); }
+  const g = x.createLinearGradient(0, 0, 0, H), a = (h, o) => { const [r, q, b] = rgb(toHex(h)); return `rgba(${r},${q},${b},${o})`; }; g.addColorStop(0, a(j.a, j.c ? .1 : .82)); g.addColorStop(.42, a(j.a, j.c ? 0 : .3)); g.addColorStop(1, a(j.c ? "#000000" : j.b, .96)); x.fillStyle = g; x.fillRect(0, 0, W, H); return c; }
+const vmScKey = (c, W, H) => "sc:" + JSON.stringify({ a: c.c1, b: c.c2 || "#000000", c: c.c3 || "", d: c.c4 || "", ph: c.sc, w: Math.round(W * .7), h: Math.round(H * .7) });
+const VMX2 = n => `studio-lib/x/${n}.webp`;
+const vmSceneSrcs = () => VM.vp ? VM.vp.clips.filter(c => c.kind === "color" && c.sc).flatMap(c => [vmScKey(c, vmW(), vmH()), VMX2("shafts"), VMX2("embers")]) : [];
+{ const r0 = vmImgReady; vmImgReady = async function (l) { return r0([...new Set(l.concat(vmSceneSrcs()))]); }; }
+{ const s0 = vmOvSrcs; vmOvSrcs = function (o) { const l = s0(o); if (o.k === "cut") l.push(vmCutKey(o, vmW())); return l; }; }
+const vmCutKey = (o, W) => { const w = Math.round((o.w || .9) * W), h = Math.round(w * (o.asp || 1.15)); return "cut:" + JSON.stringify({ w, h, op: Object.assign({ src: cutSrc(o.pid), fsz: .36, cy: .29, fade: .22 }, o.co || {}) }); };
+VMK.cut = (ctx, o, W, H, p, meas) => { const w = Math.round((o.w || .9) * W), h = Math.round(w * (o.asp || 1.15)); if (meas) return { w, h }; const im = vmImg(vmCutKey(o, W)); if (im) { const M = Math.round(w * .06); ctx.drawImage(im, -w / 2 - M, -h / 2 - M, w + 2 * M, h + M); } return { w, h }; };
+VMK.shade = (ctx, o, W, H, p, meas) => { const w = W, h = (o.h || .5) * H; if (meas) return { w, h }; const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2), [r, q, b] = rgb(toHex(o.col || "#000000")); g.addColorStop(0, `rgba(${r},${q},${b},0)`); g.addColorStop(.7, `rgba(${r},${q},${b},.92)`); g.addColorStop(1, `rgba(${r},${q},${b},1)`); ctx.fillStyle = g; ctx.fillRect(-w / 2, -h / 2, w, h); return { w, h }; };
+
+/* ---------- picture in picture: a second video or picture over the main track ---------- */
+let VMGET = null; const vmPipRow = o => { const m = VM.vp.media[o.mid] || {}, sp = o.speed || 1; return { c: { id: o.id, kind: m.kind || "video", mid: o.mid, in: o.in || 0, out: (o.in || 0) + o.d * sp, speed: sp, vol: o.vol ?? 1, mute: !!o.mute }, i: 1e9, s: o.s, e: o.s + o.d, d: o.d, tr: 0 }; };
+function vmLayA() { return vmLay().concat(VM.vp.ovs.filter(o => o.k === "pip").map(vmPipRow)); }
+VMK.pip = (ctx, o, W, H, p, meas) => { const im = VMGET && VMGET(vmPipRow(o)), m = VM.vp.media[o.mid] || {}, iw = im ? im.videoWidth || im.displayWidth || im.naturalWidth || im.width : m.w || 16, ih = im ? im.videoHeight || im.displayHeight || im.naturalHeight || im.height : m.h || 9, w = (o.w || .42) * W, h = o.shape === "circle" ? w : w * ih / iw; if (meas) return { w, h };
+  ctx.save(); const path = () => { if (o.shape === "circle") { ctx.beginPath(); ctx.arc(0, 0, w / 2, 0, 7); } else vmRR(ctx, -w / 2, -h / 2, w, h, (o.rad ?? 5) * w / 100); };
+  if (o.bw !== 0) { path(); ctx.strokeStyle = o.bc || "#FFFFFF"; ctx.lineWidth = (o.bw || .012) * W * 2; ctx.stroke(); } path(); ctx.clip(); if (im) { const k = Math.max(w / iw, h / ih); ctx.drawImage(im, -iw * k / 2, -ih * k / 2, iw * k, ih * k); } else { ctx.fillStyle = "#1d1730"; ctx.fillRect(-w / 2, -h / 2, w, h); } ctx.restore(); return { w, h }; };
+{ const f0 = vmFrame; vmFrame = function (ctx, t, W, H, get) { VMGET = get; try { return f0(ctx, t, W, H, get); } finally { if (get !== vmPrevSrc) VMGET = vmPrevSrc; } }; }
+
+/* ---------- clips: camera moves, looks, living scenes ---------- */
+function vmScene(ctx, c, t, r, W, H) { const im = vmImg(vmScKey(c, W, H)), q = clamp((t - r.s) / r.d, 0, 1); if (!im) { ctx.fillStyle = c.c2 || "#000"; ctx.fillRect(0, 0, W, H); return; } const z = 1.02 + .09 * q; ctx.drawImage(im, W * (1 - z) / 2, H * (1 - z) / 2, W * z, H * z);
+  const sh = vmImg(VMX2("shafts")), em = vmImg(VMX2("embers")); ctx.save(); ctx.globalCompositeOperation = "screen"; if (sh) { ctx.globalAlpha = .26 + .08 * Math.sin(t * 1.3); ctx.translate(W / 2, 0); ctx.rotate(Math.sin(t * .5) * .05); ctx.drawImage(sh, -W * .62, -H * .06, W * 1.24, H * .8); ctx.setTransform(ctx.getTransform().inverse().multiply(ctx.getTransform())); } ctx.restore();
+  if (em) { ctx.save(); ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = .55; const eh = Math.max(H, W * em.naturalHeight / em.naturalWidth), y = -((t * .05) % 1) * eh; ctx.drawImage(em, 0, y, W, eh); ctx.drawImage(em, 0, y + eh, W, eh); ctx.restore(); } }
+{ const d0 = vmDrawClip; vmDrawClip = function (ctx, r, t, W, H, src) { const c = r.c, lk = VM_LK[c.look], q = clamp((t - r.s) / r.d, 0, 1), k = c.moa ?? .12; let z = 1, x = 0, y = 0, a = 0;
+    if (c.mo === "in") z = 1 + k * q; if (c.mo === "out") z = 1 + k * (1 - q); if (c.mo === "left" || c.mo === "right") { z = 1 + k; x = (c.mo === "left" ? 1 : -1) * W * k * (.5 - q) * .98; }
+    if (c.mo === "punch") { const b = VM.vp.beats, last = b.length ? b.filter(v => v <= t).pop() ?? r.s : r.s + Math.floor((t - r.s) / .5) * .5; z = 1 + k * Math.pow(1 - clamp((t - last) / .32, 0, 1), 2); }
+    if (c.mo === "shake") { z = 1 + k * .7; const w = W * k * .16; x = w * (Math.sin(t * 5.1) + .6 * Math.sin(t * 9.7 + 1)); y = w * (Math.cos(t * 4.3) + .6 * Math.sin(t * 11.3)); a = .006 * Math.sin(t * 3.7); }
+    ctx.save(); if (z !== 1 || x || y || a) { ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); ctx.translate(W / 2 + x, H / 2 + y); ctx.rotate(a); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2); }
+    if (c.kind === "color" && c.sc) { if (VMFILT && lk) ctx.filter = `brightness(${lk.br}) contrast(${lk.ct}) saturate(${lk.sat})`; vmScene(ctx, c, t, r, W, H); if (VMFILT && lk) ctx.filter = "none"; } else d0(ctx, lk ? Object.assign({}, r, { c: Object.assign({}, c, { br: (c.br ?? 1) * lk.br, ct: (c.ct ?? 1) * lk.ct, sat: (c.sat ?? 1) * lk.sat }) }) : r, t, W, H, src); ctx.restore(); if (lk) { const al = ctx.globalAlpha; if (al > .5) vmLookOver(ctx, c.look, t, W, H); } }; }
+{ const m0 = vmDrawMain, NEW = new Set(["flash", "blur", "push", "wipe", "spin", "glitch"]); vmDrawMain = function (ctx, t, W, H, get) { const act = vmLay().filter(r => t >= r.s && t < r.e), B = act[act.length - 1], k = act.length > 1 ? (B.c.tr || {}).k : ""; if (!NEW.has(k)) return m0(ctx, t, W, H, get);
+    const A = act[act.length - 2], q = clamp((t - B.s) / Math.max(.01, B.tr), 0, 1), e = EZ.io(q), dr = (R, fn) => { ctx.save(); fn && fn(); vmDrawClip(ctx, R, t, W, H, get(R)); ctx.restore(); }, mid = Math.sin(Math.PI * q); ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
+    if (k === "flash") { dr(q < .5 ? A : B); ctx.fillStyle = `rgba(255,255,255,${Math.pow(mid, .7).toFixed(3)})`; ctx.fillRect(0, 0, W, H); }
+    else if (k === "push") { dr(A, () => ctx.translate(0, -e * H)); dr(B, () => ctx.translate(0, (1 - e) * H)); }
+    else if (k === "wipe") { dr(A); dr(B, () => { const x = W * 1.3 * e - W * .15; ctx.beginPath(); ctx.moveTo(-W, 0); ctx.lineTo(x + W * .15, 0); ctx.lineTo(x - W * .15, H); ctx.lineTo(-W, H); ctx.clip(); }); }
+    else if (k === "spin") { const R = q < .5 ? A : B, a = q < .5 ? e * 1.2 : (e - 1) * 1.2, s = 1 + mid * .9; dr(R, () => { ctx.translate(W / 2, H / 2); ctx.rotate(a); ctx.scale(s, s); ctx.translate(-W / 2, -H / 2); }); }
+    else if (k === "blur") { const cv = vmBuf(W, H), x = cv.getContext("2d"), s = Math.max(.03, 1 - mid * .97); const sw = Math.max(8, Math.round(W * .5 * s)), sh = Math.max(8, Math.round(H * .5 * s)); x.setTransform(sw / W, 0, 0, sh / H, 0, 0); vmDrawClip(x, A, t, W, H, get(A)); x.globalAlpha = q; if (q > .5) x.globalAlpha = 1; if (q > .25) vmDrawClip(x, B, t, W, H, get(B)); x.globalAlpha = 1; ctx.imageSmoothingQuality = "high"; ctx.drawImage(cv, 0, 0, sw, sh, 0, 0, W, H); }
+    else { const R = q < .5 ? A : B; dr(R); const cv = vmBuf(W, H), x = cv.getContext("2d"), n = Math.floor(t * 30); x.setTransform(.5, 0, 0, .5, 0, 0); vmDrawClip(x, R, t, W, H, get(R)); let s = (n * 7919 + 13) % 2147483647; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 14; i++) { const y = rnd() * H, h = rnd() * H * .07 + 4, dx = (rnd() - .5) * W * .3 * mid; ctx.drawImage(cv, 0, y / 2, W / 2, h / 2, dx, y, W, h); } ctx.save(); ctx.globalCompositeOperation = "screen"; ctx.globalAlpha = .5 * mid; ctx.fillStyle = n % 2 ? "#ff0040" : "#00e0ff"; for (let i = 0; i < 5; i++) ctx.fillRect(0, rnd() * H, W, rnd() * H * .03); ctx.restore(); } }; }
+let VMBF = null; function vmBuf(W, H) { const w = Math.round(W * .5), h = Math.round(H * .5); if (!VMBF || VMBF.width !== w || VMBF.height !== h) { VMBF = document.createElement("canvas"); VMBF.width = w; VMBF.height = h; } return VMBF; }
+// a slow drift on overlays, so nothing stands dead still
+{ const o0 = vmDrawOv; vmDrawOv = function (ctx, o, t, W, H) { const tl = t - o.s; if (!o.fl || tl < 0 || tl >= o.d) return o0(ctx, o, t, W, H); const q = tl / o.d, z = 1 + o.fl * q; ctx.save(); ctx.translate(o.x * W, o.y * H); ctx.scale(z, z); ctx.translate(-o.x * W + (o.dx || 0) * W * q, -o.y * H); o0(ctx, o, t, W, H); ctx.restore(); }; }
+
+/* ---------- freeze frame ---------- */
+async function vmFreeze() { const r = vmLay().filter(r => VM.t >= r.s && VM.t < r.e).pop(), vp = VM.vp; if (!r || r.c.kind !== "video") { toast("Put the playhead on a video clip first"); return; } vmPlay(false); const t = VM.t, src = (await vmStillSources(t)).get(r.c.id); if (!src) { toast("That frame could not be read"); return; }
+  const c = document.createElement("canvas"); c.width = src.videoWidth || src.naturalWidth; c.height = src.videoHeight || src.naturalHeight; c.getContext("2d").drawImage(src, 0, 0); const b = await new Promise(ok => c.toBlob(ok, "image/jpeg", .95)), m = b && await vmAddFile(new File([b], "Freeze frame.jpg", { type: "image/jpeg" })); if (!m) return;
+  const cl = vmClipFor(m), o = r.c; Object.assign(cl, { dur: 1.5, fit: o.fit, fx: o.fx, fy: o.fy, zoom: o.zoom, look: o.look, kb: false, mo: "in", tr: { k: "cut" } }); let i = vp.clips.indexOf(o); if (t > r.s + .08 && t < r.e - .08) { const n = clone(o); n.id = vmId(); const st = o.in + (t - r.s) * (o.speed || 1); o.out = st; n.in = st; n.tr = { k: "cut" }; vp.clips.splice(i + 1, 0, cl, n); } else vp.clips.splice(t > r.s + .08 ? i + 1 : i, 0, cl); vmChanged("Freeze frame"); vmSelect({ ty: "clip", id: cl.id }); toast("Frozen for 1.5 seconds. Drag its end to change that"); }
+{ const a0 = vmAct; vmAct = function (a) { if (a === "freeze") return vmFreeze(); return a0(a); }; }
+
+/* ---------- panels ---------- */
+{ const p0 = vmPClip; vmPClip = function (c) { const h = p0(c), fx = vSec("Look and movement", `<div class="fld"><span>Look</span><div class="vlooks">${VM_LOOK.map(([k, l]) => `<button type="button" class="vlook lk-${k || "none"}" data-vset="look" data-v='${JSON.stringify(k)}' aria-pressed="${(c.look || "") === k}"><i></i>${l}</button>`).join("")}</div></div><div class="fld"><span>Camera</span><div class="vmoves">${VM_MO.map(([k, l]) => `<button type="button" class="vchip" data-vset="mo" data-v='${JSON.stringify(k)}' aria-pressed="${(c.mo || "") === k}">${l}</button>`).join("")}</div></div>${c.mo ? vR("Strength", "moa", c.moa ?? .12, .03, .4, .01, "pct") : ""}<button type="button" class="btn sm ghost" data-vpa="lookall">Use on every clip</button>${c.kind === "video" ? `<button type="button" class="btn sm" data-vpa="freeze">Freeze this frame</button>` : ""}${c.kind !== "color" ? `<button type="button" class="btn sm" data-vpa="topip">Make it picture in picture</button>` : ""}`, "look"), at = h.indexOf('<details class="sec"', h.indexOf("</details>") + 1); return at > 0 ? h.slice(0, at) + fx + h.slice(at) : h + fx; }; }
+{ const p0 = vmPOv; vmPOv = function (o) { const cut = h => h.slice(h.indexOf("</details>") + 10); if (o.k === "pip") { const m = VM.vp.media[o.mid] || {}; return vSec("Picture in picture", `<p class="vmeta">${vmE(m.name || "")}</p>${vR("Size", "w", o.w || .42, .1, 1.2, .01, "pct")}<div class="fld"><span>Shape</span>${vSeg("shape", [["", "Rounded"], ["circle", "Circle"]], o.shape || "")}</div>${vR("Border", "bw", o.bw ?? .012, 0, .04, .002, "pct")}${vCol("Border colour", "bc", o.bc || "#FFFFFF")}${m.kind === "video" ? `${vNum("Start in source", "in", o.in || 0, .05)}<div class="fld"><span>Speed</span><div class="vmoves">${VM_SPEEDS.map(v => `<button type="button" class="vchip" data-vset="speed" data-v="${v}" aria-pressed="${(o.speed || 1) === v}">${v}x</button>`).join("")}</div></div>${vR("Volume", "vol", o.vol ?? 1, 0, 1, .01, "pct")}` : ""}`, "pip") + cut(p0(o)); }
+    if (o.k === "cut") { const c = o.co || {}, e = c.out ? "out" : c.rim ? "rim" : c.glow ? "glow" : "none", l = c.duo ? "duo" : c.gray ? "bw" : "col"; return vSec("Player", `<p class="vmeta">${vmE((P(o.pid) || {}).full || "")} · keep the photo credit in the video</p>${vR("Size", "w", o.w || .9, .2, 2, .01, "pct")}${vR("Face size", "co.fsz", c.fsz || .36, .15, .8, .01, "pct")}<div class="fld"><span>Colours</span><div class="vmoves">${[["col", "Original"], ["bw", "Black and white"], ["duo", "Two colours"]].map(([k, n]) => `<button type="button" class="vchip" data-vpa="cl:${k}" aria-pressed="${l === k}">${n}</button>`).join("")}</div></div><div class="fld"><span>Edge</span><div class="vmoves">${[["none", "None"], ["out", "Outline"], ["rim", "Light"], ["glow", "Glow"]].map(([k, n]) => `<button type="button" class="vchip" data-vpa="ce:${k}" aria-pressed="${e === k}">${n}</button>`).join("")}</div></div>${vR("Fade at the bottom", "co.fade", c.fade ?? .22, 0, .7, .01, "pct")}`, "cut") + cut(p0(o)); }
+    return p0(o); }; }
+{ const c0 = vmPropClick; vmPropClick = async function (e) { const b = e.target.closest("button"), a = b && b.dataset.vpa, o = vmSelObj(), vp = VM.vp; if (!a || !o) return c0(e);
+    if (a === "freeze") return vmFreeze(); if (a === "lookall") { vp.clips.forEach(c => { c.look = o.look; c.mo = o.mo; c.moa = o.moa; }); vmChanged("Look"); toast("Same look on every clip"); return; }
+    if (a === "topip") { const r = vmLay().find(r => r.c === o), i = vp.clips.indexOf(o); vp.clips.splice(i, 1); const n = vmAddOv({ k: "pip", mid: o.mid, in: o.in || 0, speed: o.speed || 1, vol: o.vol ?? 1, mute: o.mute, w: .42, x: .74, y: .24, s: vp.clips.length && r ? Math.min(r.s, VM.t) : 0, d: r ? r.d : 3, an: { in: "pop", out: "fade" } }); vmChanged("Picture in picture"); vmSelect({ ty: "ov", id: n.id }); return; }
+    const m = a.match(/^(cl|ce):(\w+)$/); if (m) { const c = o.co = Object.assign({}, o.co), T = vmTheme(); if (m[1] === "cl") { c.gray = m[2] === "bw" ? 1 : 0; c.duo = m[2] === "duo" ? 1 : 0; if (c.duo) { c.d1 = T.b; c.d2 = T.a; } } else { c.out = m[2] === "out" ? 10 : 0; c.oc = "#ffffff"; c.rim = m[2] === "rim" ? T.a : ""; c.glow = m[2] === "glow" ? T.a : ""; } vmChanged("Player"); return; }
+    return c0(e); }; }
+{ const i = VM_TABS.findIndex(x => x[0] === "txt"); VM_TABS.splice(i, 0, ["cuts", "Players"]); VIC.cuts = SV_('<circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 3.5-8 8-8s8 3 8 8"/>'); }
+let VMCQ = ""; { const l0 = vmLeft; vmLeft = function () { l0(); if (VM.tab !== "cuts") return; const b = $("vLpb"); if (!b) return; if (!CUTS.size) { b.innerHTML = `<p class="hint">Loading players…</p>`; kcReady.then(() => VM.tab === "cuts" && vmLeft()); return; } const q = nrm(VMCQ.trim()), l = CUTORD.map(id => P(id)).filter(p => p && (!q || nrm(p.full + " " + p.team).includes(q))).slice(0, 60);
+    b.innerHTML = `${searchBox("vCq", "Search a player or club", VMCQ)}<p class="hint">Players without background, added at the playhead with their photo credit.</p><div class="fcg cutg">${l.map(p => `<button type="button" class="fc" data-vcut="${p.id}"><img src="${cutSrc(p.id)}" alt="" loading="lazy"><b>${vmE(p.name || p.full)}</b><small>${vmE(p.team)}</small></button>`).join("")}</div>`; }; }
+{ const c0 = vmLeftClick; vmLeftClick = async function (e) { const b = e.target.closest("[data-vcut]"); if (!b) return c0(e); const id = +b.dataset.vcut, o = vmAddOv(vmCutOv(id, { s: VM.t, d: 3 })); vmCreditOv(cutCredit(id), o.s, o.d); vmChanged("Player"); vmSelect({ ty: "ov", id: o.id }); };
+  const i0 = vmLeftInput; vmLeftInput = function (e) { if (e.target.id !== "vCq") return i0(e); VMCQ = e.target.value; clearTimeout(vmLeftInput.t); vmLeftInput.t = setTimeout(() => { const v = VMCQ; vmLeft(); const i = $("vCq"); if (i) { i.focus(); i.setSelectionRange(v.length, v.length); } }, 160); }; }
+
+/* ---------- films ---------- */
+const vmTall = () => vmH() > vmW() * 1.2;
+function vmCutOv(pid, o = {}) { const W = vmW(), H = vmH(), t = vmTall(), h = t ? .72 : .94, asp = 1.15, w = o.w || Math.min(t ? 1.12 : .62, h * H / asp / W); return Object.assign({ k: "cut", pid: +pid, w, asp, x: .5, y: 1 - w * W * asp / 2 / H + (t ? -.055 : .012), fl: .05, co: Object.assign({ rim: "#ffffff", rw: .014 }, t ? { fsz: .3, cy: .27, fade: .3 } : {}), nm: (P(pid) || {}).full || "Player", an: { in: "rise", di: .55, out: "fade", do: .25 } }, o, { w }, o.co && t ? { co: Object.assign({ fsz: .3, cy: .27, fade: .3 }, o.co) } : {}); }
+function vmFs(txt, ff, w, max) { const c = vmMeasCtx(); c.font = `400 100px "${ff}"`; const m = c.measureText(txt).width / 100; return Math.min(max || 900, w * 1080 / Math.max(.2, m) * .97); } // font size (at 1080 wide) that fills w of the width
+const vmBig = (txt, o) => { const T = "Anton", u = String(txt).toUpperCase(), max = o.max || (vmTall() ? 640 : 300); return Object.assign({ k: "text", txt: u, ff: T, fw: 400, fs: vmFs(u, T, o.w || .92, max), col: "#FFFFFF", x: .5, y: .25, lh: 1.05, fl: .03, an: { in: "zoom", di: .4, out: "fade", do: .2 } }, o, { w: 1.4 }); };
+const vmSm = (txt, o) => Object.assign({ k: "text", txt, ff: "Barlow Condensed", fw: 700, fs: vmTall() ? 58 : 34, col: "#FFFFFF", x: .5, w: .86, an: { in: "fade", di: .3, out: "fade", do: .2 } }, o);
+function vmSc(id, name, d, ph, id2, name2) { const [a, b] = vmTeamCols(id, name), c = { id: vmId(), kind: "color", c1: a, c2: b, dur: d, sc: ph || "crowd", tr: { k: "cut" } }; if (id2) { const [x, y] = vmTeamCols(id2, name2); c.c3 = x === a ? "#1c1c22" : x; c.c4 = y; } return c; }
+const vmAcc = (id, name) => { const h = clubHex(id), k = h.find(c => lum(c) > .38 && c.toLowerCase() !== "#ffffff"); return k || "#FFE600"; };
+const vmPush = (c, tr, d) => { if (VM.vp.clips.length) { c.tr = { k: tr || "flash", d: d || .3 }; c.dur += d || .3; } VM.vp.clips.push(c); VM.ver++; const r = vmLay().slice(-1)[0]; return { s: r.s + (r.tr || 0) * .5, d: r.d - (r.tr || 0) * .5 }; };
+const vmRank = (k, p) => { const i = ranked(k, PL.filter(q => q.lg === p.lg && q.min >= 300)).findIndex(r => r[0].id === p.id); return i >= 0 && i < 20 ? `${ord(i + 1)} in ${/league|bundesliga|eredivisie|championship|division|liga portugal|primeira/i.test(compName(p.lg)) && !/^(la ?liga|serie|ligue)/i.test(compName(p.lg)) ? "the " : ""}${compName(p.lg)}` : `${compName(p.lg)}, ${SEASON}`; };
+const vmKeys4 = p => (p.pos === "G" || /goal/i.test(POSN[p.pos] || "") ? ["cs", "sv", "r", "apps"] : /def/i.test(POSN[p.pos] || "") ? ["r", "tk", "g", "a", "apps"] : ["g", "a", "r", "kp", "apps"]).filter(k => ST[k] && SV(k, p) != null && SV(k, p) > 0);
+async function vmBuildSpot(d) { const p = P(d.p); await kcReady; if (!p || !CUTS.has(+p.id)) throw new Error("we have no cut-out photo of this player yet. Pick another player"); await vmFlowFresh(`${p.full}: player film`); const T = vmTall(), acc = vmAcc(p.teamId, p.team), last = p.full.split(" ").slice(-1)[0], len = [];
+  let r = vmPush(vmSc(p.teamId, p.team, 3.2)); vmAddOv(vmBig(last, { s: r.s, d: r.d, lane: 0, x: T ? .5 : .32, y: T ? .2 : .42, w: T ? .84 : .54 })); vmAddOv(vmCutOv(p.id, { s: r.s + .25, d: r.d - .25, lane: 1, x: T ? .5 : .76 })); vmAddOv({ k: "shade", x: .5, y: .84, h: .34, col: "#000000", s: r.s, d: r.d, lane: 2, an: {} }); vmAddOv(vmSm(p.full, { s: r.s + .7, d: r.d - .7, lane: 3, x: T ? .5 : .32, y: T ? .705 : .7, fs: T ? 104 : 58, fw: 800 })); vmAddOv(vmSm(`${p.team} · ${SEASON}`, { s: r.s + .95, d: r.d - .95, lane: 4, x: T ? .5 : .32, y: T ? .755 : .79, col: acc }));
+  const ks = vmKeys4(p).slice(0, 3); ks.forEach((k, i) => { r = vmPush(vmSc(p.teamId, p.team, 2.5, i % 2 ? "stadium" : "dark"), i % 2 ? "whip" : "flash", .28); const v = fmtV(k, SV(k, p)), nx = T ? .5 : i % 2 ? .7 : .3; vmAddOv(vmBig(v, { s: r.s, d: r.d, lane: 0, y: T ? (/\./.test(v) ? .2 : .25) : .36, x: nx, w: T ? .84 : .42, max: T ? (/\./.test(v) ? 480 : 700) : 460, col: acc, an: { in: "count", di: .7, out: "fade", do: .2 } })); vmAddOv(vmCutOv(p.id, { s: r.s + .1, d: r.d - .1, lane: 1, x: T ? (i % 2 ? .42 : .58) : i % 2 ? .27 : .73, dx: i % 2 ? .04 : -.04, co: { gray: 1, ct: 26, rim: acc, rw: .016 }, an: { in: i % 2 ? "left" : "right", di: .4, out: "fade", do: .2 } })); vmAddOv({ k: "shade", x: .5, y: .84, h: .34, col: "#000000", s: r.s, d: r.d, lane: 2, an: {} }); vmAddOv(vmBig(ST[k][0], { s: r.s + .4, d: r.d - .4, lane: 3, x: nx, y: T ? .7 : .71, w: T ? .8 : .42, max: T ? 150 : 90, an: { in: "rise", di: .35, out: "fade", do: .2 } })); vmAddOv(vmSm(vmRank(k, p), { s: r.s + .6, d: r.d - .6, lane: 4, x: nx, y: T ? .76 : .81 })); });
+  r = vmPush(vmSc(p.teamId, p.team, 3.4), "zoom", .3); vmAddOv(vmCutOv(p.id, { s: r.s, d: r.d, lane: 1, x: T ? .5 : .25, an: { in: "grow", di: .5, out: "none" } })); vmAddOv({ k: "shade", x: .5, y: .75, h: .55, col: "#000000", s: r.s, d: r.d, lane: 2, an: {} }); vmAddOv(vmBig(last, { s: r.s + .2, d: r.d - .2, lane: 3, x: T ? .5 : .68, y: T ? .69 : .46, w: T ? .84 : .54, max: T ? 280 : 300, an: { in: "rise", di: .4, out: "none" } })); vmAddOv(vmSm(ks.map(k => `${fmtV(k, SV(k, p))} ${ST[k][0].toLowerCase()}`).join(" · "), { s: r.s + .6, d: r.d - .6, lane: 4, x: T ? .5 : .68, y: T ? .76 : .68, w: T ? .86 : .56, col: acc, an: { in: "fade", di: .4, out: "none" } }));
+  vmCreditOv(cutCredit(p.id), 0, vmMainEnd()); await vmFlowMusic(d, vmMainEnd()); }
+async function vmBuildDuel(d) { const p = P(d.p), q = P(d.p2); await kcReady; if (!p || !q || !CUTS.has(+p.id) || !CUTS.has(+q.id)) throw new Error("we need a cut-out photo of both players. Pick another player"); const L = x => x.full.split(" ").slice(-1)[0]; await vmFlowFresh(`${L(p)} or ${L(q)}?`); const T = vmTall(), sc = (n, ph) => vmSc(p.teamId, p.team, n, ph, q.teamId === p.teamId ? -1 : q.teamId, q.team), side = (pid, l, o) => vmCutOv(pid, Object.assign({ w: T ? .98 : .5, x: l ? .24 : .76, y: 0 }, o)), put = (o) => { o.y = o.yy || 1 - o.w * vmW() * o.asp / 2 / vmH() + (T ? -.06 : .01); return vmAddOv(o); };
+  let r = vmPush(sc(3)); put(side(p.id, 1, { s: r.s, d: r.d, lane: 0, an: { in: "left", di: .45, out: "fade", do: .2 } })); put(side(q.id, 0, { s: r.s + .15, d: r.d - .15, lane: 1, an: { in: "right", di: .45, out: "fade", do: .2 } })); vmAddOv({ k: "shade", x: .5, y: .84, h: .34, col: "#000000", s: r.s, d: r.d, lane: 2, an: {} }); vmAddOv(vmBig("VS", { s: r.s + .55, d: r.d - .55, lane: 3, y: T ? .26 : .3, w: .3, max: T ? 300 : 180, col: "#FFE600", st: 3, stc: "#000000", an: { in: "zoom", di: .3, out: "fade", do: .2 } })); vmAddOv(vmBig(`${L(p)} or ${L(q)}?`, { s: r.s + .8, d: r.d - .8, lane: 4, y: T ? .725 : .82, w: .84, max: T ? 190 : 110, an: { in: "rise", di: .35, out: "fade", do: .2 } }));
+  const ks = ["g", "a", "r", "kp", "tk", "min"].filter(k => ST[k] && SV(k, p) != null && SV(k, q) != null).slice(0, T ? 5 : 4), each = .85; r = vmPush(sc(1 + ks.length * each + 1.2, "dark"), "whip", .3); [[p.id, 1], [q.id, 0]].forEach(([id, l]) => put(side(id, l, { s: r.s, d: r.d, lane: 0, op: .3, w: T ? 1.15 : .56, co: { gray: 1, ct: 20 }, an: { in: "fade", di: .4, out: "fade", do: .2 } }))); vmAddOv(vmBig(L(p), { s: r.s, d: r.d, lane: 0, x: .25, y: T ? .16 : .13, w: .42, max: T ? 120 : 80, an: { in: "drop", di: .3, out: "fade" } })); vmAddOv(vmBig(L(q), { s: r.s, d: r.d, lane: 1, x: .75, y: T ? .16 : .13, w: .42, max: T ? 120 : 80, an: { in: "drop", di: .3, out: "fade" } }));
+  ks.forEach((k, i) => { const y = (T ? .27 : .31) + i * (T ? .108 : .155), s = r.s + .4 + i * each, a = SV(k, p), b = SV(k, q), len = r.s + r.d - s, w1 = k !== "min" && a > b, w2 = k !== "min" && b > a, fs = T ? 150 : 78; [[a, .22, w1], [b, .78, w2]].forEach(([v, x, w], j) => vmAddOv(vmBig(fmtV(k, v), { s, d: len, lane: 2 + i * 3 + j, x, y, w: .34, max: fs, col: w ? "#FFE600" : "#FFFFFF", an: { in: "count", di: .5, out: "fade" } }))); vmAddOv(vmSm(ST[k][0], { s, d: len, lane: 4 + i * 3, y, w: .3, fs: T ? 48 : 30 })); });
+  r = vmPush(sc(2.8), "flash", .28); put(side(p.id, 1, { s: r.s, d: r.d, lane: 0, w: T ? 1.02 : .52, an: { in: "grow", di: .4, out: "none" } })); put(side(q.id, 0, { s: r.s, d: r.d, lane: 1, w: T ? 1.02 : .52, an: { in: "grow", di: .4, out: "none" } })); vmAddOv({ k: "shade", x: .5, y: .8, h: .42, col: "#000000", s: r.s, d: r.d, lane: 2, an: {} }); vmAddOv(vmBig("Who are you taking?", { s: r.s + .3, d: r.d - .3, lane: 3, y: T ? .69 : .76, w: .84, max: T ? 210 : 110, an: { in: "rise", di: .35, out: "none" } })); vmAddOv(vmSm("Tell us in the comments", { s: r.s + .7, d: r.d - .7, lane: 4, y: T ? .755 : .87, an: { in: "fade", out: "none" } }));
+  vmCreditOv([...new Set([cutCredit(p.id), cutCredit(q.id)])].join(" · "), 0, vmMainEnd()); await vmFlowMusic(d, vmMainEnd()); }
+{ const t0 = vmBuildTop5; vmBuildTop5 = async function (d) { await kcReady; const top = ranked(d.k, PL.filter(p => p.lg === d.lg && p.min >= 600)).slice(0, 5); if (top.length < 5 || top.filter(([p]) => CUTS.has(+p.id)).length < 3) return t0(d);
+    await vmFlowFresh(`Top 5: ${ST[d.k][0]} · ${compName(d.lg)}`); const T = vmTall(), cr = [], one = top[0][0]; let r = vmPush(vmSc(one.teamId, one.team, 2.6, "bowl")); vmAddOv(vmBig("Top 5", { s: r.s, d: r.d, lane: 0, y: T ? .4 : .36, w: .86, max: T ? 560 : 300 })); vmAddOv(vmBig(ST[d.k][0], { s: r.s + .4, d: r.d - .4, lane: 1, y: T ? .56 : .66, w: .8, max: T ? 190 : 110, col: "#FFE600", an: { in: "rise", di: .35, out: "fade" } })); vmAddOv(vmSm(`${compName(d.lg)} · ${SEASON}`, { s: r.s + .7, d: r.d - .7, lane: 2, y: T ? .64 : .78 }));
+    for (let i = 4; i >= 0; i--) { const [p, v] = top[i], acc = vmAcc(p.teamId, p.team), has = CUTS.has(+p.id), F = has ? null : await facesGet(), face = F && F.p && F.p[p.id]; r = vmPush(vmSc(p.teamId, p.team, i ? 2.9 : 3.8, i % 2 ? "crowd" : "stadium"), i ? (i % 2 ? "whip" : "push") : "flash", .28); vmAddOv(vmBig(String(i + 1), { s: r.s, d: r.d, lane: 0, x: T ? .5 : .27, y: T ? .2 : .36, w: T ? .8 : .4, max: T ? 700 : 400, col: acc })); if (has) { vmAddOv(vmCutOv(p.id, { s: r.s + .15, d: r.d - .15, lane: 1, x: T ? .5 : .74 })); cr.push([p.id, r]); } else vmAddOv(vmDataOv("pcard", { kick: compName(p.lg), name: p.full, sub: p.team, tid: p.teamId, r: r1(p.r), face: face ? `pf/${+p.id}.jpg` : "", credit: face ? faceCredit(F, p.id) : "", stats: [] }, { s: r.s + .15, d: r.d - .15, lane: 1, y: .44, x: T ? .5 : .74, w: T ? .8 : .4 }));
+      vmAddOv({ k: "shade", x: .5, y: .82, h: .38, col: "#000000", s: r.s, d: r.d, lane: 2, an: {} }); vmAddOv(vmBig(p.full.split(" ").slice(-1)[0], { s: r.s + .4, d: r.d - .4, lane: 3, x: T ? .5 : .27, y: T ? .69 : .72, w: T ? .84 : .44, max: T ? 230 : 130, an: { in: "rise", di: .35, out: "fade", do: .2 } })); vmAddOv(vmSm(`${fmtV(d.k, v)} ${ST[d.k][0].toLowerCase()} · ${p.team}`, { s: r.s + .65, d: r.d - .65, lane: 4, x: T ? .5 : .27, y: T ? .76 : .83, w: T ? .86 : .5, col: acc })); }
+    cr.forEach(([id, r]) => vmCreditOv(cutCredit(id), r.s, r.d)); await vmFlowMusic(d, vmMainEnd()); }; }
+{ const c0 = vmBuildCountdown; vmBuildCountdown = async function (d) { await kcReady; const m = MBY.get(+d.m), a = m && starOf(m.hid), b = m && starOf(m.aid); if (!a || !b) return c0(d); await vmFlowFresh(`Matchday: ${m.h} v ${m.a}`); const T = vmTall(), k = (d.len || 9) / 9, cd = await vmDD("count", m.id), vs = await vmDD("vs", m.id), sc = (n, ph) => vmSc(m.hid, m.h, n, ph, m.aid, m.a);
+    let r = vmPush(sc(3 * k)); vmAddOv(vmBig("Matchday", { s: r.s, d: r.d, lane: 0, y: T ? .19 : .2, w: .92, max: T ? 330 : 260 })); [[a, .25, "left"], [b, .75, "right"]].forEach(([id, x, an], i) => { const o = vmCutOv(id, { w: T ? .98 : .5, x, s: r.s + .2 + i * .12, d: r.d - .2 - i * .12, lane: 1 + i, an: { in: an, di: .45, out: "fade", do: .2 } }); vmAddOv(o); }); vmAddOv({ k: "shade", x: .5, y: .84, h: .36, col: "#000000", s: r.s, d: r.d, lane: 3, an: {} }); vmAddOv(vmBig(`${m.h} v ${m.a}`, { s: r.s + .6, d: r.d - .6, lane: 4, y: T ? .725 : .84, w: .84, max: T ? 150 : 100, an: { in: "rise", di: .35, out: "fade" } }));
+    r = vmPush(sc(3.2 * k, "stadium"), "whip", .3); if (vs) vmAddOv(vmDataOv("vs", vs, { s: r.s, d: r.d, lane: 0, ref: m.id, src0: "vs" })); r = vmPush(sc(2.8 * k, "dark"), "flash", .28); if (cd) vmAddOv(vmDataOv("count", cd, { s: r.s, d: r.d, lane: 0, ref: m.id, src0: "count", an: { in: "count", di: .8, out: "none" } }));
+    vmCreditOv([...new Set([cutCredit(a), cutCredit(b)])].join(" · "), 0, 3 * k); await vmFlowMusic(d, vmMainEnd()); }; }
+// match reel without own clips: the scorer or best player stands behind each graphic
+{ const m0 = vmBuildMatch; vmBuildMatch = async function (d, k) { await m0(d, k); await kcReady; if (d.files && d.files.length) return; const vp = VM.vp, T = vmTall(), add = [], used = new Set(), isP = o => o.k === "potm" || (o.k === "pcard" && /player of the match/i.test((o.dd || {}).kick || "")), up = vp.ovs.filter(o => o.k === "goal" || isP(o) || (o.k === "vs" && k === "result"));
+    vp.ovs.forEach(o => { o.lane = (o.lane || 0) + 2; }); up.forEach(o => { const dd = o.dd || {}, m = MBY.get(+d.m); let id = 0; if (o.k === "goal") id = dd.own ? 0 : +dd.pid; else if (isP(o)) { const l = PL.filter(p => nrm(p.full) === nrm(dd.name) || nrm(p.name || "") === nrm(dd.name)), q = l.filter(p => +p.teamId === m.hid || +p.teamId === m.aid); id = (q[0] || {}).id; }
+      if (!id || !CUTS.has(+id)) return; const s = o.s - (o.k === "goal" ? .2 : 0), len = o.d + (o.k === "goal" ? .3 : 0), acc = vmAcc((P(id) || {}).teamId, (P(id) || {}).team);
+      if (isP(o)) { o.gone = 1; const last = dd.name.split(" ").slice(-1)[0], t = (x) => add.push(Object.assign({ id: vmId() }, x)); t(vmBig(r1(dd.r), { s, d: len, lane: 0, x: T ? .5 : .27, y: T ? .17 : .36, w: T ? .84 : .4, max: T ? 380 : 400, col: acc, an: { in: "count", di: .7, out: "fade", do: .2 } })); t(vmCutOv(id, { s: s + .1, d: len - .1, lane: 1, x: T ? .5 : .74 })); t({ k: "shade", x: .5, y: .82, h: .38, col: "#000000", s, d: len, lane: 2, an: {} }); t(vmSm("Player of the match", { s: s + .3, d: len - .3, lane: 3, x: T ? .5 : .27, y: T ? .735 : .6, col: acc, up: 1 })); t(vmBig(last, { s: s + .4, d: len - .4, lane: 4, x: T ? .5 : .27, y: T ? .675 : .72, w: T ? .84 : .44, max: T ? 200 : 130, an: { in: "rise", di: .35, out: "fade", do: .2 } })); t(vmSm(String(dd.sub || "").split(" · ").slice(0, 3).join(" · "), { s: s + .65, d: len - .65, lane: 5, x: T ? .5 : .27, y: T ? .766 : .84, w: T ? .86 : .46, fs: T ? 38 : 28 })); }
+      else add.push(Object.assign({ id: vmId() }, vmCutOv(id, { s: s + .1, d: len - .1, lane: 0, x: T ? .5 : .5 })), { id: vmId(), k: "shade", x: .5, y: .86, h: .3, col: "#000000", s, d: len, lane: 1, an: {} });
+      if (o.k === "goal") o.y = (o.y ?? .74) - (T ? .05 : .03); const cr = cutCredit(id); add.push({ id: vmId(), k: "text", txt: cr, ff: "Inter", fw: 600, fs: 22, col: "#FFFFFFCC", sh: 1, x: .5, y: 1 - vmSafeBox(vmW(), vmH()).b / vmH() - .015, w: .9, s, d: len, lane: 6, nm: "Credit", an: { in: "none", out: "none" } }); });
+    vp.ovs = vp.ovs.filter(o => !o.gone).concat(add); VM.ver++; }; }
+{ const b0 = vmBg; vmBg = function (d, c1, c2, crest) { const c = b0(d, c1, c2, crest); c.pat = false; c.sc = crest ? "crowd" : "dark"; return c; }; }
+VM_FLOWS.unshift(["spot", "Player film", "Pick a player: surname slam, the numbers of the season, a strong ending. Real cut-out photo and live stats.", "Player · music"], ["duel", "Player duel", "Two players face to face, stat by stat, ending with the question for your comments.", "Two players · music"]);
+WF_STEPS.spot = [["player", "Pick the player", { cut: 1 }], ["music", "Music and options"]]; WF_STEPS.duel = [["player", "First player", { cut: 1 }], ["player2", "Second player", { cut: 1 }], ["music", "Music and options"]];
+{ const d0 = vmFlowDraw; vmFlowDraw = function () { d0(); if (!WF) return; const st = WF_STEPS[WF.k], [sk, , so] = st[WF.i], B = $("wfB"), d = WF.d; if (!B || !(so || {}).cut) return; const q = nrm(d.q || ""), l = CUTORD.map(id => P(id)).filter(p => p && (!q || nrm(p.full + " " + p.team).includes(q))).slice(0, 24), cur = sk === "player2" ? d.p2 : d.p; B.innerHTML = `${searchBox("wfq", "Search a player", d.q || "")}<div class="fcg cutg vwcut">${l.map(p => `<button type="button" class="fc${+cur === +p.id ? " on" : ""}" ${sk === "player2" ? "data-wfp2" : "data-wfp"}="${p.id}" aria-pressed="${+cur === +p.id}"><img src="${cutSrc(p.id)}" alt="" loading="lazy"><b>${vmE(p.name || p.full)}</b><small>${vmE(p.team)}</small></button>`).join("") || `<p class="hint">We have no free cut-out photo of that player yet.</p>`}</div>`; }; }
+{ const c0 = vmFlowClick; vmFlowClick = async function (e) { const b = e.target.closest("[data-wfp2]"); if (b) { WF.d.p2 = +b.dataset.wfp2; vmFlowDraw(); return; } const n = e.target.closest("[data-wfnext]"); if (n && WF && (WF_STEPS[WF.k][WF.i][2] || {}).cut) { const two = WF_STEPS[WF.k][WF.i][0] === "player2"; if (two && !WF.d.p2) { $("wfE").textContent = "Pick the second player"; return; } if (two && WF.d.p2 === WF.d.p) { $("wfE").textContent = "Pick a different player"; return; } if (WF.d.p) WF.d.q = ""; } return c0(e); }; }
+{ const b0 = vmFlowBuild; vmFlowBuild = async function () { if (WF.k !== "spot" && WF.k !== "duel") return b0(); const d = WF.d; vmBusy("Building your video…"); try { await loadFont("Anton"); await loadFont("Barlow Condensed"); await (WF.k === "spot" ? vmBuildSpot(d) : vmBuildDuel(d)); if (d.beat && VM.vp.auds.some(a => a.role === "music")) await vmDetectBeats(VM.vp.auds.find(a => a.role === "music"), true); await vmImgReady(VM.vp.ovs.flatMap(vmOvSrcs)); VM.sel = null; VM.vp.cover = 1.6; VM.ver++; vmSnapHist(); vmTL(); vmProps(); vmZoomFit(); vmSeek(0, false); vmAutosave(); toast("Built. Click any piece on the timeline to change it"); } finally { vmBusy(""); } }; }
+{ const b1 = vmFlowBuild; vmFlowBuild = async function () { await loadFont("Anton"); await loadFont("Barlow Condensed"); return b1(); }; }
 
 })();
 
