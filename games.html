@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797901958">
-<link rel="stylesheet" href="mobile.css?v=1797901958">
-<link rel="stylesheet" href="games.css?v=1797901958">
+<link rel="stylesheet" href="site.css?v=1797902190">
+<link rel="stylesheet" href="mobile.css?v=1797902190">
+<link rel="stylesheet" href="games.css?v=1797902190">
 <style>
 .tile.wdm{grid-column:span 2;grid-row:span 2;min-height:412px;padding:28px;background:radial-gradient(90% 80% at 75% 35%,#2a1b5e,#0d0826 70%);border:1.5px solid #4a3590}
 @media(max-width:520px){.tile.wdm{grid-column:auto;min-height:420px}}
@@ -160,6 +160,9 @@ a.tile:active{border-color:var(--lav)}
 .tile.hero h2{font-size:clamp(52px,6vw,88px);position:relative}
 .tile.hero p{color:#3b2178;font-size:17px;font-weight:600;max-width:30ch;position:relative}
 .tile.hero .go{background:var(--pd);color:var(--w);font-size:14px;padding:10px 16px;z-index:1}
+/* tablet and desktop: pictures stay clear of the titles */
+@media(min-width:521px){.tile.hero h2{font-size:clamp(40px,4.4vw,62px);white-space:nowrap}.a-career{max-width:290px}
+.tile.wdm h2{font-size:clamp(42px,4vw,56px)}.tile.wdm p{max-width:26ch}.a-wdm .wdm-box{right:3%;top:17%;height:75%}}
 </style>
 </head>
 <body class="g">
@@ -210,11 +213,11 @@ a.tile:active{border-color:var(--lav)}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797901958"></script>
-<script src="acct.js?v=1797901958"></script>
-<script src="back.js?v=1797901958"></script>
-<script src="live.js?v=1797901958"></script>
-<script src="follow.js?v=1797901958"></script>
+<script src="games.js?v=1797902190"></script>
+<script src="acct.js?v=1797902190"></script>
+<script src="back.js?v=1797902190"></script>
+<script src="live.js?v=1797902190"></script>
+<script src="follow.js?v=1797902190"></script>
 <script>
 
 </script>
