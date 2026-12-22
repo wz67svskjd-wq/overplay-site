@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797887517">
-<link rel="stylesheet" href="mobile.css?v=1797887517">
-<link rel="stylesheet" href="games.css?v=1797887517">
+<link rel="stylesheet" href="site.css?v=1797901238">
+<link rel="stylesheet" href="mobile.css?v=1797901238">
+<link rel="stylesheet" href="games.css?v=1797901238">
 <style>
 
 html:has(body.owp){overflow:hidden;overscroll-behavior:none;height:100%}
@@ -411,7 +411,7 @@ a.ow-row:hover b{color:#c3b2ff}
     <div>
       <button type="button" class="ow-x" data-x aria-label="Close">&#x2715;</button>
       <h2 id="owabt">About this data</h2>
-      <p>Overworld places a player only where his birthplace is certain. Updated 21 December 2026.</p>
+      <p>Overworld places a player only where his birthplace is certain. Updated 22 December 2026.</p>
       <h3>Birthplaces</h3>
       <ul>
         <li>A player is shown in a town when his Wikidata entry gives that place of birth and it matches the birth country (and town, where given) from API-Football; or when API-Football's birth town matches exactly one populated place of that name in that country on Wikidata.</li>
@@ -419,13 +419,13 @@ a.ow-row:hover b{color:#c3b2ff}
         <li>A few hand-checked corrections are shown with a note, for example a player who grew up in a town other than his birthplace.</li>
         <li>When the two sources name different towns in the same country no more than 30 km apart (often where he was born and where he grew up), he is shown at his Wikidata place of birth. When API-Football has no birth data at all, he is shown only if his Wikidata entry matches his full name, exact birth date and current club.</li>
         <li>Players whose birthplace is unclear (for example a town name shared by several places) are left off the map rather than guessed.</li>
-        <li>21,141 of 39,757 players in our database are placed. Search finds every player; those not on the map link to their player page.</li>
+        <li>23,844 of 39,757 players in our database are placed. Search finds every player; those not on the map link to their player page.</li>
       </ul>
       <h3>Places, clubs and stadiums</h3>
       <ul>
         <li>Place names, coordinates and population: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0).</li>
-        <li>Town outlines: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL), simplified by Overplay: the boundary linked from the town's Wikidata entry, or the OpenStreetMap boundary or place area tagged with the town's Wikidata ID. A faint circle means OpenStreetMap has no outline for that town yet, so we only know its centre.</li>
-        <li>Stadiums: each club's home ground on Wikidata, with its location, capacity and opening year. Club founding years: Wikidata.</li>
+        <li>Town outlines: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL), simplified by Overplay: the boundary linked from the town's Wikidata entry, the OpenStreetMap boundary tagged with the town's Wikidata ID, or the one that carries the town's name and contains its centre. Where no boundary exists we draw the built-up area as mapped in OpenStreetMap. A town that shows only a dot has neither yet.</li>
+        <li>Stadiums: each club's current home ground from API-Football, placed where Wikidata or OpenStreetMap locates it; capacity and opening year where known. When the ground could not be confirmed, the badge stands at the club's town. Club founding years: Wikidata and API-Football.</li>
         <li>Titles: Overplay's competition history. Ratings: the <a href="engine">Overplay Rating</a> for this season.</li>
         <li>Player stats and birth data: API-Football (licensed). Player photos: Wikimedia Commons (see <a href="credits">credits</a>). Crests belong to their clubs and are shown for identification only.</li>
       </ul>
@@ -450,16 +450,16 @@ a.ow-row:hover b{color:#c3b2ff}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797887517"></script>
-<script src="faces.js?v=1797887517"></script>
-<script src="acct.js?v=1797887517"></script>
-<script src="back.js?v=1797887517"></script>
-<script src="live.js?v=1797887517"></script>
-<script src="follow.js?v=1797887517"></script>
+<script src="games.js?v=1797901238"></script>
+<script src="faces.js?v=1797901238"></script>
+<script src="acct.js?v=1797901238"></script>
+<script src="back.js?v=1797901238"></script>
+<script src="live.js?v=1797901238"></script>
+<script src="follow.js?v=1797901238"></script>
 <script>
 document.body.classList.add("owp");
 (function(){const n=document.querySelector("nav[aria-label=Main]");const s=()=>document.documentElement.style.setProperty("--navh",(n&&n.offsetParent!==null?n.offsetHeight:0)+"px");s();addEventListener("resize",s);})();
-window.OW_V="b7d38aae40";
+window.OW_V="de9c38a2df";
 (function start(){if(!window.maplibregl){return setTimeout(start,30)}
 /* Overworld (overworld): the football map of the world.
    MapLibre GL JS (self-hosted, vendor/maplibre) + OpenFreeMap vector tiles (OpenMapTiles schema, OpenStreetMap data).
@@ -498,7 +498,7 @@ window.OW_V="b7d38aae40";
         relief: { type: "raster", tiles: ["https://tiles.openfreemap.org/natural_earth/ne2sr/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 6, attribution: '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>' },
         places: { type: "geojson", data: { type: "FeatureCollection", features: [] }, promoteId: "i" },
         shapes: { type: "geojson", data: { type: "FeatureCollection", features: [] }, promoteId: "i", tolerance: 0.3 },
-        venues: { type: "geojson", data: { type: "FeatureCollection", features: [] }, cluster: true, clusterRadius: 46, clusterMaxZoom: 9 },
+        venues: { type: "geojson", data: { type: "FeatureCollection", features: [] }, cluster: true, clusterRadius: 26, clusterMaxZoom: 8 },
         focus: { type: "geojson", data: { type: "FeatureCollection", features: [] } }
       },
       layers: [
@@ -549,7 +549,7 @@ window.OW_V="b7d38aae40";
           "circle-radius": ["interpolate", ["linear"], ["get", "point_count"], 2, 11, 20, 16, 100, 22], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 3, 0, 4, 1], "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 3, 0, 4, 1] } },
         { id: "venue-cluster-n", type: "symbol", source: "venues", minzoom: 4, filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 11, "text-allow-overlap": true }, paint: { "text-color": "#efeaff" } },
         { id: "venue", type: "symbol", source: "venues", minzoom: 4, filter: ["!", ["has", "point_count"]], layout: {
-          "icon-image": ["concat", "cr-", ["get", "t"]], "icon-size": ["interpolate", ["linear"], ["zoom"], 5, 0.42, 12, 0.66, 15, 0.95, 17, 1.15], "icon-anchor": "bottom", "icon-allow-overlap": true, "icon-pitch-alignment": "viewport",
+          "icon-image": ["concat", "cr-", ["get", "t"]], "icon-size": ["interpolate", ["linear"], ["zoom"], 5, 0.42, 12, 0.66, 15, 0.95, 17, 1.15], "icon-anchor": "bottom", "icon-offset": ["match", ["get", "k"], 1, ["literal", [42, 0]], 2, ["literal", [-42, 0]], 3, ["literal", [84, 0]], 4, ["literal", [-84, 0]], 5, ["literal", [21, -46]], 6, ["literal", [-21, -46]], 7, ["literal", [63, -46]], 8, ["literal", [-63, -46]], ["literal", [0, 0]]], "icon-allow-overlap": true, "icon-pitch-alignment": "viewport",
           "symbol-sort-key": ["-", 0, ["get", "cap"]], "symbol-z-order": "source" }, paint: { "icon-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5, 1] } },
         { id: "venue-name", type: "symbol", source: "venues", minzoom: 13.5, filter: ["!", ["has", "point_count"]], layout: { "text-field": ["get", "nm"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-anchor": "top", "text-offset": [0, 0.5], "text-max-width": 10 },
           paint: { "text-color": "#efeaff", "text-halo-color": "#0b0720", "text-halo-width": 1.6 } },
@@ -622,10 +622,26 @@ window.OW_V="b7d38aae40";
     map.getCanvas().setAttribute("aria-label", "Football map of the world. Use the search box or the arrow keys to explore.");
   }
 
+  // one badge per club: at its ground, side by side when clubs share it (a reserve team shares its club's badge);
+  // a club whose ground is not confirmed stands at its town and opens the town
+  const RES = /\s(II|III|B|C|2|U-?\d\d|Reserves?|Jong)$|^Jong /i;
+  function badges() {
+    const out = [], order = (a, b) => (b[3] || 0) - (a[3] || 0) || a[7] - b[7];
+    const put = (list, xy, o) => {
+      const main = list.filter(c => !RES.test(c[1]));
+      (main.length ? main : list.slice(0, 1)).sort(order).slice(0, 9).forEach((c, k) => out.push({ type: "Feature", properties: Object.assign({ t: c[3] ? c[0] : 0, k, nm: k ? "" : o.nm, cap: o.cap - k }, o.v != null ? { v: o.v } : { p: c[2], c: c[0] }), geometry: { type: "Point", coordinates: xy } }));
+    };
+    D.ve.forEach((v, k) => put((D.vcl[k] || []).map(club), [v[2], v[1]], { v: k, nm: v[0], cap: v[3] || 0 }));
+    const town = {};
+    D.cl.forEach(c => { if (c[5] < 0 && c[2] >= 0) (town[c[2]] = town[c[2]] || []).push(c); });
+    for (const i in town) put(town[i], [D.pl[i][4], D.pl[i][3]], { nm: "", cap: 0 });
+    return out;
+  }
+
   function onLoad() {
     const feats = D.pl.map((p, i) => p[10] >= 0 ? null : { type: "Feature", id: i, properties: { i, nm: p[1], n: p[5] + p[6] * 2 }, geometry: { type: "Point", coordinates: [p[4], p[3]] } }).filter(Boolean);
     map.getSource("places").setData({ type: "FeatureCollection", features: feats });
-    map.getSource("venues").setData({ type: "FeatureCollection", features: D.ve.map((v, k) => ({ type: "Feature", properties: { v: k, t: v[8] || 0, nm: v[0], cap: v[3] || 0 }, geometry: { type: "Point", coordinates: [v[2], v[1]] } })) });
+    map.getSource("venues").setData({ type: "FeatureCollection", features: badges() });
     for (const l of ["shape-fill", "place-dot", "place-label"]) {
       map.on("mousemove", l, e => { const f = e.features[0]; if (!f) return; setHover(f.properties.i); map.getCanvas().style.cursor = "pointer"; });
       map.on("mouseleave", l, () => { setHover(null); map.getCanvas().style.cursor = ""; });
@@ -662,7 +678,7 @@ window.OW_V="b7d38aae40";
   function onClick(e) {
     const pad = 6, bb = [[e.point.x - pad, e.point.y - pad], [e.point.x + pad, e.point.y + pad]];
     const v = map.queryRenderedFeatures(bb, { layers: ["venue"] })[0];
-    if (v) { openVenue(v.properties.v); return; }
+    if (v) { if (v.properties.v != null) openVenue(v.properties.v); else openPlace(v.properties.p, { push: true, club: v.properties.c }); return; }
     const c = map.queryRenderedFeatures(bb, { layers: ["venue-cluster"] })[0];
     if (c) { map.getSource("venues").getClusterExpansionZoom(c.properties.cluster_id).then(z => move({ center: c.geometry.coordinates, zoom: Math.min(z + 0.3, 12) })); return; }
     const f = map.queryRenderedFeatures(bb, { layers: ["place-label", "place-dot"] })[0] || map.queryRenderedFeatures(e.point, { layers: ["shape-fill"] }).sort((a, b) => (D.pl[a.properties.i][12] || 9) - (D.pl[b.properties.i][12] || 9))[0];
