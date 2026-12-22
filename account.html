@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797901505">
-<link rel="stylesheet" href="mobile.css?v=1797901505">
-<link rel="stylesheet" href="games.css?v=1797901505">
+<link rel="stylesheet" href="site.css?v=1797904012">
+<link rel="stylesheet" href="mobile.css?v=1797904012">
+<link rel="stylesheet" href="games.css?v=1797904012">
 <style>
 .ibx{display:flex;flex-direction:column;gap:0}
 .au-body:has(.ibx){justify-content:flex-start;padding-top:8px}
@@ -222,6 +222,7 @@
 /* lower */
 .lower{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}
 @media(max-width:900px){.lower{grid-template-columns:1fr}}
+.lower.one{grid-template-columns:1fr}
 .pad{padding:clamp(20px,2.6vw,30px)}
 .ct{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ct h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,3vw,32px);line-height:1;margin:6px 0 0}
@@ -238,10 +239,6 @@
 .perk li{display:flex;gap:10px;align-items:flex-start;color:#d8cff3;font-size:14px;line-height:1.45}
 .perk li svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--lav)}
 .perk li b{color:var(--w)}
-.fstrip{display:flex;gap:14px;align-items:center;margin-top:20px;padding:14px 16px;border-radius:14px;background:#e8b93112;box-shadow:inset 0 0 0 1px #e8b93147}
-.fstrip svg{flex:none;width:30px;height:30px;color:#e8b931}
-.fstrip b{display:block;font:800 14px Inter,sans-serif;color:#f1cd5e}
-.fstrip span{display:block;color:#cdbf98;font-size:13px;margin-top:1px}
 .fnote{margin:14px 0 0;color:var(--mut);font-size:13px;line-height:1.5}
 /* upgrade */
 .up{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,#2a1757 0%,var(--card) 55%);border-color:#e8b93150}
@@ -348,11 +345,11 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797901505"></script>
-<script src="acct.js?v=1797901505"></script>
-<script src="back.js?v=1797901505"></script>
-<script src="live.js?v=1797901505"></script>
-<script src="follow.js?v=1797901505"></script>
+<script src="games.js?v=1797904012"></script>
+<script src="acct.js?v=1797904012"></script>
+<script src="back.js?v=1797904012"></script>
+<script src="live.js?v=1797904012"></script>
+<script src="follow.js?v=1797904012"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -703,7 +700,7 @@ async function profile(s, welcome) {
   const badges = (p.founding ? `<span class="bdg gold">${I.star}Founding OverPRO${fno ? ` #${esc(String(fno))}` : ""}</span>` : p.is_creator ? `<span class="bdg lav">${I.pen}OverPRO</span>` : `<span class="bdg">Fan</span>`)
     + (p.is_moderator ? `<span class="bdg">${I.shield}Moderator</span>` : "");
   const actions = p.is_creator
-    ? `<a class="btn pri" href="creator">${I.star}OverPRO hub</a><a class="btn sec" href="studio">${I.studio}OverPRO Studio</a><a class="btn sec" href="ai">Overa</a><a class="btn sec" href="${pub}">Public profile</a><a class="btn sec" href="blog#write">${I.pen}Write a post</a>${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`
+    ? `<a class="btn pri" href="creator">${I.star}OverPRO hub</a><a class="btn sec" href="studio">${I.studio}OverPRO Studio</a><a class="btn sec" href="${pub}">Public profile</a><a class="btn sec" href="blog#write">${I.pen}Write a post</a>${p.is_moderator ? `<a class="btn sec" href="mod">${I.shield}Moderation</a>` : ""}${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`
     : `${wants ? `<a class="btn gold" href="#upgrade">Finish OverPRO setup</a>` : `<a class="btn pri" href="games">${I.games}Play games</a>`}<a class="btn sec" href="blog">Go to the blog</a>${p.is_moderator ? `<a class="btn sec" href="mod">${I.shield}Moderation</a>` : ""}${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`;
   const bioView = () => `${p.bio ? `<p class="ph-bio">${esc(p.bio)}</p>` : ""}${s.tables && !p.bio ? `<p class="ph-meta" style="margin-top:6px"><button class="lnk" id="bioEd" type="button">Add a bio</button></p>` : ""}`;
 
@@ -727,11 +724,6 @@ async function profile(s, welcome) {
     ? `<div class="offer"><div class="eyb" style="color:#e8b931">Founding OverPRO</div><div class="amt">Free</div><div class="left">${FL} of 10 places left</div><div class="bar"><i style="width:${Math.max(4, (10 - FL) * 10)}%"></i></div><button class="btn gold" id="claim" type="button">Claim my Founding place</button><p>Permanent Founding OverPRO badge on your profile and posts.</p></div>`
     : `<div class="offer"><div class="eyb" style="color:#e8b931">OverPRO</div><div class="amt">€9.99<small>/ month</small></div><div class="left" style="color:var(--mut)">Monthly subscription · cancel any time</div>${buyUrl ? `<label class="chk"><input type="checkbox" id="wdr"><span>I want OverPRO to start now and understand I lose my 14-day withdrawal right once it starts.</span></label><button class="btn gold" id="buy" type="button" disabled>Get OverPRO</button><p>Renews every month until you cancel; after cancelling you keep OverPRO to the end of the paid month. Price incl. VAT. <a href="terms#creators" style="color:var(--lav)">Terms</a></p>` : `<button class="btn gold" type="button" disabled>Payments open soon</button><p>OverPRO payments are opening shortly.</p>`}</div>`;
   const upCard = big => `<section class="card pad up${big ? " big" : ""}" id="upgrade"><div class="up-g"><div><div class="eyb">${big ? "One step left" : "OverPRO"}</div><h3>${big ? "Finish getting OverPRO" : "Get OverPRO"}</h3><p class="lead">${big ? (FL > 0 ? "You chose an OverPRO account when you signed up. Claim your Founding place to unlock publishing and the studio." : "You chose an OverPRO account when you signed up. Start your OverPRO subscription (€9.99 / month, cancel any time) to unlock publishing and the studio.") : "Publish on Overplay and make graphics from licensed stats for your own channels."}</p>${perkList(big ? PERKS : PERKS.slice(0, 4))}</div>${offer}</div></section>`;
-  const creatorCard = `<section class="card pad"><div class="ct"><div><div class="eyb">OverPRO</div><h3>OverPRO dashboard</h3></div></div>
-    <div class="qls">${ql("studio", I.studio, "OverPRO Studio", "Graphics from licensed stats")}${ql("blog#write", I.pen, "Write a post", "Posts, articles, polls, scouting")}${ql(pub, I.user, "Public profile", "Followers, views and likes")}${p.is_moderator ? ql("mod", I.shield, "Moderation", "Review reported posts") : ql("blog", I.blog, "The blog", "Read the latest posts")}</div>
-    ${p.founding ? `<div class="fstrip">${I.star}<div><b>Founding OverPRO${fno ? ` #${esc(String(fno))}` : ""}</b><span>One of the first 10 OverPRO members on Overplay. The badge is permanent and OverPRO is free forever.</span></div></div>` : ""}
-    ${perkList([PERKS[0], PERKS[4], PERKS[5], ["Community guidelines", 'facts need a source, rumours stay rumours (<a href="terms" style="color:var(--lav)">read them</a>)']])}
-    <p class="fnote">Tag @overplay on graphics you make in the studio. We pick featured work every week.</p></section>`;
   const exploreCard = `<section class="card pad"><div class="ct"><div><div class="eyb">Explore</div><h3>Keep playing</h3></div></div><div class="qls">${ql("games", I.games, "Games", "Six games on real stats")}${ql("blog", I.blog, "The blog", "Read the latest posts")}${ql("matches", I.ball, "Matches", "Fixtures and results")}${ql("tables", I.table, "Tables", "Every league table")}</div></section>`;
   const settings = `<section class="card pad set"><div class="eyb">Account</div><h3>Settings</h3>
     <div class="srow"><div><span class="k">Email</span><span class="v">${esc(u.email || "–")}</span></div></div>
@@ -757,7 +749,7 @@ async function profile(s, welcome) {
   </div>
   <div class="sh"><h2>Game records</h2><a href="games">All games</a></div>
   <div class="recs">${R.map(card).join("")}</div>
-  <div class="lower" style="margin-top:38px">${p.is_creator ? creatorCard : wants ? exploreCard : upCard(false)}${settings}</div>
+  <div class="lower${p.is_creator ? " one" : ""}" style="margin-top:38px">${p.is_creator ? "" : wants ? exploreCard : upCard(false)}${settings}</div>
   </div>`;
 
   $("out").onclick = async () => { try { await s.sb.auth.signOut(); } catch (e) {} location.href = "account"; };

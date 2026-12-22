@@ -4184,7 +4184,7 @@ const MCL = (() => {
       return Promise.race([window.OPFace ? OPFace.ready : null, new Promise(r => setTimeout(r, 2500))]).then(() => { let seen = null; try { seen = localStorage.getItem("opmgr-active"); } catch (e) { } void seen; return MCL.init().then(careers); });
     }).then(saves => {
       U.saves = saves; let last = null; try { last = localStorage.getItem("opmgr-active"); } catch (e) { }
-      if (last && saves.some(x => x.id === last && !x.clash)) return openCareer(last);
+      // the front page always comes first; the career opens from its Continue button
       if (last && !saves.length && !noAcct() && CL.bad) U.err = "Your last career could not be read just now. Close the browser completely and open it again."; U.screen = "start"; render(true);
     }).catch(e => { root.innerHTML = `<div class="wait"><h1>The game did not load</h1><p>${navigator.onLine === false ? "You are offline." : "The football data could not be read (" + esc(e.message) + ")."} Your careers are safe.</p><button type="button" class="b" onclick="location.reload()">Try again</button></div>`; });
   }
