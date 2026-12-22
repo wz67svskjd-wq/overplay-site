@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: blob: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https://zhmbfmjtagdrknilepqm.supabase.co wss://zhmbfmjtagdrknilepqm.supabase.co https://tiles.openfreemap.org https://media.api-sports.io https://flagcdn.com; worker-src 'self' blob:; frame-src 'self' blob: https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(self!==top){var ok=0;try{ok=top.location.origin===location.origin}catch(e){}if(!ok){document.documentElement.style.display="none";try{top.location=location.href}catch(e){}}}</script>
 <script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <title>Football Tic-Tac-Toe · Overplay Games</title>
 <meta name="description" content="Football Tic-Tac-Toe: claim squares by naming players who fit club and country, position or stat. Play the bot, a friend on the same phone, or online.">
@@ -122,9 +126,9 @@
   </div>
 </footer>
 <script src="games.js?v=1797925209"></script>
-<script src="acct.js?v=1797925209"></script>
+<script src="acct.js?v=1797966900"></script>
 <script src="back.js?v=1797925209"></script>
-<script src="live.js?v=1797925209"></script>
+<script src="live.js?v=1797966900"></script>
 <script src="follow.js?v=1797925209"></script>
 <script>
 
@@ -195,7 +199,7 @@ function newGame(seed, first) {
   const rand = seed != null ? seeded(seed) : Math.random;
   const g = make(rand, lv);
   if (!g) { app.innerHTML = `<div class="panel room"><p>Couldn't build a board for this difficulty.</p></div>`; return; }
-  G = { ...g, board: Array(9).fill(null), used: new Set(), turn: first || nextFirst(), passes: 0, over: false, win: null, n: 0, msg: "" };
+  G = { ...g, board: Array(9).fill(null), used: new Set(), turn: first === "X" || first === "O" ? first : nextFirst(), passes: 0, over: false, win: null, n: 0, msg: "" };
   G.first = G.turn;
   if (window.MP && MP.ready) G.msg = `Online · ${OP.LEVELS[lv][0]} board`;
   if (OPPM === "bot") names = { X: "You", O: "Bot" };
@@ -357,12 +361,14 @@ function guestName() { let g = null; try { g = sessionStorage.getItem("op_guest"
 async function myName() { if (MYNAME) return MYNAME; try { const st = window.ACCT ? await Promise.race([ACCT.ready, new Promise(r => setTimeout(() => r(null), 2500))]) : null; MYNAME = st && st.profile && st.profile.username ? "@" + st.profile.username : guestName(); } catch (e) { MYNAME = guestName(); } return MYNAME; }
 myName();
 const cleanName = n => String(n || "").replace(/[^@\w .-]/g, "").slice(0, 24) || "Guest";
+const okStart = p => !!p && Number.isInteger(p.seed) && p.seed >= 0 && p.seed < 1e9 && (p.first === "X" || p.first === "O") && (!p.lv || Object.prototype.hasOwnProperty.call(OP.LEVELS, p.lv));
+const okMove = m => !!m && Number.isInteger(m.n) && (m.t === "pass" || (m.t === "move" && Number.isInteger(m.k) && m.k >= 0 && m.k < 9 && Number.isInteger(+m.pid)));
 async function joinRoom(code, host) {
   let sb; try { sb = await client(); } catch (e) { toast("Multiplayer is offline right now"); return setOpp("bot"); }
   const ch = sb.channel("ttt-" + code, { config: { broadcast: { self: false }, presence: { key: UID } } });
   window.MP = { sb, ch, code, host, ready: false, opp: "Guest" };
-  ch.on("broadcast", { event: "start" }, ({ payload }) => { if (!host && window.MP === MP) beginMP(payload); })
-    .on("broadcast", { event: "mv" }, ({ payload }) => { OP.history().then(() => { if (G && window.MP && MP.ready) apply(G.turn, payload); }); })
+  ch.on("broadcast", { event: "start" }, ({ payload }) => { if (!host && window.MP === MP && okStart(payload)) beginMP(payload); })
+    .on("broadcast", { event: "mv" }, ({ payload }) => { OP.history().then(() => { if (G && window.MP === MP && MP.ready && !G.over && !myTurn() && okMove(payload)) apply(G.turn, payload); }); })
     .on("broadcast", { event: "again" }, () => { if (host && G && G.over) rematch(); })
     .on("presence", { event: "sync" }, () => {
       const ps = ch.presenceState(), n = Object.keys(ps).length;
@@ -393,7 +399,7 @@ async function quickMatch() {
   waitScreen("Finding a rival", `Looking for someone else who wants a ${OP.LEVELS[lv][0]} game…`);
   const ch = sb.channel("ttt-lobby-" + lv, { config: { broadcast: { self: false }, presence: { key: UID } } });
   window.LOBBY = { sb, ch }; let done = false;
-  ch.on("broadcast", { event: "pair" }, ({ payload }) => { if (!done && payload.b === UID) { done = true; sb.removeChannel(ch); window.LOBBY = null; joinRoom(payload.room, false); } })
+  ch.on("broadcast", { event: "pair" }, ({ payload }) => { if (!done && payload && payload.b === UID && /^[A-Z0-9]{4,6}$/.test(String(payload.room || ""))) { done = true; sb.removeChannel(ch); window.LOBBY = null; joinRoom(payload.room, false); } })
     .on("presence", { event: "sync" }, () => {
       if (done) return;
       const list = Object.entries(ch.presenceState()).map(([k, v]) => ({ k, at: v[0].at })).sort((x, y) => x.at - y.at || x.k.localeCompare(y.k));

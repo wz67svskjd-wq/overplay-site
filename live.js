@@ -5,7 +5,7 @@
 // Read-only: the publishable key can only SELECT this table. Never breaks a page: every failure is silent.
 (function () {
   const LIVE = ["1H", "HT", "2H", "ET", "BT", "P", "LIVE", "INT", "SUSP"], DONE = ["FT", "AET", "PEN"], OFF = ["PST", "CANC", "ABD", "AWD", "WO"];
-  const SBJS = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+  const SBJS = "vendor/supabase/supabase.js?v=2.45.4";
   const rows = new Map(), subs = [];
   let cfg = null, ok = false, loaded = false, wantRT = false, rtOk = false, rtStarted = false, timer = 0, lastFetch = 0, resolveReady;
   const ready = new Promise(r => (resolveReady = r));

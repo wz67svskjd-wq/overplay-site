@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: blob: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https://zhmbfmjtagdrknilepqm.supabase.co wss://zhmbfmjtagdrknilepqm.supabase.co https://tiles.openfreemap.org https://media.api-sports.io https://flagcdn.com; worker-src 'self' blob:; frame-src 'self' blob: https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(self!==top){var ok=0;try{ok=top.location.origin===location.origin}catch(e){}if(!ok){document.documentElement.style.display="none";try{top.location=location.href}catch(e){}}}</script>
 <script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <title>Moderation · Overplay</title>
 <meta name="description" content="Overplay moderation.">
@@ -75,9 +79,9 @@ body.g{background:#f6f4fb;color:#1d0f38}
   </div>
 </footer>
 <script src="games.js?v=1797925209"></script>
-<script src="acct.js?v=1797925209"></script>
+<script src="acct.js?v=1797966900"></script>
 <script src="back.js?v=1797925209"></script>
-<script src="live.js?v=1797925209"></script>
+<script src="live.js?v=1797966900"></script>
 <script src="follow.js?v=1797925209"></script>
 <script>
 
@@ -96,7 +100,7 @@ async function load() {
     sb.from("posts").select("*").eq("status", "pending").order("created_at", { ascending: false }).limit(100),
     sb.from("reports").select("*").order("created_at", { ascending: false }).limit(100),
     sb.from("comments").select("*").eq("status", "hidden").order("created_at", { ascending: false }).limit(100),
-    sb.from("profiles").select("id, username, avatar_pending, avatar_note").not("avatar_pending", "is", null).limit(100)]);
+    sb.rpc("mod_pictures").then(r => r.error ? sb.from("profiles").select("id, username, avatar_pending, avatar_note").not("avatar_pending", "is", null).limit(100) : r)]);
   const P = pics.error ? [] : (pics.data || []);
   await Promise.all([...(held.data || []), ...(pend.data || [])].filter(r => r.image_pending).map(async r => { const u = await sb.storage.from("post-images-pending").createSignedUrl(r.image_pending, 900); r._img = u.data?.signedUrl || ""; }));
   await Promise.all(P.map(async r => { const u = await sb.storage.from("avatars-pending").createSignedUrl(r.avatar_pending, 900); r.src = u.data?.signedUrl || ""; }));

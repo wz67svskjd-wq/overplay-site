@@ -7,6 +7,31 @@
   let resolveReady; const ready = new Promise(r => (resolveReady = r));
   const state = { sb: null, user: null, profile: null, tables: null };
   function load(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.append(s); }); }
+  // your own profile row, private fields included (picture under review, payment date): those are not readable for anyone else
+  async function myProfile() {
+    const r = await state.sb.rpc("my_profile");
+    if (!r.error) return { data: Array.isArray(r.data) ? r.data[0] || null : r.data, error: null };
+    return state.sb.from("profiles").select("*").eq("id", state.user.id).maybeSingle();   // before 029_security_hardening.sql has been run
+  }
+  // One browser, several people: what is kept on this device (records, brand kit, where you were in the Studio) belongs to the account
+  // that was signed in. When someone else signs in, or you sign out, it is put aside and comes back when you sign in again.
+  const SHARED = /^op\.(owner$|keep\.|me$|team$|next$|fv$|live|follows|dev\.)/;   // about the device itself, or already kept per account
+  const OWNED = k => k === "overplay-half-a-yard-1" || (/^op\./.test(k) && !SHARED.test(k));
+  function deviceFor(uid) {
+    try {
+      const was = localStorage.getItem("op.owner") || ""; uid = uid || ""; if (was === uid) return;
+      const keep = u => "op.keep." + u, read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+      const now = {}; Object.keys(localStorage).filter(OWNED).forEach(k => { now[k] = localStorage.getItem(k); });
+      if (was) { localStorage.setItem(keep(was), JSON.stringify(now)); Object.keys(now).forEach(k => localStorage.removeItem(k)); }
+      const mine = uid && read(keep(uid));
+      if (mine) for (const k of Object.keys(mine)) if (OWNED(k)) {
+        let v = mine[k];   // records made signed out just before count too: the best of both
+        if (!was && now[k] && /^op\.rec\./.test(k)) { try { const a = JSON.parse(v), b = JSON.parse(now[k]); for (const f in b) a[f] = Math.max(+a[f] || 0, +b[f] || 0); v = JSON.stringify(a); } catch (e) {} }
+        localStorage.setItem(k, v);
+      }
+      if (uid) { localStorage.setItem("op.owner", uid); localStorage.removeItem(keep(uid)); } else localStorage.removeItem("op.owner");
+    } catch (e) {}
+  }
   async function boot() {
     try {
       if (!window.OP_MP) await load("mp-config.js?v=" + Date.now().toString(36).slice(0, 5));
@@ -21,7 +46,7 @@
         const a = document.getElementById("acctlink"); if (a) { a.textContent = "Accounts soon"; a.classList.remove("on"); a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.style.opacity = ".6"; a.style.pointerEvents = "none"; }
         return resolveReady(state);
       }
-      if (!window.supabase) await load("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js");
+      if (!window.supabase) await load("vendor/supabase/supabase.js?v=2.45.4");
       state.sb = window.supabase.createClient(c.url, c.key, { auth: { persistSession: true, autoRefreshToken: true } });
       const { data } = await state.sb.auth.getSession();
       state.user = data.session?.user || null;
@@ -30,11 +55,12 @@
         const chk = await state.sb.auth.getUser();
         if (chk.error && [401, 403, 404].includes(chk.error.status)) { await state.sb.auth.signOut({ scope: "local" }); state.user = null; }  // runs before the listener below is attached, so no reload loop
       }
+      deviceFor(state.user && state.user.id);
       if (state.user) {
-        const { data: p, error } = await state.sb.from("profiles").select("*").eq("id", state.user.id).maybeSingle();
+        const { data: p, error } = await myProfile();
         state.tables = !error; state.profile = p || { username: state.user.user_metadata?.username || "player" };
       }
-      state.sb.auth.onAuthStateChange((_e, s) => { const was = !!state.user; state.user = s?.user || null; if (was !== !!state.user) setTimeout(() => location.reload(), 50); });
+      state.sb.auth.onAuthStateChange((_e, s) => { const was = !!state.user; state.user = s?.user || null; if (_e === "SIGNED_OUT" || _e === "SIGNED_IN") deviceFor(state.user && state.user.id); if (was !== !!state.user) setTimeout(() => location.reload(), 50); });
     } catch (e) { console.warn("accounts unavailable", e.message); }
     nav(); resolveReady(state);
   }
@@ -79,7 +105,7 @@
       await s.sb.from("scores").upsert({ user_id: s.user.id, game, best: Math.max(+n.best, r.best ?? 0), wins_bot: n.wins_bot + (r.winBot ? 1 : 0), wins_players: n.wins_players + (r.winPlayer ? 1 : 0), plays: n.plays + 1, updated_at: new Date().toISOString() });
     } catch (e) {}
   }
-  window.ACCT = { ready, report, local, state };
+  window.ACCT = { ready, report, local, state, myProfile };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 // Phone menu: the Menu button opens the nav links as a full-width sheet.

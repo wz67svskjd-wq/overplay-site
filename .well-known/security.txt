@@ -1,0 +1,4 @@
+Contact: mailto:overplayteam@overplay.info
+Expires: 2027-12-20T23:00:00.000Z
+Preferred-Languages: en, nl
+Canonical: https://overplay.info/.well-known/security.txt

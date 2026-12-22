@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: blob: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' data: blob: https://zhmbfmjtagdrknilepqm.supabase.co wss://zhmbfmjtagdrknilepqm.supabase.co https://tiles.openfreemap.org https://media.api-sports.io https://flagcdn.com; worker-src 'self' blob:; frame-src 'self' blob: https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>if(self!==top){var ok=0;try{ok=top.location.origin===location.origin}catch(e){}if(!ok){document.documentElement.style.display="none";try{top.location=location.href}catch(e){}}}</script>
 <script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <title>Account · Overplay</title>
 <meta name="description" content="Create a free Overplay account to save your game records, like and comment, and get OverPRO.">
@@ -346,9 +350,9 @@
   </div>
 </footer>
 <script src="games.js?v=1797925209"></script>
-<script src="acct.js?v=1797925209"></script>
+<script src="acct.js?v=1797966900"></script>
 <script src="back.js?v=1797925209"></script>
-<script src="live.js?v=1797925209"></script>
+<script src="live.js?v=1797966900"></script>
 <script src="follow.js?v=1797925209"></script>
 <script>
 
@@ -426,7 +430,7 @@ function explain(err, ctx) {
   if (/signups? not allowed|user not found/i.test(m)) return ["There's no account with this email yet.", `<button class="ln" type="button" data-go="signup">Create one</button>`];
   if (/captcha/i.test(m)) return [`The security check was not accepted (${esc(String(m).replace(/^.*captcha[^:]*:?\s*/i, "").slice(0, 60) || "captcha")}). Tick the Cloudflare box again and retry.`, ""];
   if (/rate limit|too many|security purposes|429|over_email_send_rate/i.test(m)) return ["Too many tries, wait a minute.", ""];
-  if (/password.*(at least|short|weak)|weak password/i.test(m)) return ["Choose a longer password: at least 8 characters.", ""];
+  if (/password.*(at least|short|weak)|weak password/i.test(m)) return ["Choose a longer password: at least 12 characters.", ""];
   if (/same.*password|different from the old/i.test(m)) return ["Choose a password you haven't used before.", ""];
   if (/fetch|network|failed to/i.test(m)) return ["No connection. Check your internet and try again.", ""];
   return [m || "Something went wrong. Try again.", ""];
@@ -453,9 +457,9 @@ async function send(kind, btn) { // email sends: signup confirmation, magic link
   if (r.error) { fail(r.error); return false; }
   RESEND_AT = Date.now() + 60000; return true;
 }
-const pwField = (id, ac, label, extra = "") => `<label class="fld"><span class="lb">${label}${extra}</span><div class="pwf"><input id="${id}" type="password" autocomplete="${ac}" minlength="8" required placeholder="${ac === "current-password" ? "Your password" : "At least 8 characters"}"><button class="eye" type="button" data-eye="${id}" aria-label="Show password">Show</button></div></label>`;
+const pwField = (id, ac, label, extra = "") => `<label class="fld"><span class="lb">${label}${extra}</span><div class="pwf"><input id="${id}" type="password" autocomplete="${ac}" minlength="${ac === "current-password" ? 1 : 12}" required placeholder="${ac === "current-password" ? "Your password" : "At least 12 characters"}"><button class="eye" type="button" data-eye="${id}" aria-label="Show password">Show</button></div></label>`;
 function bindEyes() { app.querySelectorAll("[data-eye]").forEach(b => b.onclick = () => { const i = $(b.dataset.eye), sh = i.type === "password"; i.type = sh ? "text" : "password"; b.textContent = sh ? "Hide" : "Show"; b.setAttribute("aria-label", sh ? "Hide password" : "Show password"); }); }
-function strength(v) { return !v ? 0 : v.length < 8 ? 1 : (v.length >= 12 && /[^A-Za-z]/.test(v) && /[A-Za-z]/.test(v)) ? 3 : 2; }
+function strength(v) { return !v ? 0 : v.length < 12 ? 1 : (v.length >= 14 && /[^A-Za-z]/.test(v) && /[A-Za-z]/.test(v)) ? 3 : 2; }
 
 function go(screen, d = {}) {
   if (!S || !S.sb) { shell(`<h1>Accounts</h1><p class="au-sub">Accounts are being switched on. Try again shortly.</p>`); return; }
@@ -477,7 +481,7 @@ function signup() {
       </fieldset>
       <label class="fld"><span>Email</span><input id="em" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" value="${esc(F.email)}"></label>
       <label class="fld"><span>Username</span><input id="un" name="op-handle" autocomplete="off" data-lpignore="true" data-1p-ignore maxlength="20" required spellcheck="false" autocapitalize="off" placeholder="Made from your email" value="${esc(F.username)}" aria-describedby="unH"><small id="unH">Made from your email. Change it if you like: 3–20 letters, numbers or _. Shown on your posts.</small></label>
-      ${pwField("pw", "new-password", "Password")}<div class="str" id="str" data-s="0" aria-hidden="true"><i></i><i></i><i></i></div><p class="fld" style="margin:6px 0 14px"><small id="strT">Use at least 8 characters.</small></p>
+      ${pwField("pw", "new-password", "Password")}<div class="str" id="str" data-s="0" aria-hidden="true"><i></i><i></i><i></i></div><p class="fld" style="margin:6px 0 14px"><small id="strT">Use at least 12 characters.</small></p>
       <label class="chk"><input type="checkbox" id="tos" required><span>I'm 16 or older and accept the <a href="terms" target="_blank">Terms</a> and <a href="terms#privacy" target="_blank">Privacy notice</a>.</span></label>
       <div id="ts" class="ts"></div><div class="msg" id="msg"></div>
       <button class="bt pri" type="submit" id="go" style="margin-top:14px">Create account</button>
@@ -508,7 +512,7 @@ function signup() {
   $("em").oninput = () => { F.email = $("em").value.trim(); if (!unTouched) { const t = tidyUn(F.email); $("un").value = t.length >= 3 ? t : t ? (t + "_fan").slice(0, 20) : ""; $("un").oninput(); } };
   $("em").onchange = $("em").oninput;
   setTimeout(() => { if ($("em") && $("em").value && !unTouched) $("em").oninput(); }, 600);
-  $("pw").oninput = () => { const s = strength($("pw").value); $("str").dataset.s = s; $("strT").textContent = ["Use at least 8 characters.", "Too short: at least 8 characters.", "Good. Longer with a number is stronger.", "Strong password."][s]; };
+  $("pw").oninput = () => { const s = strength($("pw").value); $("str").dataset.s = s; $("strT").textContent = ["Use at least 12 characters.", "Too short: at least 12 characters.", "Good. Longer with a number is stronger.", "Strong password."][s]; };
   $("f").onsubmit = async e => {
     e.preventDefault(); clearMsg();
     if ($("un").value && !/^[A-Za-z0-9_]*$/.test($("un").value.trim())) $("un").value = tidyUn($("un").value);
@@ -516,7 +520,7 @@ function signup() {
     if (!/^[A-Za-z0-9_]{3,20}$/.test(un)) { $("un").focus(); return say("Username: 3–20 letters, numbers or _."); }
     if (unOK === false) { $("un").focus(); return say(`@${esc(un)} is taken. Try another username.`); }
     if (!okEmail(em)) { $("em").focus(); return say("Enter a valid email address."); }
-    if (pw.length < 8) { $("pw").focus(); return say("Password needs at least 8 characters."); }
+    if (pw.length < 12) { $("pw").focus(); return say("Password needs at least 12 characters."); }
     if (!$("tos").checked) return say("Tick the box to confirm you're 16+ and accept the Terms.");
     const tk = await tsGet(); if (tk === null) return say(TSERR ? `The Cloudflare security check could not load (code ${esc(TSERR)}). Refresh the page and try again.` : "Tick the Cloudflare security box above, then try again.");
     window.opTrack && opTrack("signup_start", { game: "account", val: F.atype === "creator" ? "creator" : "fan" });
@@ -589,13 +593,13 @@ function inbox({ kind = "signup" }) {
 }
 function newpw() {
   shell(`<p class="kick">Reset password</p><h1>Choose a new password</h1><p class="au-sub">You're almost back in. Pick a new password for your account.</p>
-    <form id="f" novalidate>${pwField("pw", "new-password", "New password")}<div class="str" id="str" data-s="0" aria-hidden="true"><i></i><i></i><i></i></div><p class="fld" style="margin:6px 0 14px"><small id="strT">Use at least 8 characters.</small></p>
+    <form id="f" novalidate>${pwField("pw", "new-password", "New password")}<div class="str" id="str" data-s="0" aria-hidden="true"><i></i><i></i><i></i></div><p class="fld" style="margin:6px 0 14px"><small id="strT">Use at least 12 characters.</small></p>
       <div class="msg" id="msg"></div><button class="bt pri" type="submit" id="go" style="margin-top:6px">Save and continue</button></form>`);
   bindEyes();
-  $("pw").oninput = () => { const s = strength($("pw").value); $("str").dataset.s = s; $("strT").textContent = ["Use at least 8 characters.", "Too short: at least 8 characters.", "Good. Longer with a number is stronger.", "Strong password."][s]; };
+  $("pw").oninput = () => { const s = strength($("pw").value); $("str").dataset.s = s; $("strT").textContent = ["Use at least 12 characters.", "Too short: at least 12 characters.", "Good. Longer with a number is stronger.", "Strong password."][s]; };
   $("f").onsubmit = async e => {
     e.preventDefault(); clearMsg(); const pw = $("pw").value;
-    if (pw.length < 8) { $("pw").focus(); return say("Password needs at least 8 characters."); }
+    if (pw.length < 12) { $("pw").focus(); return say("Password needs at least 12 characters."); }
     busy($("go"), true, "Saving…");
     let r; try { r = await S.sb.auth.updateUser({ password: pw }); } catch (x) { r = { error: x }; }
     busy($("go"), false);
@@ -655,7 +659,7 @@ async function profile(s, welcome) {
     note.textContent = "Payment received. Switching on your OverPRO badge…"; box.prepend(note);
     for (let i = 0; i < 10; i++) {
       await new Promise(r => setTimeout(r, 2000));
-      try { const { data } = await s.sb.from("profiles").select("*").eq("id", s.user.id).single(); if (data && data.is_creator) { s.profile = data; break; } } catch (e) {}
+      try { const { data } = await ACCT.myProfile(); if (data && data.is_creator) { s.profile = data; break; } } catch (e) {}
     }
     note.remove();
     if (!(s.profile || {}).is_creator) { const n2 = document.createElement("p"); n2.className = "op-paid"; n2.style.cssText = note.style.cssText; n2.textContent = "Your payment is being processed. Refresh this page in a minute; if the badge is still missing, email overplayteam@overplay.info."; box.prepend(n2); }
@@ -731,7 +735,7 @@ async function profile(s, welcome) {
     <div class="srow"><div><span class="k">Account type</span><span class="v">${p.founding ? "Founding OverPRO" : p.is_creator ? "OverPRO" : wants ? "Fan (OverPRO setup not finished)" : "Fan"}</span></div></div>
     ${p.is_creator || p.founding ? `<div class="srow" id="opRow"><div><span class="k">OverPRO</span><span class="v wrap">${esc(proStatus())}</span></div>${OS && portalUrl && !p.founding ? `<a class="btn sec sm" href="${esc(portalUrl)}" rel="noopener">Manage subscription</a>` : ""}</div>` : ""}
     <div class="srow"><div><span class="k">Password</span><span class="v">••••••••</span></div><button class="btn sec sm" id="pwBtn" type="button">Change</button></div>
-    <form class="pwbox" id="pwBox" hidden novalidate><input id="pw1" type="password" autocomplete="new-password" placeholder="New password (8+ characters)"><input id="pw2" type="password" autocomplete="new-password" placeholder="Repeat new password"><div class="msg2" id="pwMsg"></div><button class="btn pri" type="submit">Save new password</button></form>
+    <form class="pwbox" id="pwBox" hidden novalidate><input id="pw1" type="password" autocomplete="new-password" placeholder="New password (12+ characters)"><input id="pw2" type="password" autocomplete="new-password" placeholder="Repeat new password"><div class="msg2" id="pwMsg"></div><button class="btn pri" type="submit">Save new password</button></form>
     <div class="out"><button id="out" type="button">Sign out</button></div></section>`;
 
   app.innerHTML = `<div class="pv">
@@ -811,7 +815,7 @@ async function profile(s, welcome) {
   function watch() {
     const t0 = Date.now(), prev = p.avatar_url;
     const tick = async () => {
-      let d = null; try { const r = await s.sb.from("profiles").select("avatar_url,avatar_note,avatar_pending").eq("id", u.id).maybeSingle(); d = r.data; } catch (e) {}
+      let d = null; try { d = (await ACCT.myProfile()).data; } catch (e) {}
       if (d && d.avatar_url && d.avatar_url !== prev) { p.avatar_url = d.avatar_url; pendUrl = null; refreshAva(); if (al) al.innerHTML = `<img src="${esc(p.avatar_url)}" alt="">@${esc(uname)}`; say("Approved. Your new picture is live.", "ok"); if (!dlg.open) toast("Your new profile picture is live"); return; }
       if (d && /^Not approved/.test(d.avatar_note || "")) { p.avatar_note = d.avatar_note; pendUrl = null; refreshAva(); say(d.avatar_note, "err"); if (!dlg.open) toast(d.avatar_note); return; }
       if (Date.now() - t0 >= 40000) return say("A moderator will check it soon.", "");
@@ -852,7 +856,7 @@ async function profile(s, welcome) {
   $("pwBtn").onclick = pwOpen;
   $("pwBox").onsubmit = async e => {
     e.preventDefault(); const a = $("pw1").value, b = $("pw2").value, m = $("pwMsg"), say = (t, ok) => { m.textContent = t; m.className = "msg2 " + (ok ? "ok" : "err"); };
-    if (a.length < 8) return say("Password needs at least 8 characters."); if (a !== b) return say("The two passwords don't match.");
+    if (a.length < 12) return say("Password needs at least 12 characters."); if (a !== b) return say("The two passwords don't match.");
     const { error } = await s.sb.auth.updateUser({ password: a }); if (error) return say(error.message);
     $("pw1").value = $("pw2").value = ""; say("Password changed.", true);
   };
