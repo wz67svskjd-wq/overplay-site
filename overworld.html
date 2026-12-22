@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797903047">
-<link rel="stylesheet" href="mobile.css?v=1797903047">
-<link rel="stylesheet" href="games.css?v=1797903047">
+<link rel="stylesheet" href="site.css?v=1797906810">
+<link rel="stylesheet" href="mobile.css?v=1797906810">
+<link rel="stylesheet" href="games.css?v=1797906810">
 <style>
 
 html:has(body.owp){overflow:hidden;overscroll-behavior:none;height:100%}
@@ -450,16 +450,16 @@ a.ow-row:hover b{color:#c3b2ff}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797903047"></script>
-<script src="faces.js?v=1797903047"></script>
-<script src="acct.js?v=1797903047"></script>
-<script src="back.js?v=1797903047"></script>
-<script src="live.js?v=1797903047"></script>
-<script src="follow.js?v=1797903047"></script>
+<script src="games.js?v=1797906810"></script>
+<script src="faces.js?v=1797906810"></script>
+<script src="acct.js?v=1797906810"></script>
+<script src="back.js?v=1797906810"></script>
+<script src="live.js?v=1797906810"></script>
+<script src="follow.js?v=1797906810"></script>
 <script>
 document.body.classList.add("owp");
 (function(){const n=document.querySelector("nav[aria-label=Main]");const s=()=>document.documentElement.style.setProperty("--navh",(n&&n.offsetParent!==null?n.offsetHeight:0)+"px");s();addEventListener("resize",s);})();
-window.OW_V="9f8cd5f5f4";
+window.OW_V="d5aaa51e38";
 (function start(){if(!window.maplibregl){return setTimeout(start,30)}
 /* Overworld (overworld): the football map of the world.
    MapLibre GL JS (self-hosted, vendor/maplibre) + OpenFreeMap vector tiles (OpenMapTiles schema, OpenStreetMap data).
@@ -508,6 +508,15 @@ window.OW_V="9f8cd5f5f4";
         { id: "residential", type: "fill", source: "omt", "source-layer": "landuse", minzoom: 8, filter: ["in", ["get", "class"], ["literal", ["residential", "suburb", "neighbourhood"]]], paint: { "fill-color": "#181036", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 8, 0, 10, 0.7] } },
         { id: "park", type: "fill", source: "omt", "source-layer": "park", minzoom: 9, paint: { "fill-color": "#15183a", "fill-opacity": 0.7 } },
         { id: "pitch", type: "fill", source: "omt", "source-layer": "landuse", minzoom: 13, filter: ["in", ["get", "class"], ["literal", ["pitch", "stadium"]]], paint: { "fill-color": "#1d1a48" } },
+        // our places, under the water so a town's sea and lakes stay sea: soft shade + outline (dashed where we only know the centre and draw a circle)
+        { id: "shape-fill", type: "fill", source: "shapes", minzoom: 4, paint: { "fill-color": C.lav,
+          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5, ["case", ["boolean", ["feature-state", "sel"], false], 0.2, ["boolean", ["feature-state", "hover"], false], 0.18, 0.09], 13, ["case", ["boolean", ["feature-state", "sel"], false], 0.07, ["boolean", ["feature-state", "hover"], false], 0.12, 0.05]] } },
+        { id: "shape-line", type: "line", source: "shapes", minzoom: 4, filter: ["!=", ["get", "c"], 1], layout: { "line-join": "round" }, paint: { "line-color": C.lav,
+          "line-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5.5, ["case", ["boolean", ["feature-state", "sel"], false], 1, ["boolean", ["feature-state", "hover"], false], 0.95, 0.55]],
+          "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 2.2, ["boolean", ["feature-state", "hover"], false], 1.8, 1] } },
+        { id: "shape-circle", type: "line", source: "shapes", minzoom: 4, filter: ["==", ["get", "c"], 1], paint: { "line-color": C.lav,
+          "line-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5.5, ["case", ["boolean", ["feature-state", "sel"], false], 0.9, ["boolean", ["feature-state", "hover"], false], 0.7, 0.28]],
+          "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 1.6, 0.8] } },
         { id: "water", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": C.water } },
         { id: "waterway", type: "line", source: "omt", "source-layer": "waterway", minzoom: 8, paint: { "line-color": C.water, "line-width": ["interpolate", ["linear"], ["zoom"], 8, 0.5, 14, 2] } },
         { id: "rail", type: "line", source: "omt", "source-layer": "transportation", minzoom: 11, filter: ["in", ["get", "class"], ["literal", ["rail", "transit"]]], paint: { "line-color": "#251c4b", "line-width": 1 } },
@@ -521,15 +530,6 @@ window.OW_V="9f8cd5f5f4";
           "fill-extrusion-color": ["interpolate", ["linear"], ["coalesce", ["get", "render_height"], 6], 0, "#1d1544", 30, "#2a1f5c", 120, "#3c2f7e"],
           "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 14.5, 0, 15.2, ["coalesce", ["get", "render_height"], 6]],
           "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0], "fill-extrusion-opacity": 0.88, "fill-extrusion-vertical-gradient": true } },
-        // our places: soft shade + outline (dashed where we only know the centre and draw a circle)
-        { id: "shape-fill", type: "fill", source: "shapes", minzoom: 4, paint: { "fill-color": C.lav,
-          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5, ["case", ["boolean", ["feature-state", "sel"], false], 0.2, ["boolean", ["feature-state", "hover"], false], 0.18, 0.09], 13, ["case", ["boolean", ["feature-state", "sel"], false], 0.07, ["boolean", ["feature-state", "hover"], false], 0.12, 0.05]] } },
-        { id: "shape-line", type: "line", source: "shapes", minzoom: 4, filter: ["!=", ["get", "c"], 1], layout: { "line-join": "round" }, paint: { "line-color": C.lav,
-          "line-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5.5, ["case", ["boolean", ["feature-state", "sel"], false], 1, ["boolean", ["feature-state", "hover"], false], 0.95, 0.55]],
-          "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 2.2, ["boolean", ["feature-state", "hover"], false], 1.8, 1] } },
-        { id: "shape-circle", type: "line", source: "shapes", minzoom: 4, filter: ["==", ["get", "c"], 1], paint: { "line-color": C.lav,
-          "line-opacity": ["interpolate", ["linear"], ["zoom"], 4, 0, 5.5, ["case", ["boolean", ["feature-state", "sel"], false], 0.9, ["boolean", ["feature-state", "hover"], false], 0.7, 0.28]],
-          "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 1.6, 0.8] } },
         // basemap labels stay quiet; ours sit above everything
         { id: "water-name", type: "symbol", source: "omt", "source-layer": "water_name", minzoom: 3, layout: { "text-field": NAME, "text-font": ["Noto Sans Italic"], "text-size": 11, "text-max-width": 6 }, paint: { "text-color": "#4a3f78" } },
         { id: "road-name", type: "symbol", source: "omt", "source-layer": "transportation_name", minzoom: 14, layout: { "symbol-placement": "line", "text-field": NAME, "text-font": ["Noto Sans Regular"], "text-size": 11 }, paint: { "text-color": "#7d72a8", "text-halo-color": C.land, "text-halo-width": 1.2 } },
@@ -1057,8 +1057,9 @@ window.OW_V="9f8cd5f5f4";
     if (!SAT) return;
     if (!map.getSource("sat")) {
       map.addSource("sat", { type: "raster", tiles: [SAT.tiles], tileSize: 256, attribution: SAT.attribution || "" });
-      map.addLayer({ id: "sat", type: "raster", source: "sat", paint: { "raster-opacity": 0.92 } }, "shape-fill");
+      map.addLayer({ id: "sat", type: "raster", source: "sat", paint: { "raster-opacity": 0.92 } }, "water-name");
     }
+    for (const l of ["shape-fill", "shape-line", "shape-circle"]) map.moveLayer(l, on ? "water-name" : "water");  // imagery has its own water
     map.setLayoutProperty("sat", "visibility", on ? "visible" : "none");
     const b = $("#owsat"); if (b) b.setAttribute("aria-pressed", String(on));
   }
