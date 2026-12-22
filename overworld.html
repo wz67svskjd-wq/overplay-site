@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797901238">
-<link rel="stylesheet" href="mobile.css?v=1797901238">
-<link rel="stylesheet" href="games.css?v=1797901238">
+<link rel="stylesheet" href="site.css?v=1797903047">
+<link rel="stylesheet" href="mobile.css?v=1797903047">
+<link rel="stylesheet" href="games.css?v=1797903047">
 <style>
 
 html:has(body.owp){overflow:hidden;overscroll-behavior:none;height:100%}
@@ -419,7 +419,7 @@ a.ow-row:hover b{color:#c3b2ff}
         <li>A few hand-checked corrections are shown with a note, for example a player who grew up in a town other than his birthplace.</li>
         <li>When the two sources name different towns in the same country no more than 30 km apart (often where he was born and where he grew up), he is shown at his Wikidata place of birth. When API-Football has no birth data at all, he is shown only if his Wikidata entry matches his full name, exact birth date and current club.</li>
         <li>Players whose birthplace is unclear (for example a town name shared by several places) are left off the map rather than guessed.</li>
-        <li>23,844 of 39,757 players in our database are placed. Search finds every player; those not on the map link to their player page.</li>
+        <li>24,247 of 39,757 players in our database are placed. Search finds every player; those not on the map link to their player page.</li>
       </ul>
       <h3>Places, clubs and stadiums</h3>
       <ul>
@@ -450,16 +450,16 @@ a.ow-row:hover b{color:#c3b2ff}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797901238"></script>
-<script src="faces.js?v=1797901238"></script>
-<script src="acct.js?v=1797901238"></script>
-<script src="back.js?v=1797901238"></script>
-<script src="live.js?v=1797901238"></script>
-<script src="follow.js?v=1797901238"></script>
+<script src="games.js?v=1797903047"></script>
+<script src="faces.js?v=1797903047"></script>
+<script src="acct.js?v=1797903047"></script>
+<script src="back.js?v=1797903047"></script>
+<script src="live.js?v=1797903047"></script>
+<script src="follow.js?v=1797903047"></script>
 <script>
 document.body.classList.add("owp");
 (function(){const n=document.querySelector("nav[aria-label=Main]");const s=()=>document.documentElement.style.setProperty("--navh",(n&&n.offsetParent!==null?n.offsetHeight:0)+"px");s();addEventListener("resize",s);})();
-window.OW_V="de9c38a2df";
+window.OW_V="9f8cd5f5f4";
 (function start(){if(!window.maplibregl){return setTimeout(start,30)}
 /* Overworld (overworld): the football map of the world.
    MapLibre GL JS (self-hosted, vendor/maplibre) + OpenFreeMap vector tiles (OpenMapTiles schema, OpenStreetMap data).
@@ -596,6 +596,7 @@ window.OW_V="de9c38a2df";
     if (!playersReady) playersReady = fetch(`data/ow/players.json?v=${V}`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
       P = d.p; P.n = {}; P.byPlace = new Map(); P.byId = new Map();
       P.forEach((r, k) => { P.byId.set(r[0], r); const a = P.byPlace.get(r[2]) || []; a.push(r); P.byPlace.set(r[2], a); });
+      if (sbox.value && document.activeElement === sbox && !sres.hidden) search(sbox.value);  // typed while the players were loading
       return P;
     });
     return playersReady;
@@ -957,14 +958,45 @@ window.OW_V="de9c38a2df";
 
   // ------------------------------------------------------------------ search: places now, player birthplaces once players.json is in
   let sIdx = -1, sItems = [];
+  // people type names in any order and with small slips ("heu min son", "harry cane"): every word typed must start a word of
+  // the name; when nothing fits, one wrong, missing, extra or swapped letter per word (words of 4+ letters) is forgiven
+  function near1(a, b) {  // a = typed word, b = word of the name (or its start)
+    if (a === b) return true;
+    const d = a.length - b.length;
+    if (d < -1 || d > 1) return false;
+    let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    if (!d) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+    return d > 0 ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+  }
+  function person(s, n, qw, loose) {  // rank of a name for the typed words, or -1
+    const w = s.split(" ");
+    if (!loose) {
+      if (s === n) return 0;
+      if (s.startsWith(n) || s.includes(" " + n)) return (" " + s + " ").includes(" " + n + " ") ? 0.4 : s.startsWith(n) ? 0.5 : 1.5;
+      if (qw.length < 2) return -1;
+    }
+    const left = w.slice();
+    for (const t of qw) {
+      let k = left.indexOf(t);
+      if (k < 0) k = left.findIndex(x => x.startsWith(t));
+      if (k < 0 && loose && t.length > 3) k = left.findIndex(x => near1(t, x) || (x.length > t.length && near1(t, x.slice(0, t.length))));
+      if (k < 0) return -1;
+      left.splice(k, 1);
+    }
+    return loose ? 3 : 1.4;
+  }
+  function people(out, n, qw, loose) {
+    if (P) P.forEach(r => { const s = P.n[r[0]] || (P.n[r[0]] = nrm(r[1])); const k = person(s, n, qw, loose); if (k >= 0) out.push([k, -(r[5] || 0), "r", r]); });
+    if (U) U.forEach(r => { const s = U.n[r[0]] || (U.n[r[0]] = nrm(r[1])); const k = person(s, n, qw, loose); if (k >= 0) out.push([k + 0.1, 0, "u", r]); });
+  }
   function search(q) {
-    const n = nrm(q);
+    const n = nrm(q), qw = n.split(" ");
     if (n.length < 2) { sres.hidden = true; sbox.setAttribute("aria-expanded", "false"); return; }
     const out = [];
     D.pl.forEach((p, i) => { const s = D.pn[i]; const k = s.startsWith(n) ? 0 : s.includes(" " + n) ? 1 : s.includes(n) ? 2 : -1; if (k >= 0) out.push([k, -(p[5] + p[6] * 3), "p", i]); });
-    if (P) P.forEach(r => { const s = P.n[r[0]] || (P.n[r[0]] = nrm(r[1])); const k = s.startsWith(n) ? 0 : s.includes(" " + n) ? 1 : -1; if (k >= 0) out.push([k + 0.5, -(r[5] || 0), "r", r]); });
-    if (U) U.forEach(r => { const s = U.n[r[0]] || (U.n[r[0]] = nrm(r[1])); const k = s.startsWith(n) ? 0 : s.includes(" " + n) ? 1 : -1; if (k >= 0) out.push([k + 0.6, 0, "u", r]); });
+    people(out, n, qw, false);
     D.cl.forEach(c => { const s = D.cnn[c[0]]; const k = s.startsWith(n) ? 0 : s.includes(" " + n) ? 1 : -1; if (k >= 0 && c[2] >= 0) out.push([k + 0.2, -1000, "c", c]); });
+    if (!out.length) people(out, n, qw, true);
     out.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     sItems = out.slice(0, 8);
     sIdx = -1;
@@ -973,7 +1005,7 @@ window.OW_V="de9c38a2df";
       if (x[2] === "c") { const c = x[3]; return `<li role="option" id="owr${j}" data-j="${j}">${crest(c[0], "", 22)}<span><b>${esc(c[1])}</b><small>Club · ${esc(D.pl[c[2]][1])}</small></span></li>`; }
       if (x[2] === "u") { const r = x[3], cn = (D.cn[r[2]] || [""])[0]; return `<li role="option" id="owr${j}" data-j="${j}">${face(r[0], r[1], 24, r[2])}<span><b>${esc(r[1])}${cn ? " · " + esc(cn) : ""}</b><small>Birthplace not on the map yet · open player page</small></span></li>`; }
       const r = x[3], p = D.pl[r[2]]; return `<li role="option" id="owr${j}" data-j="${j}">${face(r[0], r[1], 24)}<span><b>${esc(r[1])}</b><small>Born in ${esc(p[1])}, ${esc(ctry(p[2]))}</small></span></li>`;
-    }).join("") : `<li class="ow-none" role="option" aria-disabled="true">No place, club or player found${P && U ? "" : " (players still loading)"}</li>`;
+    }).join("") : `<li class="ow-none" role="option" aria-disabled="true">${P && U ? "No place, club or player found" : "Loading players"}</li>`;
     sres.hidden = false; sbox.setAttribute("aria-expanded", "true");
   }
   function pick(j) {
@@ -1060,7 +1092,7 @@ window.OW_V="de9c38a2df";
   }
 
   function wire() {
-    sbox.addEventListener("input", () => search(sbox.value));
+    sbox.addEventListener("input", () => { loadPlayers(); loadUn(); search(sbox.value); });
     { let t = 0, last = ""; sbox.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { const q = sbox.value.trim().toLowerCase(); if (q.length < 2 || q === last) return; last = q; const n = sItems.length; window.opTrack && opTrack("search", { game: "overworld", val: n ? (n <= 5 ? "1-5" : "6+") : "0" }); }, 1500); }); }  // one event per typed query, no query text
     sbox.addEventListener("focus", () => { if (sbox.value) search(sbox.value); loadPlayers(); loadUn(); });
     sbox.addEventListener("keydown", e => {
