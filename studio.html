@@ -21,9 +21,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797906534">
-<link rel="stylesheet" href="mobile.css?v=1797906534">
-<link rel="stylesheet" href="games.css?v=1797906534">
+<link rel="stylesheet" href="site.css?v=1797907156">
+<link rel="stylesheet" href="mobile.css?v=1797907156">
+<link rel="stylesheet" href="games.css?v=1797907156">
 <style>
 /* Overplay creator studio. Spacing scale: 4 8 12 16 24. One accent (lavender), deep purple surfaces. */
 .g main{padding:10px max(1vw,8px) 0;display:block}
@@ -1281,10 +1281,10 @@ details.sec.flash>summary{animation:secflash 1s ease-out}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797906534"></script>
-<script src="acct.js?v=1797906534"></script>
-<script src="back.js?v=1797906534"></script>
-<script src="pro.js?v=1797906534"></script>
+<script src="games.js?v=1797907156"></script>
+<script src="acct.js?v=1797907156"></script>
+<script src="back.js?v=1797907156"></script>
+<script src="pro.js?v=1797907156"></script>
 <script>
 
 (() => {
@@ -2702,7 +2702,7 @@ async function mD(id) {
   if (x && Array.isArray(x.pl) && fin) { // player of the match: best Overplay match rating (45+ minutes)
     const best = x.pl.filter(p => p.r != null && p.min >= 45).sort((a, b) => b.r - a.r)[0];
     if (best) { const nm = (x.pp && x.pp[best.id] ? x.pp[best.id][0] : "") || "", tid = best.s ? x.a.id : x.h.id, F = await facesGet(), f = F && F.p && F.p[best.id];
-      Object.assign(o, { potm: nm, potmL: nm.split(" ").slice(-1)[0], potmr: r1(best.r), potmid: best.id, potmt: tid, potmteam: best.s ? x.a.n : x.h.n, potmwhy: (best.why || []).filter(w => /^\+/.test(w)).slice(0, 3).map(w => w.replace(/^[+–-]\s*/, "")).join(" · "),
+      Object.assign(o, { potm: nm, potmL: nm.split(" ").slice(-1)[0], potmr: r1(best.r), potmid: best.id, potmt: tid, potmteam: best.s ? x.a.n : x.h.n, potmwhy: whyLines((best.why || []).filter(w => /^\+/.test(w)).map(w => w.replace(/^[+–-]\s*/, ""))).slice(0, 3).join(" · "),
         potmface: f ? `pf/${+best.id}.jpg` : "", potmcredit: f ? faceCredit(F, best.id) : "" }); }
   }
   return Object.fromEntries(Object.entries(o).map(([a, v]) => ["m." + a, v]));
@@ -2973,6 +2973,9 @@ async function dgRefresh(g, newQ, cv = C) {
   cv.remove(g); cv.insertAt(ng, i); decorate(ng); walk([ng], o => { if (isBlock(o)) paint(o); });
   return ng;
 }
+
+/* "1 goal" and "1 penalty goal" are the same goal: say it once */
+function whyLines(l) { const n = re => { const x = l.map(w => w.match(re)).find(Boolean); return x ? +x[1] : 0; }, g = n(/^(\d+) goals?$/), p = n(/^(\d+) penalty goals?$/); return p && g ? l.filter(w => !/penalty goals?$/.test(w)).map(w => /^\d+ goals?$/.test(w) ? `${w} (${p === g ? (p > 1 ? "penalties" : "penalty") : p + " penalty"})` : w) : l; }
 
 /* ---- 32-extras.js ---- */
 /* =====================================================================================================
@@ -14009,16 +14012,21 @@ async function vmBuildDuel(d) { const p = P(d.p), q = P(d.p2); await kcReady; if
       vmAddOv({ k: "shade", x: .5, y: .82, h: .38, col: "#000000", s: r.s, d: r.d, lane: 2, an: {} }); vmAddOv(vmBig(p.full.split(" ").slice(-1)[0], { s: r.s + .4, d: r.d - .4, lane: 3, x: T ? .5 : .27, y: T ? .69 : .72, w: T ? .84 : .44, max: T ? 230 : 130, an: { in: "rise", di: .35, out: "fade", do: .2 } })); vmAddOv(vmSm(`${fmtV(d.k, v)} ${ST[d.k][0].toLowerCase()} · ${p.team}`, { s: r.s + .65, d: r.d - .65, lane: 4, x: T ? .5 : .27, y: T ? .76 : .83, w: T ? .86 : .5, col: acc })); }
     cr.forEach(([id, r]) => vmCreditOv(cutCredit(id), r.s, r.d)); await vmFlowMusic(d, vmMainEnd()); }; }
 { const c0 = vmBuildCountdown; vmBuildCountdown = async function (d) { await kcReady; const m = MBY.get(+d.m), a = m && starOf(m.hid), b = m && starOf(m.aid); if (!a || !b) return c0(d); await vmFlowFresh(`Matchday: ${m.h} v ${m.a}`); const T = vmTall(), k = (d.len || 9) / 9, cd = await vmDD("count", m.id), vs = await vmDD("vs", m.id), sc = (n, ph) => vmSc(m.hid, m.h, n, ph, m.aid, m.a);
-    let r = vmPush(sc(3 * k)); vmAddOv(vmBig("Matchday", { s: r.s, d: r.d, lane: 0, y: T ? .19 : .2, w: .92, max: T ? 330 : 260 })); [[a, .25, "left"], [b, .75, "right"]].forEach(([id, x, an], i) => { const o = vmCutOv(id, { w: T ? .98 : .5, x, s: r.s + .2 + i * .12, d: r.d - .2 - i * .12, lane: 1 + i, an: { in: an, di: .45, out: "fade", do: .2 } }); vmAddOv(o); }); vmAddOv({ k: "shade", x: .5, y: .84, h: .36, col: "#000000", s: r.s, d: r.d, lane: 3, an: {} }); vmAddOv(vmBig(`${m.h} v ${m.a}`, { s: r.s + .6, d: r.d - .6, lane: 4, y: T ? .725 : .84, w: .84, max: T ? 150 : 100, an: { in: "rise", di: .35, out: "fade" } }));
-    r = vmPush(sc(3.2 * k, "stadium"), "whip", .3); if (vs) vmAddOv(vmDataOv("vs", vs, { s: r.s, d: r.d, lane: 0, ref: m.id, src0: "vs" })); r = vmPush(sc(2.8 * k, "dark"), "flash", .28); if (cd) vmAddOv(vmDataOv("count", cd, { s: r.s, d: r.d, lane: 0, ref: m.id, src0: "count", an: { in: "count", di: .8, out: "none" } }));
+    let r = vmPush(sc(3 * k)); vmAddOv(vmBig("Matchday", { s: r.s, d: r.d, lane: 0, y: T ? .19 : .3, w: T ? .92 : .4, max: T ? 330 : 260 })); [[a, T ? .25 : .16, "left"], [b, T ? .75 : .84, "right"]].forEach(([id, x, an], i) => { const o = vmCutOv(id, { w: T ? .98 : .5, x, s: r.s + .2 + i * .12, d: r.d - .2 - i * .12, lane: 1 + i, an: { in: an, di: .45, out: "fade", do: .2 } }); vmAddOv(o); }); vmAddOv({ k: "shade", x: .5, y: .84, h: .36, col: "#000000", s: r.s, d: r.d, lane: 3, an: {} }); vmAddOv(vmBig(`${m.h} v ${m.a}`, { s: r.s + .6, d: r.d - .6, lane: 4, y: T ? .725 : .81, w: .84, max: T ? 150 : 96, an: { in: "rise", di: .35, out: "fade" } }));
+    r = vmPush(sc(3.2 * k, "stadium"), "whip", .3); if (vs) vmAddOv(vmDataOv("vs", vs, { s: r.s, d: r.d, lane: 0, ref: m.id, src0: "vs" })); r = vmPush(sc(2.8 * k, "dark"), "flash", .28); if (cd) vmAddOv(vmDataOv("count", cd, { s: r.s, d: r.d, lane: 0, ref: m.id, src0: "count", an: { in: "count", di: .8, out: "none" }, ...(T ? {} : { w: .54, y: .47 }) }));
     vmCreditOv([...new Set([cutCredit(a), cutCredit(b)])].join(" · "), 0, 3 * k); await vmFlowMusic(d, vmMainEnd()); }; }
 // match reel without own clips: the scorer or best player stands behind each graphic
 { const m0 = vmBuildMatch; vmBuildMatch = async function (d, k) { await m0(d, k); await kcReady; if (d.files && d.files.length) return; const vp = VM.vp, T = vmTall(), add = [], used = new Set(), isP = o => o.k === "potm" || (o.k === "pcard" && /player of the match/i.test((o.dd || {}).kick || "")), up = vp.ovs.filter(o => o.k === "goal" || isP(o) || (o.k === "vs" && k === "result"));
     vp.ovs.forEach(o => { o.lane = (o.lane || 0) + 2; }); up.forEach(o => { const dd = o.dd || {}, m = MBY.get(+d.m); let id = 0; if (o.k === "goal") id = dd.own ? 0 : +dd.pid; else if (isP(o)) { const l = PL.filter(p => nrm(p.full) === nrm(dd.name) || nrm(p.name || "") === nrm(dd.name)), q = l.filter(p => +p.teamId === m.hid || +p.teamId === m.aid); id = (q[0] || {}).id; }
       if (!id || !CUTS.has(+id)) return; const s = o.s - (o.k === "goal" ? .2 : 0), len = o.d + (o.k === "goal" ? .3 : 0), acc = vmAcc((P(id) || {}).teamId, (P(id) || {}).team);
-      if (isP(o)) { o.gone = 1; const last = dd.name.split(" ").slice(-1)[0], t = (x) => add.push(Object.assign({ id: vmId() }, x)); t(vmBig(r1(dd.r), { s, d: len, lane: 0, x: T ? .5 : .27, y: T ? .17 : .36, w: T ? .84 : .4, max: T ? 380 : 400, col: acc, an: { in: "count", di: .7, out: "fade", do: .2 } })); t(vmCutOv(id, { s: s + .1, d: len - .1, lane: 1, x: T ? .5 : .74 })); t({ k: "shade", x: .5, y: .82, h: .38, col: "#000000", s, d: len, lane: 2, an: {} }); t(vmSm("Player of the match", { s: s + .3, d: len - .3, lane: 3, x: T ? .5 : .27, y: T ? .735 : .6, col: acc, up: 1 })); t(vmBig(last, { s: s + .4, d: len - .4, lane: 4, x: T ? .5 : .27, y: T ? .675 : .72, w: T ? .84 : .44, max: T ? 200 : 130, an: { in: "rise", di: .35, out: "fade", do: .2 } })); t(vmSm(String(dd.sub || "").split(" · ").slice(0, 3).join(" · "), { s: s + .65, d: len - .65, lane: 5, x: T ? .5 : .27, y: T ? .766 : .84, w: T ? .86 : .46, fs: T ? 38 : 28 })); }
+      if (isP(o)) { o.gone = 1; const last = dd.name.split(" ").slice(-1)[0], t = (x, up) => add.push(Object.assign({ id: vmId() }, x, up && T ? { y: x.y - .07, w: x.w * .94 } : {})); t(vmBig(r1(dd.r), { s, d: len, lane: 0, x: T ? .5 : .27, y: T ? .11 : .29, w: T ? .84 : .36, max: T ? 210 : 330, col: acc, an: { in: "count", di: .7, out: "fade", do: .2 } })); t(vmCutOv(id, Object.assign({ s: s + .1, d: len - .1, lane: 1, x: T ? .5 : .74 }, T ? { co: { fsz: .235, cy: .25 } } : {})), "up"); t({ k: "shade", x: .5, y: .82, h: .38, col: "#000000", s, d: len, lane: 2, an: {} }); t(vmSm("Player of the match", { s: s + .3, d: len - .3, lane: 3, x: T ? .5 : .27, y: T ? .754 : .55, col: acc, up: 1 })); t(vmBig(last, { s: s + .4, d: len - .4, lane: 4, x: T ? .5 : .27, y: T ? .698 : .72, w: T ? .84 : .44, max: T ? 190 : 130, an: { in: "rise", di: .35, out: "fade", do: .2 } })); if (!T) t(vmSm(String(dd.sub || "").split(" · ").slice(0, 3).join(" · "), { s: s + .65, d: len - .65, lane: 5, x: T ? .5 : .27, y: T ? .782 : .84, w: T ? .86 : .46, fs: T ? 38 : 28 })); }
       else add.push(Object.assign({ id: vmId() }, vmCutOv(id, { s: s + .1, d: len - .1, lane: 0, x: T ? .5 : .5 })), { id: vmId(), k: "shade", x: .5, y: .86, h: .3, col: "#000000", s, d: len, lane: 1, an: {} });
       if (o.k === "goal") o.y = (o.y ?? .74) - (T ? .05 : .03); const cr = cutCredit(id); add.push({ id: vmId(), k: "text", txt: cr, ff: "Inter", fw: 600, fs: 22, col: "#FFFFFFCC", sh: 1, x: .5, y: 1 - vmSafeBox(vmW(), vmH()).b / vmH() - .015, w: .9, s, d: len, lane: 6, nm: "Credit", an: { in: "none", out: "none" } }); });
+    // the reasons and the final score keep the player on screen, dimmed, with big lines in front
+    if (k === "potm") { const b = up.find(isP), c = add.find(o => o.k === "cut"), why = vp.ovs.filter(o => o.k === "text" && o.bg === "box"), end = vp.ovs.filter(o => o.k === "bug").slice(-1)[0], cr = add.find(o => o.nm === "Credit");
+      if (b && c) { const back = (s, d) => { add.push({ id: vmId(), ...vmCutOv(c.pid, { s, d, lane: 0, op: T ? .6 : .5, x: T ? .5 : .74, co: Object.assign({ gray: 1, ct: 20 }, T ? { fsz: .25, cy: .25 } : {}), an: { in: "fade", di: .3, out: "fade", do: .2 } }) }); if (T) { add[add.length - 1].y -= .1; add.push({ id: vmId(), k: "shade", x: .5, y: .72, h: .56, col: "#000000", s, d, lane: 1, an: {} }); } if (cr) add.push(Object.assign({}, cr, { id: vmId(), s, d })); };
+        if (why.length) { const s0 = Math.min(...why.map(o => o.s)) - .3, e = Math.max(...why.map(o => o.s + o.d)); back(s0, e - s0); why.forEach((o, i) => { o.gone = 1; add.push(Object.assign({ id: vmId() }, vmBig(o.txt, { s: o.s, d: o.d, lane: 2 + i, x: T ? .5 : .3, y: (T ? .6 : .3) + i * (T ? (why.length > 2 ? .072 : .1) : .21), w: T ? .84 : .48, max: T ? (why.length > 2 ? 130 : 180) : 150, col: i ? "#FFFFFF" : vmAcc((P(c.pid) || {}).teamId, (P(c.pid) || {}).team), an: { in: "left", di: .35, out: "fade", do: .2 } }))); }); }
+        if (end) { back(end.s, end.d); end.y = T ? .66 : .5; end.x = T ? .5 : .3; if (!T) end.w = .5; } } }
     vp.ovs = vp.ovs.filter(o => !o.gone).concat(add); VM.ver++; }; }
 { const b0 = vmBg; vmBg = function (d, c1, c2, crest) { const c = b0(d, c1, c2, crest); c.pat = false; c.sc = crest ? "crowd" : "dark"; return c; }; }
 VM_FLOWS.unshift(["spot", "Player film", "Pick a player: surname slam, the numbers of the season, a strong ending. Real cut-out photo and live stats.", "Player · music"], ["duel", "Player duel", "Two players face to face, stat by stat, ending with the question for your comments.", "Two players · music"]);
