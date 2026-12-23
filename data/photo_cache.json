@@ -203,5 +203,55 @@
   "artist": "Arne Müseler",
   "licence": "CC BY-SA 3.0 de",
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+ },
+ "story|Lotto Park": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Constant_Vanden_Stockstadion%2C_Anderlecht.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Constant_Vanden_Stockstadion,_Anderlecht.jpg",
+  "file": "Constant Vanden Stockstadion, Anderlecht.jpg",
+  "artist": "Dirk Grosemans at Dutch Wikipedia\n\n(Original text: dirk grosemans)",
+  "licence": "Public domain",
+  "licence_url": ""
+ },
+ "story|Etihad Stadium": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/City_of_Manchester_Stadium_2023_cropped.jpg/1920px-City_of_Manchester_Stadium_2023_cropped.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:City_of_Manchester_Stadium_2023_cropped.jpg",
+  "file": "City of Manchester Stadium 2023 cropped.jpg",
+  "artist": "Arne Müseler, cropped by Blackcat",
+  "licence": "CC BY-SA 3.0 de",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+ },
+ "story|San Mamés Stadium": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Bilbao_San_Mam%C3%A9s_Stadium_4.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bilbao_San_Mam%C3%A9s_Stadium_4.jpg",
+  "file": "Bilbao San Mamés Stadium 4.jpg",
+  "artist": "Валерий Дед",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "story|Stamford Bridge": null,
+ "story|Estádio dos Arcos": null,
+ "story|BayArena": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Bayarena_Leverkusen_2020.jpg/1920px-Bayarena_Leverkusen_2020.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bayarena_Leverkusen_2020.jpg",
+  "file": "Bayarena Leverkusen 2020.jpg",
+  "artist": "Arne Müseler",
+  "licence": "CC BY-SA 3.0 de",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+ },
+ "story|Spotify Camp Nou": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Camp_Nou_aerial_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Camp_Nou_aerial_(cropped).jpg",
+  "file": "Camp Nou aerial (cropped).jpg",
+  "artist": "Oh-Barcelona.com from Barcelona, Spain",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "story|Allianz Arena": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/1/12/M%C3%BCnchen_-_Allianz-Arena_%28Luftbild%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:M%C3%BCnchen_-_Allianz-Arena_(Luftbild).jpg",
+  "file": "München - Allianz-Arena (Luftbild).jpg",
+  "artist": "Maximilian Dörrbecker (Chumwa)",
+  "licence": "CC BY-SA 2.5",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.5"
  }
 }
