@@ -253,5 +253,104 @@
   "artist": "Maximilian Dörrbecker (Chumwa)",
   "licence": "CC BY-SA 2.5",
   "licence_url": "https://creativecommons.org/licenses/by-sa/2.5"
- }
+ },
+ "story|BC Place": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/BC_Place_%28Vancouver%29.jpg/1920px-BC_Place_%28Vancouver%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:BC_Place_(Vancouver).jpg",
+  "file": "BC Place (Vancouver).jpg",
+  "artist": "Quintin Soloviev",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "story|Estádio José Alvalade": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Est%C3%A1dio_Jos%C3%A9_Alvalade_antes_do_jogo_Sporting_-_Arouca.jpg/1920px-Est%C3%A1dio_Jos%C3%A9_Alvalade_antes_do_jogo_Sporting_-_Arouca.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_Jos%C3%A9_Alvalade_antes_do_jogo_Sporting_-_Arouca.jpg",
+  "file": "Estádio José Alvalade antes do jogo Sporting - Arouca.jpg",
+  "artist": "Megutim",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "story|Stadio Via del Mare": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Stadio_Via_del_Mare_-_Lecce.jpg/1920px-Stadio_Via_del_Mare_-_Lecce.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Stadio_Via_del_Mare_-_Lecce.jpg",
+  "file": "Stadio Via del Mare - Lecce.jpg",
+  "artist": "ParisTaras",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "story|American Express Stadium": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Falmer_Stadium_-_night.jpg/1920px-Falmer_Stadium_-_night.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Falmer_Stadium_-_night.jpg",
+  "file": "Falmer Stadium - night.jpg",
+  "artist": "Dominic Alves from Brighton, England",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "story|St. Mary's Stadium": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/2/27/Saint_Mary%27s_Stadium_-_geograph.org.uk_-_5049881.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Saint_Mary%27s_Stadium_-_geograph.org.uk_-_5049881.jpg",
+  "file": "Saint Mary's Stadium - geograph.org.uk - 5049881.jpg",
+  "artist": "David Dixon",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "story|Estadio Ramón Sánchez-Pizjuán": null,
+ "story|Old Trafford": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Old_Traford.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Old_Traford.jpg",
+  "file": "Old Traford.jpg",
+  "artist": "Øyvind Vik",
+  "licence": "Public domain",
+  "licence_url": ""
+ },
+ "story|Ewood Park": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Ewood_Park_2011.jpg/1920px-Ewood_Park_2011.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ewood_Park_2011.jpg",
+  "file": "Ewood Park 2011.jpg",
+  "artist": "Ronnie Macdonald from Chelmsford, United Kingdom",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "story|Papara Park": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/4/42/Akyaz%C4%B1_Stad%C4%B1_side.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Akyaz%C4%B1_Stad%C4%B1_side.jpg",
+  "file": "Akyazı Stadı side.jpg",
+  "artist": "Beri61",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "story|Villa Park": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Birmingham_aston_villa_park_stadium.jpg/1920px-Birmingham_aston_villa_park_stadium.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Birmingham_aston_villa_park_stadium.jpg",
+  "file": "Birmingham aston villa park stadium.jpg",
+  "artist": "Arne Müseler",
+  "licence": "CC BY-SA 3.0 de",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+ },
+ "story|Stadion Galgenwaard": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Stadion_FC_Utrecht_-_Bunnikside.jpg/1920px-Stadion_FC_Utrecht_-_Bunnikside.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Stadion_FC_Utrecht_-_Bunnikside.jpg",
+  "file": "Stadion FC Utrecht - Bunnikside.jpg",
+  "artist": "Kevertje77 at Dutch Wikipedia",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "story|LNER stadium": null,
+ "story|Planet Group Arena": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Gent_Ghelamco_Arena_panorama.jpg/1920px-Gent_Ghelamco_Arena_panorama.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gent_Ghelamco_Arena_panorama.jpg",
+  "file": "Gent Ghelamco Arena panorama.jpg",
+  "artist": "Paul Hermans",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "story|Prince Abdullah Al-Faisal Sports City Stadium": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Prince_Abdullah_Al-Faisal_Sports_City.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Prince_Abdullah_Al-Faisal_Sports_City.jpg",
+  "file": "Prince Abdullah Al-Faisal Sports City.jpg",
+  "artist": "FIFA",
+  "licence": "CC BY-SA 2.5",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.5"
+ },
+ "story|Prince Faisal Bin Fahd Stadium": null
 }
