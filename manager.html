@@ -634,7 +634,7 @@ html.mg-app,html.mg-app body{overflow:hidden!important;height:100%}html.mg-app b
 #mg.app:not(.night) .pn>h2,#mg .tile>header{background:#241749;color:#fff;padding:9px 16px!important}#mg.app:not(.night) .pn>h2 small{color:#cfc6ec}#mg .tile h2{font-size:21px}#mg .tile>header>span{color:#cfc6ec}#mg .brd .meter{margin-top:12px}#mg .inb .hot{margin-top:10px}#mg .inb .pb{padding-top:8px}#mg .cal .days{padding-top:10px!important}
 #mg .nb{display:inline-block;min-width:34px;padding:0 5px;border-radius:2px;text-align:center;font-weight:800;font-size:15px;line-height:23px;color:#fff;background:#8d2130}#mg .nb.q5{background:#0e7a45}#mg .nb.q4{background:#3d8f2f}#mg .nb.q3{background:#8d7a12}#mg .nb.q2{background:#b2561a}#mg .nb.nx{background:#241749}
 #mg.app .dt2{font-size:15px}#mg.app .dt2 thead th,#mg.app .pb .tb thead th{position:sticky;top:0;z-index:3;background:#241749;color:#fff;box-shadow:none;border:0;padding:0 9px;height:34px;font-weight:700}#mg.app .dt2 thead .th,#mg.app .pb thead .th{color:inherit;min-height:34px}#mg.app .dt2 td{padding:0 9px;height:38px;border-top:1px solid #e6e0f2}#mg.app .dt2 tbody tr:nth-child(even) td{background:#f6f3fb}#mg.app .dt2 tbody tr:hover td{background:#e3d9fb}#mg .mk2 .wh{gap:10px}#mg .mk2 .nm b{font-weight:700}#mg .mk2 .sm{display:none}#mg .mk2 td{white-space:nowrap}
-#mg .mk{font-style:normal;font-size:12px;font-weight:700;margin-left:8px;color:var(--mute)}#mg .mk.bad{color:#b3262e}#mg .stb{color:#8f83ad;width:36px;height:36px;display:grid;place-items:center}#mg .stb.on{color:#6a43d6}#mg .stb:hover{color:var(--ink)}#mg .dt2 .sx{padding:0!important;width:38px}
+#mg .mk{font-style:normal;font-size:12px;font-weight:700;margin-left:8px;color:var(--mute);white-space:nowrap}#mg .mk.bad{color:#b3262e}#mg .stb{color:#8f83ad;width:36px;height:36px;display:grid;place-items:center}#mg .stb.on{color:#6a43d6}#mg .stb:hover{color:var(--ink)}#mg .dt2 .sx{padding:0!important;width:38px}
 #mg .flush .pb{padding:0!important}#mg .flush .none{padding:24px}
 #mg.app .fnd{grid-template-columns:minmax(0,1.5fr) repeat(6,minmax(0,1fr));gap:8px;background:#fff;padding:9px 12px 11px;border-radius:2px}#mg.app .fnd .f>span{font-size:13px;color:var(--mute);font-weight:600}#mg.app .fnd .f{gap:2px}#mg.app .fnd input,#mg.app .fnd select{min-height:34px;border-radius:2px;border-color:#b9aed3;font-size:15px;padding:0 6px;width:100%}
 #mg.app .chs button,#mg .mtabs .subs button,#mg .sgc,#mg .sgc button{border-radius:2px!important}
@@ -737,7 +737,7 @@ html.mg-app #mg-toast{top:104px;bottom:auto}
 #mg .slt{flex:none;display:flex;gap:10px;height:86px;padding:10px 24px 8px;box-sizing:border-box;background:#0d0826}
 #mg .tlc{display:flex;flex-direction:column;justify-content:space-between;flex:none;padding:3px 0}#mg .tln{position:relative;flex:1;min-width:0}#mg .tln>svg{position:absolute;inset:0;width:100%;height:100%}
 #mg .tln u{position:absolute;top:0;bottom:0;width:1px;background:#ffffff40}#mg .tln>b{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;transition:left .4s linear}
-#mg .mk{position:absolute;width:16px;height:16px;margin-left:-8px;z-index:1}#mg .mk svg{display:block;width:100%;height:100%}#mg .mk.h{top:calc(var(--n)*13px - 3px)}#mg .mk.a{bottom:calc(var(--n)*13px - 3px)}#mg .mk.goal{width:20px;height:20px;margin-left:-10px;z-index:2}
+#mg .smk{position:absolute;width:16px;height:16px;margin-left:-8px;z-index:1}#mg .smk svg{display:block;width:100%;height:100%}#mg .smk.h{top:calc(var(--n)*13px - 3px)}#mg .smk.a{bottom:calc(var(--n)*13px - 3px)}#mg .smk.goal{width:20px;height:20px;margin-left:-10px;z-index:2}
 #mg .slm{flex:1;min-height:0;display:grid;grid-template-columns:290px minmax(0,1fr) 340px;gap:20px;padding:12px 24px 0;position:relative}
 #mg .slm aside{display:flex;flex-direction:column;min-height:0;min-width:0}#mg .slm .ltabs{margin:0;gap:20px}#mg .slm .ltabs button{padding:4px 0 9px;overflow:hidden;text-overflow:ellipsis;font-size:15px}
 #mg .slm .lpan{padding-top:8px}
@@ -786,7 +786,7 @@ html.mg-app #mg-toast{top:104px;bottom:auto}
   #mg.app .pst{margin:0 -8px}#mg .pst .tm{min-height:84px;flex-direction:column!important;align-items:flex-start;justify-content:center;gap:3px;padding:6px 10px}#mg .pst .tm.a{align-items:flex-end}#mg .pst .tm>div{flex:none;max-width:100%}#mg .pst .cr{width:36px;height:36px;padding:4px}#mg .pst b{font-size:18px}#mg .pst ul{font-size:11.500px;max-height:5.100em}#mg .pst strong{font-size:44px}#mg .pst p{max-width:112px}#mg .pst p span{font-size:12px}
   #mg .lv:not(.slow) .sndb{display:none}
   #mg .slw{height:20px}#mg .slw>div{font-size:11.500px}#mg .slw>div:first-child{padding-left:8px}#mg .slw>div:last-child{padding-right:8px}
-  #mg .slt{height:54px;padding:5px 8px;gap:6px;order:3}#mg .tlc .cr{width:16px;height:16px}#mg .mk{width:13px;height:13px;margin-left:-6px}#mg .mk.goal{width:16px;height:16px;margin-left:-8px}
+  #mg .slt{height:54px;padding:5px 8px;gap:6px;order:3}#mg .tlc .cr{width:16px;height:16px}#mg .smk{width:13px;height:13px;margin-left:-6px}#mg .smk.goal{width:16px;height:16px;margin-left:-8px}
   #mg .lv.slow{display:flex;flex-direction:column}#mg .slm{display:flex;flex-direction:column;gap:0;padding:0;order:2;flex:1}#mg .sla{display:none!important}#mg .slt{order:2}#mg .slc{container-type:inline-size;flex:none}#mg .spt{width:100cqw;border-radius:0}
   #mg .slc #lcall{height:36px;line-height:17px;font-size:14px;padding:0 10px;box-sizing:border-box}
   #mg.app .lv.slow .slm .slin{flex:1 1 0;min-height:0;padding:0 8px;display:flex!important;flex-direction:column}#mg .slm .ltabs{gap:16px;justify-content:flex-start}#mg .slm .ltabs button{min-height:36px;padding:2px 0 5px;font-size:14px}#mg .slin .lpan{position:static;background:none;padding:4px 0 6px;flex:1;overflow-y:auto}
@@ -829,8 +829,8 @@ html.mg-app #mg-toast{top:104px;bottom:auto}
 
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="manager.js?v=8004178043">
-<link rel="preload" as="script" href="games.js?v=56332489c6">
+<link rel="preload" as="script" href="manager.js?v=b5251d665d">
+<link rel="preload" as="script" href="games.js?v=4b554b20e5">
 <link rel="preload" as="script" href="faces.js?v=bd3a7624ef">
 <link rel="preload" as="script" href="mp-config.js?v=6b63244337">
 <link rel="preload" as="script" href="acct.js?v=e9fe30b8bd">
@@ -859,7 +859,7 @@ html.mg-app #mg-toast{top:104px;bottom:auto}
   </div>
 </nav>
 <main><div id="mg"><p class="mg-load">Loading the clubs and squads</p></div></main>
-<script src="manager.js?v=8004178043" defer></script>
+<script src="manager.js?v=b5251d665d" defer></script>
 <footer class="band">
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
@@ -868,7 +868,7 @@ html.mg-app #mg-toast{top:104px;bottom:auto}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=56332489c6"></script>
+<script src="games.js?v=4b554b20e5"></script>
 <script src="faces.js?v=bd3a7624ef"></script>
 <script src="mp-config.js?v=6b63244337"></script>
 <script src="acct.js?v=e9fe30b8bd"></script>

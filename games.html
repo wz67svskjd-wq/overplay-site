@@ -7,11 +7,11 @@
 <script>if(self!==top){var ok=0;try{ok=top.location.origin===location.origin}catch(e){}if(!ok){document.documentElement.style.display="none";try{top.location=location.href}catch(e){}}}</script>
 <script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <title>Free football games and quizzes · Overplay</title>
-<meta name="description" content="Free football games from Overplay: World Domination, Career Mode, Half a Yard, Player Career, Higher or Lower, Who Am I?, Football Grid, Wordle, Connections, Tic-Tac-Toe, Career Path and more, built on this season's real stats.">
+<meta name="description" content="Free football games from Overplay: World Domination, Career Mode, Half a Yard, Player Career, Higher or Lower, Who Am I?, Football Grid, Shirt Name, Group Stage, Tic-Tac-Toe, Career Path and more, built on this season's real stats.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Free football games and quizzes · Overplay">
-<meta property="og:description" content="Free football games from Overplay: World Domination, Career Mode, Half a Yard, Player Career, Higher or Lower, Who Am I?, Football Grid, Wordle, Connections, Tic-Tac-Toe, Career Path and more, built on this season's real stats.">
+<meta property="og:description" content="Free football games from Overplay: World Domination, Career Mode, Half a Yard, Player Career, Higher or Lower, Who Am I?, Football Grid, Shirt Name, Group Stage, Tic-Tac-Toe, Career Path and more, built on this season's real stats.">
 <meta property="og:url" content="https://overplay.info/games">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -90,9 +90,9 @@ a.tile:active{border-color:var(--lav)}
 .fc{display:block;object-fit:cover;border-radius:12px}
 .a-wd{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-content:center}
 .a-wd i{font-style:normal;aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:28px;line-height:1}
-.a-wd i.g{background:#2fbf71;color:#04200f}.a-wd i.y{background:#e8b931;color:#241500}.a-wd i.x{background:#2a2148;color:#8f84b5}
+.a-wd i.g{background:#c3b2ff;color:#1d0f38}.a-wd i.y{background:#53349b;color:#fff;border:2px dashed #c3b2ff}.a-wd i.x{background:#2a2148;color:#8f84b5}
 .a-cx{display:grid;gap:5px;align-content:start}
-.a-cx .bar{height:30px;border-radius:8px;background:#e8b931;color:#241500;display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+.a-cx .bar{height:30px;border-radius:8px;background:#c3b2ff;color:#1d0f38;display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
 .a-cx .cells{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 .a-cx i{font-style:normal;height:38px;border-radius:8px;background:#1c1240;display:grid;place-items:center;font:800 11px Inter,sans-serif;color:var(--w)}
 .a-cx i.on{background:var(--w);color:var(--pd)}
@@ -169,7 +169,7 @@ a.tile:active{border-color:var(--lav)}
 .tile.wdm h2{font-size:clamp(42px,4vw,56px)}.tile.wdm p{max-width:26ch}.a-wdm .wdm-box{right:3%;top:17%;height:75%}}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="games.js?v=56332489c6">
+<link rel="preload" as="script" href="games.js?v=4b554b20e5">
 <link rel="preload" as="script" href="mp-config.js?v=6b63244337">
 <link rel="preload" as="script" href="acct.js?v=e9fe30b8bd">
 <link rel="preload" as="script" href="back.js?v=de2dec4cbe">
@@ -207,8 +207,8 @@ a.tile:active{border-color:var(--lav)}
       <a class="tile" href="higher-lower"><span class="no">05</span><div class="art a-hl2"><div><img src="crests/50.png" alt=""><b>13</b><span>goals</span></div><div class="vs">▲<br>▼</div><div class="q"><img src="crests/529.png" alt=""><b>?</b><span>goals</span></div></div><h2>Higher or Lower</h2><p>Goals, assists, minutes, ratings. Keep the streak going.</p><span class="go">Play</span></a>
       <a class="tile" href="whoami"><span class="no">06</span><div class="art a-who2"><i class="g"><img src="https://flagcdn.com/es.svg" alt=""></i><i class="r"><img src="crests/541.png" alt=""></i><i class="y">MID</i><i class="g">24</i><i class="r">#9 ↓</i><i class="y">7.4 ↑</i><em>?</em></div><h2>Who Am I?</h2><p>A mystery player. Six guesses. Seven clues.</p><span class="go">Play</span></a>
       <a class="tile" href="grid"><span class="no">07</span><div class="art a-grid"><i><img src="crests/529.png" alt=""></i><i></i><i></i><i><img src="crests/50.png" alt=""></i><i></i><i><img src="crests/541.png" alt=""></i><i></i><i><img src="crests/40.png" alt=""></i><i></i></div><h2>Football Grid</h2><p>Fill nine squares. Club meets country, position or stat.</p><span class="go">Play</span></a>
-      <a class="tile" href="wordle"><span class="no">08</span><div class="art a-wd"><i class="g">Y</i><i class="x">A</i><i class="y">M</i><i class="g">A</i><i class="g">L</i></div><h2>Football Wordle</h2><p>One surname a day. Six tries.</p><span class="go">Play</span></a>
-      <a class="tile" href="connections"><span class="no">09</span><div class="art a-cx"><div class="bar">Teammates</div><div class="cells"><i class="">Saka</i><i class="">Rice</i><i class="">Raya</i><i class="">Saliba</i><i class="on">Kane</i><i class="on">Musiala</i><i class="on">Olise</i><i class="on">Kimmich</i></div></div><h2>Connections</h2><p>Sixteen players. Four hidden groups.</p><span class="go">Play</span></a>
+      <a class="tile" href="shirt-name"><span class="no">08</span><div class="art a-wd"><i class="g">Y</i><i class="x">A</i><i class="y">M</i><i class="g">A</i><i class="g">L</i></div><h2>Shirt Name</h2><p>The surname on the back of the shirt. Six tries.</p><span class="go">Play</span></a>
+      <a class="tile" href="group-stage"><span class="no">09</span><div class="art a-cx"><div class="bar">Teammates</div><div class="cells"><i class="">Saka</i><i class="">Rice</i><i class="">Raya</i><i class="">Saliba</i><i class="on">Kane</i><i class="on">Musiala</i><i class="on">Olise</i><i class="on">Kimmich</i></div></div><h2>Group Stage</h2><p>Sixteen players. Four groups of four.</p><span class="go">Play</span></a>
       <a class="tile" href="tictactoe"><span class="no">10</span><div class="art a-ttt"><i class="X">X</i><i></i><i class="O">O</i><i></i><i class="X">X</i><i></i><i class="O">O</i><i></i><i class="X">X</i></div><h2>Tic-Tac-Toe</h2><p>Name a player, claim a square. Bot, same phone or online.</p><span class="go">Play</span></a>
       <a class="tile" href="career-path"><span class="no">11</span><div class="art a-cp"><div><i><img src="crests/212.png" alt=""></i><span>2016</span></div><div><i><img src="crests/211.png" alt=""></i><span>2018</span></div><div><i><img src="crests/85.png" alt=""></i><span>2021</span></div><div><i>?</i><span>2024</span></div></div><h2>Career Path</h2><p>Name the player from the clubs he moved between.</p><span class="go">Play</span></a>
       <a class="tile wide" href="blind"><span class="no">12</span><div class="art a-blind"><i><b>1</b><img src="crests/157.png" alt=""><span>18</span></i><i><b>2</b><img src="crests/40.png" alt=""><span>14</span></i><i><b>3</b><img src="crests/85.png" alt=""><span>12</span></i><i><b>4</b><img src="crests/505.png" alt=""><span>9</span></i><i><b>5</b><img src="crests/165.png" alt=""><span>7</span></i></div><h2>Blind Rankings</h2><p>Five players, one at a time. Rank them before you see the next.</p><span class="go">Play</span></a>
@@ -225,7 +225,7 @@ a.tile:active{border-color:var(--lav)}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=56332489c6"></script>
+<script src="games.js?v=4b554b20e5"></script>
 <script src="mp-config.js?v=6b63244337"></script>
 <script src="acct.js?v=e9fe30b8bd"></script>
 <script src="back.js?v=de2dec4cbe"></script>
