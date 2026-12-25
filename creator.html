@@ -513,7 +513,7 @@ details.sec[open] summary::after{content:"\2212"}
 
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="games.js?v=5678e05d05">
+<link rel="preload" as="script" href="games.js?v=56332489c6">
 <link rel="preload" as="script" href="faces.js?v=bd3a7624ef">
 <link rel="preload" as="script" href="mp-config.js?v=6b63244337">
 <link rel="preload" as="script" href="acct.js?v=e9fe30b8bd">
@@ -557,7 +557,7 @@ details.sec[open] summary::after{content:"\2212"}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=5678e05d05"></script>
+<script src="games.js?v=56332489c6"></script>
 <script src="faces.js?v=bd3a7624ef"></script>
 <script src="mp-config.js?v=6b63244337"></script>
 <script src="acct.js?v=e9fe30b8bd"></script>
@@ -608,7 +608,7 @@ function tools(member) {
 
 /* ---------- your clubs this week: followed clubs' next matches with the Overplay estimate (data/mx/<id>.json pred.p) ---------- */
 const MXC = {};
-const mxj = id => MXC[id] || (MXC[id] = fetch(`data/mx/${Number(id)}.json`).then(r => r.ok ? r.json() : null).catch(() => null));
+const mxj = id => MXC[id] || (MXC[id] = OP.mx(id));
 async function clubWeek(clubs, mxi) {
   if (!clubs.size) return `<p class="emp">Follow a club with the star on its page and its next matches show up here, with our estimate for each. <a href="competition">Find a club</a></p>`;
   const now = Date.now() / 1000;

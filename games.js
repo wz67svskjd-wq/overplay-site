@@ -295,5 +295,41 @@ window.OP = (() => {
     if (!l) { l = document.createElement("link"); l.rel = "canonical"; document.head.append(l); }
     l.href = "https://overplay.info/" + u;
   };
-  return { canon, history, legends, managers, histClubs: () => HIST ? HIST.clubs : {}, histAll: () => HIST ? HIST.byId : {}, mgrLine, whyNot, missFlash, playedFor, histInfo: id => HIST && HIST.byId[id] || null, reveal, sheet, share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, roleShort, roleName, load, loadAll, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
+  // match files are stored gzipped to save room on the site (pack_mx.py): data/mx/<id>.bin. A plain <id>.json works too.
+  const mx = async id => {
+    const u = "data/mx/" + Number(id);
+    try {
+      let r = await fetch(u + ".bin");
+      if (!r.ok) r = await fetch(u + ".json");
+      if (!r.ok) return null;
+      let b = new Uint8Array(await r.arrayBuffer());
+      if (b[0] === 31 && b[1] === 139) b = window.DecompressionStream ? new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()) : unzip(b);
+      return JSON.parse(new TextDecoder().decode(b));
+    } catch (e) { return null; }
+  };
+  // for browsers without DecompressionStream (Safari before 16.4): unpacks one gzip file (RFC 1951)
+  const unzip = b => {
+    const n = b.length, size = (b[n - 4] | b[n - 3] << 8 | b[n - 2] << 16 | b[n - 1] << 24) >>> 0, out = new Uint8Array(size);
+    let i = 10, o = 0, hold = 0, have = 0;   // 10 bytes of gzip header, no names inside
+    const bits = k => { while (have < k) { hold |= b[i++] << have; have += 8; } const v = hold & ((1 << k) - 1); hold >>>= k; have -= k; return v; };
+    const tree = L => { const c = new Uint16Array(16), at = new Uint16Array(16), s = []; L.forEach(l => c[l]++); c[0] = 0; for (let k = 1; k < 16; k++) at[k] = at[k - 1] + c[k - 1]; L.forEach((l, k) => { if (l) s[at[l]++] = k; }); return { c, s }; };
+    const read = t => { let code = 0, first = 0, at = 0; for (let k = 1; k < 16; k++) { code |= bits(1); const c = t.c[k]; if (code - c < first) return t.s[at + code - first]; at += c; first = (first + c) << 1; code <<= 1; } throw Error("bad file"); };
+    const LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258], LX = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+    const DB = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577], DX = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+    for (let last = 0; !last;) {
+      last = bits(1); const type = bits(2); let T, D;
+      if (type === 0) { hold = have = 0; const len = b[i] | b[i + 1] << 8; i += 4; out.set(b.subarray(i, i + len), o); i += len; o += len; continue; }
+      if (type === 1) { T = tree(Array.from({ length: 288 }, (_, k) => k < 144 ? 8 : k < 256 ? 9 : k < 280 ? 7 : 8)); D = tree(Array(30).fill(5)); }
+      else {
+        const nl = bits(5) + 257, nd = bits(5) + 1, nc = bits(4) + 4, C = Array(19).fill(0), L = [];
+        for (let k = 0; k < nc; k++) C[[16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15][k]] = bits(3);
+        const H = tree(C);
+        while (L.length < nl + nd) { const v = read(H); if (v < 16) L.push(v); else { const x = v === 16 ? L[L.length - 1] : 0; let k = v === 16 ? 3 + bits(2) : v === 17 ? 3 + bits(3) : 11 + bits(7); while (k--) L.push(x); } }
+        T = tree(L.slice(0, nl)); D = tree(L.slice(nl));
+      }
+      for (let v; (v = read(T)) !== 256;) { if (v < 256) out[o++] = v; else { let k = LB[v - 257] + bits(LX[v - 257]); const d = read(D), far = DB[d] + bits(DX[d]); while (k--) { out[o] = out[o - far]; o++; } } }
+    }
+    return out;
+  };
+  return { mx, unzip, canon, history, legends, managers, histClubs: () => HIST ? HIST.clubs : {}, histAll: () => HIST ? HIST.byId : {}, mgrLine, whyNot, missFlash, playedFor, histInfo: id => HIST && HIST.byId[id] || null, reveal, sheet, share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, roleShort, roleName, load, loadAll, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
 })();

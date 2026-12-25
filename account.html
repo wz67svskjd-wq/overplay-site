@@ -298,7 +298,7 @@ body.me main{padding:0 0 72px}body.me #app{max-width:none;padding:0}
 
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="games.js?v=5678e05d05">
+<link rel="preload" as="script" href="games.js?v=56332489c6">
 <link rel="preload" as="script" href="faces.js?v=bd3a7624ef">
 <link rel="preload" as="script" href="mp-config.js?v=6b63244337">
 <link rel="preload" as="script" href="acct.js?v=e9fe30b8bd">
@@ -335,7 +335,7 @@ body.me main{padding:0 0 72px}body.me #app{max-width:none;padding:0}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=5678e05d05"></script>
+<script src="games.js?v=56332489c6"></script>
 <script src="faces.js?v=bd3a7624ef"></script>
 <script src="mp-config.js?v=6b63244337"></script>
 <script src="acct.js?v=e9fe30b8bd"></script>
@@ -859,7 +859,7 @@ async function profile(s, welcome) {
     if (!box.firstElementChild || box.querySelector(".pick")) box.innerHTML = `<div class="hw"><div class="nm"></div></div>`;
     const C = await J1(`data/club/${fav}.json`); if (run !== runs) return; if (!C || !C.t) { box.innerHTML = ""; $("clAn").hidden = $("clPl").hidden = true; stTiles(); return; }
     const T = C.t, tn = C.tn || {}, on = i => (tn[i] || ["Opponent"])[0], lg = c => LEAGUES[c] || "", x = (C.res || []).slice(-1)[0], y = (C.fx || []).find(f => f[1] * 1000 > Date.now() - 72e5), oid = y ? Number(y[3]) : 0;
-    const [mx, my, O, CU] = await Promise.all([x ? J1(`data/mx/${Number(x[0])}.json`) : null, y ? J1(`data/mx/${Number(y[0])}.json`) : null, oid ? J1(`data/club/${oid}.json`) : null, J1("studio-lib/cutouts.json")]); if (run !== runs) return;
+    const [mx, my, O, CU] = await Promise.all([x ? OP.mx(x[0]) : null, y ? OP.mx(y[0]) : null, oid ? J1(`data/club/${oid}.json`) : null, J1("studio-lib/cutouts.json")]); if (run !== runs) return;
     const P = my && my.pred && my.pred.p, home = y && y[4] === "H", pMe = P ? P[home ? 0 : 2] : 0, pOp = P ? P[home ? 2 : 0] : 0;
     const same = O && O.tab && C.tab && O.tab.c === C.tab.c && C.tab.p, val = me => P ? `<i>${pct(me ? pMe : pOp)}</i>` : same ? (t => `<i>${nth(t.rk)}<small>${t.pts} point${t.pts === 1 ? "" : "s"}</small></i>`)(me ? C.tab : O.tab) : "<i></i>";
     const line1 = me => `<a class="nm-t${me ? "" : " opp"}" href="club?id=${me ? T.id : oid}">${CR(me ? T.id : oid)}<b>${esc(me ? T.n : on(oid))}</b>${val(me)}</a>`;

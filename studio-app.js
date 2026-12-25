@@ -1430,9 +1430,10 @@ function effect(o, k) {
 const JCACHE = new Map();
 const getJ = u => { const my = myFile(u); if (my) return Promise.resolve(my); if (!JCACHE.has(u)) JCACHE.set(u, fetch(u).then(r => r.ok ? r.json() : null).catch(() => null)); return JCACHE.get(u); };
 let MATCHES = [];   // recent + upcoming matches from data/matches.json
+const mxFile = id => { const u = `data/mx/${id}.json`; if (myFile(u) || !(window.OP && OP.mx)) return getJ(u); if (!JCACHE.has(u)) JCACHE.set(u, OP.mx(id)); return JCACHE.get(u); };   // packed on the site (games.js)
 let MXI = null;     // ids that have a match file (data/mxi.json), so we never ask for a missing one
 const LVX = new Set(); // matches we only know from the live feed: no file to ask for yet
-const mxGet = async id => lvMx(+id, MXI && MXI.has(+id) && !LVX.has(+id) ? await getJ(`data/mx/${+id}.json`) : null); // the match file, or the live version of it (98-live.js)
+const mxGet = async id => lvMx(+id, MXI && MXI.has(+id) && !LVX.has(+id) ? await mxFile(+id) : null); // the match file, or the live version of it (98-live.js)
 /* where a match stands: finished, being played, or still to come (postponed counts as to come: there is no score) */
 const mDone = m => !!m && /^(FT|AET|PEN)$/.test(m.status), mLive = m => !!m && /^(1H|HT|2H|ET|BT|P|LIVE|INT|SUSP)$/.test(m.status) && Date.now() / 1000 - m.ts < 5 * 3600, mPre = m => !mDone(m) && !mLive(m);
 const mNow = m => m.status === "HT" ? "Half time" : m.status === "P" ? "Penalties" : m.status === "INT" || m.status === "SUSP" ? "Paused" : m.status === "BT" ? "Break" : m.min ? `${m.min}'` : "Live";
@@ -4246,7 +4247,7 @@ TP.slice(OWN0).forEach(t => { const kc = t.kc; t.who = () => evE(); Object.defin
 /* ---------- one template as a picture at any width (every thumbnail in Studio) ----------
    Kept on this device per version of Studio, day of data and club, so a second visit shows them at once; a new one is drawn
    piece by piece while the hands are still, and starts again when somebody begins to work. */
-const STV = "703cdc6514", SHOTM = new Map(); let DATV = "";
+const STV = "6833835805", SHOTM = new Map(); let DATV = "";
 const SHOTDB = (() => {
   let p, bad = false; const open = () => p || (p = new Promise((ok, ko) => { const r = indexedDB.open("op-studio-thumbs", 1); r.onupgradeneeded = () => r.result.createObjectStore("t", { keyPath: "id" }).createIndex("at", "at"); r.onsuccess = () => ok(r.result); r.onerror = r.onblocked = () => ko(r.error); }));
   const q = r => new Promise((ok, ko) => { r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });

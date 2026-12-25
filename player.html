@@ -169,7 +169,7 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="script" href="career.js?v=d60ab38eeb">
 <link rel="preload" as="script" href="ow.js?v=d1306a9b3e">
-<link rel="preload" as="script" href="games.js?v=5678e05d05">
+<link rel="preload" as="script" href="games.js?v=56332489c6">
 <link rel="preload" as="script" href="faces.js?v=bd3a7624ef">
 <link rel="preload" as="script" href="mp-config.js?v=6b63244337">
 <link rel="preload" as="script" href="acct.js?v=e9fe30b8bd">
@@ -181,7 +181,7 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
 <link rel="preload" as="fetch" crossorigin href="data/gp-rest.json">
 <link rel="preload" as="fetch" crossorigin href="data/tables.json">
 <link rel="preload" as="fetch" crossorigin href="data/faces.json">
-<script>(function(){var q=new URLSearchParams(location.search),i=q.get("id")||"",c=q.get("c")||"";(/^\d{1,9}$/.test(i)?["pm/"+i,"tr/"+i%256]:[]).forEach(function(u){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="data/"+u+".json";document.head.appendChild(l)})})()</script>
+<script>(function(){var q=new URLSearchParams(location.search),i=q.get("id")||"",c=q.get("c")||"";(/^\d{1,9}$/.test(i)?["pm/"+i,"tr/"+i%256]:[]).forEach(function(u){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="data/"+u+(/^mx/.test(u)?".bin":".json");document.head.appendChild(l)})})()</script>
 <script type="speculationrules">{"prerender":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/competition"},{"href_matches":"/players"},{"href_matches":"/player"},{"href_matches":"/club"},{"href_matches":"/match"},{"href_matches":"/nation"},{"href_matches":"/blog"},{"href_matches":"/story/*"},{"href_matches":"/team/*"},{"href_matches":"/league/*"},{"href_matches":"/national-team/*"},{"href_matches":"/footballer/*"},{"href_matches":"/clubs"},{"href_matches":"/engine"},{"href_matches":"/about"},{"href_matches":"/rating"}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/data/*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="g">
@@ -217,7 +217,7 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=5678e05d05"></script>
+<script src="games.js?v=56332489c6"></script>
 <script src="faces.js?v=bd3a7624ef"></script>
 <script src="mp-config.js?v=6b63244337"></script>
 <script src="acct.js?v=e9fe30b8bd"></script>
