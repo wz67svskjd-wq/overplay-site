@@ -792,6 +792,11 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     var a = assign(val, n, k), used = {}, slots = a.map(function (x) { var p = pool[x]; if (p) used[p.id] = 1; return p ? p.id : undefined; });
     return { form: form, slots: slots, bench: M.pickBench(pool.filter(function (p) { return !used[p.id]; })) };
   };
+  M.reseat = function (ids, form) {  // the same eleven in another shape, everybody where he suits best; no new names
+    var S = M.S, F = M.FORMATIONS[form], ps = ids.map(function (id) { return S.p[id]; }).filter(Boolean), n = F.length, k = Math.max(ps.length, n), val = new Float64Array(n * k), i, j;
+    for (i = 0; i < n; i++) for (j = 0; j < k; j++) val[i * k + j] = j < ps.length ? ps[j].ovr - M.penFor(ps[j], F[i][0]) : -60;
+    return assign(val, n, k).map(function (x) { return ps[x] ? ps[x].id : undefined; });
+  };
   M.pickBench = function (rest) {  // nine substitutes: a keeper, cover for every line, then the best of the rest
     rest = rest.slice().sort(function (a, b) { return b.ovr + b.fit * 0.03 - a.ovr - a.fit * 0.03; });
     var out = [], got = {}, cap = { GK: 1, DEF: 2, MID: 2, ATT: 2 };
@@ -932,7 +937,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       var id = T.slots[i], o = id ? T.on[id] : null, ins = M.INST[T.inst[i]] || null;
       a0 += wA; d0 += wD; m0 += wM;
       if (!o || o.out != null) { if (pos !== "GK") for (k = 0; k < 3; k++) hole[k] += sh[k] * (wA + wD); continue; }
-      var p = o.p, tired = o.st < 72 ? (72 - o.st) * 0.2 : 0, e = M.eff(p, pos) - tired, ea = e + (ins && ins.a || 0), ed = e + (ins && ins.d || 0), n = N[p.pos];
+      var p = o.p, tired = o.st < 72 ? (72 - o.st) * 0.2 : 0, e = M.eff(p, pos) - tired, ea = e + (ins && ins.a || 0), ed = e + (ins && ins.d || 0) - (o.care ? 3 : 0), n = N[p.pos];
       if (ins && ins.cen && wA) { var cv = ins.cen, side = r > l ? 2 : 0; if (cv > 0) { sh = sh.slice(); var mv = sh[side] * cv; sh[side] -= mv; sh[1] += mv; } }
       o.pos = pos; o.w = wA; o.d = wD; o.m = wM; o.ins = ins; o.x = sh; act.push(o); st += o.st; ns++;
       Mi += wM * (e + (ins && ins.mid || 0)); mM += wM;
@@ -950,7 +955,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     }
     var tA = 0, tAm = 0, tD = 0, tDm = 0; for (k = 0; k < 3; k++) { tA += aS[k]; tAm += aM[k]; tD += dS[k]; tDm += dM[k]; }
     tA = tAm ? tA / tAm : 40; tD = tDm ? tD / tDm : 40;
-    var gA = (1 - tAm / a0) * 26, gD = (1 - tDm / d0) * 26;  // men missing after a red card or an injury with no substitutes left
+    var gA = (1 - tAm / a0) * 58, gD = (1 - tDm / d0) * 58;  // men missing after a red card or an injury with no substitutes left
     T.A = tA - gA; T.D = tD - gD; T.Mi = (mM ? Mi / mM : 40) - (1 - mM / m0) * 24;
     T.la = T.la || [0, 0, 0]; T.ld = T.ld || [0, 0, 0]; T.nat = T.nat || [0, 0, 0]; T.ap = ap; T.ad = ad; T.dp = dp; T.dd = dd;
     for (k = 0; k < 3; k++) {
@@ -1007,15 +1012,15 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   // the coach compares his own plan with nearby ones. A better coach sees more of the difference and changes more.
   M.choosePlan = function (T, O, home, side, o) {  // o: {diff, left, ko, q (coach 0-1), max steps, only, vo (what he expects from the opponent), base}
     M.rate(T); M.rate(O);
-    var tac = Object.assign({}, T.tac), vo = o.vo || M.vec(O.tac), base = o.base || T.tac, noise = (1 - o.q) * 0.09, steps = 0, lane0 = T.tac.lane;
+    var tac = Object.assign({}, T.tac), vo = o.vo || M.vec(O.tac), base = o.base || T.tac, lf = o.left == null ? 1 : Math.max(0.05, o.left), noise = (1 - o.q) * 0.09 * lf, steps = 0, lane0 = T.tac.lane;
     function val(t) {
       var v = M.vec(t), r = side ? pair(O, vo, T, v, home) : pair(T, v, O, vo, home);
       var dev = 0; for (var i = 0; i < 5; i++) dev += Math.abs(t[KEYS[i]] - base[KEYS[i]]);
-      return M.points(r.l[side], r.l[1 - side], o.diff || 0, o.left == null ? 1 : o.left, o.ko) - dev * (0.02 + 0.02 * (1 - o.q)) * (o.loose ? 0.5 : 1);
+      return M.points(r.l[side], r.l[1 - side], o.diff || 0, o.left == null ? 1 : o.left, o.ko) - dev * (0.02 + 0.02 * (1 - o.q)) * (o.loose ? 0.5 : 1) * lf;
     }
     var cur = val(tac), first = cur;
     while (steps < (o.max || 1)) {
-      var bk = -1, bd = 0, bv = cur + 0.012;
+      var bk = -1, bd = 0, bv = cur + 0.012 * lf;
       for (var i = 0; i < 5; i++) {
         if (o.only != null && o.only !== i) continue;
         for (var d = -1; d <= 1; d += 2) {
@@ -1030,7 +1035,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     }
     if (o.lanes) {  // attack the weaker side when it is worth it
       T.tac.lane = ""; var b0 = val(tac), bl = "", r0 = side ? R.e[1] : R.e[0], top = r0[0] > r0[2] ? "L" : "R";
-      T.tac.lane = top; if (val(tac) > b0 + 0.02) bl = top;
+      T.tac.lane = top; if (val(tac) > b0 + 0.02 * lf) bl = top;
       T.tac.lane = lane0; tac.lane = bl;
     }
     return { tac: tac, gain: cur - first };
@@ -1063,7 +1068,13 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (E && E.kind === "euro") w = f.tie ? 0.95 : 0.75; else if (E && E.kind === "cup") w = 0.4; else if (E && E.kind === "super") w = 0.6; else w = 0.7;
     return M.clamp(w - M.clamp((gap - 6) * 0.03, 0, 0.3), 0.15, 1);
   };
-  M.aiPrepare = function (f, tid, opp) {  // line-up and shape for this match
+  M.aiPrepare = function (f, tid, opp) {
+    if (!M.isUser(opp)) return M.aiPick(f, tid, opp);
+    var S = M.S, x = f.pl; if (!x || x.t !== tid || x.s.some(function (id) { return id && (!S.p[id] || S.p[id].tid !== tid || !M.available(S.p[id])); })) { var r0 = S.rng; S.rng = Math.floor(M.hash("xi" + (S.id || "") + "-" + f.i) * 2147483647) | 0; var l = M.aiPick(f, tid, opp); S.rng = r0;  // the same choice whether you look at the report or not
+      x = f.pl = { t: tid, f: l.form, s: l.slots, b: l.bench }; }
+    return { form: x.f, slots: x.s.slice(), bench: x.b.slice() };
+  };
+  M.aiPick = function (f, tid, opp) {  // line-up and shape for this match
     var S = M.S, c = S.c[tid], q = c.coach && c.coach.q != null ? c.coach.q : 0.5, form = c.form, nx = M.nextFxOf(tid, f.d), w = M.weight(f, tid), rest = 0, easy = 0;
     if (nx) { var w2 = M.weight(nx, tid); rest = M.clamp((w2 - w) * 1.6 + (nx.d - f.d <= 4 ? 0.25 : 0), 0, 1); }
     if (M.clubLevel(tid) - M.clubLevel(opp) >= 5 && w < 0.75) easy = 1;
@@ -1117,12 +1128,22 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     return m;
   };
 
+  // ---------- a match in progress, put away and picked up again (somebody closes the page at 71 minutes) ----------
+  M.packMatch = function (m) {
+    return JSON.stringify(Object.assign({}, m, { f: m.f.i, rng: M.S.rng, hw: null, t: m.t.map(function (T) { var on = {}; Object.keys(T.on).forEach(function (id) { on[id] = Object.assign({}, T.on[id], { p: 0 }); }); return Object.assign({}, T, { on: on, act: null, gk: null }); }) }));
+  };
+  M.unpackMatch = function (j) {
+    var S = M.S, m = typeof j === "string" ? JSON.parse(j) : j, ok = true; m.f = M.fxById(m.f); if (!m.f || m.f.hg != null) return null;
+    m.t.forEach(function (T) { Object.keys(T.on).forEach(function (id) { var p = S.p[id]; if (!p) ok = false; T.on[id].p = p; }); T.dirty = true; }); if (!ok) return null;
+    M.rate(m.t[0]); M.rate(m.t[1]); m.t[0].dirty = m.t[1].dirty = true; S.rng = m.rng; delete m.rng; return m;
+  };
+
   // ---------- chances per minute, refreshed when something changes and every few minutes for fatigue ----------
   M.refresh = function (m) {
     var X = m.t[0], Y = m.t[1], s, k, i; M.rate(X); M.rate(Y);
     var vx = M.vec(X.tac), vy = M.vec(Y.tac), key = X.tac.lane + Y.tac.lane;
     var r = pair(X, vx, Y, vy, m.home); void key;
-    m.lam = [r.l[0], r.l[1]]; m.lane = [r.s[0].slice(), r.s[1].slice()]; m.edge = [r.e[0].slice(), r.e[1].slice()];
+    m.lam = [r.l[0], r.l[1]]; if (X.lift || Y.lift || X.mark || Y.mark) M.lifts(m); m.lane = [r.s[0].slice(), r.s[1].slice()]; m.edge = [r.e[0].slice(), r.e[1].slice()];
     m.ls = [0, 0]; m.hw = [null, null];
     for (s = 0; s < 2; s++) {
       var T = m.t[s], O = m.t[1 - s], vt = s ? vy : vx, vo = s ? vx : vy;
@@ -1142,7 +1163,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     }
     // possession: midfield quality first, then style (keeping the ball, pressing, holding a high line)
     var z = (X.Mi - Y.Mi) / 9 + 0.02 * (X.bq - Y.bq) - 0.17 * (vx[3] - vy[3]) + 0.09 * (vx[1] - vy[1]) + 0.08 * (vx[4] - vy[4]) + 0.06 * (vx[0] - vy[0]) + (m.home ? 0.08 : 0) + (SH[X.form][1] - SH[Y.form][1]) * 0.05;
-    m.pH = 1 / (1 + Math.exp(-z)); m.next = m.min + 6; m.refN = (m.refN || 0) + 1;
+    m.pH = 1 / (1 + Math.exp(-z)); m.next = m.min + 6; if (X.lift || Y.lift) m.next = Math.min(m.next, M.liftEnd(m)); m.refN = (m.refN || 0) + 1;
     if (m.keep) { note(m); if (m.min <= 1 || m.min === 46 || m.t[0].red + m.t[1].red !== m._rd) { m._rd = m.t[0].red + m.t[1].red; noteText(m); } }
   };
   function note(m) {  // running average of every edge, for the report after the match
@@ -1178,7 +1199,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       else if (M.chance(3.2 / 90)) { m.st.cor[s]++; }
       if (M.chance(M.offRate(T, O) / 90)) M.offside(m, s, out);
       if (M.chance(0.012 * 5)) { var df = act[Math.floor(M.rnd() * act.length)]; if (df && df.d >= 0.8) df.rt += 0.075 * (df.p.at[4] / 70); }
-      if (M.chance(0.0009)) { var hurt = M.wpick(act, function (o) { return 1 + (100 - o.st) / 30; }); if (hurt && T.on[hurt.id].out == null) M.injury(m, s, hurt.id, out); }
+      if (M.chance(0.0014 * (T.legs < 70 ? 1 + (70 - T.legs) / 50 : 1))) { var hurt = M.wpick(act, function (o) { return 1 + (100 - o.st) / 22; }); if (hurt && T.on[hurt.id].out == null) M.injury(m, s, hurt.id, out); }
       if (M.chance((10.5 + 1.2 * (T.tac.press - 1)) / 90)) { m.st.fou[s]++; if (M.chance(0.185 * (T.tac.press === 2 ? 1.1 : 1))) M.card(m, s, out); }
     }
     if (min === 45 && !m.et) out.push({ m: 45, t: "ht" });
@@ -1286,7 +1307,11 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       players: [0, 1].map(function (s) { var T = m.t[s]; return Object.keys(T.on).map(function (id) { var o = T.on[id]; return { id: +id, r: M.playerRating(m, s, id), g: o.g, a: o.a, st: Math.round(o.st), mins: (o.out != null ? o.out : m.min) - o.in, slot: o.slot }; }).sort(function (a, b) { return a.slot - b.slot || b.mins - a.mins; }); }),
       good: good.slice(0, 3), bad: bad.slice(0, 3), mvp: M.best(m), best: M.best(m, me) };
   };
-  M.keeper = function (T) { return T.gk && T.gk.out == null ? T.gk.id : null; };
+  M.keeper = function (T) {  // also right in the minute in which the keeper was replaced
+    if (!T.dirty && T.gk && T.gk.out == null) return T.gk.id;
+    for (var i = 0; i < T.slots.length; i++) { var id = T.slots[i], o = id && T.on[id]; if (o && o.out == null && M.slotPos(T, i) === "GK") return o.id != null ? o.id : id; }
+    return null;
+  };
   var W_SHOOT = { GK: 0, CB: 0.17, RB: 0.14, LB: 0.14, RWB: 0.18, LWB: 0.18, CDM: 0.18, CM: 0.4, RM: 0.5, LM: 0.5, CAM: 0.62, RW: 0.78, LW: 0.78, CF: 0.85, ST: 0.92 };
   var W_MAKE = { GK: 0.02, CB: 0.12, RB: 0.45, LB: 0.45, RWB: 0.55, LWB: 0.55, CDM: 0.35, CM: 0.7, RM: 0.75, LM: 0.75, CAM: 1, RW: 0.85, LW: 0.85, CF: 0.6, ST: 0.45 };
   M.pickShooter = function (T, k, h) {
@@ -1296,7 +1321,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       if (h === 5) w = o.pos === "CB" ? 0.9 : o.pos === "ST" || o.pos === "CF" ? 1 : 0.35;             // set pieces: the tall ones
       if (h === 4) w = o.m * 0.8 + w * 0.3;                                                              // long shots: midfielders
       if (k != null && h !== 5) w *= 0.4 + 0.9 * o.x[k] + (h === 3 ? 0.5 * o.x[1] : 0);                    // the lane the attack came through; crosses are finished in the middle
-      if (o.ins && o.ins.sh) w *= o.ins.sh;
+      if (o.ins && o.ins.sh) w *= o.ins.sh; if (o.mk) w *= 0.55;
       var a = h === 5 || h === 3 ? (p.at[1] + p.at[5]) / 2 : h === 1 || h === 2 ? (p.at[1] * 2 + p.at[0]) / 3 : p.at[1];
       return w * Math.pow(a / 70, 2) * (o.st > 40 ? 1 : 0.8);
     });
@@ -1307,7 +1332,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     var o = M.wpick(T.act, function (o) {
       if (o.id === scorer) return 0;
       var w = W_MAKE[o.pos]; if (h === 5 && o.id === T.setp.ck) return 6; if (k != null) w *= 0.35 + o.x[k] * (h === 3 ? 1.4 : 0.9);
-      if (o.ins && o.ins.as) w *= o.ins.as;
+      if (o.ins && o.ins.as) w *= o.ins.as; if (o.mk) w *= 0.7;
       return w * Math.pow(o.p.at[2] / 70, 2);
     });
     return o ? o.id : null;
@@ -1325,8 +1350,9 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     var e = { m: m.min, t: "goal", s: s, p: scorer, a: as, pen: pen ? 1 : 0, sc: m.sc.slice(), lane: x ? x.lane : "C", how: x ? x.how : "pen", xg: x ? x.xg : 0.76 };
     if (m.keep) e.seq = M.seqOf(m, e); out.push(e); m.goalAt = m.min;
   };
-  M.penalty = function (m, s, out) {
+  M.penalty = function (m, s, out, now) {
     var S = M.S, T = m.t[s], O = m.t[1 - s];
+    if (m.askPen && !now && T.user && !m.auto && !m.pend) { m.pend = { s: s, m: m.min }; out.push({ m: m.min, t: "pen", s: s, kept: 1 }); return; }  // the screen asks who takes it (M.penTake)
     var tk = T.setp.pen && T.on[T.setp.pen] && T.on[T.setp.pen].out == null ? T.setp.pen : M.pickShooter(T);
     if (!tk) return;
     var gk = M.keeper(O), conv = M.clamp(0.77 + (S.p[tk].at[1] - 78) / 220 - (gk ? (S.p[gk].at[0] - 76) / 300 : -0.1), 0.55, 0.92), xg = Math.round(conv * 100) / 100, ho = m.ho[s].pen = m.ho[s].pen || [0, 0];
@@ -1336,7 +1362,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   };
   M.card = function (m, s, out) {
     var T = m.t[s];
-    var o = M.wpick(T.act, function (o) { return o.out != null ? 0 : (o.pos === "GK" ? 0.12 : o.d + 0.4) * (o.yc ? 0.3 : 1) * (o.st < 55 ? 1.2 : 1); });
+    var o = M.wpick(T.act, function (o) { return o.out != null ? 0 : (o.pos === "GK" ? 0.12 : o.d + 0.4) * (o.yc ? 0.3 : 1) * (o.st < 55 ? 1.2 : 1) * (o.care ? 0.3 : 1); });
     if (!o) return;
     if (M.chance(0.022)) { M.sendOff(m, s, o.id, out, "red"); return; }
     o.yc++; o.rt -= 0.3; m.st.yc[s]++;
@@ -1348,18 +1374,33 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     o.out = m.min; o.red = kind; o.rt -= 1.2; m.st.rc[s]++; T.red++;
     out.push({ m: m.min, t: "rc", s: s, p: id, k: kind });
     T.dirty = true;
-    if (M.slotPos(T, o.slot) === "GK") M.newKeeper(m, s, o.slot);
+    if (M.slotPos(T, o.slot) === "GK") M.newKeeper(m, s, o.slot); else M.closeGap(m, s, o.slot, T.user && !m.auto);
     M.autoSetPieces(T); M.rate(T);
   };
   // the keeper is off and cannot be replaced one for one: an outfield player makes way for the substitute keeper
   M.newKeeper = function (m, s, slot) {
     var S = M.S, T = m.t[s], gk = T.bench.filter(function (id) { return S.p[id] && S.p[id].pos === "GK"; })[0];
-    if (!gk || T.subs >= T.maxSubs) {  // nobody left: the best outfielder in goal
-      return;
+    if (!gk || T.subs >= T.maxSubs) {  // nobody left: a defender or midfielder with long legs puts the gloves on
+      var man = null, mv = 1e9; T.slots.forEach(function (id, i) { var o = id && T.on[id]; if (!o || o.out != null || i === slot) return; var v = M.W_ATT[M.slotPos(T, i)] * 20 + M.eff(S.p[id], M.slotPos(T, i)) - (S.p[id].h || 180) * 0.3; if (v < mv) { mv = v; man = id; } });
+      if (man) { var w = T.on[man]; T.slots[w.slot] = null; T.slots[slot] = man; w.slot = slot; T.dirty = true; } return;
     }
     var off = null, bv = 1e9; T.slots.forEach(function (id, i) { var o = id && T.on[id]; if (!o || o.out != null || i === slot) return; var v = M.W_DEF[M.slotPos(T, i)] * 60 + M.eff(S.p[id], M.slotPos(T, i)) * 0.4 + (o.g ? 8 : 0); if (v < bv) { bv = v; off = id; } });
     if (!off) return;
     var o = T.on[off], old = o.slot; T.slots[slot] = off; T.slots[old] = null; o.slot = slot; M.sub(m, s, off, gk);
+  };
+  // a defender is sent off: a defender comes on for a forward, or a midfielder drops into the gap
+  // (while you are watching only the midfielder moves: a substitution is yours to make)
+  M.closeGap = function (m, s, slot, noSub) {
+    var T0 = m.t[s]; T0.gap = null;
+    var S = M.S, T = m.t[s], pos = M.slotPos(T, slot); if (M.W_DEF[pos] < 0.8) return; var fw = null, fv = 1e9, mf = null, xv = -1e9, on = null, ov = -1e9;
+    T.slots.forEach(function (id, i) { var o = id && T.on[id], q = M.slotPos(T, i); if (!o || o.out != null || i === slot || q === "GK") return; if (M.W_ATT[q] >= 0.8) { var v = M.eff(S.p[id], q) + (o.g ? 3 : 0); if (v < fv) { fv = v; fw = id; } } else if (M.W_DEF[q] < 0.8) { var u = M.eff(S.p[id], pos); if (u > xv) { xv = u; mf = id; } } });
+    if (T.subs < T.maxSubs && !noSub) T.bench.forEach(function (id) { var p = S.p[id]; if (!p || p.pos === "GK" || M.penFor(p, pos) > 5) return; var v = M.eff(p, pos); if (v > ov) { ov = v; on = id; } });
+    var go = on && fw && (ov >= xv - 3 || !mf) ? fw : mf; if (!go) return; var o = T.on[go], old = o.slot; T.slots[slot] = go; T.slots[old] = null; o.slot = slot; if (noSub) T.gap = { slot: slot, man: +go, old: old }; if (go === fw) M.sub(m, s, fw, on); T.dirty = true;
+  };
+  M.fillGap = function (m, s, off, on) {  // the defender from the bench takes the gap, the midfielder who dropped back returns to his place
+    var T = m.t[s], g = T.gap, o = T.on[off]; if (!g || !o || o.out != null) return M.sub(m, s, off, on); var w = T.on[g.man];
+    if (w && w.out == null && w.slot === g.slot && T.slots[g.old] == null && +off !== g.man) { T.slots[g.old] = g.man; w.slot = g.old; T.slots[o.slot] = null; T.slots[g.slot] = off; o.slot = g.slot; }
+    T.gap = null; T.dirty = true; return M.sub(m, s, off, on);
   };
   M.INJURIES = [["Knock", 2, 6], ["Calf strain", 6, 14], ["Ankle sprain", 7, 21], ["Hamstring strain", 14, 35], ["Groin strain", 10, 28], ["Thigh strain", 12, 30],
     ["Knee sprain", 20, 45], ["Broken foot", 45, 80], ["Shoulder injury", 18, 40], ["Knee ligament damage", 70, 160], ["Achilles injury", 60, 120], ["Concussion", 7, 12]];
@@ -1370,7 +1411,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     out.push({ m: m.min, t: "inj", s: s, p: id, n: ij[0] });
     o.st = Math.min(o.st, 30); T.dirty = true;
     if (T.user && !m.auto) { T.needSub = id; return; }
-    if (!M.aiSub(m, s, id, true)) { o.out = m.min; T.dirty = true; }
+    if (!M.aiSub(m, s, id, true)) { o.out = m.min; T.dirty = true; if (M.slotPos(T, o.slot) === "GK") M.newKeeper(m, s, o.slot); }
   };
 
   // substitutions (user or AI): playerOut leaves, playerIn takes his slot
@@ -1408,10 +1449,11 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (T.needSub && (!T.user || m.auto)) { if (!M.aiSub(m, s, T.needSub, true)) { T.on[T.needSub].out = m.min; T.dirty = true; } T.needSub = null; }
     if (min < 25) return;
     var c = S.c[T.tid], q = T.user ? 0.6 : c.coach && c.coach.q != null ? c.coach.q : 0.5, diff = tieDiff(m, s), lim = m.et ? 120 : 90;
-    var look = min === 46 || min === 60 || min === 70 || min === 80 || min === 30 && O.user || (m.goalAt && min === m.goalAt + 2 && min > 50);
+    var look = min === 46 || min === 60 || min === 70 || min === 80 || min === 86 && Math.abs(diff) <= 2 || min === 30 && O.user || (m.goalAt && min === m.goalAt + 2 && min > 50);
     if (look && !T.user) {
       var old = Object.assign({}, T.tac), left = Math.max(0.03, (lim - min) / 90);
       var ch = M.choosePlan(T, O, m.home, s, { q: q, max: min < 40 ? 1 : 2, diff: diff, left: left, ko: m.ko || m.f.leg === 2, vo: M.vec(O.tac).map(function (x) { return x * (0.25 + 0.4 * q); }), base: T.base || T.tac, lim: diff < 0 && min >= 70 ? 2 : 1, lanes: q > 0.5 && min >= 46 });
+      if (diff <= -2 && min >= 60 && q > 0.25) { var b0 = (T.base || T.tac).ment, up = Math.min(4, b0 + (min >= 78 && diff === -2 ? 2 : 1)); if (ch.tac.ment < up) ch.tac.ment = up; }  // two behind: nothing left to protect
       // where are they hurting us? double up on that side
       var g0 = T.guard, lx = m.lx[1 - s], tl = lx[0] + lx[1] + lx[2], g = "";
       if (min >= 45 && tl > 0.5) for (var k = 0; k < 3; k++) if (lx[k] > tl * (k === 1 ? 0.62 : 0.5) && q > 0.3) g = LN[2 - k];
@@ -1438,7 +1480,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     while (n++ < 5 && T.subs < T.maxSubs) {
       var must = T.subs >= goal, best = null, bv = must ? (min >= 80 ? 0.6 : 1.6) + 1.4 * (T.subs - goal) : (dead ? -9 : Math.abs(diff) <= 1 && min < 88 ? -2.5 : -5) * (1.1 - left / 90) * 2;
       T.act.forEach(function (o) {
-        if (o.out != null || o.pos === "GK" || o.in > 0 && (o.in > min - 20 || !must)) return;
+        if (o.out != null || o.pos === "GK" || o.in > 0) return;
         var now = M.eff(o.p, o.pos) - (o.st < 72 ? (72 - o.st) * 0.2 : 0) - Math.max(0, 60 - (o.st - o.dr * left)) * 0.06, k = o.x[0] > 0.5 ? 0 : o.x[2] > 0.5 ? 2 : 1;
         if (o.yc && o.d >= 0.8 && diff >= -1) now -= 1.5;                                            // one more foul and he is off
         if (o.d >= 0.65 && m.edge) now -= M.clamp((m.edge[1 - s][2 - k] - 0.12) * 6, 0, 3) * q;        // his opponent is beating him
@@ -1576,6 +1618,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     var S = M.S, c = S.c[tid];
     if (M.isUser(tid)) return M.mkSideQuiet(tid, M.userLineup(false), S.user.tac, S.user.inst, true);
     if (!c.style) M.styleFor(tid);
+    var f = S.user && M.userFxToday(); if (f && (f.h === tid || f.a === tid)) return M.mkSideQuiet(tid, M.aiPrepare(f, tid, S.user.tid), M.tacOf(c.style), {}, false);
     return M.mkSideQuiet(tid, M.pickLineup(tid, c.form || M.bestFormation(tid)), M.tacOf(c.style), {}, false);
   };
   M.mkSideQuiet = function (tid, lu, tac, inst, user) { var r = M.S.rng, T = M.mkSide(tid, lu, tac, inst, {}, user); M.S.rng = r; return T; };
@@ -1622,7 +1665,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       tip = tip.charAt(0).toUpperCase() + tip.slice(1) + ". ";
       if (e[lk] > e[2 - lk] + 0.05) { var men = laneMen(U, T, lk); advice = Object.assign({}, advice, { lane: LN[lk] }); tip += "Attack down the " + M.LANE_NAME[LN[lk]] + (men[0] && men[1] ? ": " + men[0].p.n + " against " + men[1].p.n + " is " + (e[lk] > 0 ? "your best chance." : "the more even duel.") : "."); }
       else { var ex = edges({ t: [U, T], home: 0 }).filter(function (x) { return x[1] === 0; })[0]; if (ex) tip += ex[3].replace(un + "'s", "Your").replace(un, "You").replace("You have", "You have") + "."; }
-      for (k = 0; k < 1; k++) { var rd = M.readCount(Object.assign({ form: S.user.form }, S.user.tac)); if (rd >= 4) tip += " You have used this plan " + rd + " matches running, so they will be ready for it."; }
+      for (k = 0; k < 1; k++) { var rd = M.readCount(Object.assign({ form: S.user.form }, S.user.tac)); if (rd >= 4) tip += " You have used this plan " + rd + " matches running" + (rd >= 14 ? " or more" : "") + ", so they will be ready for it."; }
     }
     return { style: Object.assign({}, c.style, { form: T.form }), form: tb ? tb[7] : "", xi: T.slots.slice(), strong: cut(strong), weak: cut(weak), danger: danger, tip: tip.trim(), plan: advice, lvl: Math.round(L) };
   };
@@ -1651,7 +1694,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     var un = sq.filter(function (p) { return p.mor < 35 && !p.own; }).sort(function (a, b) { return b.ovr - a.ovr; })[0];
     if (un) add(4.5, "unhappy", un.n + " is unhappy" + (un.role != null && M.share(un) < M.ROLE_MIN[un.role] * 0.7 ? ": he expects to play more" : ""), { k: "player", p: un.id });
     var nf = M.nextUserFx(), rd = M.readCount(Object.assign({ form: U.form }, U.tac));
-    if (rd >= 4) add(3.5 + rd / 5, "habit", "You have used the same plan " + rd + " matches running. Opponents are preparing for it", { k: "tactics" });
+    if (rd >= 4) add(3.5 + rd / 5, "habit", "You have used the same plan " + rd + " matches running" + (rd >= 14 ? " or more" : "") + ". Opponents are preparing for it", { k: "tactics" });
     if (nf && nf.d - S.d <= 4) { var o = nf.h === U.tid ? nf.a : nf.h; if (S.c[o]) add(3.2, "scout", "Read the report on " + S.c[o].n + " before the next match", { k: "scout", t: o }); }
     var bill = M.wageBill(U.tid); if (bill > c.wb) add(5, "wages", "Wages are " + M.money(bill - c.wb) + " a week over budget", { k: "finance" });
     return out.sort(function (a, b) { return b.v - a.v; }).slice(0, 7).map(function (x) { return { k: x.k, t: x.t, act: x.act }; });
@@ -1694,15 +1737,18 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (m.phase === "pens") {  // one kick a call, unless the screen steps through it with M.shootKick
       var K = M.shootKick(m), l = [Object.assign({ m: m.min, t: "kick" }, K)]; if (m.done) l.push({ m: m.min, t: "pens", sc: m.pens }, { m: m.min, t: "ft" }); return l;
     }
-    var lim = m.et ? 120 : 90;
-    var ev = M.stepMinute(m); m.phase = m.et ? (m.min > 105 ? "et2" : "et1") : m.min > 45 ? "h2" : "h1";
+    var pre = m.pend ? M.penTake(m) : [];  // still waiting for a taker while the match is being finished: the regular man takes it
+    if (m.done || pre.length && m.phase === "pens") return pre;
+    var ev = pre.concat(M.stepMinute(m)); m.phase = m.et ? (m.min > 105 ? "et2" : "et1") : m.min > 45 ? "h2" : "h1";
     if (m.et && m.min === 105) ev.push({ m: 105, t: "etht" });
-    if (m.min >= lim) {
-      if (M.needsExtra(m)) { m.et = true; ev.push({ m: m.min, t: "et" }); m.ev.push({ m: m.min, t: "et" }); m.t.forEach(function (T) { T.maxSubs = Math.max(T.maxSubs, 6); }); m.next = 0; m.phase = "et1"; }
-      else if (m.ko && (m.et || m.pk) && M.needsExtra2(m)) { m.phase = "pens"; ev.push({ m: m.min, t: "shoot" }); }
-      else { m.done = true; m.phase = "done"; ev.push({ m: m.min, t: "ft" }); }
-    }
-    return ev;
+    if (m.pend) { m.held = 1; return ev; }
+    M.endCheck(m, ev); return ev;
+  };
+  M.endCheck = function (m, ev) {  // is this the end of normal time, extra time or the match?
+    if (m.min < (m.et ? 120 : 90)) return;
+    if (M.needsExtra(m)) { m.et = true; ev.push({ m: m.min, t: "et" }); m.ev.push({ m: m.min, t: "et" }); m.t.forEach(function (T) { T.maxSubs = Math.max(T.maxSubs, 6); }); m.next = 0; m.phase = "et1"; }
+    else if (m.ko && (m.et || m.pk) && M.needsExtra2(m)) { m.phase = "pens"; ev.push({ m: m.min, t: "shoot" }); }
+    else { m.done = true; m.phase = "done"; ev.push({ m: m.min, t: "ft" }); }
   };
   M.needsExtra2 = function (m) { if (m.agg) return m.sc[0] + m.agg[0] === m.sc[1] + m.agg[1]; return m.sc[0] === m.sc[1]; };
   M.winnerSide = function (m) {
@@ -1759,6 +1805,8 @@ var MG = (typeof MG !== "undefined" && MG) || {};
         p.played = S.d;
         if (S.user && T.tid === S.user.tid && mins >= 45) M.learnPos(p, M.slotPos(T, o.slot));
       });
+      S.c[T.tid].sq.forEach(function (id) { var p = S.p[id]; if (p && p.inj > 0 && !T.on[id]) p.mi = (p.mi || 0) + 1; });
+      delete f.pl;
       // suspended squad members serve a match
       c.sq.forEach(function (id) { var p = S.p[id]; if (p && p.tid === T.tid && p.sus > 0 && !T.on[id] && p.suspD !== S.d) { p.sus--; p.suspD = S.d; } });
     });
@@ -1816,6 +1864,177 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   M.quickSim = function (f) { var m = M.startMatch(f, true); M.runToEnd(m); return M.finishMatch(m); };
 })(MG);
 
+/* Overplay Manager engine, part 3b: the bench during a match.
+   - M.chanceNow: the chance to win, draw or lose from the strength on the pitch, the score and the minutes that are left.
+   - M.talk: what the manager says at half-time or shouts from the line. Small, real and temporary; the wrong words cost something.
+   - M.benchAsk / M.benchDo: the questions the assistant brings during a match. Every question comes from what really happens in
+     this match, and every answer changes the match itself (plan, marking, substitutions). Only used when somebody is watching:
+     quick sims never call this file, so results elsewhere stay exactly the same.
+   Names in texts are written as {id}; the screen puts the surname in. */
+"use strict";
+var MG = (typeof MG !== "undefined" && MG) || {};
+(function (M) {
+  var LN = ["L", "C", "R"], SIDE = { L: "left", C: "middle", R: "right" };
+  var nm = function (id) { return "{" + id + "}"; };
+  var tie = function (m, s) { var d = m.sc[s] - m.sc[1 - s]; if (m.agg) d += s === 0 ? m.agg[0] - m.agg[1] : m.agg[1] - m.agg[0]; return d; };
+  var outfield = function (T) { return T.act.filter(function (o) { return o.out == null && o.pos !== "GK"; }); };
+
+  // ---------- the chance to win from here ----------
+  M.chanceNow = function (m, sc) {  // [home, draw, away]; in a tie the draw is what goes to extra time or penalties
+    sc = sc || m.sc; var lam = m.lam || M.outlook(m.t[0], m.t[1], m.home), lim = m.et ? 120 : 90, d = sc[0] - sc[1] + (m.agg ? m.agg[0] - m.agg[1] : 0), w = 0;
+    if (m.pens) return m.pens[0] > m.pens[1] ? [1, 0, 0] : [0, 0, 1];
+    for (var t = m.min + 1; t <= lim; t++) w += (t <= 15 ? 0.85 : t >= 76 ? 1.18 : 1) / 90;
+    var P = [0, 1].map(function (s) { var mu = lam[s] * 0.93 * w + 0.00155 * 0.77 * 90 * w, p = Math.exp(-mu), l = [p]; for (var k = 1; k < 9; k++) { p *= mu / k; l.push(p); } return l; }), r = [0, 0, 0], q = 0;
+    P[0].forEach(function (a, i) { P[1].forEach(function (b, j) { var x = d + i - j; r[x > 0 ? 0 : x < 0 ? 2 : 1] += a * b; q += a * b; }); });
+    return r.map(function (x) { return x / q; });
+  };
+
+  // ---------- words ----------
+  // who should be happy with this score? above 0: better than could be expected, below 0: worse
+  M.versusHope = function (m, s) {
+    var lv = [0, 1].map(function (i) { var l = m.t[i].act || []; return l.length ? l.reduce(function (x, o) { return x + o.p.ovr; }, 0) / l.length : 70; }), hope = M.clamp((lv[s] - lv[1 - s]) / 6 + (m.home ? (s ? -0.25 : 0.25) : 0), -1.2, 1.2) * Math.max(0.35, m.min / 90);
+    return 0.65 * tie(m, s) + 0.35 * M.clamp(m.st.xg[s] - m.st.xg[1 - s], -2, 2) - hope;
+  };
+  M.TALK = { calm: ["Stay calm", "Keep the shape, keep the ball. Best when it is close or you lead."], demand: ["Demand more", "This is not good enough. Best when you should be doing better."], praise: ["Praise them", "More of the same. Best when they are doing well."] };
+  M.talk = function (m, s, k, shout) {  // changes both sides' chances for a while; the answer says how it went down
+    var T = m.t[s], over = M.versusHope(m, s), d = tie(m, s), a = 0, b = 0, men = outfield(T), mor = men.length ? men.reduce(function (x, o) { return x + (o.p.mor == null ? 60 : o.p.mor); }, 0) / men.length : 60, t;
+    if (k === "calm") { if (d <= -2) { a = -0.01; b = 0; } else if (d >= 0 || over > -0.2) { a = 0.012; b = 0.04; } else { a = 0.005; b = 0.02; } }
+    else if (k === "demand") { if (over < -0.15) { a = 0.055; b = 0.012; } else if (over < 0.45) { a = 0.025; b = 0; } else { a = -0.025; b = -0.015; } if (mor < 42 && a > 0) a *= 0.4; }
+    else { if (over > 0.25) { a = 0.03; b = 0.03; } else if (over > -0.2) { a = 0.012; b = 0.012; } else { a = -0.02; b = -0.025; } }
+    var r = a + b, good = r >= 0.035, bad = r < 0, f = shout ? 0.6 / (1 + 0.5 * (T.shouts || 0)) : 1;
+    if (shout) T.shouts = (T.shouts || 0) + 1;
+    T.lift = { a: a * f, d: b * f, to: m.min + (shout ? 10 : 20) }; T.dirty = true; T.said = m.min;
+    t = good ? { calm: ["Heads clear. They know what to do.", "The nerves are gone and everybody knows his place."], demand: ["That hits home. They cannot wait to get back out.", "Nobody looks away. They know you are right."], praise: ["Shoulders back. They believe in this.", "They grow with every word."] }[k]
+      : bad ? { calm: ["Too calm for this score. A few of them wanted to hear more.", "They nod, but nothing changes."], demand: ["They think they deserved better words than that.", "A few faces drop. They were doing well."], praise: ["Praise, for this? Some of them do not understand it.", "It sounds as if this is good enough. It is not."] }[k]
+        : ["They listen, and get on with it.", "A few nods. No more than that.", "They have heard it before, but it does no harm."];
+    return { k: k, ok: good ? 1 : bad ? -1 : 0, t: t[(m.min + m.sc[0] * 2 + m.sc[1] * 3 + (T.shouts || 0)) % t.length] };
+  };
+  M.canShout = function (m, s) { var T = m.t[s]; return !m.done && m.phase !== "pens" && (T.said == null || m.min - T.said >= 12); };
+  M.lifts = function (m) {  // called when the chances are worked out again
+    for (var s = 0; s < 2; s++) {
+      var T = m.t[s], L = T.lift, k = T.mark; if (L) { if (m.min > L.to) T.lift = null; else { m.lam[s] *= 1 + L.a; m.lam[1 - s] *= 1 - L.d; } }
+      if (k) { var o = m.t[1 - s].on[k]; if (!o || o.out != null) T.mark = null; else { m.lam[1 - s] *= 0.95; m.lam[s] *= 0.985; } }  // one man is taken out of the game, and one of yours with him
+    }
+  };
+  M.liftEnd = function (m) { return Math.min(m.t[0].lift ? m.t[0].lift.to + 1 : 999, m.t[1].lift ? m.t[1].lift.to + 1 : 999); };
+
+  // ---------- the penalty taker ----------
+  M.penMen = function (m) {  // three men who could take it, the regular taker first
+    var q = m.pend; if (!q) return []; var T = m.t[q.s], S = M.S, l = outfield(T).map(function (o) { return o.id; }).sort(function (a, b) { return S.p[b].at[1] - S.p[a].at[1]; }), r = T.setp.pen && T.on[T.setp.pen] && T.on[T.setp.pen].out == null ? T.setp.pen : l[0];
+    return [r].concat(l.filter(function (id) { return String(id) !== String(r); })).slice(0, 3).map(function (id) { return { id: +id, fin: S.p[id].at[1], g: T.on[id].g, reg: String(id) === String(r) }; });
+  };
+  M.penTake = function (m, id) {  // resolves the penalty that was waiting for your choice; returns the events
+    var q = m.pend, out = []; if (!q) return out; m.pend = null; var T = m.t[q.s]; if (id && T.on[id] && T.on[id].out == null) T.setp.pen = id;
+    M.penalty(m, q.s, out, 1); out.forEach(function (e) { m.ev.push(e); });
+    if (m.held) { m.held = 0; M.endCheck(m, out); } return out;
+  };
+
+  // ---------- what does a change do? worked out by the engine itself, on the plan only ----------
+  M.tryPlan = function (m, s, ch) {  // [your chances, their chances] as a share of what they are now
+    var T = m.t[s], X = m.t[0], Y = m.t[1], old = Object.assign({}, T.tac), g = T.guard, b = M.pair(X, Y, m.home).l.slice();
+    Object.assign(T.tac, ch.tac || {}); if (ch.guard != null) T.guard = ch.guard; T.dirty = true; var n = M.pair(X, Y, m.home).l.slice();
+    T.tac = old; T.guard = g; T.dirty = true; M.rate(T); return [n[s] / b[s] - 1, n[1 - s] / b[1 - s] - 1];
+  };
+  M.manNow = function (o) { return M.eff(o.p, o.pos) - (o.st < 72 ? (72 - o.st) * 0.2 : 0); };
+  M.bestOn = function (m, s, o, used, w) {  // the best man on the bench for this place; w weighs finishing (+) or defending (-)
+    var S = M.S, T = m.t[s], b = null, bv = -1e9; T.bench.forEach(function (id) { var p = S.p[id]; if (!p || p.pos === "GK" || used && used[id]) return; if (M.penFor(p, o.pos) > 7) return; var v = M.eff(p, o.pos) + (w ? w * 0.08 * (p.at[1] - p.at[4]) : 0); if (v > bv) { bv = v; b = +id; } });
+    return b ? { on: b, off: +o.id, gain: M.eff(S.p[b], o.pos) - M.manNow(o) } : null;
+  };
+
+  // ---------- the questions ----------
+  M.ASKMAX = 6;
+  M.benchAsk = function (m, s, mem) {
+    var S = M.S, T = m.t[s], O = m.t[1 - s], min = m.min, lim = m.et ? 120 : 90, left = lim - min, d = tie(m, s), L = [];
+    if (m.done || m.pend || T.needSub || m.phase === "pens" || min < 12 || left < 4 || min === 45 || min === 105 || min === 90) return null;
+    if (mem.n >= M.ASKMAX || min - mem.last < 8) return null;
+    if (T.dirty) M.rate(T); if (O.dirty) M.rate(O);
+    var men = outfield(T), foes = outfield(O), subs = T.maxSubs - T.subs, t = T.tac, tired = men.filter(function (o) { return o.st < 58; }).sort(function (a, b) { return a.st - b.st; }), used = {};
+    var add = function (v, k, q) { if (mem.prev && mem.prev[k]) v -= 14; if (mem.used[k] == null && v >= 45) { q.k = k; q.v = v; L.push(q); } };
+    var plan = function (label, text, ch) { var e = M.tryPlan(m, s, ch); return { l: label, t: text, fx: ch, e: e }; }, leave = function (l, t) { return { l: l, t: t, fx: {} }; };
+    var swap = function (x, label) { return { l: label || nm(x.on) + " for " + nm(x.off), t: nm(x.on) + " is fresh, " + nm(x.off) + " has " + Math.round(T.on[x.off].st) + "% energy left.", fx: { subs: [[x.off, x.on]] }, on: x.on }; };
+    var tac = function (o) { var r = {}, lm = { ment: 4, press: 2, width: 2, tempo: 2, line: 2 }; Object.keys(o).forEach(function (k) { r[k] = M.clamp((t[k] == null ? 1 : t[k]) + o[k], 0, lm[k]); }); return { tac: r }; };
+    var can = function (k, by) { var v = (t[k] == null ? 1 : t[k]) + by; return v >= 0 && v <= (k === "ment" ? 4 : 2); };
+
+    // a man fewer, a man more
+    if (T.red && min - (mem.redAt == null ? (mem.redAt = min) : mem.redAt) <= 6) {
+      var fw = men.filter(function (o) { return o.w >= 0.8; }).sort(function (a, b) { return M.manNow(a) - M.manNow(b); })[0], o1 = [];
+      if (can("ment", -1)) o1.push(plan("Drop deep and hit them on the break", "Everybody behind the ball, and quick when you win it.", tac({ ment: -1, line: -1, tempo: 1 })));
+      if (fw && subs && T.gap) { var gp = M.slotPos(T, T.gap.slot), db = T.bench.map(function (id) { return S.p[id]; }).filter(function (p) { return p && p.pos !== "GK" && M.penFor(p, gp) <= 5; }).sort(function (a, b) { return M.eff(b, gp) - M.eff(a, gp); })[0]; if (db) o1.push({ l: nm(db.id) + " for " + nm(fw.id), t: "A defender for a forward. " + nm(T.gap.man) + " can go back to midfield.", fx: { gap: [+fw.id, db.id] }, on: db.id }); }
+      o1.push(leave("Carry on as we are", "They may not expect it."));
+      if (o1.length > 1) add(100, "red", { h: "We are down to " + M.onPitch(T).length + " men", t: (T.gap ? nm(T.gap.man) + " has dropped back to fill the gap. " : "") + left + " minutes to go: how do you want to play them?", o: o1 });
+    }
+    if (O.red && !T.red && min - (mem.oredAt == null ? (mem.oredAt = min) : mem.oredAt) <= 6 && d <= 1) {
+      var o2 = []; if (can("width", 1)) o2.push(plan("Stretch them", "Use the full width and make " + M.onPitch(O).length + " men run.", tac({ width: 1 }))); if (can("ment", 1)) o2.push(plan("More men forward", "There is space now. Use it.", tac({ ment: 1 }))); o2.push(leave("Stay patient", "The chances will come by themselves."));
+      if (o2.length > 1) add(90, "ored", { h: "They have a man fewer", t: "They play on with " + M.onPitch(O).length + ". What do we do with it?", o: o2 });
+    }
+    // they keep coming through one side
+    var lx = m.lx[1 - s], tot = lx[0] + lx[1] + lx[2]; if (min >= 18 && tot > 0.55) for (var k = 0; k < 3; k++) if (lx[k] > tot * (k === 1 ? 0.6 : 0.48)) {
+      var g = LN[2 - k], who = men.filter(function (o) { return o.d >= 0.8; }).sort(function (a, b) { return b.x[2 - k] - a.x[2 - k]; })[0], him = foes.filter(function (o) { return o.w >= 0.5; }).sort(function (a, b) { return b.x[k] * b.w - a.x[k] * a.w; })[0];
+      if (T.guard !== g) { var o3 = [plan("Double up on that side", "A midfielder helps out there. A little more room elsewhere.", { guard: g })]; if (can("line", -1)) o3.push(plan("Pull the defence back", "Less space behind us, but we give up ground.", tac({ line: -1 }))); o3.push(leave("Leave it", (who ? nm(who.id) : "He") + " has to win his duel."));
+        add(62 + 20 * lx[k], "flank" + g, { h: "They keep coming " + (k === 1 ? "through the middle" : "down our " + SIDE[g]), t: (him && who ? nm(him.id) + " is up against " + nm(who.id) + " there. " : "") + "Most of what they create starts on that side.", who: him ? +him.id : null, o: o3 }); }
+    }
+    // chasing the game
+    if (d < 0 && min >= 55) {
+      var last = left <= 14, o4 = [], at = men.filter(function (o) { return o.w >= 0.5 || o.m >= 0.6; }).map(function (o) { return M.bestOn(m, s, o, used, 1); }).filter(function (x) { return x && T.on[x.off].in === 0; }).sort(function (a, b) { return b.gain - a.gain; })[0];
+      if (last && can("ment", 1)) o4.push(plan("Everybody forward", "All or nothing. We leave the back door open.", { tac: { ment: 4, tempo: 2 } })); else if (can("ment", 1)) o4.push(plan("Send more men forward", "More chances for us, more space for them.", tac({ ment: 1 })));
+      if (at && subs && at.gain > -4) o4.push(swap(at)); if (!last && can("press", 1)) o4.push(plan("Press them higher", "Win it closer to their goal. It costs legs.", tac({ press: 1 }))); o4.push(leave("Keep playing our game", "The goal can still come this way."));
+      if (o4.length > 1) add(last ? 88 : 70, last ? "chase2" : "chase1", { h: d === -1 ? (last ? "Time is running out" : "We need a goal") : "We are " + -d + " behind", t: left + " minutes left. " + (m.st.xg[s] >= m.st.xg[1 - s] ? "We are creating enough, it just does not go in." : "We are not creating enough."), o: o4.slice(0, 4) });
+    }
+    // level late
+    if (d === 0 && min >= 68 && !m.et) {
+      var o5 = [], f5 = men.filter(function (o) { return o.w >= 0.5; }).map(function (o) { return M.bestOn(m, s, o, used, 0.6); }).filter(function (x) { return x && T.on[x.off].in === 0; }).sort(function (a, b) { return b.gain - a.gain; })[0];
+      if (can("ment", 1)) o5.push(plan("Go for the win", "Take the risk now.", tac({ ment: 1 }))); if (f5 && subs && f5.gain > -3) o5.push(swap(f5)); if (can("ment", -1)) o5.push(plan("Take the point", "Nothing silly in the last minutes.", tac({ ment: -1 }))); o5.push(leave("Change nothing", "The balance is fine."));
+      add(66, "level", { h: "One goal decides this", t: "Level with " + left + " minutes to go. Do we want more?", o: o5.slice(0, 4) });
+    }
+    // protecting a lead
+    if (d === 1 && min >= 66) {
+      var o6 = [], f6 = men.filter(function (o) { return o.m >= 0.4 || o.w >= 0.5; }).map(function (o) { return M.bestOn(m, s, o, used, -0.6); }).filter(function (x) { return x && T.on[x.off].in === 0 && T.on[x.off].st < 74; }).sort(function (a, b) { return b.gain - a.gain; })[0];
+      if (can("ment", -1)) o6.push(plan("Protect the lead", "Fewer chances at both ends.", tac({ ment: -1 }))); if (f6 && subs) o6.push(swap(f6)); if (can("tempo", -1)) o6.push(plan("Keep the ball", "Patient football takes the minutes away from them.", tac({ tempo: -1 }))); o6.push(leave("Go and get another one", "Keep playing the way we do."));
+      add(68, "hold", { h: "One goal ahead, " + left + " minutes left", t: m.st.xg[1 - s] > m.st.xg[s] ? "They have had the better chances. This is not safe." : "We are in control, but one mistake is enough.", o: o6.slice(0, 4) });
+    }
+    // booked and in trouble
+    var bk = men.filter(function (o) { return o.yc && !o.care && o.d >= 0.65 && (o.st < 72 || m.edge && m.edge[1 - s][2 - (o.x[0] > 0.5 ? 0 : o.x[2] > 0.5 ? 2 : 1)] > 0.04); }).sort(function (a, b) { return b.d - a.d; })[0];
+    if (bk && min < 78 && min > 25) {
+      var b7 = subs ? M.bestOn(m, s, bk, used, -0.4) : null, o7 = [{ l: "Tell him to stay on his feet", t: "Fewer tackles, so he is a little easier to pass.", fx: { care: +bk.id } }]; if (b7 && b7.gain > -7) o7.push({ l: nm(b7.on) + " for " + nm(b7.off), t: "No risk of a red card.", fx: { subs: [[b7.off, b7.on]] }, on: b7.on }); o7.push(leave("Trust him", "He knows what he can do."));
+      add(52, "booked", { h: nm(bk.id) + " is on a yellow card", t: "One more late tackle and we play on with ten.", who: +bk.id, o: o7 });
+    }
+    // their best man
+    var star = foes.filter(function (o) { return o.g > 0 || o.a > 0 && o.sot > 0 || o.sot >= 3; }).sort(function (a, b) { return b.g * 3 + b.a * 2 + b.sot - a.g * 3 - a.a * 2 - a.sot; })[0];
+    if (star && !T.mark && min >= 20 && left > 15) add(56 + 5 * star.g, "star", { h: nm(star.id) + " is hurting us", t: (star.g ? (star.g > 1 ? star.g + " goals" : "A goal") : star.a ? "An assist" : star.sot + " shots on target") + " already.", who: +star.id, o: [{ l: "Put a man on him", t: "He gets less of the ball. We lose a man going forward.", fx: { mark: +star.id }, e: [-0.015, -0.05] }, leave("Leave him", "We look at our own game.")] });
+    // tired legs
+    if (tired.length >= 2 && subs >= 1 && min >= 58) {
+      var a = null, b = null; tired.slice(0, 5).forEach(function (o) { var x = M.bestOn(m, s, o, used, 0); if (x && x.gain > -5 && (!a || !b)) { used[x.on] = 1; if (!a) a = x; else b = x; } });
+      if (a) { var o8 = []; if (b && subs >= 2) o8.push({ l: "Change them both", t: nm(a.on) + " for " + nm(a.off) + ", " + nm(b.on) + " for " + nm(b.off) + ".", fx: { subs: [[a.off, a.on], [b.off, b.on]] }, on: a.on }); o8.push(swap(a)); o8.push(leave("Not yet", "They can go a little longer."));
+        add(58, "tired", { h: "The legs are going", t: nm(tired[0].id) + " (" + Math.round(tired[0].st) + "%) and " + nm(tired[1].id) + " (" + Math.round(tired[1].st) + "%) have little left.", who: +tired[0].id, o: o8 }); }
+    }
+    // it is won: think about the next match
+    if (d >= 3 && min >= 58 && subs) {
+      var nx = M.nextFxOf(T.tid, m.f.d), key = men.filter(function (o) { return o.in === 0 && o.st < 80; }).sort(function (x, y) { return y.p.ovr - x.p.ovr; }).map(function (o) { return M.bestOn(m, s, o, used, 0); }).filter(Boolean)[0], yg = null;
+      men.forEach(function (o) { if (yg || o.in) return; T.bench.forEach(function (id) { var p = S.p[id]; if (!yg && p && p.pos !== "GK" && M.age(p) <= 20 && M.penFor(p, o.pos) <= 4 && (!key || +id !== key.on)) yg = { on: +id, off: +o.id }; }); });
+      var o9 = []; if (key) o9.push({ l: "Rest " + nm(key.off), t: nm(key.on) + " plays the rest" + (nx ? ". The next match is in " + (nx.d - m.f.d) + " days." : "."), fx: { subs: [[key.off, key.on]] }, on: key.on }); if (yg) o9.push({ l: "Give " + nm(yg.on) + " his minutes", t: "He is " + M.age(S.p[yg.on]) + ". This is the match for it.", fx: { subs: [[yg.off, yg.on]] }, on: yg.on }); o9.push(leave("Keep them on", "They are enjoying it."));
+      if (o9.length > 1) add(54, "won", { h: "This one is won", t: d + " goals ahead. We can think about the next match.", o: o9 });
+    }
+    // we are not in it yet
+    if (min >= 24 && min <= 40 && d <= 0 && m.st.xg[1 - s] - m.st.xg[s] > 0.45) {
+      var oa = []; if (can("tempo", -1)) oa.push(plan("Calm it down", "Keep the ball for a while and get back into the match.", tac({ tempo: -1 }))); if (can("press", 1)) oa.push(plan("Press them higher", "Do not let them play out so easily.", tac({ press: 1 }))); if (can("ment", -1)) oa.push(plan("Be careful until half-time", "First stop the bleeding.", tac({ ment: -1 }))); oa.push(leave("Give it time", "The start was theirs, the rest can be ours."));
+      add(60, "slow", { h: "We are not in this match yet", t: "They have " + m.st.sh[1 - s] + " shots, we have " + m.st.sh[s] + ".", o: oa.slice(0, 4) });
+    }
+    // they are running on empty
+    if (min >= 60 && d <= 1 && O.legs < T.legs - 5 && O.legs < 66 && can("tempo", 1)) add(50, "empty", { h: "They are running on empty", t: "Their energy is down to " + Math.round(O.legs) + "%, ours is " + Math.round(T.legs) + "%.", o: [plan("Play faster", "More chances for both, and they have less left to deal with it.", tac({ tempo: 1 })), leave("Keep the rhythm", "Do not open the match up.")] });
+    // an answer that only makes things worse is no answer: the assistant does not bring it
+    L.forEach(function (q) { q.o = q.o.filter(function (o) { return !o.e || o.e[0] > 0.012 || o.e[1] < -0.012; }); });
+    L = L.filter(function (q) { return q.o.length > 1; }); if (!L.length) return null; L.sort(function (x, y) { return y.v - x.v; }); var q = L[0]; q.m = min; mem.used[q.k] = 1; mem.n++; mem.last = min; return q;
+  };
+  M.benchDo = function (m, s, o) {  // carries out an answer; returns the substitutions that were made
+    var T = m.t[s], fx = o.fx || {}, ev = [];
+    if (fx.tac) { Object.assign(T.tac, fx.tac); if (T.base) T.base = Object.assign({}, T.tac); } if (fx.guard != null) T.guard = fx.guard; if (fx.care && T.on[fx.care]) T.on[fx.care].care = 1;
+    if (fx.mark) { T.mark = fx.mark; var z = m.t[1 - s].on[fx.mark]; if (z) z.mk = 1; }
+    if (fx.gap && M.fillGap(m, s, fx.gap[0], fx.gap[1])) ev.push(m._subEv);
+    (fx.subs || []).forEach(function (x) { if (M.sub(m, s, x[0], x[1])) ev.push(m._subEv); }); T.dirty = true; return ev;
+  };
+})(MG);
+if (typeof module !== "undefined") module.exports = MG;
+
 /* Overplay Manager engine, part 4: the living world. Days, months and seasons; development, contracts,
    AI transfers, finances, board, coaches, news, awards, records and the season rollover. */
 "use strict";
@@ -1842,6 +2061,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (act) S._stop = (S._stop || 0) + 1;
     return m;
   };
+  M.the = function (n) { return (/^(LaLiga|Serie |Ligue )/.test(n) ? "" : "the ") + n; };  // "win LaLiga", "win the Premier League"
   M.isUser = function (tid) { return M.S.user && M.S.user.tid === tid; };
 
   // ---------- windows ----------
@@ -1948,7 +2168,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (M.windowOpen()) M.aiTransferDay();
     else if (M.chance(0.25)) M.aiFreeAgents();
     if (S.d % 7 === 3) M.topUpSquads();
-    M.aiRenewals();
+    M.aiRenewals(); M.aiPre();
     M.processOffers();
     M.processScouts();
     if (S.d % 7 === 0) M.weeklyNews();
@@ -1980,15 +2200,16 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     });
     Object.keys(S.comps).forEach(function (k) {  // knockout stage money
       var c = S.comps[k]; if (c.kind !== "euro" || !c.round) return;
-      var key = c.stage; if (c._paid === key) return; c._paid = key;
+      var key = c.stage; if (c.paid === key) return; c.paid = key;
       var P = M.EURO_MONEY[k], amt = { r16: P[3], qf: P[4], sf: P[5], f: P[6] }[key];
       if (amt) M.rt(c).forEach(function (t) { var nm = c.name + ": reaching the " + { r16: "round of 16", qf: "quarter-finals", sf: "semi-finals", f: "final" }[key]; M.pay(t.a, amt, "prize", nm); M.pay(t.b, amt, "prize", nm); });
     });
   };
   M.ord = function (n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+  M.pts = function (n) { return n + (n === 1 ? " point" : " points"); };
   M.onLeagueDone = function (code, t) {
     var S = M.S, L = S.leagues[code];
-    M.news(M.clubName(t[0]) + " are " + L.name + " champions", M.clubName(t[0]) + " finish " + (L.tbl[t[0]][6] - L.tbl[t[1]][6]) + " points clear of " + M.clubName(t[1]) + ".", "title", [t[0]]);
+    M.news(M.clubName(t[0]) + " are " + L.name + " champions", M.clubName(t[0]) + (L.tbl[t[0]][6] > L.tbl[t[1]][6] ? " finish " + M.pts(L.tbl[t[0]][6] - L.tbl[t[1]][6]) + " clear of " + M.clubName(t[1]) : " finish level on points with " + M.clubName(t[1]) + " and win it on goal difference") + ".", "title", [t[0]]);
     if (L.tier === 2) M.startPlayoffs(code);
     // league prize money by position
     t.forEach(function (tid, i) { M.pay(tid, M.placeMoney(code, i + 1, t.length), "prize", L.name + ": " + M.ord(i + 1) + " place"); });
@@ -2073,16 +2294,22 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   // yearly points an average player of this age gains or loses with normal minutes; keepers age three years later
   var AGE_RATE = { 16: 2.8, 17: 2.8, 18: 2.7, 19: 2.5, 20: 2.3, 21: 2, 22: 1.6, 23: 1.25, 24: 0.9, 25: 0.6, 26: 0.35, 27: 0.15, 28: 0, 29: 0, 30: -0.3, 31: -0.75, 32: -1.2, 33: -1.7, 34: -2.2, 35: -2.7, 36: -3.2 };
   M.ageRate = function (a, pos) { if (pos === "GK" && a > 27) a = Math.max(27, a - 3); return a < 16 ? 2.8 : a > 36 ? -3.6 : AGE_RATE[a]; };
+  M.gamesFor = function (p) {  // matches his club played since he joined, without those he missed injured
+    var c = M.S.c[p.tid], l = c && c._gd; if (!l || !l.length) return 0;
+    var n = l.length; if (p.since > l[0]) { n = 0; for (var i = l.length - 1; i >= 0 && l[i] >= p.since; i--) n++; }
+    return Math.max(0, n - Math.max(0, Math.min(p.mi || 0, n - Math.ceil(p.st.mn / 90))));
+  };
   M.share = function (p) {  // share of the possible minutes this season (all competitions)
     var S = M.S, c = S.c[p.tid]; if (!c) return 0;
-    var games = c._games || 0; return games ? M.clamp(p.st.mn / (games * 90), 0, 1) : 0;
+    var games = M.gamesFor(p); return games ? M.clamp(p.st.mn / (games * 90), 0, 1) : 0;
   };
   // the same as a player feels it: coming on counts for more than the minutes on the clock (a quarter of what he missed)
   M.playShare = function (p) {
-    var c = M.S.c[p.tid], games = c && c._games || 0; if (!games) return 0;
+    var games = M.gamesFor(p); if (!games) return 0;
     return M.clamp((p.st.mn + 0.25 * Math.max(0, p.st.ap * 90 - p.st.mn)) / (games * 90), 0, 1);
   };
   var POSR = { GK: 0.08, CB: -0.2, RB: -0.15, LB: -0.15, CDM: -0.1, CM: 0.02, CAM: 0.14, RW: 0.1, LW: 0.1, ST: 0.32 };
+  M.leagueTop = function () { var S = M.S; if (S._ltD === S.d) return S._lt; S._ltD = S.d; return S._lt = Math.max.apply(null, Object.keys(S.leagues).map(function (k) { return M.leagueLevel(S.leagues[k].teams[0]); })); };
   M.leagueLevel = function (tid) { var S = M.S, c = S.c[tid]; if (!c || !S.leagues[c.lg]) return 71; M.leagueZ(tid); return S._lz[c.lg][0]; };
   // the match rating a player of this level normally gets in this league: a star in a weak league has to do more
   M.expRating = function (p) { var L = p.tid ? M.leagueLevel(p.tid) : 71; return 6.735 + (p.ovr - L) * 0.055 + (L - 73) * 0.014 + (POSR[p.pos] || 0); };
@@ -2110,13 +2337,13 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     var form = n >= 8 && st.ap >= 6 ? M.clamp(M.ownForm(p) / 0.15, -3, 3) : 0, reg = Math.min(1, sh / 0.5), mins = Math.round(sh * 100);
     // age and learning
     if (base > 0) {
-      var env = M.clamp(1 + ((c ? M.clubLevel(c.id) : p.ovr) - p.ovr) / 45, 0.88, 1.12), play = c && c._games >= 5 ? 0.35 + 0.95 * Math.min(1, sh / 0.55) : 0.7, room = gap <= 0 ? 0 : Math.min(1.25, 0.45 + gap * 0.1);
+      var env = M.clamp(1 + ((c ? M.clubLevel(c.id) : p.ovr) - p.ovr) / 45, 0.88, 1.12), play = c && M.gamesFor(p) >= 5 ? 0.35 + 0.95 * Math.min(1, sh / 0.55) : 0.7, room = gap <= 0 ? 0 : Math.min(1.25, 0.45 + gap * 0.1);
       var g = base * room * play * env * (0.88 + 0.24 * q); if (gap > 0) g = Math.min(g, gap * 0.8 + 0.3); g *= M.clamp(1 + form * (form < 0 ? 0.4 : 0.12), 0.1, 1.3);  // who plays badly learns little
       out.push([g, sh >= 0.45 ? "regular football at " + a + " (" + mins + "% of the minutes)" : sh >= 0.15 ? "he is learning at " + a : "training with the first team at " + a]);
-      if (sh < 0.1 && a >= 21 && c && c._games >= 12 && !p.inj) out.push([-0.7, "he hardly plays (" + mins + "% of the minutes)"]);
+      if (sh < 0.1 && a >= 21 && c && M.gamesFor(p) >= 12 && !p.inj) out.push([-0.7, "he hardly plays (" + mins + "% of the minutes)"]);
     } else if (base < 0) out.push([base * (form > 1 ? 0.55 : form < -1 ? 1.2 : 1) * (1.1 - 0.2 * Math.min(1, sh / 0.6)), "at " + a + " he is slowly losing his legs"]);
     // his own form is what counts most: sustained, over at least eight matches, against what his level asks for
-    var top = p.ovr >= 90 ? 0.45 : p.ovr >= 88 ? 0.65 : p.ovr >= 86 ? 0.8 : p.ovr >= 84 ? 0.9 : 1;
+    var top = p.ovr >= 93 ? 0.2 : p.ovr >= 91 ? 0.33 : p.ovr >= 90 ? 0.45 : p.ovr >= 88 ? 0.65 : p.ovr >= 86 ? 0.8 : p.ovr >= 84 ? 0.9 : 1;
     if (Math.abs(form) > FORM[0]) out.push([(form - (form > 0 ? FORM[0] : -FORM[0])) * FORM[1] * (form > 0 && a >= 30 ? 0.8 : 1) * reg * top, M.formWhy(p, form > 0, last), 1]);
     // the team only pushes a little, up or down, for the men who play
     var to = c && sh >= 0.4 ? M.teamOver(c.id) : 0; if (Math.abs(to) >= 0.2) out.push([to * 0.45, to > 0 ? c.n + " are doing better than expected" : c.n + " are doing worse than expected"]);
@@ -2163,8 +2390,9 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   };
   M.countGames = function () {
     var S = M.S, s0 = M.seasonStart(S.y);
-    Object.keys(S.c).forEach(function (id) { S.c[id]._games = 0; });
-    S.fx.forEach(function (f) { if (f.hg != null && f.d >= s0) { if (S.c[f.h]) S.c[f.h]._games++; if (S.c[f.a]) S.c[f.a]._games++; } });
+    Object.keys(S.c).forEach(function (id) { S.c[id]._games = 0; S.c[id]._gd = []; });
+    S.fx.forEach(function (f) { if (f.hg != null && f.d >= s0) [f.h, f.a].forEach(function (t) { var c = S.c[t]; if (c) { c._games++; c._gd.push(f.d); } }); });
+    Object.keys(S.c).forEach(function (id) { S.c[id]._gd.sort(function (a, b) { return a - b; }); });
   };
   M.changeOvr = function (p, k) {
     var a = M.age(p);
@@ -2207,7 +2435,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       var keeper = c.sq.map(function (id) { return S.p[id]; }).filter(function (p) { return p && p.pos === "GK"; }).sort(function (a, b) { return b.st.mn - a.st.mn || b.ovr - a.ovr; })[0];
       c.sq.forEach(function (pid) {
         var p = S.p[pid]; if (!p || p.tid !== cid) return;
-        var want = M.ROLE_MIN[p.role == null ? 2 : p.role], sh = M.playShare(p), hurt = p.inj > 0, games = c._games || 0;
+        var want = M.ROLE_MIN[p.role == null ? 2 : p.role], sh = M.playShare(p), hurt = p.inj > 0 || M.gamesFor(p) < 4, games = c._games || 0;
         if (p.pos === "GK" && p !== keeper) want = Math.min(want, 0.1);  // a second keeper knows he is the second keeper
         // a little less than he hoped for is part of football; only a clear shortage makes him unhappy, and the bigger it is the faster
         var gap = sh - want, w = [[hurt ? 0 : gap >= 0 ? Math.min(5, gap * 30) : -Math.min(8, Math.max(0, -gap - 0.07) * 24), gap >= -0.07 ? "he plays as much as he hoped" : "he expected to play more"], [res, res >= 0 ? "results are good" : "results are poor"]];
@@ -2236,15 +2464,16 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   // ---------- contracts ----------
   M.contractReminder = function () {
     var S = M.S; if (!S.user) return;
-    var c = S.c[S.user.tid], exp = c.sq.map(function (id) { return S.p[id]; }).filter(function (p) { return p && p.tid === c.id && p.ce <= S.y && !p.own; });
+    var c = S.c[S.user.tid], exp = c.sq.concat(c.lo || []).map(function (id) { return S.p[id]; }).filter(function (p) { return p && !p.pre && p.ce <= S.y && (p.tid === c.id ? !p.own : p.own === c.id); });
     if (exp.length) M.mail("Director of football", exp.length + " contract" + (exp.length > 1 ? "s" : "") + " end this summer", exp.map(function (p) { return p.n; }).join(", ") + ". Renew them in Office › Contracts, or they leave on a free transfer on 1 July. Other clubs can now agree pre-contracts with them.");
   };
   M.renewDemand = function (p, tid) {  // what a player asks for a new contract at club tid
     var S = M.S, c = S.c[tid], a = M.age(p), role = M.roleFor(p, c);
-    var base = M.baseWage(p, tid);
+    var base = M.baseWage(p, tid), home = p.tid === tid || p.own === tid;
     // he does not want to earn less than now, unless his level no longer justifies it; a move costs a little extra
-    var w = Math.max(base, Math.min(p.w * (p.tid === tid ? 1.03 : 1.1), base * 1.4)) * (p.mor < 40 ? 1.15 : 1) * (a <= 23 && p.pot - p.ovr > 6 ? 1.05 : 1);
-    if (p.tid && p.tid !== tid) w *= 1 + M.clamp(0.3 - M.joinView(p, tid).score * 0.2, 0, 0.5);  // the less he likes the move, the more it takes
+    var w = Math.max(base, Math.min(p.w * (home ? 1.03 : 1.1), base * 1.4)) * (p.mor < 40 ? 1.15 : 1) * (a <= 23 && p.pot - p.ovr > 6 ? 1.05 : 1);
+    if (home && p.rn > S.d - 120) w = Math.min(w, p.w);  // he has just signed
+    if (p.tid && !home) w *= 1 + M.clamp(0.3 - M.joinView(p, tid).score * 0.2, 0, 0.5);  // the less he likes the move, the more it takes
     var yrs = a >= 33 ? 1 : a >= 30 ? 2 : a <= 23 ? 4 : 3;
     return { w: M.roundWage(w), y: yrs, role: role };
   };
@@ -2262,9 +2491,9 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     return { ok: false, counter: M.roundWage(need * (1 + 0.02 * tries)), msg: p.n + " wants " + M.money(M.roundWage(need)) + " a week." };
   };
   M.signContract = function (p, tid, o) {
-    var S = M.S; p.w = o.w;
+    var S = M.S; if (p.tid === tid || p.own === tid) p.rn = S.d; p.w = o.w;
     // a contract signed in season y for n years ends at the end of season y+n-1 (signed before 1 July: counts from next season)
-    var y = M.seasonOf(S.d); if (M.date(S.d).getUTCMonth() <= 5 && p.tid === tid) y = y + 1;
+    var y = M.seasonOf(S.d); if (M.date(S.d).getUTCMonth() <= 5 && (p.tid === tid || p.own === tid)) y = y + 1;
     p.ce = y + o.y - 1;
     if (o.role != null) p.role = o.role;
     M.promise(p, tid, o.role);
@@ -2278,8 +2507,8 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     Object.keys(S.c).forEach(function (cid, i) {
       if ((S.d + i) % 14 || M.isUser(cid)) return;  // every club looks at its contracts once in two weeks
       var c = S.c[cid], N = null, lvl = M.clubLevel(cid);
-      M.squadOf(cid).forEach(function (p) {
-        var left = p.ce - S.y, a = M.age(p); if (p.own || p.pre || p.renewTried >= 2 || left > 1) return;
+      M.squadOf(cid).filter(function (p) { return !p.own; }).concat((c.lo || []).map(function (id) { return S.p[id]; }).filter(function (p) { return p && p.own === cid; })).forEach(function (p) {
+        var left = p.ce - S.y, a = M.age(p); if (p.pre || p.renewTried >= 2 || left > 1) return;
         N = N || M.needs(c); var g = N[M.PG[p.pos]], first = g.first.indexOf(p.id) >= 0;
         if (left === 1 && !(first && p.ovr >= lvl && a <= 30 || a <= 22 && p.pot >= lvl + 3)) return;           // two years left: only the best are renewed early
         if (left === 0 && mo >= 8 && !first && !(a <= 22 && p.pot >= lvl)) return;                             // the others wait until January
@@ -2302,7 +2531,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       p.car.push([S.y, p.tid, st.ap, st.g, st.a, Math.round(st.rt / st.ap * 100) / 100, st.mn]);
       M.clubRecord(p.tid, p, st.ap, st.g);
     }
-    p.st = M.emptyStats();
+    p.st = M.emptyStats(); p.mi = 0;
   };
   M.clubRecord = function (tid, p, ap, g) {
     var c = M.S.c[tid]; if (!c) return;
@@ -2408,7 +2637,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (p.tl) { f -= 0.15; why.push("he is on the transfer list"); } else if (p.req || p.mor < 28) { f -= 0.1; why.push("he wants to leave"); }
     if (a >= 29 && rep) { f -= 0.08; why.push("they would like to sell while he still has value"); }
     if (c.bal < 0) { f -= 0.12; why.push("they need the money"); }
-    if (p.since > S.d - 200 && p.since > 0 && !p.gen) { f += 0.25; why.push("he has only just joined them"); }
+    if (p.since > S.d - 200 && p.since > 0 && !p.gen && !M.isUser(p.tid)) { f += 0.25; why.push("he has only just joined them"); }
     if (buyer && M.rivals(p.tid, buyer)) { f += 0.2; why.push("they do not want to strengthen a rival"); }
     if (buyer && S.c[buyer] && S.c[buyer].bal > 25 * v && i >= 0) f += 0.06;
     if (i >= 0 && !p.tl && !p.req) {
@@ -2431,8 +2660,9 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (!tc) return { ok: false, score: -9, why: [], bad: ["the club does not exist"] };
     var N = M.needs(tc)[M.PG[p.pos]], plays = p.ovr >= N.last, s = 0;
     if (!fc) {
-      var lim = 10 + (p.ovr - 60) * 0.9 - Math.max(0, S.d - (p.fa || S.d)) * 0.12 - (a >= 31 ? 12 : 0);
-      s = (tc.rep - lim) * 0.1; if (s < 0) bad.push(tc.n + " are not at his level"); else why.push("he is without a club");
+      var wait = Math.max(0, S.d - (p.fa || S.d)), lim = p.ovr <= 72 ? 10 + (p.ovr - 60) * 0.9 : 20.8 + (p.ovr - 72) * 3.4;
+      lim -= wait * (p.ovr > 76 ? 0.22 : 0.12) + (a >= 34 ? 20 : a >= 31 ? 12 : 0);
+      s = (tc.rep - lim) * 0.1; if (s < 0) bad.push(tc.n + " are not at his level" + (p.ovr > 76 && wait < 60 ? ", and he waits for a bigger club" : "")); else why.push("he is without a club");
       return { ok: s >= 0, score: s, why: why, bad: bad };
     }
     var gap = tc.rep - fc.rep, was = M.needs(fc)[M.PG[p.pos]].first.indexOf(p.id) >= 0, eu = M.inEurope(to), eu0 = M.inEurope(p.tid);
@@ -2450,7 +2680,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (offer && offer.w) { var x = offer.w / Math.max(500, p.w) - 1; s += M.clamp(x * 1.2, -1.5, 1.2); if (x > 0.3) why.push("the wages are much better"); else if (x < -0.05) bad.push("he would earn less"); }
     else if (!offer) {  // before any talks he looks at what the other club would normally pay him
       var y = M.baseWage(p, to) / Math.max(500, p.w) - 1, lg = S.leagues[tc.lg]; s += M.clamp(y * 0.4, -0.5, 0.45) * (top ? 0.4 : 1);  // money alone does not move a star who plays every week at a top club
-      if (y > 0.3) why.push(lg && tc.lg !== fc.lg && M.leaguePay(tc) > M.leaguePay(fc) ? "the " + lg.name + " pays better" : "the wages are better"); else if (y < -0.3) bad.push("he would earn less");
+      if (y > 0.3) why.push(lg && tc.lg !== fc.lg && M.leaguePay(tc) > M.leaguePay(fc) ? M.the(lg.name) + " pays better" : "the wages are better"); else if (y < -0.3) bad.push("he would earn less");
     }
     return { ok: s >= -0.75, score: s, why: why, bad: bad };
   };
@@ -2477,11 +2707,52 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       if (c.lose && c.lose.length) { if (M.chance(0.3)) { var g = c.lose[0]; if (M.aiTryBuy(c, g) || M.chance(0.15)) c.lose.shift(); } }  // someone was sold: find his replacement first
       else if (M.chance(pr * (c.sq.length < 20 ? 4 : c.sq.length < 23 ? 2 : 1))) M.aiTryBuy(c);
     });
-    M.aiFreeAgents();
+    M.aiFreeStars(0.3); M.aiFreeAgents(); M.aiStars();
+  };
+  // good players without a club: the best clubs that would really use them choose first
+  M.aiFreeStars = function (chance) {
+    var S = M.S, L = Object.keys(S.p).map(function (id) { return S.p[id]; }).filter(function (p) { return !p.tid && !p.ya && !p.ret && !p.pre && p.ovr >= 74 && p.fa != null; }).sort(function (a, b) { return b.ovr - a.ovr; }); if (!L.length) return;
+    var clubs = Object.keys(S.c).filter(function (id) { return !M.isUser(id); });
+    L.slice(0, 60).forEach(function (p) {
+      if (!M.chance(chance)) return; var g = M.PG[p.pos], best = null, bv = -1e9;
+      clubs.forEach(function (id) {
+        var c = S.c[id]; if (c.sq.length >= 28 || Math.abs(M.clubLevel(id) - p.ovr) > 9) return; var N = M.needs(c)[g]; if (p.ovr < N.last - 1 && !(N.count < N.want && p.ovr >= N.second)) return;
+        if (!M.joinView(p, id).ok) return; var v = c.rep + N.v * 2 + (p.ovr >= N.last ? 5 : 0) + M.rnd() * 14; if (v > bv) { var w = M.renewDemand(p, id).w; if (M.wageBill(id) + w <= c.wb * 1.12) { bv = v; best = [id, w]; } }
+      });
+      if (!best) return; var dem = M.renewDemand(p, best[0]); M.transfer(p, best[0], 0, { w: dem.w, y: Math.min(dem.y, M.age(p) <= 26 ? 4 : 2), free: true }); delete p.fa; if (S._fa && S._fa.indexOf(p.id) >= 0) S._fa.splice(S._fa.indexOf(p.id), 1);
+    });
+  };
+  // once a week the big clubs look at who has outgrown his club: a world-class player does not stay where he is far too good
+  M.aiStars = function () {
+    var S = M.S; if (S.d % 7 !== 2 && M.windowDaysLeft() > 6) return; var L = [], big = Object.keys(S.c).filter(function (id) { return !M.isUser(id) && !S.c[id].guest && S.c[id].rep >= 66; });
+    M.POS.forEach(function (k) { var l = S._byPos[k]; for (var i = 0; i < l.length && l[i].ovr >= 82; i++) { var p = l[i]; if (S.p[p.id] === p && p.tid && !M.isUser(p.tid) && !p.own && !p.pre && !(p.since > S.d - 300 && p.since > 0) && M.age(p) <= 31 && p.ovr >= M.clubLevel(p.tid) + 4) L.push(p); } });
+    L.sort(function (a, b) { return b.ovr - a.ovr; }).slice(0, 40).forEach(function (p) {
+      if (!M.chance(0.3 + (p.ovr - 82) * 0.03)) return; var old = S.c[p.tid], g = M.PG[p.pos], best = null, bv = -1e9; if ((old.out3 || 0) >= 3) return;
+      big.forEach(function (id) {
+        var c = S.c[id]; if (id === p.tid || c.rep < old.rep + 4 || M.clubLevel(id) < M.clubLevel(p.tid) + 2 || c.sq.length >= 29 || (c.in3 || 0) >= 7 || p.ex === id) return; var N = M.needs(c)[g]; if (p.ovr < N.last) return;
+        var pv = M.priceView(p, id), ask = M.roundFee(pv.ask * (pv.no ? 1.12 : 1)); if (/rival/.test(pv.no) || ask > Math.min(c.tb * 1.1, c.bal)) return; if (!M.joinView(p, id).ok) return;
+        var v = c.rep * 0.8 + (p.ovr - N.last) * 3 + N.v * 1.5 + M.rnd() * 16; if (v > bv) { var w = M.renewDemand(p, id).w; if (M.wageBill(id) + w <= c.wb * 1.15) { bv = v; best = [id, ask, w]; } }
+      });
+      if (!best) return; var dem = M.renewDemand(p, best[0]); if (M.needs(old)[g].first.indexOf(p.id) >= 0) { old.out3 = (old.out3 || 0) + 1; old.lose = (old.lose || []).filter(function (x) { return x !== g; }).concat([g]).slice(-3); }
+      p.ex = old.id; S.c[best[0]].in3 = (S.c[best[0]].in3 || 0) + 1; M.transfer(p, best[0], best[1], { w: dem.w, y: dem.y });
+    });
+  };
+  // from January clubs talk to players whose contract ends in the summer, yours as well
+  M.aiPre = function () {
+    var S = M.S, t = M.date(S.d), mo = t.getUTCMonth(); if (mo > 4 || S.d % 7 !== 5) return; var clubs = Object.keys(S.c).filter(function (id) { return !M.isUser(id) && !S.c[id].guest; });
+    Object.keys(S.p).forEach(function (id) {
+      var p = S.p[id]; if (!p.tid || p.ce !== S.y || p.own || p.pre || p.ya || p.retNext || p.ovr < 70 || M.age(p) > 33) return; var mine = M.isUser(p.tid), old = S.c[p.tid];
+      if (mine ? mo < 1 || p.role === 4 && p.pot < 80 : (p.renewTried || 0) < 1) return; if (!M.chance(mine ? 0.045 + (p.mor < 45 ? 0.05 : 0) : 0.09)) return;
+      var g = M.PG[p.pos], best = null, bv = -1e9;
+      for (var i = 0; i < 60; i++) { var c = S.c[clubs[Math.floor(M.rnd() * clubs.length)]]; if (c.id === p.tid || c.sq.length >= 29 || Math.abs(M.clubLevel(c.id) - p.ovr) > 7) continue; var N = M.needs(c)[g]; if (p.ovr < N.last - 1 || !M.joinView(p, c.id).ok) continue; var v = c.rep + N.v * 2 + M.rnd() * 12; if (v > bv && M.wageBill(c.id) + M.renewDemand(p, c.id).w <= c.wb * 1.1) { bv = v; best = c; } }
+      if (!best) return; var dem = M.renewDemand(p, best.id); p.pre = { to: best.id, w: dem.w, y: dem.y };
+      if (mine) M.mail("Director of football", p.n + " leaves in the summer", p.n + " has agreed to join " + best.n + " when his contract ends on 30 June. He keeps playing for us until then.", { k: "sq" });
+      if (mine || p.ovr >= 82) M.news(p.n + " agrees to join " + best.n, p.n + " will move from " + old.n + " on a free transfer when his contract ends on 30 June.", "transfers", [best.id, old.id], { p: p.id, img: "contract", r: mine ? 60 : 46 });
+    });
   };
   // once a week: who is surplus, who should go on loan, who is worth more as a sale now than next year
   M.aiReview = function (c) {
-    var S = M.S, N = M.needs(c), lvl = M.clubLevel(c.id), ps = M.squadOf(c.id).sort(function (a, b) { return a.ovr - b.ovr; }), loans = 0;
+    var S = M.S, N = M.needs(c), lvl = M.clubLevel(c.id), ps = M.squadOf(c.id).sort(function (a, b) { return a.ovr - b.ovr; }), loans = 0, over = M.wageBill(c.id) > c.wb * 1.25;
     for (var i = 0; i < ps.length; i++) {
       var p = ps[i], g = N[M.PG[p.pos]], a = M.age(p), first = g.first.indexOf(p.id) >= 0;
       if (p.own || first) { if (first && !p.own && a >= 29 && a <= 31 && g.second >= p.ovr - 2 && M.value(p) > 4e6 && g.count > g.n && !p.tl) p.tl = 1; continue; }  // sell while he still has value, the successor is here
@@ -2489,7 +2760,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       if (a <= 22 && a >= 18 && p.pot >= lvl - 3 && rank >= g.n && p.pot > p.ovr + 1 && loans < 3 && c.sq.length > 22 && (c.lo || []).length < 7 && !(p.since > S.d - 60)) {
         var d = M.pickLoanClub(p, c); if (d) { loans++; M.transfer(p, d, 0, { loan: { until: M.seasonStart(S.y + 1) - 1, pct: 50 } }); continue; }
       }
-      p.tl = (rank >= g.want || p.ovr < lvl - 9 && a >= 23) && c.sq.length > 21 ? 1 : p.req ? 1 : 0;
+      p.tl = (rank >= g.want || p.ovr < lvl - 9 && a >= 23 || over && rank >= g.n && a >= 24) && c.sq.length > 21 ? 1 : p.req ? 1 : 0;
       if (c.sq.length > 27 && g.count > g.want && (a >= 32 || p.ovr < lvl - 8 && p.pot < lvl - 2)) { M.release(p, true); g.count--; }
     }
     if (N.GK.count > 4) { var k = ps.filter(function (p) { return p.pos === "GK" && !p.own && p.tid === c.id; }); if (k.length > 4) M.release(k[0], true); }  // no club keeps five goalkeepers
@@ -2552,7 +2823,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       Object.keys(N).forEach(function (g) { if (N[g].count < N[g].want && N[g].v > bv) { bv = N[g].v; need = N[g]; } });
       if (!need) return;
       var pick = null, pv = -1e9, room = c.wb * 1.1 - M.wageBill(cid);
-      S._fa.forEach(function (id) { var p = S.p[id]; if (!p || p.tid || M.PG[p.pos] !== need.g || p.ovr < lvl - 9) return; var v = Math.min(p.ovr, lvl + 3) - lvl - (M.age(p) > 31 ? 2 : 0) + (M.age(p) <= 22 ? (p.pot - p.ovr) * 0.3 : 0); if (v > pv && M.willingToJoin(p, cid) && M.renewDemand(p, cid).w <= Math.max(room, c.wb * 0.03)) { pv = v; pick = p; } });
+      S._fa.forEach(function (id) { var p = S.p[id]; if (!p || p.tid || p.pre || M.PG[p.pos] !== need.g || p.ovr < lvl - 9) return; var v = Math.min(p.ovr, lvl + 3) - lvl - (M.age(p) > 31 ? 2 : 0) + (M.age(p) <= 22 ? (p.pot - p.ovr) * 0.3 : 0); if (v > pv && M.willingToJoin(p, cid) && M.renewDemand(p, cid).w <= Math.max(room, c.wb * 0.03)) { pv = v; pick = p; } });
       if (!pick) return;
       var dem = M.renewDemand(pick, cid);
       M.transfer(pick, cid, 0, { w: dem.w, y: Math.min(dem.y, M.age(pick) <= 24 ? 3 : 2), free: true });
@@ -2572,8 +2843,8 @@ var MG = (typeof MG !== "undefined" && MG) || {};
         M.mail("Academy director", "Youth players called up", "With so few senior players left, " + got.join(" and ") + " have been promoted from the academy.");
         return;
       }
-      if (S.d % 28 === 3 || n < 18) M.fillGaps(c, true);
-      while (c.sq.length < 18) { var p = M.genSquadPlayer(c, { pos: M.thinPos(c), age: M.ri(17, 19), youth: 1 }); p.role = 4; }
+      if (S.d % 28 === 3 || n < 20) M.fillGaps(c, true);
+      while (c.sq.length < 20) { var p = M.genSquadPlayer(c, { pos: M.thinPos(c), age: M.ri(17, 19), youth: 1 }); p.role = 4; }
     });
   };
   // the world keeps its shape: once a year the ratings are compared with the spread the game started with. When there are
@@ -2592,6 +2863,12 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   };
 
   // ---------- offers involving the user ----------
+  // every club knows what you paid last month: for 200 days nobody pays much more than that for a new signing
+  M.freshCap = function (p) {
+    var S = M.S; if (!M.isUser(p.tid) || !(p.since > S.d - 200) || p.since <= 0) return 1e12;
+    for (var i = 0, l = S.tr.log; i < l.length && l[i].d >= p.since; i++) if (l[i].p === p.id && l[i].t === p.tid) return l[i].k === "loan" ? 1e12 : l[i].fee > 0 ? l[i].fee * 1.12 : M.value(p) * 0.4;
+    return 1e12;
+  };
   M.aiOfferToUser = function (c, p, need, ask, budget) {  // a bid with a reason: what they need, what they think he is worth
     var S = M.S;
     if (S.tr.offers.some(function (o) { return o.pid === p.id && o.dir === "in" && (o.st === "open" || o.st === "waiting" || o.st === "agreed" || o.d > S.d - 25); })) return;
@@ -2599,7 +2876,9 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (!M.windowOpen()) return;
     if (!p.tl && S.tr.lastBid != null && S.d - S.tr.lastBid < 4) return;  // at most one unsolicited bid every few days
     var v = M.value(p), urgent = need && need.v >= 5 || M.windowDaysLeft() <= 3, max = M.roundFee(Math.min(budget, ask * (urgent ? 1.12 : 1.02))), fee = M.roundFee(Math.max(v * (p.tl ? 0.78 : 0.95), max * (urgent ? 0.9 : 0.82)));
-    if (fee > max) fee = max; if (fee < v * 0.6 || fee <= 0) return;
+    var cap = M.freshCap(p); if (max > cap) { max = M.roundFee(cap); fee = Math.min(fee, M.roundFee(cap * (urgent ? 0.95 : 0.88))); }
+    if (p.tl) max = Math.max(max, Math.min(M.roundFee(v * 0.85), M.roundFee(budget), M.roundFee(cap))); fee = Math.min(fee, M.roundFee(max * 0.9));  // always a little room to negotiate
+    if (fee > max) fee = max; if (fee < Math.min(v * 0.6, cap * 0.8) || fee <= 0) return;
     S.tr.lastBid = S.d;
     var why = !need ? "" : need.kind === "starter" ? "They need a " + M.PGN[need.g] + " who can start." : need.kind === "cover" ? "They need another " + M.PGN[need.g] + "." : "They are looking for a " + M.PGN[need.g] + " for the coming years.";
     var o = { id: S.tr.seq++, dir: "in", pid: p.id, buyer: c.id, fee: fee, max: Math.max(fee, max), st: "open", d: S.d, exp: S.d + 5, why: why };
@@ -2704,18 +2983,24 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (S.tr.offers.some(function (o) { return o.pid === pid && o.dir === "out" && (o.st === "open" || o.st === "talks"); })) return { msg: "You are already negotiating for " + p.n + "." };
     if (p.own && type !== "pre") return { msg: p.n + " is on loan at " + M.clubName(p.tid) + " and cannot move until the loan ends." };
     var c = S.c[U.tid];
+    if ((type === "loan" || type === "ltb") && M.loansIn() >= M.MAX_LOANS) return { msg: "You already have " + M.MAX_LOANS + " players on loan. That is the limit." };
     if ((type === "buy") && fee > c.tb) return { msg: "That is more than your transfer budget (" + M.money(c.tb) + ")." };
     var o = { id: S.tr.seq++, dir: "out", pid: pid, from: p.tid, type: type, fee: fee || 0, pct: pct == null ? 100 : pct, buy: buy || 0, st: "open", d: S.d, due: S.d + (p.tid ? M.ri(1, 2) : 0), tries: 0 };
     if (!p.tid || type === "pre") { o.st = "talks"; o.due = S.d; S.tr.offers.push(o); return { ok: 1, talks: o.id, msg: "Contract talks open with " + p.n + "." }; }
     S.tr.offers.push(o);
     return { ok: 1, msg: "Offer sent to " + M.clubName(p.tid) + ". They will reply within two days." };
   };
+  M.MAX_LOANS = 5; M.loansIn = function () { var S = M.S, t = S.user.tid; return S.c[t].sq.filter(function (id) { var p = S.p[id]; return p && p.own && p.own !== t; }).length; };
   M.sentence = function (l) { var t = l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l[l.length - 1] : l[0] || ""; return t ? t.charAt(0).toUpperCase() + t.slice(1) + "." : ""; };
   M.processOffers = function () {
     var S = M.S;
     S.tr.offers.forEach(function (o) {
       if (o.st === "open" && (o.dir === "in" || o.dir === "loanin") && S.d >= o.exp) { o.st = "expired"; }
       if (o.st === "agreed" && (S.d >= o.exp || !M.windowOpen())) o.st = "expired";
+      if (o.dir === "out" && (o.st === "counter" || o.st === "talks")) {
+        var q = S.p[o.pid], t0 = o.t0 || (o.t0 = S.d), gone = !q || (o.from ? q.tid !== o.from : q.tid), late = S.d - t0 >= (o.st === "counter" ? 10 : 14) || o.from && o.type !== "pre" && !M.windowOpen();
+        if (gone || late) { o.st = gone ? "void" : "expired"; M.mail("Director of football", "Talks for " + (q ? q.n : "the player") + " ended", gone ? "The player has moved elsewhere." : o.from && !M.windowOpen() ? "The transfer window closed before the deal was done." : "We did not answer in time, so the talks are over."); } return;
+      }
       if (o.st === "waiting") { if (!M.windowOpen() || !S.p[o.pid] || !S.user || S.p[o.pid].tid !== S.user.tid) o.st = "expired"; else if (S.d >= o.due) M.answerCounter(o); return; }
       if (o.dir !== "out" || o.st !== "open" || S.d < o.due) return;
       var p = S.p[o.pid];
@@ -2742,8 +3027,9 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   M.acceptCounter = function (oid) {
     var S = M.S, o = S.tr.offers.filter(function (x) { return x.id === oid; })[0];
     if (!o || o.st !== "counter") return { msg: "This offer is no longer open." };
+    if (!S.p[o.pid] || S.p[o.pid].tid !== o.from) { o.st = "void"; return { msg: "The player has moved elsewhere." }; } if (!M.windowOpen()) { o.st = "expired"; return { msg: "The transfer window has closed." }; }
     if (o.counter > S.c[S.user.tid].tb) return { msg: "That is more than your transfer budget." };
-    o.fee = o.counter; o.st = "talks"; return { ok: 1, talks: o.id, msg: "Fee agreed. Contract talks are open." };
+    o.fee = o.counter; o.st = "talks"; o.t0 = S.d; return { ok: 1, talks: o.id, msg: "Fee agreed. Contract talks are open." };
   };
   // contract talks with the player (FIFA 17 style): offer wage, length, role; up to three rounds
   M.talkDemand = function (oid) {
@@ -2759,13 +3045,16 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (o.type !== "pre" && p.tid && p.tid !== o.from) { o.st = "void"; return { end: 1, msg: p.n + " has joined another club." }; }
     if (o.type !== "pre" && p.tid && !M.windowOpen()) { o.st = "void"; return { end: 1, msg: "The transfer window has closed." }; }
     var jv = M.joinView(p, U.tid, o.type === "loan" || o.type === "ltb" ? null : offer);
-    if (!jv.ok) { if (jv.score > -1.6 && o.tries < 2 && offer && offer.w) { o.tries++; return { msg: p.n + " hesitates: " + jv.bad.join(", ") + ". Better wages could change his mind.", counter: M.roundWage(offer.w * 1.2) }; } o.st = "void"; return { end: 1, msg: p.n + " is not interested in joining " + c.n + (jv.bad.length ? ": " + jv.bad.join(", ") : "") + "." }; }
+    if (!jv.ok) { if (jv.score > -1.6 && o.tries < 2 && offer && offer.w) { o.tries++; return { msg: p.n + " hesitates: " + (jv.bad.join(", ") || "he is not convinced yet") + ". Better wages could change his mind.", counter: M.roundWage(offer.w * 1.2) }; } o.st = "void"; return { end: 1, msg: p.n + " is not interested in joining " + c.n + (jv.bad.length ? ": " + jv.bad.join(", ") : "") + "." }; }
     if (o.type === "loan" || o.type === "ltb") {
+      var lw = Math.round(p.w * o.pct / 100); if (M.loansIn() >= M.MAX_LOANS) return { msg: "You already have " + M.MAX_LOANS + " players on loan. That is the limit." };
+      if (M.wageBill(U.tid) + lw > c.wb) return { msg: "His wages (" + M.money(lw) + " a week for us) would take you over the wage budget (" + M.money(c.wb) + " a week)." };
       o.st = "done";
       M.transfer(p, U.tid, 0, { loan: { until: M.seasonStart(S.y + 1) - 1, pct: 100 - o.pct, buy: o.type === "ltb" ? o.buy : 0 } });
       return { ok: 1, end: 1, msg: p.n + " joins on loan until the end of the season." };
     }
-    var bill = M.wageBill(U.tid) + offer.w - (0);
+    var bill = (o.type === "pre" ? M.nextBill(U.tid) : M.wageBill(U.tid)) + offer.w;
+    if (bill > c.wb && o.type === "pre") return { msg: "With the players who stay and those who have already agreed to come, next season's wages would be over the budget (" + M.money(c.wb) + " a week)." };
     if (bill > c.wb) return { msg: "That would take you over the wage budget (" + M.money(c.wb) + " a week)." };
     var r = M.contractAnswer(p, U.tid, offer, o.tries++);
     if (!r.ok) { if (r.end) o.st = "void"; return r; }
@@ -2794,6 +3083,9 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (!(b && b.y === S.y && b.t === c.id)) S.user.bm = { y: S.y, t: c.id, wb: c.wb };
     c.wb += dw; c.tb = Math.max(0, c.tb - dw * M.WAGE_YEAR);
     return { ok: 1 };
+  };
+  M.nextBill = function (tid) {  // the wages of next season: who stays, who comes back from loan and who has signed already
+    var S = M.S, w = 0; Object.keys(S.p).forEach(function (id) { var p = S.p[id]; if (p.ya) return; if (p.pre) { if (p.pre.to === tid) w += p.pre.w; return; } if ((p.own || p.tid) === tid && p.ce > S.y && !p.retNext) w += p.w; }); return Math.round(w);
   };
   M.wageBill = function (tid) {
     var S = M.S, c = S.c[tid], w = 0;
@@ -2875,7 +3167,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       var bad = r - e >= Math.max(5, n / 3.5) || (r > n - 3 && e <= n - 6);
       if (bad && M.chance(0.28)) {
         var old = c.coach.n, was = c.style ? c.style.name : ""; c.coach = M.newCoach(c); M.styleFor(id);
-        M.news(c.n + " sack " + old, c.n + " are " + M.ord(r) + " in the " + S.leagues[c.lg].name + ", expected to be " + M.ord(e) + ". " + c.coach.n + " takes over" + (c.style.name !== was ? " and will change the way they play: " + M.STYLES[c.style.name].d + "." : "."), "coach", [id]);
+        M.news(c.n + " sack " + old, c.n + " are " + M.ord(r) + " in " + M.the(S.leagues[c.lg].name) + ", expected to be " + M.ord(e) + ". " + c.coach.n + " takes over" + (c.style.name !== was ? " and will change the way they play: " + M.STYLES[c.style.name].d + "." : "."), "coach", [id]);
         M.squadOf(id).forEach(function (p) { p.mor = Math.min(90, p.mor + 6); });  // a fresh start for the squad
         if (S.user && S.mgr.rep >= c.rep - 18 && c.rep > S.c[S.user.tid].rep - 25 && M.chance(0.5)) M.jobOffer(id);
       }
@@ -2886,10 +3178,12 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     M.mail(c.n, "Job offer from " + c.n, c.n + " (" + M.leagueName(c.lg) + ", " + M.stars(c.rep) + " stars) would like you to become their head coach. The offer is open for a week.", { k: "job", t: tid, exp: S.d + 7 });
   };
   M.takeJob = function (tid, first) {
-    var S = M.S, c = S.c[tid];
+    var S = M.S, c = S.c[tid], left0 = S.mgr.tid || S.mgr.was;
+    S.mgr.rep = Math.max(S.mgr.rep, Math.round(c.rep * 0.62));  // a big club gives you a name
     if (S.mgr.tid && S.mgr.stint) { S.mgr.stint.to = S.d; S.mgr.hist.push(S.mgr.stint); }
     var left = S.user && S.user.tid !== tid && S.c[S.user.tid]; if (left && left.coach && left.coach.user) { left.coach = M.newCoach(left); S.user = null; M.styleFor(left.id); }  // the old club finds a new coach
-    S.mgr.run = null; S.mgr.log = [];
+    S.mgr.run = null; S.mgr.log = []; if (!first) { S.mgr.conf = 60; S.mgr.last = []; S.mgr.pz = {}; S.mgr.why = null; S.mgr.sackedWhy = null; S.inbox = []; S.tr.offers.forEach(function (o) { if (/^(open|talks|counter|waiting|agreed)$/.test(o.st)) o.st = "void"; });
+      Object.keys(S.p).forEach(function (id) { var p = S.p[id]; if (p.ya || p.yac) delete S.p[id]; else if (p.pre && left0 && p.pre.to === left0) delete p.pre; }); }
     S.mgr.tid = tid; S.mgr.stint = { tid: tid, from: S.d, to: null, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, tr: [] };
     c.coach = { n: S.mgr.n, since: S.d, user: 1, q: 0.6 };
     if (!c.style) M.styleFor(tid);
@@ -2927,30 +3221,41 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (c.rep < 80) obj.push({ k: "youth", t: "Give 1,500 minutes to players aged 21 or under", r: 1500, w: 10 });
     S.obj = { y: S.y, list: obj };
   };
+  M.fate = function (tid) {  // once the season is over: "up", "down" or ""
+    var S = M.S, lg = S.c[tid].lg, f = ""; if (!(S.comps[lg] && S.comps[lg].done)) return "";
+    M.PROMO.forEach(function (pr) {
+      var top = M.leagueTable(pr.top), sec = M.leagueTable(pr.sec).filter(function (t) { return !M.reserveTeam(S.c[t].n); }), cc = pr.sec.split(".")[0], po = S.comps[cc + ".po"], rpo = S.comps[cc + ".rpo"];
+      if (top.indexOf(tid) >= top.length - pr.down) f = "down"; if (sec.indexOf(tid) >= 0 && sec.indexOf(tid) < pr.up || po && po.winner === tid && lg === pr.sec) f = "up";
+      if (rpo && rpo.winner && rpo.teams.indexOf(tid) >= 0 && (rpo.winner === tid) === (lg === pr.sec)) f = rpo.winner === tid ? "up" : "down";
+    }); return f;
+  };
   M.objStatus = function (o) {  // returns [score 0..1, label]
     var S = M.S, tid = S.user.tid, c = S.c[tid];
     if (o.k === "lg") {
       var t = M.leagueTable(c.lg), r = t.indexOf(tid) + 1, done = S.comps[c.lg] && S.comps[c.lg].done;
-      var played = S.leagues[c.lg].tbl[tid][0];
-      if (o.t === "Win promotion" && done) { var up = S.promoted && S.promoted.indexOf(tid) >= 0; return [up || r <= 2 ? 1 : r <= 6 ? 0.4 : 0, up || r <= 2 ? "Achieved" : "Missed"]; }
-      if (done) return [r <= o.r ? 1 : r <= o.r + 2 ? 0.45 : 0, r <= o.r ? "Achieved" : "Missed"];
+      var L0 = S.leagues[c.lg], played = L0.tbl[tid][0];
+      var ft = done ? M.fate(tid) : ""; if (ft === "up") return [1, "Promoted"]; if (ft === "down") return [M.expectedRank(tid) > L0.teams.length - 3 ? 0.15 : 0, "Relegated"];
+      if (o.t === "Win promotion" && done) return [r <= 2 ? 1 : r <= 6 ? 0.4 : 0, r <= 2 ? "Achieved" : "Missed"];
+      // how far short matters: second place in a title race is not the same as tenth
+      var short = r - o.r, near = short <= 0 ? 1 : Math.max(0, 0.62 - (short - 1) * (o.r <= 4 ? 0.16 : 0.11));
+      if (done) return [near, short <= 0 ? "Achieved" : short === 1 ? "Just missed" : "Missed"];
       if (played < 4) return [0.6, "Too early to judge"];
-      return [r <= o.r ? 0.85 : r <= o.r + 2 ? 0.5 : 0.2, r <= o.r ? "On track" : r <= o.r + 2 ? "At risk" : "Failing"];
+      return [r <= o.r ? 0.85 : Math.max(0.2, near), r <= o.r ? "On track" : r <= o.r + 2 ? "At risk" : "Failing"];
     }
     if (o.k === "cup") {
       var cup = S.comps[c.cc + ".cup"]; if (!cup) return [0.6, "—"];
-      var alive = cup.stage !== "done" && cup.round && M.rt(cup).some(function (t) { return (t.a === tid || t.b === tid) && !t.w; }) || (cup.byes || []).indexOf(tid) >= 0;
+      var alive = cup.stage !== "done" && cup.round && M.rt(cup).some(function (t) { return (t.a === tid || t.b === tid) && (!t.w || t.w === tid); }) || (cup.byes || []).indexOf(tid) >= 0;
       var reached = M.cupReached(cup, tid);
       var ok = o.r === 1 ? M.cupWins(cup, tid) >= 1 : reached <= o.r;
       if (ok) return [1, "Achieved"];
-      return alive ? [0.6, "Still in the cup"] : [0.1, "Knocked out"];
+      return alive ? [0.6, "Still in the cup"] : [o.r > 1 && reached <= o.r * 2 ? 0.4 : 0.1, "Knocked out"];
     }
     if (o.k === "eu") {
       var E = S.comps[o.c]; if (!E) return [0.5, "—"];
       var order = ["lp", "po", "r16", "qf", "sf", "f", "done"], need = order.indexOf(o.r);
       var stage = M.euroStageOf(E, tid);
       if (order.indexOf(stage) >= need) return [1, "Achieved"];
-      return M.euroAlive(E, tid) ? [0.6, "Still in"] : [0.1, "Knocked out"];
+      return M.euroAlive(E, tid) ? [0.6, "Still in"] : [Math.max(0.1, 0.55 - 0.15 * (need - order.indexOf(stage))), "Knocked out"];  // one round short is no disaster
     }
     if (o.k === "fin") { var b = M.wageBill(tid); return b <= c.wb ? [1, "Within budget"] : [0.1, "Over budget"]; }
     if (o.k === "youth") {
@@ -2985,16 +3290,21 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     S.obj.list.forEach(function (o) { var r = M.objStatus(o); sc += r[0] * o.w; wt += o.w; if (r[0] >= 0.8 && r[1] !== "Too early to judge") good.push([o.w * r[0], o.t, r[1]]); else if (r[0] <= 0.5 && o.k !== "youth") bad.push([o.w * (1 - r[0]), o.t, r[1]]); });
     var target = sc / wt * 100, last = (S.mgr.last || []).filter(function (x) { return x[0] > S.d - 32; }), form = last.reduce(function (a, x) { return a + x[1]; }, 0);
     target = M.clamp(target + M.clamp(form * 4, -14, 14), 0, 100);  // results against what was expected this month
-    var old = S.mgr.conf; S.mgr.conf = Math.round(M.clamp(old + (target - old) * 0.35, 0, 100));
+    var L = S.leagues[S.c[S.user.tid].lg], row = L.tbl[S.user.tid], rk = M.leagueTable(L.code || S.c[S.user.tid].lg).indexOf(S.user.tid) + 1, goal = S.obj.list[0], crisis = "";
+    if (row[0] >= 9) {
+      var ppg = row[6] / row[0], n = L.teams.length;
+      if (ppg < 0.55) { target = Math.min(target, 4); crisis = "only " + M.pts(row[6]) + " from " + row[0] + " matches"; } else if (rk > goal.r + n * 0.4) { target = Math.min(target, 16); crisis = M.ord(rk) + " place is far below what was asked"; } else if (rk > goal.r && rk >= n - 1) { target = Math.min(target, 18); crisis = M.ord(rk) + " place means relegation"; }
+    }
+    var old = S.mgr.conf; S.mgr.conf = Math.round(M.clamp(old + (target - old) * (crisis ? 0.5 : 0.35), 0, 100));
     var by = function (a, b) { return b[0] - a[0]; }, why = [];
     good.sort(by); bad.sort(by);
-    if (last.length) why.push(form >= 1 ? "results this month were better than expected" : form <= -1 ? "results this month were worse than expected" : "results this month were as expected");
+    if (crisis) why.push(crisis); if (last.length) why.push(form >= 1 ? "results this month were better than expected" : form <= -1 ? "results this month were worse than expected" : "results this month were as expected");
     if (S.mgr.conf >= old) good.slice(0, 2).forEach(function (x) { why.push(x[1].charAt(0).toLowerCase() + x[1].slice(1) + ": " + x[2].toLowerCase()); });
     else bad.slice(0, 2).forEach(function (x) { why.push(x[1].charAt(0).toLowerCase() + x[1].slice(1) + ": " + x[2].toLowerCase()); });
     S.mgr.why = why; S.mgr.log = (S.mgr.log || []).concat([[S.d, S.mgr.conf, why.join("; ")]]).slice(-24);
     if (S.mgr.conf < 35 && old >= 35) M.mail("The board", "The board is worried", "Confidence in you has dropped to " + S.mgr.conf + "%. " + M.sentence(why) + " Results have to improve.");
     else if (S.mgr.conf - old >= 9) M.mail("The board", "The board is pleased", "Confidence in you has risen from " + old + "% to " + S.mgr.conf + "%. " + M.sentence(why));
-    if (S.mgr.conf < 18 && (mo >= 10 || mo <= 4)) M.sack("The board has lost confidence: " + why.join(", ") + ".");
+    if (S.mgr.conf < 25 && old < 35 && (mo >= 10 || mo <= 4)) M.sack("The board has lost confidence: " + why.join(", ") + ".");
   };
   // the mood in the dressing room changes with a reason
   M.mood = function (v, why) {
@@ -3024,7 +3334,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     else if (won) t = v([me.n + " beat " + o.n, me.n + " take the win against " + o.n, hero && by[hero] > 1 ? nm(hero) + " leads " + me.n + " past " + o.n : me.n + " get the better of " + o.n]);
     else if (lost) t = v([me.n + " lose to " + o.n, o.n + " are too strong for " + me.n, "Defeat for " + me.n + " against " + o.n]);
     else t = v([me.n + " and " + o.n + " share the points", "No winner between " + me.n + " and " + o.n, gf ? sc + ": " + me.n + " are held by " + o.n : "No goals between " + me.n + " and " + o.n]);
-    if (f.final && won) { r = 100; t = me.n + " win the " + comp; S.news = S.news.filter(function (n) { return !(n.d >= S.d - 1 && n.g === "title" && n.t === t); }); }  // this story replaces the plain trophy item
+    if (f.final && won) { r = 100; t = me.n + " win " + M.the(comp); S.news = S.news.filter(function (n) { return !(n.d >= S.d - 1 && n.g === "title" && n.t === t); }); }  // this story replaces the plain trophy item
     else if (derby) { r = Math.min(97, r + 12); b = "This is one of the big rivalries. " + b; }
     M.news(t, comp + ", " + (us ? o.n + " " + f.hg + "–" + f.ag + " " + me.n : me.n + " " + f.hg + "–" + f.ag + " " + o.n) + ". " + b + (list ? "Goals: " + list + ". " : "") + (f.mw ? "Player of the match: " + nm(f.mw.id) + ", " + f.mw.why + ". " : "") + why, "result", [me.id, o.id], { r: r, mi: f.i, f: f.i, img: f.final && won ? "trophy" : "result", p: d >= 0 && hero ? +hero : undefined });
     Object.keys(by).forEach(function (id) { var p = S.p[id]; if (!p) return;
@@ -3054,14 +3364,16 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     M.news(c.n + " sack " + S.mgr.n, why, "coach", [c.id]);
     S.mgr.stint.to = S.d; S.mgr.stint.sacked = 1; S.mgr.hist.push(S.mgr.stint); S.mgr.stint = null;
     c.coach = M.newCoach(c); M.styleFor(c.id);
-    S.mgr.rep = Math.max(5, S.mgr.rep - 8); S.mgr.tid = null; S.user = null; S.mgr.sacked = (S.mgr.sacked || 0) + 1;
-    S.mgr.offers = M.jobsFor(S.mgr.rep);
-    M.mail("The board", "You have been sacked", why + " You can choose a new club from the job offers in Office.", { k: "sacked" });
+    S.mgr.rep = Math.max(5, S.mgr.rep - 8); S.mgr.was = S.mgr.tid; S.mgr.tid = null; S.user = null; S.mgr.sacked = (S.mgr.sacked || 0) + 1;
+    S.mgr.offers = M.jobsFor(S.mgr.rep); S.mgr.sackedWhy = why;
+    M.mail("The board", "You have been sacked", why + " Choose a new club from the offers.", { k: "sacked" });
   };
   M.jobsFor = function (rep) {
-    var S = M.S, ids = Object.keys(S.c).filter(function (id) { var c = S.c[id]; return !c.guest && c.rep <= rep + 8 && c.rep >= rep - 30; });
-    M.shuffle(ids);
-    var out = ids.slice(0, 4);
+    var S = M.S, ids = Object.keys(S.c).filter(function (id) { var c = S.c[id]; return !c.guest && id !== S.mgr.was && c.rep <= rep + 8 && c.rep >= rep - 30; });
+    M.shuffle(ids);  // two clubs that fit your name, two that are a step down
+    var fit = ids.filter(function (id) { return S.c[id].rep >= rep - 7; }), low = ids.filter(function (id) { return S.c[id].rep < rep - 7 && S.c[id].rep >= rep - 20; });
+    var out = fit.slice(0, 2).concat(low.slice(0, 2)); ids.forEach(function (id) { if (out.length < 4 && out.indexOf(id) < 0) out.push(id); });
+    out.sort(function (a, b) { return S.c[b].rep - S.c[a].rep; });
     if (!out.length) out = Object.keys(S.c).filter(function (id) { return !S.c[id].guest; }).sort(function (a, b) { return S.c[a].rep - S.c[b].rep; }).slice(0, 3);
     return out;
   };
@@ -3117,11 +3429,11 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       var L = S.leagues[code], t = M.leagueTable(code), a = L.tbl[t[0]], b = L.tbl[t[1]];
       if (!a || a[0] < 8 || L.tier !== 1 || S.comps[code].done) return;
       var me = S.user && S.user.tid, up = me ? t.indexOf(me) : -1, left = (t.length - 1) * 2 - a[0];
-      if (up >= 0 && up < 3 && left <= 10 && left > 0 && a[6] - L.tbl[me][6] <= 9) { var lead = up === 0; M.news(lead ? M.clubName(me) + " lead the title race with " + left + " to play" : M.clubName(me) + " are " + (a[6] - L.tbl[me][6] ? (a[6] - L.tbl[me][6]) + " points behind" : "level on points") + " in the title race", M.clubName(t[0]) + " " + a[6] + " points, " + M.clubName(t[1]) + " " + b[6] + ", " + M.clubName(t[2]) + " " + L.tbl[t[2]][6] + ".", "league", [t[0], t[1], t[2]], { r: 58, img: "table", lg: code }); }
+      if (up >= 0 && up < 3 && left <= 10 && left > 0 && a[6] - L.tbl[me][6] <= 9) { var lead = up === 0; M.news(lead ? M.clubName(me) + " lead the title race with " + left + " to play" : M.clubName(me) + " are " + (a[6] - L.tbl[me][6] ? M.pts(a[6] - L.tbl[me][6]) + " behind" : "level on points") + " in the title race", M.clubName(t[0]) + " " + a[6] + " points, " + M.clubName(t[1]) + " " + b[6] + ", " + M.clubName(t[2]) + " " + L.tbl[t[2]][6] + ".", "league", [t[0], t[1], t[2]], { r: 58, img: "table", lg: code }); }
       else if (M.chance(0.18)) {
         var gap = a[6] - b[6];
-        M.news(gap >= 6 ? M.clubName(t[0]) + " pull clear in the " + L.name : "Tight at the top of the " + L.name,
-          M.clubName(t[0]) + " lead with " + a[6] + " points from " + a[0] + " games, " + gap + " ahead of " + M.clubName(t[1]) + ".", "league", [t[0], t[1]], { img: "table", lg: code });
+        M.news(gap >= 6 ? M.clubName(t[0]) + " pull clear in " + M.the(L.name) : "Tight at the top of " + M.the(L.name),
+          M.clubName(t[0]) + " lead with " + a[6] + " points from " + a[0] + " games, " + (gap ? M.pts(gap) + " ahead of " + M.clubName(t[1]) : "ahead of " + M.clubName(t[1]) + " on goal difference") + ".", "league", [t[0], t[1]], { img: "table", lg: code });
       }
     });
   };
@@ -3131,7 +3443,10 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (M.isUser(p.tid)) M.mail("Medical team", p.n + " is injured", p.n + " has a " + inj[0].toLowerCase() + " and is expected to be out for " + M.duration(inj[1]) + ".");
     else if (p.ovr >= 84 && inj[1] >= 21) M.news(p.n + " out for " + M.duration(inj[1]), M.clubName(p.tid) + " confirm a " + inj[0].toLowerCase() + ".", "injury", [p.tid], { p: p.id });
   };
-  M.noteSusp = function (p, why, n) { if (M.isUser(p.tid)) M.mail("Competitions office", p.n + " is suspended", p.n + " is banned for " + (n || 1) + " match" + ((n || 1) > 1 ? "es" : "") + " after " + why + "."); };
+  M.noteSusp = function (p, why, n) {
+    if (!M.isUser(p.tid)) return; var l = M.S.inbox[0], one = p.n + " is banned for " + (n || 1) + " match" + ((n || 1) > 1 ? "es" : "") + " after " + why + ".";
+    if (l && l.f === "Competitions office" && l.d === M.S.d) { l.b += " " + one; l.s = "Players suspended"; l.r = 0; return; }
+    M.mail("Competitions office", p.n + " is suspended", one); };
   M.duration = function (d) { return d < 14 ? d + " days" : d < 60 ? Math.round(d / 7) + " weeks" : Math.round(d / 30) + " months"; };
 
   // results: the user's records, upsets
@@ -3160,11 +3475,11 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   };
   M.onTrophy = function (cid, w, r) {
     var S = M.S, c = S.comps[cid];
-    if (c.kind !== "league" && !(S.user && w === S.user.tid && S.news.some(function (n) { return n.r === 100 && n.d >= S.d - 1 && n.t === M.clubName(w) + " win the " + c.name; }))) M.news(M.clubName(w) + " win the " + c.name, M.clubName(w) + " beat " + M.clubName(r) + " in the final.", "title", [w, r]);
+    if (c.kind !== "league" && !(S.user && w === S.user.tid && S.news.some(function (n) { return n.r === 100 && n.d >= S.d - 1 && n.t === M.clubName(w) + " win " + M.the(c.name); }))) M.news(M.clubName(w) + " win " + M.the(c.name), M.clubName(w) + " beat " + M.clubName(r) + " in the final.", "title", [w, r]);
     if (S.user && w === S.user.tid) {
       S.mgr.trophies.push([S.y, cid, w]); if (S.mgr.stint) S.mgr.stint.tr.push([S.y, cid]);
       S.mgr.rep = Math.min(100, S.mgr.rep + (c.kind === "league" ? 8 : cid === "ucl" ? 12 : 4));
-      M.mail("The board", "Congratulations", "The board congratulates you on winning the " + c.name + ".");
+      M.mail("The board", "Congratulations", "The board congratulates you on winning " + M.the(c.name) + ".");
     }
   };
 
@@ -3172,8 +3487,9 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   M.seasonScore = function (p) {  // a season's standing (for awards): performances, goals, team success
     var st = p.st; if (st.ap < 10) return 0;
     var avg = st.rt / st.ap, trophies = 0, S = M.S;
-    Object.keys(S.comps).forEach(function (k) { var c = S.comps[k]; if (c.winner === p.tid && c.kind !== "po") trophies += c.kind === "league" ? (S.leagues[k].tier === 1 ? 6 : 1) : k === "ucl" ? 10 : c.kind === "euro" ? 4 : c.kind === "cup" ? 2 : 0.5; });
-    return (avg - 6.4) * 14 + st.g * 0.45 + st.a * 0.28 + p.ovr * 0.35 + trophies * (S.c[p.tid] ? 0.7 + S.c[p.tid].rep / 200 : 0) + (p.pos === "GK" ? 4 : 0) + Math.min(st.ap, 45) * 0.06;
+    Object.keys(S.comps).forEach(function (k) { var c = S.comps[k]; if (c.winner === p.tid && c.kind !== "po") trophies += c.kind === "league" ? (S.leagues[k].tier === 1 ? 4 : 0.5) : k === "ucl" ? 7 : c.kind === "euro" ? 2.5 : c.kind === "cup" ? 1 : 0.5; });
+    var k = p.tid && S.c[p.tid] ? M.clamp(1 + (M.leagueLevel(p.tid) - M.leagueTop()) * 0.045, 0.35, 1) : 1; trophies *= k;  // twenty goals in a small league are not twenty goals in a big one
+    return (avg - 6.4) * 14 * k + (st.g * 0.45 + st.a * 0.28) * k + p.ovr * 0.35 + trophies * (S.c[p.tid] ? 0.7 + S.c[p.tid].rep / 200 : 0) + (p.pos === "GK" ? 4 : 0) + Math.min(st.ap, 45) * 0.06;
   };
   M.seasonReview = function () {
     var S = M.S, y = S.y, H = { y: y, lg: {}, cup: {}, eu: {}, aw: {} };
@@ -3185,12 +3501,12 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       var yng = ps.filter(function (p) { return M.age(p) <= 21; }).sort(function (a, b) { return M.seasonScore(b) - M.seasonScore(a); })[0];
       H.lg[code] = { ch: t[0], ru: t[1], tab: t.map(function (tid) { return [tid].concat(L.tbl[tid].slice(0, 7)); }),
         ts: ts ? [ts.id, ts.n, ts.tid, ts.st.lgg] : null, po: poty ? [poty.id, poty.n, poty.tid] : null, yp: yng ? [yng.id, yng.n, yng.tid] : null };
-      if (L.tier === 1 && poty) M.news(poty.n + " is the " + L.name + " Player of the Season", (ts ? ts.n + " wins the golden boot with " + ts.st.lgg + " goals. " : "") + (yng ? yng.n + " is Young Player of the Season." : ""), "awards", [poty.tid], { p: poty.id });
+      if (L.tier === 1 && poty) M.news(poty.n + " is " + (/^the /.test(M.the(L.name)) ? "the " : "") + L.name + " Player of the Season", (ts ? ts.n + " wins the golden boot with " + ts.st.lgg + " goals. " : "") + (yng ? yng.n + " is Young Player of the Season." : ""), "awards", [poty.tid], { p: poty.id, r: S.user && S.c[S.user.tid].lg === code ? 46 : 14 });
     });
     Object.keys(S.comps).forEach(function (k) { var c = S.comps[k]; if (c.winner && c.kind !== "league" && c.kind !== "po") (c.kind === "euro" || k === "usc" ? H.eu : H.cup)[k] = [c.winner, c.runner || null]; });
     // European golden shoe (league goals)
     var all = Object.keys(S.p).map(function (id) { return S.p[id]; }).filter(function (p) { return p.tid && p.st.ap > 0; });
-    var gs = all.slice().sort(function (a, b) { return b.st.lgg - a.st.lgg; })[0];
+    var sw = function (p) { var c = S.c[p.tid]; return !c || !S.leagues[c.lg] || S.leagues[c.lg].tier !== 1 ? 0 : /^(eng|esp|ger|ita|fra)\./.test(c.lg) ? 2 : 1.5; }, gs = all.slice().sort(function (a, b) { return b.st.lgg * sw(b) - a.st.lgg * sw(a) || a.st.lg - b.st.lg; })[0];  // as in the real award: goals in the five big leagues count double
     if (gs) H.aw.shoe = [gs.id, gs.n, gs.tid, gs.st.lgg];
     S.bdoCand = all.map(function (p) { return [p.id, M.seasonScore(p)]; }).filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 30)
       .map(function (x) { var p = S.p[x[0]]; return [p.id, p.n, p.tid, Math.round(x[1] * 10) / 10, p.st.g, p.st.a, Math.round(p.st.rt / p.st.ap * 100) / 100, M.age(p) <= 21 ? 1 : 0, p.pos === "GK" ? 1 : 0]; });
@@ -3199,11 +3515,17 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (S.user) {
       var c = S.c[S.user.tid], tab = M.leagueTable(c.lg);
       H.user = { tid: S.user.tid, lg: c.lg, pos: tab.indexOf(S.user.tid) + 1 };
+      var men = c.sq.concat(c.lo || []).map(function (id) { return S.p[id]; }).filter(function (p) { return p && p.st.ap >= 10; }), T1 = function (f) { var p = men.slice().sort(function (a, b) { return f(b) - f(a); })[0]; return p ? [p.id, p.n, f(p)] : null; };
+      H.user.best = T1(function (p) { return Math.round(p.st.rt / p.st.ap * 100) / 100; }); H.user.top = T1(function (p) { return p.st.g; }); H.user.aims = S.obj.list.map(function (o) { var r = M.objStatus(o); return [o.t, r[1], Math.round(r[0] * 100) / 100]; });
+      var rw = S.leagues[c.lg].tbl[c.id];
+      M.news(H.user.pos === 1 ? c.n + " are champions: the season in numbers" : c.n + " end the season in " + M.ord(H.user.pos) + " place", rw[1] + " wins, " + rw[2] + " draws and " + rw[3] + " defeats, " + M.pts(rw[6]) + "." + (H.user.top ? " " + H.user.top[1] + " scored most, with " + H.user.top[2] + " goals in all competitions." : "") + (H.user.best ? " " + H.user.best[1] + " had the best average rating: " + H.user.best[2].toFixed(2) + "." : ""), "title", [c.id], H.user.best ? { p: H.user.best[0], r: 72, big: 1 } : { r: 72, big: 1 });
       var sc = 0, wt = 0; S.obj.list.forEach(function (o) { var r = M.objStatus(o); sc += r[0] * o.w; wt += o.w; });
       var grade = sc / wt;
       S.mgr.rep = Math.round(M.clamp(S.mgr.rep + (grade - 0.55) * 14, 1, 100));
       S.mgr.conf = Math.round(M.clamp(S.mgr.conf * 0.5 + grade * 100 * 0.5, 0, 100));
       if (grade < 0.3) { M.sack("The board judged the season a failure."); }
+      else if (M.fate(S.user.tid) === "down") M.mail("The board", "End-of-season review", "We are relegated, and that hurts. The board keeps faith in you, and expects us to come straight back up.");
+      else if (M.fate(S.user.tid) === "up") M.mail("The board", "End-of-season review", "Promotion! The board is delighted and thanks you for a season nobody here will forget.");
       else M.mail("The board", "End-of-season review", grade >= 0.8 ? "An excellent season. The board is delighted." : grade >= 0.55 ? "A solid season. The board expects progress next year." : "A disappointing season. The board expects a clear improvement.");
       if (S.user && grade >= 0.8) {  // interest from bigger clubs
         var big = Object.keys(S.c).filter(function (id) { var x = S.c[id]; return !x.guest && x.rep > c.rep + 4 && x.rep <= S.mgr.rep + 12; });
@@ -3287,7 +3609,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     var S = M.S; S.retiring = [];
     Object.keys(S.p).forEach(function (id) {
       var p = S.p[id]; if (p.ya || p.ret) return;
-      if (M.chance(M.retireChance(p))) { S.retiring.push(p.id); p.retNext = 1; }
+      if (!p.pre && M.chance(M.retireChance(p))) { S.retiring.push(p.id); p.retNext = 1; }
     });
     var stars = S.retiring.map(function (id) { return S.p[id]; }).filter(function (p) { return p.peak >= 84; }).sort(function (a, b) { return b.peak - a.peak; });
     stars.slice(0, 5).forEach(function (p) { M.news(p.n + " announces his retirement", p.n + ", " + M.age(p) + ", will retire at the end of the season" + (p.tid ? " after his time at " + M.clubName(p.tid) : "") + ".", "retire", p.tid ? [p.tid] : [], { p: p.id }); });
@@ -3305,10 +3627,11 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     all.forEach(function (p) { var a = M.age(p); if (!p.ya && full[a]) full[a]--; });
     Object.keys(full).forEach(function (a) { for (var i = 0; i < Math.min(250, full[a]); i++) ages.push(+a); });
     M.shuffle(ages); ages.length = Math.min(ages.length, 720);
+    var k0 = ages.length, short = R.n - all.filter(function (p) { return !p.ya; }).length - k0; for (var x = 0; x < Math.min(420, short); x++) ages.push(M.ri(18, 20));  // the rest of the gap: ordinary players, no extra stars
     var k = ages.length, clubs = Object.keys(S.c).filter(function (id) { return !M.isUser(id); }), got = {}, lv = {}; clubs.forEach(function (id) { lv[id] = M.clubLevel(id); });
     if (!clubs.length || !R.pot.length) return;
     for (var i = 0; i < k; i++) {
-      var q = (i + M.rnd()) / k, pot = R.pot[Math.min(R.pot.length - 1, Math.floor(q * R.pot.length))] + M.ri(-1, 1), pos = M.wpick(["GK", "CB", "RB", "LB", "CDM", "CM", "CAM", "RW", "LW", "ST"], [10, 18, 9, 9, 9, 13, 6, 8, 8, 13]);
+      var q = i < k0 ? (i + M.rnd()) / k0 : 0.3 + 0.7 * M.rnd(), pot = R.pot[Math.min(R.pot.length - 1, Math.floor(q * R.pot.length))] + M.ri(-1, 1), pos = M.wpick(["GK", "CB", "RB", "LB", "CDM", "CM", "CAM", "RW", "LW", "ST"], [10, 18, 9, 9, 9, 13, 6, 8, 8, 13]);
       if (pot >= 82) pot--; var age = ages[i], best = null, bv = -1e9;
       for (var t = 0; t < 14; t++) {  // academies bring through what their club is short of; the best talents grow up at better clubs
         var id = clubs[Math.floor(M.rnd() * clubs.length)], c = S.c[id]; if (c.sq.length >= 29) continue;
@@ -3322,8 +3645,10 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   };
 
   // ---------- new season (1 July) ----------
+  M.ownIds = function () { var S = M.S, c = S.c[S.user.tid]; return c.sq.concat(c.lo || []).filter(function (id) { var p = S.p[id]; return p && (p.tid === c.id && !p.own || p.own === c.id); }); };
   M.newSeason = function () {
     var S = M.S, y = M.seasonOf(S.d), prev = S.y, money = S.user ? M.moneyNow() : null; if (money) { money.y = prev; money.next = M.moneyNext(money); }
+    var ns0 = S.user ? M.ownIds() : null, back0 = S.user ? (S.c[S.user.tid].lo || []).slice() : [], lo0 = S.user ? S.c[S.user.tid].sq.filter(function (id) { return S.p[id] && S.p[id].own; }) : [], u0 = S.user ? S.user.tid : null, ov0 = {}; if (ns0) ns0.forEach(function (id) { ov0[id] = [S.p[id].n, S.p[id].ovr, S.p[id].pos]; }); lo0.forEach(function (id) { ov0[id] = [S.p[id].n, S.p[id].ovr, S.p[id].pos]; });
     M.review(0.2, true);
     M.potentialReview();
     // close every player's season
@@ -3351,18 +3676,19 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     Object.keys(S.p).forEach(function (id) { var p = S.p[id]; if (!p.tid && !p.ya && p.fa != null && S.d - p.fa > 300) delete S.p[id]; });  // they carry on below the leagues in this game
     // contracts that ended: pre-contracts first, then everyone else leaves as a free agent
     Object.keys(S.p).forEach(function (id) {
-      var p = S.p[id]; if (!p.tid || p.ya || p.ce >= y) return;
-      if (p.pre && S.c[p.pre.to]) { var pr = p.pre; delete p.pre; M.transfer(p, pr.to, 0, { w: pr.w, y: pr.y, role: pr.role, free: true }); return; }
+      var p = S.p[id]; if (p.ya || p.tid && p.ce >= y || !p.tid && !p.pre) return;
+      if (p.pre && S.c[p.pre.to]) { if (M.isUser(p.tid)) M.mail("Director of football", p.n + " has left", p.n + " joins " + M.clubName(p.pre.to) + " on a free transfer."); var pr = p.pre; delete p.pre; M.transfer(p, pr.to, 0, { w: pr.w, y: pr.y, role: pr.role, free: true }); return; }
       if (M.isUser(p.tid)) M.mail("Director of football", p.n + " has left", p.n + "'s contract ended and he has left the club.");
       M.release(p, false);
     });
+    Object.keys(S.c).forEach(function (id) { S.c[id]._nd = null; S.c[id].in3 = 0; }); M.aiFreeStars(0.55);  // the biggest clubs are on the phone the same morning
     var lg0 = {}; Object.keys(S.c).forEach(function (id) { lg0[id] = S.c[id].lg; });
     // promotion and relegation
     (S.moves || []).forEach(function (mv) {
       var T = S.leagues[mv.top], Q = S.leagues[mv.sec];
       mv.down.forEach(function (t) { T.teams.splice(T.teams.indexOf(t), 1); Q.teams.push(t); S.c[t].lg = mv.sec; });
       mv.up.forEach(function (t) { Q.teams.splice(Q.teams.indexOf(t), 1); T.teams.push(t); S.c[t].lg = mv.top; });
-      if (mv.up.length) M.news("Promoted to the " + T.name, mv.up.map(M.clubName).join(", ") + " go up. " + mv.down.map(M.clubName).join(", ") + " go down.", "league", mv.up.concat(mv.down));
+      if (mv.up.length) M.news("Promoted to " + M.the(T.name), mv.up.map(M.clubName).join(", ") + " go up. " + mv.down.map(M.clubName).join(", ") + " go down.", "league", mv.up.concat(mv.down));
     });
     (S.moves || []).forEach(function (mv) {  // relegation costs a club its best players and some of its name; promotion brings both
       mv.up.forEach(function (t) { S.c[t].rep = Math.min(99, S.c[t].rep + 3); });
@@ -3393,7 +3719,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     Object.keys(S.c).forEach(function (id) {
       var c = S.c[id];
       if (!M.isUser(id)) M.fillGaps(c, true);
-      while (c.sq.length < 18) M.genSquadPlayer(c, { pos: M.thinPos(c), age: M.ri(18, 20), youth: 1 });
+      while (c.sq.length < (M.isUser(id) ? 18 : 22)) M.genSquadPlayer(c, { pos: M.thinPos(c), age: M.ri(18, 20), youth: 1 });
     });
     Object.keys(S.p).forEach(function (id) { var p = S.p[id]; p.lr = []; p.st = M.emptyStats(); if (p.prom) { p.prom.g = 0; p.prom.mn = 0; } if (p.tid) { p.frm = 6.7; p.fit = 100; } });
     // fixtures of the new season
@@ -3409,6 +3735,14 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       var c = S.c[S.user.tid];
       M.mail("The board", "Objectives for " + M.slabel(y), S.obj.list.map(function (o) { return o.t; }).join(". ") + ". Transfer budget: " + M.money(c.tb) + ". Wage budget: " + M.money(c.wb) + " a week.");
       if (S.user.ltb) S.user.ltb = {};
+      S.user.hab = [];  // a summer later nobody still knows your plan by heart
+      if (ns0 && u0 === S.user.tid) {
+        var now = {}, out = [], inn = [], up = []; M.ownIds().forEach(function (id) { now[id] = 1; if (!ov0[id]) inn.push([id, S.p[id].gen && M.age(S.p[id]) < 21 ? "from the academy" : "on a free transfer"]); });
+        ns0.forEach(function (id) { var p = S.p[id]; if (now[id]) { if (p.ovr !== ov0[id][1]) up.push([id, ov0[id][1], p.ovr]); if (back0.indexOf(id) >= 0 && p.tid === c.id) inn.push([id, "back from loan"]); return; } out.push([id, ov0[id][0], ov0[id][1], ov0[id][2], !p || p.ret ? "retired" : p.tid ? "to " + M.clubName(p.tid) : "contract ended"]); });
+        lo0.forEach(function (id) { var p = S.p[id]; if (p && !now[id]) out.push([id, ov0[id][0], ov0[id][1], ov0[id][2], "loan ended"]); });
+        var by = function (a, b) { return b[2] - a[2]; }; up.sort(function (a, b) { return Math.abs(b[2] - b[1]) - Math.abs(a[2] - a[1]); });
+        S.user.ns = { y: y, out: out.sort(by).slice(0, 14), inn: inn.slice(0, 14), up: up.slice(0, 6) };
+      }
     }
     M.news("The " + M.slabel(y) + " season begins", "Fixtures for every league, cup and European competition are out.", "league");
   };
@@ -3429,6 +3763,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     M.W = W; M.S = S; M.indexFx();
     if (S.v < M.VERSION) M.migrate(S);
     M.newRatings(W, S); M.newPlayers(W, S); M.newPositions(W, S); M.newWages(S);
+    Object.keys(S.comps || {}).forEach(function (k) { var c = S.comps[k]; if (c.kind === "euro" && c.paid == null && c.round) c.paid = c.stage; });  // stage money is paid once
     M.check(true);
     return S;
   };
@@ -4302,7 +4637,7 @@ const MCL = (() => {
     return putSave(S.id, { meta, json }).then(() => { U.saved = Date.now(); U.noSave = false; mark(); }).catch(() => { U.noSave = true; mark(); });
   }
   function saveSoon() { clearTimeout(saveSoon.t); saveSoon.t = setTimeout(saveNow, 900); }
-  const savedTxt = () => U.noSave && CL.bad ? "Not saving. Keep this page open" : CL.bad ? "Saved on this device only" : U.saved ? "Saved " + new Date(U.saved).toTimeString().slice(0, 5) : "Saves by itself";
+  const savedTxt = () => U.noSave && CL.bad ? (phone() ? "Not saving" : "Not saving. Keep this page open") : CL.bad ? (phone() ? "On this device only" : "Saved on this device only") : U.saved ? "Saved " + new Date(U.saved).toTimeString().slice(0, 5) : "Saves by itself";
   function mark() { document.querySelectorAll("#mg .savemark").forEach(e => { e.textContent = savedTxt(); e.classList.toggle("bad", !!(U.noSave || CL.bad)); }); }
 
   // ---------------- people, clubs, shirts ----------------
@@ -4409,14 +4744,14 @@ const MCL = (() => {
     const S = M.S, out = [], seen = {};
     S.inbox.forEach(m => { if (mailLive(m)) { const k = m.act.k + (m.act.o || m.act.t); if (seen[k]) return; seen[k] = 1; out.push({ t: m.s, b: m.b, l: { bid: "Answer them", loanbid: "Answer them", talks: "Open talks", counter: "Answer them", job: "Read it" }[m.act.k], a: "mail", d: { id: m.i } }); } });
     let as = has("assistant") ? safe(() => M.assistant(), []) : null;
-    const used = {}, F = M.FORMATIONS[S.user.form], xi0 = S.user.xi || [];
+    const used = {}, F = M.FORMATIONS[S.user.form], xi0 = S.user.xi || [], nf = M.nextUserFx(), dd = nf ? nf.d - S.d : 9, fitAt = p => Math.min(100, p.fit + dd * (M.age(p) < 24 ? 7 : M.age(p) < 29 ? 6 : M.age(p) < 33 ? 5 : 4));
     if (as) {  // changes to the eleven: only men who can really play there, and nobody twice
-      const swaps = [], cov = (p, i, gap) => { const pos = F[i][0], on = xi0.slice(0, 11); const l = squad().filter(q => !on.includes(q.id) && !used[q.id] && M.available(q) && q.fit >= 80 && M.penFor(q, pos) <= 4 && inPos(q, pos) >= inPos(p, pos) - gap).sort((a, b) => M.eff(b, pos) - M.eff(a, pos)); return l[0]; };
+      const swaps = [], cov = (p, i, gap) => { const pos = F[i][0], on = xi0.slice(0, 11); const l = squad().filter(q => !on.includes(q.id) && !used[q.id] && M.available(q) && fitAt(q) >= 86 && M.penFor(q, pos) <= 4 && inPos(q, pos) >= inPos(p, pos) - gap).sort((a, b) => M.eff(b, pos) - M.eff(a, pos)); return l[0]; };
       const eleven = xi0.slice(0, 11).map((id, i) => [pl(id), i]).filter(x => x[0] && F[x[1]]);
       eleven.filter(x => !M.available(x[0])).forEach(([p, i]) => { const q = cov(p, i, 20), why = p.inj > 0 ? "injured" : "suspended"; if (q) { used[q.id] = 1; out.push({ t: `${p.n} is ${why}. ${q.n} can play there.`, l: `Play ${short(q.n)}`, a: "doswap", d: { i, id: q.id } }); } else out.push({ t: `${p.n} is ${why}. Nobody else fits there.`, l: "Change the team", a: "go", d: { t: "team", s: "lineup" } }); });
-      const tired = eleven.filter(x => M.available(x[0]) && x[0].fit < 80).sort((a, b) => a[0].fit - b[0].fit);
+      const tired = eleven.filter(x => M.available(x[0]) && fitAt(x[0]) < 80).sort((a, b) => a[0].fit - b[0].fit);
       tired.forEach(([p, i]) => { const q = cov(p, i, 8); if (q) { used[q.id] = 1; swaps.push(i + ":" + q.id); } });
-      if (tired.length) { const one = tired.length === 1, who = one ? `${tired[0][0].n} is tired.` : `${tired.length} starters are tired.`, q = swaps.length === 1 ? pl(swaps[0].split(":")[1]) : null; out.push(swaps.length ? { t: `${who} ${q ? q.n + " can come in" : list(swaps.slice(0, swaps.length > 3 ? 2 : 3).map(s => short(pl(s.split(":")[1]).n)).concat(swaps.length > 3 ? [swaps.length - 2 + " others"] : [])) + " can come in"}${swaps.length < tired.length ? `. For ${tired.length - swaps.length === 1 ? "one" : "the others"} nobody else fits` : ""}.`, l: one ? "Rest him" : "Rest them", a: "rest", d: { v: swaps.join(",") } } : { t: `${who} Nobody else fits there.`, l: "See the team", a: "go", d: { t: "team", s: "lineup" } }); }
+      if (tired.length) { const one = tired.length === 1, who = one ? `${tired[0][0].n} will not be fresh for the next match.` : `${tired.length} starters will not be fresh for the next match.`, q = swaps.length === 1 ? pl(swaps[0].split(":")[1]) : null; out.push(swaps.length ? { t: `${who} ${q ? q.n + " can come in" : list(swaps.slice(0, swaps.length > 3 ? 2 : 3).map(s => short(pl(s.split(":")[1]).n)).concat(swaps.length > 3 ? [swaps.length - 2 + " others"] : [])) + " can come in"}${swaps.length < tired.length ? `. For ${tired.length - swaps.length === 1 ? "one" : "the others"} nobody else fits` : ""}.`, l: one ? "Rest him" : "Rest them", a: "rest", d: { v: swaps.join(",") } } : { t: `${who} Nobody else fits there.`, l: "See the team", a: "go", d: { t: "team", s: "lineup" } }); }
     }
     if (as) as.forEach(x => {
       if (x.k === "tired" || x.k === "out") return; if (x.k === "better") { const o = x.act || {}, q = pl(o.in), f = F[o.slot]; if (!q || !f || used[q.id] || M.penFor(q, f[0]) > 4) return; used[q.id] = 1; }
@@ -4425,7 +4760,7 @@ const MCL = (() => {
       out.push({ t: dot(txt(x)), l: go[1], a: go[0], d: go[2] });
     });
     else {
-      const xi = (S.user.xi || []).map(pl).filter(Boolean), bad = xi.filter(p => !M.available(p)), tired = xi.filter(p => M.available(p) && p.fit < 76);
+      const xi = (S.user.xi || []).map(pl).filter(Boolean), bad = xi.filter(p => !M.available(p)), tired = xi.filter(p => M.available(p) && fitAt(p) < 78);
       if (bad.length) out.push({ t: list(bad.map(p => p.n)) + (bad.length > 1 ? " cannot play." : " cannot play."), l: "Change the team", a: "go", d: { t: "team", s: "lineup" } });
       if (tired.length) out.push({ t: list(tired.slice(0, 3).map(p => p.n)) + (tired.length > 1 ? " are" : " is") + " short of energy for the next match.", l: "Change the team", a: "go", d: { t: "team", s: "lineup" } });
     }
@@ -4439,7 +4774,7 @@ const MCL = (() => {
   const mailN = () => todo().filter(x => x.a === "mail").length;
 
   // ---------------- messages at the bottom of the screen ----------------
-  function toast(msg) { let t = $("#mg-toast"); if (!t) { t = document.createElement("div"); t.id = "mg-toast"; t.setAttribute("role", "status"); t.setAttribute("aria-live", "polite"); document.body.appendChild(t); } t.textContent = msg; t.className = "show"; clearTimeout(toast.t); toast.t = setTimeout(() => { t.className = ""; }, 3800); }
+  function toast(msg) { let t = $("#mg-toast"); if (!t) { t = document.createElement("div"); t.id = "mg-toast"; t.setAttribute("role", "status"); t.setAttribute("aria-live", "polite"); document.body.appendChild(t); } t.textContent = msg; t.className = "show"; toast.at = Date.now(); clearTimeout(toast.t); toast.t = setTimeout(() => { t.className = ""; }, 3800); }
 
   // ---------------- boot ----------------
   function boot() {
@@ -4470,7 +4805,7 @@ const MCL = (() => {
   function opened(rec) {
       if (!rec) { U.screen = "start"; render(true); return; }
       try { M.load(W, rec.json); } catch (e) { M.S = null; U.screen = "start"; U.err = `This career could not be opened. ${e.message} It is still stored here, and you can start a new one.`; render(true); return; }
-      U.saved = rec.meta.t; U.screen = "game"; U.tab = "today"; U.live = U.post = U.review = U.sheet = null; U.pre = false; render(true);
+      U.saved = rec.meta.t; U.screen = "game"; U.tab = "today"; U.live = U.post = U.review = U.sheet = null; U.pre = false; if (pickUpLive()) return; render(true); newDay();
   }
 
   // ---------------- drawing the page ----------------
@@ -4497,8 +4832,8 @@ const MCL = (() => {
     if (U.sheet) h += `<div class="veil" data-a="close"></div><section class="sheet${U.sheet.wide ? " wide" : ""}" role="dialog" aria-modal="true" aria-label="${esc(U.sheet.l || "Details")}"><button type="button" class="x" data-a="close" aria-label="Close"><svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button><div class="sheet-in">${U.sheet.f()}</div></section>`;
     root.className = (app ? "app" : "") + (night ? " night" : ""); root.innerHTML = h;
     document.documentElement.classList.toggle("mg-lock", !!U.sheet);
-    root.querySelectorAll("[data-sc]").forEach(e => { if (!top && keep[e.dataset.sc]) e.scrollTop = keep[e.dataset.sc]; else { const m = e.dataset.me && e.querySelector(".me,.nx"); if (m) e.scrollTop = m.offsetTop - e.clientHeight / 2 + m.offsetHeight / 2; } });
-    if (top) window.scrollTo(0, 0);
+    root.querySelectorAll("[data-sc]").forEach(e => { if (!top && keep[e.dataset.sc]) e.scrollTop = keep[e.dataset.sc]; else { const m = e.dataset.me && e.querySelector(".me,.nxr"); if (m) e.scrollTop = m.offsetTop - e.clientHeight / 2 + m.offsetHeight / 2; } });
+    if (top) { window.scrollTo(0, 0); if (toast.at && Date.now() - toast.at > 500) { const t = $("#mg-toast"); if (t) t.className = ""; } }
     const si = $(".sheet-in"); if (si && U.sheet && U.sheet.kept) si.scrollTop = sc; if (U.sheet) U.sheet.kept = true;
     if (foc) { const m = [...root.querySelectorAll("[data-a],[data-k]")].filter(e => Object.keys(foc).every(k => e.dataset[k] === foc[k]))[0]; if (m && !m.disabled) m.focus({ preventScroll: true }); }
     if (U.sheet && U.sheet.fresh) { U.sheet.fresh = false; const x = $(".sheet .x"); if (x) x.focus({ preventScroll: true }); }
@@ -4744,10 +5079,10 @@ const MCL = (() => {
   function fixturesView() { const s = U.sub.fixtures || "yours"; return ({ yours: yoursView, tables: tablesView, cups: cupsView, leaders: leadersView, history: historyView, news: newsView })[s](); }
   function yoursView() {
     const S = M.S, tid = S.user.tid, fx = S.fx.filter(f => f.h === tid || f.a === tid).sort((a, b) => a.d - b.d), nx = M.nextUserFx(); let mo = -1;
-    return fill("fix", `<div class="fxs">${fx.map(f => { const o = oppOf(f, tid), m = M.date(f.d).getUTCMonth(), r = resOf(f, tid), h = m !== mo ? `<h2>${M.MONTHS_L[m]}</h2>` : ""; mo = m; const own = f.hg == null ? "" : f.h === tid ? f.hg + "–" + f.ag : f.ag + "–" + f.hg; return `${h}<button type="button" class="fx${f === nx ? " nx" : ""}" data-a="${f.hg == null ? "scout" : "rep"}" data-id="${f.hg == null ? o : f.i}"><time>${wd(f.d)} ${M.date(f.d).getUTCDate()}</time>${crest(o, 28)}<b>${esc(cname(o))}<span>${esc(stage(f))}</span></b><span class="ha">${f.neutral ? "Neutral" : f.h === tid ? "Home" : "Away"}</span><span class="rs">${r ? `${own}${f.pens ? " p" : ""} <i class="${r}">${r}</i>` : ""}</span></button>`; }).join("")}</div>`, "", "fixp");
+    return fill("fix", `<div class="fxs">${fx.map(f => { const o = oppOf(f, tid), m = M.date(f.d).getUTCMonth(), r = resOf(f, tid), h = m !== mo ? `<h2>${M.MONTHS_L[m]}</h2>` : ""; mo = m; const own = f.hg == null ? "" : f.h === tid ? f.hg + "–" + f.ag : f.ag + "–" + f.hg; return `${h}<button type="button" class="fx${f === nx ? " nxr" : ""}" data-a="${f.hg == null ? "scout" : "rep"}" data-id="${f.hg == null ? o : f.i}"><time>${wd(f.d)} ${M.date(f.d).getUTCDate()}</time>${crest(o, 28)}<b>${esc(cname(o))}<span>${esc(stage(f))}</span></b><span class="ha">${f.neutral ? "Neutral" : f.h === tid ? "Home" : "Away"}</span><span class="rs">${r ? `${own}${f.pens ? " p" : ""} <i class="${r}">${r}</i>` : ""}</span></button>`; }).join("")}</div>`, "", "fixp");
   }
   function zone(code, pos, n) {
-    const S = M.S, L = S.leagues[code]; if (!L) return pos <= 8 ? "z1" : pos <= 24 ? "z2" : "";
+    const S = M.S, L = S.leagues[code]; if (L && !L.teams.some(t => L.tbl[t][0])) return ""; if (!L) return pos <= 8 ? "z1" : pos <= 24 ? "z2" : "";
     const sl = M.EURO_SLOTS[L.cc], pr = M.PROMO.filter(x => x.top === code)[0], ps = M.PROMO.filter(x => x.sec === code)[0];
     if (L.tier === 1 && sl) { if (pos <= sl[0]) return "z1"; if (pos <= sl[0] + sl[1] + sl[2]) return "z2"; } if (pr && pos > n - pr.down) return "z4"; if (ps && pos <= ps.up) return "z1"; return ps && pos <= ps.up + 4 ? "z2" : "";
   }
@@ -4768,7 +5103,7 @@ const MCL = (() => {
   function leadersView() {
     const S = M.S, lg = U.stlg || club(S.user.tid).lg, ps = Object.keys(S.p).map(pl).filter(p => p.tid && club(p.tid) && club(p.tid).lg === lg && p.st.ap > 0), need = Math.max(1, ...ps.map(p => p.st.ap)) * 0.4;
     const top = (k, l, f, a) => [k, l, `<ol class="lead10">${a.sort((x, y) => f(y) - f(x) || x.st.ap - y.st.ap).slice(0, 20).map((p, i) => `<li${M.isUser(p.tid) ? ' class="me"' : ""}><em>${i + 1}</em>${face(p, 34)}<span class="nm">${plink(p, short(p.n))}<span>${esc(cname(p.tid))}</span></span><b>${k === "avg" ? f(p).toFixed(2) : f(p)}</b></li>`).join("")}</ol>`];
-    return `<div class="hd2"><label class="f row"><span>League</span><select data-k="stlg">${Object.keys(S.leagues).map(k => `<option value="${k}"${k === lg ? " selected" : ""}>${esc(S.leagues[k].name)}</option>`).join("")}</select></label><p class="mu">All competitions. Average counts players with at least 40% of the matches.</p></div>${ps.length ? panes("lead", [top("g", "Goals", p => p.st.g, ps.slice()), top("a", "Assists", p => p.st.a, ps.slice()), top("avg", "Average rating", p => p.st.rt / p.st.ap, ps.filter(p => p.st.ap >= need)), top("cs", "Clean sheets", p => p.st.cs, ps.filter(p => p.pos === "GK"))]) : fill("lead0", `<p class="none">Nobody in ${esc(M.leagueName(lg))} has played yet. The leagues start in August.</p>`)}`;
+    return `<div class="hd2"><label class="f row"><span>League</span><select data-k="stlg">${Object.keys(S.leagues).map(k => `<option value="${k}"${k === lg ? " selected" : ""}>${esc(S.leagues[k].name)}</option>`).join("")}</select></label><p class="mu">All competitions. Average counts players with at least 40% of the matches.</p></div>${ps.length ? panes("lead", [top("g", "Goals", p => p.st.g, ps.slice()), top("a", "Assists", p => p.st.a, ps.slice()), top("avg", "Average rating", p => p.st.rt / p.st.ap, ps.filter(p => p.st.ap >= need)), top("cs", "Clean sheets", p => p.st.cs, ps.filter(p => p.pos === "GK"))]) : fill("lead0", `<p class="none">No matches have been played in ${esc(M.the(M.leagueName(lg)))} yet. The leagues start in August.</p>`)}`;
   }
   // ---------------- History: who won every competition, the real past first and then this career ----------------
   let HI = null, hiOn = 0;
@@ -4818,8 +5153,8 @@ const MCL = (() => {
   function clubView() { const s = U.sub.club || "board"; return ({ board: boardView, messages: mailView, academy: acadView, career: careerView })[s](); }
   const confWord = v => v >= 75 ? "The board is delighted with you." : v >= 55 ? "The board is happy with you." : v >= 38 ? "The board is watching you closely." : v >= 20 ? "The board is losing patience." : "Your job is in danger.";
   function boardView() {
-    const S = M.S, c = club(S.user.tid), f = c.fin, bill = M.wageBill(c.id), v = S.mgr.conf, r = (l, x, n) => `<tr><td class="l">${l}</td><td class="${n ? "" : "gt"}">${n ? "−" : "+"}${money(x || 0)}</td></tr>`;
-    return panes("board", [["conf", "Board", `<p class="lead">${confWord(v)}</p><div class="meter" role="img" aria-label="Board confidence ${v} of 100"><i class="${tone(v, 55, 30)}" style="width:${v}%"></i><u style="left:18%"></u></div><p class="mu">Confidence ${v} of 100. Below the mark during the season and you are sacked.</p><h3>What they asked for in ${M.slabel(S.y)}</h3><ul class="aims">${S.obj.list.slice().sort((a, b) => b.w - a.w).map(o => { const x = M.objStatus(o); return `<li><b>${esc(o.t)}</b><span class="${x[0] >= 0.8 ? "gt" : x[0] >= 0.45 ? "yt" : "rt"}">${esc(x[1])}</span></li>`; }).join("")}</ul>`], ["money", "Money", `<dl class="facts"><div><dt>In the bank</dt><dd>${money(c.bal)}</dd></div><div><dt>For transfers</dt><dd>${money(c.tb)}</dd></div><div><dt>Wages a week</dt><dd>${money(bill)} of ${money(c.wb)}</dd></div></dl><p class="acts">${btn("mvopen", "Move money", { c: "b2" })}${btn("pays", "Money by league", { c: "b2" })}${btn("savenow", "Save now", { c: "b2" })}${btn("tostart", "All careers", { c: "tx" })}</p>`], ["now", "This season so far", `<table class="tb"><tbody>${r("Television and league", f.tv)}${r("Tickets", f.gate)}${r("Prize money", f.prize)}${r("Sponsors", f.spon)}${r("Players sold", f.tin)}${r("Wages", f.wages, 1)}${r("Staff, stadium and academy", f.run, 1)}${r("Players bought", f.tout, 1)}</tbody></table>`]]);
+    const S = M.S, c = club(S.user.tid), f = c.fin, bill = M.wageBill(c.id), v = S.mgr.conf, r = (l, x, n) => `<tr><td class="l">${l}</td><td class="${n || !x ? "" : "gt"}">${x ? (n ? "−" : "+") : ""}${money(x || 0)}</td></tr>`;
+    return panes("board", [["conf", "Board", `<p class="lead">${confWord(v)}</p><div class="meter" role="img" aria-label="Board confidence ${v} of 100"><i class="${tone(v, 55, 30)}" style="width:${v}%"></i><u style="left:25%"></u></div><p class="mu">Confidence ${v} of 100. Below the mark after a warning, and you are sacked.</p>${S.mgr.why && S.mgr.why.length ? `<h3>Why</h3><ul class="pts">${S.mgr.why.map(x => `<li>${esc(cap(x))}</li>`).join("")}</ul>` : ""}${moodBox()}<h3>What they asked for in ${M.slabel(S.y)}</h3><ul class="aims">${S.obj.list.slice().sort((a, b) => b.w - a.w).map(o => { const x = M.objStatus(o); return `<li><b>${esc(o.t)}</b><span class="${x[0] >= 0.8 ? "gt" : x[0] >= 0.45 ? "yt" : "rt"}">${esc(x[1])}</span></li>`; }).join("")}</ul>`], ["money", "Money", `<dl class="facts"><div><dt>In the bank</dt><dd>${money(c.bal)}</dd></div><div><dt>For transfers</dt><dd>${money(c.tb)}</dd></div><div><dt>Wages a week</dt><dd>${money(bill)} of ${money(c.wb)}</dd></div></dl><p class="acts">${btn("mvopen", "Move money", { c: "b2" })}${btn("pays", "Money by league", { c: "b2" })}${btn("savenow", "Save now", { c: "b2" })}${btn("tostart", "All careers", { c: "tx" })}</p>`], ["now", "This season so far", `<table class="tb"><tbody>${r("Television and league", f.tv)}${r("Tickets", f.gate)}${r("Prize money", f.prize)}${r("Sponsors", f.spon)}${r("Players sold", f.tin)}${r("Wages", f.wages, 1)}${r("Staff, stadium and academy", f.run, 1)}${r("Players bought", f.tout, 1)}</tbody></table>`]]);
   }
   function openPays() {  // money by league: what clubs win for their final place, and what they pay their players
     sheet("Money by league", () => {
@@ -4853,10 +5188,11 @@ const MCL = (() => {
   const compAny = c => safe(() => M.compName(c), c) || c;
   const stints = () => M.S.mgr.hist.concat(M.S.mgr.stint ? [M.S.mgr.stint] : []);
   function totals() { const a = stints(), t = k => a.reduce((s, x) => s + x[k], 0); return { p: t("p"), w: t("w"), d: t("d"), l: t("l"), gf: t("gf"), ga: t("ga"), clubs: a.length, tr: M.S.mgr.trophies.length }; }
+  const troRank = k => k === "ucl" ? 0 : M.S.leagues[k] || /^[a-z]{3}\.\d$/.test(k) ? 1 : k === "uel" ? 2 : k === "uecl" ? 3 : /cup/.test(k) ? 4 : k === "usc" ? 5 : 6;
   function seasonFacts(i) {  // everything about one season under you
     const S = M.S, H = S.hist.seasons[i], u = H.user, y = H.y, row = u && H.lg[u.lg] ? H.lg[u.lg].tab.filter(r => r[0] === u.tid)[0] : null, s0 = M.seasonStart(y), s1 = M.seasonStart(y + 1);
     const sign = S.tr.log.filter(r => u && r.t === u.tid && r.d >= s0 && r.d < s1).sort((a, b) => b.fee - a.fee)[0], sold = S.tr.log.filter(r => u && r.f === u.tid && r.d >= s0 && r.d < s1 && r.fee).sort((a, b) => b.fee - a.fee)[0];
-    return { H, u, y, row, sign, sold, tro: S.mgr.trophies.filter(t => t[0] === y) };
+    return { H, u, y, row, sign, sold, tro: S.mgr.trophies.filter(t => t[0] === y).sort((a, b) => troRank(a[1]) - troRank(b[1])) };
   }
   function careerView() {
     const S = M.S, t = totals(), R = S.hist.records, ps = S.mgr.ps || {}, ids = Object.keys(ps), top = (k) => ids.slice().sort((a, b) => ps[b][k] - ps[a][k]).filter(i => ps[i][k] > 0).slice(0, 5);
@@ -4865,8 +5201,8 @@ const MCL = (() => {
   }
   function timeline() {
     const S = M.S, a = S.hist.seasons.map((h, i) => i).filter(i => S.hist.seasons[i].user).reverse();
-    const now = S.user && !S.ended ? `<li class="now"><h3>${M.slabel(S.y)}</h3><div><p><span class="cl">${crest(S.user.tid, 26)}<b>${esc(cname(S.user.tid))}</b></span>${played(S.user.tid) ? `, ${M.ord(posOf(S.user.tid))} after ${plural(played(S.user.tid), "league match", "league matches")}.` : ", about to start."}</p></div></li>` : "";
-    return `<ol class="time">${now}${a.map(i => { const f = seasonFacts(i); return `<li><h3>${M.slabel(f.y)}</h3><div><p><span class="cl">${crest(f.u.tid, 26)}<b>${esc(cname(f.u.tid))}</b></span>, ${M.ord(f.u.pos)} in ${esc(M.leagueName(f.u.lg))}${f.row ? ` with ${f.row[7]} points` : ""}.</p>${f.tro.length ? `<p class="won">${f.tro.map(t => CUP(22) + esc(compAny(t[1]))).join(" ")}</p>` : ""}${f.sign ? `<p class="mu">Signing of the year: ${esc(f.sign.n)}${f.sign.fee ? " for " + money(f.sign.fee) : ", free"}.</p>` : ""}${btn("review", "Look back", { c: "ln", d: { i } })}</div></li>`; }).join("")}</ol>`;
+    const past = S.hist.seasons.slice(-1)[0], done = past && past.y === S.y, out = S.mgr.hist.filter(x => x.sacked && x.to != null && M.seasonOf(x.to) === S.y && !done).map(x => `<li><h3>${M.slabel(S.y)}</h3><div><p><span class="cl">${crest(x.tid, 26)}<b>${esc(cname(x.tid))}</b></span>, let go on ${dm(x.to)} after ${plural(x.p, "match", "matches")}.</p></div></li>`).join(""), now = S.user && !S.ended && !done ? `<li class="now"><h3>${M.slabel(S.y)}</h3><div><p><span class="cl">${crest(S.user.tid, 26)}<b>${esc(cname(S.user.tid))}</b></span>${played(S.user.tid) ? `, ${M.ord(posOf(S.user.tid))} after ${plural(played(S.user.tid), "league match", "league matches")}.` : ", about to start."}</p></div></li>` : "";
+    return `<ol class="time">${now}${out}${a.map(i => { const f = seasonFacts(i); return `<li><h3>${M.slabel(f.y)}</h3><div><p><span class="cl">${crest(f.u.tid, 26)}<b>${esc(cname(f.u.tid))}</b></span>, ${M.ord(f.u.pos)} in ${esc(M.leagueName(f.u.lg))}${f.row ? ` with ${f.row[7]} points` : ""}.</p>${f.tro.length ? `<p class="won">${f.tro.map(t => CUP(22) + esc(compAny(t[1]))).join(" ")}</p>` : ""}${f.sign ? `<p class="mu">Signing of the year: ${esc(f.sign.n)}${f.sign.fee ? " for " + money(f.sign.fee) : ", free"}.</p>` : ""}${btn("review", "Look back", { c: "ln", d: { i } })}</div></li>`; }).join("")}</ol>`;
   }
   function movers(tid) {  // who went up and down this season
     const s0 = M.seasonStart(M.S.hist.seasons[U.review.i].y) + 1, l = club(tid).sq.map(pl).filter(Boolean).map(p => { const h = moved(p, s0); return h.length ? [p, h[0].from, p.ovr, h[h.length - 1].why] : null; }).filter(x => x && x[1] !== x[2]).sort((a, b) => (b[2] - b[1]) - (a[2] - a[1])), up = l.filter(x => x[2] > x[1]).slice(0, 3), dn = l.filter(x => x[2] < x[1]).slice(-2).reverse(); if (!l.length) return "";
@@ -4882,13 +5218,13 @@ const MCL = (() => {
     const lg = f.H.lg[u.lg], n = lg.tab.length, champ = u.pos === 1, cur = U.review.fresh, ps = S.mgr.ps || {}, sq = cur ? club(tid).sq.concat(club(tid).lo || []).map(pl).filter(Boolean).filter(p => p.st.ap >= 10) : [], best = sq.slice().sort((a, b) => b.st.rt / b.st.ap - a.st.rt / a.st.ap)[0], sc = sq.slice().sort((a, b) => b.st.g - a.st.g)[0], grow = sq.filter(p => M.age(p) <= 22).sort((a, b) => b.st.mn - a.st.mn)[0]; void ps;
     const gone = cur && !S.user; const line = champ ? "Champions" : f.tro.length ? compAny(f.tro[0][1]) + " winners" : cap(M.ord(u.pos)) + " place", next = cur && S.qual ? { ucl: "Champions League", uel: "Europa League", uecl: "Conference League" }[["ucl", "uel", "uecl"].filter(k => S.qual[k] && S.qual[k].includes(tid))[0]] : "", mv = cur && S.moves ? S.moves.filter(m => m.up.includes(tid)).length ? "You go up next season." : S.moves.filter(m => m.down.includes(tid)).length ? "You go down next season." : "" : "";
     return `<div class="revw"><header class="rvh" style="${kv(kitOf(tid))}">${crest(tid, 92)}<div><p>${esc(cname(tid))} ${M.slabel(f.y)}</p><h1>${esc(line)}</h1><p>${f.row ? `${M.ord(u.pos)} of ${n} in ${esc(M.leagueName(u.lg))}: ${f.row[2]} wins, ${f.row[3]} draws, ${f.row[4]} defeats, ${f.row[7]} points.` : ""} ${champ ? `${esc(cname(lg.ru))} finished second.` : `${esc(cname(lg.ch))} won the league.`} ${mv || (next ? `Next season you play in the ${next}.` : "")}</p>${gone ? `<p><b>The board has let you go. Other clubs are interested.</b></p>` : ""}</div>${f.tro.length ? `<ul class="cups">${f.tro.slice(0, 4).map(t => `<li>${CUP(40)}<b>${esc(compAny(t[1]))}</b></li>`).join("")}</ul>` : ""}</header>
-      ${panes("rev", [moneyBlock(f.y) ? ["money", "Prize money and income", moneyBlock(f.y)] : null, ["people", "The people", `<ul class="deals">${[[best, "Player of the season", p => (p.st.rt / p.st.ap).toFixed(2) + " average"], [sc, "Top scorer", p => plural(p.st.g, "goal")], [grow, "Young player", p => plural(p.st.ap, "match", "matches")]].filter(x => x[0]).map(x => `<li>${face(x[0], 56)}<div><b>${plink(x[0])}</b><span>${x[1]}</span></div><span>${x[2](x[0])}</span></li>`).join("")}${f.sign ? `<li>${pl(f.sign.p) ? face(pl(f.sign.p), 56) : crest(tid, 44)}<div><b>${esc(f.sign.n)}</b><span>Biggest signing</span></div><span>${f.sign.fee ? money(f.sign.fee) : "Free"}</span></li>` : ""}${f.sold ? `<li>${pl(f.sold.p) ? face(pl(f.sold.p), 56) : crest(tid, 44)}<div><b>${esc(f.sold.n)}</b><span>Biggest sale</span></div><span>${money(f.sold.fee)}</span></li>` : ""}</ul>${cur ? movers(tid) : ""}`], ["else", "Around you", `${cur && S.user && S.obj ? `<h3>What the board wanted</h3><ul class="aims">${S.obj.list.map(o => { const x = M.objStatus(o); return `<li><b>${esc(o.t)}</b><span class="${x[0] >= 0.8 ? "gt" : x[0] >= 0.45 ? "yt" : "rt"}">${esc(x[1])}</span></li>`; }).join("")}</ul><p>${confWord(S.mgr.conf)}</p>` : ""}<h3>Elsewhere</h3><ul class="aims">${Object.keys(f.H.eu).map(k => `<li><b>${esc(compAny(k))}</b><span>${esc(cname(f.H.eu[k][0]))}</span></li>`).join("")}${["eng.1", "esp.1", "ger.1", "ita.1", "fra.1"].filter(k => f.H.lg[k] && k !== u.lg).map(k => `<li><b>${esc(M.leagueName(k))}</b><span>${esc(cname(f.H.lg[k].ch))}</span></li>`).join("")}${lg.ts ? `<li><b>Top scorer in your league</b><span>${esc(lg.ts[1])}, ${lg.ts[3]}</span></li>` : ""}</ul>`]], "rv")}
+      ${panes("rev", [moneyBlock(f.y) ? ["money", "Prize money and income", moneyBlock(f.y)] : null, ["people", "The people", `<ul class="deals">${[[best, "Player of the season", p => (p.st.rt / p.st.ap).toFixed(2) + " average"], [sc, "Top scorer", p => plural(p.st.g, "goal")], [grow, "Young player", p => plural(p.st.ap, "match", "matches")]].filter(x => x[0]).map(x => `<li>${face(x[0], 56)}<div><b>${plink(x[0])}</b><span>${x[1]}</span></div><span>${x[2](x[0])}</span></li>`).join("")}${cur ? "" : [[u.best, "Player of the season", v => v.toFixed(2) + " average"], [u.top, "Top scorer", v => plural(v, "goal")]].filter(x => x[0]).map(x => `<li>${pl(x[0][0]) ? face(pl(x[0][0]), 56) : crest(tid, 44)}<div><b>${esc(x[0][1])}</b><span>${x[1]}</span></div><span>${x[2](x[0][2])}</span></li>`).join("")}${f.sign ? `<li>${pl(f.sign.p) ? face(pl(f.sign.p), 56) : crest(tid, 44)}<div><b>${esc(f.sign.n)}</b><span>Biggest signing</span></div><span>${f.sign.fee ? money(f.sign.fee) : "Free"}</span></li>` : ""}${f.sold ? `<li>${pl(f.sold.p) ? face(pl(f.sold.p), 56) : crest(tid, 44)}<div><b>${esc(f.sold.n)}</b><span>Biggest sale</span></div><span>${money(f.sold.fee)}</span></li>` : ""}</ul>${cur ? movers(tid) : ""}`], ["else", "Around you", `${u.aims ? `<h3>What the board wanted</h3><ul class="aims">${u.aims.map(o => { const x = [o[2], o[1]]; return `<li><b>${esc(o[0])}</b><span class="${x[0] >= 0.8 ? "gt" : x[0] >= 0.45 ? "yt" : "rt"}">${esc(x[1])}</span></li>`; }).join("")}</ul><p>${confWord(S.mgr.conf)}</p>` : ""}<h3>Elsewhere</h3><ul class="aims">${Object.keys(f.H.eu).map(k => `<li><b>${esc(compAny(k))}</b><span>${esc(cname(f.H.eu[k][0]))}</span></li>`).join("")}${["eng.1", "esp.1", "ger.1", "ita.1", "fra.1"].filter(k => f.H.lg[k] && k !== u.lg).map(k => `<li><b>${esc(M.leagueName(k))}</b><span>${esc(cname(f.H.lg[k].ch))}</span></li>`).join("")}${lg.ts ? `<li><b>Top scorer in your league</b><span>${esc(lg.ts[1])}, ${lg.ts[3]}</span></li>` : ""}</ul>`]], "rv")}
       <div class="bgo">${btn("share", "Make a share card", { c: "b2", d: { v: U.review.i } })}${btn("endreview", gone ? "Find a new club" : cur ? "On to the summer" : "Back", {})}</div></div>`;
   }
   function endView() { const S = M.S, t = totals(), last = stints().slice(-1)[0], tid = last ? last.tid : Object.keys(S.c)[0], by = {}; S.mgr.trophies.forEach(x => { by[compAny(x[1])] = (by[compAny(x[1])] || 0) + 1; });
     return `<main class="review"><section class="cover"><div class="in"><div class="ct"><p class="yr">${M.slabel(2026)} to ${M.slabel(2025 + M.MAX_SEASONS)}</p><h1 style="--fd:96px;--fp:calc((100vw - 40px) / ${(Math.max(8, S.mgr.n.length) * 0.5).toFixed(2)})">${esc(S.mgr.n)}</h1><p class="lead">Fifteen seasons, ${plural(t.clubs, "club")}, ${plural(t.p, "match", "matches")}, ${t.p ? Math.round(t.w / t.p * 100) : 0}% won and ${plural(t.tr, "trophy", "trophies")}.</p><p class="acts">${btn("share", "Make a share card", { d: { v: "career" } })}${btn("tostart", "Start a new career", { c: "b2" })}</p></div><div class="lone">${crest(tid, 240)}</div></div></section><div class="pg">${Object.keys(by).length ? `<section class="cups">${Object.keys(by).map(k => `<div>${CUP(64)}<b>${by[k] > 1 ? by[k] + " × " : ""}${esc(k)}</b></div>`).join("")}</section>` : ""}${timeline()}</div></main>`; }
   function jobsView() { const S = M.S, o = S.mgr.offers = (S.mgr.offers && S.mgr.offers.length ? S.mgr.offers : M.jobsFor(S.mgr.rep)).filter(t => club(t)), l = stints().slice(-1)[0];
-    return `<main class="start"><section class="cover off"><div class="in"><div class="ct"><h1 style="--fd:96px;--fp:60px">Out of<br>a job</h1><p class="lead">${l ? esc(cname(l.tid)) + " let you go" + (l.p ? ` after ${plural(l.p, "match", "matches")} and ${plural(l.w, "win")}` : "") + ". " : ""}${plural(o.length, "club")} would take you on now.</p></div>${l ? `<div class="lone">${crest(l.tid, 220)}</div>` : ""}</div></section><section class="pg jobs"><h2>Who still believes in you</h2><div class="picks">${o.map(t => { const c = club(t); return `<button type="button" class="pickrow" data-a="takejob" data-id="${t}"><span class="ps">${crest(t, 48)}</span><span class="pt"><b>${esc(c.n)}</b><span>${esc(M.leagueName(c.lg))}${played(t) ? ", " + M.ord(posOf(t)) + " now" : ""}. ${money(c.tb)} for transfers, best eleven ${Math.round(M.clubLevel(t))}.</span></span>${crest(t, 40)}</button>`; }).join("")}</div></section></main>`; }
+    return `<main class="start"><section class="cover off"><div class="in"><div class="ct"><h1 style="--fd:96px;--fp:60px">Out of<br>a job</h1><p class="lead">${l ? esc(cname(l.tid)) + " let you go" + (l.p ? ` after ${plural(l.p, "match", "matches")} and ${plural(l.w, "win")}` : "") + ". " : ""}${plural(o.length, "club")} would take you on now.</p>${S.mgr.sackedWhy ? `<p class="why0">${esc(S.mgr.sackedWhy)}</p>` : ""}</div>${l ? `<div class="lone">${crest(l.tid, 220)}</div>` : ""}</div></section><section class="pg jobs"><h2>Who still believes in you</h2><div class="picks">${o.map(t => { const c = club(t); return `<button type="button" class="pickrow" data-a="takejob" data-id="${t}"><span class="ps">${crest(t, 48)}</span><span class="pt"><b>${esc(c.n)}</b><span>${esc(M.leagueName(c.lg))}${played(t) ? ", " + M.ord(posOf(t)) + " now" : ""}. ${money(c.tb)} for transfers, best eleven ${Math.round(M.clubLevel(t))}.</span></span><i class="goa">Take over</i></button>`; }).join("")}</div></section></main>`; }
 
   // ---------------- share card ----------------
   function shareCard(v) {
@@ -4897,9 +5233,8 @@ const MCL = (() => {
     const sub = car ? `${plural(t.p, "match", "matches")}, ${t.w} won, ${t.d} drawn, ${t.l} lost` : `${cname(tid)}, ${M.slabel(f.y)}${f.row ? `, ${f.row[7]} points` : ""}`, sub2 = car ? cname(tid) : f.tro.length > (f.u.pos === 1 || f.tro.length ? 1 : 0) ? "Also won: " + list(f.tro.slice(1).map(x => compAny(x[1]))) : f.sign ? `Signing of the year: ${f.sign.n}` : "";
     const img = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
     return Promise.all([img("crests/" + tid + ".png"), img("overplay-wordmark.png"), document.fonts ? document.fonts.load("80px Anton") : 0]).then(([cr, wm]) => {
-      const c = cv.getContext("2d"); c.fillStyle = "#c3b2ff"; c.fillRect(0, 0, 1080, 1350); c.save(); c.translate(160, 430); c.scale(7.6, 7.6);
-      const P = new Path2D(SH); c.fillStyle = k.f; c.fill(P); c.fillStyle = k.s; c.fill(new Path2D("M3 39l16 10 3-4.600L6 34zM97 39L81 49l-3-4.600L94 34z")); c.strokeStyle = k.s; c.lineWidth = 4; c.stroke(new Path2D("M36 5c2 7 7 11 14 11s12-4 14-11")); c.fillStyle = "rgba(7,5,26,.1)"; c.fill(new Path2D("M27 60c6 8 7 20 5 32h-5zM73 56c-7 9-8 22-5 36h5z")); c.restore();
-      if (cr) c.drawImage(cr, 480, 640, 120, 120);
+      const c = cv.getContext("2d"); c.fillStyle = "#c3b2ff"; c.fillRect(0, 0, 1080, 1350);
+      c.fillStyle = k.f; c.beginPath(); c.arc(540, 730, 270, 0, 7); c.fill(); c.fillStyle = "#ffffff"; c.beginPath(); c.arc(540, 730, 246, 0, 7); c.fill(); if (cr) { const q = Math.min(330 / cr.width, 330 / cr.height); c.drawImage(cr, 540 - cr.width * q / 2, 730 - cr.height * q / 2, cr.width * q, cr.height * q); }
       c.fillStyle = INK; c.textBaseline = "alphabetic"; let fs = 190; do { c.font = `${fs}px Anton, Impact, sans-serif`; fs -= 6; } while (c.measureText(line).width > 940 && fs > 60); c.fillText(line, 70, 370);
       c.fillStyle = "#c3b2ff"; c.fillRect(0, 1060, 1080, 290); c.fillStyle = INK; const fit = (s, y, w0, sz) => { do { c.font = `${w0} ${sz}px Inter, system-ui, sans-serif`; sz -= 2; } while (c.measureText(s).width > 940 && sz > 20); c.fillText(s, 70, y); };
       fit(S.mgr.n, 1140, 800, 54); fit(sub, 1200, 500, 38); if (sub2) fit(sub2, 1250, 500, 34); fit("Career Mode, overplay.info", 1310, 600, 28);
@@ -4907,7 +5242,7 @@ const MCL = (() => {
       return new Promise(r => cv.toBlob(b => r({ b, url: URL.createObjectURL(b) }), "image/png"));
     });
   }
-  function openShare(v) { U.card = null; sheet("Share card", () => U.card ? `<h2>Your card</h2><img class="card" src="${U.card.url}" alt="Share card" width="1080" height="1350"><div class="acts">${navigator.canShare && safe(() => navigator.canShare({ files: [new File([U.card.b], "a.png", { type: "image/png" })] }), false) ? btn("sharego", "Share it", {}) : ""}<a class="b2" href="${U.card.url}" download="overplay-manager.png">Save the picture</a></div>` : `<h2>Your card</h2><div class="card load" aria-busy="true"></div>`); shareCard(v).then(r => { U.card = r; if (U.sheet) render(); }).catch(() => { closeSheet(); toast("The card could not be made in this browser."); }); }
+  function openShare(v) { U.card = null; sheet("Share card", () => U.card ? `<h2>Your card</h2><img class="card" src="${U.card.url}" alt="Share card" width="1080" height="1350"><div class="acts">${navigator.canShare && safe(() => navigator.canShare({ files: [new File([U.card.b], "a.png", { type: "image/png" })] }), false) ? btn("sharego", "Share it", {}) : ""}<a class="b2" href="${U.card.url}" download="overplay-career-mode.png">Save the picture</a></div>` : `<h2>Your card</h2><div class="card load" aria-busy="true"></div>`); shareCard(v).then(r => { U.card = r; if (U.sheet) render(); }).catch(() => { closeSheet(); toast("The card could not be made in this browser."); }); }
 
   // ================ COMMENTARY ================
   // {n} player, {s} his surname, {a} who made it, {g} goalkeeper, {c} his club, {o} the other club, {l} which side, {sc} the score.
@@ -5036,8 +5371,8 @@ const MCL = (() => {
 
   const bar0 = () => `<a class="lg" href="/" aria-label="Overplay"><img src="overplay-wordmark.png" alt="Overplay" height="16"></a><a class="bk" href="games">All games</a>`;
   function strip() {
-    const S = M.S, c = club(S.user.tid), today = M.userFxToday(), cnt = { team: ending().length, market: offers().length, club: mailN() };
-    return `<header class="bar"><div class="brand">${bar0()}</div>${btn("tab", crest(c.id, 30) + `<span><b>${esc(c.n)}</b><em>${esc(S.mgr.n)}</em></span>`, { c: "clb", d: { t: "today" }, l: c.n + ", Central" })}<p class="when"><b><i class="wdy">${wd(S.d)} </i>${M.fmtDate(S.d)}</b><span class="savemark">${savedTxt()}</span></p>${today ? "" : btn("skip", "Skip to", { c: "tx sk" })}${btn("advance", today ? "Match day" : "Continue", { c: "go" })}</header>
+    const S = M.S, c = club(S.user.tid), today = M.userFxToday(), cnt = { team: late() ? ending().length : 0, market: offers().length, club: mailN() };
+    return `<header class="bar"><div class="brand">${bar0()}</div>${btn("tab", crest(c.id, 30) + `<span><b>${esc(c.n)}</b><em>${esc(S.mgr.n)}</em></span>`, { c: "clb", d: { t: "today" }, l: c.n + ", Central" })}<p class="when"><b><i class="wdy">${wd(S.d)} </i>${dm(S.d)}<i class="yr1"> ${M.date(S.d).getUTCFullYear()}</i></b><span class="savemark${U.noSave || CL.bad ? " bad" : ""}">${savedTxt()}</span></p>${today ? "" : btn("skip", "Skip to", { c: "tx sk" })}${btn("advance", today ? "Match day" : "Continue", { c: "go" })}</header>
       <div class="mtabs"><nav class="gtabs" aria-label="Game">${TABS.map(t => `<button type="button" data-a="tab" data-t="${t[0]}"${U.tab === t[0] ? ' aria-current="page"' : ""}>${t[1]}${cnt[t[0]] ? `<i class="n">${cnt[t[0]]}</i>` : ""}</button>`).join("")}</nav>${SUBS[U.tab] ? subs(U.tab, U.sub[U.tab] || SUBS[U.tab][0][0]) : ""}</div>`;
   }
   // panels next to each other; on a phone one at a time, chosen with tabs
@@ -5045,10 +5380,11 @@ const MCL = (() => {
     items = items.filter(Boolean); const on = (U.pt || {})[id], cur = items.some(x => x[0] === on) ? on : items[0][0];
     return `<div class="panes ${c || ""}" data-id="${id}" style="--n:${items.length}"><div class="ptabs" role="group">${items.map(x => btn("ptab", x[4] || x[1], { c: "", d: { p: id, v: x[0] }, on: x[0] === cur })).join("")}</div>${items.map(x => `<section class="pn${x[0] === cur ? " on" : ""}${x[3] ? " " + x[3] : ""}" data-p="${x[0]}"><h2>${x[1]}</h2><div class="pb" data-sc="${id}-${x[0]}">${x[2]}</div></section>`).join("")}</div>`;
   }
-  const fill = (id, h, head, c) => `<section class="pn one ${c || ""}">${head || ""}<div class="pb" data-sc="${id}">${h}</div></section>`;
+  const fill = (id, h, head, c) => `<section class="pn one ${c || ""}">${head || ""}<div class="pb" data-sc="${id}"${id === "fix" ? ' data-me="1"' : ""}>${h}</div></section>`;
 
   // contracts that run out at the end of this season: a manager who misses this loses half a team
-  function ending() { const S = M.S; return S && S.user ? squad().filter(p => !p.own && !p.pre && p.ce != null && p.ce <= S.y).sort((a, b) => b.ovr - a.ovr) : []; }
+  function ending() { const S = M.S; return S && S.user ? squad().filter(p => !p.own).concat((S.c[S.user.tid].lo || []).map(pl).filter(p => p && p.own === S.user.tid)).filter(p => !p.pre && p.ce != null && p.ce <= S.y).sort((a, b) => b.ovr - a.ovr) : []; }
+  const late = () => M.date(M.S.d).getUTCMonth() <= 5;  // January to June: now it is urgent
   function openEnding() {
     U.talk = null; sheet("Contracts that end", () => { const l = ending(), S = M.S, c = club(S.user.tid); return `<div class="wh1"><h2 class="an">${l.length ? `${plural(l.length, "contract")} ${l.length > 1 ? "end" : "ends"} in June ${S.y + 1}` : "Nobody is running out"}</h2></div><p>${l.length ? `Without a new contract they leave for nothing. You can still pay ${money(Math.max(0, c.wb - M.wageBill(c.id)))} more a week.` : "Every player is under contract after this season."}</p><div class="pb endl" data-sc="ending"><ul class="deals">${l.map(p => { const w = M.renewDemand(p, c.id); return `<li>${face(p, 44)}<div><b>${plink(p, short(p.n))}</b><span>${p.pos}, ${M.age(p)}. Earns ${money(p.w)}, wants ${money(w.w)} a week for ${plural(w.y, "season")}</span></div>${ratep(p)}${btn("renew", "Renew", { c: "b", d: { id: p.id, l: 1 } })}</li>`; }).join("")}</ul></div>`; });
   }
@@ -5063,24 +5399,29 @@ const MCL = (() => {
   const kv = k => `--c:${esc(k.f)};--ct:${esc(k.t)};--cs:${esc(k.s)}`;
   const five = tid => { const l = M.S.fx.concat(M.S.oldFx || []).filter(f => f.hg != null && (f.h === tid || f.a === tid)).sort((a, b) => a.d - b.d).slice(-5).map(f => resOf(f, tid)).join(""); return l ? formDots(l) : '<span class="nof">No matches yet</span>'; };
   function duel(h, a, kk, nm, x) { return `<div class="duel">${[h, a].map((t, i) => `<div class="hf" style="${kv(kk[i])}"><span class="cd">${crest(t, 200)}</span><b style="--len:${Math.max(6, ...nm[i].split(" ").map(w => w.length))}">${esc(nm[i])}</b>${x ? x(t) : ""}</div>`).join("")}</div>`; }
+  function moodBox() {  // the dressing room, and what changed it lately
+    const l = squad(), v = l.reduce((a, p) => a + (isFinite(p.mor) ? p.mor : 60), 0) / (l.length || 1), low = l.filter(p => p.mor < 35).sort((a, b) => a.mor - b.mor), m = (M.S.mgr.mood || []).filter(x => x[0] > M.S.d - 45).slice(-3).reverse();
+    return `<h3>The dressing room</h3><p>${v >= 72 ? "The players are very happy." : v >= 58 ? "The mood is good." : v >= 45 ? "The mood is mixed." : "The mood is bad, and it shows on the pitch."}${low.length ? ` Unhappy: ${low.slice(0, 3).map(x => plink(x)).join(", ")}${low.length > 3 ? ` and ${low.length - 3} more` : ""}.` : ""}</p>${m.length ? `<ul class="pts moods">${m.map(x => `<li class="${x[1] > 0 ? "up" : x[1] < 0 ? "dn" : ""}">${esc(cap(x[2]))}<time>${dm(x[0])}</time></li>`).join("")}</ul>` : ""}`;
+  }
+  const dby = f => M.isDerby(f.h, f.a) ? '<i class="dby">Derby</i>' : "";
   function nextTile() {
     const S = M.S, tid = S.user.tid, f = M.nextUserFx();
     if (!f) return `<section class="tile next off"><div class="nx0"><h2>The season is over</h2><p>${M.slabel(S.y + 1)} starts on 1 July.</p>${btn("advance", "Continue", { c: "b" })}</div></section>`;
     const n = f.d - S.d, kk = P2D.kitPair(club(f.h), club(f.a)), f1 = f.first ? M.fxById(f.first) : null;
-    return `<section class="tile next">${duel(f.h, f.a, kk, [cname(f.h), cname(f.a)], five)}<div class="nx"><p><b>${esc(cap(stage(f)))}</b><span>${dlong(f.d)}, ${f.neutral ? "neutral ground" : f.h === tid ? "at home" : "away"}${n > 0 ? `, ${n === 1 ? "tomorrow" : "in " + n + " days"}` : ""}${f1 && f1.hg != null ? `. First leg ${f1.hg}–${f1.ag}` : ""}</span></p>${btn("scout", "Report", { c: "b2", d: { id: oppOf(f, tid) } })}${btn("advance", n > 0 ? "To match day" : "Play match", { c: "b" })}</div></section>`;
+    return `<section class="tile next">${duel(f.h, f.a, kk, [cname(f.h), cname(f.a)], five)}<div class="nx"><p><b>${esc(cap(stage(f)))}${dby(f)}</b><span>${dlong(f.d)}, ${f.neutral ? "neutral ground" : f.h === tid ? "at home" : "away"}${n > 0 ? `, ${n === 1 ? "tomorrow" : "in " + n + " days"}` : ""}${f1 && f1.hg != null ? `. First leg ${f1.hg}–${f1.ag}` : ""}</span></p>${btn("scout", "Report", { c: "b2", d: { id: oppOf(f, tid) } })}${btn("advance", n > 0 ? "To match day" : "Play match", { c: "b" })}</div></section>`;
   }
   function tableTile() { const S = M.S, c = club(S.user.tid), L = S.leagues[c.lg], t = M.leagueTable(c.lg); return `<section class="tile stand"><header><h2>${btn("go", esc(L.name), { c: "tl", d: { t: "fixtures", s: "tables" } })}</h2></header><div class="pb" data-sc="hubt" data-me="1"><table class="tb"><thead><tr><th></th><th class="l">Club</th><th>P</th><th>+/−</th><th>Pts</th></tr></thead><tbody>${t.map((x, j) => { const r = L.tbl[x], g = r[4] - r[5]; return `<tr${x === c.id ? ' class="me"' : ""}><td>${j + 1}</td><td class="l"><span class="cl">${crest(x, 20)}${esc(cname(x))}</span></td><td>${r[0]}</td><td>${g > 0 ? "+" + g : g}</td><td><b>${r[6]}</b></td></tr>`; }).join("")}</tbody></table></div></section>`; }
   function newsTile() { const l = tops(4); U.nw = l.length ? (U.nw || 0) % l.length : 0; return `<section class="tile nws" id="nws">${newsInner(l)}</section>`; }
   function newsInner(l) { const n = l[U.nw || 0]; if (!n) return `<div class="nt"><h3>News</h3><p>Quiet so far.</p></div>`; return `${newsPic(n, 1) || '<span class="np crs"></span>'}<div class="nt"><h3>${btn("news", esc(n.t), { c: "nh", d: { v: U.nw } })}</h3><p>${esc(n.b)}</p><div class="dotr">${l.map((x, i) => btn("nw", "", { c: "", d: { v: i }, on: i === U.nw, l: "Story " + (i + 1) })).join("")}<time>${dm(n.d)}</time></div></div>`; }
   function inboxTile() {
-    const j = todo(), u = mailN(), last = M.S.inbox[0], e = ending(), hot = e.length ? `<button type="button" class="hot" data-a="ending"><span><b>${plural(e.length, "contract")} ${e.length > 1 ? "end" : "ends"} in June ${M.S.y + 1}</b>${esc(list(e.slice(0, 2).map(p => short(p.n)).concat(e.length > 2 ? [plural(e.length - 2, "other")] : [])))} will leave for nothing.</span><i>Renew</i></button>` : "";
+    const j = todo(), u = mailN(), last = M.S.inbox[0], e = ending(), hot = e.length && late() ? `<button type="button" class="hot" data-a="ending"><span><b>${plural(e.length, "contract")} ${e.length > 1 ? "end" : "ends"} in June ${M.S.y + 1}</b>${esc(list(e.slice(0, 2).map(p => short(p.n)).concat(e.length > 2 ? [plural(e.length - 2, "other")] : [])))} will leave for nothing.</span><i>Renew</i></button>` : "";
     return `<section class="tile inb"><header><h2>${btn("go", "Inbox", { c: "tl", d: { t: "club", s: "messages" } })}</h2>${u ? `<i class="n">${u}</i>` : ""}</header>${hot}<div class="pb" data-sc="hubi">${j.length ? `<ul class="todo">${j.slice(0, 5).map(x => `<li><p>${esc(x.t)}</p>${btn(x.a, x.l, { c: "b2", d: x.d })}</li>`).join("")}</ul>` : ""}${M.S.inbox.filter(m => !mailLive(m)).slice(0, Math.max(0, 4 - j.length)).map(m => `<button type="button" class="ml sm2" data-a="mail" data-id="${m.i}"><span>${esc(m.f)}, ${dm(m.d)}</span><b>${esc(m.s)}</b></button>`).join("")}${j.length ? "" : last && !hot ? `<p class="mu">Nobody is waiting for an answer.</p>` : hot ? "" : `<p class="mu">No messages.</p>`}</div></section>`;
   }
   function calTile() {
     const S = M.S, tid = S.user.tid, by = {}; S.fx.forEach(f => { if (f.h === tid || f.a === tid) by[f.d] = f; }); const k = M.market();
-    return `<section class="tile cal"><header><h2>${btn("go", M.MONTHS_L[M.date(S.d).getUTCMonth()], { c: "tl", d: { t: "fixtures", s: "yours" } })}</h2><span>${k.open ? "Market closes " + dm(k.until) : "Market opens " + dm(k.next)}</span></header><ol class="days">${[0, 1, 2, 3, 4, 5, 6].map(i => { const d = S.d + i, f = by[d], o = f && oppOf(f, tid); return `<li class="${i ? "" : "now"}${f ? " mt" : ""}"><span>${wd(d)}</span><b>${M.date(d).getUTCDate()}</b>${f ? `${crest(o, 26)}<em>${f.neutral ? "N" : f.h === tid ? "H" : "A"}</em>` : ""}</li>`; }).join("")}</ol><ul class="nxt">${S.fx.filter(f => f.d > S.d && f.hg == null && (f.h === tid || f.a === tid)).sort((a, b) => a.d - b.d).slice(0, 4).map(f => { const o = oppOf(f, tid); return `<li><time>${dm(f.d)}</time>${crest(o, 20)}<b>${esc(cname(o))}</b><span>${f.neutral ? "Neutral" : f.h === tid ? "Home" : "Away"}</span></li>`; }).join("")}</ul></section>`;
+    return `<section class="tile cal"><header><h2>${btn("go", M.MONTHS_L[M.date(S.d).getUTCMonth()], { c: "tl", d: { t: "fixtures", s: "yours" } })}</h2><span>${k.open ? "Market closes " + dm(k.until) : "Market opens " + dm(k.next)}</span></header>${M.userFxToday() ? "" : btn("skip", "Skip", { c: "skp", l: "Skip ahead to a date" })}<ol class="days">${[0, 1, 2, 3, 4, 5, 6].map(i => { const d = S.d + i, f = by[d], o = f && oppOf(f, tid); return `<li class="${i ? "" : "now"}${f ? " mt" : ""}"><span>${wd(d)}</span><b>${M.date(d).getUTCDate()}</b>${f ? `${crest(o, 26)}<em>${f.neutral ? "N" : f.h === tid ? "H" : "A"}</em>` : ""}</li>`; }).join("")}</ol><ul class="nxt">${S.fx.filter(f => f.d > S.d && f.hg == null && (f.h === tid || f.a === tid)).sort((a, b) => a.d - b.d).slice(0, 4).map(f => { const o = oppOf(f, tid); return `<li><time>${dm(f.d)}</time>${crest(o, 20)}<b>${esc(cname(o))}</b><span>${f.neutral ? "Neutral" : f.h === tid ? "Home" : "Away"}</span></li>`; }).join("")}</ul></section>`;
   }
-  function boardTile() { const S = M.S, v = S.mgr.conf; return `<section class="tile brd"><header><h2>${btn("go", "Board", { c: "tl", d: { t: "club", s: "board" } })}</h2><span>Confidence ${v}</span></header><div class="meter" role="img" aria-label="Board confidence ${v} of 100"><i class="${tone(v, 55, 30)}" style="width:${v}%"></i></div><ul class="goals">${S.obj ? S.obj.list.slice().sort((a, b) => b.w - a.w).slice(0, 3).map(o => { const x = M.objStatus(o); return `<li class="${x[0] >= 0.8 ? "g" : x[0] >= 0.45 ? "y" : "r"}"><b>${esc(o.t)}</b><span>${esc(x[1])}</span></li>`; }).join("") : ""}</ul><dl class="bud"><div><dt>Transfer budget</dt><dd>${money(club(S.user.tid).tb)}</dd></div><div><dt>Free in wages, a week</dt><dd>${money(room())}</dd></div></dl></section>`; }
+  function boardTile() { const S = M.S, v = S.mgr.conf; return `<section class="tile brd"><header><h2>${btn("go", "Board", { c: "tl", d: { t: "club", s: "board" } })}</h2><span>Confidence ${v}</span></header><div class="meter" role="img" aria-label="Board confidence ${v} of 100"><i class="${tone(v, 55, 30)}" style="width:${v}%"></i></div>${S.mgr.why && S.mgr.why.length ? `<p class="why1">${esc(cap(S.mgr.why[0]))}.</p>` : ""}<ul class="goals">${S.obj ? S.obj.list.slice().sort((a, b) => b.w - a.w).slice(0, 3).map(o => { const x = M.objStatus(o); return `<li class="${x[0] >= 0.8 ? "g" : x[0] >= 0.45 ? "y" : "r"}"><b>${esc(o.t)}</b><span>${esc(x[1])}</span></li>`; }).join("") : ""}</ul><dl class="bud"><div><dt>Transfer budget</dt><dd>${money(club(S.user.tid).tb)}</dd></div><div><dt>Free in wages, a week</dt><dd>${money(room())}</dd></div></dl></section>`; }
   function todayView() { return `<div class="hub">${nextTile()}${newsTile()}${tableTile()}${inboxTile()}${calTile()}${boardTile()}</div>`; }
   setInterval(() => { if (U.screen !== "game" || U.tab !== "today" || U.sheet || U.pre || U.live || U.post || U.review || calm() || !M.S || !M.S.user) return; const e = $("#nws"); if (!e || e.matches(":hover") || e.contains(document.activeElement)) return; const l = tops(4); if (l.length < 2) return; U.nw = ((U.nw || 0) + 1) % l.length; e.innerHTML = newsInner(l); }, 8000);
 
@@ -5129,12 +5470,12 @@ const MCL = (() => {
 
   // ---------------- before the match: both teams, the report and the plan ----------------
   function preView() {
-    const S = M.S, f = M.userFxToday(), tid = S.user.tid, opp = oppOf(f, tid), R = scout(opp), A = S.user, same = samePlan(A.tac, R.plan), stake = safe(() => stakes(f, opp), ""), f1 = f.first ? M.fxById(f.first) : null, kk = P2D.kitPair(club(f.h), club(f.a)), s = U.prs || "rep"; fixUser(); const lu = M.userLineup(false);
+    const S = M.S, f = M.userFxToday(), tid = S.user.tid, opp = oppOf(f, tid), R = scout(opp), A = S.user, same = samePlan(A.tac, R.plan), stake = safe(() => stakes(f, opp), ""), f1 = f.first ? M.fxById(f.first) : null, kk = P2D.kitPair(club(f.h), club(f.a)), s = U.prs || "rep"; let way = "kick"; try { way = localStorage.getItem("opmgr-way") || "kick"; } catch (e) { } fixUser(); const lu = M.userLineup(false);
     const side = `<div class="stabs">${seg("prs", [["rep", "Report"], ["plan", "Your plan"]], s, {}, "Show")}</div>${s === "rep" ? `<p>${esc(oppLine(opp, R, 0))}</p>${report(R)}${R.plan && !same ? btn("useplan", "Play it this way", { c: "b2" }) : ""}${stake ? `<p class="mu">${esc(stake)}</p>` : ""}` : planList(A.tac, "tac")}`;
     const you = ["you", `Your line-up<small>${esc(A.form)}, ${avgXI(lu.slots)}</small>`, board({ form: A.form, slots: lu.slots, tid, quiet: 1 }), "brdp"], them = ["opp", `${esc(cname(opp))}<small>${esc(R.form)}, ${avgXI(R.xi)}</small>`, board({ form: R.form, slots: R.xi, tid: opp, quiet: 1 }), "brdp"];
-    return `<div class="pre"><header class="vsb"><div style="${kv(kk[0])}">${crest(f.h, 56)}<b>${esc(cname(f.h))}</b></div><p><strong>${esc(cap(stage(f)))}</strong><span>${dlong(f.d)}, ${f.neutral ? "neutral ground" : f.h === tid ? "at home" : "away"}${f1 && f1.hg != null ? `. First leg ${f1.hg}–${f1.ag}` : ""}</span></p><div style="${kv(kk[1])}"><b>${esc(cname(f.a))}</b>${crest(f.a, 56)}</div></header>
+    return `<div class="pre"><header class="vsb"><div style="${kv(kk[0])}">${crest(f.h, 56)}<b>${esc(cname(f.h))}</b></div><p><strong>${esc(cap(stage(f)))}${dby(f)}</strong><span>${dlong(f.d)}, ${f.neutral ? "neutral ground" : f.h === tid ? "at home" : "away"}${f1 && f1.hg != null ? `. First leg ${f1.hg}–${f1.ag}` : ""}</span></p><div style="${kv(kk[1])}"><b>${esc(cname(f.a))}</b>${crest(f.a, 56)}</div></header>
       ${panes("pre", (f.h === tid ? [you, them] : [them, you]).concat([["side", "Report and plan", side, "sidep"]]), "p3")}
-      <div class="acts4">${btn("kick", "<b>Play match</b><span>Watch it from above</span>", { c: "big" })}${btn("pregoto", "<b>Team management</b><span>Line-up and tactics</span>", { c: "" })}${btn("instant", "<b>Just the result</b><span>Your plan, no watching</span>", { c: "" })}${btn("preback", "<b>Back</b><span>Central</span>", { c: "" })}</div></div>`;
+      <div class="acts4 fv5">${btn("kick", "<b>Play match</b><span>Watch it from above</span>", { c: way === "slow" ? "" : "big" })}${btn("slow", "<b>Slow simulation</b><span>Minute by minute, with your decisions</span>", { c: way === "slow" ? "big" : "" })}${btn("instant", "<b>Just the result</b><span>Your plan, no watching</span>", { c: "" })}${btn("pregoto", "<b>Team management</b><span>Line-up and tactics</span>", { c: "" })}${btn("preback", "<b>Back</b><span>Central</span>", { c: "" })}</div></div>`;
   }
   function mdayView() { const S = M.S, f = M.userFxToday(), opp = oppOf(f, S.user.tid); return `<header class="bar md">${btn("mdback", "Back to the match", { c: "b2" })}<p class="mdt">${crest(S.user.tid, 26)}<b>Your team against ${esc(cname(opp))}</b>${crest(opp, 26)}</p>${btn("kick", "Play match", { c: "go" })}</header><div class="scr">${teamCore()}</div>`; }
 
@@ -5150,7 +5491,7 @@ const MCL = (() => {
   // ---------------- Season ----------------
   function newsView() {
     const f = U.newsf || "all", T = { all: "Top stories", mine: "Your club", transfers: "Transfers", result: "Results", title: "Trophies", awards: "Awards", coach: "Coaches", injury: "Injuries" }, me = M.S.user.tid, n = f === "all" ? tops(30) : news().filter(x => f === "mine" ? (x.tids || x.c || []).includes(me) : x.g === f).slice(0, 50), i = Math.min(U.nsel || 0, n.length - 1);
-    return `<div class="chs">${Object.keys(T).map(k => btn("newsf", T[k], { c: "", d: { v: k }, on: f === k })).join("")}</div>${n.length ? `<div class="nwv">${story(n[i], 1)}<section class="pn"><div class="pb" data-sc="news-${f}"><ul class="nls">${n.map((x, j) => `<li>${btn("nsel", `${newsPic(x)}<span><b>${esc(x.t)}</b><time>${dm(x.d)}</time></span>`, { c: "", d: { v: j }, on: j === i })}</li>`).join("")}</ul></div></section></div>` : fill("news0", `<p class="none">Nothing of this kind yet.</p>`)}`;
+    return `<div class="chs">${Object.keys(T).map(k => btn("newsf", T[k], { c: "", d: { v: k }, on: f === k })).join("")}</div>${n.length ? `<div class="nwv">${story(n[i], 1)}<section class="pn"><div class="pb" data-sc="news-${f}"><ul class="nls">${n.map((x, j) => `<li>${btn("nsel", `${newsPic(x) || '<span class="np crs"></span>'}<span><b>${esc(x.t)}</b><time>${dm(x.d)}</time></span>`, { c: "", d: { v: j }, on: j === i })}</li>`).join("")}</ul></div></section></div>` : fill("news0", `<p class="none">Nothing of this kind yet.</p>`)}`;
   }
 
   // ---------------- keyboard: arrows move, Enter opens, Esc goes back ----------------
@@ -5205,7 +5546,7 @@ const MCL = (() => {
   function pside(p) {
     const S = M.S, L = [], me = S.user && p.tid === S.user.tid; if (p.ya || !S.user) return "";
     if (!me) { const i = p.tid ? interest(p) : 2, v = view(p), w = (i === 2 ? v.why : v.bad)[0]; if (p.tid && !p.own) L.push(["Price", `<b>${money(askOf(p))}</b>`]); L.push(["Would he come?", `<b class="${["rt", "yt", "gt"][i]}">${["No", "Perhaps", "Yes"][i]}</b>`]); if (w) L.push(["", esc(cap(w))]); }
-    if (p.tid) L.push(["Wage a week", `<b>${money(p.w)}</b>`]); L.push([p.own ? "Loan" : "Contract", `<b>${contract(p).replace("On loan to ", "until ")}</b>`]); if (me) L.push(["Role", `<b>${ROLE[p.role == null ? 2 : p.role]}</b>`], ["Fitness", `<b>${Math.round(isFinite(p.fit) ? p.fit : 100)}%</b>`]);
+    if (p.tid) L.push(["Wage a week", `<b>${money(p.w)}</b>`]); L.push([p.own ? "Loan" : "Contract", `<b>${contract(p).replace("On loan to ", "until ")}</b>`]); if (me) L.push(["Role", `<b>${ROLE[p.role == null ? 2 : p.role]}</b>`]); if (me && p.prom) { const g = (M.countGames(), club(p.tid)._games || 0) - p.prom.g, x = g > 0 ? Math.round((p.st.mn - p.prom.mn) / (g * 90) * 100) : null, need = Math.round(M.ROLE_MIN[p.prom.r] * 100); L.push(["You promised", `<b>${need}% of the minutes</b>`]); if (x != null && isFinite(x)) L.push(["So far", `<b class="${x >= need * 0.9 ? "gt" : x >= need * 0.6 ? "yt" : "rt"}">${Math.max(0, Math.min(100, x))}%</b>`]); } if (me) L.push(["Fitness", `<b>${Math.round(isFinite(p.fit) ? p.fit : 100)}%</b>`]);
     return `<div class="pside">${L.map(x => x[0] ? `<div class="ar"><span>${x[0]}</span>${x[1]}</div>` : `<p>${x[1]}</p>`).join("")}</div>`;
   }
   const strip2 = p => { const st = p.st, gk = p.pos === "GK"; return `<h4 class="h4">This season</h4><div class="sst">${[["Matches", st.ap], gk ? ["Clean sheets", st.cs] : ["Goals", st.g], gk ? ["Conceded", st.gc == null ? "–" : st.gc] : ["Assists", st.a], ["Average", st.ap ? (st.rt / st.ap).toFixed(2) : "–"]].filter(x => x[0] !== "Conceded" || x[1] !== "–").map(x => `<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join("")}</div>`; };
@@ -5242,13 +5583,13 @@ const MCL = (() => {
       if (K.st === "listed" && !p.tl || K.st === "loan" && !p.ll || K.st === "free" && p.tid || K.st === "ending" && (!p.tid || p.own || p.ce > S.y)) return;
       if (q || K.show === "any" || K.st === "free") { out.push(p); return; } if (p.own || !p.tid) return;
       if (K.show === "young") { if (a <= 21 && potR(p)[1] >= lv - 2) out.push(p); return; } if (K.show === "start") { if (bestOf(p, best).d >= 1) out.push(p); return; }
-      if (p.ovr < lv - 10 && !flt) return; const v = M.value(p); if (v * 0.7 <= tb && p.w <= Math.max(rm, 1) * 1.6 && askOf(p) <= tb && interest(p) >= 1) out.push(p); else if (p.ovr >= lv - 6 && v <= Math.max(tb * 2.5, 2e7) || flt) rest.push(p);
+      if (p.ovr < lv - 10 && !flt) return; const v = M.value(p); if (v * 0.7 <= tb && p.w <= Math.max(rm, 1) * 1.6 && askOf(p) <= tb && interest(p) >= 1 && !priceOf(p).no) out.push(p); else if (p.ovr >= lv - 6 && v <= Math.max(tb * 2.5, 2e7) || flt) rest.push(p);
     });
     const by = K.show === "young" ? (a, b) => potR(b)[1] - potR(a)[1] || b.ovr - a.ovr : (a, b) => b.ovr - a.ovr || M.age(a) - M.age(b); out.sort(by); if (K.show === "fit" && !q && out.length < 40) out.push(...rest.sort(by).slice(0, 40 - out.length));  // never an empty page: the next best to save up for
     return { best, ps: out };
   }
   function ptable(ps, st, act, best) {
-    const w = p => p.tid ? interest(p) : 2, cols = [["s", "", star2, "sx"], ["pos", "Pos", p => p.pos + (also(p).length ? `<small>${also(p).join(" ")}</small>` : ""), "ps1", p => -M.POS.indexOf(p.pos)], ["n", "Name", p => `<span class="wh">${face(p, 28)}<span class="nm"><b>${esc(p.n)}</b>${p.gen ? "<i class=\"mk\">Generated</i>" : ""}<span class="sm">${posn(p)}, ${M.age(p)}, ${p.tid ? esc(cname(p.tid)) : "no club"}</span></span></span>`, "l", p => p.n, 1], ["age", "Age", p => M.age(p), "w1", p => M.age(p)], ["ovr", "Ovr", p => nbox(p.ovr), "", p => p.ovr], ["pot", "Could reach", pot, "w1", p => potR(p)[1]], ["cl", "Club", p => p.tid ? `<span class="cl">${crest(p.tid, 20)}${esc(cname(p.tid))}</span>` : "No club", "l w1", p => p.tid ? cname(p.tid) : "", 1],
+    const w = p => p.tid ? interest(p) : 2, cols = [["s", "", star2, "sx"], ["pos", "Pos", p => p.pos + (also(p).length ? `<small>${also(p).join(" ")}</small>` : ""), "ps1", p => -M.POS.indexOf(p.pos)], ["n", "Name", p => `<span class="wh">${face(p, 28)}<span class="nm">${btn("player", esc(p.n), { c: "pnb", d: { id: p.id } })}${p.gen ? "<i class=\"mk\">Generated</i>" : ""}<span class="sm">${posn(p)}, ${M.age(p)}, ${p.tid ? esc(cname(p.tid)) : "no club"}</span></span></span>`, "l", p => p.n, 1], ["age", "Age", p => M.age(p), "w1", p => M.age(p)], ["ovr", "Ovr", p => nbox(p.ovr), "", p => p.ovr], ["pot", "Could reach", pot, "w1", p => potR(p)[1]], ["cl", "Club", p => p.tid ? `<span class="cl">${crest(p.tid, 20)}${esc(cname(p.tid))}</span>` : "No club", "l w1", p => p.tid ? cname(p.tid) : "", 1],
       ["price", "Price", p => p.own ? "On loan" : p.tid ? money(askOf(p)) : "Free", "", p => askOf(p)], ["w", "Wage", p => money(p.w), "w3", p => p.w], ["ce", "Contract", p => p.tid ? "Jun " + (p.ce + 1) : "–", "w3", p => p.ce || 0], ["vs", "Against yours", p => { const x = bestOf(p, best), v = x.v, d = x.d; return d == null ? "–" : `<b class="${d > 0 ? "gt" : d < 0 ? "rt" : ""}">${d > 0 ? "+" + d : d === 0 ? "=" : "−" + -d}</b> ${esc(surname(v.p.id))}`; }, "l w2", p => { const d = bestOf(p, best).d; return d == null ? -99 : d; }], ["in", "Would he come?", p => `<b class="${["rt", "yt", "gt"][w(p)]}">${["No", "Perhaps", "Yes"][w(p)]}</b>`, "l w1", p => w(p)]];
     return `<table class="tb dt2 mk2">${thead(cols, st, act)}<tbody>${sorter(cols, st, ps).slice(0, U.mk.n).map(p => `<tr data-a="player" data-id="${p.id}">${cols.map(c => `<td class="${c[3] || ""}">${c[2](p)}</td>`).join("")}</tr>`).join("")}</tbody></table>${ps.length > U.mk.n ? `<p class="acts">${btn("more", "Show 40 more", { c: "b2" })}</p>` : ""}`;
   }
@@ -5278,7 +5619,7 @@ const MCL = (() => {
     const T = U.talk, p = pl(T.id), S = M.S, c = club(S.user.tid), of = T.oid ? offer(T.oid) : null; if (!p) return "<p>These talks are over.</p>"; const L = T.log.map(x => x.concat([p.n])), own = p.tid === c.id, info = [["Team", p.tid ? esc(cname(p.tid)) : "No club"], ["Earns", p.tid ? money(p.w) + " a week" : "–"], ["Contract", contract(p)]].concat(of && of.fee ? [["Agreed sum", money(of.fee)]] : []);
     if (of && (of.type === "loan" || of.type === "ltb")) return paper({ t: "Loan agreement", com: `${esc(cname(of.from))} agree. ${esc(p.n)} is yours until the end of the season.`, p, info, crest: p.tid, signed: T.done, body: buds() + line2("You pay of his wage", `${of.pct}%, ${money(p.w * of.pct / 100)} a week`) + (of.type === "ltb" ? line2("Price in June", money(of.buy)) : "") + talkLog(L), foot: T.done ? btn("close", "Back", { c: "b2" }) : btn("terms", "Sign the loan", {}) });
     const d = M.renewDemand(p, c.id), bill = M.wageBill(c.id) + T.w - (own ? p.w : 0), need = d.w * (1 + (T.role - d.role) * 0.06) * (Math.abs(T.y - d.y) >= 2 ? 1.06 : 1), left = 3 - T.tries, why = bill > c.wb ? `That breaks the wage budget by ${money(bill - c.wb)} a week.${M.budgetRange().hi ? " " + btn("mvopen", "Move money from transfers", { c: "tx" }) : ""}` : T.w >= need * 0.97 ? "He should sign this." : T.w >= need * 0.85 ? "He might sign, or ask for more." : "He will turn this down.";
-    return paper({ t: own ? "New contract" : "Contract offer", sect: "Contract now", by: "His agent", com: `He wants about ${money(d.w)} a week for ${plural(Math.max(d.y, T.lo || 1), "season")}, as ${["a key player", "a regular starter", "a rotation player", "a backup", "a prospect"][d.role] || "a squad player"}.`, p, info, crest: p.tid, signed: T.done && T.ok, body: buds() + `<h3>Your terms</h3>` + talkLog(L) + (T.done ? "" : pick("w", "Wage a week", money(T.w), { on: 1, type: 1 }) + pick("y", "Until", "June " + (T.base + T.y)) + pick("role", "Role", ROLE[T.role], { act: "cyc" }) + `<p class="cons"><b>${why}</b> ${left < 3 ? `${plural(Math.max(1, left), "offer")} left before he walks away.` : ""}</p>`), foot: T.done ? btn("close", T.ok ? "Done" : "Back", {}) : btn("terms", "Submit offer", { off: bill > c.wb }) });
+    return paper({ t: own ? "New contract" : "Contract offer", sect: "Contract now", by: "His agent", com: own && T.done && T.ok ? `${esc(p.n)} has signed until June ${p.ce + 1}.` : own && p.rn > S.d - 120 ? `He signed a new contract on ${dm(p.rn)} and is happy with it. There is no hurry.` : `He wants about ${money(d.w)} a week for ${plural(Math.max(d.y, T.lo || 1), "season")}, as ${["a key player", "a regular starter", "a rotation player", "a backup", "a prospect"][d.role] || "a squad player"}.`, p, info, crest: p.tid, signed: T.done && T.ok, body: buds() + `<h3>Your terms</h3>` + talkLog(L) + (T.done ? "" : pick("w", "Wage a week", money(T.w), { on: 1, type: 1 }) + pick("y", "Until", "June " + (T.base + T.y)) + pick("role", "Role", ROLE[T.role], { act: "cyc" }) + `<p class="cons"><b>${why}</b> ${left < 3 ? `${plural(Math.max(1, left), "offer")} left before he walks away.` : ""}</p>`), foot: T.done ? btn("close", T.ok ? "Done" : "Back", {}) : btn("terms", "Submit offer", { off: bill > c.wb }) });
   }
   function counterSheet() { const o = offer(U.talk.oid), p = pl(o.pid), c = club(M.S.user.tid); return paper({ t: "Their price", com: `You offered ${money(o.fee)}. ${esc(cname(o.from))} want ${money(o.counter)}.`, by: "Their answer", p, crest: o.from, info: [["Team", esc(cname(o.from))], ["Type", "Buy"], ["You offered", money(o.fee)], ["They want", money(o.counter)]], body: buds() + `<p class="cons"><b>${o.counter > c.tb ? `You are ${money(o.counter - c.tb)} short.` : `Leaves ${money(c.tb - o.counter)}.`}</b> Next you agree terms with the player.</p>`, foot: btn("okcounter", `Pay ${money(o.counter)}`, { off: o.counter > c.tb }) + btn("drop", "Walk away", { c: "b2" }) }); }
   function inSheet() {
@@ -5320,13 +5661,29 @@ const MCL = (() => {
   }
   // the graph with both names: your own side is not always on the left, so each half says whose it is
   const onTop = (Q, m, k, W0, f, t) => W0 ? `<h3 class="momh">Who is on top${[f.h, f.a].map((c, i) => `<span style="--c:${esc(k[i].n)}">${esc(cname(c))}</span>`).join("")}</h3>${momSVG(Q, m, k, W0)}` : `<h3>${t || "Who is on top"}</h3><div class="momw"><p style="--c:${esc(k[0].n)}">${esc(cname(f.h))}</p>${momSVG(Q, m, k, W0)}<p class="dn" style="--c:${esc(k[1].n)}">${esc(cname(f.a))}</p></div>`;
-  function startLive() {
-    const S = M.S, f = M.userFxToday(); if (!f) return;
+  const LK = "opmgr-live", dropLive = () => { try { localStorage.removeItem(LK); } catch (e) { } };
+  function keepLive() {
+    const L = U.live, S = M.S; if (!L || !S) return; const add = (Q, e) => { const x = line(L.m, e); if (x && !x.hide) { x.m = e.m; x.s = e.s; Q.feed.push(x); } }, Q = Object.assign({}, L.Q, { f: 0, feed: L.Q.feed.slice(), shots: L.Q.shots.map(x => Object.assign({}, x, { hid: 0 })) });
+    if (L.slow) L.slow.todo.forEach(e => { if (!e.told) add(Q, e); }); L.hold.forEach(e => add(Q, e)); const kk = k => Object.assign({}, k, { pic: 0, gpic: 0 });
+    safe(() => localStorage.setItem(LK, JSON.stringify({ id: S.id, i: L.m.f.i, d: S.d, m: M.packMatch(L.m), o: L.others.map(o => M.packMatch(o.m)), Q, sl: L.slow ? 1 : 0, mem: L.slow ? L.slow.mem : 0, brk: L.brk || L.next || L.slow && L.slow.brk || "", so: L.so ? { st: L.so.st, order: L.so.order, log: L.so.log.map(kk), over: L.so.over || 0 } : 0 })), 0);
+  }
+  function pickUpLive() {
+    let k = null; try { k = JSON.parse(localStorage.getItem(LK) || "null"); } catch (e) { } const S = M.S, f = S.user && M.userFxToday(); if (!k || k.id !== S.id) return false; if (!f || f.i !== k.i || S.d !== k.d) { dropLive(); return false; }
+    const others = (k.o || []).map(j => safe(() => M.unpackMatch(j), null)).filter(Boolean).map(m => ({ m, fin: false })), m = safe(() => M.unpackMatch(k.m), null); if (!m) { dropLive(); return false; }
+    const side = f.h === S.user.tid ? 0 : 1, Q = Object.assign(k.Q, { f }), L = liveState(m, Q, side, others, !!k.sl); L.pause = true; if (L.slow && k.mem) L.slow.mem = k.mem; others.forEach(o => { if (o.m.done) { o.fin = true; M.finishMatch(o.m); } });
+    if (m.phase === "pens") L.so = k.so ? Object.assign({ wait: 900 }, k.so) : { st: "order", order: M.takers(m, side).slice(), log: [], wait: 900 }; else L.brk = k.brk && k.brk !== "pens" ? k.brk : m.min === 45 && !m.et ? "ht" : m.min === 90 && m.et ? "et" : m.min === 105 ? "etht" : "";
+    if (m.done) { finishLive(); return true; } render(true); toast(L.brk || L.so && L.so.st === "order" ? "Your match goes on where you left it." : `You left at ${m.min}'. Press Play to go on.`); return true;
+  }
+  function startLive(slow) {
+    const S = M.S, f = M.userFxToday(); if (!f || pickUpLive()) return; saveNow();
     const side = f.h === S.user.tid ? 0 : 1, Q = newLog(f, side), m = M.startMatch(f);
     const others = M.todayFx().filter(x => x !== f && x.c === f.c).slice(0, 12).map(x => ({ m: M.startMatch(x), fin: false }));
+    liveState(m, Q, side, others, slow); try { localStorage.setItem("opmgr-way", slow ? "slow" : "kick"); } catch (e) { }
+    track("game_start", { val: slow ? "slow" : "2d" }); SND.whistle(1); keepLive(); render(true);
+  }
+  function liveState(m, Q, side, others, slow) {
     let mode = "key", sp = 1; try { mode = localStorage.getItem("opmgr-speed") || "key"; sp = +localStorage.getItem("opmgr-x") === 2 ? 2 : 1; } catch (e) { } if (mode === "fast") mode = "goals"; if (!PER[mode]) mode = "key";
-    U.live = { m, Q, side, mode, sp, pause: false, acc: 0, last: 0, shown: [0, 0], others, k: P2D.kitsFor(m), panel: phone() ? "pitch" : "story", call: "", wait: 0, lines: 0, hold: [] }; said = said.slice(-20); U.pre = false; U.mday = 0; U.sel = null; U.sheet = null;
-    track("game_start", { val: "2d" }); render(true);
+    U.live = { m, Q, side, mode, sp, pause: false, acc: 0, last: 0, others, k: P2D.kitsFor(m), shown: m.sc.slice(), panel: phone() && !slow ? "pitch" : "story", call: "", wait: 0, lines: 0, hold: [] }; if (slow) { m.askPen = true; U.live.slow = newSlow(U.live); } said = said.slice(-20); U.pre = false; U.mday = 0; U.sel = null; U.sheet = null; return U.live;
   }
   const lk = s => U.live.k[s];
   const clock = m => m.phase === "pens" ? "Penalties" : m.done ? (m.pens ? "Penalties " + m.pens[0] + "–" + m.pens[1] : m.et ? "After extra time" : "Full-time") : U.live && U.live.brk ? BRK[U.live.brk][0] : m.min + "'" + (m.et ? ", extra time" : "");
@@ -5334,10 +5691,10 @@ const MCL = (() => {
   const MODES = [["full", "Full match"], ["key", "Key moments"], ["goals", "Goals only"]], PER = { full: 1200, key: 125, goals: 65 }, SHOWN = { full: 0.04, key: 0.1, goals: 9 };
   function liveView() {
     const L = U.live, m = L.m, f = m.f, full = L.brk || L.so;
-    return `<section class="lv${full ? " still" : ""}${L.so && L.so.st === "kick" ? " pens" : ""}" aria-label="Match" data-panel="${L.panel}"><header class="sb"><div>${crest(f.h, 40)}<b>${esc(cname(f.h))}</b><i style="background:${esc(lk(0).f)};border-color:${esc(lk(0).s)}"></i></div><p><strong id="lsc" aria-live="polite"></strong><span id="lmin"></span></p><div class="r"><i style="background:${esc(lk(1).f)};border-color:${esc(lk(1).s)}"></i><b>${esc(cname(f.a))}</b>${crest(f.a, 40)}</div></header>
-      ${L.so ? shootView() : L.brk ? breakView() : `<div class="mid"><aside class="ownp" id="lown" aria-label="Players and tactics"></aside><div class="stage"><p id="lcall" role="status"></p><div class="cv"><canvas id="pitch2d" role="img" aria-label="The match from above"></canvas><div id="lgoal" hidden></div></div></div>
+    return `<section class="lv${L.slow && !full ? " slow" : ""}${full ? " still" : ""}${L.so && L.so.st === "kick" ? " pens" : ""}" aria-label="Match" data-panel="${L.panel}">${liveHead(L)}
+      ${L.so ? shootView() : L.brk ? breakView() : L.slow ? slowView() : `<div class="mid"><aside class="ownp" id="lown" aria-label="Players and tactics"></aside><div class="stage"><p id="lcall" role="status"></p><div class="cv"><canvas id="pitch2d" role="img" aria-label="The match from above"></canvas><div id="lgoal" hidden></div></div></div>
       <aside><div id="lmom"></div><div class="ltabs" role="group" aria-label="Match information">${(phone() ? [["pitch", "Pitch"]] : []).concat([["story", "Story"], ["stats", "Stats"], ["duels", "Tactics"], ["men", "Players"]], L.others.length ? [["other", "Other games"]] : []).map(x => btn("lpanel", x[1], { c: "", d: { v: x[0] }, on: L.panel === x[0] })).join("")}</div><div id="lpan" class="lpan"></div></aside></div>
-      <div class="lc"><div class="quick" id="lquick"></div><div class="ctl"><div id="lplay"></div>${seg("lmode", MODES, L.mode, {}, "What you watch")}${btn("lx2", `<span>Speed&nbsp;</span>${L.sp}×`, { c: "b2 lx2", on: L.sp === 2, l: "Speed, now " + L.sp + "×" })}<label class="spd"><select data-k="lmode" aria-label="What you watch">${MODES.map(x => `<option value="${x[0]}"${x[0] === L.mode ? " selected" : ""}>${x[1]}</option>`).join("")}</select></label>${btn("lchange", "Subs<span>&nbsp;and tactics</span>", { c: "b2", l: "Subs and tactics" })}${btn("lshape", "Team lines", { c: "b2 lsh", on: L.lines })}${btn("lend", "Skip<span> to the end</span>", { c: "tx", l: "Skip to the end" })}</div></div>`}
+      <div class="lc"><div class="quick" id="lquick"></div><div class="ctl"><div id="lplay"></div>${seg("lmode", MODES, L.mode, {}, "What you watch")}${btn("lx2", `<span>Speed&nbsp;</span>${L.sp}×`, { c: "b2 lx2", on: L.sp === 2, l: "Speed, now " + L.sp + "×" })}<label class="spd"><select data-k="lmode" aria-label="What you watch">${MODES.map(x => `<option value="${x[0]}"${x[0] === L.mode ? " selected" : ""}>${x[1]}</option>`).join("")}</select></label>${btn("lchange", "Subs<span>&nbsp;and tactics</span>", { c: "b2", l: "Subs and tactics" })}${btn("lshout", "Shout", { c: "b2 shb" })}${btn("lshape", "Team lines", { c: "b2 lsh", on: L.lines })}${sndBtn()}${btn("lend", "Skip<span> to the end</span>", { c: "tx", l: "Skip to the end" })}</div></div>`}
       ${L.menu ? `<div class="veil" data-a="lresume"></div><section class="sheet wide dk" role="dialog" aria-modal="true" aria-label="Subs and tactics"><button type="button" class="x" data-a="lresume">Back to the match</button><div class="sheet-in">${benchView()}</div></section>` : ""}</section>`;
   }
   function momSVG(Q, m, k, W0) {
@@ -5369,7 +5726,7 @@ const MCL = (() => {
   const manRow = (x, m, s) => { const p = pl(x.id), o = m.t[s].on[x.id]; return p ? `<li><span class="nm"><b>${esc(short(p.n))}</b>${x.g ? `<em>${plural(x.g, "goal")}</em>` : ""}${x.a ? `<em>${plural(x.a, "assist")}</em>` : ""}${o && o.yc ? '<i class="yc" role="img" aria-label="Booked"></i>' : ""}${o && o.out != null ? `<em class="off">off ${o.out}'</em>` : ""}</span>${energy(x.st)}${mrate(x.r)}</li>` : ""; };
   function breakView() {
     const L = U.live, m = L.m, R = M.report(m), nm = [cname(m.f.h), cname(m.f.a)], b = BRK[L.brk], bp = R.best && pl(R.best.id), mp = R.mvp && pl(R.mvp.id), star = (p, x, t) => p ? `<li>${face(p, 48)}<div><b>${esc(p.n)}</b><span>${t}: ${esc(x.why)}</span></div></li>` : "";
-    return `<div class="ovl"><div class="wn"><header><h1>${b[0]}</h1><div class="gl"><ul>${goalsOf(L.Q, 0)}</ul><ul>${goalsOf(L.Q, 1)}</ul></div></header>${panes("brk", [["num", "The numbers", rows(R.stats, L.k) + onTop(L.Q, m, L.k, 0, m.f)], ["say", "What works", `${R.good.length ? `<ul class="pts ok">${R.good.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="mu">Nothing stands out yet.</p>`}<h3>What does not</h3>${R.bad.length ? `<ul class="pts no">${R.bad.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="mu">No clear problem.</p>`}<ul class="deals">${star(bp, R.best, "Your best")}${mp && mp !== bp ? star(mp, R.mvp, "Best on the pitch") : ""}</ul>`], ["men", "Players", [L.side, 1 - L.side].map(s => `<div class="men1"><h3>${esc(nm[s])}</h3><ul>${R.players[s].map(x => manRow(x, m, s)).join("")}</ul></div>`).join("")]])}<div class="bgo">${btn("lgo", b[1], { c: "b" })}${btn("lchange", "Subs and tactics", { c: "b2" })}</div></div></div>`;
+    return `<div class="ovl"><div class="wn"><header><h1>${b[0]}</h1><div class="gl"><ul>${goalsOf(L.Q, 0)}</ul><ul>${goalsOf(L.Q, 1)}</ul></div></header>${panes("brk", [["num", "The numbers", rows(R.stats, L.k) + onTop(L.Q, m, L.k, 0, m.f)], ["say", "What works", `${R.good.length ? `<ul class="pts ok">${R.good.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="mu">Nothing stands out yet.</p>`}<h3>What does not</h3>${R.bad.length ? `<ul class="pts no">${R.bad.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="mu">No clear problem.</p>`}<ul class="deals">${star(bp, R.best, "Your best")}${mp && mp !== bp ? star(mp, R.mvp, "Best on the pitch") : ""}</ul>`], ["men", "Players", [L.side, 1 - L.side].map(s => `<div class="men1"><h3>${esc(nm[s])}</h3><ul>${R.players[s].map(x => manRow(x, m, s)).join("")}</ul></div>`).join("")]])}${halfTalk()}<div class="bgo">${btn("lgo", b[1], { c: "b" })}${btn("lchange", "Subs and tactics", { c: "b2" })}</div></div></div>`;
   }
 
   // ---------------- the shoot-out ----------------
@@ -5408,7 +5765,7 @@ const MCL = (() => {
   let raf = 0, ival = 0;
   function liveBind() {
     const L = U.live; clearInterval(ival); cancelAnimationFrame(raf);
-    document.documentElement.classList.toggle("mg-lock", !!L.menu); const cv = $("#pitch2d"); fitLive();
+    document.documentElement.classList.toggle("mg-lock", !!L.menu); const cv = $("#pitch2d"); if (L.slow && !L.so && !L.brk) { P2D.stop(); slBind(); L.last = performance.now(); ival = setInterval(() => tick(performance.now(), false), 60); return; } fitLive();
     if (!cv) { paintLive(); return; }
     if (seePitch && cv) { seePitch.disconnect(); seePitch.observe(cv.parentElement); }
     P2D.init(cv, L.m, { side: L.side, calm: calm(), shape: !!L.lines, mode: L.mode, log: () => L.Q.shots, onLand: landed, onStep: (a, e, p, from, how0) => { const t = stepLine(a, e, p, from, how0); if (t) call(t, e.s); } });
@@ -5426,13 +5783,210 @@ const MCL = (() => {
   // the pitch always fits its space, also when the buttons below it get taller later
   const seePitch = window.ResizeObserver ? new ResizeObserver(() => { if (U.live && !phone()) P2D.resize(); }) : null;
   function push(e, m) { const L = U.live, x = line(m, e); if (!x || x.hide) return; x.m = e.m; x.s = e.s; L.Q.feed.push(x); if (x.call || ["goal", "tac", "big", "big bk", "mark"].includes(x.c)) call(x.call || (x.c === "goal" && x.h ? x.h : (x.h ? x.h + ": " : "") + x.t), e.s); }
-  function landed(e, quick) { const L = U.live; if (!L) return; if (e.t === "goal") { L.shown[e.s]++; if (!quick) goalCard(e); } const sh = L.Q.shots.filter(x => x.hid && x.m === e.m && x.s === e.s && x.p === e.p)[0]; if (sh) sh.hid = 0; push(e, L.m); paintLive(); }
+  function landed(e, quick) { const L = U.live; if (!L) return; if (e.t === "goal") { L.shown[e.s]++; if (!quick) { goalCard(e); SND.goal(e.s === L.side); } } else if (!quick && (e.xg || 0) >= 0.2) SND.near(); const sh = L.Q.shots.filter(x => x.hid && x.m === e.m && x.s === e.s && x.p === e.p)[0]; if (sh) sh.hid = 0; push(e, L.m); paintLive(); }
   function stepOthers(end) { U.live.others.forEach(o => { if (o.fin) return; o.m.auto = true; if (end) M.runToEnd(o.m); else if (!o.m.done) M.step(o.m); if (o.m.done) { o.fin = true; M.finishMatch(o.m); } }); }
+  // ================ MINUTE BY MINUTE: the slow simulation ================
+  // The same match engine as the 2D match, told slowly: a tactical pitch where the men who matter get a face, every move step
+  // by step, the match line, the chance to win, and questions from the bench. Everything that is shown comes from the engine.
+  const SND = {  // made in the browser, off until somebody turns it on
+    on: (() => { try { return localStorage.getItem("opmgr-snd") === "1"; } catch (e) { return false; } })(), ctx: null,
+    ac() { if (!this.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ctx = new A(); } if (this.ctx.state === "suspended") this.ctx.resume(); return this.ctx; },
+    tone(f, d, o) { o = o || {}; if (!this.on) return; const c = this.ac(); if (!c) return; const t = c.currentTime + (o.at || 0), g = c.createGain(), s = c.createOscillator(); s.type = o.type || "sine"; s.frequency.setValueAtTime(f, t); if (o.to) s.frequency.exponentialRampToValueAtTime(o.to, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(o.v || .1, t + .015); g.gain.exponentialRampToValueAtTime(.0008, t + d); s.connect(g).connect(c.destination); s.start(t); s.stop(t + d + .05); },
+    crowd(d, o) { o = o || {}; if (!this.on) return; const c = this.ac(); if (!c) return; const t = c.currentTime, n = Math.floor(c.sampleRate * d), b = c.createBuffer(1, n, c.sampleRate), ch = b.getChannelData(0); let l = 0; for (let i = 0; i < n; i++) { l = l * .96 + (Math.random() * 2 - 1) * .3; ch[i] = l; } const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; f.type = "bandpass"; f.frequency.setValueAtTime(o.f || 500, t); f.frequency.linearRampToValueAtTime(o.to || o.f || 500, t + d); f.Q.value = .6; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(o.v || .2, t + (o.att || d * .3)); g.gain.exponentialRampToValueAtTime(.0008, t + d); s.connect(f).connect(g).connect(c.destination); s.start(t); s.stop(t + d); },
+    whistle(n) { for (let i = 0; i < (n || 1); i++) { this.tone(2850, .3, { type: "triangle", v: .05, at: i * .42 }); this.tone(2930, .3, { type: "triangle", v: .035, at: i * .42 }); } },
+    goal(us) { this.crowd(us ? 3 : 1.6, { f: 420, to: us ? 900 : 380, v: us ? .8 : .3, att: .18 }); }, build() { this.crowd(1.2, { f: 320, to: 620, v: .22, att: .9 }); }, near() { this.crowd(1.1, { f: 700, to: 350, v: .4, att: .1 }); }, kick() { this.tone(150, .09, { v: .12, to: 60 }); }, card() { this.whistle(1); }
+  };
+  const sndBtn = () => btn("snd", `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke-linejoin="round"/>${SND.on ? '<path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>' : '<path d="M17 9.500l5 5M22 9.500l-5 5"/>'}</svg>`, { c: "b2 sndb", on: SND.on, l: SND.on ? "Sound is on" : "Sound is off" });
+  const SPD = [1, 2, 4], PERM = 640, BEAT = 900;
+  let askedBefore = {};  // what the assistant asked in the last match: he does not start with the same question again
+  function newSlow(L) {
+    let sx = 1; try { sx = +localStorage.getItem("opmgr-sx") || 1; } catch (e) { } if (!SPD.includes(sx)) sx = 1;
+    const mem = { n: 0, last: 0, used: {}, prev: askedBefore }; askedBefore = mem.used;
+    return { sx, q: [], w: 1100, mem, marks: [], side: L.side, ask: null, todo: [], win: M.chanceNow(L.m), spell: 0, pos: livePos(L), html: {}, own: 0 };
+  }
+  const nmz = t => String(t).replace(/\{(-?\d+)\}/g, (_, id) => surname(+id) || "him");
+  const slMs = v => v / L_().slow.sx, L_ = () => U.live;
+
+  // ---------------- the frame ----------------
+  function liveHead(L) {  // both clubs in their own colours, the score in the middle, the scorers under the name
+    const m = L.m, f = m.f, one = (s, t) => `<div class="tm ${s ? "a" : "h"}" style="--c:${esc(lk(s).f)};--ct:${esc(lk(s).t)};--cs:${esc(lk(s).s)}">${crest(t, 52)}<div><b>${esc(cname(t))}</b><ul id="lg${s}"></ul></div></div>`;
+    return `<header class="lhd">${one(0, f.h)}<p><strong id="lsc" aria-live="polite"></strong><span id="lmin"></span></p>${one(1, f.a)}</header>`;
+  }
+  function paintHead(L) {
+    const m = L.m, set = (id, h) => { const e = $(id); if (e && e._h !== h) { e._h = h; e.innerHTML = h; } };
+    set("#lsc", `${L.shown[0]}<i>–</i>${L.shown[1]}`); set("#lmin", clock(m) + (m.agg ? `, ${L.shown[0] + m.agg[0]}–${L.shown[1] + m.agg[1]} on aggregate` : ""));
+    [0, 1].forEach(s => { const g = {}; L.Q.shots.forEach(x => { if (x.g && x.s === s && !x.hid) (g[x.p] = g[x.p] || []).push(x.m + "'" + (x.how === "pen" ? " pen" : "")); }); set("#lg" + s, Object.keys(g).map(id => `<li>${esc(surname(+id))} ${g[id].join(", ")}</li>`).join("")); });
+  }
+  const PITCH = '<svg class="tbl" viewBox="-2 -2 109 72" aria-hidden="true"><path d="M-2-2h109v72H-2z" fill="#1c5f3e"/>' + [0, 1, 2, 3, 4, 5].map(i => `<path d="M${i * 17.5} 0h8.750v68h-8.750z" fill="#ffffff" fill-opacity=".035"/>`).join("") + '<g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width=".35"><path d="M0 0h105v68H0zM52.500 0v68M0 13.840h16.500v40.320H0M105 13.840H88.500v40.320H105M0 24.840h5.500v18.320H0M105 24.840h-5.500v18.320h5.500"/><circle cx="52.500" cy="34" r="9.150"/><path d="M16.500 26.700a9.150 9.150 0 0 1 0 14.600M88.500 26.700a9.150 9.150 0 0 0 0 14.600"/></g><path d="M0 30.340h-1.600v7.320H0M105 30.340h1.600v7.320H105" fill="#ffffff" fill-opacity=".25" stroke="#ffffff" stroke-width=".4"/><g fill="#ffffff" fill-opacity=".6"><circle cx="52.500" cy="34" r=".5"/><circle cx="11" cy="34" r=".45"/><circle cx="94" cy="34" r=".45"/></g></svg>';
+  function slowView() {
+    const L = U.live, S = L.slow, tabs = [["story", "Story"], ["stats", "Stats"], ["duels", "Tactics"]].concat(phone() ? [["team", "Players"]] : [], leagueOf(L) ? [["tbl", "Live table"]] : L.others.length ? [["other", "Other games"]] : []); if (!tabs.some(x => x[0] === L.panel)) L.panel = "story";
+    return `<div class="slw" id="slw" role="img"></div><div class="slt" id="slt"></div>
+      <div class="slm"><aside class="sla" aria-label="Players"><div class="ltabs" role="group" aria-label="Which team">${[L.side, 1 - L.side].map(s => btn("slside", esc(cname(L.m.t[s].tid)), { c: "", d: { v: s }, on: S.side === s })).join("")}</div><div id="slteam" class="lpan"></div></aside>
+      <div class="slc"><div class="spt" id="stg">${PITCH}<svg class="tbm" viewBox="-2 -2 109 72" id="stl" aria-hidden="true"></svg><div class="tbp" id="stp"></div><p class="tbh" id="sth" hidden></p><p class="tbx" id="stx" hidden></p><div class="tbg" id="stgl" hidden></div><div class="tba" id="sta" hidden></div></div><p id="lcall" role="status"></p></div>
+      <aside class="slin"><div class="ltabs" role="group" aria-label="Match information">${tabs.map(x => btn("lpanel", x[1], { c: "", d: { v: x[0] }, on: L.panel === x[0] })).join("")}</div><div id="lpan" class="lpan"></div></aside></div>
+      <div class="lc sll"><div class="ctl"><div id="lplay"></div>${seg("slx", SPD.map(x => [x, x + "×"]), S.sx, {}, "Speed")}</div><div class="quick" id="lquick"></div><div class="ctl">${btn("lshout", "Shout", { c: "b2" })}${btn("lchange", "Subs<span>&nbsp;and tactics</span>", { c: "b2", l: "Subs and tactics" })}${sndBtn()}${btn("lend", "Skip<span> to the end</span>", { c: "tx", l: "Skip to the end" })}</div></div>`;
+  }
+  // ---------------- the tactical pitch ----------------
+  const pct = (X, Y) => [(X * 1.05 + 2) / 109, (Y * 0.68 + 2) / 72], axes = (s, x, y) => s ? [100 - x, 100 - y] : [x, y];
+  let DOT = {}, STG = null;
+  function slBind() {
+    STG = $("#stg"); DOT = {}; if (!STG) return; if (STG._ro) STG._ro.disconnect(); if (window.ResizeObserver) { STG._ro = new ResizeObserver(() => { Object.keys(DOT).forEach(id => place(DOT[id])); }); STG._ro.observe(STG); }
+    slDots(); slIdle(1); slPaint(); const S = U.live.slow; if (S.ask) slAskPaint();
+  }
+  function place(d) { if (!d || !STG) return; const [a, b] = pct(d.X, d.Y), w = STG.clientWidth, h = STG.clientHeight; d.el.style.transform = `translate(${(a * w).toFixed(1)}px,${(b * h).toFixed(1)}px)`; }
+  function put(id, X, Y) { const d = DOT[id]; if (!d) return; d.X = Math.max(0.5, Math.min(99.5, X)); d.Y = Math.max(2, Math.min(98, Y)); place(d); }
+  function slDots() {  // one marker for everybody who is on the pitch right now
+    const L = U.live, m = L.m, box = $("#stp"); if (!box) return; const on = {};
+    [0, 1].forEach(s => { const T = m.t[s], num = P2D.numbers(T.form); M.onPitch(T).forEach(id => { on[id] = 1; const o = T.on[id], p = pl(id), gk = M.slotPos(T, o.slot) === "GK", k = gk ? (s ? { f: "#5fd0c5", s: "#1c1c33", t: "#1c1c33" } : gkKit) : lk(s); if (DOT[id]) { DOT[id].slot = o.slot; return; }
+      const el = document.createElement("div"); el.className = "td"; el.innerHTML = `<i style="background:${esc(k.f)};border-color:${esc(k.s)};color:${esc(k.t)}">${num[o.slot] || ""}</i>`; box.appendChild(el); DOT[id] = { el, id: +id, s, gk, slot: o.slot, X: 50, Y: 50, p, k, kf: lk(s) }; }); });
+    if (!DOT.ball) { const el = document.createElement("div"); el.className = "td ball"; el.innerHTML = "<i></i>"; box.appendChild(el); DOT.ball = { el, id: "ball", X: 50, Y: 50 }; }
+    Object.keys(DOT).forEach(id => { if (id !== "ball" && !on[id]) { DOT[id].el.remove(); delete DOT[id]; } });
+  }
+  function dur(ms) { if (STG) STG.style.setProperty("--t", Math.round(calm() ? 0 : ms) + "ms"); }
+  function slIdle(first) {  // nothing special: the side with the ball spreads out, the other one closes up, the block moves with the ball
+    const L = U.live, m = L.m, S = L.slow; if (!STG) return; const own = first ? S.own : Math.random() < (m.lastPoss == null ? 0.5 : m.lastPoss) ? 0 : 1; S.own = own; const bx = first === 1 && !m.min ? 50 : m.ball, sh = (bx - 50) * 0.34; let best = null, bv = 1e9;
+    [[own, "with"], [1 - own, "without"]].forEach(([s, w]) => { safe(() => M.shape(m, s)[w], []).forEach(q => { const a = axes(s, q.x, q.y), gk = q.pos === "GK", X = Math.max(3, Math.min(97, a[0] + sh * (gk ? 0.12 : 1) + (Math.random() - 0.5) * 3)), Y = a[1] + (gk ? 0 : (Math.random() - 0.5) * 5); put(q.id, X, Y); if (s === own && !gk) { const v = Math.abs(X - bx) + Math.random() * 20; if (v < bv) { bv = v; best = [X, Y]; } } }); });
+    if (best) put("ball", best[0] + (own ? -1.6 : 1.6), best[1] + 1.5);
+  }
+  function lightOn(id) { const d = DOT[id]; if (!d || !d.p) return; if (!d.fc) { d.fc = 1; d.el.insertAdjacentHTML("beforeend", `<span class="tf" style="--c:${esc(d.kf.n)}">${face(d.p, phone() ? 32 : 44)}</span><b>${esc(surname(d.id))}</b>`); } d.el.classList.add("on"); }
+  function lightsOut() { if (STG) STG.classList.remove("mov"); Object.keys(DOT).forEach(id => DOT[id].el.classList.remove("on", "yc", "rc", "hurt")); const l = $("#stl"); if (l) l.innerHTML = ""; ["#sth", "#stx", "#stgl"].forEach(x => { const e = $(x); if (e) e.hidden = true; }); }
+  function trace(a, b, how) { const l = $("#stl"); if (!l) return; const P = q => [q[0] * 1.05, q[1] * 0.68], [x1, y1] = P(a), [x2, y2] = P(b), bow = how === "cross" ? `Q${((x1 + x2) / 2 + (y2 - y1) * 0.22).toFixed(1)} ${((y1 + y2) / 2 - (x2 - x1) * 0.22).toFixed(1)} ` : "L"; l.insertAdjacentHTML("beforeend", `<path class="${how}" pathLength="1" d="M${x1.toFixed(1)} ${y1.toFixed(1)}${bow}${x2.toFixed(1)} ${y2.toFixed(1)}"/>`); }
+  // ---------------- a move, step by step ----------------
+  const MOVE = { counter: "{c} break", set: "Set piece for {c}", pen: "Penalty for {c}", press: "{c} win it high up", cross: "{c} attack down the {l}", through: "{c} look for the gap", long: "{c} have room to shoot", open: "{c} build an attack" };
+  function slMove(e) {  // the queue of everything that happens in one chance
+    const L = U.live, m = L.m, S = L.slow, s = e.s, T = m.t[s]; P2D.plan(m, e); const act = e.seq.filter(q => q.a !== "save" && q.a !== "block" && DOT[q.p]), big = e.t === "goal" || e.t === "penmiss" || (e.xg || 0) >= 0.12 || e.end === "post", mid = !big && (e.xg || 0) >= 0.055, last = act[act.length - 1], out = [];
+    if (!last || (!big && !mid) || calm() && e.t !== "goal") return [{ f: () => told(e, 0), w: 420 }];
+    const use = big ? act : act.slice(-2), P = q => axes(s, q.x, q.y), info = q => { const d = DOT[q.p]; return { id: q.p, slot: d ? d.slot : 0 }; }, near = (X, Y, ball) => {  // the defenders who can do something about it, and the keeper
+      Object.keys(DOT).map(id => DOT[id]).filter(d => d.p && d.s !== s && !d.gk && !d.el.classList.contains("on")).sort((a, b) => Math.hypot(a.X - X, (a.Y - Y) * 0.65) - Math.hypot(b.X - X, (b.Y - Y) * 0.65)).slice(0, 2).forEach((d, i) => { const gx = s ? 0 : 100, tx = X + (gx - X) * (0.16 + i * 0.12) , ty = Y + (50 - Y) * (0.12 + i * 0.12) + (i ? 5 : -2); put(d.id, d.X + (tx - d.X) * 0.7, d.Y + (ty - d.Y) * 0.7); });
+      const g = Object.keys(DOT).map(id => DOT[id]).filter(d => d.p && d.s !== s && d.gk)[0]; if (g) put(g.id, s ? 2.5 : 97.5, 50 + (Y - 50) * 0.16); void ball;
+    };
+    use.forEach((q, i) => {
+      const prev = use[i - 1], p = info(q), from = prev && info(prev), to = P(q);
+      out.push({ w: i ? BEAT : BEAT * 1.15, f: () => {
+        if (!i) { S.busy = 1; lightsOut(); STG.classList.add("mov"); const h = $("#sth"); h.textContent = (big ? MOVE[e.how] || MOVE.open : "{c} come forward").replace("{c}", cname(T.tid)).replace("{l}", { L: "left", R: "right", C: "flank" }[e.lane]); h.style.cssText = `--c:${lk(s).f};--ct:${lk(s).t}`; h.hidden = false; if (big) SND.build(); }
+        dur(slMs(BEAT * 0.72)); lightOn(q.p); put(q.p, to[0], to[1]); put("ball", to[0] + (s ? -1.7 : 1.7), to[1] + 1.4); near(to[0], to[1]);
+        if (prev && !(prev.a === "tackle")) trace(P(prev), to, prev.a === "clear" ? "loose" : prev.p === q.p ? "run" : prev.a === "cross" ? "cross" : "ps");
+        const x = !i ? stepLine("start", e, p, null, q.a) : q.a === "clear" ? stepLine("clear", e, p, from) : prev.p === q.p ? stepLine("carry", e, p, from) : stepLine(prev.a === "clear" ? "loose" : prev.a === "cross" ? "cross" : "pass", e, p, from); if (x) call(x, s); if (prev && prev.p !== q.p) SND.kick();
+      } });
+    });
+    const at = P(last), sp = e.seq.filter(q => q.a === "shot").slice(-1)[0], tg = sp && sp.to ? axes(s, sp.to[0], sp.to[1]) : axes(s, 100, e.t === "goal" ? 47 : 40);
+    out.push({ w: big ? 780 : 420, f: () => { call(stepLine(e.head ? "head" : "shot", e, info(last)), s); const x = $("#stx"); if (x && big && e.xg) { x.innerHTML = `Goes in <b>${Math.max(1, Math.round(e.xg * 100))}</b> times out of 100`; x.hidden = false; } } });
+    out.push({ w: 330, f: () => { dur(slMs(260)); SND.kick(); trace(at, tg, "sh"); put("ball", tg[0], tg[1]); const g = e.gk && DOT[e.gk]; if (g && e.end !== "blocked") { lightOn(e.gk); put(e.gk, s ? 2 : 98, tg[1] + (e.t === "goal" ? (tg[1] > 50 ? -9 : 9) : 0)); } if (e.blk && DOT[e.blk]) { lightOn(e.blk); put(e.blk, tg[0], tg[1]); } } });
+    out.push({ w: e.t === "goal" ? 2900 : big ? 1500 : 950, f: () => { told(e, 1); if (e.t === "goal") slGoal(e); else if (big) SND.near(); } });
+    out.push({ w: 120, f: () => { S.busy = 0; lightsOut(); call(""); } });
+    return out;
+  }
+  function slGoal(e) {
+    const g = $("#stgl"), p = pl(e.p), L = U.live; if (!g || !p) return; const k = lk(e.s); SND.goal(e.s === L.side || !e.s);
+    g.style.cssText = `--c:${k.f};--ct:${k.t};--cs:${k.s}`; g.innerHTML = `<span class="gp">${face(p, 132)}</span><div><b>${esc(p.n)}</b><p>${e.m}'${e.how === "pen" ? ", penalty" : ""}${e.a && pn(e.a) ? `. Assist: ${esc(pn(e.a))}` : ""}</p><strong>${L.shown[0]}<i>–</i>${L.shown[1]}</strong></div>${crest(L.m.t[e.s].tid, 76)}`; g.hidden = false;
+  }
+  const MARK = { goal: "goal", penmiss: "pm", yc: "yc", rc: "rc", sub: "sub", inj: "inj" };
+  function told(e, shown) {  // now it is known: the score, the match line, the story
+    const L = U.live, S = L.slow, m = L.m; e.told = 1; if (e.t === "goal") L.shown[e.s]++;
+    const sh = L.Q.shots.filter(x => x.hid && x.m === e.m && x.s === e.s && x.p === e.p)[0]; if (sh) sh.hid = 0;
+    const x = line(m, e); if (x && !x.hide) { x.m = e.m; x.s = e.s; L.Q.feed.push(x); if (shown || e.t !== "save" && e.t !== "miss") call(x.call || (x.h ? x.h + (x.c === "goal" ? "" : ": " + x.t) : x.t), e.s); }
+    if (MARK[e.t] || (e.xg || 0) >= 0.25) S.marks.push({ m: e.m, s: e.s, k: MARK[e.t] || "big", t: `${e.m}' ${x ? (x.h ? x.h + ". " : "") + x.t : ""}` });
+    paintHead(L); slStory();
+  }
+  // ---------------- the clock ----------------
+  function slTick(dt) {
+    const L = U.live, S = L.slow; if (L.pause || L.menu || S.ask) return; S.w -= dt * S.sx; let n = 0;
+    while (S.w <= 0 && n++ < 12) { const a = S.q.shift(); if (a) { S.w = Math.max(S.w, -60) + a.w; a.f(); } else if (L.m.done) { if (!L.fin) { L.fin = true; SND.whistle(3); call("Full-time", -1); setTimeout(() => { if (U.live === L) finishLive(); }, calm() ? 300 : 1500 / Math.min(2, S.sx)); } return; } else { slMinute(); } if (U.live !== L || S.ask || L.brk || L.so || L.menu) return; }
+  }
+  function slMinute() {
+    const L = U.live, m = L.m, S = L.slow, T = m.t[L.side], sc0 = L.others.map(o => o.m.sc[0] + o.m.sc[1]).join(), ev = M.step(m); stepOthers(false); if (m.min % 5 === 2) setTimeout(keepLive, 0); momentum(L.Q, m, ev); S.w += PERM * (m.min >= 80 && Math.abs(m.sc[0] - m.sc[1]) <= 1 ? 1.35 : 1);
+    const c = $("#lmin"); if (c) { c.textContent = clock(m); c._h = null; } dur(slMs(PERM * 0.95)); slIdle(); if (m.min - (L.callM || 0) > 3) call("");
+    slQueue(ev); S.q.push({ w: 0, f: () => { S.busy = 0; slDots(); S.win = M.chanceNow(m, L.shown); (L.Q.win = L.Q.win || []).push([m.min, S.win.map(x => Math.round(x * 100))]); slElse(sc0); slSpell(); slPaint(); if (T.needSub) { if (m.done) { T.on[T.needSub].out = m.min; T.needSub = null; } else { L.menu = "subs"; L.off = T.needSub; reLive(); return; } } if (!S.brk && !m.done) slQuestion(); if (S.brk) { const b = S.brk; S.brk = 0; if (b === "pens") L.so = { st: "order", order: M.takers(m, L.side).slice(), log: [], wait: 900 }; else L.brk = b; render(true); } } });
+  }
+  function slQueue(ev, front) {
+    const L = U.live, m = L.m, S = L.slow, q = [];
+    ev.forEach(e => {
+      record(L.Q, m, e); if (!e.kept || e.t !== "pen") S.todo.push(e);
+      if (SHOTT[e.t]) { L.Q.shots[L.Q.shots.length - 1].hid = 1; let done = null; q.push({ w: 0, f: () => { done = slMove(e); S.q.unshift(...done); } }); return; }
+      if (e.t === "pen") { q.push({ w: 0, f: () => slPen(e) }); return; }
+      if (e.t === "corner") { e.told = 1; return; }
+      if (e.t === "ht" || e.t === "et" || e.t === "etht" || e.t === "shoot") { q.push({ w: 1200, f: () => { told(e, 1); SND.whistle(2); S.brk = e.t === "shoot" ? "pens" : e.t; } }); return; }
+      if (e.t === "ft") { q.push({ w: 200, f: () => told(e, 1) }); return; }
+      q.push({ w: { yc: 1000, rc: 2000, inj: 1500, sub: 900, tac: 1300, off: 650 }[e.t] || 500, f: () => { told(e, 1); const d = DOT[e.p]; if (e.t === "sub") slDots(); else if (d && e.t !== "off") { lightOn(e.p); d.el.classList.add(e.t === "inj" ? "hurt" : e.t); } if (e.t === "yc" || e.t === "rc") SND.card(); } });
+      if (e.t !== "off" && e.t !== "tac") q.push({ w: 0, f: () => lightsOut() });
+    });
+    if (front) S.q.unshift(...q); else S.q.push(...q);
+  }
+  function slElse(before) {  // a goal somewhere else that moves you in the table
+    const L = U.live, S = L.slow; if (!leagueOf(L)) return; const p = livePos(L), now = L.others.map(o => o.m.sc[0] + o.m.sc[1]); if (S.pos && p !== S.pos && now.join() !== before) { const b = before.split(","), i = now.findIndex((v, j) => v !== +b[j]), o = L.others[i]; if (o) L.Q.feed.push({ m: L.m.min, s: -1, c: "else", t: `Elsewhere: ${cname(o.m.f.h)} ${o.m.sc[0]}–${o.m.sc[1]} ${cname(o.m.f.a)}. As it stands you are ${M.ord(p)}.` }); } S.pos = p;
+  }
+  const PIN = ["{c} are camped in {o}'s half.", "It is one-way traffic now. {o} cannot get out.", "{c} have the ball and will not give it back.", "{o} are holding on for the moment.", "Wave after wave from {c}."];
+  function slSpell() { const L = U.live, m = L.m, S = L.slow, v = m.sw || 0; if (Math.abs(v) < 1.35 || m.min - S.spell < 14 || m.min < 5) return; S.spell = m.min; const s = v > 0 ? 0 : 1, t = PIN[(m.min + s) % PIN.length].replace("{c}", cname(m.t[s].tid)).replace("{o}", cname(m.t[1 - s].tid)); L.Q.feed.push({ m: m.min, s, c: "", t }); call(t, s); }
+  // ---------------- questions from the bench ----------------
+  function slQuestion() { const L = U.live, S = L.slow; if (S.quiet) return; const q = M.benchAsk(L.m, L.side, S.mem); if (!q) return; S.ask = q; slAskPaint(); }
+  function slPen(e) { const L = U.live, S = L.slow; if (e.s !== L.side || !L.m.pend) return; const l = M.penMen(L.m); call("Penalty for " + cname(L.m.t[e.s].tid), e.s); SND.whistle(1); S.ask = { k: "pen", pen: 1, m: L.m.min, h: "Penalty. Who takes it?", t: "", o: l.map(x => ({ l: pn(x.id), t: `Finishing ${x.fin}${x.g ? `, ${plural(x.g, "goal")} today` : ""}${x.reg ? ". Your regular taker" : ""}`, on: x.id })) }; slAskPaint(); }
+  const fxTxt = e => { const p = v => Math.abs(v) < 0.015 ? "the same" : (v > 0 ? "+" : "−") + Math.round(Math.abs(v) * 100) + "%"; return e ? `<span class="efx"><i>Your chances <b class="${e[0] > 0.015 ? "g" : e[0] < -0.015 ? "r" : ""}">${p(e[0])}</b></i><i>Their chances <b class="${e[1] < -0.015 ? "g" : e[1] > 0.015 ? "r" : ""}">${p(e[1])}</b></i></span>` : ""; };
+  function slAskPaint() {
+    const L = U.live, S = L.slow, a = $("#sta"), q = S.ask; if (!a) return; if (!q) { a.hidden = true; a.innerHTML = ""; $(".slm").classList.remove("asking"); return; } const w = q.who && pl(q.who);
+    a.innerHTML = `<section class="ask" tabindex="-1" role="dialog" aria-label="${esc(nmz(q.h))}"><header>${w ? face(w, 58) : ""}<div><h2>${esc(nmz(q.h))}</h2>${q.t ? `<p>${esc(nmz(q.t))}</p>` : ""}</div></header><ul>${q.o.map((o, i) => `<li><button type="button" data-a="slans" data-i="${i}">${o.on && pl(o.on) ? face(pl(o.on), 40) : ""}<span><b>${esc(nmz(o.l))}</b><em>${esc(nmz(o.t || ""))}</em></span>${fxTxt(o.e)}</button></li>`).join("")}</ul>${q.pen ? "" : `<p class="mut">${btn("slquiet", "No more questions in this match", { c: "tx" })}</p>`}</section>`;
+    a.hidden = false; $(".slm").classList.add("asking"); a.firstChild.focus({ preventScroll: true });
+  }
+  function slAnswer(i) {
+    const L = U.live, S = L.slow, m = L.m, q = S.ask, o = q && q.o[i]; if (!o) return; S.ask = null; slAskPaint(); L.last = performance.now(); S.w = 500;
+    if (q.pen) { slQueue(M.penTake(m, o.on), 1); return; }
+    const kept = !Object.keys(o.fx).length, ev = M.benchDo(m, L.side, o);
+    (L.Q.dec = L.Q.dec || []).push({ m: m.min, h: nmz(q.h), l: nmz(o.l), kept, sc: L.shown.slice() }); L.Q.feed.push({ m: m.min, s: L.side, c: "you", h: "Your call:", t: dot(nmz(o.l)) }); call(nmz(o.l), L.side); ev.forEach(e => { S.todo.push(e); told(e, 1); }); slDots(); slPaint();
+  }
+  // ---------------- the panels ----------------
+  const leagueOf = L => M.S.leagues[L.m.f.c] || null;
+  function liveTbl(L) {  // the table as it stands with every score of this moment
+    const g = leagueOf(L); if (!g) return null; const T = {}; g.teams.forEach(t => { T[t] = g.tbl[t].slice(); });
+    [{ f: L.m.f, sc: L.shown }].concat(L.others.filter(o => !o.fin).map(o => ({ f: o.m.f, sc: o.m.sc }))).forEach(x => { [[x.f.h, 0], [x.f.a, 1]].forEach(([t, i]) => { const r = T[t]; if (!r) return; const a = x.sc[i], b = x.sc[1 - i]; r[0]++; r[a > b ? 1 : a === b ? 2 : 3]++; r[4] += a; r[5] += b; r[6] += a > b ? 3 : a === b ? 1 : 0; }); });
+    return { t: T, o: M.sortTable(T, g.teams) };
+  }
+  function livePos(L) { const x = safe(() => liveTbl(L), null); return x ? x.o.indexOf(M.S.user.tid) + 1 : 0; }
+  function tblHTML(L) {
+    const x = liveTbl(L), me = M.S.user.tid, now = {}; if (!x) return ""; L.others.concat([{ m: { f: L.m.f, sc: L.shown } }]).forEach(o => { now[o.m.f.h] = [o.m.sc[0], o.m.sc[1]]; now[o.m.f.a] = [o.m.sc[1], o.m.sc[0]]; }); const old = M.leagueTable(L.m.f.c);
+    return `<table class="ltb"><thead><tr><th></th><th>Club</th><th>Now</th><th>+/−</th><th>Pts</th></tr></thead><tbody>${x.o.map((t, i) => { const r = x.t[t], d = old.indexOf(t) - i, g = r[4] - r[5], s = now[t]; return `<tr class="${t === me ? "me" : ""}"><td>${i + 1}</td><td>${crest(t, 20)}${esc(cname(t))}${d && r[0] > 1 ? `<i class="mv ${d > 0 ? "up" : "dn"}" role="img" aria-label="${d > 0 ? "Up" : "Down"} ${Math.abs(d)}"></i>` : ""}</td><td>${s ? `<span class="${s[0] > s[1] ? "gt" : s[0] < s[1] ? "rt" : ""}">${s[0]}–${s[1]}</span>` : ""}</td><td>${g > 0 ? "+" + g : g}</td><td>${r[6]}</td></tr>`; }).join("")}</tbody></table>`;
+  }
+  function sheetHTML(L, s) {
+    const m = L.m, T = m.t[s], mine = s === L.side, left = T.maxSubs - T.subs, F = M.FORMATIONS[T.form];
+    return `<ul class="tsh">${M.onPitch(T).map(id => { const o = T.on[id], p = pl(id), h = `${face(p, 30)}<span class="pnm"><b>${esc(surname(id))}</b><em>${F[o.slot][0]}</em></span><span class="ic">${o.g ? `<i class="gb" title="${plural(o.g, "goal")}">${o.g > 1 ? o.g : ""}</i>` : ""}${o.a ? `<i class="as" title="${plural(o.a, "assist")}">A${o.a > 1 ? o.a : ""}</i>` : ""}${o.yc ? '<i class="yc" role="img" aria-label="Booked"></i>' : ""}</span>${energy(o.st)}${mrate(M.playerRating(m, s, id))}`; return `<li>${mine && left ? `<button type="button" data-a="slman" data-id="${id}" aria-label="Take off ${esc(p.n)}">${h}</button>` : `<div>${h}</div>`}</li>`; }).join("")}</ul><p class="mu">${esc(T.form)}. ${esc(safe(() => M.shape(m, s).note, ""))}${mine ? ` ${left ? plural(left, "substitution") + " left." : "No substitutions left."}` : ""}</p>`;
+  }
+  function slHTML(k) {  // what a tab shows; while a chance is being played it keeps showing the moment before, so nothing is given away
+    const L = U.live, S = L.slow; if (k === "story") { const e = L.Q.feed.length ? [] : edges(L.m); return e.length ? `<h3>What to watch</h3><ul class="wtw">${e.map(x => `<li>${esc(x.t)}</li>`).join("")}</ul>` : panelOf("story"); } if (S.busy && S.html[k]) return S.html[k];
+    return S.html[k] = k === "team" ? [L.side, 1 - L.side].map(s => `<h3>${esc(cname(L.m.t[s].tid))}</h3>${sheetHTML(L, s)}`).join("") : k === "t0" || k === "t1" ? sheetHTML(L, +k[1]) : k === "tbl" ? tblHTML(L) : panelOf(k);
+  }
+  const panelOf = k => { const L = U.live, was = L.panel; L.panel = k; const h = panel(); L.panel = was; return h; };
+  function slStory() { const L = U.live, e = $("#lpan"); if (!e || L.panel !== "story") return; const h = slHTML("story"); if (e._h !== h) { e._h = h; e.innerHTML = h; } }
+  const MK = { goal: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#fff" stroke="#07051a" stroke-width="1.200"/><path d="M8 4.700l3 2.200-1.200 3.500H6.200L5 6.900z" fill="#07051a"/><path d="M8 4.700V1.600M11 6.900l3-.9M9.800 10.400l1.900 2.500M6.200 10.400l-1.900 2.500M5 6.900l-3-.9" stroke="#07051a" stroke-width="1"/></svg>', pm: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#fff" stroke="#07051a"/><path d="M5 5l6 6M11 5l-6 6" stroke="#c22f3d" stroke-width="2"/></svg>', yc: '<svg viewBox="0 0 16 16"><path d="M4 2h8v12H4z" fill="#f2c230"/></svg>', rc: '<svg viewBox="0 0 16 16"><path d="M4 2h8v12H4z" fill="#e5484d"/></svg>', sub: '<svg viewBox="0 0 16 16"><path d="M5 14V4M2 7l3-3 3 3" stroke="#6fdca6" stroke-width="2" fill="none"/><path d="M11 2v10M8 9l3 3 3-3" stroke="#ff9aa0" stroke-width="2" fill="none"/></svg>', inj: '<svg viewBox="0 0 16 16"><path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4z" fill="#ff9aa0"/></svg>', big: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.500" fill="none" stroke="#fff" stroke-width="2"/></svg>' };
+  function lineHTML(L) {  // the match line: who is on top minute by minute, and everything that happened
+    const Q = L.Q, m = L.m, n = m.et || m.min > 90 ? 120 : 90, k = L.k, near = {}, mk = L.slow.marks.map(x => { const i = x.s + "." + Math.round(x.m / (n / 60)), c = near[i] = (near[i] || 0) + 1; return `<i class="mk ${x.s ? "a" : "h"} ${x.k}" style="left:${((x.m - 0.5) / n * 100).toFixed(2)}%;--n:${c - 1}" title="${esc(x.t)}">${MK[x.k]}</i>`; }).join("");
+    return `<div class="tlc">${crest(m.f.h, 22)}${crest(m.f.a, 22)}</div><div class="tln"><svg viewBox="0 0 ${n} 60" preserveAspectRatio="none" role="img" aria-label="Who is on top, minute by minute">${Q.mom.map((v, i) => { const a = Math.max(0.7, Math.abs(v) * 27); return `<rect x="${i + 0.12}" y="${(v >= 0 ? 30 - a : 30).toFixed(1)}" width=".76" height="${a.toFixed(1)}" fill="${k[v >= 0 ? 0 : 1].n}"/>`; }).join("")}<path d="M0 30H${n}" stroke="#ffffff" stroke-opacity=".28" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg><u style="left:${45 / n * 100}%"></u>${n > 90 ? `<u style="left:${90 / n * 100}%"></u>` : ""}${mk}<b style="left:${Math.min(100, m.min / n * 100)}%"></b></div>`;
+  }
+  function slPaint() {
+    const L = U.live, S = L.slow, m = L.m, T = m.t[L.side], set = (id, h) => { const e = $(id); if (e && e._h !== h) { e._h = h; e.innerHTML = h; } }; paintHead(L);
+    const w = S.win, ko = m.ko || m.agg, W = w.map(x => Math.round(x * 100)), nm = [cname(m.f.h), cname(m.f.a)], e = $("#slw"); W[1] = 100 - W[0] - W[2];
+    if (e) { e.setAttribute("aria-label", `Chance to win: ${nm[0]} ${W[0]}%, ${ko ? "extra time" : "draw"} ${W[1]}%, ${nm[1]} ${W[2]}%`); if (!e.firstChild) e.innerHTML = "<div><b></b><span></span></div><div><b></b><span></span></div><div><b></b><span></span></div>"; [nm[0], ko ? (m.et ? "Penalties" : "Extra time") : "Draw", nm[1]].forEach((t, i) => { const d = e.children[i]; d.style.cssText = `flex:${Math.max(0.5, W[i])} 1 0;--c:${i === 1 ? "#33295c" : lk(i ? 1 : 0).f};--ct:${i === 1 ? "#ffffff" : lk(i ? 1 : 0).t}`; d.children[0].textContent = W[i] + "%"; d.children[1].textContent = t; d.className = W[i] < 5 ? "xs" : W[i] < (phone() ? 34 : 15) ? "sm" : ""; }); }
+    set("#slt", lineHTML(L)); set("#slteam", slHTML("t" + S.side)); set("#lpan", slHTML(L.panel)); set("#lplay", btn("lpause", L.pause ? "Play" : "Pause", { c: "b" }));
+    set("#lquick", [[PLAN[0], "ment", "Attitude"], [PLAN[1], "press", "Pressing"]].map(([p, k, l]) => { const v = T.tac[k], n = p.o.length, ar = (d, x) => btn("ltac", `<svg viewBox="0 0 10 14" aria-hidden="true"><path d="${d < 0 ? "M8 1L2 7l6 6" : "M2 1l6 6-6 6"}"/></svg>`, { c: "ar", d: { k, v: Math.max(0, Math.min(n - 1, v + d)) }, off: v + d < 0 || v + d >= n, l: `${l}: ${x}` }); return `<div class="qk">${ar(-1, "less")}<div><span>${l}</span><b>${p.o[v]}</b></div>${ar(1, "more")}</div>`; }).join(""));
+  }
+  // ---------------- what you say to them: at half-time, and from the line ----------------
+  function talkRows(act, off) { return `<ul class="tlk">${Object.keys(M.TALK).map(k => `<li>${btn(act, `<b>${M.TALK[k][0]}</b><span>${M.TALK[k][1]}</span>`, { c: "", d: { k }, off })}</li>`).join("")}</ul>`; }
+  function shoutView() { const L = U.live, T = L.m.t[L.side], ok = M.canShout(L.m, L.side); return `<h2>What do you shout?</h2><p class="mu">${ok ? "It works for about ten minutes, and less every time you do it." : `They have just heard you. You can shout again in the ${M.ord(T.said + 12)} minute.`}</p>${talkRows("ltalk", !ok)}`; }
+  function halfTalk() { const L = U.live, r = L.talk && L.talk.b === L.brk ? L.talk : null; return `<section class="htk"><h2>${r ? `You: “${M.TALK[r.k][0].toLowerCase()}”` : "What do you tell them?"}</h2>${r ? `<p class="${r.ok > 0 ? "gt" : r.ok < 0 ? "rt" : ""}">${esc(r.t)}</p>` : talkRows("lhalf")}</section>`; }
+  // ---------------- afterwards: what your decisions led to ----------------
+  function decView(Q, f) {
+    if (!Q.dec || !Q.dec.length) return ""; const me = Q.side;
+    return `<h3>Your decisions</h3><ul class="dcs">${Q.dec.map((d, i) => { const to = Math.min(d.m + 20, i + 1 < Q.dec.length ? Math.max(Q.dec[i + 1].m, d.m + 8) : 130), l = Q.shots.filter(x => x.m > d.m && x.m <= to), a = l.filter(x => x.s === me), b = l.filter(x => x.s !== me), ga = a.filter(x => x.g), gb = b.filter(x => x.g), end = Math.min(to, f.et ? 120 : 90) - d.m; return `<li><time>${d.m}'</time><p><b>${esc(dot(d.l))}</b> ${end < 3 ? "" : `${plural(a.length, "shot")} for you and ${b.length} for them in the ${end} minutes after it.`}${ga.length ? ` ${esc(ga.map(x => surname(x.p)).join(" and "))} scored.` : ""}${gb.length ? ` They scored${gb.length > 1 ? " " + gb.length + " times" : ""}.` : ""}</p></li>`; }).join("")}</ul>`;
+  }
+  Object.assign(MORE, {
+    slow: () => startLive(1), slx: d => { const S = U.live.slow; S.sx = +d.v; try { localStorage.setItem("opmgr-sx", d.v); } catch (e) { } press("slx", d.v); }, slside: d => { U.live.slow.side = +d.v; press("slside", d.v); slPaint(); }, slans: d => slAnswer(+d.i), slquiet: () => { const L = U.live, S = L.slow; S.quiet = 1; S.ask = null; slAskPaint(); L.last = performance.now(); },
+    slman: d => { const L = U.live; if (L.m.done || L.slow.busy || L.slow.ask) return; L.menu = "subs"; L.off = +d.id; reLive(); }, lshout: () => { const L = U.live; if (L.m.done || L.slow && (L.slow.busy || L.slow.ask)) return; L.menu = "talk"; reLive(); const x = $(".sheet .x"); if (x) x.focus(); },
+    ltalk: d => { const L = U.live, r = M.talk(L.m, L.side, d.k, 1); L.menu = null; L.last = performance.now(); L.Q.feed.push({ m: L.m.min, s: L.side, c: "you", h: `You: “${M.TALK[d.k][0].toLowerCase()}”`, t: r.t }); call(r.t, L.side); reLive(); }, lhalf: d => { const L = U.live; L.talk = Object.assign(M.talk(L.m, L.side, d.k), { b: L.brk }); const e = $(".htk"); if (e) e.outerHTML = halfTalk(); },
+    snd: () => { SND.on = !SND.on; try { localStorage.setItem("opmgr-snd", SND.on ? "1" : "0"); } catch (e) { } root.querySelectorAll(".sndb").forEach(b => { b.outerHTML = sndBtn(); }); if (SND.on) SND.whistle(1); }
+  });
+
   const SHOTT = { goal: 1, save: 1, miss: 1, penmiss: 1 };
   function tick(t, frame) {
     const L = U.live; if (!L) return; const dt = Math.min(400, t - L.last); if (dt <= 0) return; L.last = t;
     if (L.so) { if (L.so.st !== "kick") return; if (!L.pause) { L.so.wait -= dt; if (L.so.wait <= 0 && !P2D.kicking() && !L.so.over) nextKick(); P2D.update(dt / 1000, L.sp === 2 ? 1.4 : 1); } if (frame) P2D.draw(); return; }
-    if (L.brk) return;
+    if (L.brk) return; if (L.slow) { slTick(dt); return; }
     const m = L.m, run = !L.pause && !L.menu, busy = P2D.busy();
     if (run && !busy) {  // what waited for the picture: subs after an injury, the whistle, the shoot-out
       if (L.hold.length) { const h = L.hold; L.hold = []; h.forEach(e => { if (e.t === "sub") P2D.sync(); push(e, m); }); paintLive(); }
@@ -5451,7 +6005,7 @@ const MCL = (() => {
   }
   // What is told is shown: a chance gets its words when the ball lands. Chances that are not played out only count in the numbers.
   function minute() {
-    const L = U.live, m = L.m, ev = M.step(m); stepOthers(false); momentum(L.Q, m, ev);
+    const L = U.live, m = L.m, ev = M.step(m); stepOthers(false); if (m.min % 5 === 2) setTimeout(keepLive, 0); momentum(L.Q, m, ev);
     if (L.mode !== "full" && m.min - (L.callM || 0) > 4) call("");  // old news leaves the line above the pitch
     ev.forEach(e => {
       record(L.Q, m, e);
@@ -5469,14 +6023,14 @@ const MCL = (() => {
   function reLive() { const L = U.live, y = $(".sheet-in") ? $(".sheet-in").scrollTop : 0; const h = document.createElement("div"); h.innerHTML = liveView(); [...root.querySelectorAll(".lv>.veil,.lv>.sheet")].forEach(x => x.remove()); [...h.querySelectorAll(".lv>.veil,.lv>.sheet")].forEach(x => $(".lv").appendChild(x)); document.documentElement.classList.toggle("mg-lock", !!L.menu); const s = $(".sheet-in"); if (s) s.scrollTop = y; paintLive(); }
   function paintLive() {
     const L = U.live; if (!L) return; const m = L.m, set = (id, h) => { const e = $(id); if (e && e._h !== h) { e._h = h; e.innerHTML = h; } }, T = m.t[L.side];
-    set("#lsc", `${L.shown[0]}<i>–</i>${L.shown[1]}`); set("#lmin", clock(m) + (m.agg ? `, ${L.shown[0] + m.agg[0]}–${L.shown[1] + m.agg[1]} on aggregate` : ""));
+    paintHead(L); if (L.slow && !L.brk && !L.so) { slPaint(); return; }
     set("#lmom", onTop(L.Q, m, L.k, phone(), m.f)); if ($("#lpan")) set("#lpan", panel()); const ow = $("#lown"); if (ow && ow.offsetParent) set("#lown", ownPanel());
     set("#lplay", btn("lpause", L.pause ? "Play" : "Pause", { c: "b" }));
     if (L.brk || L.so) return; const a = PLAN[0], pr = PLAN[1]; set("#lquick", [[a, "ment", "Attitude"], [pr, "press", "Pressing"]].map(([p, k, l]) => { const v = T.tac[k], n = p.o.length, ar = (d, x) => btn("ltac", `<svg viewBox="0 0 10 14" aria-hidden="true"><path d="${d < 0 ? "M8 1L2 7l6 6" : "M2 1l6 6-6 6"}"/></svg>`, { c: "ar", d: { k, v: Math.max(0, Math.min(n - 1, v + d)) }, off: v + d < 0 || v + d >= n, l: `${l}: ${x}` }); return `<div class="qk">${ar(-1, "less")}<div><span>${l}</span><b>${p.o[v]}</b></div>${ar(1, "more")}</div>`; }).join(""));
     P2D.edges(edges(m).filter(x => edgeLane(x) && Math.abs(x.v || 0) > 0).slice(0, 2).map(x => ({ side: x.side, lane: edgeLane(x) })));
   }
   function benchView() {
-    const L = U.live, m = L.m, T = m.t[L.side], F = M.FORMATIONS[T.form], left = T.maxSubs - T.subs, off = L.off && T.on[L.off] && T.on[L.off].out == null ? L.off : null, tab = L.menu === "tac" ? "tac" : "subs"; let h = seg("lmenu", [["subs", "Substitutions"], ["tac", "Tactics"]], tab, {}, "Show");
+    const L = U.live, m = L.m, T = m.t[L.side], F = M.FORMATIONS[T.form], left = T.maxSubs - T.subs, off = L.off && T.on[L.off] && T.on[L.off].out == null ? L.off : null, tab = L.menu === "tac" ? "tac" : "subs"; let h = seg("lmenu", [["subs", "Substitutions"], ["tac", "Tactics"]].concat(L.brk ? [] : [["talk", "Shout"]]), L.menu === "talk" ? "talk" : tab, {}, "Show"); if (L.menu === "talk") return h + shoutView();
     if (tab === "tac") return h + `<p class="mu">${m.min}', ${esc(cname(m.f.h))} ${L.shown[0]}–${L.shown[1]} ${esc(cname(m.f.a))}. Changes count from the next minute.</p>` + planList(T.tac, "ltac");
     if (T.needSub) h += `<p class="note bad">${esc(pn(T.needSub))} is hurt and has to come off.</p>`;
     h += `<p class="mu">${left ? `${plural(left, "substitution")} left.` : "You have used all your substitutions."}</p>`;
@@ -5494,12 +6048,13 @@ const MCL = (() => {
   function finishLive() {
     const L = U.live; if (!L) return; clearInterval(ival); cancelAnimationFrame(raf);
     const m = L.m, T = m.t[L.side]; P2D.stop();
+    if (L.slow) { L.slow.todo.forEach(e => { if (!e.told) { const x = line(m, e); if (x && !x.hide) { x.m = e.m; x.s = e.s; L.Q.feed.push(x); } } }); (L.Q.dec || []).length || (L.Q.dec = null); }
     if (!m.done) { if (T.needSub) { if (!M.aiSub(m, L.side, T.needSub, true)) { T.on[T.needSub].out = m.min; T.dirty = true; } T.needSub = null; } m.auto = true; while (!m.done) { const ev = M.step(m); momentum(L.Q, m, ev); ev.forEach(e => { record(L.Q, m, e); const x = line(m, e); if (x && !x.hide) { x.m = e.m; x.s = e.s; L.Q.feed.push(x); } }); } }
     if (L.hold.length) L.hold = []; L.Q.shots.forEach(s => { s.hid = 0; }); L.others.forEach(o => { if (!o.fin) { o.m.auto = true; M.runToEnd(o.m); o.fin = true; M.finishMatch(o.m); } });
-    settle(m, L.Q); U.live = null; saveNow(); render(true);
+    settle(m, L.Q); U.live = null; dropLive(); saveNow(); render(true);
   }
   function instant() {
-    const f = M.userFxToday(); if (!f) return; const S = M.S, Q = newLog(f, f.h === S.user.tid ? 0 : 1), m = M.startMatch(f); m.auto = true; track("game_start", { val: "quick" });
+    if (pickUpLive()) { if (U.live) finishLive(); return; } const f = M.userFxToday(); if (!f) return; const S = M.S, Q = newLog(f, f.h === S.user.tid ? 0 : 1), m = M.startMatch(f); m.auto = true; track("game_start", { val: "quick" });
     while (!m.done) { const ev = M.step(m); momentum(Q, m, ev); ev.forEach(e => { record(Q, m, e); const x = line(m, e); if (x && !x.hide) { x.m = e.m; x.s = e.s; Q.feed.push(x); } }); }
     U.pre = false; settle(m, Q); saveNow(); render(true);
   }
@@ -5515,7 +6070,7 @@ const MCL = (() => {
     const x = { L: 20, C: 50, R: 80 }[k.lane] || 50, set = k.how === "set", pen = k.how === "pen", sx = 50 + (x - 50) * 0.32, sy = pen ? 26 : k.how === "long" ? 52 : k.how === "cross" || set ? 17 : 27, ax = pen ? sx : set ? (x > 50 ? 98 : 2) : x, ay = pen ? 26 : set ? 2 : k.how === "cross" ? 14 : k.how === "counter" ? 88 : 64, gx = k.g ? 47 : 60;
     return `<svg class="mpic" viewBox="0 0 100 92" role="img" aria-label="${esc(k.w)}"><path d="M0 1h100v91H0z" fill="#1f6b45"/><path d="M20 1v24h60V1M36 1v9h28V1M41 25c2 7 16 7 18 0" fill="none" stroke="#ffffff" stroke-opacity=".6"/><path d="M44 0h12" stroke="#ffffff" stroke-width="3"/>${pen ? "" : `<path d="M${ax} ${ay}Q${(ax + sx) / 2 + (x < 50 ? -6 : 6)} ${(ay + sy) / 2 - 4} ${sx} ${sy}" fill="none" stroke="#ffffff" stroke-width="1.200" stroke-dasharray="3 2.400"/>${k.a ? `<circle cx="${Math.max(4, Math.min(96, ax))}" cy="${Math.max(5, ay)}" r="3.400" fill="${kit.f}" stroke="${kit.s}"/>` : ""}`}<path d="M${sx} ${sy}L${gx} 1.500" stroke="#ffffff" stroke-width="2"/><circle cx="${sx}" cy="${sy}" r="4" fill="${kit.f}" stroke="${kit.s}" stroke-width="1.300"/></svg>`;
   }
-  function scorers(f, s) { const g = {}; (f.ev || []).forEach(e => { if (e[1] === "goal" && e[2] === s) (g[e[3]] = g[e[3]] || []).push(e[0] + "'" + (e[5] ? " pen" : "") + (e[4] && pn(e[4]) ? ` (${surname(e[4])})` : "")); else if (e[1] === "rc" && e[2] === s) (g[e[3]] = g[e[3]] || []).push("sent off " + e[0] + "'"); }); return Object.keys(g).map(id => `<li>${esc(short(pn(id) || "Player"))} ${g[id].join(", ")}</li>`).join(""); }
+  function scorers(f, s) { const g = {}, k = id => "p" + id; (f.ev || []).forEach(e => { if (e[1] === "goal" && e[2] === s) (g[k(e[3])] = g[k(e[3])] || []).push(e[0] + "'" + (e[5] ? " pen" : "") + (e[4] && pn(e[4]) ? ` (${surname(e[4])})` : "")); else if (e[1] === "rc" && e[2] === s) (g[k(e[3])] = g[k(e[3])] || []).push("sent off " + e[0] + "'"); }); return Object.keys(g).map(q => `<li>${esc(short(pn(q.slice(1)) || "Player"))} ${g[q].join(", ")}</li>`).join(""); }
   const ratings = f => f.lu ? `<div class="rat">${[0, 1].map(s => `<div><h3>${esc(cname(s ? f.a : f.h))}</h3><ul>${f.lu[s].map(r => { const p = pl(r[0]); return `<li><span>${p ? plink(p) : "Player"}${r[3] ? `<em>${plural(r[3], "goal")}</em>` : ""}${r[4] ? `<em>${plural(r[4], "assist")}</em>` : ""}</span><i>${r[2]}'</i>${mrate(r[1])}</li>`; }).join("")}</ul></div>`).join("")}</div>` : "";
   function changes(P) {
     const S = M.S, f = P.f, me = S.user ? S.user.tid : null, o = [], L = S.leagues[f.c]; if (!me) return "";
@@ -5533,8 +6088,8 @@ const MCL = (() => {
   }
   function postView() {
     const P = U.post, f = P.f, Q = P.Q, S = M.S, me = Q.side === 0 ? f.h : f.a, r = resOf(f, me), k = keyMoment(f, Q), nm = [cname(f.h), cname(f.a)], nx = S.user ? M.nextUserFx() : null, kt = P.k;
-    return `<div class="postw"><header class="mdh res"><div class="fs"><div>${crest(f.h, 64)}<b>${esc(nm[0])}</b><ul>${scorers(f, 0)}</ul></div><div class="mids"><span>${esc(cap(stage(f)))}</span><strong>${f.hg}<i>–</i>${f.ag}</strong><span>${f.pens ? `${esc(nm[f.pens[0] > f.pens[1] ? 0 : 1])} win ${Math.max(...f.pens)}–${Math.min(...f.pens)} on penalties` : f.et ? "After extra time" : "Full time"}</span></div><div>${crest(f.a, 64)}<b>${esc(nm[1])}</b><ul>${scorers(f, 1)}</ul></div></div></header>
-      ${panes("post", [["sum", "The match", `${stars(f, me)}<h3>What it changed</h3>${changes(P)}`], ["why", `Why it ended ${f.hg}–${f.ag}`, `<ul class="pts">${why(f).map(x => `<li>${esc(dot(x))}</li>`).join("")}</ul>${k ? `<h3>${esc(k.w)}</h3><div class="mom2">${momentPic(k, kt[k.s])}<p><b>${k.m}', ${esc(pn(k.p))}.</b> ${esc(cap(`${HOW[k.how] || ""}${k.how === "pen" ? "" : k.lane === "C" ? " through the middle" : " from the " + LANE[k.lane]}${k.a && pn(k.a) ? `, set up by ${pn(k.a)}` : ""}.`))} A chance like this goes in ${Math.max(1, Math.round(k.xg * 100))} times out of 100.</p></div>` : ""}`, "", "Why"], ["num", "Numbers", stats(f.st, nm, kt) + onTop(Q, { min: Math.max(90, Q.mom.length) }, kt, 0, f, "Who was on top") + lanes(Q, kt, nm)], ["rat", "Ratings", ratings(f)]], "p4")}
+    return `<div class="postw"><header class="lhd pst">${[0, 1].map(i => `<div class="tm ${i ? "a" : "h"}" style="--c:${esc(kt[i].f)};--ct:${esc(kt[i].t)};--cs:${esc(kt[i].s)}">${crest(i ? f.a : f.h, 72)}<div><b>${esc(nm[i])}</b><ul>${scorers(f, i)}</ul></div></div>`).join(`<p><span>${esc(cap(stage(f)))}</span><strong>${f.hg}<i>–</i>${f.ag}</strong><span>${f.pens ? `${esc(nm[f.pens[0] > f.pens[1] ? 0 : 1])} win ${Math.max(...f.pens)}–${Math.min(...f.pens)} on penalties` : f.et ? "After extra time" : "Full time"}</span></p>`)}</header>
+      ${panes("post", [["sum", "The match", `${stars(f, me)}<h3>What it changed</h3>${changes(P)}`], ["why", `Why it ended ${f.hg}–${f.ag}`, `<ul class="pts">${why(f).map(x => `<li>${esc(dot(x))}</li>`).join("")}</ul>${k ? `<h3>${esc(k.w)}</h3><div class="mom2">${momentPic(k, kt[k.s])}<p><b>${k.m}', ${esc(pn(k.p))}.</b> ${esc(cap(`${HOW[k.how] || ""}${k.how === "pen" ? "" : k.lane === "C" ? " through the middle" : " from the " + LANE[k.lane]}${k.a && pn(k.a) ? `, set up by ${pn(k.a)}` : ""}.`))} A chance like this goes in ${Math.max(1, Math.round(k.xg * 100))} times out of 100.</p></div>` : ""}${decView(Q, f)}`, "", "Why"], ["num", "Numbers", stats(f.st, nm, kt) + onTop(Q, { min: Math.max(90, Q.mom.length) }, kt, 0, f, "Who was on top") + lanes(Q, kt, nm)], ["rat", "Ratings", ratings(f)]], "p4")}
       <div class="bgo"><p>${{ W: "You win.", D: "A draw.", L: "You lose." }[r]}${nx ? ` Next: ${esc(cname(oppOf(nx, me)))}, ${dlong(nx.d)}.` : ""}</p>${btn("postdone", "Continue", {})}</div></div>`;
   }
   function repSheet(id) { const f = M.fxById(id) || (M.S.oldFx || []).filter(x => x.i === id)[0]; if (!f || f.hg == null) return "<p>This match has not been played.</p>"; const k = P2D.kitPair(club(f.h), club(f.a)).map(x => Object.assign({}, x, { n: P2D.contrast(x.f, "#ffffff") >= 1.8 ? x.f : P2D.contrast(x.s, "#ffffff") >= 1.8 ? x.s : PURPLE })); return `<p class="mu">${esc(cap(stage(f)))}, ${M.fmtDate(f.d, true)}</p><div class="fs sm"><div>${crest(f.h, 48)}<b>${esc(cname(f.h))}</b><ul>${scorers(f, 0)}</ul></div><strong>${f.hg}<i>–</i>${f.ag}</strong><div>${crest(f.a, 48)}<b>${esc(cname(f.a))}</b><ul>${scorers(f, 1)}</ul></div></div>${f.pens ? `<p class="mu">${f.pens[0]}–${f.pens[1]} on penalties</p>` : ""}<ul class="pts">${why(f).map(x => `<li>${esc(dot(x))}</li>`).join("")}</ul>${f.st ? stats(f.st, [cname(f.h), cname(f.a)], k) : ""}${ratings(f)}`; }
@@ -5547,12 +6102,12 @@ const MCL = (() => {
   }
   // days pass on screen until a match, a decision, the end of a season or the chosen day
   function run(until, silent) {
-    const S0 = M.S, d0 = S0.d, seas = S0.hist.seasons.length, nx = M.nextUserFx(), goal = until || (nx ? nx.d : d0 + 30); S0._stop = 0; U.adv = true; U.sheet = null; U.sel = null; const had = {}; S0.inbox.forEach(m => { if (mailLive(m)) had[m.i] = 1; });
+    const S0 = M.S, d0 = S0.d, seas = S0.hist.seasons.length, nx = M.nextUserFx(), goal = until || (nx ? nx.d : d0 + 30); S0._stop = 0; U.adv = true; U.sheet = null; U.sel = null; const had = {}, y0 = S0.y, was = until ? snap() : null; S0.inbox.forEach(m => { if (mailLive(m)) had[m.i] = 1; });
     root.className = "app"; document.documentElement.classList.remove("mg-lock");
     root.innerHTML = strip().replace('class="go"', 'class="go" disabled') + `<main class="scr tick" aria-live="off"><div class="in"><h1 id="tkd"></h1><div class="meter"><i id="tkb" style="width:0%"></i></div><p id="tkn"></p>${btn("stopadv", "Stop here", { c: "b2" })}</div></main>`; window.scrollTo(0, 0);
     let shown = null; const paint = () => { const S = M.S, e = $("#tkd"); if (!e) return; e.textContent = `${wd(S.d)} ${dm(S.d)}`; $("#tkb").style.width = Math.min(100, (S.d - d0) / Math.max(1, goal - d0) * 100) + "%"; const n = news()[0]; if (n && n !== shown && n.d >= d0) { shown = n; $("#tkn").textContent = n.t; } };
     const end = why => { U.adv = false; const S = M.S; saveNow(); if (S.hist.seasons.length > seas && S.hist.seasons[S.hist.seasons.length - 1].user) { U.review = { i: S.hist.seasons.length - 1, fresh: 1 }; render(true); return; }
-      U.tab = "today"; const m = S.user && S.inbox.filter(x => mailLive(x) && !had[x.i])[0]; if (S.user && M.userFxToday() && !until && !silent) U.pre = !m; render(true); if (m && why === "mail") openMail(m.i); };
+      U.tab = "today"; const m = S.user && S.inbox.filter(x => mailLive(x) && !had[x.i])[0]; if (S.user && M.userFxToday() && !until && !silent) U.pre = !m; render(true); if (m && why === "mail") openMail(m.i); else if (newDay()) return; else if (was) away(was); };
     (function go() {
       if (!U.adv) return end("stop"); let stop = "";
       try {
@@ -5560,13 +6115,32 @@ const MCL = (() => {
           const S = M.S; if (!S.user || S.ended) { stop = "job"; break; }
           const uf = M.userFxToday(); if (uf) { if (!until || S.d >= until) { stop = "match"; break; } M.quickSim(uf); continue; }
           if (until && S.d >= until) { stop = "date"; break; }
-          M.simDay(false); if (M.S.hist.seasons.length > seas) { stop = "review"; break; }
+          M.simDay(false); if (M.S.hist.seasons.length > seas) { stop = "review"; break; } if (!until && M.S.y !== y0) { stop = "season"; break; }
           if (!until && M.S._stop && M.S.inbox.some(x => mailLive(x) && !had[x.i])) { stop = "mail"; break; } M.S._stop = 0;
           if (!until && M.S.d - d0 > 80) { stop = "date"; break; }
         } while (until && Date.now() - t0 < 60);
       } catch (e) { console.error(e); U.adv = false; toast("Something went wrong while the days passed. Your last save is safe."); render(true); return; }
       paint(); if (stop) return setTimeout(() => end(stop), 120); setTimeout(go, until ? 0 : calm() ? 20 : 45);
     })(); paint();
+  }
+  // the first of July: what the board wants, who left, who came, who changed
+  function newDay() {
+    const S = M.S, n = S && S.user && S.user.ns; if (!n || n.seen || n.y !== S.y || U.live || U.post || U.review || U.sheet) return false; n.seen = 1; saveSoon(); sheet("New season", seasonSheet, { wide: 1 }); return true;
+  }
+  function seasonSheet() {
+    const S = M.S, c = club(S.user.tid), n = S.user.ns || { out: [], inn: [], up: [] }, eu = ["ucl", "uel", "uecl"].filter(k => S.comps[k] && (S.comps[k].teams || []).includes(c.id))[0], nx = M.nextUserFx();
+    const who1 = (id, nm, a, b) => `<li>${pl(id) ? face(pl(id), 40) : crest(c.id, 32)}<div><b>${pl(id) ? plink(pl(id)) : esc(nm)}</b><span>${a}</span></div>${b}</li>`;
+    return `<div class="nsh"><header>${crest(c.id, 64)}<div><h2 class="an">Season ${M.slabel(S.y)}</h2><p>${esc(M.leagueName(c.lg))}${eu ? " and " + esc(comp(eu)) : ""}${nx ? `. First match on ${dm(nx.d)}` : ""}. The transfer window is open until 1 September.</p></div></header>${panes("ns", [
+      ["aims", phone() ? "The board" : "What the board wants", `<ul class="aims">${S.obj.list.slice().sort((a, b) => b.w - a.w).map(o => `<li><b>${esc(o.t)}</b></li>`).join("")}</ul><dl class="facts"><div><dt>For transfers</dt><dd>${money(c.tb)}</dd></div><div><dt>Free in wages, a week</dt><dd>${money(room())}</dd></div></dl>`],
+      ["out", "Who left", n.out.length ? `<ul class="deals">${n.out.map(x => who1(x[0], x[1], esc(x[3] + ", " + x[4]), `<span>${x[2]}</span>`)).join("")}</ul>` : `<p class="mu">Nobody left the squad.</p>`],
+      ["inn", phone() ? "Who came" : "Who came and who changed", `${n.inn.length ? `<ul class="deals">${n.inn.filter(x => pl(x[0])).map(x => who1(x[0], "", esc(pl(x[0]).pos + ", " + x[1]), `<span>${pl(x[0]).ovr}</span>`)).join("")}</ul>` : `<p class="mu">Nobody new yet. The market is yours.</p>`}${n.up.length ? `<h3>Overall this summer</h3><ul class="deals">${n.up.filter(x => pl(x[0])).map(x => who1(x[0], "", esc(pl(x[0]).pos + ", " + M.age(pl(x[0]))), `<span class="${x[2] > x[1] ? "gt" : "rt"}">${x[1]} to ${x[2]}</span>`)).join("")}</ul>` : ""}`]], "p3")}<div class="acts">${btn("close", "Start the season", { c: "b" })}${btn("go", "Look for players", { c: "b2", d: { t: "market", s: "find" } })}</div></div>`;
+  }
+  // after skipping: what happened while you were away
+  const snap = () => { const S = M.S, t = S.user && S.user.tid; return t ? { d: S.d, t, y: S.y, pos: played(t) ? posOf(t) : 0, conf: S.mgr.conf, hurt: squad().filter(p => p.inj > 0).map(p => p.id) } : null; };
+  function away(w) {
+    const S = M.S; if (!S.user || S.user.tid !== w.t || S.y !== w.y || U.sheet || U.review) return; const t = w.t, l = S.fx.filter(f => f.hg != null && f.d >= w.d && (f.h === t || f.a === t)).sort((a, b) => a.d - b.d); if (!l.length) return;
+    sheet("While you were away", () => { const now = posOf(t), W0 = l.filter(f => resOf(f, t) === "W").length, D0 = l.filter(f => resOf(f, t) === "D").length, hurt = squad().filter(p => p.inj > 0 && !w.hurt.includes(p.id)), lost = S.tr.offers.filter(o => /in$/.test(o.dir) && o.st === "expired" && o.d >= w.d && pl(o.pid)), dc = S.mgr.conf - w.conf;
+      return `<h2 class="an">While you were away</h2><p class="mu">${dm(w.d)} to ${dm(S.d)}: ${plural(W0, "win")}, ${plural(D0, "draw")}, ${plural(l.length - W0 - D0, "defeat")}.</p><ul class="aims awy">${played(t) ? `<li><b>${esc(M.leagueName(club(t).lg))}</b><span>${cap(M.ord(now))}${w.pos && w.pos !== now ? `, ${now < w.pos ? "up" : "down"} from ${M.ord(w.pos)}` : ""}</span></li>` : ""}<li><b>Board confidence</b><span class="${dc > 0 ? "gt" : dc < 0 ? "rt" : ""}">${dc ? `${w.conf} to ${S.mgr.conf}` : S.mgr.conf}</span></li>${hurt.length ? `<li><b>Injured now</b><span>${esc(list(hurt.slice(0, 3).map(p => short(p.n)).concat(hurt.length > 3 ? [hurt.length - 3 + " more"] : [])))}</span></li>` : ""}${lost.length ? `<li><b>Offers that ran out</b><span>${esc(list(lost.slice(0, 3).map(o => short(pn(o.pid)))))}</span></li>` : ""}</ul><div class="pb awl" data-sc="away"><div class="fxs">${l.slice().reverse().map(f => { const o = oppOf(f, t), r = resOf(f, t); return `<button type="button" class="fx" data-a="rep" data-id="${f.i}"><time>${dm(f.d)}</time>${crest(o, 28)}<b>${esc(cname(o))}<span>${esc(stage(f))}</span></b><span class="ha">${f.neutral ? "Neutral" : f.h === t ? "Home" : "Away"}</span><span class="rs">${f.h === t ? f.hg + "–" + f.ag : f.ag + "–" + f.hg} <i class="${r}">${r}</i></span></button>`; }).join("")}</div></div><div class="acts">${btn("close", "Carry on", { c: "b" })}</div>`; });
   }
   function skipSheet() {
     const S = M.S, t = M.date(S.d), nx = M.nextUserFx(), o = []; const mo = t.getUTCMonth();
@@ -5591,7 +6165,7 @@ const MCL = (() => {
     nclub: d => { keepName(); NC.tid = d.id; sheet(wcname(d.id), jobSheet); }, nface: () => { keepName(); NC.face = FACES[(FACES.indexOf(NC.face) + 1) % 50]; render(); }, create: () => create(),
     // people
     player: d => { U.arm = null; sheet(pn(d.id), () => playerSheet(+d.id), { wide: 1 }); }, club: d => sheet(cname(d.id), () => clubSheet(d.id)), hseason: d => sheet(comp(d.v), () => hseasonSheet(+d.i, d.v)), scout: d => sheet("Report on " + cname(d.id), () => scoutSheet(d.id), { wide: 1 }), rep: d => sheet("Match report", () => repSheet(+d.id), { wide: 1 }), mail: d => openMail(+d.id), review: d => { U.review = { i: +d.i }; U.sheet = null; render(true); }, endreview: () => { U.review = null; U.tab = "today"; render(true); },
-    share: d => openShare(d.v), sharego: () => { navigator.share({ files: [new File([U.card.b], "overplay-manager.png", { type: "image/png" })] }).catch(() => { }); },
+    share: d => openShare(d.v), sharego: () => { navigator.share({ files: [new File([U.card.b], "overplay-career-mode.png", { type: "image/png" })] }).catch(() => { }); },
     // team
     pick: d => pickTok(d.k, +d.i), unpick: () => { U.sel = null; render(); }, side: d => { U.side = d.v; render(); }, best: () => { const A = M.S.user, l = M.pickLineup(A.tid, A.form); A.xi = l.slots; A.bench = l.bench.slice(0, 9); U.sel = null; toast("Strongest side picked."); saveSoon(); render(); },
     tac: d => { planK = d.k; setTac(M.S.user.tac, d.k, d.v); saveSoon(); render(); }, useplan: () => { const f = M.userFxToday() || M.nextUserFx(), R = scout(oppOf(f, M.S.user.tid)); if (R.plan) { const A = M.S.user; ["ment", "press", "width", "tempo", "line", "lane"].forEach(k => { if (R.plan[k] != null) A.tac[k] = R.plan[k]; }); toast("Plan changed."); saveSoon(); } render(); },
@@ -5616,7 +6190,7 @@ const MCL = (() => {
     lx2: () => { const L = U.live; L.sp = L.sp === 2 ? 1 : 2; try { localStorage.setItem("opmgr-x", L.sp); } catch (e) { } const b = $(".lx2"); if (b) { b.innerHTML = "<span>Speed&nbsp;</span>" + L.sp + "×"; b.setAttribute("aria-pressed", L.sp === 2); b.setAttribute("aria-label", "Speed, now " + L.sp + "×"); } },
     lmode: d => { const L = U.live; L.mode = d.v; try { localStorage.setItem("opmgr-speed", d.v); } catch (e) { } press("lmode", d.v); P2D.mode(d.v); L.acc = 0; const sl = $(".spd select"); if (sl) sl.value = d.v; }, lpanel: d => { U.live.panel = d.v; $(".lv").dataset.panel = d.v; press("lpanel", d.v); paintLive(); }, lpause: () => { U.live.pause = !U.live.pause; paintLive(); },
     lchange: () => { const L = U.live; if (L.m.done) return; L.menu = "subs"; L.off = null; P2D.flush(); reLive(); const x = $(".sheet .x"); if (x) x.focus(); }, lmenu: d => { U.live.menu = d.v; reLive(); }, loff: d => { U.live.off = d.id ? +d.id : null; reLive(); },
-    lon: d => { const L = U.live, off = L.off, hurt = L.m.t[L.side].needSub === off; if (M.sub(L.m, L.side, off, +d.id)) { if (hurt) { L.menu = null; L.wait = 700; L.last = performance.now(); } push(L.m._subEv, L.m); P2D.sync(); L.off = null; toast(`${pn(d.id)} on, ${pn(off)} off.`); } reLive(); }, lten: () => { const L = U.live, T = L.m.t[L.side]; if (T.needSub) { T.on[T.needSub].out = L.m.min; T.needSub = null; T.dirty = true; P2D.sync(); } L.menu = null; if (L.brk) render(); else reLive(); },
+    lon: d => { const L = U.live, off = L.off, hurt = L.m.t[L.side].needSub === off; if (M.sub(L.m, L.side, off, +d.id)) { if (hurt) { L.menu = null; L.wait = 700; L.last = performance.now(); } push(L.m._subEv, L.m); P2D.sync(); if (L.slow && !L.brk) { L.slow.marks.push({ m: L.m.min, s: L.side, k: "sub", t: `${L.m.min}' ${pn(d.id)} for ${pn(off)}` }); slDots(); } L.off = null; toast(`${pn(d.id)} on, ${pn(off)} off.`); } reLive(); }, lten: () => { const L = U.live, T = L.m.t[L.side]; if (T.needSub) { T.on[T.needSub].out = L.m.min; T.needSub = null; T.dirty = true; P2D.sync(); } L.menu = null; if (L.brk) render(); else reLive(); },
     lresume: () => { const L = U.live; if (L.m.t[L.side].needSub) { toast("Choose who comes on first."); return; } L.menu = null; L.last = performance.now(); if (L.brk) { render(); return; } reLive(); const b = $('[data-a="lchange"]'); if (b) b.focus(); },
     ltac: d => { const L = U.live, T = L.m.t[L.side], r = PLAN.filter(x => x.k === d.k)[0]; if (L.m.done) return; planK = d.k; setTac(T.tac, d.k, d.v); T.dirty = true; if (T.base) T.base = Object.assign({}, T.tac); T.lastC = r.x[(r.v || r.o.map((_, i) => i)).findIndex(v => String(v) === d.v)]; if (L.menu) reLive(); else paintLive(); },
     lend: () => finishLive(), lshape: () => { const L = U.live; L.lines = L.lines ? 0 : 1; P2D.shapes(!!L.lines); const b = $(".lsh"); if (b) b.setAttribute("aria-pressed", !!L.lines); },
@@ -5642,10 +6216,15 @@ const MCL = (() => {
       U.screen = "game"; U.tab = "today"; U.sub = {}; U.sheet = null; U.err = ""; saveNow(); render(true);
     });
   }
+  function newShape(v) {  // the same eleven in another shape; a role stays with the man if his new place knows it
+    const A = M.S.user, F0 = M.FORMATIONS[A.form], F = M.FORMATIONS[v], had = {}; (A.xi || []).slice(0, 11).forEach((id, i) => { if (id && A.inst && A.inst[i]) had[id] = A.inst[i]; });
+    const xi = M.reseat((A.xi || []).slice(0, 11), v), inst = {}; xi.forEach((id, i) => { if (id && had[id] && (INST[F[i][0]] || []).includes(had[id])) inst[i] = had[id]; });
+    A.form = v; A.xi = xi; A.inst = inst; const odd = xi.filter((id, i) => id && M.penFor(pl(id), F[i][0]) >= 6).length; void F0; toast(odd ? `Same players in a ${v}. ${plural(odd, "man", "men")} out of position.` : `Same players in a ${v}.`);
+  }
   function pickTok(k, i) { if (U.sel && U.sel.k === k && U.sel.i === i) { U.sel = null; render(); return; } if (!U.sel || (U.sel.k === "res" && k === "res")) { if (getSlot(k, i) || k === "xi") { U.sel = { k, i }; if (k === "xi" && U.side === "plan") U.side = "men"; } render(); if (k === "xi") { const e = $(".sidep .pb"); if (e) e.scrollTop = 0; } return; } swap(U.sel, { k, i }); U.sel = null; render(); }
   function onChange(e) {
     const t = e.target, k = t.dataset.k, S = M.S; if (!k) return; const v = t.value; if (k === "lmode") return ACT.lmode({ v });
-    if (k === "nlg") { NC.lg = v; NC.q = ""; render(); } else if (k === "form") { S.user.form = v; S.user.inst = {}; const l = M.pickLineup(S.user.tid, v); S.user.xi = l.slots; S.user.bench = l.bench.slice(0, 9); U.sel = null;  saveSoon(); render(); }
+    if (k === "nlg") { NC.lg = v; NC.q = ""; render(); } else if (k === "form") { newShape(v); U.sel = null; saveSoon(); render(); }
     else if (k === "setp") { S.user.setp = S.user.setp || {}; S.user.setp[t.dataset.s] = v ? +v : null; saveSoon(); }
     else if (/^t(fee|buy|ask|w)$/.test(k)) { const x = parseSum(v), T = U.talk, q = k.slice(1); if (x != null) T[q] = q !== "w" && x < 1000 ? x * 1e6 : x; render(); } else if (k === "inst") { const A = S.user; A.inst = A.inst || {}; if (v) A.inst[+t.dataset.i] = v; else delete A.inst[+t.dataset.i]; saveSoon(); }
     else if (k === "mshow" || k === "mst") { U.mk[k.slice(1)] = v; U.mk.sort = ""; U.mk.n = 40; render(); } else if (k === "mmin") { U.mk.omin = +v; U.mk.n = 40; render(); } else if (k === "repf") { U.repf = v; render(); }
@@ -5656,10 +6235,11 @@ const MCL = (() => {
   let typing = 0;
   function onInput(e) { const k = e.target.dataset.k; if (k === "mv" && U.mv) { U.mv.d = +e.target.value; mvNow().forEach((x, i) => { const n = $(`[data-mv="${i}"]`); if (n) n.textContent = x; }); const b = $('[data-a="mvdo"]'); if (b) b.disabled = !U.mv.d; return; } if (k !== "q" && k !== "nq") return; const v = e.target.value; clearTimeout(typing); typing = setTimeout(() => { if (k === "q") { U.mk.q = v; U.mk.n = 40; const f = $("#found"); if (f) { f.innerHTML = foundView(); press("preset", v ? "" : U.mk.preset); } } else { NC.q = v; const el = document.activeElement, p = el && el.selectionStart; render(); const i = $('[data-k="nq"]'); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange(p, p); } } }, 160); }
   function onKey(e) {
-    if (e.key === "Escape") { if (U.live && U.live.menu) ACT.lresume(); else if (U.sheet) closeSheet(); else if (U.sel) ACT.unpick(); else if (U.pre && U.mday) ACT.mdback(); else if (U.pre) ACT.preback(); else if (U.screen === "game" && !U.live && !U.post && !U.review && M.S.user && U.tab !== "today" && !/^(INPUT|SELECT)$/.test(e.target.tagName)) ACT.tab({ t: "today" }); return; }
+    if (e.key === "Escape") { if (U.live && U.live.menu) ACT.lresume(); else if (U.live) return; else if (U.sheet) closeSheet(); else if (U.sel) ACT.unpick(); else if (U.pre && U.mday) ACT.mdback(); else if (U.pre) ACT.preback(); else if (U.screen === "game" && !U.live && !U.post && !U.review && M.S.user && U.tab !== "today" && !/^(INPUT|SELECT)$/.test(e.target.tagName)) ACT.tab({ t: "today" }); return; }
     if (repKey(e)) { e.preventDefault(); return; }
     if (/^Arrow/.test(e.key) && U.screen === "game" && arrows(e)) { e.preventDefault(); return; }
     if (e.key === "Enter" && e.target.id === "nm") { e.preventDefault(); create(); return; }
+    if (U.live && U.live.slow && U.live.slow.ask && /^[1-4]$/.test(e.key)) { slAnswer(+e.key - 1); return; }
     if (e.key === " " && U.live && !U.live.menu && !/^(BUTTON|INPUT|SELECT|A)$/.test(e.target.tagName)) { e.preventDefault(); ACT.lpause(); return; }
     if (e.key === "Tab") { const s = $("#mg .sheet"); if (!s) return; const f = [...s.querySelectorAll("button:not([disabled]),input,select,a[href]")].filter(x => x.offsetParent); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (!s.contains(document.activeElement)) { e.preventDefault(); a.focus(); } else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
   }
@@ -5674,8 +6254,8 @@ const MCL = (() => {
     document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up); document.addEventListener("touchmove", tm, { passive: false });
   }
 
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && M.S && U.screen === "game") { if (U.live) cloudSoon(1); else saveNow().then(() => cloudSoon(1)); } });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && M.S && U.screen === "game") { if (U.live) { keepLive(); cloudSoon(1); } else saveNow().then(() => cloudSoon(1)); } });
   window.addEventListener("online", () => { if (CL.next) cloudSoon(1); });
-  window.addEventListener("pagehide", () => { if (M.S && U.screen === "game" && !U.live) saveNow(); });
+  window.addEventListener("pagehide", () => { if (!M.S || U.screen !== "game") return; if (U.live) keepLive(); else saveNow(); });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
