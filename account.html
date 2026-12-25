@@ -25,9 +25,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1798183902">
-<link rel="stylesheet" href="mobile.css?v=1798183902">
-<link rel="stylesheet" href="games.css?v=1798183902">
+<link rel="stylesheet" href="site.css?v=b069c789cb">
+<link rel="stylesheet" href="mobile.css?v=120b0168a7">
+<link rel="stylesheet" href="games.css?v=c1beab138c">
 <style>
 /* signed-out: one screen, no scrolling. The form on white, two real Overplay screens on purple. */
 body.ag{background:#fff;color:#1b1628;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
@@ -297,6 +297,16 @@ body.me main{padding:0 0 72px}body.me #app{max-width:none;padding:0}
 #acctlink img{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px}
 
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="script" href="games.js?v=662612e4e2">
+<link rel="preload" as="script" href="faces.js?v=bd3a7624ef">
+<link rel="preload" as="script" href="mp-config.js?v=6b63244337">
+<link rel="preload" as="script" href="acct.js?v=20958e0158">
+<link rel="preload" as="script" href="back.js?v=de2dec4cbe">
+<link rel="preload" as="script" href="live.js?v=f0e5223ee9">
+<link rel="preload" as="script" href="follow.js?v=d9c4c2b2e9">
+<link rel="preload" as="script" href="vendor/supabase/supabase.js?v=2.45.4">
+<script type="speculationrules">{"prerender":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/competition"},{"href_matches":"/players"},{"href_matches":"/player"},{"href_matches":"/club"},{"href_matches":"/match"},{"href_matches":"/nation"},{"href_matches":"/blog"},{"href_matches":"/engine"},{"href_matches":"/about"},{"href_matches":"/rating"}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/data/*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="g">
 <nav aria-label="Main">
@@ -325,12 +335,13 @@ body.me main{padding:0 0 72px}body.me #app{max-width:none;padding:0}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1798183902"></script>
-<script src="faces.js?v=1798183902"></script>
-<script src="acct.js?v=1798183902"></script>
-<script src="back.js?v=1798183902"></script>
-<script src="live.js?v=1798183902"></script>
-<script src="follow.js?v=1798183902"></script>
+<script src="games.js?v=662612e4e2"></script>
+<script src="faces.js?v=bd3a7624ef"></script>
+<script src="mp-config.js?v=6b63244337"></script>
+<script src="acct.js?v=20958e0158"></script>
+<script src="back.js?v=de2dec4cbe"></script>
+<script src="live.js?v=f0e5223ee9"></script>
+<script src="follow.js?v=d9c4c2b2e9"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -393,7 +404,7 @@ function shell(inner) {
   document.body.classList.add("ag");
   app.innerHTML = `<div class="au"><section class="au-f"><div class="au-in">${inner}</div></section>
     <aside class="au-v"><h2>Your football, saved</h2><p>Your clubs, your Manager career and your game records, on every device.</p>
-      <div class="au-p"><img src="icons/studio/up-home.jpg" width="1860" height="1230" loading="lazy" alt="The Overplay home page with five followed clubs, their results, tables and next matches"></div>
+      <div class="au-p"><img src="icons/studio/up-home.webp" width="1860" height="1230" loading="lazy" alt="The Overplay home page with five followed clubs, their results, tables and next matches"></div>
       <h3>Overplay Studio: posts, videos and a tactical board for your own club</h3>
       <div class="au-s"><div>${[0, 1].map(n => [["Full time post of a green club, 2–1", 1], ["Matchday post of an orange club", 2], ["A move on the tactical board in four steps", 8], ["Line-up post of a red club", 3], ["Goal post of a blue club", 4], ["Players wanted post of a red club", 7], ["Player of the match post of a yellow club", 5], ["Matchday post on white", 6]].map(([a, i]) => `<img src="icons/studio/up-${i}.jpg" width="464" height="580"${n ? ` aria-hidden="true"` : ""} alt="${n ? "" : a}">`).join("")).join("")}</div></div></aside></div>`;
   const f = app.querySelector(".au-in input:not([type=checkbox])"); if (f && matchMedia("(hover:hover)").matches) f.focus({ preventScroll: true });

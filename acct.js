@@ -49,15 +49,16 @@
       if (!window.supabase) await load("vendor/supabase/supabase.js?v=2.45.4");
       state.sb = window.supabase.createClient(c.url, c.key, { auth: { persistSession: true, autoRefreshToken: true } });
       const { data } = await state.sb.auth.getSession();
-      state.user = data.session?.user || null;
+      state.user = data.session?.user || null; let prof = null;
       if (state.user) {
         // Make sure the account still exists on the server (e.g. after accounts were removed); otherwise sign out quietly.
-        const chk = await state.sb.auth.getUser();
+        // Both questions at the same time: the profile no longer waits for the check.
+        prof = myProfile().catch(e => ({ data: null, error: e })); const chk = await state.sb.auth.getUser();
         if (chk.error && [401, 403, 404].includes(chk.error.status)) { await state.sb.auth.signOut({ scope: "local" }); state.user = null; }  // runs before the listener below is attached, so no reload loop
       }
       deviceFor(state.user && state.user.id);
       if (state.user) {
-        const { data: p, error } = await myProfile();
+        const { data: p, error } = await prof;
         state.tables = !error; state.profile = p || { username: state.user.user_metadata?.username || "player" };
       }
       state.sb.auth.onAuthStateChange((_e, s) => { const was = !!state.user; state.user = s?.user || null; if (_e === "SIGNED_OUT" || _e === "SIGNED_IN") deviceFor(state.user && state.user.id); if (was !== !!state.user) setTimeout(() => location.reload(), 50); });
@@ -171,7 +172,9 @@
       };
       Q.splice(0).forEach(function (q) { window.opTrack(q[0], q[1]); });
     }
-    var tries = 0; (function wait() { if (window.OP_MP) start(); else if (tries++ < 40) setTimeout(wait, 150); })();
+    var tries = 0, go = function wait() { if (window.OP_MP) start(); else if (tries++ < 40) setTimeout(wait, 150); };
+    if (document.prerendering) { sent = true; document.addEventListener("prerenderingchange", function () { sent = false; t0 = last = Date.now(); go(); }, { once: true }); }   // prepared in the background while somebody pointed at a link: a visit only once it is opened
+    else go();
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "visible") last = Date.now();
       else if (last) { shown += Date.now() - last; last = 0; }

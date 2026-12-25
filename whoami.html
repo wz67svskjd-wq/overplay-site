@@ -25,9 +25,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1798183902">
-<link rel="stylesheet" href="mobile.css?v=1798183902">
-<link rel="stylesheet" href="games.css?v=1798183902">
+<link rel="stylesheet" href="site.css?v=b069c789cb">
+<link rel="stylesheet" href="mobile.css?v=120b0168a7">
+<link rel="stylesheet" href="games.css?v=c1beab138c">
 <style>
 .modes{display:flex;gap:8px}
 .modes button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #3a2766;background:transparent;color:#b9aed6;font:700 13px Inter,sans-serif;cursor:pointer}
@@ -79,6 +79,15 @@
   .row>div:first-child small{font-size:11px}.row>div small{font-size:9px}.row>div small[style]{font-size:10px!important;letter-spacing:-.01em;line-height:1.1}.row>div{overflow:hidden;overflow-wrap:anywhere}
 }
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="script" href="games.js?v=662612e4e2">
+<link rel="preload" as="script" href="mp-config.js?v=6b63244337">
+<link rel="preload" as="script" href="acct.js?v=20958e0158">
+<link rel="preload" as="script" href="back.js?v=de2dec4cbe">
+<link rel="preload" as="script" href="live.js?v=f0e5223ee9">
+<link rel="preload" as="script" href="follow.js?v=d9c4c2b2e9">
+<link rel="preload" as="script" href="vendor/supabase/supabase.js?v=2.45.4">
+<script type="speculationrules">{"prerender":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/competition"},{"href_matches":"/players"},{"href_matches":"/player"},{"href_matches":"/club"},{"href_matches":"/match"},{"href_matches":"/nation"},{"href_matches":"/blog"},{"href_matches":"/engine"},{"href_matches":"/about"},{"href_matches":"/rating"}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/data/*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="g">
 <nav aria-label="Main">
@@ -119,11 +128,12 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1798183902"></script>
-<script src="acct.js?v=1798183902"></script>
-<script src="back.js?v=1798183902"></script>
-<script src="live.js?v=1798183902"></script>
-<script src="follow.js?v=1798183902"></script>
+<script src="games.js?v=662612e4e2"></script>
+<script src="mp-config.js?v=6b63244337"></script>
+<script src="acct.js?v=20958e0158"></script>
+<script src="back.js?v=de2dec4cbe"></script>
+<script src="live.js?v=f0e5223ee9"></script>
+<script src="follow.js?v=d9c4c2b2e9"></script>
 <script>
 
 const { esc, crest, flag, store, load, seeded, today, toast } = OP;
