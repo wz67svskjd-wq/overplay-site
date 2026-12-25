@@ -657,7 +657,7 @@ function find(list, q, max) { // every word typed must start a word of the name;
     .sort((a, b) => (a[0] ? 1 : 0) - (b[0] ? 1 : 0) || a[1] - b[1] || a[2] - b[2] || a[0] - b[0] || a[3] - b[3]).slice(0, max).map(x => x[4]); }
 /* opt: edit = opened by a member who already has a team; next = where they were going (Studio, the Manager) */
 async function teamFirst(s, opt = {}) {
-  const F = FW(), md = (s.user || {}).user_metadata || {}, uname = (s.profile || {}).username || md.username || "player", goN = opt.next === "studio" ? "Go to Studio" : opt.next === "manager" ? "Go to the Manager" : "Go to my home page";
+  const F = FW(), md = (s.user || {}).user_metadata || {}, uname = (s.profile || {}).username || md.username || "player", goN = opt.next === "studio" ? "Go to Studio" : opt.next === "manager" ? "Go to Career Mode" : "Go to my home page";
   document.body.classList.remove("ag"); document.body.classList.add("me");
   const pic = (s.profile || {}).avatar_url, top = `<div class="mh-b"><div class="hw"><span class="mh-u"><span class="mh-a">${pic ? `<img src="${esc(pic)}" alt="">` : esc(uname[0].toUpperCase())}</span>${esc(uname)}</span><div class="tf-n">${opt.edit ? `<button type="button" data-tf="home">Back to my page</button>` : `<a href="#settings">Account</a><button type="button" data-tf="out">Sign out</button>`}</div></div></div>`;
   if (profile.hc) removeEventListener("hashchange", profile.hc); addEventListener("hashchange", profile.hc = () => { if (location.hash !== "#follow") profile(s, opt.welcome); }); // "Account" on top, or Back in the browser
@@ -791,7 +791,7 @@ async function profile(s, welcome) {
     if (G.g === "budget") return `<b>${fmt(w)}</b> won`;
     if (G.g === "higher-lower") return `<b>${fmt(r.best)}</b> in a row`;
     return `<b>${fmt(r.best)}</b> points`; };
-  const mgrRow = mgr ? `<tr><td><a href="manager">Overplay Manager</a></td><td>${esc([mgr.club || mgr.team || mgr.n, mgr.season ? `season ${mgr.season}` : ""].filter(x => typeof x === "string" && x).join(", ") || "Career saved")}</td></tr>` : "";
+  const mgrRow = mgr ? `<tr><td><a href="manager">Career Mode</a></td><td>${esc([mgr.club || mgr.team || mgr.n, mgr.season ? `season ${mgr.season}` : ""].filter(x => typeof x === "string" && x).join(", ") || "Career saved")}</td></tr>` : "";
   const names = l => l.map((G, i) => `${i ? i === l.length - 1 ? " and " : ", " : ""}<a class="lnk" href="${G.href}">${G.n}</a>`).join("");
   const games = `<section id="myGames"><header class="hs-h"><h2>Your games</h2><a class="tx" href="games">All games</a></header>
     ${done.length || mgrRow ? `<table class="gm"><tbody>${mgrRow}${done.map(G => `<tr><td><a href="${G.href}">${G.n}</a></td><td><span>${best(G)}</span></td></tr>`).join("")}</tbody></table>` : ""}
