@@ -25,9 +25,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797925209">
-<link rel="stylesheet" href="mobile.css?v=1797925209">
-<link rel="stylesheet" href="games.css?v=1797925209">
+<link rel="stylesheet" href="site.css?v=1798165067">
+<link rel="stylesheet" href="mobile.css?v=1798165067">
+<link rel="stylesheet" href="games.css?v=1798165067">
 <style>
 
 /* page parts */
@@ -80,7 +80,7 @@ body.g{background:var(--paper);color:var(--ink)}
 .pv-hero h1 em{font-style:normal;color:var(--lav)}
 .pv-hero p{color:#d8cff3;font-size:16px;line-height:1.5;max-width:56ch;margin:0}
 .pv{padding:8px max(4vw,16px) 72px}
-.pv section{margin-top:44px}
+.pv section{margin-top:44px}#game:empty{min-height:940px}#rec:empty{min-height:900px}
 .pv h2{font:400 clamp(28px,3.4vw,38px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0 0 6px;color:var(--ink)}
 .pv .lead{color:var(--mute);font-size:15px;line-height:1.5;margin:0 0 18px;max-width:62ch}
 .pv a{color:inherit}
@@ -203,19 +203,18 @@ details.bc summary{cursor:pointer;font:700 14px Inter,sans-serif;color:var(--p);
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="opf.png" alt="Overplay" width="300" height="96"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
       <a href="competition">Competitions</a>
-      <a href="rating">Rating</a>
       <a href="players">Players</a>
       <a href="games">Games</a>
+      <a href="studio">Studio</a>
       <a href="blog">Blog</a>
       <a href="engine">Engine</a>
-      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a href="overworld">Overworld</a>
       <a class="cta" href="about#collaborate">Work with us</a>
-      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <div class="me"><a class="join" href="account#signup">Sign up</a><a class="acct" href="account" id="acctlink">Sign in</a></div>
     </div>
   </div>
 </nav>
@@ -228,7 +227,7 @@ details.bc summary{cursor:pointer;font:700 14px Inter,sans-serif;color:var(--p);
 </header>
 <main class="pv">
   <div class="wrap">
-    <section id="mine" aria-labelledby="mine-h"><h2 id="mine-h">Your matches</h2><div id="mine-b"><p class="empty">Loading…</p></div></section>
+    <section id="mine" aria-labelledby="mine-h"><h2 id="mine-h">Your matches</h2><div id="mine-b"><p class="empty" style="min-height:96px">Loading…</p></div></section>
     <section id="game" aria-labelledby="game-h"></section>
     <section id="rec" aria-labelledby="rec-h"></section>
   </div>
@@ -241,12 +240,12 @@ details.bc summary{cursor:pointer;font:700 14px Inter,sans-serif;color:var(--p);
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797925209"></script>
-<script src="acct.js?v=1797966900"></script>
-<script src="back.js?v=1797925209"></script>
-<script src="live.js?v=1797966900"></script>
-<script src="follow.js?v=1797925209"></script>
-<script src="pro.js?v=1797925209"></script>
+<script src="games.js?v=1798165067"></script>
+<script src="acct.js?v=1798165067"></script>
+<script src="back.js?v=1798165067"></script>
+<script src="live.js?v=1798165067"></script>
+<script src="follow.js?v=1798165067"></script>
+<script src="pro.js?v=1798165067"></script>
 <script>
 
 const $ = id => document.getElementById(id), esc = OP.esc;
@@ -267,6 +266,7 @@ $("back").onclick = e => { try { if (document.referrer && new URL(document.refer
 async function getJ(u) { try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch (e) { return null; } }
 async function loadUpcoming() {
   const m = await getJ("data/matches.json") || { comps: [] };
+  m.comps.forEach(c => { if (!LGN[c.code] && c.name) LGN[c.code] = c.name; });
   const now = Date.now() / 1000;
   UP = m.comps.flatMap(c => c.matches.map(x => ({ ...x, c: c.code }))).filter(x => x.status === "NS" && x.ts > now && x.ts < now + 9 * 86400).sort((a, b) => a.ts - b.ts || a.id - b.id);
 }
@@ -334,7 +334,7 @@ function view(m, d) {
 }
 function locked(m) {
   const ghost = `<div class="fs"><div><b>48%</b><span>Home win</span></div><div><b>27%</b><span>Draw</span></div><div><b>25%</b><span>Away win</span></div></div><div class="two" style="margin-top:20px"><ol class="xi">${"<li><span class='ps'>MID</span><span>Player name</span><span class='cf'>5/5</span></li>".repeat(5)}</ol><ol class="xi">${"<li><span class='ps'>FWD</span><span>Player name</span><span class='cf'>4/5</span></li>".repeat(5)}</ol></div>`;
-  return `<div class="lockv"><div class="ghost" aria-hidden="true">${ghost}</div><div class="over"><div class="card"><b>The full prediction is part of OverPRO</b><p>Likely scores, probable line-ups for both teams and each player's chance to score or assist.</p><div class="row"><a class="btn" href="account#upgrade">Get OverPRO</a>${ST.signedIn ? "" : `<a class="btn ghost" href="account">Sign in</a>`}</div></div></div></div>`;
+  return `<div class="lockv"><div class="ghost" aria-hidden="true">${ghost}</div><div class="over"><div class="card"><b>The full prediction is part of OverPRO</b><p>Likely scores, probable line-ups for both teams and each player's chance to score or assist.</p><div class="row">${OP_PRO.get("btn")}${ST.signedIn ? "" : `<a class="btn ghost" href="account">Sign in</a>`}</div></div></div></div>`;
 }
 async function toggle(id, scroll) {
   const row = document.querySelector(`.mrow[data-id="${id}"]`); if (!row) return;
@@ -353,14 +353,18 @@ async function toggle(id, scroll) {
 // ---------------- prediction game ----------------
 async function game() {
   const can = ST.creator;
-  const L = UP.slice(0, 40);
+  // 40 matches: the clubs you follow and your open picks first, then the bigger leagues; shown in order of kick-off
+  const BIG = ["uefa.champions", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "uefa.europa", "uefa.europa.conf", "ned.1", "por.1", "bel.1", "tur.1", "eng.2"];
+  const mineF = new Set(((window.OPFOLLOW && OPFOLLOW.list()) || []).map(Number));
+  const rk = x => mineF.has(Number(x.hid)) || mineF.has(Number(x.aid)) || PICKS[x.id] ? -1 : (BIG.indexOf(x.c) + 1 || 99);
+  const L = UP.map(x => [rk(x), x]).sort((a, b) => a[0] - b[0] || a[1].ts - b[1].ts).slice(0, 40).map(x => x[1]).sort((a, b) => a.ts - b.ts || rk(a) - rk(b));
   const P = await Promise.all(L.map(m => pubPred(m.id)));
   L.forEach((m, i) => (m.p = P[i]));
   const shown = ALLG ? L : L.slice(0, 10);
   const row = x => { const p = x.p, pk = PICKS[x.id]; const b = (k, i, lbl) => `<button type="button" data-pick="${k}" data-fx="${x.id}" aria-pressed="${pk === k}"${can ? "" : " disabled"} aria-label="${esc(lbl)}">${k === "H" ? "1" : k === "D" ? "X" : "2"}${p ? `<small>${pc(p[i])}</small>` : ""}</button>`;
     return `<div class="gm"><div><div class="t"><a href="match?id=${x.id}">${esc(x.h)} – ${esc(x.a)}</a></div><small>${esc(LGN[x.c] || "")} · ${esc(when(x.ts))}</small></div><div class="hda" role="group" aria-label="Your pick for ${esc(x.h)} against ${esc(x.a)}">${b("H", 0, x.h + " win")}${b("D", 1, "Draw")}${b("A", 2, x.a + " win")}</div></div>`; };
   $("game").innerHTML = `<h2 id="game-h">Prediction game</h2><p class="lead">${can ? "Pick home, draw or away before kick-off. Every correct pick scores a point, and you can change a pick until kick-off. The small numbers are our chances." : "OverPRO members pick results before kick-off and compete on a weekly and a season leaderboard."}</p>
-    <div class="cols"><div>${can ? "" : `<div class="pcta" style="margin-bottom:16px"><p>Join OverPRO to play against other members.</p><a class="btn" href="account#upgrade">Get OverPRO</a></div>`}
+    <div class="cols"><div>${can ? "" : `<div class="pcta" style="margin-bottom:16px"><p>${OP_PRO.open() ? "Join OverPRO to play against other members." : "The game against other members comes with OverPRO."}</p>${OP_PRO.get("btn")}</div>`}
       ${L.length ? `<div id="gl">${shown.map(row).join("")}</div>${!ALLG && L.length > 10 ? `<button type="button" class="more" id="gmore">Show ${L.length - 10} more matches</button>` : ""}` : `<p class="empty">No matches in the next nine days.</p>`}</div>
       <div><h3 style="font:700 16px Inter,sans-serif;margin:0 0 10px">Leaderboard</h3><div class="seg" role="tablist"><button type="button" role="tab" data-scope="week" aria-selected="${scope === "week"}">This week</button><button type="button" role="tab" data-scope="season" aria-selected="${scope === "season"}">Season</button></div><div id="board"><p class="note">Loading…</p></div>
       <p class="note" style="margin-top:16px">Picks lock at kick-off and score after the final whistle. The week runs Monday to Sunday (Amsterdam time); the season from 1 July.</p></div></div>`;

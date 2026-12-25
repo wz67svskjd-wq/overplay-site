@@ -26,9 +26,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797925209">
-<link rel="stylesheet" href="mobile.css?v=1797925209">
-<link rel="stylesheet" href="games.css?v=1797925209">
+<link rel="stylesheet" href="site.css?v=1798165067">
+<link rel="stylesheet" href="mobile.css?v=1798165067">
+<link rel="stylesheet" href="games.css?v=1798165067">
 <style>
 body.g{background:#f6f4fb;color:#1d0f38}
 .mod h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(36px,5vw,56px);margin:8px 0 6px}
@@ -53,23 +53,22 @@ body.g{background:#f6f4fb;color:#1d0f38}
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="opf.png" alt="Overplay" width="300" height="96"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
       <a href="competition">Competitions</a>
-      <a href="rating">Rating</a>
       <a href="players">Players</a>
       <a href="games">Games</a>
+      <a href="studio">Studio</a>
       <a href="blog">Blog</a>
       <a href="engine">Engine</a>
-      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a href="overworld">Overworld</a>
       <a class="cta" href="about#collaborate">Work with us</a>
-      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <div class="me"><a class="join" href="account#signup">Sign up</a><a class="acct" href="account" id="acctlink">Sign in</a></div>
     </div>
   </div>
 </nav>
-<main><div class="wrap mod"><h1>Moderation</h1><p class="sub">Every post passes the word filter, then an AI review, and so does every new profile picture. Anything either one is unsure about waits here for a person.</p><div id="app"><div class="gate">Loading…</div></div></div></main>
+<main><div class="wrap mod"><h1>Moderation</h1><p class="sub">New profile pictures the AI is unsure about, and the stories readers reported.</p><div id="app"><div class="gate">Loading…</div></div></div></main>
 <footer class="band">
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
@@ -78,16 +77,16 @@ body.g{background:#f6f4fb;color:#1d0f38}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797925209"></script>
-<script src="acct.js?v=1797966900"></script>
-<script src="back.js?v=1797925209"></script>
-<script src="live.js?v=1797966900"></script>
-<script src="follow.js?v=1797925209"></script>
+<script src="games.js?v=1798165067"></script>
+<script src="acct.js?v=1798165067"></script>
+<script src="back.js?v=1798165067"></script>
+<script src="live.js?v=1798165067"></script>
+<script src="follow.js?v=1798165067"></script>
 <script>
 
 const { esc, toast } = OP;
 const $ = id => document.getElementById(id);
-let view = "held", sb;
+let view = "pics", sb;
 ACCT.ready.then(async st => {
   sb = st.sb;
   if (!st.user) { $("app").innerHTML = `<div class="gate">Sign in with a moderator account. <a href="account">Sign in →</a></div>`; return; }
@@ -95,41 +94,18 @@ ACCT.ready.then(async st => {
   load();
 });
 async function load() {
-  const [held, pend, reps, coms, pics] = await Promise.all([
-    sb.from("posts").select("*").eq("status", "hidden").order("created_at", { ascending: false }).limit(100),
-    sb.from("posts").select("*").eq("status", "pending").order("created_at", { ascending: false }).limit(100),
+  const [reps, pics] = await Promise.all([
     sb.from("reports").select("*").order("created_at", { ascending: false }).limit(100),
-    sb.from("comments").select("*").eq("status", "hidden").order("created_at", { ascending: false }).limit(100),
     sb.rpc("mod_pictures").then(r => r.error ? sb.from("profiles").select("id, username, avatar_pending, avatar_note").not("avatar_pending", "is", null).limit(100) : r)]);
   const P = pics.error ? [] : (pics.data || []);
-  await Promise.all([...(held.data || []), ...(pend.data || [])].filter(r => r.image_pending).map(async r => { const u = await sb.storage.from("post-images-pending").createSignedUrl(r.image_pending, 900); r._img = u.data?.signedUrl || ""; }));
   await Promise.all(P.map(async r => { const u = await sb.storage.from("avatars-pending").createSignedUrl(r.avatar_pending, 900); r.src = u.data?.signedUrl || ""; }));
-  const L = { held: held.data || [], pending: pend.data || [], comments: coms.data || [], reports: reps.data || [], pics: P };
-  const names = { held: "Held posts", pending: "Waiting for AI", comments: "Held comments", pics: "Profile pictures", reports: "Reports" };
+  const L = { pics: P, reports: (reps.data || []).filter(r => /^[ac]:[A-Za-z0-9_-]{1,100}$/.test(r.target || "")) };
+  const names = { pics: "Profile pictures", reports: "Reports" };
   $("app").innerHTML = `<div class="mtabs">${Object.keys(names).map(k => `<button data-v="${k}" aria-pressed="${k === view}">${names[k]}<b>${L[k].length}</b></button>`).join("")}</div><div id="list"></div>`;
   $("app").querySelector(".mtabs").onclick = e => { const b = e.target.closest("button"); if (b) { view = b.dataset.v; load(); } };
   const rows = L[view];
-  $("list").innerHTML = rows.length ? rows.map(r => view === "pics" ? pic(r) : view === "reports" ? rep(r) : item(r, view === "comments" ? "comments" : "posts")).join("") : `<div class="gate">Nothing here. All clear.</div>`;
-  $("list").onclick = async e => {
-    const b = e.target.closest("button[data-act]"); if (!b) return;
-    const { act, id, t } = b.dataset;
-    if (t === "pics") return picAct(act, rows.find(r => r.id === id));
-    const status = act === "ok" ? "published" : (t === "posts" ? "removed" : "hidden");
-    const patch = { status, reviewed_at: new Date().toISOString() };
-    const row = rows.find(x => String(x.id) === String(id));
-    if (t === "posts" && act === "ok" && row && row.image_pending) {
-      try {
-        const { data: blob, error: de } = await sb.storage.from("post-images-pending").download(row.image_pending); if (de) throw de;
-        const dest = `${row.author}/${crypto.randomUUID()}.jpg`;
-        const up = await sb.storage.from("post-images").upload(dest, blob, { contentType: "image/jpeg" }); if (up.error) throw up.error;
-        patch.image_url = sb.storage.from("post-images").getPublicUrl(dest).data.publicUrl; patch.image_pending = null;
-        sb.storage.from("post-images-pending").remove([row.image_pending]);
-      } catch (er) { return toast("Couldn't publish the image: " + (er.message || er)); }
-    }
-    const { error } = await sb.from(t).update(patch).eq("id", id);
-    if (error) return toast("Couldn't save: " + error.message);
-    toast(act === "ok" ? "Published" : "Removed"); load();
-  };
+  $("list").innerHTML = rows.length ? rows.map(r => view === "pics" ? pic(r) : rep(r)).join("") : `<div class="gate">Nothing here. All clear.</div>`;
+  $("list").onclick = e => { const b = e.target.closest("button[data-act]"); if (b && b.dataset.t === "pics") picAct(b.dataset.act, rows.find(r => r.id === b.dataset.id)); };
 }
 function pic(r) {
   return `<div class="item pic"><img src="${esc(r.src)}" alt="" width="120" height="120" style="width:120px;height:120px;border-radius:50%;object-fit:cover;background:#eee;float:left;margin:0 18px 8px 0"><div class="meta"><span>@${esc(r.username)}</span><span>New profile picture</span></div>${r.avatar_note ? `<div class="note">${esc(r.avatar_note)}</div>` : ""}<div class="acts"><button class="ok" data-act="ok" data-t="pics" data-id="${r.id}">Approve</button><button class="no" data-act="no" data-t="pics" data-id="${r.id}">Reject</button></div><div style="clear:both"></div></div>`;
@@ -150,15 +126,9 @@ async function picAct(act, r) {
     toast(act === "ok" ? "Picture approved" : "Picture rejected"); load();
   } catch (e) { toast("Couldn't save: " + (e.message || e)); }
 }
-function item(r, t) {
-  const note = r.review_note || r.flag_reason;
-  const imgHtml = r._img ? `<figure style="margin:10px 0"><img src="${esc(r._img)}" alt="" style="max-width:100%;max-height:320px;border-radius:10px"><figcaption style="font-size:13px;color:#6b5f8c">${esc(r.image_credit || "")} · licence confirmed ${r.image_licence_at ? new Date(r.image_licence_at).toLocaleDateString("en-GB") : "no"}</figcaption></figure>` : "";
-  return `<div class="item"><div class="meta"><span>${t === "posts" ? esc(r.kind || "post") : "comment"}</span><span>${new Date(r.created_at).toLocaleString("en-GB")}</span></div>${r.title ? `<h3>${esc(r.title)}</h3>` : ""}<div class="body">${esc(r.body || "")}</div>${imgHtml}${r.source_url ? `<p>Source: ${esc(r.source_url)}</p>` : ""}${note ? `<div class="note">${esc(note)}</div>` : ""}<div class="acts"><button class="ok" data-act="ok" data-t="${t}" data-id="${r.id}">Publish</button><button class="no" data-act="no" data-t="${t}" data-id="${r.id}">Remove</button></div></div>`;
-}
 function rep(r) {
-  if (r.target) { const m = /^([ac]):([A-Za-z0-9_-]{1,100})$/.exec(r.target || ""); if (!m) return ""; const href = `blog#${m[1]}=${encodeURIComponent(m[2])}`; return `<div class="item"><div class="meta"><span>Report on article ${esc(r.target)}</span><span>${new Date(r.created_at).toLocaleString("en-GB")}</span></div><div class="body">${esc(r.reason || "")}</div><div class="acts"><a class="ok" style="text-decoration:none;padding:9px 16px;border-radius:8px" href="${esc(href)}">Open</a></div></div>`; }
-  const t = r.post_id ? "posts" : "comments", id = r.post_id || r.comment_id;
-  return `<div class="item"><div class="meta"><span>Report on ${t === "posts" ? "post" : "comment"} #${id}</span><span>${new Date(r.created_at).toLocaleString("en-GB")}</span></div><div class="body">${esc(r.reason || "No reason given")}</div><div class="acts"><a class="ok" style="text-decoration:none;padding:9px 16px;border-radius:8px" href="blog#p=${r.post_id || ""}">Open</a><button class="no" data-act="no" data-t="${t}" data-id="${id}">Remove it</button></div></div>`;
+  const m = /^([ac]):(.+)$/.exec(r.target);
+  return `<div class="item"><div class="meta"><span>Reported story</span><span>${new Date(r.created_at).toLocaleString("en-GB")}</span></div><div class="body">${esc(r.reason || "No reason given")}</div><div class="acts"><a class="ok" style="text-decoration:none;padding:9px 16px;border-radius:8px" href="${esc(`blog#${m[1]}=${encodeURIComponent(m[2])}`)}">Open</a></div></div>`;
 }
 
 </script>

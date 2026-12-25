@@ -120,10 +120,13 @@ window.OP_PRO = (() => {
   const LOCK_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
   let lockSeen = false;
   const page = () => (location.pathname.split("/").pop() || "index").replace(/\.html$/, "").slice(0, 40);
+  // OverPRO is for later while overproOpen is false in mp-config.js: no button and no price, only a cross with "Work in progress"
+  const open = () => !!(window.OP_MP || {}).overproOpen;
+  const get = cls => open() ? `<a class="${cls}" href="account#upgrade">Get OverPRO</a>` : `<span class="opwip"><i></i>Work in progress</span>`;
   function lock(o) {
     o = o || {};
     if (!lockSeen) { lockSeen = true; window.opTrack && opTrack("pro_view", { game: page(), val: "lock" }); }
-    return `<div class="pro-lock${o.compact ? " sm" : ""}"><span class="pro-lock-ic">${LOCK_IC}</span><div class="pro-lock-tx"><div class="pro-eyb">OverPRO</div><h3>${esc(o.title || "For OverPRO members")}</h3><p>${esc(o.text || "OverPRO members get the full analysis, Overplay Value, scouting tools and post graphics.")}</p></div><div class="pro-lock-bt"><a class="pro-btn" href="account#upgrade">Get OverPRO</a>${o.signedIn === false ? `<a class="pro-btn ghost" href="account">Sign in</a>` : ""}</div></div>`;
+    return `<div class="pro-lock${o.compact ? " sm" : ""}"><span class="pro-lock-ic">${LOCK_IC}</span><div class="pro-lock-tx"><div class="pro-eyb">OverPRO</div><h3>${esc(o.title || "For OverPRO members")}</h3><p>${esc(o.text || "OverPRO members get the full analysis, Overplay Value, scouting tools and post graphics.")}</p></div><div class="pro-lock-bt">${get("pro-btn")}${o.signedIn === false ? `<a class="pro-btn ghost" href="account">Sign in</a>` : ""}</div></div>`;
   }
 
   // ---------------- post graphics ----------------
@@ -409,6 +412,6 @@ window.OP_PRO = (() => {
     }
   };
   // locked panel for the public match-analysis teaser
-  const matchLock = o => lock({ title: "Full match analysis", text: "OverPRO members get the full analysis now: every turning point, the game changer, how the match was won and what our estimate said before kick-off.", signedIn: o && o.signedIn, compact: o && o.compact });
-  return { status, file, match, matchLock, download, lock, post, draw, money, esc, follows, searches, dev: () => DEV };
+  const matchLock = o => lock({ title: "Full match analysis", text: "OverPRO members get the full analysis now: every turning point, the game changer and how the match was won.", signedIn: o && o.signedIn, compact: o && o.compact });
+  return { status, file, match, matchLock, download, lock, open, get, post, draw, money, esc, follows, searches, dev: () => DEV };
 })();

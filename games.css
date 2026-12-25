@@ -50,7 +50,6 @@ body.g{background:var(--night);color:var(--w)}
 /* game pages: back button in the sticky nav, compact header so the board fits one screen */
 .gback{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--lav);color:var(--lav);font:700 15px Inter,sans-serif;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
 .gback:hover,.gback:focus-visible{background:var(--lav);color:var(--pd);outline:none}
-.ghead a.back[href="games.html"]{display:none}
 .gp main{padding-top:12px;padding-bottom:28px}
 .gp .ghead{margin-bottom:10px;align-items:center}
 .gp .gtitle{font-size:clamp(30px,3.2vw,44px);margin:0}
@@ -181,3 +180,6 @@ html.gsheet-open,html.gsheet-open body{overflow:hidden}
 @media(min-width:761px){.gp .ghead>div:first-child{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}.gp .ghead>div:first-child .howbtn{margin-top:4px}}
 /* a wrong answer: the square flashes red and shakes */
 .missflash{animation:shake .45s ease-in-out;box-shadow:0 0 0 3px #ff5c6c inset!important;background:#ff5c6c38!important}
+
+/* the way back to all games is in the top bar on every game page: not a second time above the title */
+.gp .ghead .back{display:none}

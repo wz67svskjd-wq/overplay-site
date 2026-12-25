@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--p:#2f1857;--pd:#1d0f38;--pl:#3b2178;--lav:#c3b2ff;--night:#07051a;--paper:light-dark(#ffffff,#170b2e);--card:light-dark(#ffffff,#1f1140);--ink:light-dark(#1d0f38,#f4f2ee);--mute:light-dark(#5a4a7a,#b9aed6);--rule:light-dark(#d9d2e6,#3a2766);--w:#f4f2ee;--g:#2fbf71;--r:#ff5c6c;--o:#ff9f43;--b:#5b8cff}
+:root{color-scheme:light dark;--p:#2f1857;--pd:#1d0f38;--pl:#3b2178;--lav:#c3b2ff;--night:#07051a;--paper:light-dark(#ffffff,#170b2e);--card:light-dark(#ffffff,#1f1140);--ink:light-dark(#1d0f38,#f4f2ee);--mute:light-dark(#5a4a7a,#b9aed6);--rule:light-dark(#d9d2e6,#3a2766);--w:#ffffff;--g:#2fbf71;--r:#ff5c6c;--o:#ff9f43;--b:#5b8cff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
@@ -21,7 +21,8 @@ p{margin:0}
 /* nav */
 nav{position:sticky;top:0;z-index:10;background:#05030f;color:var(--w);padding:0 max(5vw,16px);border-bottom:1px solid #ffffff10}
 nav .wrap{display:flex;align-items:center;gap:24px;min-height:78px}
-nav .home img{height:26px;width:auto}
+nav .home{flex:none;display:inline-flex;align-items:center}
+nav .home img{height:34px;width:auto}
 nav .links{display:flex;align-items:center;gap:26px;margin-left:auto}
 nav .links a{white-space:nowrap;position:relative;text-decoration:none;font-weight:500;font-size:16px;letter-spacing:.01em;color:#e9e4f7;padding:8px 0;display:inline-flex;align-items:center;min-height:44px;transition:color .15s}
 nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--w);transform:scaleX(0);transform-origin:left;transition:transform .2s}
@@ -38,9 +39,6 @@ nav .links a.acct.on:hover{background:#c3b2ff26}
 .acct-av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;background:var(--lav);color:#1d0f38;font:400 16px/1 Anton,Impact,sans-serif;box-shadow:0 0 0 2px #c3b2ff55}
 .acct-av img{width:100%;height:100%;object-fit:cover;display:block}
 .acct-nm{max-width:148px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
-nav .links a.opf{padding:0;margin-left:4px}
-nav .links a.opf::after{display:none}
-nav .links a.opf img{height:26px;width:auto}
 @media(max-width:1200px){nav .links{gap:16px}nav .links a{font-size:15px}}
 .menu-btn{display:none}
 @media(max-width:900px){
@@ -60,10 +58,9 @@ nav .links a[aria-current=page]{color:var(--lav);font-weight:700}
 nav .links a.acct{order:10;justify-content:center;margin-top:16px;border:1.5px solid #ffffff33;border-radius:6px;min-height:48px}
 nav .links a.acct.on{justify-content:flex-start;border:0;border-radius:999px;padding:4px 14px 4px 4px}
 nav .links a.cta{order:11;justify-content:center;margin-top:10px;border:0;border-radius:6px;background:var(--lav);color:var(--pd);font-weight:700;min-height:48px}
-nav .links a.opf{display:none}
 nav .gback{flex:none;padding:0 12px;font-size:14px}
 }
-@media(max-width:400px){nav .wrap{gap:8px}nav .home img{height:22px}.menu-btn{padding:0 10px;gap:8px}}
+@media(max-width:400px){nav .wrap{gap:8px}nav .home img{height:28px}.menu-btn{padding:0 10px;gap:8px}}
 
 /* buttons */
 .hb{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 24px;font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;border-radius:4px;transition:background .15s}
@@ -129,135 +126,122 @@ body .tabs button:hover::before{opacity:.9;filter:none}
 body .tabs button[aria-pressed=true]{color:#2f1857;background:#fff;border-bottom-color:#2f1857}
 body .tabs button[aria-pressed=true]::before{opacity:1;filter:none}
 body .tabs button[data-c="uefa.champions"]{margin-left:14px}
-body .tabs button[data-c="eng.1"]{--lg:url(https://media.api-sports.io/football/leagues/39.png)}
-body .tabs button[data-c="eng.2"]{--lg:url(https://media.api-sports.io/football/leagues/40.png)}
-body .tabs button[data-c="esp.1"]{--lg:url(https://media.api-sports.io/football/leagues/140.png)}
-body .tabs button[data-c="ita.1"]{--lg:url(https://media.api-sports.io/football/leagues/135.png)}
-body .tabs button[data-c="ger.1"]{--lg:url(https://media.api-sports.io/football/leagues/78.png)}
-body .tabs button[data-c="fra.1"]{--lg:url(https://media.api-sports.io/football/leagues/61.png)}
-body .tabs button[data-c="ned.1"]{--lg:url(https://media.api-sports.io/football/leagues/88.png)}
-body .tabs button[data-c="por.1"]{--lg:url(https://media.api-sports.io/football/leagues/94.png)}
-body .tabs button[data-c="bel.1"]{--lg:url(https://media.api-sports.io/football/leagues/144.png)}
-body .tabs button[data-c="tur.1"]{--lg:url(https://media.api-sports.io/football/leagues/203.png)}
-body .tabs button[data-c="gre.1"]{--lg:url(https://media.api-sports.io/football/leagues/197.png)}
-body .tabs button[data-c="bra.1"]{--lg:url(https://media.api-sports.io/football/leagues/71.png)}
-body .tabs button[data-c="arg.1"]{--lg:url(https://media.api-sports.io/football/leagues/128.png)}
-body .tabs button[data-c="usa.1"]{--lg:url(https://media.api-sports.io/football/leagues/253.png)}
-body .tabs button[data-c="mex.1"]{--lg:url(https://media.api-sports.io/football/leagues/262.png)}
-body .tabs button[data-c="col.1"]{--lg:url(https://media.api-sports.io/football/leagues/239.png)}
-body .tabs button[data-c="uru.1"]{--lg:url(https://media.api-sports.io/football/leagues/268.png)}
-body .tabs button[data-c="ind.1"]{--lg:url(https://media.api-sports.io/football/leagues/323.png)}
-body .tabs button[data-c="cze.1"]{--lg:url(https://media.api-sports.io/football/leagues/345.png)}
-body .tabs button[data-c="nor.1"]{--lg:url(https://media.api-sports.io/football/leagues/103.png)}
-body .tabs button[data-c="pol.1"]{--lg:url(https://media.api-sports.io/football/leagues/106.png)}
-body .tabs button[data-c="den.1"]{--lg:url(https://media.api-sports.io/football/leagues/119.png)}
-body .tabs button[data-c="aut.1"]{--lg:url(https://media.api-sports.io/football/leagues/218.png)}
-body .tabs button[data-c="sui.1"]{--lg:url(https://media.api-sports.io/football/leagues/207.png)}
-body .tabs button[data-c="sco.1"]{--lg:url(https://media.api-sports.io/football/leagues/179.png)}
-body .tabs button[data-c="swe.1"]{--lg:url(https://media.api-sports.io/football/leagues/113.png)}
-body .tabs button[data-c="isr.1"]{--lg:url(https://media.api-sports.io/football/leagues/383.png)}
-body .tabs button[data-c="cyp.1"]{--lg:url(https://media.api-sports.io/football/leagues/318.png)}
-body .tabs button[data-c="cro.1"]{--lg:url(https://media.api-sports.io/football/leagues/210.png)}
-body .tabs button[data-c="srb.1"]{--lg:url(https://media.api-sports.io/football/leagues/286.png)}
-body .tabs button[data-c="hun.1"]{--lg:url(https://media.api-sports.io/football/leagues/271.png)}
-body .tabs button[data-c="ukr.1"]{--lg:url(https://media.api-sports.io/football/leagues/333.png)}
-body .tabs button[data-c="svn.1"]{--lg:url(https://media.api-sports.io/football/leagues/373.png)}
-body .tabs button[data-c="svk.1"]{--lg:url(https://media.api-sports.io/football/leagues/332.png)}
-body .tabs button[data-c="rou.1"]{--lg:url(https://media.api-sports.io/football/leagues/283.png)}
-body .tabs button[data-c="aze.1"]{--lg:url(https://media.api-sports.io/football/leagues/419.png)}
-body .tabs button[data-c="bul.1"]{--lg:url(https://media.api-sports.io/football/leagues/172.png)}
-body .tabs button[data-c="kaz.1"]{--lg:url(https://media.api-sports.io/football/leagues/389.png)}
-body .tabs button[data-c="bih.1"]{--lg:url(https://media.api-sports.io/football/leagues/315.png)}
-body .tabs button[data-c="arm.1"]{--lg:url(https://media.api-sports.io/football/leagues/342.png)}
-body .tabs button[data-c="lva.1"]{--lg:url(https://media.api-sports.io/football/leagues/365.png)}
-body .tabs button[data-c="alb.1"]{--lg:url(https://media.api-sports.io/football/leagues/310.png)}
-body .tabs button[data-c="ltu.1"]{--lg:url(https://media.api-sports.io/football/leagues/362.png)}
-body .tabs button[data-c="fin.1"]{--lg:url(https://media.api-sports.io/football/leagues/244.png)}
-body .tabs button[data-c="geo.1"]{--lg:url(https://media.api-sports.io/football/leagues/327.png)}
-body .tabs button[data-c="gib.1"]{--lg:url(https://media.api-sports.io/football/leagues/758.png)}
-body .tabs button[data-c="and.1"]{--lg:url(https://media.api-sports.io/football/leagues/312.png)}
-body .tabs button[data-c="blr.1"]{--lg:url(https://media.api-sports.io/football/leagues/116.png)}
-body .tabs button[data-c="est.1"]{--lg:url(https://media.api-sports.io/football/leagues/329.png)}
-body .tabs button[data-c="fro.1"]{--lg:url(https://media.api-sports.io/football/leagues/367.png)}
-body .tabs button[data-c="isl.1"]{--lg:url(https://media.api-sports.io/football/leagues/164.png)}
-body .tabs button[data-c="irl.1"]{--lg:url(https://media.api-sports.io/football/leagues/357.png)}
-body .tabs button[data-c="kos.1"]{--lg:url(https://media.api-sports.io/football/leagues/664.png)}
-body .tabs button[data-c="lux.1"]{--lg:url(https://media.api-sports.io/football/leagues/261.png)}
-body .tabs button[data-c="mkd.1"]{--lg:url(https://media.api-sports.io/football/leagues/371.png)}
-body .tabs button[data-c="mlt.1"]{--lg:url(https://media.api-sports.io/football/leagues/393.png)}
-body .tabs button[data-c="mda.1"]{--lg:url(https://media.api-sports.io/football/leagues/394.png)}
-body .tabs button[data-c="mne.1"]{--lg:url(https://media.api-sports.io/football/leagues/355.png)}
-body .tabs button[data-c="nir.1"]{--lg:url(https://media.api-sports.io/football/leagues/408.png)}
-body .tabs button[data-c="smr.1"]{--lg:url(https://media.api-sports.io/football/leagues/404.png)}
-body .tabs button[data-c="wal.1"]{--lg:url(https://media.api-sports.io/football/leagues/110.png)}
-body .tabs button[data-c="esp.2"]{--lg:url(https://media.api-sports.io/football/leagues/141.png)}
-body .tabs button[data-c="uefa.champions"]{--lg:url(https://media.api-sports.io/football/leagues/2.png)}
-body .tabs button[data-c="uefa.europa"]{--lg:url(https://media.api-sports.io/football/leagues/3.png)}
-body .tabs button[data-c="uefa.europa.conf"]{--lg:url(https://media.api-sports.io/football/leagues/848.png)}
-body .tabs button[data-c="eng.3"]{--lg:url(https://media.api-sports.io/football/leagues/41.png)}
-body .tabs button[data-c="eng.4"]{--lg:url(https://media.api-sports.io/football/leagues/42.png)}
-body .tabs button[data-c="eng.5"]{--lg:url(https://media.api-sports.io/football/leagues/43.png)}
-body .tabs button[data-c="esp.3.1"]{--lg:url(https://media.api-sports.io/football/leagues/435.png)}
-body .tabs button[data-c="esp.3.2"]{--lg:url(https://media.api-sports.io/football/leagues/436.png)}
-body .tabs button[data-c="ita.3.1"]{--lg:url(https://media.api-sports.io/football/leagues/138.png)}
-body .tabs button[data-c="ita.3.2"]{--lg:url(https://media.api-sports.io/football/leagues/942.png)}
-body .tabs button[data-c="ita.3.3"]{--lg:url(https://media.api-sports.io/football/leagues/943.png)}
-body .tabs button[data-c="ger.3"]{--lg:url(https://media.api-sports.io/football/leagues/80.png)}
-body .tabs button[data-c="ned.2"]{--lg:url(https://media.api-sports.io/football/leagues/89.png)}
-body .tabs button[data-c="por.2"]{--lg:url(https://media.api-sports.io/football/leagues/95.png)}
-body .tabs button[data-c="bel.2"]{--lg:url(https://media.api-sports.io/football/leagues/145.png)}
-body .tabs button[data-c="tur.2"]{--lg:url(https://media.api-sports.io/football/leagues/204.png)}
-body .tabs button[data-c="cze.2"]{--lg:url(https://media.api-sports.io/football/leagues/346.png)}
-body .tabs button[data-c="nor.2"]{--lg:url(https://media.api-sports.io/football/leagues/104.png)}
-body .tabs button[data-c="pol.2"]{--lg:url(https://media.api-sports.io/football/leagues/107.png)}
-body .tabs button[data-c="den.2"]{--lg:url(https://media.api-sports.io/football/leagues/120.png)}
-body .tabs button[data-c="aut.2"]{--lg:url(https://media.api-sports.io/football/leagues/219.png)}
-body .tabs button[data-c="sui.2"]{--lg:url(https://media.api-sports.io/football/leagues/208.png)}
-body .tabs button[data-c="sco.2"]{--lg:url(https://media.api-sports.io/football/leagues/180.png)}
-body .tabs button[data-c="sco.3"]{--lg:url(https://media.api-sports.io/football/leagues/183.png)}
-body .tabs button[data-c="swe.2"]{--lg:url(https://media.api-sports.io/football/leagues/114.png)}
-body .tabs button[data-c="bra.2"]{--lg:url(https://media.api-sports.io/football/leagues/72.png)}
-body .tabs button[data-c="arg.2"]{--lg:url(https://media.api-sports.io/football/leagues/129.png)}
-body .tabs button[data-c="usa.2"]{--lg:url(https://media.api-sports.io/football/leagues/255.png)}
-body .tabs button[data-c="mex.2"]{--lg:url(https://media.api-sports.io/football/leagues/263.png)}
-body .tabs button[data-c="jpn.2"]{--lg:url(https://media.api-sports.io/football/leagues/99.png)}
-body .tabs button[data-c="ita.2"]{--lg:url(https://media.api-sports.io/football/leagues/136.png)}
-body .tabs button[data-c="ger.2"]{--lg:url(https://media.api-sports.io/football/leagues/79.png)}
-body .tabs button[data-c="fra.2"]{--lg:url(https://media.api-sports.io/football/leagues/62.png)}
-body .tabs button[data-c="ksa.1"]{--lg:url(https://media.api-sports.io/football/leagues/307.png)}
-body .tabs button[data-c="jpn.1"]{--lg:url(https://media.api-sports.io/football/leagues/98.png)}
-body .tabs button[data-c="eng.fa"]{--lg:url(https://media.api-sports.io/football/leagues/45.png)}
-body .tabs button[data-c="eng.league_cup"]{--lg:url(https://media.api-sports.io/football/leagues/48.png)}
-body .tabs button[data-c="esp.copa_del_rey"]{--lg:url(https://media.api-sports.io/football/leagues/143.png)}
-body .tabs button[data-c="ger.dfb_pokal"]{--lg:url(https://media.api-sports.io/football/leagues/81.png)}
-body .tabs button[data-c="ita.coppa_italia"]{--lg:url(https://media.api-sports.io/football/leagues/137.png)}
-body .tabs button[data-c="fra.coupe_de_france"]{--lg:url(https://media.api-sports.io/football/leagues/66.png)}
-body .tabs button[data-c="conmebol.libertadores"]{--lg:url(https://media.api-sports.io/football/leagues/13.png)}
-body .tabs button[data-c="conmebol.sudamericana"]{--lg:url(https://media.api-sports.io/football/leagues/11.png)}
+body .tabs button[data-c="eng.1"]{--lg:url(icons/comps/39.png)}
+body .tabs button[data-c="eng.2"]{--lg:url(icons/comps/40.png)}
+body .tabs button[data-c="esp.1"]{--lg:url(icons/comps/140.png)}
+body .tabs button[data-c="ita.1"]{--lg:url(icons/comps/135.png)}
+body .tabs button[data-c="ger.1"]{--lg:url(icons/comps/78.png)}
+body .tabs button[data-c="fra.1"]{--lg:url(icons/comps/61.png)}
+body .tabs button[data-c="ned.1"]{--lg:url(icons/comps/88.png)}
+body .tabs button[data-c="por.1"]{--lg:url(icons/comps/94.png)}
+body .tabs button[data-c="bel.1"]{--lg:url(icons/comps/144.png)}
+body .tabs button[data-c="tur.1"]{--lg:url(icons/comps/203.png)}
+body .tabs button[data-c="gre.1"]{--lg:url(icons/comps/197.png)}
+body .tabs button[data-c="bra.1"]{--lg:url(icons/comps/71.png)}
+body .tabs button[data-c="arg.1"]{--lg:url(icons/comps/128.png)}
+body .tabs button[data-c="usa.1"]{--lg:url(icons/comps/253.png)}
+body .tabs button[data-c="mex.1"]{--lg:url(icons/comps/262.png)}
+body .tabs button[data-c="col.1"]{--lg:url(icons/comps/239.png)}
+body .tabs button[data-c="uru.1"]{--lg:url(icons/comps/268.png)}
+body .tabs button[data-c="ind.1"]{--lg:url(icons/comps/323.png)}
+body .tabs button[data-c="cze.1"]{--lg:url(icons/comps/345.png)}
+body .tabs button[data-c="nor.1"]{--lg:url(icons/comps/103.png)}
+body .tabs button[data-c="pol.1"]{--lg:url(icons/comps/106.png)}
+body .tabs button[data-c="den.1"]{--lg:url(icons/comps/119.png)}
+body .tabs button[data-c="aut.1"]{--lg:url(icons/comps/218.png)}
+body .tabs button[data-c="sui.1"]{--lg:url(icons/comps/207.png)}
+body .tabs button[data-c="sco.1"]{--lg:url(icons/comps/179.png)}
+body .tabs button[data-c="swe.1"]{--lg:url(icons/comps/113.png)}
+body .tabs button[data-c="isr.1"]{--lg:url(icons/comps/383.png)}
+body .tabs button[data-c="cyp.1"]{--lg:url(icons/comps/318.png)}
+body .tabs button[data-c="cro.1"]{--lg:url(icons/comps/210.png)}
+body .tabs button[data-c="srb.1"]{--lg:url(icons/comps/286.png)}
+body .tabs button[data-c="hun.1"]{--lg:url(icons/comps/271.png)}
+body .tabs button[data-c="ukr.1"]{--lg:url(icons/comps/333.png)}
+body .tabs button[data-c="svn.1"]{--lg:url(icons/comps/373.png)}
+body .tabs button[data-c="svk.1"]{--lg:url(icons/comps/332.png)}
+body .tabs button[data-c="rou.1"]{--lg:url(icons/comps/283.png)}
+body .tabs button[data-c="aze.1"]{--lg:url(icons/comps/419.png)}
+body .tabs button[data-c="bul.1"]{--lg:url(icons/comps/172.png)}
+body .tabs button[data-c="kaz.1"]{--lg:url(icons/comps/389.png)}
+body .tabs button[data-c="bih.1"]{--lg:url(icons/comps/315.png)}
+body .tabs button[data-c="arm.1"]{--lg:url(icons/comps/342.png)}
+body .tabs button[data-c="lva.1"]{--lg:url(icons/comps/365.png)}
+body .tabs button[data-c="alb.1"]{--lg:url(icons/comps/310.png)}
+body .tabs button[data-c="ltu.1"]{--lg:url(icons/comps/362.png)}
+body .tabs button[data-c="fin.1"]{--lg:url(icons/comps/244.png)}
+body .tabs button[data-c="geo.1"]{--lg:url(icons/comps/327.png)}
+body .tabs button[data-c="gib.1"]{--lg:url(icons/comps/758.png)}
+body .tabs button[data-c="and.1"]{--lg:url(icons/comps/312.png)}
+body .tabs button[data-c="blr.1"]{--lg:url(icons/comps/116.png)}
+body .tabs button[data-c="est.1"]{--lg:url(icons/comps/329.png)}
+body .tabs button[data-c="fro.1"]{--lg:url(icons/comps/367.png)}
+body .tabs button[data-c="isl.1"]{--lg:url(icons/comps/164.png)}
+body .tabs button[data-c="irl.1"]{--lg:url(icons/comps/357.png)}
+body .tabs button[data-c="kos.1"]{--lg:url(icons/comps/664.png)}
+body .tabs button[data-c="lux.1"]{--lg:url(icons/comps/261.png)}
+body .tabs button[data-c="mkd.1"]{--lg:url(icons/comps/371.png)}
+body .tabs button[data-c="mlt.1"]{--lg:url(icons/comps/393.png)}
+body .tabs button[data-c="mda.1"]{--lg:url(icons/comps/394.png)}
+body .tabs button[data-c="mne.1"]{--lg:url(icons/comps/355.png)}
+body .tabs button[data-c="nir.1"]{--lg:url(icons/comps/408.png)}
+body .tabs button[data-c="smr.1"]{--lg:url(icons/comps/404.png)}
+body .tabs button[data-c="wal.1"]{--lg:url(icons/comps/110.png)}
+body .tabs button[data-c="esp.2"]{--lg:url(icons/comps/141.png)}
+body .tabs button[data-c="uefa.champions"]{--lg:url(icons/comps/2.png)}
+body .tabs button[data-c="uefa.europa"]{--lg:url(icons/comps/3.png)}
+body .tabs button[data-c="uefa.europa.conf"]{--lg:url(icons/comps/848.png)}
+body .tabs button[data-c="eng.3"]{--lg:url(icons/comps/41.png)}
+body .tabs button[data-c="eng.4"]{--lg:url(icons/comps/42.png)}
+body .tabs button[data-c="eng.5"]{--lg:url(icons/comps/43.png)}
+body .tabs button[data-c="esp.3.1"]{--lg:url(icons/comps/435.png)}
+body .tabs button[data-c="esp.3.2"]{--lg:url(icons/comps/436.png)}
+body .tabs button[data-c="ita.3.1"]{--lg:url(icons/comps/138.png)}
+body .tabs button[data-c="ita.3.2"]{--lg:url(icons/comps/942.png)}
+body .tabs button[data-c="ita.3.3"]{--lg:url(icons/comps/943.png)}
+body .tabs button[data-c="ger.3"]{--lg:url(icons/comps/80.png)}
+body .tabs button[data-c="ned.2"]{--lg:url(icons/comps/89.png)}
+body .tabs button[data-c="por.2"]{--lg:url(icons/comps/95.png)}
+body .tabs button[data-c="bel.2"]{--lg:url(icons/comps/145.png)}
+body .tabs button[data-c="tur.2"]{--lg:url(icons/comps/204.png)}
+body .tabs button[data-c="cze.2"]{--lg:url(icons/comps/346.png)}
+body .tabs button[data-c="nor.2"]{--lg:url(icons/comps/104.png)}
+body .tabs button[data-c="pol.2"]{--lg:url(icons/comps/107.png)}
+body .tabs button[data-c="den.2"]{--lg:url(icons/comps/120.png)}
+body .tabs button[data-c="aut.2"]{--lg:url(icons/comps/219.png)}
+body .tabs button[data-c="sui.2"]{--lg:url(icons/comps/208.png)}
+body .tabs button[data-c="sco.2"]{--lg:url(icons/comps/180.png)}
+body .tabs button[data-c="sco.3"]{--lg:url(icons/comps/183.png)}
+body .tabs button[data-c="swe.2"]{--lg:url(icons/comps/114.png)}
+body .tabs button[data-c="bra.2"]{--lg:url(icons/comps/72.png)}
+body .tabs button[data-c="arg.2"]{--lg:url(icons/comps/129.png)}
+body .tabs button[data-c="usa.2"]{--lg:url(icons/comps/255.png)}
+body .tabs button[data-c="mex.2"]{--lg:url(icons/comps/263.png)}
+body .tabs button[data-c="jpn.2"]{--lg:url(icons/comps/99.png)}
+body .tabs button[data-c="ita.2"]{--lg:url(icons/comps/136.png)}
+body .tabs button[data-c="ger.2"]{--lg:url(icons/comps/79.png)}
+body .tabs button[data-c="fra.2"]{--lg:url(icons/comps/62.png)}
+body .tabs button[data-c="ksa.1"]{--lg:url(icons/comps/307.png)}
+body .tabs button[data-c="jpn.1"]{--lg:url(icons/comps/98.png)}
+body .tabs button[data-c="eng.fa"]{--lg:url(icons/comps/45.png)}
+body .tabs button[data-c="eng.league_cup"]{--lg:url(icons/comps/48.png)}
+body .tabs button[data-c="esp.copa_del_rey"]{--lg:url(icons/comps/143.png)}
+body .tabs button[data-c="ger.dfb_pokal"]{--lg:url(icons/comps/81.png)}
+body .tabs button[data-c="ita.coppa_italia"]{--lg:url(icons/comps/137.png)}
+body .tabs button[data-c="fra.coupe_de_france"]{--lg:url(icons/comps/66.png)}
+body .tabs button[data-c="conmebol.libertadores"]{--lg:url(icons/comps/13.png)}
+body .tabs button[data-c="conmebol.sudamericana"]{--lg:url(icons/comps/11.png)}
 @media(max-width:760px){
   body .tabs{margin-left:-16px;margin-right:-16px;padding:0 16px 2px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
   body .tabs button{min-width:68px;font-size:11.5px}
 }
 /* Overworld globe link, far right of the main nav (gen/gcommon.py nav()) */
-nav .links a.ow{gap:8px;color:var(--lav);font-weight:600}
-nav .links a.ow .ow-globe{width:22px;height:22px;flex:none;transition:transform .35s ease}
-nav .links a.ow::after{background:var(--lav)}
-nav .links a.ow:hover{color:#ddd3ff}
-nav .links a.ow:hover .ow-globe{transform:rotate(-18deg)}
-nav .links a.ow[aria-current=page]{color:#fff}
-nav .links a.ow[aria-current=page] .ow-globe{color:var(--lav)}
-nav .links a.ow:focus-visible{outline:2px solid var(--lav);outline-offset:4px;border-radius:4px}
-@media(min-width:901px){nav .links a.ow span{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}nav .links a.ow::after{display:none}nav .links a.ow{padding:8px 0;margin-left:-6px}nav .links:has(a.ow){gap:20px}nav .links a.ow[aria-current=page] .ow-globe{filter:drop-shadow(0 0 6px #c3b2ff88)}}
-@media(max-width:900px){nav .links a.ow{gap:12px}nav .links a.ow .ow-globe{width:24px;height:24px}}
-@media(prefers-reduced-motion:reduce){nav .links a.ow .ow-globe{transition:none}}
 
 /* nav that never moves: the account slot has one fixed width whether it shows "Sign in" or your name, the Live badge
    floats over the Competitions link instead of widening it, and text uses a fallback font sized like Inter so the swap doesn't shift it */
 @font-face{font-family:"Inter fb";src:local("Arial");size-adjust:107.1%;ascent-override:90.4%;descent-override:22.5%;line-gap-override:0%}
 body{font-family:Inter,"Inter fb",system-ui,sans-serif}
 @media(min-width:761px){
-  nav .links a.acct{width:196px;max-width:196px;justify-content:center;box-sizing:border-box}
-  nav .links a.acct.on{justify-content:flex-start}
   nav .links a .lv-badge{position:absolute;top:1px;left:100%;margin:0;transform:translateX(-12px);padding:1px 6px 1px 5px;font-size:9px;line-height:1.35;pointer-events:none;box-shadow:0 0 0 2px #05030f}
 }
 /* the Live badge sits centred above "Competitions", clear of the neighbouring links; game pages add an "All games"
@@ -265,7 +249,6 @@ body{font-family:Inter,"Inter fb",system-ui,sans-serif}
 @media(min-width:761px){
   nav .links a .lv-badge{left:50%;top:-3px;transform:translateX(-50%)}
   nav:has(.gback) .links{gap:18px}
-  nav:has(.gback) .links a.acct{width:160px;max-width:160px}
   nav:has(.gback) .links a.acct .acct-nm{max-width:110px}
 }
 @media(min-width:761px){
@@ -273,14 +256,73 @@ body{font-family:Inter,"Inter fb",system-ui,sans-serif}
 }
 @media(min-width:761px) and (max-width:1600px){
   nav:has(.gback) .links{gap:14px}
-  nav:has(.gback) .links a.acct{width:140px;max-width:140px}
   nav:has(.gback) .links a.acct .acct-nm{max-width:90px}
 }
-@media(max-width:1200px) and (min-width:901px){nav .links:has(a.ow){gap:10px}}
-/* Overworld is easy to find: a small "New" dot on the nav globe (the home page also has a feature card) */
-nav .links a.ow{position:relative}
-nav .links a.ow::before{content:"";position:absolute;top:6px;right:-5px;width:8px;height:8px;border-radius:50%;background:#e5293a;box-shadow:0 0 0 2px #05030f}
-@media(max-width:900px){nav .links a.ow::before{top:50%;right:auto;left:30px;margin-top:-12px}}
 
 /* white page (founder 21 Dec 2026): white cards keep a hairline edge so they don't melt into the background */
 section.cc,section.card,table.st,div.best,div.tw,div.empty2,a.nc{border:1px solid light-dark(#e8e4f0,transparent)}
+@media(min-width:901px) and (max-width:1160px){nav .links a.cta{display:none}nav .links{gap:14px}}
+/* the menu never runs into itself: links keep their full width; when room is short the account slot gives way first, then the OPF mark */
+@media(min-width:901px){body nav[aria-label=Main] .wrap{max-width:1240px}nav .links>*{flex:none}}
+@media(min-width:901px) and (max-width:1290px){nav .links{gap:14px}nav .links a{font-size:15px}}
+@media(min-width:901px) and (max-width:1180px){nav:has(.gback) .links{gap:12px}nav:has(.gback) .wrap{gap:14px}}
+@media(min-width:901px) and (max-width:1010px){nav .links{gap:10px}nav .links a{font-size:14px}nav .wrap{gap:16px}}
+@media(min-width:901px) and (max-width:1120px){nav:has(.gback) .links{gap:9px}nav:has(.gback) .links a{font-size:14px}}
+@media(min-width:901px) and (max-width:980px){nav:has(.gback) .links{gap:9px}nav:has(.gback) .links a{font-size:14px}}
+
+/* "Studio" in the menu: a tiny moving poster (gen/studio_nav.py), the word itself stays in the page for screen readers and search */
+nav .links a[href="studio"]{font-size:0;letter-spacing:0;width:94px;flex:none;padding:0;background:url(icons/studio/nav.svg?v=3) center/94px 28.2px no-repeat;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+nav .links a[href="studio"]:hover{transform:scale(1.07)}
+nav .links a[href="studio"]::after{bottom:0}
+@media(max-width:1180px) and (min-width:901px){nav .links a[href="studio"]{width:80px;background-size:80px 24px}}
+@media(max-width:900px){nav .links a[href="studio"]{width:auto;font-size:0;background-position:left center;background-size:120px 36px}nav .links a[href="studio"]:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){nav .links a[href="studio"]{background-image:url(icons/studio/nav-still.svg?v=3);transition:none}}
+
+/* inside a game and on the map itself the Studio sign stands still: all the power goes to the page */
+nav:has(.gback) .links a[href="studio"],nav:has(a[href="overworld"][aria-current=page]) .links a[href="studio"]{background-image:url(icons/studio/nav-still.svg?v=3)}
+
+/* the other words of the menu speak like our headlines: Anton in capitals. A slanted plate, cut like the OPF mark, slides in behind the word you point at and stays behind the page you are on */
+nav .links a:is([href="competition"],[href="players"],[href="games"],[href="blog"],[href="engine"],[href="overworld"]){font-family:Anton,Impact,sans-serif;font-weight:400;font-size:19px;line-height:1;letter-spacing:.035em;text-transform:uppercase;color:#fff;isolation:isolate;transition:color .2s}
+nav .links a:is([href="competition"],[href="players"],[href="games"],[href="blog"],[href="engine"],[href="overworld"])::after{display:none}
+@media(min-width:901px){
+nav .links a:is([href="competition"],[href="players"],[href="games"],[href="blog"],[href="engine"],[href="overworld"])::before{content:"";position:absolute;z-index:-1;inset:8px -7px 7px;background:#5b3fd6;transform:skewX(-12deg) scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+nav .links a:is([href="competition"],[href="players"],[href="games"],[href="blog"],[href="engine"],[href="overworld"]):is(:hover,:focus-visible)::before,nav .links a:is([href="competition"],[href="players"],[href="games"],[href="blog"],[href="engine"],[href="overworld"])[aria-current=page]::before{transform:skewX(-12deg) scaleX(1)}
+nav .links a:is([href="competition"],[href="players"],[href="games"],[href="blog"],[href="engine"],[href="overworld"])[aria-current=page]{color:var(--pd)}
+nav .links a:is([href="competition"],[href="players"],[href="games"],[href="blog"],[href="engine"],[href="overworld"])[aria-current=page]::before{background:var(--lav)}
+}
+@media(min-width:901px) and (max-width:1290px){nav .links a:is([href="competition"],[href="players"],[href="games"],[href="blog"],[href="engine"],[href="overworld"]){font-size:17px}}
+@media(min-width:901px) and (max-width:1060px){nav .links a:is([href="competition"],[href="players"],[href="games"],[href="blog"],[href="engine"],[href="overworld"]){font-size:15.5px;letter-spacing:.025em}}
+@media(max-width:900px){nav .links a:is([href="competition"],[href="players"],[href="games"],[href="blog"],[href="engine"],[href="overworld"]){font-size:25px;min-height:56px}nav .links a:is([href="competition"],[href="players"],[href="games"],[href="blog"],[href="engine"],[href="overworld"])[aria-current=page]{font-weight:400;color:var(--lav)}}
+@media(prefers-reduced-motion:reduce){nav .links a:is([href="competition"],[href="players"],[href="games"],[href="blog"],[href="engine"],[href="overworld"]),nav .links a:is([href="competition"],[href="players"],[href="games"],[href="blog"],[href="engine"],[href="overworld"])::before{transition:none}}
+
+/* the account corner: two buttons, or your name. It is as wide in both cases, so the menu never jumps */
+nav .links .me{display:flex;align-items:center;justify-content:flex-end;gap:8px;width:172px}
+nav .links .me a{box-sizing:border-box;min-height:40px;padding:0 15px;border-radius:11px;font-size:15px;font-weight:600;letter-spacing:0;color:#fff;transition:background .15s,border-color .15s}
+nav .links .me a::after{display:none}
+nav .links .me a.join{border:1px solid #ffffff38}
+nav .links .me a.join:hover{background:#ffffff14;border-color:#ffffff66}
+nav .links .me a.acct:not(.on){border:0;background:#f1ebff;color:var(--pd);box-shadow:0 2px 0 #b8a5ea}
+nav .links .me a.acct:not(.on):hover{background:#fff}
+nav .links .me a.acct.on{max-width:100%;border-radius:999px;padding:4px 14px 4px 4px}
+nav .links .me:has(.on,[aria-disabled]) .join{display:none}
+nav .links .me a:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
+@media(min-width:901px) and (max-width:1060px){nav .links .me{width:156px;gap:6px}nav .links .me a{font-size:14px;padding:0 12px}}
+@media(max-width:900px){nav .links .me{order:10;width:auto;gap:10px;margin-top:20px}nav .links .me a{flex:1 1 0;justify-content:center;min-height:50px;margin:0;order:0;font-size:17px;border-bottom:0}nav .links .me a.join{border:1px solid #ffffff38}nav .links .me a.acct.on{justify-content:flex-start}nav .links a.cta{background:none;color:var(--lav);font-weight:600;margin-top:8px}}
+/* a game page also has "All games" in the bar: the plate keeps its distance, and Sign up steps aside first when it gets tight */
+@media(min-width:901px) and (max-width:1290px){nav .links a:is([href="competition"],[href="players"],[href="games"],[href="blog"],[href="engine"],[href="overworld"])::before{left:-5px;right:-5px}}
+@media(min-width:1061px) and (max-width:1290px){nav:has(.gback) .links{gap:13px}}
+@media(min-width:901px) and (max-width:1160px){nav:has(.gback) .links .me{width:auto}nav:has(.gback) .links .me .join{display:none}nav:has(.gback) .links .me a.acct.on{max-width:128px}}
+
+/* Players and Rating are two sides of one thing: a switch beside the title of both */
+.psh{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.psw{display:inline-flex;gap:3px;padding:4px;border-radius:13px;background:light-dark(#efeaf9,#ffffff14)}
+.psw a{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:9px;font:600 15px/1 Inter,"Inter fb",system-ui,sans-serif;color:light-dark(#4b3f66,#d9cff2);text-decoration:none;transition:background .15s,color .15s}
+.psw a:hover{color:light-dark(#1b1033,#fff)}
+.psw a[aria-current=page]{background:light-dark(#fff,#c3b2ff);color:#1b1033;box-shadow:0 1px 3px #1b103326}
+@media(max-width:560px){.psw{width:100%;box-sizing:border-box}.psw a{flex:1;justify-content:center;min-height:42px}}
+/* "not found" titles on club, match and national team pages */
+.nfh{font:400 clamp(28px,5vw,44px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;margin:18px 0 14px;color:#fff}
+
+/* OverPRO, work in progress: the same small cross as Overa */
+.opwip{display:inline-flex;align-items:center;gap:9px;min-height:44px;font:600 15px/1.2 Inter,"Inter fb",system-ui,sans-serif;color:light-dark(#2f1857,#e4dafc)}
+.opwip i,.opx{flex:none;display:inline-block;width:20px;height:20px;border-radius:50%;background:light-dark(#2f1857,#6b4fd8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 5l6 6M11 5l-6 6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}

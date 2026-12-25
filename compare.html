@@ -25,9 +25,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797925209">
-<link rel="stylesheet" href="mobile.css?v=1797925209">
-<link rel="stylesheet" href="games.css?v=1797925209">
+<link rel="stylesheet" href="site.css?v=1798165067">
+<link rel="stylesheet" href="mobile.css?v=1798165067">
+<link rel="stylesheet" href="games.css?v=1798165067">
 <style>
 
 body.g.pl{background:var(--paper);color:var(--ink)}
@@ -224,31 +224,40 @@ body.pl{--ca:light-dark(#2f1857,#c3b2ff);--cb:light-dark(#a48bff,#f4f2ee);--win:
 .cmp-bar{justify-content:flex-start}
 .verdict{font-size:15.5px}
 }
+.du ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.du a{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:20px 12px 16px;border-radius:16px;background:var(--soft);color:var(--ink);text-decoration:none;height:100%;box-sizing:border-box;transition:background .15s}
+.du a:hover{background:var(--soft2)}.du a:focus-visible{outline:2px solid #c3b2ff;outline-offset:2px}
+.du a>i{font:600 13px Inter,sans-serif;color:var(--mute)}
+.du-p{display:grid;justify-items:center;text-align:center;min-width:0}
+.du-p b{font:600 14.5px/1.25 Inter,sans-serif;margin-top:10px;overflow-wrap:anywhere}
+.du-p small{color:var(--mute);font-size:12.5px;line-height:1.3;margin-top:2px}
+.du-p em{font:700 20px/1 Inter,sans-serif;margin-top:8px;font-variant-numeric:tabular-nums}
+@media(max-width:960px){.du ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.du ul{grid-template-columns:1fr;gap:10px}}
 
 </style>
 </head>
 <body class="g pl">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="opf.png" alt="Overplay" width="300" height="96"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
       <a href="competition">Competitions</a>
-      <a href="rating">Rating</a>
       <a href="players">Players</a>
       <a href="games">Games</a>
+      <a href="studio">Studio</a>
       <a href="blog">Blog</a>
       <a href="engine">Engine</a>
-      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a href="overworld">Overworld</a>
       <a class="cta" href="about#collaborate">Work with us</a>
-      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <div class="me"><a class="join" href="account#signup">Sign up</a><a class="acct" href="account" id="acctlink">Sign in</a></div>
     </div>
   </div>
 </nav>
 <main>
   <div class="wrap">
-    <header class="pro-top"><a class="opback" href="creator"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span>OverPRO</span></a><div class="pro-top-row"><div><h1 class="pro-h1">Compare players</h1><p class="pro-lede">Any two players side by side. Everyone sees the season numbers; OverPRO adds the verdict, percentiles, form, value and similar players.</p></div></div></header>
+    <header class="pro-top"><a class="opback" href="creator"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span>OverPRO</span></a><div class="pro-top-row"><div><h1 class="pro-h1">Compare players</h1><p class="pro-lede">Any two players side by side. Everyone sees the season numbers; OverPRO adds the verdict, form and Overplay Value.</p></div></div></header>
     <div class="cmp-pick">
       <div class="cmp-slot" id="slotA"></div>
       <div class="cmp-vs" aria-hidden="true">vs</div>
@@ -266,13 +275,20 @@ body.pl{--ca:light-dark(#2f1857,#c3b2ff);--cb:light-dark(#a48bff,#f4f2ee);--win:
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797925209"></script>
-<script src="acct.js?v=1797966900"></script>
-<script src="back.js?v=1797925209"></script>
-<script src="live.js?v=1797966900"></script>
-<script src="follow.js?v=1797925209"></script>
-<script src="pro.js?v=1797925209"></script>
+<script src="games.js?v=1798165067"></script>
+<script src="faces.js?v=1798165067"></script>
+<script src="acct.js?v=1798165067"></script>
+<script src="back.js?v=1798165067"></script>
+<script src="live.js?v=1798165067"></script>
+<script src="follow.js?v=1798165067"></script>
+<script src="pro.js?v=1798165067"></script>
 <script>
+
+/* real examples for people without OverPRO: data/pro_samples.json (pro_samples.py) */
+const SMP = { get: () => Promise.all([fetch("data/pro_samples.json").then(r => r.ok ? r.json() : null).catch(() => null), window.OPFace ? OPFace.ready : null]).then(r => r[0]) };
+const smFace = (id, n, s) => window.OPFace ? OPFace.html(id, n, s) : "", smNum = n => Number(n).toLocaleString("en-GB"), smGh = k => `<li class="gh" aria-hidden="true"><i></i><i></i><i></i></li>`.repeat(k);
+const smScout = (D, gh = 2) => `<ul class="smp-l">${D.scout.rows.map(([id, n, t, ti, age, mi, r]) => `<li>${smFace(id, n, 40)}<a class="w" href="player?id=${id}"><b>${OP.esc(n)}</b><small>${OP.crest(ti)}${OP.esc(t)} · ${age} years · ${smNum(mi)} min</small></a><span class="n"><b>${Number(r).toFixed(1)}</b><small>rating</small></span></li>`).join("")}${smGh(gh)}</ul>`;
+const smValue = (D, k = 3, gh = 2) => { const mx = Math.max(...D.value.rows.map(r => r[7])) * 1.04; return `<ul class="smp-l">${D.value.rows.slice(0, k).map(([id, n, t, ti, age, v, lo, hi, dv]) => `<li>${smFace(id, n, 40)}<a class="w" href="player?id=${id}"><b>${OP.esc(n)}</b><small>${OP.crest(ti)}${OP.esc(t)}, ${age}</small><span class="rb" style="display:block" role="img" aria-label="Likely between ${OP_PRO.money(lo)} and ${OP_PRO.money(hi)}"><i style="left:${100 * lo / mx}%;right:${100 - 100 * hi / mx}%"></i><b style="left:calc(${100 * v / mx}% - 2px)"></b></span></a><span class="n"><b>${OP_PRO.money(v)}</b><small>${OP_PRO.money(lo)} to ${OP_PRO.money(hi)}</small></span></li>`).join("")}${smGh(gh)}</ul>`; };
 
 const $ = id => document.getElementById(id), esc = OP.esc, money = OP_PRO.money;
 const LG = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "tur.1": "Süper Lig", "gre.1": "Super League Greece", "bra.1": "Brasileirão Série A", "arg.1": "Liga Profesional", "usa.1": "Major League Soccer", "mex.1": "Liga MX", "col.1": "Primera A", "uru.1": "Primera División Uruguay", "ind.1": "Indian Super League", "blr.1": "Belarusian Premier League", "est.1": "Meistriliiga", "fro.1": "Betri deildin", "isl.1": "Besta deild", "irl.1": "League of Ireland Premier Division", "kos.1": "Kosovo Superliga", "lux.1": "BGL Ligue", "mkd.1": "Macedonian First League", "mlt.1": "Maltese Premier League", "mda.1": "Moldovan Super Liga", "mne.1": "Montenegrin First League", "nir.1": "NIFL Premiership", "smr.1": "Campionato Sammarinese", "wal.1": "Cymru Premier", "cze.1": "Chance Liga", "nor.1": "Eliteserien", "pol.1": "Ekstraklasa", "den.1": "Danish Superliga", "aut.1": "Austrian Bundesliga", "sui.1": "Swiss Super League", "sco.1": "Scottish Premiership", "swe.1": "Allsvenskan", "isr.1": "Ligat ha'Al", "cyp.1": "Cypriot First Division", "cro.1": "SuperSport HNL", "srb.1": "Serbian SuperLiga", "hun.1": "Hungarian NB I", "ukr.1": "Ukrainian Premier League", "svn.1": "Slovenian PrvaLiga", "svk.1": "Slovak Niké liga", "rou.1": "Romanian SuperLiga", "aze.1": "Azerbaijan Premier League", "bul.1": "Bulgarian First League", "kaz.1": "Kazakhstan Premier League", "bih.1": "Premijer Liga BiH", "arm.1": "Armenian Premier League", "lva.1": "Virslīga", "alb.1": "Kategoria Superiore", "ltu.1": "A Lyga", "fin.1": "Veikkausliiga", "geo.1": "Erovnuli Liga", "gib.1": "Gibraltar Football League", "and.1": "Primera Divisió", "esp.2": "LaLiga Hypermotion" };
@@ -314,7 +330,7 @@ function slot(which) {
     return;
   }
   const s = SC && SC[p.id];
-  el.innerHTML = `<div class="pc ${which}"><div class="face">${p.teamId ? `<img src="https://media.api-sports.io/football/teams/${Number(p.teamId)}.png" alt="" style="width:62%;height:62%;object-fit:contain">` : esc((p.full || p.name || "?").slice(0, 1))}</div><div style="min-width:0">
+  el.innerHTML = `<div class="pc ${which}"><div class="face">${p.teamId ? `<img src="crests/${Number(p.teamId)}.png" onerror="this.onerror=null;this.src='https://media.api-sports.io/football/teams/${Number(p.teamId)}.png'" alt="" style="width:62%;height:62%;object-fit:contain">` : esc((p.full || p.name || "?").slice(0, 1))}</div><div style="min-width:0">
     <a class="nm" href="player?id=${p.id}">${esc(p.full || p.name)}</a>
     <div class="meta"><i class="key" style="background:var(--c${which})" aria-hidden="true"></i>${OP.crest(p.teamId)}<span>${esc(p.team || "")}</span>${p.flag ? OP.flag(p.flag) : ""}<span>${esc(POSN[p.pos] || "")}${p.age ? " · " + p.age : ""}</span></div>
     ${s && s.role ? `<div class="meta">${esc(s.role)}</div>` : ""}</div>
@@ -449,21 +465,30 @@ function careers() {
   };
   return `<section class="pro-sec"><div class="pro-sh"><h2>Careers</h2><p>Latest moves first</p></div><div class="career">${one(A)}${one(B)}</div></section>`;
 }
+/* nothing picked yet: comparisons to open with one tap (the most valuable players of each position) */
+async function duels() {
+  const D = await SMP.get().catch(() => null), out = $("out"); if (A || B) return;
+  if (!D || !D.pairs || !D.pairs.length) { out.innerHTML = `<div class="hint-empty"><b>Pick two players</b>Search by name above.</div>`; return; }
+  const one = p => `<span class="du-p">${smFace(p[0], p[1], 64)}<b>${esc(p[1])}</b><small>${esc(p[2])}</small><em>${Number(p[4]).toFixed(1)}</em></span>`;
+  out.innerHTML = `<section class="pro-sec du" style="margin-top:36px"><div class="pro-sh"><h2>Start with one of these</h2><p>Search any two players above, or open a comparison. The number is the Overplay Rating this season.</p></div><ul>${D.pairs.map(([a, b]) => `<li><a href="compare?a=${a[0]}&b=${b[0]}" aria-label="Compare ${esc(a[1])} and ${esc(b[1])}">${one(a)}<i aria-hidden="true">vs</i>${one(b)}</a></li>`).join("")}</ul></section>`;
+}
 let CTAB = "ov", PANES = null;
 function paneHtml() {
   if (!PANES) return "";
   const keys = Object.keys(PANES); if (!keys.includes(CTAB)) CTAB = keys[0];
   return `<div class="pro-tabs" role="tablist" aria-label="Comparison">${keys.map(k => `<button type="button" role="tab" data-ctab="${k}" aria-selected="${k === CTAB}">${PANES[k][0]}</button>`).join("")}</div><div class="cpane">${PANES[CTAB][1]}</div>`;
 }
-function paintPanes() { const el = $("panes"); if (el) el.innerHTML = paneHtml(); }
+function paintPanes() {
+  if (PANES && CTAB === "ca" && PANES.ca && !PANES.ca[1]) { const mine = PANES; if (TR) mine.ca[1] = careers(); else { fetch("data/transfers.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { TR = j; mine.ca[1] = careers(); if (PANES === mine && CTAB === "ca") paintPanes(); }); } }
+  const el = $("panes"); if (el) { el.innerHTML = paneHtml(); if (PANES && !PANES[CTAB][1]) el.querySelector(".cpane").innerHTML = `<div class="pro-skel" aria-hidden="true" style="margin-top:20px"></div>`; }
+}
 async function go() {
   slot("a"); slot("b"); url();
   const out = $("out");
   $("acts").hidden = !(A && B);
-  if (!A || !B) { PANES = null; out.innerHTML = `<div class="hint-empty"><b>${A ? "Pick a second player" : "Pick two players"}</b>Search by name above. Share the page link to show the comparison to anyone.</div>`; return; }
+  if (!A || !B) { PANES = null; if (A || B) out.innerHTML = `<div class="hint-empty"><b>Pick a second player</b>Search by name above.</div>`; else duels(); return; }
   document.title = `${A.full} vs ${B.full} · Compare · Overplay`;
   const st = await OP_PRO.status();
-  if (!TR) { try { const r = await fetch("data/transfers.json"); TR = r.ok ? await r.json() : {}; } catch (e) { TR = {}; } }
   const P = { ov: ["Overview", free()] };
   if (st.creator) {
     out.innerHTML = `<div class="pro-skel" aria-hidden="true" style="margin-top:20px"></div>`;
@@ -484,7 +509,7 @@ async function go() {
   } else {
     P.ov[1] += `<section class="pro-sec">${OP_PRO.lock({ title: "See the full comparison with OverPRO", text: "Members get more for every pair of players.", signedIn: st.signedIn }).replace('<div class="pro-lock-bt">', `<ul class="pro-gets"><li>The Overplay verdict: who is ahead, where and by how much</li><li>Percentile profile and form chart</li><li>Overplay Value and similar players</li><li>A ready-to-post graphic</li></ul><div class="pro-lock-bt">`)}</section>`;
   }
-  P.ca = ["Careers", careers()];
+  P.ca = ["Careers", ""];
   PANES = P;
   out.innerHTML = `<div id="panes" style="margin-top:22px"></div>`;
   paintPanes();
@@ -511,7 +536,7 @@ $("share").addEventListener("click", async () => { const u = url(); try { await 
 $("post").addEventListener("click", async () => { const st = await OP_PRO.status(); if (!st.creator) { location.href = "account#upgrade"; return; } OP_PRO.post(postSpec()); });
 OP.loadAll().then(async ps => {
   ALL = ps; ps.forEach(p => BY[p.id] = p);
-  [A, B] = await Promise.all([get(idOf(q.get("a"))), get(idOf(q.get("b")))]);
+  const a0 = A, b0 = B; [A, B] = await Promise.all([get(idOf(q.get("a"))), get(idOf(q.get("b")))]); A = A || a0; B = B || b0;
   if (A && B && A.id === B.id) B = null;
   go();
 }).catch(() => { $("out").innerHTML = `<div class="hint-empty"><b>Could not load players</b>Check your connection and reload the page.</div>`; });

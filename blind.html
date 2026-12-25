@@ -25,9 +25,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797925209">
-<link rel="stylesheet" href="mobile.css?v=1797925209">
-<link rel="stylesheet" href="games.css?v=1797925209">
+<link rel="stylesheet" href="site.css?v=1798165067">
+<link rel="stylesheet" href="mobile.css?v=1798165067">
+<link rel="stylesheet" href="games.css?v=1798165067">
 <style>
 .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:10px;align-items:start}
 @media(max-width:820px){.br{grid-template-columns:1fr}}
@@ -69,7 +69,7 @@
   .now{height:auto;min-height:0;display:grid;grid-template-columns:56px 1fr;text-align:left;justify-items:start;align-items:center;gap:2px 12px;padding:12px 14px;border-radius:16px}
   .now .k,.now .diff,.now .endb,.now h2.pop,.now h2.pop+.hint{grid-column:1/-1}.now .k{font-size:10px}.now img.big{width:52px;height:52px;grid-row:span 3}
   .now h2{font-size:26px;margin:0}.now h2.pop{font-size:44px}.now .endb{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:8px}.now .endb .gbtn{width:100%;padding:0 10px}.now .m{font-size:13px}.now .hint{margin:0;font-size:12px}
-  .now::after{display:none}
+  .now::after{display:none}.now .k{font-size:12px;letter-spacing:0;text-transform:none;margin-bottom:3px}.now{margin-top:8px}
   .slot{min-height:52px;grid-template-columns:40px minmax(0,1fr) auto;font-size:13px}.slot .n{font-size:26px}.slot .v{font-size:20px}
   .cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cats button{flex:none;min-height:36px;padding:0 12px}
 }
@@ -78,19 +78,18 @@
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="opf.png" alt="Overplay" width="300" height="96"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
       <a href="competition">Competitions</a>
-      <a href="rating">Rating</a>
       <a href="players">Players</a>
       <a href="games" aria-current="page">Games</a>
+      <a href="studio">Studio</a>
       <a href="blog">Blog</a>
       <a href="engine">Engine</a>
-      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a href="overworld">Overworld</a>
       <a class="cta" href="about#collaborate">Work with us</a>
-      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <div class="me"><a class="join" href="account#signup">Sign up</a><a class="acct" href="account" id="acctlink">Sign in</a></div>
     </div>
   </div>
 </nav>
@@ -110,11 +109,11 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797925209"></script>
-<script src="acct.js?v=1797966900"></script>
-<script src="back.js?v=1797925209"></script>
-<script src="live.js?v=1797966900"></script>
-<script src="follow.js?v=1797925209"></script>
+<script src="games.js?v=1798165067"></script>
+<script src="acct.js?v=1798165067"></script>
+<script src="back.js?v=1798165067"></script>
+<script src="live.js?v=1798165067"></script>
+<script src="follow.js?v=1798165067"></script>
 <script>
 
 const { esc, crest, flag, pick, shuffle, store, load, toast } = OP;
@@ -158,7 +157,7 @@ function reveal() {
   draw();
   const txt = `Overplay · Blind Rankings (${CATS[cat][0]}, ${OP.LEVELS[lv][0]})\n${placed.map(q => q.mark === "ok" ? "■" : q.mark === "near" ? "▣" : "□").join("")} ${score}/5\noverplay.info/blind`;
   // the result takes the player card's place, so board, score and buttons stay on one screen
-  $("now").innerHTML = `<span class="k">The real order · ${OP.LEVELS[lv][0]}</span><h2 class="pop">${score}/5</h2><p class="hint">${score === 5 ? "Perfect. Unreal." : score >= 3 ? "Strong ranking." : "Tough one."} Green: right spot. Yellow: one off.</p>
+  $("now").innerHTML = `<span class="k">Your ranking, checked · ${OP.LEVELS[lv][0]}</span><h2 class="pop">${score}/5</h2><p class="hint">${score === 5 ? "Perfect. Unreal." : score >= 3 ? "Strong ranking." : "Tough one."} Green: right spot. Yellow: one off.</p>
     <div id="diff2" class="ondark"></div><div class="endb"><button class="gbtn" id="again">Play again</button><button class="gbtn" id="cp">Copy result</button></div>`;
   OP.diff("diff2", "blind", setLevel);
   OP.reveal($("now"));

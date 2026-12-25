@@ -7,11 +7,11 @@
 <script>if(self!==top){var ok=0;try{ok=top.location.origin===location.origin}catch(e){}if(!ok){document.documentElement.style.display="none";try{top.location=location.href}catch(e){}}}</script>
 <script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <title>Account · Overplay</title>
-<meta name="description" content="Create a free Overplay account to save your game records, like and comment, and get OverPRO.">
+<meta name="description" content="Create a free Overplay account: your clubs, your Manager career, your game records and your Studio designs on every device.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Account · Overplay">
-<meta property="og:description" content="Create a free Overplay account to save your game records, like and comment, and get OverPRO.">
+<meta property="og:description" content="Create a free Overplay account: your clubs, your Manager career, your game records and your Studio designs on every device.">
 <meta property="og:url" content="https://overplay.info/account">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -25,262 +25,252 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797925209">
-<link rel="stylesheet" href="mobile.css?v=1797925209">
-<link rel="stylesheet" href="games.css?v=1797925209">
+<link rel="stylesheet" href="site.css?v=1798165067">
+<link rel="stylesheet" href="mobile.css?v=1798165067">
+<link rel="stylesheet" href="games.css?v=1798165067">
 <style>
-.ibx{display:flex;flex-direction:column;gap:0}
-.au-body:has(.ibx){justify-content:flex-start;padding-top:8px}
-.ibx h1{margin-bottom:18px!important}
-.ibx-to{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:14px;background:#c3b2ff14;box-shadow:inset 0 0 0 1px #c3b2ff33;margin-bottom:18px}
-.ibx-to span{font:800 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9d90c6}
-.ibx-to b{font:800 18px/1.3 Inter,sans-serif;color:var(--w);overflow-wrap:anywhere}
-.ibx-steps{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
-.ibx-steps li{display:flex;align-items:center;gap:12px;color:#cfc4ec;font-size:15px;line-height:1.4}
-.ibx-steps i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1d1240;color:var(--lav);font:400 15px Anton,Impact,sans-serif;font-style:normal}
-.ibx-steps b{color:var(--w)}
-.ibx .rs{margin-top:22px;padding-top:18px;border-top:1px solid #2a1c52;color:#9d90c6;font-size:14px;line-height:1.5}
-.ibx .rs p{margin:0 0 6px}
-/* signed-out: step-by-step account flow */
-.au{display:grid;grid-template-columns:minmax(0,1fr) 480px;max-width:1060px;margin:10px auto 0;border-radius:24px;overflow:hidden;border:1px solid #2a1c52;background:#0e0824;min-height:640px}
-.au-side{position:relative;padding:clamp(32px,4vw,52px);background:radial-gradient(120% 90% at 0% 0%,#4a2f8c,#2F1857 45%,#160b33);overflow:hidden;display:flex;flex-direction:column}
-.au-side::before{content:"";position:absolute;right:-140px;bottom:-140px;width:460px;aspect-ratio:1;border-radius:50%;border:3px solid #c3b2ff2e}
-.au-side::after{content:"";position:absolute;right:-40px;bottom:-40px;width:260px;aspect-ratio:1;border-radius:50%;border:2px solid #c3b2ff1f}
-.au-side h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(46px,5vw,70px);line-height:.92;margin:auto 0 14px}
-.au-side h2 em{font-style:normal;color:var(--lav)}
-.au-side p{color:#d8cff3;font-size:17px;line-height:1.5;max-width:36ch;margin:0}
-.perks{list-style:none;padding:0;margin:28px 0 auto;display:grid;gap:14px;position:relative;z-index:1}
-.perks li{display:flex;gap:12px;align-items:flex-start;color:#efe9ff;font-weight:600;line-height:1.4}
-.perks li i{flex:none;font-family:Anton,Impact,sans-serif;font-style:normal;font-size:20px;line-height:1.1;color:var(--lav);width:28px}
-@media(max-width:900px){.au{grid-template-columns:1fr;max-width:480px;min-height:0}.au-side{display:none}}
-.au-card{padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;min-width:0}
-.au-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;margin-bottom:22px}
-.au-top img{height:30px;width:auto}
-.au-back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 0;color:#9d90c6;font:700 14px Inter,sans-serif;cursor:pointer}
-.au-back:hover{color:var(--w)}
-.au-card h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(36px,5vw,46px);line-height:.95;margin:0}
-.au-sub{color:#b9aed6;font-size:15px;line-height:1.5;margin:10px 0 22px}
-.au-sub b{color:var(--w)}
-.au-body{display:flex;flex-direction:column;flex:1;justify-content:center}
-.au-foot{margin:18px 0 0;text-align:center;color:#9d90c6;font-size:14px}
-.ln{background:none;border:0;padding:0;font:700 14px Inter,sans-serif;color:var(--lav);cursor:pointer;text-decoration:none}
-.ln:hover{text-decoration:underline}
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:0 20px;border-radius:12px;border:0;font:800 16px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s,box-shadow .15s,transform .08s}
-.bt:active{transform:translateY(1px)}
-.bt.pri{background:var(--lav);color:var(--pd)}.bt.pri:hover{background:#d6c9ff}
-.bt.sec{background:#ffffff08;color:var(--w);box-shadow:inset 0 0 0 1.5px #3d2b78}.bt.sec:hover{box-shadow:inset 0 0 0 1.5px var(--lav)}
-.bt:disabled{opacity:.55;cursor:default;transform:none}
-.bt svg{width:18px;height:18px}
-.bt+.bt{margin-top:10px}
+/* signed-out: one screen, no scrolling. The form on white, two real Overplay screens on purple. */
+body.ag{background:#fff;color:#1b1628;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body.ag footer.band{display:none}
+body.ag main,body.ag #app{flex:1;display:flex;flex-direction:column;min-height:0;width:100%;max-width:none;margin:0;padding:0}
+.au{flex:1;display:grid;grid-template-columns:minmax(420px,9fr) minmax(0,11fr);min-height:0}
+.au-f{display:flex;flex-direction:column;justify-content:center;padding:clamp(14px,3vh,40px) clamp(24px,4vw,64px)}
+.au-in{width:100%;max-width:400px;margin:0 auto}
+.au h1{margin:0;font:400 clamp(30px,5.4vh,44px)/1.05 Anton,Impact,sans-serif;letter-spacing:0;text-transform:none;color:#1d0f38}
+.au-sub{margin:clamp(4px,.9vh,8px) 0 clamp(12px,2.6vh,24px);font:500 15px/1.45 Inter,sans-serif;color:#5b5670}
+.au-sub b{color:#1b1628}
+.au-v{position:relative;display:flex;flex-direction:column;min-width:0;padding:clamp(26px,6vh,64px) 0 0 clamp(28px,4vw,64px);background:#5b3fd1;overflow:hidden}
+.au-v h2{margin:0;font:400 clamp(32px,6.4vh,56px)/1.05 Anton,Impact,sans-serif;letter-spacing:0;text-transform:none;color:#fff}
+.au-v p{margin:10px 28px 0 0;max-width:44ch;font:500 clamp(15px,1.9vh,17px)/1.5 Inter,sans-serif;color:#e9e3ff}
+.au-p{position:relative;flex:1.25;min-height:0;margin-top:clamp(16px,3.4vh,36px);border-radius:16px 0 0 16px;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(20,6,70,.36)}
+.au-p img{left:0;top:0;width:max(108%,760px);min-height:100%;object-fit:cover;object-position:0 0;position:absolute;display:block;height:auto}
+.au-v h3{margin:clamp(14px,3vh,32px) 28px clamp(8px,1.5vh,14px) 0;font:700 clamp(15px,2vh,18px)/1.35 Inter,sans-serif;letter-spacing:0;text-transform:none;color:#fff}
+.au-s{position:relative;flex:1;min-height:0;margin-bottom:clamp(18px,4vh,44px)}.au-s div{position:absolute;inset:0 auto 0 0;display:flex;width:max-content;animation:aus 75s linear infinite}.au-s:hover div{animation-play-state:paused}@keyframes aus{to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.au-s div{animation:none}}
+.au-s img{height:100%;width:auto;aspect-ratio:4/5;flex:none;display:block;margin-right:clamp(10px,1.4vw,18px);border-radius:10px;object-fit:cover;background:#4a30b8}
+.fld{display:block;margin:0 0 clamp(9px,1.7vh,16px)}
+.fld>span,.fld .lb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;font:600 14px/1.3 Inter,sans-serif;color:#1b1628}
+.fld em{font:500 13px Inter,sans-serif;font-style:normal;color:#6b6680}.fld em.ok{color:#147a45}.fld em.err{color:#b4182b}
+.fld input{width:100%;height:clamp(42px,6.2vh,50px);padding:0 14px;border-radius:10px;border:1px solid #bdb7cf;background:#fff;color:#1b1628;font:500 16px Inter,sans-serif;outline:none}
+.fld input::placeholder{color:#79738d;font-weight:400}
+.fld input:focus{border-color:#5b3fd1;box-shadow:0 0 0 3px #5b3fd126}
+.fld input[aria-invalid=true]{border-color:#b4182b}
+.pwf{position:relative}.pwf input{padding-right:68px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:32px;padding:0 10px;border:0;border-radius:8px;background:none;color:#4a30b8;font:600 14px Inter,sans-serif;cursor:pointer}
+.un{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-height:20px;margin:0 0 clamp(8px,1.6vh,14px);font:500 14px/1.4 Inter,sans-serif;color:#5b5670}
+.un b{color:#1b1628;font-weight:600;overflow-wrap:anywhere}.un[hidden]{display:none}
+.au .chk{display:flex;gap:10px;align-items:flex-start;margin:0 0 clamp(10px,1.8vh,16px);color:#3f3a55;font:500 14px/1.45 Inter,sans-serif;cursor:pointer}
+.au .chk input{width:20px;height:20px;margin:0;flex:none;accent-color:#5b3fd1}
+.au .chk a{color:#4a30b8;font-weight:600}
+.ts{min-height:65px;margin:0 0 clamp(10px,1.8vh,16px)}.ts:empty{display:none}
+.bt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:clamp(46px,6.4vh,52px);padding:0 20px;border:0;border-radius:12px;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.bt.pri{background:#5b3fd1;color:#fff}.bt.sec{background:#fff;color:#1d0f38;box-shadow:inset 0 0 0 1.5px #cfcadd}
+@media(hover:hover){.bt.pri:hover{background:#4a30b8}.bt.sec:hover{box-shadow:inset 0 0 0 1.5px #5b3fd1}}
+.bt:disabled{opacity:.6;cursor:default}
+.bt+.bt,form+.bt{margin-top:10px}
+.bt:focus-visible,.eye:focus-visible,.ln:focus-visible{outline:3px solid #c3b2ff;outline-offset:2px}
 .sp{width:16px;height:16px;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spn .7s linear infinite;flex:none}
 @keyframes spn{to{transform:rotate(360deg)}}
-.fld{display:block;margin-bottom:14px}
-.fld>span,.fld .lb{display:flex;justify-content:space-between;align-items:baseline;font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9d90c6;margin-bottom:6px}
-.fld .lb .ln{font-size:13px;letter-spacing:0;text-transform:none}
-.fld input{width:100%;font:600 16px Inter,sans-serif;padding:13px 14px;border-radius:12px;border:2px solid #2c1d57;background:#07051a;color:var(--w);outline:none;transition:border-color .15s}
-.fld input:focus{border-color:var(--lav)}
-.fld input[aria-invalid=true]{border-color:#ff8f9a}
-.fld small{display:block;color:#7d6db3;font-size:12px;margin-top:6px;min-height:16px}
-.fld small.ok{color:#5fd69a}.fld small.err{color:#ff8f9a}
-.pwf{position:relative}
-.pwf input{padding-right:70px}
-.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:#ffffff0d;border:0;border-radius:8px;padding:7px 10px;color:#cfc4ec;font:700 12px Inter,sans-serif;cursor:pointer}
-.eye:hover{color:var(--w)}
-.str{display:flex;gap:4px;margin:-6px 0 0}
-.str i{flex:1;height:4px;border-radius:4px;background:#ffffff14;transition:background .2s}
-.str[data-s="1"] i:nth-child(1){background:#ff8f9a}
-.str[data-s="2"] i:nth-child(-n+2){background:#e8b931}
-.str[data-s="3"] i{background:#5fd69a}
-.chk{display:flex;gap:10px;align-items:flex-start;color:#cfc4ec;font-size:14px;line-height:1.45;margin:4px 0 6px;cursor:pointer}
-.chk input{width:20px;height:20px;accent-color:var(--lav);flex:none;margin-top:1px}
-.chk a{color:var(--lav)}
-.msg{display:none;margin:12px 0 0;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45;font-weight:600}
-.msg.err{display:block;background:#ff5c6c14;color:#ffb3ba;box-shadow:inset 0 0 0 1px #ff5c6c40}
-.msg.ok{display:block;background:#2fbf7114;color:#9fe8c0;box-shadow:inset 0 0 0 1px #2fbf7140}
-.msg .ln{display:inline;margin-left:4px;color:inherit;text-decoration:underline}
+.au-foot{margin:clamp(10px,2vh,20px) 0 0;font:500 15px/1.4 Inter,sans-serif;color:#5b5670}
+.ln{display:inline;padding:0;border:0;background:none;font:600 inherit;font-size:inherit;font-weight:600;color:#4a30b8;cursor:pointer;text-decoration:none}
+.ln:hover{text-decoration:underline}.ln:disabled{color:#6b6680;cursor:default;text-decoration:none}
+.msg{display:none;margin:0 0 12px;padding:10px 12px;border-radius:10px;font:500 14px/1.45 Inter,sans-serif}
+.msg.err{display:block;background:#fdecee;color:#8f1322}.msg.ok{display:block;background:#e7f6ed;color:#12613a}
+.msg .ln{color:inherit;text-decoration:underline}
 .msg2{min-height:22px;font-weight:700;font-size:14px;margin:8px 0}
 .msg2.err{color:#ff8f9a}.msg2.ok{color:#5fd69a}
-.ts{margin:10px 0 0}
-.ts:empty{display:none}
-.or{display:flex;align-items:center;gap:12px;color:#7d6db3;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:18px 0}
-.or::before,.or::after{content:"";flex:1;height:1px;background:#ffffff14}
-.pill{display:inline-block;max-width:100%;margin:8px 0 6px;padding:6px 12px;border-radius:999px;background:#c3b2ff1f;color:var(--lav);font:800 15px Inter,sans-serif;box-shadow:inset 0 0 0 1px #c3b2ff4d;overflow-wrap:anywhere}
-.kick{font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lav);margin:0 0 10px}
-.mails{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mails .bt+.bt{margin-top:0}
-@media(max-width:400px){.mails{grid-template-columns:1fr}}
-.rs{margin:22px 0 0;padding:16px 0 0;border-top:1px solid #ffffff10;color:#9d90c6;font-size:14px;line-height:1.6}
-.rs .ln:disabled{color:#7d6db3;cursor:default;text-decoration:none}
-.welc{display:flex;gap:16px;align-items:center;padding:18px 22px;margin:10px 0 12px;border-radius:18px;background:linear-gradient(100deg,#2F1857,#1a0f3a);border:1px solid #c3b2ff40}
-.welc{border-left:4px solid var(--lav)}
-.welc b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;line-height:1}
-.welc span{display:block;color:#cfc4ec;font-size:14px;margin-top:4px}
-/* sign-up account type */
-.atype{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px;border:0;padding:0}
-.atype legend{font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9d90c6;margin-bottom:8px;padding:0}
-@media(max-width:440px){.atype{grid-template-columns:1fr}}
-.atype label{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 16px 15px;border-radius:14px;background:#120a2b;box-shadow:inset 0 0 0 1.5px #2c1d57;cursor:pointer;transition:box-shadow .15s,background .15s}
-.atype label:hover{box-shadow:inset 0 0 0 1.5px #4a3590}
-.atype input{position:absolute;opacity:0;pointer-events:none}
-.atype label:has(input:checked){background:#1a1042;box-shadow:inset 0 0 0 2px var(--lav),0 0 0 4px #c3b2ff1f}
-.atype label:has(input:focus-visible){outline:2px solid var(--lav);outline-offset:3px}
-.atype .dot{position:absolute;top:16px;right:16px;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #4a3590;transition:box-shadow .15s}
-.atype label:has(input:checked) .dot{box-shadow:inset 0 0 0 5px var(--lav)}
-.atype b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
-.atype .pr{font:800 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--lav)}
-.atype .pr.gold{color:#e8b931}
-.atype p{margin:0;color:#b9aed6;font-size:13px;line-height:1.45}
-.atype small{color:#8f82bb;font-size:12px;line-height:1.4}
-/* profile */
-.pv{--card:#0e0824;--line:#2a1c52;--mut:#9d90c6;margin-top:10px}
-.pv .card{background:var(--card);border:1px solid var(--line);border-radius:20px}
-.eyb{font:800 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-.ph{position:relative;overflow:hidden}
-.ph-ban{position:relative;height:clamp(120px,16vw,190px);overflow:hidden;border-bottom:1px solid #c3b2ff1a;transition:background .2s}
-.bn-purple{background:linear-gradient(160deg,#2F1857,#1D0F38);color:#C3B2FF}
-.bn-night{background:linear-gradient(160deg,#150c30,#07051a);color:#8f7fd0}
-.bn-pitch{background:linear-gradient(160deg,#1b5638,#0b281a);color:#e6fff0}
-.bn-gold{background:linear-gradient(160deg,#5a4212,#2a1a3c 62%,#1D0F38);color:#e8b931}
-.bn-lavender{background:linear-gradient(160deg,#C3B2FF,#9883ea);color:#2F1857}
-.bn-rings{background:radial-gradient(120% 140% at 85% 0%,#3b2178,#1D0F38 62%);color:#C3B2FF}
-.ph-ban .rg{display:none}.ph-ban.bn-rings .rg{display:inline}.ph-ban.bn-rings .pl{display:none}
-.ph-ban.bn-lavender .pl,.ph-ban.bn-pitch .pl{stroke-opacity:.3}
-.ph-ban svg{position:absolute;inset:0;width:100%;height:100%}
-.ph-ban .tag{position:absolute;right:clamp(16px,3vw,32px);top:18px;font:800 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:currentColor;opacity:.75}
-.ph-body{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 28px;align-items:start;padding:0 clamp(18px,3vw,36px) 28px}
-.ph-ava{width:clamp(108px,12vw,148px);aspect-ratio:1;border-radius:50%;margin-top:calc(-1 * clamp(54px,6vw,74px));background:radial-gradient(90% 90% at 30% 20%,#3b2178,#1D0F38);box-shadow:0 0 0 5px var(--card),0 0 0 8px #C3B2FF,0 18px 40px #0008;display:grid;place-items:center;align-self:start;font-family:Anton,Impact,sans-serif;font-size:clamp(54px,6.4vw,78px);line-height:1;color:#C3B2FF;position:relative}
-.ph-ava img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-.chk2{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font:800 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:#e8b931;color:#241500;white-space:nowrap;box-shadow:0 0 0 3px var(--card)}
-.ph-id{min-width:0;padding-top:22px}
-.ph-name{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(34px,4.6vw,58px);line-height:.95;margin:0;letter-spacing:.005em;overflow-wrap:anywhere}
-.ph-name span{color:#7d6db3}
-.bdgs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
-.bdg{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#ffffff0d;color:#d9d0f5;box-shadow:inset 0 0 0 1px #ffffff1f;white-space:nowrap}
-.bdg svg{width:13px;height:13px}
-.bdg.gold{background:#e8b9311a;color:#f1cd5e;box-shadow:inset 0 0 0 1px #e8b93170}
-.bdg.lav{background:#c3b2ff17;color:#C3B2FF;box-shadow:inset 0 0 0 1px #c3b2ff5c}
-.ph-meta{color:var(--mut);font-size:14px;margin:10px 0 0}
-.ph-bio{color:#ddd5f5;font-size:15px;line-height:1.5;max-width:60ch;margin:8px 0 0}
-.ph-bio.none{color:#7d6db3}
-.lnk{background:none;border:0;padding:0;font:700 14px Inter,sans-serif;color:var(--lav);cursor:pointer;text-decoration:none}
-.lnk:hover{text-decoration:underline}
-.bioed{display:grid;gap:8px;margin-top:10px;max-width:60ch}
-.bioed textarea{width:100%;min-height:76px;resize:vertical;font:500 15px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #2c1d57;background:#07051a;color:var(--w);outline:none}
-.bioed textarea:focus{border-color:var(--lav)}
-.bioed .r{display:flex;gap:8px;align-items:center}
-.bioed .r small{margin-left:auto;color:#7d6db3;font-size:12px}
-.ph-act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:26px;max-width:460px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:0;font:800 14px Inter,sans-serif;letter-spacing:.01em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .15s,box-shadow .15s,transform .08s}
-.btn:active{transform:translateY(1px)}
+.ibx-to{margin:8px 0 clamp(12px,2.4vh,20px);font:500 16px/1.5 Inter,sans-serif;color:#3f3a55}.ibx-to b{color:#1b1628;overflow-wrap:anywhere}
+.mails{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:clamp(12px,2.4vh,20px)}.mails .bt+.bt{margin-top:0}
+.rs{font:500 15px/1.5 Inter,sans-serif;color:#5b5670}.rs p{margin:0 0 6px}
+.closed{max-width:460px;margin:auto;padding:24px;text-align:center}.closed h1{margin:0;font:400 40px/1.05 Anton,Impact,sans-serif;color:#1d0f38}.closed p{font:500 16px/1.5 Inter,sans-serif;color:#5b5670}
+@media(max-width:860px){.au{grid-template-columns:minmax(0,1fr)}.au-v{display:none}.au-f{justify-content:flex-start;padding:clamp(18px,4vh,44px) 20px 20px}}
+@media(max-height:560px) and (min-width:861px){.au-v p{display:none}}
+/* signed-in page: your next match on top, what we know about it below, then your posts, your board and your games. Settings have a tab of their own. */
+body.me{background:var(--paper);color:var(--ink)}
+body.me main{padding:0 0 72px}body.me #app{max-width:none;padding:0}
+.hw{max-width:1168px;margin:0 auto;padding:0 24px}
+.eyb{font:700 13px Inter,sans-serif;color:var(--mut,#a79bcb)}
+.lnk{background:none;border:0;padding:0;font:600 15px Inter,sans-serif;color:light-dark(#4a30b8,#c3b2ff);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.lnk:hover{text-decoration-thickness:2px}.ed .lnk{color:#c3b2ff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:0;font:700 15px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn svg{width:16px;height:16px;flex:none}
 .btn.pri{background:var(--lav);color:var(--pd)}.btn.pri:hover{background:#d6c9ff}
-.btn.sec{background:#ffffff08;color:var(--w);box-shadow:inset 0 0 0 1.5px #3d2b78}.btn.sec:hover{box-shadow:inset 0 0 0 1.5px var(--lav)}
-.btn.gold{background:#e8b931;color:#241500}.btn.gold:hover{background:#f3cb52}
-.btn.sm{min-height:36px;padding:0 14px;font-size:13px;border-radius:10px}
-.btn:disabled{opacity:.45;cursor:default}
-.offer .chk{margin:12px 0 10px;font-size:12.5px;line-height:1.4;color:#cfc4ec}
-.offer .chk input{width:18px;height:18px}
-.offer .chk a{color:#f1cd5e}
-.srow .v.wrap{white-space:normal}
-@media(max-width:820px){.ph-body{grid-template-columns:1fr;align-items:start}.ph-id{padding-top:0}.ph-act{justify-content:flex-start;padding-top:0;max-width:none}}
-@media(max-width:520px){.ph-act .btn{flex:1 1 auto}}
-/* summary */
-.sstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px;overflow:hidden}
-.sstrip>div{padding:22px clamp(16px,2.4vw,28px);border-left:1px solid var(--line);min-width:0}
-.sstrip>div:first-child{border-left:0}
-.sstrip b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,4.6vw,60px);line-height:1;margin:10px 0 6px;font-variant-numeric:tabular-nums}
-.sstrip b small{font-size:.5em;color:#7d6db3;margin-left:2px}
-.sstrip p{margin:0;color:#7d6db3;font-size:13px}
-@media(max-width:760px){.sstrip{grid-template-columns:1fr 1fr}.sstrip>div:nth-child(3){border-left:0}.sstrip>div:nth-child(n+3){border-top:1px solid var(--line)}}
-/* sections */
-.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:38px 0 14px}
-.sh h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,3vw,34px);line-height:1;margin:0}
-.sh a{color:var(--lav);font:700 14px Inter,sans-serif;text-decoration:none;white-space:nowrap}
-.sh a:hover{text-decoration:underline}
-/* record cards */
-.recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(max-width:960px){.recs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.recs{grid-template-columns:1fr}}
-.rc{position:relative;display:flex;flex-direction:column;min-height:214px;padding:20px;overflow:hidden;isolation:isolate}
-.rc::before{content:"";position:absolute;left:20px;right:20px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--ac)}
-.rc .bgic{position:absolute;right:-22px;bottom:-26px;width:150px;height:150px;color:var(--ac);opacity:.07;z-index:-1}
-.rc-top{display:flex;align-items:center;gap:12px}
-.rc-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 30%,transparent)}
-.rc-ic svg{width:26px;height:26px}
-.rc-t{min-width:0}
-.rc-t b{display:block;font:800 16px Inter,sans-serif;line-height:1.2}
-.rc-t span{display:block;color:var(--mut);font-size:13px;margin-top:2px}
-.rc-go{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--mut);box-shadow:inset 0 0 0 1.5px #3d2b78;transition:color .15s,box-shadow .15s}
-.rc-go:hover{color:var(--pd);background:var(--lav);box-shadow:none}
-.rc-go svg{width:15px;height:15px}
-.rc-key{margin-top:auto;padding-top:22px}
-.rc-key b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:58px;line-height:.95;font-variant-numeric:tabular-nums}
-.rc-key b small{font-size:.42em;color:#7d6db3;margin-left:3px}
-.rc-key span{display:block;font:800 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:6px}
-.rc-sec{display:flex;gap:22px;margin:16px 0 0;padding:14px 0 0;border-top:1px solid #ffffff10}
-.rc-sec div{min-width:0}
-.rc-sec dt{color:#7d6db3;font-size:12px}
-.rc-sec dd{margin:2px 0 0;font:800 16px Inter,sans-serif;font-variant-numeric:tabular-nums}
-.rc.empty .rc-key b{font:700 18px Inter,sans-serif;color:#cfc4ec;line-height:1.3}
-.rc.empty .rc-key p{margin:4px 0 14px;color:#7d6db3;font-size:13px}
-/* lower */
-.lower{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;align-items:start}
-@media(max-width:900px){.lower{grid-template-columns:1fr}}
-.lower.one{grid-template-columns:1fr}
-.pad{padding:clamp(20px,2.6vw,30px)}
-.ct{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.ct h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,3vw,32px);line-height:1;margin:6px 0 0}
-.qls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
-@media(max-width:480px){.qls{grid-template-columns:1fr}}
-.ql{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;background:#ffffff06;box-shadow:inset 0 0 0 1px var(--line);color:var(--w);text-decoration:none;transition:box-shadow .15s,background .15s}
-.ql:hover{box-shadow:inset 0 0 0 1.5px var(--lav);background:#c3b2ff0d}
-.ql i{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#c3b2ff1a;color:var(--lav)}
-.ql i svg{width:20px;height:20px}
-.ql b{display:block;font:800 15px Inter,sans-serif;color:var(--w)}
-.ql span{display:block;color:var(--mut);font-size:13px;margin-top:1px}
-.perk{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
-@media(max-width:560px){.perk{grid-template-columns:1fr}}
-.perk li{display:flex;gap:10px;align-items:flex-start;color:#d8cff3;font-size:14px;line-height:1.45}
-.perk li svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--lav)}
-.perk li b{color:var(--w)}
-.fnote{margin:14px 0 0;color:var(--mut);font-size:13px;line-height:1.5}
-/* upgrade */
-.up{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,#2a1757 0%,var(--card) 55%);border-color:#e8b93150}
-.up::after{content:"";position:absolute;right:-110px;top:-110px;width:300px;aspect-ratio:1;border-radius:50%;border:2px solid #e8b93124;pointer-events:none}
-.up-g{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:24px;align-items:center;position:relative;z-index:1}
-.up.big .up-g{grid-template-columns:minmax(0,1fr) 320px}
-.up:not(.big) .up-g{grid-template-columns:minmax(0,1fr) 250px}
-.up:not(.big) .perk{grid-template-columns:1fr}
-@media(max-width:820px){.up-g,.up.big .up-g,.up:not(.big) .up-g{grid-template-columns:1fr}}
-.up h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.6vw,44px);line-height:.95;margin:8px 0 0}
-.up .lead{color:#d8cff3;font-size:15px;line-height:1.5;margin:10px 0 0;max-width:52ch}
-.up .eyb{color:#e8b931}
-.offer{padding:20px;border-radius:16px;background:#07051acc;box-shadow:inset 0 0 0 1px #e8b93147}
-.offer .amt{font-family:Anton,Impact,sans-serif;font-size:56px;line-height:1;color:#e8b931}
-.offer .amt small{font-family:Inter,sans-serif;font-weight:700;font-size:13px;color:var(--mut);margin-left:6px;letter-spacing:0}
-.offer .left{font:800 13px Inter,sans-serif;color:#f1cd5e;margin:10px 0 8px}
-.bar{height:6px;border-radius:6px;background:#ffffff14;overflow:hidden;margin-bottom:16px}
-.bar i{display:block;height:100%;background:#e8b931;border-radius:6px}
-.offer .btn{width:100%}
-.offer p{margin:10px 0 0;color:var(--mut);font-size:12px;line-height:1.45}
-/* settings */
-.set h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,3vw,32px);line-height:1;margin:6px 0 10px}
-.srow{display:flex;align-items:center;gap:12px;padding:15px 0;border-top:1px solid #ffffff10;min-width:0}
-.set h3+.srow{border-top:0}
-.srow>div{min-width:0;flex:1}
-.srow .k{display:block;color:#7d6db3;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.srow .v{display:block;margin:3px 0 0;font:600 15px Inter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pwbox{display:grid;gap:8px;padding:0 0 15px}
-.pwbox input{width:100%;font:600 15px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #2c1d57;background:#07051a;color:var(--w);outline:none}
-.pwbox input:focus{border-color:var(--lav)}
-.pwbox .msg2{margin:0;min-height:0}
-.out{display:flex;align-items:center;gap:8px;margin-top:6px;padding-top:16px;border-top:1px solid #ffffff10}
-.out button{background:none;border:0;padding:0;font:700 14px Inter,sans-serif;color:#ff8f9a;cursor:pointer}
-.out button:hover{text-decoration:underline}
-
-@media(max-width:560px){.rc{min-height:0;padding:18px}.rc-key{padding-top:16px}.rc-key b{font-size:48px}.rc .bgic{width:120px;height:120px}}
-/* edit profile dialog */
-.ed{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid #2c1d57;border-radius:20px;background:#0e0824;color:var(--w);box-shadow:0 30px 80px #000c;--mut:#9d90c6}
+.btn.sec{background:#ffffff08;color:#fff;box-shadow:inset 0 0 0 1.5px #6a55b0}.btn.sec:hover{box-shadow:inset 0 0 0 1.5px var(--lav)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:13px}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.pu{background:#5b3fd1;color:#fff}.btn.pu:hover{background:#4a30b8}
+.pf-ava{position:relative;flex:none;width:84px;height:84px;border-radius:50%;background:#2f1857;display:grid;place-items:center;font:400 38px/1 Anton,Impact,sans-serif;color:#c3b2ff;border:0;padding:0;cursor:pointer}
+.pf-ava img,.mh-a img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.chk2{position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);font:700 11px Inter,sans-serif;padding:3px 8px;border-radius:999px;background:#e8b931;color:#241500;white-space:nowrap}
+/* the line of the member: who you are, the tools, your account */
+.mh{background:#2f1857;color:#fff}
+.mh-b{background:#1d0f38}
+.mh-b .hw{display:flex;align-items:center;gap:28px;min-height:58px}
+.mh-u{display:flex;align-items:center;gap:10px;flex:none;color:#fff;text-decoration:none;font:700 16px/1 Inter,sans-serif}.mh-u small{font:500 14px/1 Inter,sans-serif;color:#c3b2ff}
+.mh-a{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:#43237a;display:grid;place-items:center;font:400 17px/1 Anton,Impact,sans-serif;color:#c3b2ff}
+.mh-a .chk2{display:none}
+.mh-n{flex:1;display:flex;gap:26px;justify-content:flex-end;align-self:stretch;min-width:0}
+.mh-n a{flex:none;display:flex;align-items:center;gap:6px;font:600 15px/1 Inter,sans-serif;color:#d8cdfa;text-decoration:none;white-space:nowrap;box-shadow:inset 0 0 0 transparent}.mh-n a:hover{color:#fff}
+.mh-n a[aria-current]{color:#fff;box-shadow:inset 0 -3px #c3b2ff}.mh-n svg{width:13px;height:13px;color:#a48df0}
+/* the next match */
+.nm{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:clamp(24px,5vw,72px);align-items:end;min-height:400px}
+.nm-l{padding:clamp(28px,3.6vw,46px) 0 clamp(28px,3.4vw,42px);align-self:center;min-width:0}
+.nm-c{display:flex;gap:4px;margin:0 0 18px -6px;flex-wrap:wrap}
+.nm-c button{width:44px;height:44px;padding:7px;border:0;border-radius:10px;background:none;cursor:pointer;opacity:.55}.nm-c button:hover{opacity:1;background:#ffffff14}.nm-c button[aria-pressed=true]{opacity:1;background:#ffffff24}
+.nm-c img{width:30px;height:30px;object-fit:contain;display:block}
+.nm-d{margin:0 0 18px;font:500 17px/1.45 Inter,sans-serif;color:#d8cdfa}
+.nm h1{margin:0;font:inherit;display:grid;gap:12px}
+.nm-t{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,1.6vw,20px);color:#fff;text-decoration:none}
+.nm-t img{width:clamp(44px,5vw,62px);height:clamp(44px,5vw,62px);object-fit:contain;display:block}
+.nm-t b{font:400 clamp(32px,4.7vw,60px)/1.06 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;overflow-wrap:anywhere}
+.nm-t i{font:400 clamp(30px,4vw,50px)/1 Anton,Impact,sans-serif;font-style:normal;font-variant-numeric:tabular-nums;text-align:right;color:#fff}
+.nm-t i small{display:block;margin-top:6px;font:500 14px/1 Inter,sans-serif;color:#c9bcf0}
+.nm-t.opp b,.nm-t.opp i{color:#b9a5f3}
+.nm-p{display:flex;gap:3px;height:10px;margin:22px 0 10px}.nm-p i{border-radius:3px;background:#5d469b;min-width:4px}.nm-p i.mi{background:#fff}.nm-p i.oi{background:#a48df0}
+.nm-n{margin:0;font:500 15px/1.45 Inter,sans-serif;color:#d8cdfa}
+.nm-g{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nm-f{position:relative;align-self:end;margin:0;height:100%;min-height:360px;display:flex;align-items:flex-end;justify-content:center;isolation:isolate;background:#2f1857}
+.nm-f>img{display:block;max-width:100%;height:clamp(330px,31vw,400px);object-fit:contain;object-position:50% 100%;mix-blend-mode:luminosity;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.nm-f.fcr{align-items:center}.nm-f.fcr>img{mix-blend-mode:normal;height:min(250px,24vw);-webkit-mask-image:none;mask-image:none}
+.l5{background:#1d0f38}
+.l5 .hw{display:flex;align-items:stretch;gap:6px;min-height:64px;overflow-x:auto;scrollbar-width:none}.l5 .hw::-webkit-scrollbar{display:none}
+.l5 span.l5h{align-self:center;flex:none;margin-right:16px;font:500 15px/1.3 Inter,sans-serif;color:#c9bcf0}
+.l5 a{display:flex;align-items:center;gap:10px;flex:none;padding:0 16px;color:#fff;text-decoration:none;font:400 20px/1 Anton,Impact,sans-serif}.l5 a:hover{background:#ffffff12}
+.l5 img{width:26px;height:26px;object-fit:contain}.l5 em{font:700 14px/1 Inter,sans-serif;font-style:normal;color:#c9bcf0}.l5 em.W{color:#6fe0a6}.l5 em.L{color:#ff9aa4}
+.l5 .fcr{margin-left:auto;align-self:center;flex:none;padding-left:18px;font:500 13px/1.35 Inter,sans-serif;color:#a99bd0;white-space:nowrap}.l5 .fcr a{display:inline;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px}.l5 .fcr a:hover{background:none;color:#fff}
+/* no club yet: pick one */
+.pick{padding:clamp(28px,4vw,48px) 0}
+.pick>b{display:block;font:400 clamp(32px,4.4vw,52px)/1.08 Anton,Impact,sans-serif}
+.pick>p{margin:10px 0 22px;font:500 17px/1.5 Inter,sans-serif;color:#d8cdfa;max-width:60ch}
+.pk{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+.pk button.fstar{display:grid;justify-items:center;gap:8px;width:auto;height:auto;margin:0;padding:14px 4px 12px;border:0;border-radius:12px;background:#1d0f38;color:#fff;font:600 13px/1.2 Inter,sans-serif;cursor:pointer}.pk .nm-i{font-style:normal}
+.pk button.fstar:hover{background:#43237a;color:#fff}.pk img{width:44px;height:44px;object-fit:contain}
+.pick .lnk{color:#c3b2ff;display:inline-block;margin-top:18px}
+/* the first step after signing in: your favourite team, then more to follow */
+.tf{min-height:0}.tf .mh-b .hw{justify-content:space-between}
+.tf-n{display:flex;gap:22px;align-items:center}.tf-n a,.tf-n button{border:0;background:none;padding:12px 0;font:600 15px/1 Inter,sans-serif;color:#d8cdfa;text-decoration:none;cursor:pointer}.tf-n a:hover,.tf-n button:hover{color:#fff}
+.tf-h{padding:clamp(28px,4.4vw,56px) 0 clamp(26px,3.6vw,46px)}
+.tf-h h1{margin:0;font:400 clamp(36px,5vw,64px)/1.06 Anton,Impact,sans-serif;text-transform:none;letter-spacing:.002em;color:#fff;text-wrap:balance}
+.tf-h p{margin:12px 0 0;font:500 17px/1.5 Inter,sans-serif;color:#d8cdfa;max-width:820px;text-wrap:pretty}
+.tf-s{display:flex;gap:12px;margin-top:26px;max-width:820px}
+.tf-q{position:relative;flex:1;min-width:0}.tf-q svg{position:absolute;left:18px;top:50%;width:20px;height:20px;margin-top:-10px;color:#5b3fd1;pointer-events:none}
+.tf-q input,.tf-s select{width:100%;height:56px;border:0;border-radius:12px;background:#fff;color:#1d0f38;font:500 17px/1 Inter,sans-serif;outline:none}
+.tf-q input{padding:0 18px 0 50px}.tf-q input::placeholder{color:#6d6484}.tf-s select{flex:0 0 240px;width:240px;padding:0 14px;font-weight:600;cursor:pointer}
+.tf-q input:focus-visible,.tf-s select:focus-visible{box-shadow:0 0 0 3px #c3b2ff}
+.tf-b{padding-top:clamp(26px,3vw,40px)}.tf-b h2{font:700 20px/1.3 Inter,sans-serif;letter-spacing:-.01em;text-transform:none;color:var(--ink);margin:0 0 16px}
+.tf-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 12px}
+.tf-g button{display:grid;justify-items:center;align-content:start;gap:12px;padding:18px 6px 16px;border:0;border-radius:14px;background:none;color:var(--ink);font:600 15px/1.25 Inter,sans-serif;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+.tf-g button:hover{background:light-dark(#f3effc,#24154a)}.tf-g img{width:72px;height:72px;object-fit:contain}.tf-g button:disabled{opacity:.5;cursor:default}
+.tf-l{list-style:none;margin:0;padding:0}.tf-l li{display:flex;align-items:center;gap:14px;min-height:64px;padding:8px 0;border-top:1px solid var(--rule)}.tf-l li:first-child{border-top:0}
+.tf-l .tf-i{flex:none;width:38px;height:38px;display:grid;place-items:center}.tf-l .tf-i>img{width:36px;height:36px;object-fit:contain}
+.tf-l span.tf-w{flex:1;min-width:0;font:600 16px/1.3 Inter,sans-serif;color:var(--ink);overflow-wrap:anywhere}.tf-l small{display:block;margin-top:1px;font:500 14px/1.35 Inter,sans-serif;color:var(--mute)}
+.tf-l button.tf-r{flex:1;display:flex;align-items:center;gap:14px;min-width:0;margin:-8px 0;padding:8px 0;border:0;background:none;text-align:left;cursor:pointer}.tf-l button.tf-r:hover .tf-w{text-decoration:underline;text-underline-offset:3px}
+.tf-one{max-width:760px}
+.tf-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,4vw,56px);align-items:start}
+.tf-e{margin:0;font:500 16px/1.55 Inter,sans-serif;color:var(--mute);max-width:60ch}
+.tf-m{margin:0 0 18px;padding:14px 18px;border-radius:12px;background:light-dark(#fdeef0,#4a1420);color:light-dark(#8d1222,#ffd5da);font:600 15px/1.45 Inter,sans-serif}.tf-m[hidden]{display:none}
+.tf-y{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:center}.tf-y>img{width:clamp(72px,10vw,128px);height:clamp(72px,10vw,128px);object-fit:contain}
+.tf-y h1{text-transform:uppercase;overflow-wrap:anywhere}.tf-y .lnk{color:#c3b2ff;margin-top:12px}
+.tf-f{position:sticky;bottom:0;z-index:20;margin-top:44px;background:#1d0f38;color:#fff}.tf-f .hw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}.tf-f span{font:500 16px/1.4 Inter,sans-serif;color:#d8cdfa}
+.me:has(.tf-f) main{padding-bottom:0}
+.tf-l .tf-i>img.tf-lg{border-radius:8px;background:light-dark(transparent,#fff)}@media(prefers-color-scheme:dark){.tf-l .tf-i>img.tf-lg{padding:4px}}
+.tf-x{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:light-dark(#ece6fa,#3a2766);color:light-dark(#4a30b8,#c3b2ff);font:700 16px/1 Inter,sans-serif;font-style:normal}.tf-g .tf-x{width:72px;height:72px;font-size:28px}
+.nm-c .nm-m{display:inline-flex;align-items:center;height:44px;padding:0 10px;font:600 15px/1 Inter,sans-serif;color:#c3b2ff;text-decoration:none}.nm-c .nm-m.one1{height:auto;padding:4px 0;margin-left:6px}.nm-c .nm-m:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.tf-g{grid-template-columns:repeat(4,minmax(0,1fr))}.tf-c{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.tf-s{flex-wrap:wrap}.tf-q{flex:1 0 100%}.tf-s select{flex:1 0 100%;width:100%}.tf-f .btn{flex:none}.tf-f span{font-size:15px}}
+@media(max-width:560px){.tf-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.tf-g button{font-size:14px;padding:14px 4px 12px}.tf-g img{width:60px;height:60px}}
+/* the sections */
+.ho{padding-top:clamp(36px,4.6vw,60px)}
+.ho h2{font:700 clamp(22px,2.3vw,28px)/1.2 Inter,sans-serif;text-transform:none;letter-spacing:-.02em;color:var(--ink);margin:0;text-wrap:balance}
+.hs{margin-top:clamp(48px,5.6vw,76px)}.hs:first-child{margin-top:0}
+.hs>header{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-bottom:20px}
+.hs-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-bottom:20px}
+.hs>header div{display:flex;gap:22px;flex-wrap:wrap}
+.tx{font:600 15px/1.3 Inter,sans-serif;color:light-dark(#4a30b8,#c3b2ff);text-decoration:none}.tx:hover{text-decoration:underline;text-underline-offset:3px}
+/* two stories next to each other: the match that was, the match that comes */
+.sx{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:start}.sx.one{grid-template-columns:minmax(0,760px)}
+.sx[hidden],.hs[hidden]{display:none}.sx[hidden]+.hs{margin-top:0}
+.sx p{margin:0;font:500 17px/1.58 Inter,sans-serif;color:var(--ink);max-width:62ch}.sx p+p{margin-top:10px}
+.sx .btn{margin-top:22px}
+.mtl{position:relative;height:var(--h);margin:18px 0 26px;--g:light-dark(#d9d2ea,#3a2766)}
+.mtl::before{content:"";position:absolute;left:0;right:0;top:var(--y);height:2px;background:var(--g)}
+.mtl .tk{position:absolute;top:var(--y);width:1px;height:12px;margin-top:-5px;background:light-dark(#b3a8cf,#5d4d86)}
+.mtl .gl{position:absolute;font:600 14px/1.3 Inter,sans-serif;white-space:nowrap;color:var(--ink)}.mtl .gl.up1{bottom:calc(var(--h) - var(--y) + 15px)}.mtl .gl.dn1{top:calc(var(--y) + 15px);color:var(--mute)}
+.mtl .gl.rr1{transform:translateX(-100%);text-align:right}.mtl .gl.mm1{transform:translateX(-50%);text-align:center}
+.mtl .gd{position:absolute;top:var(--y);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#5b3fd1;box-shadow:0 0 0 3px var(--paper)}.mtl .gd.dn1{background:light-dark(#8d82a8,#a99bd0)}
+.mtl .gd.rc1{width:10px;height:14px;margin:-7px 0 0 -5px;border-radius:2px;background:#d0263a}
+.xg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px 14px;align-items:center;margin:0 0 20px;font:500 15px/1.3 Inter,sans-serif;color:var(--ink)}
+.xg i{display:block;height:12px;border-radius:0 4px 4px 0;background:#5b3fd1;min-width:3px}.xg i.b{background:light-dark(#b9aed3,#6c5a99)}.xg b{font:400 20px/1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums}
+.xg u{grid-column:1/-1;text-decoration:none;color:var(--mute);font-size:14px}
+.pt{position:relative;aspect-ratio:10/9;margin:22px 0 20px;border-radius:12px;overflow:hidden;background:#2c7a45 repeating-linear-gradient(0deg,#2c7a45 0 12.5%,#2f8149 12.5% 25%)}
+.pt svg{position:absolute;inset:0;width:100%;height:100%}
+.pt a,.pt span.pq{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:5px;color:#fff;text-decoration:none;font:600 13px/1.1 Inter,sans-serif;white-space:nowrap}
+.pt a::before,.pt span.pq::before{content:attr(data-r);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#1d0f38;font:700 13px/1 Inter,sans-serif}
+.pt a:hover::before{background:#c3b2ff}
+.wy{list-style:none;margin:0;padding:0}.wy li{padding:12px 0;border-top:1px solid var(--rule);font:500 16px/1.5 Inter,sans-serif;color:var(--ink)}.wy li:first-child{border-top:0;padding-top:0}
+.wy b{display:block;font-weight:600}
+.ow{margin-top:36px;padding:22px 24px 24px;border-radius:12px;background:light-dark(#f5f2fc,#1f1240)}.ow h3{margin:0 0 10px;font:700 18px/1.3 Inter,sans-serif;letter-spacing:-.01em;text-transform:none;color:var(--ink)}.ow p{font-size:16px!important}.ow .tx{display:inline-block;margin-top:14px}
+.sx .cap{margin-top:6px;font-size:15px;color:var(--mute)}
+/* the best players of the club */
+.pl{width:100%;border-collapse:collapse;font:500 16px/1.3 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.pl th{padding:0 0 10px;font:500 14px/1.3 Inter,sans-serif;color:var(--mute);text-align:right;border-bottom:1px solid var(--rule)}.pl th:first-child{text-align:left}
+.pl td{padding:0 0 0 14px;height:72px;border-bottom:1px solid var(--rule);text-align:right;color:var(--ink)}.pl td:first-child{padding:0;text-align:left}
+.pl td:first-child a{display:flex;align-items:center;gap:14px;min-height:71px;color:var(--ink);text-decoration:none;font-weight:600;font-size:17px}.pl small{display:block;margin-top:2px;font:500 14px/1.3 Inter,sans-serif;color:var(--mute)}
+.pl tr:hover td{background:light-dark(#faf8ff,#1a1038)}.pl tr:hover td:first-child a b{text-decoration:underline;text-underline-offset:3px}.pl b{font-weight:600}
+.ph1{display:none}.pl .ovr{font:400 26px/1 Anton,Impact,sans-serif}
+.sk{display:inline-flex;align-items:flex-end;gap:4px;height:34px}.sk i{width:9px;border-radius:2px 2px 0 0;background:light-dark(#cbbdf0,#5a4594)}.sk i:last-child{background:#5b3fd1}
+/* designs in a row */
+.dsr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.dsr a{color:var(--ink);text-decoration:none;font:600 16px/1.35 Inter,sans-serif}.dsr span{display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;margin-bottom:12px;background:light-dark(#f1edf9,#24154a);transition:transform .18s}
+.dsr img{display:block;width:100%;height:100%;object-fit:cover}.dsr .my img{object-fit:contain}.dsr small{display:block;font:500 14px/1.4 Inter,sans-serif;color:var(--mute)}
+.dsr a:hover span{transform:translateY(-4px)}.dsr a:hover{text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.dsr span{transition:none}.dsr a:hover span{transform:none}}
+.tr{display:flex;gap:12px 28px;flex-wrap:wrap;margin:24px 0 0;padding:0;list-style:none}
+/* the board and the games */
+.bg2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px);align-items:start}
+.bd{display:block;border-radius:12px;overflow:hidden}.bd img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.bg2 .bdt{margin:16px 0 0;font:500 16px/1.55 Inter,sans-serif;color:var(--mute);max-width:56ch}
+.gm{width:100%;border-collapse:collapse;font:500 15px/1.35 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.gm td{padding:0;height:58px;border-bottom:1px solid var(--rule);text-align:right;color:var(--mute)}.gm tr:first-child td{border-top:1px solid var(--rule)}
+.gm td:first-child{text-align:left}.gm td:first-child a{display:flex;align-items:center;min-height:57px;font-weight:600;font-size:16px;color:var(--ink);text-decoration:none}.gm tr:hover td:first-child a{text-decoration:underline;text-underline-offset:3px}
+.gm span{display:inline-flex;align-items:center;gap:10px;justify-content:flex-end}.gm b{font:400 24px/1 Anton,Impact,sans-serif;color:var(--ink)}
+.g9{display:grid!important;grid-template-columns:repeat(3,9px);gap:2px!important}.g9 i{height:9px;border-radius:2px;background:light-dark(#e2dcef,#3a2766)}.g9 i.on{background:#5b3fd1}
+.an-g{margin:16px 0 0;font:500 15px/1.5 Inter,sans-serif;color:var(--mute)}
+.nw{white-space:nowrap}
+/* OverPRO for who does not have it */
+.sh{display:block;color:var(--ink);text-decoration:none}
+.sh img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:0 0;border-radius:10px;background:#eee9f7}
+.sh b{display:block;margin-top:12px;font:600 17px/1.35 Inter,sans-serif;color:inherit}.sh:hover b{text-decoration:underline;text-underline-offset:3px}
+.sh p{margin:3px 0 0;font:500 15px/1.5 Inter,sans-serif;color:var(--mute)}
+.up{scroll-margin-top:96px;background:light-dark(#f3effc,#1f1240);border-radius:18px;padding:clamp(22px,3vw,40px)}
+.up-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 270px;gap:clamp(20px,2.6vw,36px);align-items:start}
+.up h2{margin-bottom:22px}.up h2 .opx{width:26px;height:26px;margin-right:12px;vertical-align:-3px}.up .soon{margin:0;font:600 18px/1.4 Inter,sans-serif;color:var(--ink);text-wrap:balance}
+.up .amt{margin:0 0 14px;font:500 15px/1.4 Inter,sans-serif;color:var(--mute)}.up .amt b{display:block;font:400 54px/1.05 Anton,Impact,sans-serif;color:var(--ink)}
+.up .btn{width:100%;background:#5b3fd1;color:#fff;min-height:52px;font-size:16px}.up .btn:hover{background:#4a30b8}.up .btn:disabled{background:light-dark(#ded5f3,#3a2766);color:light-dark(#4c3b70,#cfc4ec);opacity:1}
+.up small{display:block;margin:12px 0 0;font:500 13px/1.5 Inter,sans-serif;color:var(--mute)}.up small a{color:inherit}
+.up .all{margin:14px 0 0;font:500 15px/1.55 Inter,sans-serif;color:var(--ink)}
+/* the account tab */
+.ac{max-width:640px}.ac[hidden]{display:none}
+.ac-h{display:flex;align-items:center;gap:20px;margin-bottom:28px}.ac-h h1{margin:0;font:700 26px/1.2 Inter,sans-serif;letter-spacing:-.02em;text-transform:none;color:var(--ink);overflow-wrap:anywhere}.ac-h p{margin:4px 0 6px;font:500 15px/1.45 Inter,sans-serif;color:var(--mute)}
+.st{display:flex;align-items:center;gap:18px;min-height:66px;padding:12px 0;border-top:1px solid var(--rule);font:600 16px/1.45 Inter,sans-serif;color:var(--ink)}
+.st>span{flex:1;min-width:0;overflow-wrap:anywhere}.st small{display:block;font:500 15px/1.45 Inter,sans-serif;color:var(--mute)}
+.st #wdBtn{max-width:150px;text-align:right;line-height:1.35}
+.pwbox{display:grid;gap:10px;padding:4px 0 18px}
+.pwbox[hidden]{display:none}
+.pwbox input{width:100%;font:500 16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid light-dark(#bdb7cf,#5d4d86);background:var(--card);color:var(--ink);outline:none}
+.pwbox input:focus{border-color:#5b3fd1;box-shadow:0 0 0 3px #5b3fd126}
+.pwbox .msg2{margin:0;min-height:0}.pwbox .msg2.err{color:light-dark(#b4182b,#ff8f9a)}
+.pwbox .btn{background:#5b3fd1;color:#fff}.pwbox .r{display:flex;gap:16px;align-items:center}
+.welc{display:block;padding:16px 20px;margin:0 0 24px;border-radius:12px;background:light-dark(#f1edfb,#24154a);color:var(--ink)}
+.welc.pd{max-width:1120px;margin:24px auto}.welc b{display:block;font:600 17px/1.35 Inter,sans-serif}.welc span{display:block;margin-top:2px;font:500 15px/1.5 Inter,sans-serif;color:var(--mute)}.welc a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.me main a:focus-visible,.me main button:focus-visible{outline:3px solid #5b3fd1;outline-offset:3px;border-radius:6px}.me .mh a:focus-visible,.me .mh button:focus-visible{outline-color:#c3b2ff}
+@media(max-width:1060px){.mh-b .hw{flex-wrap:wrap;gap:0 20px;padding-top:12px}.mh-n{flex:1 0 100%;justify-content:flex-start;gap:24px;min-height:50px;overflow-x:auto;scrollbar-width:none}.mh-n::-webkit-scrollbar{display:none}.up-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.up-g>div:last-child{grid-column:1/-1;max-width:420px}}
+@media(max-width:900px){.sx,.bg2{grid-template-columns:minmax(0,1fr);gap:52px}.nm{grid-template-columns:minmax(0,1fr) 250px;gap:20px}.nm-f>img{height:300px}.pk{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:700px){.hw{padding-left:18px;padding-right:18px}.nm{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}.nm-l{padding:24px 0 26px;order:2}.nm-f{min-height:0;height:auto;order:1;margin:0 -18px}.nm-f>img{height:250px}.nm-f.fcr{display:none}.nm-f+.nm-l{background:#2f1857}.nm-d{font-size:16px;margin-bottom:14px}.nm-g .btn{flex:1 1 auto}
+.l5 .hw{padding-right:0}.l5 a{padding:0 12px}.l5 .fcr{margin:0;padding:0 18px}.sx p{font-size:16.5px}
+.dsr{display:flex;gap:14px;overflow-x:auto;margin:0 -18px;padding:4px 18px 2px;scroll-snap-type:x proximity;scrollbar-width:none}.dsr::-webkit-scrollbar{display:none}.dsr a{flex:0 0 46%;scroll-snap-align:start;scroll-margin-left:18px}
+.pl .hd1{display:none}.ph1{display:inline}.pl td{padding-left:8px}.pl td:first-child a{gap:11px;font-size:16px}.up{margin-left:-18px;margin-right:-18px;border-radius:0;padding:28px 18px}.up-g{grid-template-columns:minmax(0,1fr)}.pt{aspect-ratio:1}.pt a,.pt span.pq{font-size:12px}}
+@media(max-width:560px){.pk{gap:10px 0}.pk button.fstar{background:none;padding:8px 0}.pt a::before,.pt span.pq::before{width:30px;height:30px}.mtl .gl{font-size:13px}.ac-h{align-items:flex-start}}
+.ed{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid #2c1d57;border-radius:20px;background:#0e0824;color:var(--w);box-shadow:0 30px 80px #000c;--mut:#a79bcb}
 .ed::backdrop{background:#04020ecc;backdrop-filter:blur(4px)}
 .ed-h{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 6px}
 .ed-h h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:30px;line-height:1;margin:0}
@@ -304,19 +294,6 @@
 .cz{display:flex;align-items:center;gap:10px;max-width:280px;margin:14px auto 0;color:var(--mut);font:700 12px Inter,sans-serif}
 .cz input{flex:1;accent-color:var(--lav)}
 .crow{display:flex;gap:8px;justify-content:center;margin-top:14px}
-.sw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.sw label{position:relative;height:58px;border-radius:12px;display:flex;align-items:flex-end;padding:7px 9px;font:800 12px Inter,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff1f;overflow:hidden}
-.sw label span{color:#fff}.sw .bn-lavender span{color:#2F1857}
-.sw .bn-pitch{background-image:linear-gradient(90deg,transparent calc(50% - 1px),#ffffff40 0 calc(50% + 1px),transparent 0),linear-gradient(160deg,#1b5638,#0b281a)}
-.sw .bn-rings{background-image:repeating-radial-gradient(circle at 85% 0%,transparent 0 13px,#c3b2ff40 13px 15px),radial-gradient(120% 140% at 85% 0%,#3b2178,#1D0F38 62%)}
-.sw input{position:absolute;opacity:0}
-.sw label:has(input:checked){box-shadow:inset 0 0 0 2px #C3B2FF,0 0 0 3px #c3b2ff33}
-.sw label:has(input:focus-visible){outline:2px solid var(--lav);outline-offset:2px}
-.ed textarea{width:100%;min-height:84px;resize:vertical;font:500 15px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #2c1d57;background:#07051a;color:var(--w);outline:none}
-.ed textarea:focus{border-color:var(--lav)}
-.ed small{display:block;text-align:right;color:#7d6db3;font-size:12px;margin-top:4px}
-.ed-f{display:flex;align-items:center;gap:8px;padding:16px 22px 20px;border-top:1px solid #ffffff10}
-.ed-f .msg2{flex:1;margin:0;min-height:0}
 #acctlink img{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px}
 
 </style>
@@ -324,23 +301,22 @@
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="opf.png" alt="Overplay" width="300" height="96"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
       <a href="competition">Competitions</a>
-      <a href="rating">Rating</a>
       <a href="players">Players</a>
       <a href="games">Games</a>
+      <a href="studio">Studio</a>
       <a href="blog">Blog</a>
       <a href="engine">Engine</a>
-      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a href="overworld">Overworld</a>
       <a class="cta" href="about#collaborate">Work with us</a>
-      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <div class="me"><a class="join" href="account#signup">Sign up</a><a class="acct" href="account" id="acctlink">Sign in</a></div>
     </div>
   </div>
 </nav>
-<main><div class="wrap" id="app"><p style="color:#9d90c6">Loading…</p></div></main>
+<main><div class="wrap" id="app"></div></main>
 <footer class="band">
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
@@ -349,11 +325,12 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797925209"></script>
-<script src="acct.js?v=1797966900"></script>
-<script src="back.js?v=1797925209"></script>
-<script src="live.js?v=1797966900"></script>
-<script src="follow.js?v=1797925209"></script>
+<script src="games.js?v=1798165067"></script>
+<script src="faces.js?v=1798165067"></script>
+<script src="acct.js?v=1798165067"></script>
+<script src="back.js?v=1798165067"></script>
+<script src="live.js?v=1798165067"></script>
+<script src="follow.js?v=1798165067"></script>
 <script>
 
 const { esc, toast } = OP;
@@ -394,7 +371,7 @@ function tsLoad() { return TSL ||= new Promise(r => { window.__tsOk = r; const x
 async function tsMount(el) {
   if (TSW != null) { try { turnstile.remove(TSW); } catch (e) {} TSW = null; }
   const k = (window.OP_MP || {}).turnstile; if (!k || !el || LOCAL) return null;
-  try { await tsLoad(); if (!el.isConnected) return null; TSW = turnstile.render(el, { sitekey: k, theme: "dark", size: "flexible", appearance: "always", "refresh-expired": "auto", "error-callback": c => { console.warn("Turnstile error", c); TSERR = String(c || "error"); return true; }, callback: () => { TSERR = ""; } }); } catch (e) { TSW = null; }
+  try { await tsLoad(); if (!el.isConnected) return null; TSW = turnstile.render(el, { sitekey: k, theme: "light", size: "flexible", appearance: "always", "refresh-expired": "auto", "error-callback": c => { console.warn("Turnstile error", c); TSERR = String(c || "error"); return true; }, callback: () => { TSERR = ""; } }); } catch (e) { TSW = null; }
   return TSW;
 }
 async function tsGet() { // a fresh token for one request; undefined = no captcha in use
@@ -408,15 +385,18 @@ async function tsGet() { // a fresh token for one request; undefined = no captch
 }
 function tsReset() { if (TSW != null) try { turnstile.reset(TSW); } catch (e) {} }
 
-const F = { email: "", username: "", atype: "fan" }; // remembered between screens
-let S = null, FL = null, RESEND_AT = 0;
+const OPEN = () => !!(window.OP_MP || {}).overproOpen; // false (mp-config.js): OverPRO is a work in progress, no price and nothing to buy
+const F = { email: "", username: "", hp: location.hash === "#upgrade", get pro() { return this.hp && OPEN(); } }; // remembered between screens; pro: came here to get OverPRO
+let S = null, RESEND_AT = 0;
 const okEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
-function shell(inner, back) {
-  app.innerHTML = `<div class="au"><aside class="au-side"><h2>Your football,<br><em>saved</em></h2><p>One free account for every Overplay game, the blog and the community.</p>
-    <ul class="perks"><li><i>01</i>Your best scores and wins follow you to every device</li><li><i>02</i>Like, comment, vote in polls and follow creators</li><li><i>03</i>OverPRO members publish posts and use the studio. Free for the first 10 Founding OverPRO members</li></ul></aside>
-    <section class="au-card"><div class="au-top">${back ? `<button class="au-back" type="button" id="auBack">Back</button>` : "<span></span>"}<img src="opf.png" alt="Overplay"></div><div class="au-body">${inner}</div></section></div>`;
-  if (back) $("auBack").onclick = back;
-  const f = app.querySelector(".au-body input:not([type=checkbox]):not([type=radio])"); if (f && matchMedia("(hover:hover)").matches) f.focus();
+function shell(inner) {
+  document.body.classList.add("ag");
+  app.innerHTML = `<div class="au"><section class="au-f"><div class="au-in">${inner}</div></section>
+    <aside class="au-v"><h2>Your football, saved</h2><p>Your clubs, your Manager career and your game records, on every device.</p>
+      <div class="au-p"><img src="icons/studio/up-home.jpg" width="1860" height="1230" loading="lazy" alt="The Overplay home page with five followed clubs, their results, tables and next matches"></div>
+      <h3>Overplay Studio: posts, videos and a tactical board for your own club</h3>
+      <div class="au-s"><div>${[0, 1].map(n => [["Full time post of a green club, 2–1", 1], ["Matchday post of an orange club", 2], ["A move on the tactical board in four steps", 8], ["Line-up post of a red club", 3], ["Goal post of a blue club", 4], ["Players wanted post of a red club", 7], ["Player of the match post of a yellow club", 5], ["Matchday post on white", 6]].map(([a, i]) => `<img src="icons/studio/up-${i}.jpg" width="464" height="580"${n ? ` aria-hidden="true"` : ""} alt="${n ? "" : a}">`).join("")).join("")}</div></div></aside></div>`;
+  const f = app.querySelector(".au-in input:not([type=checkbox])"); if (f && matchMedia("(hover:hover)").matches) f.focus({ preventScroll: true });
 }
 function busy(b, on, label) { if (!b) return; if (on) { b.dataset.t = b.innerHTML; b.disabled = true; b.innerHTML = `<span class="sp"></span>${label}`; } else { b.disabled = false; if (b.dataset.t) b.innerHTML = b.dataset.t; } }
 function say(html, ok) { const m = $("msg"); if (!m) return; m.innerHTML = html; m.className = "msg " + (ok ? "ok" : "err"); m.setAttribute("role", ok ? "status" : "alert"); }
@@ -428,6 +408,7 @@ function explain(err, ctx) {
   if (/email not confirmed/i.test(m)) return ["Confirm your email first. Open the link we sent you.", `<button class="ln" type="button" data-go="resend">Send the link again</button>`];
   if (/already (registered|been registered|exists)/i.test(m)) return ["There's already an account with this email.", `<button class="ln" type="button" data-go="signin">Sign in instead?</button>`];
   if (/signups? not allowed|user not found/i.test(m)) return ["There's no account with this email yet.", `<button class="ln" type="button" data-go="signup">Create one</button>`];
+  if (/database error saving|username not available/i.test(m)) return ["That username can't be used. Try another one.", ""];
   if (/captcha/i.test(m)) return [`The security check was not accepted (${esc(String(m).replace(/^.*captcha[^:]*:?\s*/i, "").slice(0, 60) || "captcha")}). Tick the Cloudflare box again and retry.`, ""];
   if (/rate limit|too many|security purposes|429|over_email_send_rate/i.test(m)) return ["Too many tries, wait a minute.", ""];
   if (/password.*(at least|short|weak)|weak password/i.test(m)) return ["Choose a longer password: at least 12 characters.", ""];
@@ -457,75 +438,71 @@ async function send(kind, btn) { // email sends: signup confirmation, magic link
   if (r.error) { fail(r.error); return false; }
   RESEND_AT = Date.now() + 60000; return true;
 }
-const pwField = (id, ac, label, extra = "") => `<label class="fld"><span class="lb">${label}${extra}</span><div class="pwf"><input id="${id}" type="password" autocomplete="${ac}" minlength="${ac === "current-password" ? 1 : 12}" required placeholder="${ac === "current-password" ? "Your password" : "At least 12 characters"}"><button class="eye" type="button" data-eye="${id}" aria-label="Show password">Show</button></div></label>`;
+const pwField = (id, ac, label, extra = "") => `<div class="fld"><span class="lb"><label for="${id}">${label}</label>${extra}</span><div class="pwf"><input id="${id}" type="password" autocomplete="${ac}" minlength="${ac === "current-password" ? 1 : 12}" required${ac === "current-password" ? "" : ' aria-describedby="strT"'}><button class="eye" type="button" data-eye="${id}" aria-label="Show password">Show</button></div></div>`;
 function bindEyes() { app.querySelectorAll("[data-eye]").forEach(b => b.onclick = () => { const i = $(b.dataset.eye), sh = i.type === "password"; i.type = sh ? "text" : "password"; b.textContent = sh ? "Hide" : "Show"; b.setAttribute("aria-label", sh ? "Hide password" : "Show password"); }); }
-function strength(v) { return !v ? 0 : v.length < 12 ? 1 : (v.length >= 14 && /[^A-Za-z]/.test(v) && /[A-Za-z]/.test(v)) ? 3 : 2; }
+const pwHint = `<em id="strT" aria-live="polite">12 characters or more</em>`;
+function bindStrength() { $("pw").oninput = () => { const n = $("pw").value.length, t = $("strT"); t.textContent = !n || n >= 12 ? (n ? "Long enough" : "12 characters or more") : `${12 - n} more`; t.className = n >= 12 ? "ok" : ""; }; }
 
 function go(screen, d = {}) {
   if (!S || !S.sb) { shell(`<h1>Accounts</h1><p class="au-sub">Accounts are being switched on. Try again shortly.</p>`); return; }
-  const SCR = { welcome, signup, signin, forgot, inbox, newpw, expired, wait };
-  (SCR[screen] || welcome)(d);
+  const SCR = { signup, signin, forgot, inbox, newpw, expired, wait };
+  (SCR[screen] || signin)(d);
+  if (screen === "signup" || screen === "signin") history.replaceState(null, "", location.pathname + location.search + (F.pro ? "#upgrade" : screen === "signup" ? "#signup" : ""));
   bindGo();
 }
-function welcome() {
-  shell(`<h1>Your Overplay account</h1><p class="au-sub">Free. Save your game records on every device and join the conversation.</p>
-    <button class="bt pri" type="button" id="toUp">Create account</button><button class="bt sec" type="button" id="toIn">Sign in</button>`);
-  $("toUp").onclick = () => go("signup"); $("toIn").onclick = () => go("signin");
+// a username from the email: no accents, spaces or signs, 3 to 20 letters, numbers or _
+const tidyUn = raw => { let t = String(raw || "").trim(); if (t.includes("@")) t = t.split("@")[0]; return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9_]+/g, "_").replace(/^_+|_+$/g, "").replace(/__+/g, "_").slice(0, 20); };
+async function unFree(v) { // true = free, false = taken, null = could not check
+  try { const { data, error } = await S.sb.from("profiles").select("id").ilike("username", v.replace(/[\\%_]/g, m => "\\" + m)).limit(1); return error ? null : !data.length; } catch (e) { return null; }
 }
 function signup() {
-  shell(`<h1>Create account</h1><p class="au-sub">Choose your account type. You can get OverPRO later too.</p>
+  shell(`<h1>Create your account</h1><p class="au-sub">${F.pro ? "First your free account. You can get OverPRO once you're signed in." : "It's free."} Already have one? <button class="ln" type="button" data-go="signin">Sign in</button></p>
     <form id="f" novalidate>
-      <fieldset class="atype"><legend>Account type</legend>
-        <label><input type="radio" name="atype" value="fan" ${F.atype === "fan" ? "checked" : ""}><i class="dot"></i><b>Fan</b><span class="pr">Free</span><p>Play every game with your records saved, and like, comment and vote in polls.</p></label>
-        <label><input type="radio" name="atype" value="creator" ${F.atype === "creator" ? "checked" : ""}><i class="dot"></i><b>OverPRO</b><span class="pr gold" id="crPr">${FL > 0 ? `Free · ${FL} of 10 left` : FL === 0 ? "€9.99 / month" : "Free for the first 10"}</span><p>Publish posts and articles on the blog, design graphics in Overplay Studio and use Overa, our AI.</p></label>
-      </fieldset>
       <label class="fld"><span>Email</span><input id="em" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" value="${esc(F.email)}"></label>
-      <label class="fld"><span>Username</span><input id="un" name="op-handle" autocomplete="off" data-lpignore="true" data-1p-ignore maxlength="20" required spellcheck="false" autocapitalize="off" placeholder="Made from your email" value="${esc(F.username)}" aria-describedby="unH"><small id="unH">Made from your email. Change it if you like: 3–20 letters, numbers or _. Shown on your posts.</small></label>
-      ${pwField("pw", "new-password", "Password")}<div class="str" id="str" data-s="0" aria-hidden="true"><i></i><i></i><i></i></div><p class="fld" style="margin:6px 0 14px"><small id="strT">Use at least 12 characters.</small></p>
+      ${pwField("pw", "new-password", "Password", pwHint)}
+      <p class="un" id="unP" aria-live="polite"></p>
+      <label class="fld" id="unF" hidden><span>Username<em id="unH">3 to 20 letters, numbers or _</em></span><input id="un" name="op-handle" autocomplete="off" data-lpignore="true" data-1p-ignore maxlength="20" spellcheck="false" autocapitalize="off" aria-describedby="unH"></label>
       <label class="chk"><input type="checkbox" id="tos" required><span>I'm 16 or older and accept the <a href="terms" target="_blank">Terms</a> and <a href="terms#privacy" target="_blank">Privacy notice</a>.</span></label>
       <div id="ts" class="ts"></div><div class="msg" id="msg"></div>
-      <button class="bt pri" type="submit" id="go" style="margin-top:14px">Create account</button>
-    </form><p class="au-foot">Already have an account? <button class="ln" type="button" data-go="signin">Sign in</button></p>`, () => go("welcome"));
-  bindEyes(); tsMount($("ts"));
-  app.querySelectorAll('input[name="atype"]').forEach(r => r.onchange = () => { F.atype = r.value; });
-  if (FL == null) S.sb.rpc("founding_left").then(r => { if (r.error) return; FL = Math.min(10, +r.data || 0); if ($("crPr")) $("crPr").textContent = FL > 0 ? `Free · ${FL} of 10 left` : "€9.99 / month"; }, () => {});
-  let unT = null, unOK = null;
-  const unH = (t, c) => { if (!$("unH")) return; $("unH").textContent = t; $("unH").className = c || ""; $("un").setAttribute("aria-invalid", c === "err"); };
-  // browsers often autofill the email into the first field: turn an email (or spaces, dots, accents) into a valid username instead of an error
-  const tidyUn = raw => { let t = String(raw || "").trim(); if (t.includes("@")) t = t.split("@")[0]; return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9_]+/g, "_").replace(/^_+|_+$/g, "").replace(/__+/g, "_").slice(0, 20); };
-  $("un").oninput = () => {
-    const raw = $("un").value.trim();
-    if (raw && !/^[A-Za-z0-9_]*$/.test(raw)) { const t = tidyUn(raw); if (t !== raw) $("un").value = t; }
-    const v = $("un").value.trim(); F.username = v; unOK = null; clearTimeout(unT);
-    if (!v) return unH("3–20 letters, numbers or _. Shown on your posts.");
-    if (!/^[A-Za-z0-9_]{3,20}$/.test(v)) return unH(v.length < 3 ? "At least 3 characters." : "Only letters, numbers and _.", "err");
-    unH("Checking…");
-    unT = setTimeout(async () => {
-      try { const { data, error } = await S.sb.from("profiles").select("id").ilike("username", v.replace(/[\\%_]/g, m => "\\" + m)).limit(1); if (!$("un") || $("un").value.trim() !== v) return; if (error) return unH("3–20 letters, numbers or _. Shown on your posts."); unOK = !data.length; unH(unOK ? `@${v} is available` : `@${v} is taken`, unOK ? "ok" : "err"); } catch (e) { unH(""); }
-    }, 350);
+      <button class="bt pri" type="submit" id="go">Create account</button>
+    </form>`);
+  bindEyes(); bindStrength(); tsMount($("ts"));
+  let own = false, free = null, T = null, seq = 0; // own: they typed a username themselves
+  const line = () => { const p = $("unP"); if (!p || own) return; p.innerHTML = F.username ? `Your username: <b>@${esc(F.username)}</b> <button class="ln" type="button" id="unC">Change</button>` : `Your username is made from your email.`; if ($("unC")) $("unC").onclick = openUn; };
+  const hint = (t, c) => { const h = $("unH"); if (h) { h.textContent = t; h.className = c || ""; $("un").setAttribute("aria-invalid", c === "err"); } };
+  const check = v => { clearTimeout(T); free = null; const n = ++seq; T = setTimeout(async () => { const ok = await unFree(v); if (n !== seq || !$("un")) return; free = ok; hint(ok == null ? "3 to 20 letters, numbers or _" : ok ? "Available" : "Taken, try another one", ok ? "ok" : ok === false ? "err" : ""); }, 350); };
+  // made from the email; when it is taken a number is added, so nobody has to think of a name to get in
+  const auto = () => {
+    if (own) return; clearTimeout(T); const n = ++seq, b = tidyUn(F.email); F.username = !b ? (okEmail(F.email) ? "fan_" + (1000 + Math.floor(Math.random() * 9000)) : "") : b.length < 3 ? (b + "_fan").slice(0, 20) : b; line();
+    if (!okEmail(F.email)) return;
+    T = setTimeout(() => settle(n), 350);
   };
-  $("un").onchange = $("un").oninput;  // autofill that skips the input event
-  setTimeout(() => { if ($("un") && $("un").value) $("un").oninput(); }, 600);
-  if (F.username) $("un").oninput();
-  let unTouched = !!F.username;
-  $("un").addEventListener("keydown", () => { unTouched = true; });
-  $("em").oninput = () => { F.email = $("em").value.trim(); if (!unTouched) { const t = tidyUn(F.email); $("un").value = t.length >= 3 ? t : t ? (t + "_fan").slice(0, 20) : ""; $("un").oninput(); } };
-  $("em").onchange = $("em").oninput;
-  setTimeout(() => { if ($("em") && $("em").value && !unTouched) $("em").oninput(); }, 600);
-  $("pw").oninput = () => { const s = strength($("pw").value); $("str").dataset.s = s; $("strT").textContent = ["Use at least 12 characters.", "Too short: at least 12 characters.", "Good. Longer with a number is stronger.", "Strong password."][s]; };
+  const settle = async n => { const b = F.username; let v = b; for (let i = 0; i < 5; i++) { const ok = await unFree(v); if (n !== seq) return; if (ok !== false) break; v = b.slice(0, 16) + (10 + Math.floor(Math.random() * (i ? 9989 : 89))); } F.username = v; line(); };
+  function openUn() { own = true; clearTimeout(T); seq++; $("unP").hidden = true; $("unF").hidden = false; const i = $("un"); i.value = F.username; free = null; i.focus(); i.select(); i.oninput(); }
+  $("un").oninput = () => {
+    const raw = $("un").value.trim(); if (raw && !/^[A-Za-z0-9_]*$/.test(raw)) $("un").value = tidyUn(raw);
+    const v = $("un").value.trim(); if (v === F.username && free != null) return; // leaving the field: nothing changed
+    F.username = v; if (v.length < 3) { clearTimeout(T); seq++; free = null; return hint(v ? "At least 3 characters" : "3 to 20 letters, numbers or _", v ? "err" : ""); }
+    hint("Checking…"); check(v);
+  };
+  $("un").onchange = $("un").oninput; // autofill that skips the input event
+  $("em").oninput = $("em").onchange = () => { const v = $("em").value.trim(); if (v === F.email && F.username) return; F.email = v; auto(); };
+  if (F.email && !F.username) auto(); else line();
+  setTimeout(() => { if ($("em") && $("em").value) $("em").oninput(); }, 600);
   $("f").onsubmit = async e => {
     e.preventDefault(); clearMsg();
-    if ($("un").value && !/^[A-Za-z0-9_]*$/.test($("un").value.trim())) $("un").value = tidyUn($("un").value);
-    const un = $("un").value.trim(), em = $("em").value.trim(), pw = $("pw").value; F.email = em; F.username = un;
-    if (!/^[A-Za-z0-9_]{3,20}$/.test(un)) { $("un").focus(); return say("Username: 3–20 letters, numbers or _."); }
-    if (unOK === false) { $("un").focus(); return say(`@${esc(un)} is taken. Try another username.`); }
+    const em = $("em").value.trim(), pw = $("pw").value; if (em !== F.email) { F.email = em; auto(); }
     if (!okEmail(em)) { $("em").focus(); return say("Enter a valid email address."); }
-    if (pw.length < 12) { $("pw").focus(); return say("Password needs at least 12 characters."); }
-    if (!$("tos").checked) return say("Tick the box to confirm you're 16+ and accept the Terms.");
+    if (pw.length < 12) { $("pw").focus(); return say("Your password needs at least 12 characters."); }
+    if (own && !/^[A-Za-z0-9_]{3,20}$/.test(F.username)) { $("un").focus(); return say("Your username needs 3 to 20 letters, numbers or _."); }
+    if (own && free === false) { $("un").focus(); return say(`@${esc(F.username)} is taken. Try another username.`); }
+    if (!$("tos").checked) return say("Tick the box to confirm you're 16 or older and accept the Terms.");
+    if (own && free == null && await unFree(F.username) === false) { free = false; hint("Taken, try another one", "err"); $("un").focus(); return say(`@${esc(F.username)} is taken. Try another username.`); }
+    if (!own) { clearTimeout(T); await settle(++seq); }
     const tk = await tsGet(); if (tk === null) return say(TSERR ? `The Cloudflare security check could not load (code ${esc(TSERR)}). Refresh the page and try again.` : "Tick the Cloudflare security box above, then try again.");
-    window.opTrack && opTrack("signup_start", { game: "account", val: F.atype === "creator" ? "creator" : "fan" });
+    window.opTrack && opTrack("signup_start", { game: "account", val: F.pro ? "creator" : "fan" });
     busy($("go"), true, "Creating account…");
-    let r; try { r = await S.sb.auth.signUp({ email: em, password: pw, options: { data: { username: un, wants_creator: F.atype === "creator", terms_accepted_at: new Date().toISOString(), terms_version: "2026-12-18" }, emailRedirectTo: REDIRECT, ...(tk ? { captchaToken: tk } : {}) } }); } catch (x) { r = { error: x }; }
+    let r; try { r = await S.sb.auth.signUp({ email: em, password: pw, options: { data: { username: F.username, wants_creator: F.pro, terms_accepted_at: new Date().toISOString(), terms_version: "2026-12-23" }, emailRedirectTo: REDIRECT, ...(tk ? { captchaToken: tk } : {}) } }); } catch (x) { r = { error: x }; }
     tsReset(); busy($("go"), false);
     if (r.error) return fail(r.error);
     if (r.data.user && Array.isArray(r.data.user.identities) && !r.data.user.identities.length) return fail({ message: "already registered" });
@@ -535,16 +512,14 @@ function signup() {
   };
 }
 function signin() {
-  shell(`<h1>Sign in</h1><p class="au-sub">Welcome back.</p>
+  shell(`<h1>Sign in</h1><p class="au-sub">New to Overplay? <button class="ln" type="button" data-go="signup">Create a free account</button></p>
     <form id="f" novalidate>
       <label class="fld"><span>Email</span><input id="em" name="email" type="email" autocomplete="username email" inputmode="email" required placeholder="you@example.com" value="${esc(F.email)}"></label>
       ${pwField("pw", "current-password", "Password", `<button class="ln" type="button" data-go="forgot">Forgot password?</button>`)}
       <div id="ts" class="ts"></div><div class="msg" id="msg"></div>
-      <button class="bt pri" type="submit" id="go" style="margin-top:6px">Sign in</button>
+      <button class="bt pri" type="submit" id="go">Sign in</button>
     </form>
-    <div class="or">or</div>
-    <button class="bt sec" type="button" id="mg">Email me a sign-in link</button>
-    <p class="au-foot">New here? <button class="ln" type="button" data-go="signup">Create account</button></p>`, () => go("welcome"));
+    <button class="bt sec" type="button" id="mg">Email me a sign-in link</button>`);
   bindEyes(); tsMount($("ts"));
   $("em").oninput = () => { F.email = $("em").value.trim(); };
   $("f").onsubmit = async e => {
@@ -567,39 +542,36 @@ function signin() {
   };
 }
 function forgot() {
-  shell(`<h1>Reset password</h1><p class="au-sub">Enter the email you signed up with. We'll send you a link to choose a new password.</p>
+  shell(`<h1>Reset your password</h1><p class="au-sub">We'll email you a link to choose a new one.</p>
     <form id="f" novalidate><label class="fld"><span>Email</span><input id="em" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" value="${esc(F.email)}"></label>
-      <div id="ts" class="ts"></div><div class="msg" id="msg"></div><button class="bt pri" type="submit" id="go" style="margin-top:6px">Send reset link</button></form>
-    <p class="au-foot">Remembered it? <button class="ln" type="button" data-go="signin">Sign in</button></p>`, () => go("signin"));
+      <div id="ts" class="ts"></div><div class="msg" id="msg"></div><button class="bt pri" type="submit" id="go">Send the link</button></form>
+    <p class="au-foot">Remembered it? <button class="ln" type="button" data-go="signin">Sign in</button></p>`);
   tsMount($("ts"));
   $("f").onsubmit = async e => { e.preventDefault(); clearMsg(); F.email = $("em").value.trim(); if (!okEmail(F.email)) { $("em").focus(); return say("Enter a valid email address."); } if (await send("reset", $("go"))) go("inbox", { kind: "reset" }); };
 }
 function inbox({ kind = "signup" }) {
   const what = { signup: "a link to confirm your account", magic: "a sign-in link", reset: "a link to choose a new password" }[kind];
   const back = { signup: "signup", magic: "signin", reset: "forgot" }[kind];
-  const step2 = { signup: "Confirm my email", magic: "Sign in to Overplay", reset: "Choose a new password" }[kind];
-  shell(`<div class="ibx"><p class="kick">Almost there</p><h1>Check your inbox</h1>
-    <div class="ibx-to"><span>Sent to</span><b>${esc(F.email)}</b></div>
-    <ol class="ibx-steps"><li><i>1</i><span>Open the email from <b>Overplay</b> (hello@overplay.info)</span></li><li><i>2</i><span>Tap <b>${step2}</b> on this device</span></li></ol>
+  shell(`<h1>Check your inbox</h1>
+    <p class="ibx-to">We sent ${what} to <b>${esc(F.email)}</b>. Open it on this device.</p>
     <div class="mails"><a class="bt pri" href="https://mail.google.com/mail/u/0/#search/from%3Aoverplay.info" target="_blank" rel="noopener">Open Gmail</a><a class="bt sec" href="https://outlook.live.com/mail/0/" target="_blank" rel="noopener">Open Outlook</a></div>
     <div id="ts" class="ts"></div><div class="msg" id="msg"></div>
-    <div class="rs"><p>No email after a minute? Look in <b>Spam</b> or <b>Promotions</b>, or <button class="ln" type="button" id="rs">resend</button>.</p><p>Wrong address? <button class="ln" type="button" id="again">Start again</button></p></div></div>`, () => go(back));
+    <div class="rs"><p>Nothing after a minute? Look in spam, or <button class="ln" type="button" id="rs">send it again</button>.</p><p>Wrong address? <button class="ln" type="button" id="again">Change it</button></p></div>`);
   tsMount($("ts"));
   const rs = $("rs"); let t = null;
-  const tick = () => { const left = Math.ceil((RESEND_AT - Date.now()) / 1000); if (!rs.isConnected) return clearInterval(t); if (left > 0) { rs.disabled = true; rs.textContent = `resend in ${left}s`; } else { rs.disabled = false; rs.textContent = "resend"; clearInterval(t); } };
+  const tick = () => { const left = Math.ceil((RESEND_AT - Date.now()) / 1000); if (!rs.isConnected) return clearInterval(t); if (left > 0) { rs.disabled = true; rs.textContent = `send it again in ${left}s`; } else { rs.disabled = false; rs.textContent = "send it again"; clearInterval(t); } };
   tick(); t = setInterval(tick, 1000);
   rs.onclick = async () => { clearMsg(); if (await send(kind, null)) { say("Sent again. It can take a minute to arrive.", true); tick(); t = setInterval(tick, 1000); } };
   $("again").onclick = () => go(back);
 }
 function newpw() {
-  shell(`<p class="kick">Reset password</p><h1>Choose a new password</h1><p class="au-sub">You're almost back in. Pick a new password for your account.</p>
-    <form id="f" novalidate>${pwField("pw", "new-password", "New password")}<div class="str" id="str" data-s="0" aria-hidden="true"><i></i><i></i><i></i></div><p class="fld" style="margin:6px 0 14px"><small id="strT">Use at least 12 characters.</small></p>
-      <div class="msg" id="msg"></div><button class="bt pri" type="submit" id="go" style="margin-top:6px">Save and continue</button></form>`);
-  bindEyes();
-  $("pw").oninput = () => { const s = strength($("pw").value); $("str").dataset.s = s; $("strT").textContent = ["Use at least 12 characters.", "Too short: at least 12 characters.", "Good. Longer with a number is stronger.", "Strong password."][s]; };
+  shell(`<h1>Choose a new password</h1><p class="au-sub">Then you're back in.</p>
+    <form id="f" novalidate>${pwField("pw", "new-password", "New password", pwHint)}
+      <div class="msg" id="msg"></div><button class="bt pri" type="submit" id="go">Save and continue</button></form>`);
+  bindEyes(); bindStrength();
   $("f").onsubmit = async e => {
     e.preventDefault(); clearMsg(); const pw = $("pw").value;
-    if (pw.length < 12) { $("pw").focus(); return say("Password needs at least 12 characters."); }
+    if (pw.length < 12) { $("pw").focus(); return say("Your password needs at least 12 characters."); }
     busy($("go"), true, "Saving…");
     let r; try { r = await S.sb.auth.updateUser({ password: pw }); } catch (x) { r = { error: x }; }
     busy($("go"), false);
@@ -608,10 +580,10 @@ function newpw() {
   };
 }
 function expired({ desc }) {
-  shell(`<p class="kick">Email link</p><h1>That link has expired</h1><p class="au-sub">${desc ? esc(desc.replace(/\+/g, " ")) + ". " : ""}Email links work once and for one hour. Enter your email and we'll send a fresh one.</p>
+  shell(`<h1>That link has expired</h1><p class="au-sub">${desc ? esc(desc.replace(/\+/g, " ")) + ". " : ""}Links work once, for one hour. We'll send you a new one.</p>
     <form id="f" novalidate><label class="fld"><span>Email</span><input id="em" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" value="${esc(F.email)}"></label>
-      <div id="ts" class="ts"></div><div class="msg" id="msg"></div><button class="bt pri" type="submit" id="go" style="margin-top:6px">Send a new link</button></form>
-    <p class="au-foot">Already confirmed? <button class="ln" type="button" data-go="signin">Sign in</button></p>`, () => go("welcome"));
+      <div id="ts" class="ts"></div><div class="msg" id="msg"></div><button class="bt pri" type="submit" id="go">Send a new link</button></form>
+    <p class="au-foot">Already confirmed? <button class="ln" type="button" data-go="signin">Sign in</button></p>`);
   tsMount($("ts"));
   $("f").onsubmit = async e => { e.preventDefault(); clearMsg(); F.email = $("em").value.trim(); if (!okEmail(F.email)) { $("em").focus(); return say("Enter a valid email address."); } if (await send("signup", $("go"))) go("inbox", { kind: "signup" }); };
 }
@@ -619,7 +591,7 @@ function wait({ title = "One moment" }) { shell(`<h1>${esc(title)}</h1><p class=
 
 ACCT.ready.then(async s => {
   S = s;
-  if (s.closed) { app.innerHTML = `<div style="max-width:560px;margin:40px auto;text-align:center"><p style="font:800 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a99bd0">Accounts</p><h1 style="margin:6px 0 10px">Opening soon</h1><p style="color:#b9aed6">Sign-up and sign-in are closed while we finish the last pieces. Everything else on Overplay works without an account: matches, tables, ratings and games.</p><p><a class="btn sec" href="/" style="display:inline-block;margin-top:10px">Back to Overplay</a></p></div>`; return; }
+  if (s.closed) { document.body.classList.add("ag"); app.innerHTML = `<div class="closed"><h1>Accounts open soon</h1><p>You can't sign up or sign in for a moment. Everything else on Overplay works without an account.</p></div>`; return; }
   const fromLink = !!(LINK.token || LINK.code || LINK.err);
   if (!s.user && s.sb && (LINK.token || LINK.code)) { // came from an email link: wait for supabase-js to sign in
     go("wait", { title: LINK.type === "recovery" ? "Opening your reset link" : "Signing you in" });
@@ -635,9 +607,12 @@ ACCT.ready.then(async s => {
     return go("expired", { desc: "" });
   }
   if (fromLink) history.replaceState(null, "", location.pathname);
-  if (s.user && !(SS.get("op.recovery") || LINK.type === "recovery")) {  // came here from a game that needs an account: straight back to it
-    let nx = null; try { nx = JSON.parse(localStorage.getItem("op.next") || "null"); localStorage.removeItem("op.next"); } catch (e) {}
-    if (nx && nx.p === "manager" && Date.now() - nx.t < 36e5) { location.replace(LOCAL ? "manager.html" : "manager"); return; }
+  if (s.user && !(SS.get("op.recovery") || LINK.type === "recovery")) {  // came here from the Manager or Studio, which need an account: straight back to it
+    let nx = null; try { nx = JSON.parse(localStorage.getItem("op.next") || "null"); } catch (e) {}
+    const to = nx && ["manager", "studio"].includes(nx.p) && Date.now() - nx.t < 36e5 && location.hash !== "#upgrade" ? nx.p : "";
+    if (to && await noTeam()) { SS.set("op.welcome", null); return teamFirst(s, { next: to }); } // a favourite team first, then on to where they were going
+    try { localStorage.removeItem("op.next"); } catch (e) {}
+    if (to) { location.replace(to + (LOCAL ? ".html" : "")); return; }
   }
   if (s.user) {
     if (SS.get("op.recovery") || LINK.type === "recovery") { SS.set("op.recovery", null); SS.set("op.welcome", null); return go("newpw"); }
@@ -645,26 +620,112 @@ ACCT.ready.then(async s => {
     return profile(s, w);
   }
   if (LINK.err) return go("expired", { desc: LINK.err === "otp_expired" ? "" : LINK.desc });
-  go(location.hash === "#signup" ? "signup" : location.hash === "#signin" ? "signin" : "welcome");
+  go(["#signup", "#upgrade"].includes(location.hash) ? "signup" : "signin");
+  addEventListener("hashchange", () => { if (location.hash === "#signup" && document.body.classList.contains("ag")) go("signup"); }); // "Sign up" in the menu, clicked on this page
 });
-const BANNER = `<svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="mow" width="160" height="240" patternUnits="userSpaceOnUse"><rect width="80" height="240" fill="#ffffff" fill-opacity=".018"/></pattern></defs><rect width="1200" height="240" fill="url(#mow)"/><g class="pl" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="2"><rect x="-40" y="-60" width="1280" height="360"/><path d="M600 -60v360"/><circle cx="600" cy="120" r="84"/><rect x="1060" y="10" width="180" height="220"/><rect x="1160" y="70" width="80" height="100"/><path d="M1060 70a60 60 0 0 0 0 100"/><rect x="-40" y="10" width="180" height="220"/><path d="M140 70a60 60 0 0 1 0 100"/></g><circle class="pl" cx="600" cy="120" r="4" fill="currentColor" fill-opacity=".35"/><g class="rg" fill="none" stroke="currentColor" stroke-width="2">${[60, 120, 180, 240, 300, 360, 420].map((r, k) => `<circle cx="1010" cy="-10" r="${r}" stroke-opacity="${(0.3 - k * 0.03).toFixed(2)}"/>`).join("")}</g><circle cx="1010" cy="-10" r="190" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="3"/></svg>`;
-const BAN = ["purple", "night", "pitch", "gold", "lavender", "rings"];
-const TAG = { career: "A whole career in five minutes", "higher-lower": "Keep the streak going", whoami: "Six guesses, seven clues", grid: "Club meets country", blind: "Rank them before you see the next", budget: "Live auction, then kick-off" };
-async function profile(s, welcome) {
-  // back from Stripe (?paid=1): the webhook switches the creator badge on within seconds; re-check a few times
-  if (/[?&]paid=1/.test(location.search) && s.user && !(s.profile || {}).is_creator && !profile.waited) {
-    profile.waited = true;
-    const box = $("app") || document.body, note = document.createElement("p");
-    note.className = "op-paid"; note.style.cssText = "max-width:640px;margin:18px auto;padding:12px 16px;border:1.5px solid var(--lav,#c3b2ff);border-radius:12px;color:var(--lav,#c3b2ff);font-weight:700";
-    note.textContent = "Payment received. Switching on your OverPRO badge…"; box.prepend(note);
-    for (let i = 0; i < 10; i++) {
-      await new Promise(r => setTimeout(r, 2000));
-      try { const { data } = await ACCT.myProfile(); if (data && data.is_creator) { s.profile = data; break; } } catch (e) {}
-    }
-    note.remove();
-    if (!(s.profile || {}).is_creator) { const n2 = document.createElement("p"); n2.className = "op-paid"; n2.style.cssText = note.style.cssText; n2.textContent = "Your payment is being processed. Refresh this page in a minute; if the badge is still missing, email overplayteam@overplay.info."; box.prepend(n2); }
-    history.replaceState(null, "", location.pathname);
+const LEAGUES = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "tur.1": "Süper Lig", "gre.1": "Super League Greece", "bra.1": "Brasileirão Série A", "arg.1": "Liga Profesional", "usa.1": "MLS", "mex.1": "Liga MX", "col.1": "Primera A", "uru.1": "Primera División Uruguay", "ind.1": "Indian Super League", "blr.1": "Belarusian Premier League", "est.1": "Meistriliiga", "fro.1": "Betri deildin", "isl.1": "Besta deild", "irl.1": "League of Ireland Premier Division", "kos.1": "Kosovo Superliga", "lux.1": "BGL Ligue", "mkd.1": "Macedonian First League", "mlt.1": "Maltese Premier League", "mda.1": "Moldovan Super Liga", "mne.1": "Montenegrin First League", "nir.1": "NIFL Premiership", "smr.1": "Campionato Sammarinese", "wal.1": "Cymru Premier", "cze.1": "Chance Liga", "nor.1": "Eliteserien", "pol.1": "Ekstraklasa", "den.1": "Danish Superliga", "aut.1": "Austrian Bundesliga", "sui.1": "Swiss Super League", "sco.1": "Scottish Premiership", "swe.1": "Allsvenskan", "isr.1": "Ligat ha'Al", "cyp.1": "Cypriot First Division", "cro.1": "SuperSport HNL", "srb.1": "Serbian SuperLiga", "hun.1": "Hungarian NB I", "ukr.1": "Ukrainian Premier League", "svn.1": "Slovenian PrvaLiga", "svk.1": "Slovak Niké liga", "rou.1": "Romanian SuperLiga", "aze.1": "Azerbaijan Premier League", "bul.1": "Bulgarian First League", "kaz.1": "Kazakhstan Premier League", "bih.1": "Premijer Liga BiH", "arm.1": "Armenian Premier League", "lva.1": "Virslīga", "alb.1": "Kategoria Superiore", "ltu.1": "A Lyga", "fin.1": "Veikkausliiga", "geo.1": "Erovnuli Liga", "gib.1": "Gibraltar Football League", "and.1": "Primera Divisió", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League", "uefa": "European cups", "ita.2": "Serie B", "ger.2": "2. Bundesliga", "fra.2": "Ligue 2", "ksa.1": "Saudi Pro League", "jpn.1": "J1 League", "eng.fa": "FA Cup", "eng.league_cup": "EFL Cup", "esp.copa_del_rey": "Copa del Rey", "ger.dfb_pokal": "DFB-Pokal", "ita.coppa_italia": "Coppa Italia", "fra.coupe_de_france": "Coupe de France", "conmebol.libertadores": "Copa Libertadores", "conmebol.sudamericana": "Copa Sudamericana", "eng.3": "League One", "eng.4": "League Two", "eng.5": "National League", "esp.3.1": "Primera Federación Group 1", "esp.3.2": "Primera Federación Group 2", "ita.3.1": "Serie C Girone A", "ita.3.2": "Serie C Girone B", "ita.3.3": "Serie C Girone C", "ger.3": "3. Liga", "ned.2": "Eerste Divisie", "por.2": "Liga Portugal 2", "bel.2": "Challenger Pro League", "tur.2": "TFF 1. Lig", "cze.2": "Czech FNL", "nor.2": "Norwegian 1st Division", "pol.2": "I Liga", "den.2": "Danish 1st Division", "aut.2": "Austrian 2. Liga", "sui.2": "Challenge League", "sco.2": "Scottish Championship", "sco.3": "Scottish League One", "swe.2": "Superettan", "bra.2": "Brasileirão Série B", "arg.2": "Primera Nacional", "usa.2": "USL Championship", "mex.2": "Liga de Expansión MX", "jpn.2": "J2 League", "ned.knvb_beker": "KNVB Beker", "por.taca_de_portugal": "Taça de Portugal", "por.taca_da_liga": "Taça da Liga", "bel.belgian_cup": "Belgian Cup", "tur.turkish_cup": "Turkish Cup", "gre.greek_cup": "Greek Cup", "cze.czech_cup": "Czech Cup", "nor.norwegian_cup": "Norwegian Cup", "pol.polish_cup": "Polish Cup", "den.danish_cup": "Danish Cup", "aut.austrian_cup": "ÖFB-Cup", "sui.swiss_cup": "Swiss Cup", "sco.scottish_cup": "Scottish Cup", "sco.league_cup": "Scottish League Cup", "swe.svenska_cupen": "Svenska Cupen", "isr.state_cup": "Israel State Cup", "cyp.cypriot_cup": "Cypriot Cup", "cro.croatian_cup": "Croatian Cup", "srb.serbian_cup": "Serbian Cup", "hun.magyar_kupa": "Magyar Kupa", "ukr.ukrainian_cup": "Ukrainian Cup", "svn.slovenian_cup": "Slovenian Cup", "svk.slovak_cup": "Slovak Cup", "rou.cupa_romaniei": "Cupa României", "aze.azerbaijan_cup": "Azerbaijan Cup", "bul.bulgarian_cup": "Bulgarian Cup", "kaz.kazakhstan_cup": "Kazakhstan Cup", "bih.bosnian_cup": "Bosnian Cup", "arm.armenian_cup": "Armenian Cup", "lva.latvian_cup": "Latvian Cup", "alb.albanian_cup": "Albanian Cup", "ltu.lithuanian_cup": "Lithuanian Cup", "fin.finnish_cup": "Finnish Cup", "geo.david_kipiani_cup": "David Kipiani Cup", "and.copa_constitucio": "Copa Constitució", "blr.belarusian_cup": "Belarusian Cup", "est.estonian_cup": "Estonian Cup", "fro.logmanssteypid": "Løgmanssteypið", "isl.icelandic_cup": "Icelandic Cup", "irl.fai_cup": "FAI Cup", "kos.kosovar_cup": "Kosovar Cup", "lux.luxembourg_cup": "Luxembourg Cup", "mkd.macedonian_cup": "Macedonian Cup", "mlt.fa_trophy": "Maltese FA Trophy", "mda.moldovan_cup": "Moldovan Cup", "mne.montenegrin_cup": "Montenegrin Cup", "nir.irish_cup": "Irish Cup", "nir.league_cup": "NI League Cup", "smr.coppa_titano": "Coppa Titano", "wal.welsh_cup": "Welsh Cup", "bra.copa_do_brasil": "Copa do Brasil", "arg.copa_argentina": "Copa Argentina", "usa.open_cup": "US Open Cup", "col.copa_colombia": "Copa Colombia", "uru.copa_uruguay": "Copa Uruguay", "ksa.kings_cup": "King's Cup", "jpn.emperors_cup": "Emperor's Cup", "jpn.league_cup": "J.League Cup" };
+const J1 = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null), CR = (id, n = "") => `<img src="crests/${Number(id)}.png" alt="${esc(n)}" loading="lazy" onerror="this.style.visibility='hidden'">`;
+const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+/* ---------- your favourite team: the first step after signing in. You choose one, then you can follow more teams, leagues and players ---------- */
+const POP = [541,529,40,42,50,33,157,85,496,194,49,489,505,165,47,530,645,211,127,451,197,209,212,228,247,81,492,611,435,2939,9568], LOCAL_CLUBS = {"eng":[40,42,50,33,49,47],"esp":[541,529,530,531,533,542],"ita":[496,489,505,492,497,895],"ger":[157,165,168,173,160,167],"fra":[85,81,91,116,114,79],"ned":[194,197,209,415,201,210],"por":[211,212,228,217,227,762],"bel":[1393,569,554,742,735,736],"tur":[645,611,549,998,564,3579],"gre":[553,617,575,619,1123,1124],"cze":[560,567,782,628,1122,3723],"nor":[327,759,331,329,325,319],"pol":[347,336,340,339,3491,14562],"den":[397,400,398,406,407,2070],"aut":[781,1026,571,637,1072,1028],"sui":[565,606,630,1011,2184,644],"sco":[247,257,254,249,256,1389],"swe":[363,364,370,367,2170,372],"isr":[604,4501,4195,563,4505,657],"cyp":[3402,614,602,3403,2247,3408],"cro":[620,608,561,1483,1016,616],"srb":[598,573,702,12360,2643,12316],"hun":[651,2402,2392,2414,2255,2390],"ukr":[550,6496,3617,572,17161,3628],"svn":[4360,4374,552,677,4359,4358],"svk":[2257,656,3554,1120,10534,3548],"rou":[632,635,2599,6231,559,2246],"aze":[13976,2270,556,5499,648,666],"bul":[853,646,566,1426,634,1430],"kaz":[692,664,562,4563,4558,2259],"bih":[3364,588,679,3381,642,21736],"arm":[3684,709,3683,582,2276,3686],"lva":[10124,4160,4135,4153,661,4149],"alb":[3327,3320,3326,20406,605,694],"ltu":[3872,18878,586,612,3858,3874],"fin":[649,1164,1165,1163,689,1166],"geo":[2262,3502,705,3501,685,3499],"gib":[698,667,16135,10125,16133,16137],"and":[591,3342,3353,3345,19195,27343],"blr":[7808,394,391,386,387,389],"est":[2273,662,3528,687,18657,3525],"fro":[701,682,580,4133,678,4174],"isl":[278,271,2117,276,827,275],"irl":[3843,3840,652,670,3854,3845],"kos":[15576,680,14281,12772,12733,14393],"lux":[684,15847,2036,2030,2037,658],"mkd":[4346,609,574,4348,4331,19753],"mlt":[4625,4626,659,14507,4622,4628],"mda":[568,4633,2271,691,5375,26115],"mne":[3740,3745,673,579,3741,3751],"nir":[669,583,5354,5352,2266,668],"smr":[5308,2260,672,700,2249,5298],"wal":[354,357,2191,356,5611,361],"bra":[127,121,135,133,124,128],"arg":[451,435,437,450,473,458],"usa":[9568,1603,9569,1599,1616,1613],"mex":[2295,2278,2281,2287,2292,2282],"col":[1137,1125,1139,1138,1136,1142],"uru":[2348,2365,2356,2370,2358,2359],"ind":[21137,15516,3472,3475,3479,3466],"ksa":[2939,2932,2933,2929,2938,2940],"jpn":[292,282,281,303,290,296]}, CPS = [["eng.1","Premier League","England",39],["eng.2","Championship","England",40],["eng.3","League One","England",41],["eng.4","League Two","England",42],["eng.5","National League","England",43],["esp.1","LaLiga","Spain",140],["esp.2","LaLiga Hypermotion","Spain",141],["esp.3.1","Primera Federación Group 1","Spain",435],["esp.3.2","Primera Federación Group 2","Spain",436],["ita.1","Serie A","Italy",135],["ita.2","Serie B","Italy",136],["ita.3.1","Serie C Girone A","Italy",138],["ita.3.2","Serie C Girone B","Italy",942],["ita.3.3","Serie C Girone C","Italy",943],["ger.1","Bundesliga","Germany",78],["ger.2","2. Bundesliga","Germany",79],["ger.3","3. Liga","Germany",80],["fra.1","Ligue 1","France",61],["fra.2","Ligue 2","France",62],["ned.1","Eredivisie","Netherlands",88],["ned.2","Eerste Divisie","Netherlands",89],["por.1","Liga Portugal","Portugal",94],["por.2","Liga Portugal 2","Portugal",95],["bel.1","Jupiler Pro League","Belgium",144],["bel.2","Challenger Pro League","Belgium",145],["tur.1","Süper Lig","Turkey",203],["tur.2","TFF 1. Lig","Turkey",204],["gre.1","Super League Greece","Greece",197],["cze.1","Chance Liga","Czechia",345],["cze.2","Czech FNL","Czechia",346],["nor.1","Eliteserien","Norway",103],["nor.2","Norwegian 1st Division","Norway",104],["pol.1","Ekstraklasa","Poland",106],["pol.2","I Liga","Poland",107],["den.1","Danish Superliga","Denmark",119],["den.2","Danish 1st Division","Denmark",120],["aut.1","Austrian Bundesliga","Austria",218],["aut.2","Austrian 2. Liga","Austria",219],["sui.1","Swiss Super League","Switzerland",207],["sui.2","Challenge League","Switzerland",208],["sco.1","Scottish Premiership","Scotland",179],["sco.2","Scottish Championship","Scotland",180],["sco.3","Scottish League One","Scotland",183],["swe.1","Allsvenskan","Sweden",113],["swe.2","Superettan","Sweden",114],["isr.1","Ligat ha'Al","Israel",383],["cyp.1","Cypriot First Division","Cyprus",318],["cro.1","SuperSport HNL","Croatia",210],["srb.1","Serbian SuperLiga","Serbia",286],["hun.1","Hungarian NB I","Hungary",271],["ukr.1","Ukrainian Premier League","Ukraine",333],["svn.1","Slovenian PrvaLiga","Slovenia",373],["svk.1","Slovak Niké liga","Slovakia",332],["rou.1","Romanian SuperLiga","Romania",283],["aze.1","Azerbaijan Premier League","Azerbaijan",419],["bul.1","Bulgarian First League","Bulgaria",172],["kaz.1","Kazakhstan Premier League","Kazakhstan",389],["bih.1","Premijer Liga BiH","Bosnia and Herzegovina",315],["arm.1","Armenian Premier League","Armenia",342],["lva.1","Virslīga","Latvia",365],["alb.1","Kategoria Superiore","Albania",310],["ltu.1","A Lyga","Lithuania",362],["fin.1","Veikkausliiga","Finland",244],["geo.1","Erovnuli Liga","Georgia",327],["gib.1","Gibraltar Football League","Gibraltar",758],["and.1","Primera Divisió","Andorra",312],["blr.1","Belarusian Premier League","Belarus",116],["est.1","Meistriliiga","Estonia",329],["fro.1","Betri deildin","Faroe Islands",367],["isl.1","Besta deild","Iceland",164],["irl.1","League of Ireland Premier Division","Ireland",357],["kos.1","Kosovo Superliga","Kosovo",664],["lux.1","BGL Ligue","Luxembourg",261],["mkd.1","Macedonian First League","North Macedonia",371],["mlt.1","Maltese Premier League","Malta",393],["mda.1","Moldovan Super Liga","Moldova",394],["mne.1","Montenegrin First League","Montenegro",355],["nir.1","NIFL Premiership","Northern Ireland",408],["smr.1","Campionato Sammarinese","San Marino",404],["wal.1","Cymru Premier","Wales",110],["bra.1","Brasileirão Série A","Brazil",71],["bra.2","Brasileirão Série B","Brazil",72],["arg.1","Liga Profesional","Argentina",128],["arg.2","Primera Nacional","Argentina",129],["usa.1","Major League Soccer","USA",253],["usa.2","USL Championship","USA",255],["mex.1","Liga MX","Mexico",262],["mex.2","Liga de Expansión MX","Mexico",263],["col.1","Primera A","Colombia",239],["uru.1","Primera División Uruguay","Uruguay",268],["ind.1","Indian Super League","India",323],["ksa.1","Saudi Pro League","Saudi Arabia",307],["jpn.1","J1 League","Japan",98],["jpn.2","J2 League","Japan",99],["eng.fa","FA Cup","England",45],["eng.league_cup","EFL Cup","England",48],["esp.copa_del_rey","Copa del Rey","Spain",143],["ger.dfb_pokal","DFB-Pokal","Germany",81],["ita.coppa_italia","Coppa Italia","Italy",137],["fra.coupe_de_france","Coupe de France","France",66],["ned.knvb_beker","KNVB Beker","Netherlands",90],["por.taca_de_portugal","Taça de Portugal","Portugal",96],["por.taca_da_liga","Taça da Liga","Portugal",97],["bel.belgian_cup","Belgian Cup","Belgium",147],["tur.turkish_cup","Turkish Cup","Turkey",206],["gre.greek_cup","Greek Cup","Greece",199],["cze.czech_cup","Czech Cup","Czechia",347],["nor.norwegian_cup","Norwegian Cup","Norway",105],["pol.polish_cup","Polish Cup","Poland",108],["den.danish_cup","Danish Cup","Denmark",121],["aut.austrian_cup","ÖFB-Cup","Austria",220],["sui.swiss_cup","Swiss Cup","Switzerland",209],["sco.scottish_cup","Scottish Cup","Scotland",181],["sco.league_cup","Scottish League Cup","Scotland",185],["swe.svenska_cupen","Svenska Cupen","Sweden",115],["isr.state_cup","Israel State Cup","Israel",384],["cyp.cypriot_cup","Cypriot Cup","Cyprus",321],["cro.croatian_cup","Croatian Cup","Croatia",212],["srb.serbian_cup","Serbian Cup","Serbia",732],["hun.magyar_kupa","Magyar Kupa","Hungary",273],["ukr.ukrainian_cup","Ukrainian Cup","Ukraine",335],["svn.slovenian_cup","Slovenian Cup","Slovenia",375],["svk.slovak_cup","Slovak Cup","Slovakia",680],["rou.cupa_romaniei","Cupa României","Romania",285],["aze.azerbaijan_cup","Azerbaijan Cup","Azerbaijan",420],["bul.bulgarian_cup","Bulgarian Cup","Bulgaria",174],["kaz.kazakhstan_cup","Kazakhstan Cup","Kazakhstan",498],["bih.bosnian_cup","Bosnian Cup","Bosnia and Herzegovina",314],["arm.armenian_cup","Armenian Cup","Armenia",709],["lva.latvian_cup","Latvian Cup","Latvia",658],["alb.albanian_cup","Albanian Cup","Albania",707],["ltu.lithuanian_cup","Lithuanian Cup","Lithuania",661],["fin.finnish_cup","Finnish Cup","Finland",246],["geo.david_kipiani_cup","David Kipiani Cup","Georgia",672],["and.copa_constitucio","Copa Constitució","Andorra",655],["blr.belarusian_cup","Belarusian Cup","Belarus",486],["est.estonian_cup","Estonian Cup","Estonia",657],["fro.logmanssteypid","Løgmanssteypið","Faroe Islands",491],["isl.icelandic_cup","Icelandic Cup","Iceland",167],["irl.fai_cup","FAI Cup","Ireland",359],["kos.kosovar_cup","Kosovar Cup","Kosovo",665],["lux.luxembourg_cup","Luxembourg Cup","Luxembourg",721],["mkd.macedonian_cup","Macedonian Cup","North Macedonia",756],["mlt.fa_trophy","Maltese FA Trophy","Malta",821],["mda.moldovan_cup","Moldovan Cup","Moldova",674],["mne.montenegrin_cup","Montenegrin Cup","Montenegro",723],["nir.irish_cup","Irish Cup","Northern Ireland",757],["nir.league_cup","Northern Irish League Cup","Northern Ireland",559],["smr.coppa_titano","Coppa Titano","San Marino",729],["wal.welsh_cup","Welsh Cup","Wales",112],["bra.copa_do_brasil","Copa do Brasil","Brazil",73],["arg.copa_argentina","Copa Argentina","Argentina",130],["usa.open_cup","US Open Cup","USA",257],["col.copa_colombia","Copa Colombia","Colombia",241],["uru.copa_uruguay","Copa Uruguay","Uruguay",930],["ksa.kings_cup","King's Cup","Saudi Arabia",504],["jpn.emperors_cup","Emperor's Cup","Japan",102],["jpn.league_cup","J.League Cup","Japan",101],["uefa.champions","Champions League","Europe",2],["uefa.europa","Europa League","Europe",3],["uefa.europa.conf","Conference League","Europe",848],["conmebol.libertadores","Copa Libertadores","South America",13],["conmebol.sudamericana","Copa Sudamericana","South America",11]]; // CPS: [code, name, country, logo] in the order of the Competitions page
+const TZ = { Amsterdam: "ned", London: "eng", Belfast: "nir", Dublin: "irl", Madrid: "esp", Canary: "esp", Ceuta: "esp", Paris: "fra", Berlin: "ger", Busingen: "ger", Rome: "ita", Lisbon: "por", Madeira: "por", Azores: "por", Brussels: "bel", Istanbul: "tur", Athens: "gre", Vienna: "aut", Zurich: "sui", Copenhagen: "den", Oslo: "nor", Stockholm: "swe", Helsinki: "fin", Warsaw: "pol", Prague: "cze", Bratislava: "svk", Budapest: "hun", Bucharest: "rou", Sofia: "bul", Belgrade: "srb", Zagreb: "cro", Ljubljana: "svn", Kyiv: "ukr", Kiev: "ukr", Jerusalem: "isr", Nicosia: "cyp", Malta: "mlt", Luxembourg: "lux", Reykjavik: "isl", Sao_Paulo: "bra", Bahia: "bra", Fortaleza: "bra", Recife: "bra", Buenos_Aires: "arg", Cordoba: "arg", Montevideo: "uru", Santiago: "chi", Bogota: "col", Lima: "per", Guayaquil: "ecu", Asuncion: "par", La_Paz: "bol", Caracas: "ven", Mexico_City: "mex", Monterrey: "mex", Tijuana: "mex", New_York: "usa", Chicago: "usa", Denver: "usa", Los_Angeles: "usa", Phoenix: "usa", Detroit: "usa", Riyadh: "ksa", Tokyo: "jpn", Seoul: "kor", Kolkata: "ind", Calcutta: "ind", Sydney: "aus", Melbourne: "aus", Cairo: "egy", Casablanca: "mar", Johannesburg: "rsa" };
+const ALIAS = { psg: 85, "man utd": 33, "man united": 33, "man u": 33, "man city": 50, barca: 529, spurs: 47, juve: 496, "bayern munich": 157, munich: 157, atleti: 530, "atletico de madrid": 530, "inter milan": 505, "internazionale": 505, "ac milan": 489, "sporting lisbon": 228, "sporting lisboa": 228, "fc barcelona": 529, "real madrid cf": 541, bvb: 165, boca: 451, river: 435 };
+const plain = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ø/g, "o").replace(/ł/g, "l").replace(/đ/g, "d").replace(/ß/g, "ss").replace(/æ/g, "ae").replace(/ı/g, "i").replace(/[^a-z0-9]+/g, " ").trim();
+const CRL = (id, n) => CR(id).replace(/onerror="[^"]*"/, `onerror="this.outerHTML='&lt;i class=tf-x>${(plain(n).replace(/^(fc|sv|sc|vv|cf|ac|as|ss|cd|ud|fk|nk|sk) /, "")[0] || "").toUpperCase()}&lt;/i>'"`); // no badge: the first letter
+const LGI = id => `<img class="tf-lg" src="icons/comps/${Number(id)}.png" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;
+const FW = () => { const F = window.OPFOLLOW; return F && F.setFav ? F : null; };
+async function noTeam() { const F = FW(); if (!F) return false; const ok = await Promise.race([F.ready.then(() => true), new Promise(r => setTimeout(() => r(false), 6000))]); return !!ok && F.signedIn() && F.available("club") && !F.list().length; }
+let teamData = null;
+const teamLoad = () => teamData || (teamData = J1("data/clubs.json").then(d => { const ord = new Map(CPS.map((c, i) => [c[0], i])), cp = new Map(CPS.map(c => [c[0], c]));
+  const L = (d || []).filter(c => Array.isArray(c) && c[1]).map(([id, n, lg]) => ({ id: Number(id), n, lg, s: plain(n), o: ord.has(lg) ? ord.get(lg) : 999 })); if (!L.length) teamData = null; return { L, by: new Map(L.map(c => [c.id, c])), cp }; }));
+const where = (D, c) => { const l = D.cp.get(c.lg); return l ? `${l[1]}${l[2] && !["Europe", "South America"].includes(l[2]) && l[1] !== l[2] ? `, ${l[2]}` : ""}` : ""; };
+function find(list, q, max) { // every word typed must start a word of the name; the bigger competitions first
+  const w = plain(q).split(" ").filter(Boolean), Q = w.join(" "); if (!w.length) return [];
+  const al = Object.keys(ALIAS).filter(k => k.startsWith(Q)).map(k => ALIAS[k]), top = new Set(POP);
+  return list.map(c => { const ws = c.s.split(" "), hit = w.every(t => ws.some(x => x.startsWith(t))), a = c.t !== "p" && c.t !== "c" && al.includes(c.id); if (!hit && !a) return null; return [a || c.s === Q ? 0 : c.s.startsWith(Q) ? 1 : 2, top.has(c.id) && !c.t ? 0 : 1, c.o, c.s.length, c]; }).filter(Boolean)
+    .sort((a, b) => (a[0] ? 1 : 0) - (b[0] ? 1 : 0) || a[1] - b[1] || a[2] - b[2] || a[0] - b[0] || a[3] - b[3]).slice(0, max).map(x => x[4]); }
+/* opt: edit = opened by a member who already has a team; next = where they were going (Studio, the Manager) */
+async function teamFirst(s, opt = {}) {
+  const F = FW(), md = (s.user || {}).user_metadata || {}, uname = (s.profile || {}).username || md.username || "player", goN = opt.next === "studio" ? "Go to Studio" : opt.next === "manager" ? "Go to the Manager" : "Go to my home page";
+  document.body.classList.remove("ag"); document.body.classList.add("me");
+  const pic = (s.profile || {}).avatar_url, top = `<div class="mh-b"><div class="hw"><span class="mh-u"><span class="mh-a">${pic ? `<img src="${esc(pic)}" alt="">` : esc(uname[0].toUpperCase())}</span>${esc(uname)}</span><div class="tf-n">${opt.edit ? `<button type="button" data-tf="home">Back to my page</button>` : `<a href="#settings">Account</a><button type="button" data-tf="out">Sign out</button>`}</div></div></div>`;
+  if (profile.hc) removeEventListener("hashchange", profile.hc); addEventListener("hashchange", profile.hc = () => { if (location.hash !== "#follow") profile(s, opt.welcome); }); // "Account" on top, or Back in the browser
+  const SR = SV('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>', 2.2);
+  const leave = async () => { if (opt.next) { try { localStorage.removeItem("op.next"); } catch (e) {} location.replace(opt.next + (LOCAL ? ".html" : "")); return; } if (location.hash) history.replaceState(null, "", location.pathname + location.search); scrollTo(0, 0); profile.team = true; await profile(s, opt.welcome); };
+  const wire = () => app.querySelectorAll("[data-tf]").forEach(b => b.onclick = async () => { const k = b.dataset.tf; if (k === "home") return F.list().length ? leave() : one(); if (k === "change") return one(true); if (k === "two") return two(); if (k === "out") { try { await s.sb.auth.signOut(); } catch (e) {} location.href = "account"; } });
+  app.innerHTML = `<div class="mh tf">${top}<section class="tf-h"><div class="hw"><h1>One moment</h1></div></section></div>`; wire();
+  const D = await teamLoad();
+
+  /* step one: which team do you support? */
+  function one(back) {
+    const loc = (() => { try { return LOCAL_CLUBS[TZ[Intl.DateTimeFormat().resolvedOptions().timeZone.split("/").pop()]] || []; } catch (e) { return []; } })(), first = [...new Set([...loc, ...POP])].map(i => D.by.get(i)).filter(Boolean).slice(0, 18);
+    const lgs = CPS.filter(c => D.L.some(t => t.lg === c[0]) && /\.\d/.test(c[0]) && !["Europe", "South America"].includes(c[2]));
+    app.innerHTML = `<div class="mh tf">${top}<section class="tf-h"><div class="hw"><h1>Which team do you support?</h1><p>Its next match, results and best players will be on your home page. You can change it later.</p>
+      <div class="tf-s"><div class="tf-q">${SR}<input id="tfQ" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search your team" placeholder="Search your team"></div><select id="tfL" aria-label="Or choose a league"><option value="">All leagues</option>${[...new Set(lgs.map(c => c[2]))].sort((a, b) => a.localeCompare(b)).map(k => `<optgroup label="${esc(k)}">${lgs.filter(c => c[2] === k).map(c => `<option value="${esc(c[0])}">${esc(c[1])}</option>`).join("")}</optgroup>`).join("")}</select></div>${back ? `<button type="button" class="lnk" data-tf="two" style="color:#c3b2ff;margin-top:18px">Keep my team</button>` : ""}</div></section></div>
+      <div class="hw tf-b"><p class="tf-m" id="tfM" role="alert" hidden></p><h2 id="tfT" aria-live="polite"></h2><div id="tfR"></div></div>`; wire(); scrollTo(0, 0);
+    const card = c => `<button type="button" data-pick="${c.id}">${CRL(c.id, c.n)}<span>${esc(c.n)}</span></button>`;
+    const show = () => { const q = $("tfQ").value, l = $("tfL").value; let L, t;
+      if (plain(q)) { L = find(l ? D.L.filter(c => c.lg === l) : D.L, q, 12); t = L.length ? "Choose your team" : `No team called "${q.trim().slice(0, 40)}"`; $("tfR").innerHTML = L.length ? `<ul class="tf-l tf-one">${L.map(c => `<li><button type="button" class="tf-r" data-pick="${c.id}"><span class="tf-i">${CRL(c.id, c.n)}</span><span class="tf-w">${esc(c.n)}<small>${esc(where(D, c))}</small></span></button></li>`).join("")}</ul>` : `<p class="tf-e">Check the spelling${l ? " or choose All leagues" : ""}. Is it a local club that is not in our leagues? Choose a team you like to watch here. You add your own club in Studio, under My club.</p>`; }
+      else { L = l ? D.L.filter(c => c.lg === l).sort((a, b) => a.s.localeCompare(b.s)) : first; t = l ? (D.cp.get(l) || [])[1] : "Popular teams"; $("tfR").innerHTML = `<div class="tf-g">${L.map(card).join("")}</div>`; }
+      $("tfT").textContent = t;
+      app.querySelectorAll("[data-pick]").forEach(b => b.onclick = async () => { const id = Number(b.dataset.pick), c = D.by.get(id); if (!c || one.busy) return; one.busy = true; app.querySelectorAll("[data-pick]").forEach(x => x.disabled = true);
+        const r = await F.setFav(id, c.n); one.busy = false;
+        if (r) { app.querySelectorAll("[data-pick]").forEach(x => x.disabled = false); const m = $("tfM"); m.hidden = false; m.textContent = r === "max" ? "You already follow 50 teams. Unfollow one first, or choose one you follow." : r === "signin" ? "You are signed out. Sign in again to choose your team." : "We could not save your team. Check your connection and try again."; m.scrollIntoView({ block: "center" }); return; }
+        two(); }); };
+    $("tfQ").oninput = show; $("tfL").onchange = show; $("tfQ").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); const b = app.querySelector("[data-pick]"); if (b && plain($("tfQ").value)) b.focus(); } }; show();
+    if (matchMedia("(hover:hover)").matches) $("tfQ").focus({ preventScroll: true });
   }
+
+  /* step two: anything else you want to follow */
+  async function two() {
+    const fav = F.fav(), T = D.by.get(fav) || { id: fav, n: "Your team", lg: "" }, C = (await J1(`data/club/${Number(fav)}.json`)) || {}, tn = C.tn || {}, nx = (C.fx || []).find(f => f[1] * 1000 > Date.now() - 72e5);
+    if (window.OPFace) await Promise.race([OPFace.ready, new Promise(r => setTimeout(r, 1200))]);
+    let names = null; const people = () => names || (names = J1("data/pidx.json").then(d => { const seen = new Map(); Object.entries((d || {}).names || {}).forEach(([k, id]) => { const i = k.lastIndexOf("|"), n = k.slice(0, i), c = D.by.get(Number(k.slice(i + 1))); if (!seen.has(id)) seen.set(id, { t: "p", id: Number(id), n, s: plain(n), c, o: c ? c.o : 999 }); }); if (!seen.size) names = null; return seen; }));
+    const btn = (id, n, k) => F.button(id, n, "pill lite", k), li = (ic, n, sm, b) => `<li><span class="tf-i">${ic}</span><span class="tf-w">${esc(n)}${sm ? `<small>${esc(sm)}</small>` : ""}</span>${b}</li>`;
+    const club = c => li(CRL(c.id, c.n), c.n, where(D, c), c.id === F.fav() ? `<small>Your team</small>` : btn(c.id, c.n, "club")), comp = c => li(LGI(c[3]), c[1], c[2], btn(c[0], c[1], "comp")), man = q => li(window.OPFace ? OPFace.html(q.id, q.n, 38) : "", q.n, q.c ? q.c.n : q.sm || "", btn(q.id, q.n, "player"));
+    const list = l => `<ul class="tf-l">${l.join("")}</ul>`, sec = (h, l) => l.length ? `<section><h2>${h}</h2>${list(l)}</section>` : "";
+    app.innerHTML = `<div class="mh tf">${top}<section class="tf-h"><div class="hw"><div class="tf-y">${CR(T.id, T.n)}<div><h1>${esc(T.n)}</h1><p>${nx ? `Your team. Next match: ${esc((tn[nx[3]] || ["the next opponent"])[0])} ${nx[4] === "H" ? "at home" : "away"}, ${new Date(nx[1] * 1000).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}.` : "Your team."}</p><button type="button" class="lnk" data-tf="change">Change team</button></div></div></div></section></div>
+      <div class="hw tf-b"><h2>Follow more teams, leagues and players</h2><div class="tf-q" style="max-width:560px;margin-bottom:32px">${SR}<input id="tfQ" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Search a team, league or player" placeholder="Search a team, league or player" style="box-shadow:inset 0 0 0 1.5px #b9aed3"></div><div id="tfR" aria-live="polite"></div></div>
+      <div class="tf-f"><div class="hw"><span id="tfN"></span><button type="button" class="btn pri" data-tf="done">${goN}</button></div></div>`; wire(); app.querySelectorAll("[data-tf=done]").forEach(b => b.onclick = leave); scrollTo(0, 0);
+    const mine = async () => { // everything followed that is not in the suggestions below, so it can be switched off here too
+      const c = F.list().filter(i => i !== F.fav()).map(i => D.by.get(i)).filter(Boolean).map(club), l = F.comps().map(k => D.cp.get(k)).filter(Boolean).map(comp), ps = F.players(), P = ps.length ? await people() : null, m = ps.map(i => P && P.get(i)).filter(Boolean).map(man); return [...c, ...l, ...m]; };
+    const own = new Set([T.lg, ...((C.cups || []).map(c => c.c))]), big = ["uefa.champions", "eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "ned.1"];
+    let mineL = await mine(), turn = 0;
+    const rest = () => { const have = new Set(F.list()), hc = new Set(F.comps()), hp = new Set(F.players());
+      const L = [...new Set([...own, ...big])].map(k => D.cp.get(k)).filter(c => c && !hc.has(c[0])).slice(0, 6).map(comp), near = D.L.filter(c => c.lg === T.lg), pop = new Set([...(LOCAL_CLUBS[String(T.lg).split(".")[0]] || []), ...POP]), K = [...pop].map(i => near.find(c => c.id === i)).filter(Boolean).concat(POP.map(i => D.by.get(i)).filter(c => c && c.lg !== T.lg)).filter(c => !have.has(c.id)).slice(0, 6).map(club);
+      const P = (C.top || []).map(i => (C.sq || []).find(q => q[0] === i)).filter(q => q && !hp.has(q[0])).slice(0, 6).map(q => man({ id: q[0], n: q[1], sm: T.n }));
+      $("tfR").innerHTML = (mineL.length ? `<section style="margin-bottom:40px"><h2>You follow</h2><div class="tf-c">${[0, 1, 2].map(i => mineL.filter((_, j) => j % 3 === i)).filter(l => l.length).map(list).join("")}</div></section>` : "") + `<div class="tf-c">${sec("Leagues and cups", L)}${sec("Teams", K)}${sec(P.length ? `Players of ${esc(T.n)}` : "", P)}</div>`; F.paint && F.paint($("tfR")); };
+    const count = () => { const n = [[F.list().length, "team", "teams"], [F.comps().length, "competition", "competitions"], [F.players().length, "player", "players"]].filter(x => x[0]).map(([v, a, b]) => `${v} ${v === 1 ? a : b}`), e = $("tfN"); if (e) e.textContent = n.length ? `You follow ${n.length > 1 ? n.slice(0, -1).join(", ") + " and " + n[n.length - 1] : n[0]}` : ""; };
+    rest(); count(); if (!two.on) { two.on = true; F.on(() => two.count && two.count()); } two.count = count;
+    $("tfQ").onfocus = () => { people(); };
+    $("tfQ").oninput = async () => { const q = $("tfQ").value, t = ++turn; if (!plain(q)) { mineL = await mine(); if (t === turn) rest(); return; }
+      const K = find(D.L, q, 6), L = find(CPS.map((c, i) => ({ t: "c", c, s: plain(c[1] + " " + c[2]), o: i })), q, 6), draw = P => { $("tfR").innerHTML = K.length || L.length || P.length ? `<div class="tf-c">${sec("Teams", K.map(club))}${sec("Leagues and cups", L.map(x => comp(x.c)))}${sec("Players", P.map(man))}</div>` : `<p class="tf-e">Nothing found for "${esc(q.trim().slice(0, 40))}". Check the spelling.</p>`; F.paint && F.paint($("tfR")); };
+      if (K.length || L.length) draw([]); const P = plain(q).length > 2 ? find([...((await people()) || new Map()).values()], q, 6) : []; if (t === turn) draw(P); };
+  }
+  if (opt.edit && F.list().length) two(); else one();
+}
+async function profile(s, welcome) {
+  document.body.classList.remove("ag"); document.body.classList.add("me");
+  // back from Stripe (?paid=1): the webhook switches the creator badge on within seconds; re-check a few times
+  // then a clear confirmation; while it is not confirmed the page keeps ?paid=1 (a refresh checks again) and shows no pay button, so nobody pays twice
+  if (/[?&]paid=1/.test(location.search) && s.user && !profile.waited) {
+    profile.waited = true;
+    const pro = () => { const x = s.profile || {}; return !!(x.is_creator || x.founding || x.is_moderator); };
+    if (!pro()) {
+      const box = $("app") || document.body, note = document.createElement("div");
+      note.className = "welc pd"; note.setAttribute("role", "status"); note.innerHTML = "<b>Switching on OverPRO</b><span>We are waiting for Stripe to confirm your payment. This takes a few seconds.</span>"; box.prepend(note);
+      for (let i = 0; i < 10 && !pro(); i++) {
+        await new Promise(r => setTimeout(r, 2000));
+        try { const { data } = await ACCT.myProfile(); if (data && data.is_creator) s.profile = data; } catch (e) {}
+      }
+      note.remove();
+    }
+    profile.paid = pro() ? "on" : "wait";
+    if (pro()) history.replaceState(null, "", location.pathname + location.hash);
+  }
+  if (location.hash === "#follow" && FW() && !profile.team) { if (await Promise.race([FW().ready.then(() => 1), new Promise(r => setTimeout(r, 6000))]) && FW().available("club")) return teamFirst(s, { edit: FW().list().length > 0, welcome }); }
+  if (!profile.team && location.hash !== "#settings" && await noTeam()) return teamFirst(s, { welcome });
+  profile.team = false; const turn = profile.turn = (profile.turn || 0) + 1;
   const p = s.profile || {}, u = s.user || {}, md = u.user_metadata || {};
   const uname = p.username || md.username || "player";
   const fmt = n => Number(n || 0).toLocaleString("en-GB");
@@ -673,96 +734,186 @@ async function profile(s, welcome) {
   const rec = g => { const a = rows[g] || {}, b = ACCT.local(g); return { best: Math.max(+a.best || 0, b.best || 0), wins_bot: Math.max(a.wins_bot || 0, b.wins_bot || 0), wins_players: Math.max(a.wins_players || 0, b.wins_players || 0), plays: Math.max(a.plays || 0, b.plays || 0) }; };
   const link = (window.OP_MP || {}).creatorLink, portal = (window.OP_MP || {}).overproPortal || "";
   const httpsUrl = x => { try { const v = new URL(x); return v.protocol === "https:" ? v : null; } catch (e) { return null; } };
-  // a Stripe test-mode link only works for the team; everyone else sees "Payments open soon" until the live link is in mp-config.js
+  // OverPRO is sold with Stripe Managed Payments: Link (Stripe) is the seller, charges the VAT, sends the receipts and handles cancelling and refunds.
+  // A Stripe test-mode link only works for the team; everyone else sees "Payments open soon" until the live link is in mp-config.js
+  const LINK_REFUND = "https://support.link.com/questions/requesting-a-refund-for-a-sold-through-link-payment";
   const TEAM = (() => { try { return localStorage.getItem("op.team") === "1"; } catch (e) { return false; } })();
-  const buyUrl = (() => { const v = link && httpsUrl(link); if (!v || !u.id || (/\/test_/.test(v.pathname) && !TEAM)) return ""; v.searchParams.set("client_reference_id", u.id); if (u.email) v.searchParams.set("prefilled_email", u.email); return v.href; })();
-  const portalUrl = (() => { const v = portal && httpsUrl(portal); if (!v) return ""; if (u.email) v.searchParams.set("prefilled_email", u.email); return v.href; })();
+  const buyUrl = (() => { const v = link && httpsUrl(link); if (!OPEN() || !v || !u.id || (/\/test_/.test(v.pathname) && !TEAM)) return ""; v.searchParams.set("client_reference_id", u.id); if (u.email) v.searchParams.set("prefilled_email", u.email); return v.href; })();
+  const portalUrl = (() => { const v = portal && httpsUrl(portal); if (!v) return ""; if (u.email && /stripe\.com$/.test(v.hostname)) v.searchParams.set("prefilled_email", u.email); return v.href; })();
   // OverPRO subscription status (own rows only, RLS); missing table (018 not run yet) or no row: nothing shown
   let OS = null;
-  if (s.tables && p.is_creator && !p.founding) { try { const { data, error } = await s.sb.from("overpro_subscriptions").select("status,current_period_end,cancel_at_period_end,updated_at").eq("user_id", u.id).order("updated_at", { ascending: false }).limit(5); if (!error && data && data.length) OS = data.find(r => ["active", "trialing", "past_due"].includes(r.status)) || data[0]; } catch (e) {} }
+  if (s.tables && p.is_creator && !p.founding) { try { const { data, error } = await s.sb.from("overpro_subscriptions").select("status,current_period_end,cancel_at_period_end,updated_at,created_at").eq("user_id", u.id).order("updated_at", { ascending: false }).limit(5); if (!error && data && data.length) OS = data.find(r => ["active", "trialing", "past_due"].includes(r.status)) || data[0]; } catch (e) {} }
   const dLong = x => { const d = new Date(x); return isNaN(d) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); };
   const proStatus = () => {
-    if (p.founding) return "Founding OverPRO · free forever";
+    if (p.founding) return "Founding member, free forever";
     if (!OS) return p.is_creator ? "Active" : "";
     const end = dLong(OS.current_period_end);
     if (OS.status === "past_due") return "Payment failed: Stripe is retrying. Update your card to keep OverPRO.";
     if (!["active", "trialing"].includes(OS.status)) return end ? `Ended on ${end}` : "Ended";
-    return `€9.99 / month · ${OS.cancel_at_period_end ? "ends" : "renews"}${end ? ` on ${end}` : ""}`;
+    return `€9.99 a month, ${OS.cancel_at_period_end ? "ends" : "renews"}${end ? ` on ${end}` : ""}`;
   };
-  let FL = 0; if (s.tables) { try { const r = await s.sb.rpc("founding_left"); FL = r.error ? 0 : Math.min(10, +r.data || 0); } catch (e) {} }
+  // the 14-day right of withdrawal: shown for as long as it lasts; Link handles it
+  const wdEnd = OS && ["active", "trialing", "past_due"].includes(OS.status) && OS.created_at ? new Date(+new Date(OS.created_at) + 14 * 864e5) : null;
+  const canWd = !!(wdEnd && Date.now() < new Date(wdEnd).setHours(23, 59, 59));
   const R = GAMES.map(G => ({ ...G, r: rec(G.g) }));
   const played = r => r.plays > 0 || r.best > 0 || r.wins_bot > 0 || r.wins_players > 0;
-  const plays = R.reduce((t, G) => t + G.r.plays, 0), wins = R.reduce((t, G) => t + G.r.wins_bot + G.r.wins_players, 0);
-  const tried = R.filter(G => played(G.r)).length, careerBest = R[0].r.best;
   const since = new Date(p.created_at || u.created_at || Date.now()).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-  const wants = !p.is_creator && !!md.wants_creator;
-  const fno = p.founding_no || p.founding_number;
-  const pub = `profile?u=${encodeURIComponent(uname)}`;
-  let bn = BAN.includes(p.banner) ? p.banner : "purple", pendUrl = null, picMsg = /^Not approved/.test(p.avatar_note || "") ? [p.avatar_note, "err"] : null;
+  const wants = OPEN() && !p.is_creator && !!md.wants_creator;
+  let pendUrl = null, picMsg = /^Not approved/.test(p.avatar_note || "") ? [p.avatar_note, "err"] : null;
   const avaHTML = () => ((pendUrl || p.avatar_url) ? `<img src="${esc(pendUrl || p.avatar_url)}" alt="">` : esc(uname[0].toUpperCase())) + (pendUrl ? `<span class="chk2">Checking</span>` : "");
 
-  const badges = (p.founding ? `<span class="bdg gold">${I.star}Founding OverPRO${fno ? ` #${esc(String(fno))}` : ""}</span>` : p.is_creator ? `<span class="bdg lav">${I.pen}OverPRO</span>` : `<span class="bdg">Fan</span>`)
-    + (p.is_moderator ? `<span class="bdg">${I.shield}Moderator</span>` : "");
-  const actions = p.is_creator
-    ? `<a class="btn pri" href="creator">${I.star}OverPRO hub</a><a class="btn sec" href="studio">${I.studio}OverPRO Studio</a><a class="btn sec" href="${pub}">Public profile</a><a class="btn sec" href="blog#write">${I.pen}Write a post</a>${p.is_moderator ? `<a class="btn sec" href="mod">${I.shield}Moderation</a>` : ""}${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`
-    : `${wants ? `<a class="btn gold" href="#upgrade">Finish OverPRO setup</a>` : `<a class="btn pri" href="games">${I.games}Play games</a>`}<a class="btn sec" href="blog">Go to the blog</a>${p.is_moderator ? `<a class="btn sec" href="mod">${I.shield}Moderation</a>` : ""}${s.tables ? `<button class="btn sec" id="edOpen" type="button">${I.edit}Edit profile</button>` : ""}`;
-  const bioView = () => `${p.bio ? `<p class="ph-bio">${esc(p.bio)}</p>` : ""}${s.tables && !p.bio ? `<p class="ph-meta" style="margin-top:6px"><button class="lnk" id="bioEd" type="button">Add a bio</button></p>` : ""}`;
+  const plan = p.founding ? "OverPRO, founding member" : p.is_creator ? "OverPRO" : "Free account", line = `${plan}${p.is_moderator ? ", moderator" : ""}. Member since ${since}.`;
+  const isPro = !!(p.is_creator || p.founding || p.is_moderator);
+  let clubs = []; try { await Promise.race([window.OPFOLLOW.ready, new Promise(r => setTimeout(r, 2500))]); clubs = window.OPFOLLOW.list().map(Number).filter(x => x > 0); } catch (e) {}
+  const favT = () => { const F = window.OPFOLLOW; return F && F.fav && F.fav() || clubs[0] || 0; };
+  let fav = favT(); // the page opens on the favourite team; the badges on top show another one for a moment
+  const X = (await J1("data/pro_samples.json")) || {};
+  let mgr = null; // the Overplay Manager career saved in the account
+  if (s.tables) { try { const { data } = await s.sb.from("manager_careers").select("meta").eq("user_id", u.id).limit(1); mgr = data && data[0] && data[0].meta || null; } catch (e) {} }
 
-  const card = G => {
-    const r = G.r, on = played(r);
-    let key = r.best, unit = "", sec = [["Games played", fmt(r.plays)]];
-    if (G.g === "whoami") { key = r.wins_bot; sec = [["Best score", r.best ? `${r.best}/6` : "–"], ["Games played", fmt(r.plays)]]; }
-    if (G.g === "grid") unit = "/9";
-    if (G.g === "budget") { key = r.wins_bot + r.wins_players; sec = [["vs bot", fmt(r.wins_bot)], ["vs players", fmt(r.wins_players)], ["Played", fmt(r.plays)]]; }
-    const top = `<div class="rc-top"><span class="rc-ic">${GI(G.ic)}</span><div class="rc-t"><b>${G.n}</b><span>${TAG[G.g]}</span></div>${on ? `<a class="rc-go" href="${G.href}" aria-label="Play ${G.n} again">${I.arrow}</a>` : ""}</div>`;
-    const body = on
-      ? `<div class="rc-key"><b>${fmt(key)}${unit && key ? `<small>${unit}</small>` : ""}</b><span>${G.key}</span></div><dl class="rc-sec">${sec.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`
-      : `<div class="rc-key"><b>Not played yet</b><p>Your record will show here after your first game.</p><a class="btn sec sm" href="${G.href}">Play ${I.arrow}</a></div>`;
-    return `<article class="card rc${on ? "" : " empty"}" style="--ac:${G.ac}"><span class="bgic">${GI(G.ic)}</span>${top}${body}</article>`;
-  };
+  /* ---------- your games: what you did ---------- */
+  const done = R.filter(G => played(G.r)), todo = R.filter(G => !played(G.r));
+  const best = G => { const r = G.r, w = r.wins_bot + r.wins_players;
+    if (G.g === "grid") return `<span class="g9" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<i${i < r.best ? ' class="on"' : ""}></i>`).join("")}</span><b>${fmt(r.best)}</b> of 9`;
+    if (G.g === "blind") return `<b>${fmt(r.best)}</b> of 5 right`;
+    if (G.g === "whoami") return `<b>${fmt(r.wins_bot)}</b> found`;
+    if (G.g === "budget") return `<b>${fmt(w)}</b> won`;
+    if (G.g === "higher-lower") return `<b>${fmt(r.best)}</b> in a row`;
+    return `<b>${fmt(r.best)}</b> points`; };
+  const mgrRow = mgr ? `<tr><td><a href="manager">Overplay Manager</a></td><td>${esc([mgr.club || mgr.team || mgr.n, mgr.season ? `season ${mgr.season}` : ""].filter(x => typeof x === "string" && x).join(", ") || "Career saved")}</td></tr>` : "";
+  const names = l => l.map((G, i) => `${i ? i === l.length - 1 ? " and " : ", " : ""}<a class="lnk" href="${G.href}">${G.n}</a>`).join("");
+  const games = `<section id="myGames"><header class="hs-h"><h2>Your games</h2><a class="tx" href="games">All games</a></header>
+    ${done.length || mgrRow ? `<table class="gm"><tbody>${mgrRow}${done.map(G => `<tr><td><a href="${G.href}">${G.n}</a></td><td><span>${best(G)}</span></td></tr>`).join("")}</tbody></table>` : ""}
+    ${todo.length ? `<p class="an-g">${done.length ? "Not played yet: " : "Your best results will be kept here. Start with "}${names(todo)}.</p>` : ""}</section>`;
 
-  const PERKS = [["Get featured", "every week we post the best OverPRO work on Overplay's Instagram and TikTok, credited to you"], ["OverPRO Studio", "make graphics from Overplay's licensed stats for your own channels"], ["Public profile", "followers, views and likes, a portfolio you can share"], ["Publish", "posts, articles, tactics, polls, rankings and scouting reports"], ["Article of the month", "wins a prize"], ["Revenue share", "from sponsorship once sponsors fund the blog (planned)"]];
-  const perkList = list => `<ul class="perk">${list.map(([b, t]) => `<li>${I.check}<span><b>${b}</b>: ${t}</span></li>`).join("")}</ul>`;
-  const ql = (href, ic, b, t) => `<a class="ql" href="${href}"><i>${ic}</i><span><b>${b}</b><span>${t}</span></span></a>`;
-  const offer = FL > 0
-    ? `<div class="offer"><div class="eyb" style="color:#e8b931">Founding OverPRO</div><div class="amt">Free</div><div class="left">${FL} of 10 places left</div><div class="bar"><i style="width:${Math.max(4, (10 - FL) * 10)}%"></i></div><button class="btn gold" id="claim" type="button">Claim my Founding place</button><p>Permanent Founding OverPRO badge on your profile and posts.</p></div>`
-    : `<div class="offer"><div class="eyb" style="color:#e8b931">OverPRO</div><div class="amt">€9.99<small>/ month</small></div><div class="left" style="color:var(--mut)">Monthly subscription · cancel any time</div>${buyUrl ? `<label class="chk"><input type="checkbox" id="wdr"><span>I want OverPRO to start now and understand I lose my 14-day withdrawal right once it starts.</span></label><button class="btn gold" id="buy" type="button" disabled>Get OverPRO</button><p>Renews every month until you cancel; after cancelling you keep OverPRO to the end of the paid month. Price incl. VAT. <a href="terms#creators" style="color:var(--lav)">Terms</a></p>` : `<button class="btn gold" type="button" disabled>Payments open soon</button><p>OverPRO payments are opening shortly.</p>`}</div>`;
-  const upCard = big => `<section class="card pad up${big ? " big" : ""}" id="upgrade"><div class="up-g"><div><div class="eyb">${big ? "One step left" : "OverPRO"}</div><h3>${big ? "Finish getting OverPRO" : "Get OverPRO"}</h3><p class="lead">${big ? (FL > 0 ? "You chose an OverPRO account when you signed up. Claim your Founding place to unlock publishing and the studio." : "You chose an OverPRO account when you signed up. Start your OverPRO subscription (€9.99 / month, cancel any time) to unlock publishing and the studio.") : "Publish on Overplay and make graphics from licensed stats for your own channels."}</p>${perkList(big ? PERKS : PERKS.slice(0, 4))}</div>${offer}</div></section>`;
-  const exploreCard = `<section class="card pad"><div class="ct"><div><div class="eyb">Explore</div><h3>Keep playing</h3></div></div><div class="qls">${ql("games", I.games, "Games", "Six games on real stats")}${ql("blog", I.blog, "The blog", "Read the latest posts")}${ql("matches", I.ball, "Matches", "Fixtures and results")}${ql("tables", I.table, "Tables", "Every league table")}</div></section>`;
-  const settings = `<section class="card pad set"><div class="eyb">Account</div><h3>Settings</h3>
-    <div class="srow"><div><span class="k">Email</span><span class="v">${esc(u.email || "–")}</span></div></div>
-    <div class="srow"><div><span class="k">Username</span><span class="v">@${esc(uname)}</span></div></div>
-    <div class="srow"><div><span class="k">Account type</span><span class="v">${p.founding ? "Founding OverPRO" : p.is_creator ? "OverPRO" : wants ? "Fan (OverPRO setup not finished)" : "Fan"}</span></div></div>
-    ${p.is_creator || p.founding ? `<div class="srow" id="opRow"><div><span class="k">OverPRO</span><span class="v wrap">${esc(proStatus())}</span></div>${OS && portalUrl && !p.founding ? `<a class="btn sec sm" href="${esc(portalUrl)}" rel="noopener">Manage subscription</a>` : ""}</div>` : ""}
-    <div class="srow"><div><span class="k">Password</span><span class="v">••••••••</span></div><button class="btn sec sm" id="pwBtn" type="button">Change</button></div>
-    <form class="pwbox" id="pwBox" hidden novalidate><input id="pw1" type="password" autocomplete="new-password" placeholder="New password (12+ characters)"><input id="pw2" type="password" autocomplete="new-password" placeholder="Repeat new password"><div class="msg2" id="pwMsg"></div><button class="btn pri" type="submit">Save new password</button></form>
-    <div class="out"><button id="out" type="button">Sign out</button></div></section>`;
+  /* ---------- the tools, in the line on top ---------- */
+  const LK = isPro ? "" : SV('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', 2.6).replace("<svg", '<svg role="img" aria-label="OverPRO"').replace(' aria-hidden="true"', "");
+  const TOOLS = [["predictions", "Predictions"], ["compare", "Compare players"], ["scout", "Scouting", 1], ["values", "Player values", 1], ["creator#ins", "Player insights", 1], ["creator#rep", "Weekly report", 1]];
+  const bar = `<div class="mh-b"><div class="hw"><a class="mh-u" href="#settings"><span class="mh-a" id="avaS">${avaHTML()}</span>${esc(uname)}${isPro ? "<small>OverPRO</small>" : ""}</a><div class="mh-n" role="navigation" aria-label="Your account"><a href="#home" data-pane="home">Home</a>${TOOLS.map(([h, n, l]) => `<a href="${h}">${n}${l ? LK : ""}</a>`).join("")}<a href="#settings" data-pane="settings">Account</a></div></div></div>`;
 
-  app.innerHTML = `<div class="pv">
-  ${welcome ? `<div class="welc"><div><b>Welcome to Overplay, @${esc(uname)}</b><span>${wants ? "Your account is ready. One step left: finish getting OverPRO below." : "Your account is ready. Your game records now save to it."}</span></div></div>` : ""}
-  <section class="card ph"><div class="ph-ban bn-${bn}" id="ban">${BANNER}<span class="tag">${p.is_creator ? "OverPRO" : "Overplay Member"}</span></div>
-    <div class="ph-body"><div class="ph-ava" id="ava" aria-hidden="true">${avaHTML()}</div>
-      <div class="ph-id"><h1 class="ph-name"><span>@</span>${esc(uname)}</h1><div class="bdgs">${badges}</div><p class="ph-meta">Member since ${since}</p><div id="bioBox">${bioView()}</div></div>
-      <div class="ph-act">${actions}</div></div></section>
-  ${wants ? `<div style="margin-top:12px">${upCard(true)}</div>` : ""}
-  <div class="card sstrip">
-    <div><span class="eyb">Games played</span><b>${fmt(plays)}</b><p>Across all six games</p></div>
-    <div><span class="eyb">Wins</span><b>${fmt(wins)}</b><p>vs the bot and other players</p></div>
-    <div><span class="eyb">Games tried</span><b>${tried}<small>/6</small></b><p>${tried === 6 ? "Every game played" : `${6 - tried} still to try`}</p></div>
-    <div><span class="eyb">Best career</span><b>${careerBest ? fmt(careerBest) : "–"}</b><p>Overplay Career score</p></div>
-  </div>
-  <div class="sh"><h2>Game records</h2><a href="games">All games</a></div>
-  <div class="recs">${R.map(card).join("")}</div>
-  <div class="lower${p.is_creator ? " one" : ""}" style="margin-top:38px">${p.is_creator ? "" : wants ? exploreCard : upCard(false)}${settings}</div>
-  </div>`;
+  /* ---------- OverPRO: Studio and coaches first ---------- */
+  const shot = (href, img, b, t) => `<a href="${href}" class="sh"><img src="icons/studio/${img}" alt="" loading="lazy"><b>${b}</b><p>${t}</p></a>`;
+  const OFF_S = shot("studio", "pro-editor.jpg", "The whole Studio for your club", "Every design in your colours, scores and tables that fill themselves in, Full HD video and files for the printer."), OFF_B = shot("studio?go=board", "pro-board.jpg", "A tactical board for coaches", "3,015 drills, trainings to print or show on a screen, and your own plays as video.");
+  const pay = !OPEN() ? `<div><p class="soon">You can't get it yet. We are still building it.</p><p class="all">All the analysis comes with it too: every match, team and player.</p></div>` : `<div><p class="amt"><b>€9.99</b>a month, cancel any time</p>${buyUrl ? `<button class="btn" id="buy" type="button">Get OverPRO</button><small>Renews every month until you cancel; you keep OverPRO to the end of the paid month. In the EU and UK you can change your mind within 14 days. Price incl. VAT, sold through Link by Stripe. <a href="terms#creators">Terms</a></small>` : `<button class="btn" type="button" disabled>Payments open soon</button>`}<p class="all">With all the analysis too: every match, team and player.</p></div>`;
+  const paid = profile.paid; if (paid === "on") profile.paid = ""; const offer = isPro || paid === "wait" ? "" : `<section class="hs up" id="upgrade"><h2>${!OPEN() ? '<i class="opx"></i>OverPRO is a work in progress' : wants ? "One step left: finish getting OverPRO" : "Do more for your club with OverPRO"}</h2><div class="up-g">${OFF_S}${OFF_B}${pay}</div></section>`;
+
+  /* ---------- posts and the tactical board ---------- */
+  const tile = (h, img, n, t) => `<a href="${h}"><span><img src="icons/studio/up-${img}.jpg" width="464" height="580" alt=""></span>${n}${t ? `<small>${t}</small>` : ""}</a>`;
+  const lks = l => `<ul class="tr">${l.map(([h, n]) => `<li><a class="tx" href="studio?go=${h}">${n}</a></li>`).join("")}</ul>`;
+  const studio = `<section class="hs" id="myStudio"><header><h2>Create in Studio</h2><a class="tx" href="studio">Open Studio</a></header><div class="dsr" id="stR"></div>${lks([["videos", "Videos"], ["logo", "Club logo"], ["templates", "All templates"], ["designs", "My designs"], ["club", "My club"]])}</section>`;
+  const board = `<section id="myBoard"><header class="hs-h"><h2>Your tactical board</h2><a class="tx" href="studio?go=board">Open the board</a></header><a class="bd" href="studio?go=board"><img src="icons/studio/pro-board.jpg" alt="A play on the tactical board: arrows show where the players run" loading="lazy"></a><p class="bdt">Draw a play, let it move and show it to your team.</p>${lks([["board", "New play"], ["plays", "My plays"], ["drills", "3,015 drills"], ["trainings", "Trainings"]])}</section>`;
+  const stTiles = (x, y, nx, ls, sc) => { // the designs open with this match filled in
+    const q = m => m ? `&m=${Number(m[0])}&c=${fav}` : "", D = profile.ds || [];
+    $("stR").innerHTML = (D.map(d => `<a class="my" href="studio?open=${encodeURIComponent(d.id)}"><span><img src="${d.thumb}" alt=""></span>${esc(d.title || "Untitled design")}<small>Your last design</small></a>`).join("") + [["poster" + q(y), 2, "Match poster", nx], ["result" + q(x), 1, "Result", ls && `${sc} against ${ls}`], ["xi" + q(x), 3, "Line-up", ls && `Against ${ls}`], ["goal", 4, "Goal", ls && "Choose the player"], ["potm" + q(x), 5, "Player of the match", ls && `Against ${ls}`]].slice(0, 5 - D.length).map(([h, i, n, t]) => tile("studio?go=" + h, i, n, t)).join("")); };
+
+  /* ---------- account ---------- */
+  const row = (b, t, end = "") => `<div class="st"><span>${b}${t ? `<small>${t}</small>` : ""}</span>${end}</div>`;
+  const account = `<section class="ac" id="acPane" hidden><div class="ac-h">${s.tables ? `<button class="pf-ava" id="ava" type="button" aria-label="Change your picture">${avaHTML()}</button>` : `<div class="pf-ava" id="ava">${avaHTML()}</div>`}<div><h1>${esc(uname)}</h1><p>${line}</p>${s.tables ? `<button class="lnk" id="edOpen" type="button">Change picture</button>` : ""}</div></div>
+    ${row("Email", esc(u.email || "–"))}
+    ${window.OPFOLLOW && OPFOLLOW.setFav && OPFOLLOW.available("club") ? row("Favourite team", `<span id="acFav">${clubs.length ? "One moment" : "Not chosen yet"}</span>`, `<a class="lnk" href="#follow">${clubs.length ? "Change" : "Choose"}</a>`) : ""}
+    ${row("Password", "", `<button class="lnk" id="pwBtn" type="button">Change</button>`)}
+    <form class="pwbox" id="pwBox" hidden novalidate><input id="pw1" type="password" autocomplete="new-password" aria-label="New password" placeholder="New password (12+ characters)"><input id="pw2" type="password" autocomplete="new-password" aria-label="Repeat new password" placeholder="Repeat new password"><div class="msg2" id="pwMsg"></div><div class="r"><button class="btn" type="submit">Save</button><button class="lnk" id="pwX" type="button">Cancel</button></div></form>
+    ${p.is_creator || p.founding ? row("OverPRO", esc(proStatus()), OS && portalUrl && !p.founding ? `<a class="lnk" href="${esc(portalUrl)}" rel="noopener">Manage</a>` : "") : isPro ? "" : row("OverPRO", OPEN() ? "€9.99 a month, cancel any time" : "Work in progress", `<a class="lnk" href="#upgrade">${OPEN() ? "See what you get" : "See what is coming"}</a>`)}
+    ${canWd ? row("Changed your mind?", `In the EU and UK you can ask for your money back until ${dLong(wdEnd)}. Give "cooling-off period" as the reason.`, `<a class="lnk" id="wdBtn" href="${LINK_REFUND}" target="_blank" rel="noopener">Withdraw from contract here</a>`) : ""}
+    ${p.is_moderator ? row("Moderation", "", `<a class="lnk" href="mod">Open</a>`) : ""}
+    ${row("Sign out", `You are signed in as ${esc(uname)}`, `<button class="lnk" id="out" type="button">Sign out</button>`)}</section>`;
+
+  app.innerHTML = `<div class="mh">${bar}<section id="myClub" aria-label="Your club"></section></div>
+  <div class="hw ho"><div id="hmPane">
+  ${paid === "on" ? `<div class="welc" role="status"><b>Payment received. OverPRO is on.</b><span>Everything is open now. Your receipt comes by email from Link. You can cancel any time under <a href="#settings">Account</a>.</span></div>` : paid === "wait" ? `<div class="welc" role="status"><b>We are still waiting for your payment</b><span>Stripe has not confirmed it yet. Refresh this page in a minute, and please don't pay again. Still not on after ten minutes? Email <a href="mailto:overplayteam@overplay.info">overplayteam@overplay.info</a>.</span></div>` : ""}
+  ${welcome && !paid ? `<div class="welc"><b>Welcome to Overplay</b><span>${wants ? "Your account is ready. One step left: finish getting OverPRO below." : "Your account is ready. Your game results are now kept in it."}</span></div>` : ""}
+  ${wants ? offer : ""}
+  <section class="hs sx" id="clAn" hidden></section>
+  <section class="hs" id="clPl" hidden></section>
+  ${wants ? "" : offer}
+  ${studio}
+  <div class="hs bg2">${board}${games}</div></div>${account}</div>`;
+  const pane = go2 => { if (!$("acPane")) return; const st = location.hash === "#settings"; $("acPane").hidden = !st; $("hmPane").hidden = st; $("myClub").hidden = st; app.querySelectorAll("[data-pane]").forEach(a => { if ((a.dataset.pane === "settings") === st) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (go2) { const t = location.hash === "#upgrade" && $("upgrade"); if (t) t.scrollIntoView(); else scrollTo(0, 0); } };
+  pane(location.hash === "#upgrade"); if (profile.hc) removeEventListener("hashchange", profile.hc); addEventListener("hashchange", profile.hc = () => { const F = FW(), h = location.hash;
+    if (F && F.signedIn() && F.available("club") && (h === "#follow" || (h !== "#settings" && !F.list().length))) return teamFirst(s, { edit: F.list().length > 0 }); pane(true); });
+
+  /* ---------- the club you follow: the next match, how the last one went, how to beat the next one, its best players ---------- */
+  const day = ts => new Date(ts * 1000).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }), hour = ts => new Date(ts * 1000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  const proFile = async f => { if (!isPro) return null; if (!window.OP_PRO) await new Promise(ok => { const x = document.createElement("script"); x.src = "pro.js"; x.onload = x.onerror = ok; document.head.append(x); }); try { return window.OP_PRO ? await OP_PRO.file(f) : null; } catch (e) { return null; } };
+  const and = l => l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}` : l[0] || "", pct = v => Math.round(v * 100) + "%", last1 = n => { const w = String(n || "").split(" "); return w.length > 2 && /^(de|van|der|den|ten|ter|da|dos|di|el|al|le|la|ter)$/i.test(w[w.length - 2]) ? w.slice(-2).join(" ") : w[w.length - 1]; };
+  const mn = m => { const a = Math.floor(m), b = Math.round((m - a) * 100); return `${a}${b ? "+" + b : ""}`; }; // 45.04 is the fourth minute of extra time
+  const say1 = t => esc(String(t || "").replace(/% of the back line's dribbled-past and lost duels happen there/, "% of the times a defender is beaten, it is there").replace(/\s*\((\d+)(?:st|nd|rd|th) percentile of \d+ teams\)|,\s*(\d+)(?:st|nd|rd|th) percentile/g, (m, a, b) => { const v = Number(a || b); return v >= 85 ? ", among the best in the league" : v >= 55 ? ", better than most of the league" : v <= 15 ? ", among the lowest in the league" : v <= 45 ? ", below most of the league" : ""; })); // plain words for a percentile
+  const surl = x => { const v = httpsUrl(x); return v ? esc(v.href) : ""; };
+  let runs = 0;
+  async function clubPanel() {
+    const box = $("myClub"), run = ++runs; if (!box) return;
+    if (!fav) { $("clAn").hidden = $("clPl").hidden = true; stTiles(); if (!(window.OPFOLLOW && OPFOLLOW.available("club"))) { box.innerHTML = ""; return; }
+      box.innerHTML = `<div class="hw"><div class="pick"><b>Which team do you support?</b><p>Choose one and its next match, analysis and best players are on this page.</p><a class="btn pri" href="#follow">Choose your team</a></div></div>`; return; }
+    if (!box.firstElementChild || box.querySelector(".pick")) box.innerHTML = `<div class="hw"><div class="nm"></div></div>`;
+    const C = await J1(`data/club/${fav}.json`); if (run !== runs) return; if (!C || !C.t) { box.innerHTML = ""; $("clAn").hidden = $("clPl").hidden = true; stTiles(); return; }
+    const T = C.t, tn = C.tn || {}, on = i => (tn[i] || ["Opponent"])[0], lg = c => LEAGUES[c] || "", x = (C.res || []).slice(-1)[0], y = (C.fx || []).find(f => f[1] * 1000 > Date.now() - 72e5), oid = y ? Number(y[3]) : 0;
+    const [mx, my, O, CU] = await Promise.all([x ? J1(`data/mx/${Number(x[0])}.json`) : null, y ? J1(`data/mx/${Number(y[0])}.json`) : null, oid ? J1(`data/club/${oid}.json`) : null, J1("studio-lib/cutouts.json")]); if (run !== runs) return;
+    const P = my && my.pred && my.pred.p, home = y && y[4] === "H", pMe = P ? P[home ? 0 : 2] : 0, pOp = P ? P[home ? 2 : 0] : 0;
+    const same = O && O.tab && C.tab && O.tab.c === C.tab.c && C.tab.p, val = me => P ? `<i>${pct(me ? pMe : pOp)}</i>` : same ? (t => `<i>${nth(t.rk)}<small>${t.pts} point${t.pts === 1 ? "" : "s"}</small></i>`)(me ? C.tab : O.tab) : "<i></i>";
+    const line1 = me => `<a class="nm-t${me ? "" : " opp"}" href="club?id=${me ? T.id : oid}">${CR(me ? T.id : oid)}<b>${esc(me ? T.n : on(oid))}</b>${val(me)}</a>`;
+    // the best player of the club with a photo from a match with the national team this year (older photos often show a former club)
+    const cu = new Map(((CU || {}).p || []).map(q => [q[0], q])), hero = (C.sq || []).filter(q => cu.has(q[0]) && /_v_.*2026/.test(cu.get(q[0])[9]) && q[8] != null && q[5] >= 270).sort((a, b) => b[8] - a[8])[0], hp = hero && cu.get(hero[0]), hl = hp && surl(hp[9]);
+    const l5 = (C.res || []).slice(-5).reverse().map(m => { const w = m[5] > m[6] ? "W" : m[5] < m[6] ? "L" : "D"; return `<a href="match?id=${Number(m[0])}" title="${esc(m[4] === "H" ? `${T.n} v ${on(m[3])}` : `${on(m[3])} v ${T.n}`)}">${CR(m[3], on(m[3]))}${Number(m[5])}–${Number(m[6])}<em class="${w}">${w}</em></a>`; }).join("");
+    box.innerHTML = `<div class="hw"><div class="nm">
+      <div class="nm-l"><div class="nm-c" role="group" aria-label="Teams you follow">${clubs.length > 1 ? clubs.slice(0, 7).map(i => `<button type="button" data-cl="${i}" aria-pressed="${i === fav}" aria-label="Team ${i}">${CR(i)}</button>`).join("") : ""}${window.OPFOLLOW && OPFOLLOW.setFav ? `<a class="nm-m${clubs.length > 1 ? "" : " one1"}" href="#follow">Follow more teams</a>` : ""}</div>
+      ${y ? `<p class="nm-d">${lg(y[2]) ? `${esc(lg(y[2]))}, ` : ""}${day(y[1])}, ${hour(y[1])}</p><h1>${home ? line1(1) + line1(0) : line1(0) + line1(1)}</h1>${P ? `<div class="nm-p" aria-hidden="true">${P.map((v, i) => `<i class="${i === 1 ? "" : (i === 0) === home ? "mi" : "oi"}" style="flex:${v}"></i>`).join("")}</div><p class="nm-n">Our estimate of who wins, with a ${pct(P[1])} chance of a draw</p>` : ""}
+        <div class="nm-g"><a class="btn pri" href="match?id=${Number(y[0])}">${P ? "See why" : "See the match"}</a><a class="btn sec" href="studio?go=poster&m=${Number(y[0])}&c=${T.id}">Make the match poster</a></div>`
+      : `<h1>${line1(1)}</h1><p class="nm-n" style="margin-top:16px">No next match in our calendar yet.</p>`}</div>
+      <figure class="nm-f${hero ? "" : " fcr"}">${hero ? `<img src="studio-lib/c/${Number(hero[0])}.webp" alt="${esc(hero[1])}">` : CR(T.id, T.n)}</figure></div></div>
+      ${l5 ? `<div class="l5"><div class="hw"><span class="l5h">Last five results</span>${l5}${hero ? `<span class="fcr">${esc(hero[1])}. Photo: ${hl ? `<a href="${hl}" target="_blank" rel="noopener">${esc(hp[7])}</a>` : esc(hp[7])}, ${esc(hp[8])}</span>` : ""}</div></div>` : ""}`;
+    box.querySelectorAll("[data-cl]").forEach(b => b.onclick = () => { fav = Number(b.dataset.cl); clubPanel(); });
+    stTiles(x, y, y && esc(home ? `${T.n} v ${on(oid)}` : `${on(oid)} v ${T.n}`), x && esc(on(x[3])), x && `${Number(x[5])}–${Number(x[6])}`); 
+
+    const [A, SO, SC, TZ] = await Promise.all([x && mx ? proFile(`mx/${Number(x[0])}.json`) : null, O && (O.res || []).length > 4 ? proFile(`scout/club-${oid}.json`) : null, proFile(`scout/club-${T.id}.json`), !isPro && O && O.lg ? J1(`data/ct/${encodeURIComponent(O.lg)}.json`) : null]); if (run !== runs) return;
+    /* the last match: when the goals fell, the chances, what decided it */
+    let one = "", two = "";
+    if (x && mx) { const [g, o] = [Number(x[5]), Number(x[6])], sc = `<span class="nw">${g}–${o}</span>`, me = esc(T.n), op = esc(on(x[3])), us = x[4] === "H" ? 0 : 1, nm = new Map((mx.pl || []).map(q => [q[0] && q[0].id || q[0], q[1]])), sq = new Map((C.sq || []).map(q => [q[0], q[1]]));
+      const G = A && A.turns ? A.turns.filter(t => t.t === "g").map(t => [t.m, t.s === us ? 1 : 0, t.n]) : (mx.ev || []).filter(e => e[0] === "g" && !/missed/i.test(e[5] || "")).map(e => [e[1], e[2] === us ? 1 : 0, sq.get(e[3]) || nm.get(e[3]) || ""]), ok = G.filter(q => q[1]).length === g && G.filter(q => !q[1]).length === o;
+      const RD = (A && A.reds || []).map(q => [q.m, q.s === us ? 1 : 0, q.n]), EV = [...G.map(q => [...q, 0]), ...RD.map(q => [...q, 1])].sort((a, b) => a[0] - b[0]); const at = m => Math.min(97, 2 + Math.min(m, 95) / 95 * 95), WD = Math.min(innerWidth - 36, 620), txt = c => c.w.map(([n, k, rc]) => `${n ? last1(n) + " " : ""}${rc ? "red card " : ""}${k.map(v => mn(v) + "'").join(", ")}`), box1 = c => { const w = Math.max(...txt(c).map(t => t.length)) * 7.6, mid = (at(c.a) + at(c.m)) / 200 * WD, l = Math.max(0, Math.min(WD - w, mid - w / 2)); return [l, l + w]; };
+      const join = (c, e) => { e.w.forEach(([n, k, rc]) => { const w = c.w.find(z => z[0] === n && z[2] === rc); w ? w[1].push(...k) : c.w.push([n, k, rc]); }); c.m = e.m; };
+      const marks = up => { let L = EV.filter(q => q[1] === up && !(q[3] && WD < 480)).map(([m, , n, rc]) => ({ a: m, m, w: [[n, [m], rc]] })); for (let i = 1; i < L.length;) { if (box1(L[i])[0] < box1(L[i - 1])[1] + 14) { join(L[i - 1], L[i]); L.splice(i, 1); i = Math.max(1, i - 1); } else i++; } marks[up] = Math.max(0, ...L.map(c => c.w.length));
+        return G.filter(q => q[1] === up).map(([m]) => `<i class="gd${up ? "" : " dn1"}" style="left:${at(m)}%"></i>`).join("") + L.map(c => { const [l, e] = box1(c), end = e >= WD - 1; return `<span class="gl ${up ? "up1" : "dn1"}${end ? " rr1" : l <= 0 ? "" : " mm1"}" style="left:${end ? 100 : l <= 0 ? 0 : (l + e) / 2 / WD * 100}%">${txt(c).map(esc).join("<br>")}</span>`; }).join(""); };
+      const S2 = mx.stats && mx.stats.xg, xg = S2 && S2[0] != null && S2[1] != null ? [S2[us], S2[1 - us]] : null, mxg = xg ? Math.max(...xg, .1) : 1, f1 = v => Number(v).toFixed(1), tx = [];
+      if (xg) { const d = xg[0] - xg[1], w = Math.sign(g - o), c = d > .4 ? 1 : d < -.4 ? -1 : 0; tx.push(w && c === w ? `${w > 0 ? me : op} also had the better chances, so the result was fair.` : w && c === -w ? `The better chances were for ${c > 0 ? me : op}, so the result went the other way.` : w ? "The chances were close. The finishing decided it." : c ? `${c > 0 ? me : op} had the better chances but did not win.` : "The chances were as even as the score."); }
+      if (A) { const K = A.changer, wy = K && (K.why || []).filter(w => /^\+/.test(w)).map(w => esc(w.replace(/^\+\s*/, ""))); if (K && wy.length) { const nk = `${esc(sq.get(K.id) || K.n)}${K.s === us ? "" : ` of ${op}`}`; tx.push(g + o && /goal|assist|sav|penalt/.test(wy.join(" ")) ? `${nk} changed the match with ${and(wy)}, rated ${f1(K.r)}.` : `${nk} was the best player on the pitch, rated ${f1(K.r)}.`); }; (A.reds || []).forEach(r => tx.push(`${esc(r.n)} was sent off in the ${nth(Math.floor(r.m))} minute, at ${(r.at || []).map(Number).join("–")}.`)); const sb = (A.subs || [])[0]; if (sb && sb.role === "goal") tx.push(`${esc(sq.get(sb.pid) || sb.n)} came on ${sb.on >= 45 && sb.on < 47 ? "at half-time" : `in the ${nth(Math.floor(sb.on))} minute`} and scored in the ${nth(Math.floor(sb.m))}.`); }
+      const mu = marks(1), md = marks(0), yy = marks[1] * 19 + 24, hh = yy + (marks[0] ? marks[0] * 19 + 24 : 22); one = `<div><h2>${g > o ? `Why ${me} beat ${op} ${sc}` : g < o ? `Why ${me} lost ${sc} to ${op}` : `Why ${me} and ${op} drew ${sc}`}</h2>${ok && g + o ? `<div class="mtl" style="--h:${hh}px;--y:${yy}px" role="img" aria-label="When the goals fell">${[0, 45, 90].map(m => `<i class="tk" style="left:${at(m)}%"></i>`).join("")}${mu}${md}${RD.map(r => `<i class="gd rc1" style="left:${at(r[0])}%"></i>`).join("")}</div>` : `<div style="height:22px"></div>`}
+        ${xg ? `<div class="xg"><u>Expected goals, from the quality of the chances</u><span>${me}</span><i style="width:${xg[0] / mxg * 100}%"></i><b>${f1(xg[0])}</b><span>${op}</span><i class="b" style="width:${xg[1] / mxg * 100}%"></i><b>${f1(xg[1])}</b></div>` : ""}
+        <p>${tx.join(" ")}</p>${isPro ? `<a class="btn pu" href="match?id=${Number(x[0])}#ana">Read the full analysis</a>` : `<p class="cap">Who changed the match, how it swung and the key duels are in <a class="lnk" href="#upgrade">OverPRO</a>.</p>`}<!--own--></div>`; }
+    /* the next opponent, or your own club when we know nothing about them */
+    const own = !(SO && SO.sum) && !(TZ && TZ[oid]), SS2 = own ? SC : SO, sn = esc(own ? T.n : on(oid)), sid = own ? T.id : oid;
+    if (SS2 && SS2.sum && (SS2.sum.beat || []).length) { const X1 = SS2.id_ && SS2.id_.xi || [], by = {}, PR = { G: 1, D: 2, M: 3, F: 4 }, OR = { L: 0, C: 1, R: 2 }; X1.forEach(q => { const k = q.pos === "G" ? 1 : q.row || PR[q.pos] || 3; (by[k] = by[k] || []).push(q); });
+      const ks = Object.keys(by).map(Number).sort((a, b) => a - b), lines = X1.length === 11 && ks.length > 3 && ks.length < 7 && by[1] && by[1].length === 1 && ks.every(k => by[k].length < 7) ? `<div class="pt" role="group" aria-label="The usual line-up of ${sn}"><svg viewBox="0 0 100 90" preserveAspectRatio="none" fill="none" stroke="#ffffff70" stroke-width=".4" aria-hidden="true"><path d="M3 3h94v84H3zM3 3M25 87V71h50v16M38 87v-6h24v6M36 3a14 12 0 0 0 28 0" vector-effect="non-scaling-stroke" stroke-width="1.5"/></svg>${ks.map((k, j) => by[k].slice().sort((a, b) => (OR[a.side] ?? 1) - (OR[b.side] ?? 1)).map((q, i, l) => { const n = l.length, L = n === 1 ? 50 : 12 + i * (76 / (n - 1)), t = 87 - j / (ks.length - 1) * 73, a = `data-r="${q.r == null ? "–" : Number(q.r).toFixed(1)}" style="left:${L}%;top:${t}%"`; return q.pg ? `<a href="player?id=${Number(q.id)}" ${a}>${esc(last1(q.n))}</a>` : `<span class="pq" ${a}>${esc(last1(q.n))}</span>`; }).join("")).join("")}</div>` : "";
+      two = `<div><h2>How to beat ${sn}</h2>${lines ? `${lines}<p class="cap" style="margin:-8px 0 16px">Their usual eleven, with the Overplay Rating of each player</p>` : `<div style="height:16px"></div>`}<ul class="wy">${SS2.sum.beat.slice(0, 3).map(t => `<li>${say1(t)}</li>`).join("")}</ul><a class="btn pu" href="club?id=${sid}#creator">Read the full report</a></div>`; }
+    else if (TZ && TZ[oid]) { const z = TZ[oid], n = Math.max(0, z[4] - 1); two = `<div><h2>How to beat ${sn}</h2><ul class="wy" style="margin-top:20px"><li><b>What they do well</b>${say1(z[0])}</li><li><b>Where you can hurt them</b>${say1(z[1])}</li></ul><p class="cap">${n > 1 ? `${n} more ways to beat them, their usual line-up and their weak spots are` : "Their usual line-up and their weak spots are"} in <a class="lnk" href="#upgrade">OverPRO</a>.</p></div>`; }
+    if (one && two && !own) { const Z = SC && SC.sum ? (SC.sum.beat || []).slice(0, 2) : []; if (Z.length) one = one.replace("<!--own-->", () => `<div class="ow"><h3>How others try to beat ${esc(T.n)}</h3>${Z.map(t => `<p>${say1(t)}</p>`).join("")}<a class="tx" href="club?id=${T.id}#creator">The full report on ${esc(T.n)}</a></div>`); }
+    const an = $("clAn"); an.innerHTML = one + two; an.classList.toggle("one", !(one && two)); an.hidden = !(one || two);
+
+    /* the best players */
+    const PL = (C.top || []).map(i => (C.sq || []).find(q => q[0] === i)).filter(q => q && q[8] != null).slice(0, 5), POS = { G: "Goalkeeper", D: "Defender", M: "Midfielder", F: "Forward" }, sp = new Map(((SC || {}).pl && SC.pl.top || []).map(q => [q.id, q.spark || []])), vl = new Map(SC && SC.id_ ? [...(SC.id_.xi || []), ...((SC.id_.val || {}).top || [])].filter(q => q.v).map(q => [q.id, q.v]) : []), pb = $("clPl");
+    const hasF = window.OPFace && PL.filter(q => OPFace.has(q[0])).length * 2 >= PL.length, hasS = PL.some(q => (sp.get(q[0]) || []).length > 2), hasV = PL.some(q => vl.has(q[0]));
+    pb.innerHTML = PL.length > 2 ? `<header><h2>The best players of ${esc(T.n)}</h2><div><a class="tx" href="compare">Compare two players</a><a class="tx" href="club?id=${T.id}">The whole squad</a></div></header><table class="pl"><thead><tr><th scope="col">Player</th><th scope="col" class="hd1">Matches</th><th scope="col" class="hd1">Goals</th><th scope="col" class="hd1">Assists</th>${hasS ? `<th scope="col" class="hd1">Last five ratings</th>` : ""}${hasV ? `<th scope="col" class="hd1">Value</th>` : ""}<th scope="col">Rating</th></tr></thead><tbody>${PL.map(q => `<tr><td><a href="${isPro ? `creator?p=${Number(q[0])}#ins` : `player?id=${Number(q[0])}`}">${hasF ? OPFace.html(q[0], q[1], 48) : ""}<span><b>${esc(q[1])}</b><small>${POS[q[2]] || ""}<span class="ph1">, ${Number(q[6])} goal${q[6] === 1 ? "" : "s"}, ${Number(q[7])} assist${q[7] === 1 ? "" : "s"}</span></small></span></a></td><td class="hd1">${Number(q[4])}</td><td class="hd1">${Number(q[6])}</td><td class="hd1">${Number(q[7])}</td>${hasS ? `<td class="hd1"><span class="sk" title="${(sp.get(q[0]) || []).join(", ")}">${(sp.get(q[0]) || []).map(v => `<i style="height:${Math.max(4, Math.min(34, (v - 4.5) / 5 * 34)).toFixed(0)}px"></i>`).join("") || "–"}</span></td>` : ""}${hasV ? `<td class="hd1">${vl.has(q[0]) ? `€${(vl.get(q[0]) / 1e6).toLocaleString("en-GB", { maximumFractionDigits: 1 })}m` : "–"}</td>` : ""}<td class="ovr">${Number(q[8]).toFixed(1)}</td></tr>`).join("")}</tbody></table>` : ""; pb.hidden = !pb.innerHTML;
+  }
+  if (window.OPFace) await Promise.race([OPFace.ready, new Promise(r => setTimeout(r, 1500))]);
+  clubPanel();
+  if (clubs.length && $("acFav")) teamLoad().then(D => { const c = D.by.get(favT()), n = clubs.length - 1; if ($("acFav")) $("acFav").textContent = `${c ? c.n : "Chosen"}${n ? `. You follow ${n} other team${n === 1 ? "" : "s"}` : ""}`; });
+  if (window.OPFOLLOW) { let first = true; OPFOLLOW.on(() => { if (turn !== profile.turn) return; const l = OPFOLLOW.list().map(Number).filter(z => z > 0), same = l.join() === clubs.join(); clubs = l; if (first) { first = false; if (same) return; } if (!clubs.includes(fav)) fav = favT(); if (!same) clubPanel(); }); }
+
+  /* ---------- your last designs in Studio: from the account, or kept on this device ---------- */
+  (async () => {
+    let l = []; const okPic = t => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(t || "");
+    if (s.tables) { try { const { data } = await s.sb.from("studio_designs").select("id,title,thumb,updated_at").order("updated_at", { ascending: false }).limit(4); l = data || []; } catch (e) {} }
+    try { const dbs = indexedDB.databases ? await indexedDB.databases() : []; if (dbs.some(d => d.name === "op-studio")) l = l.concat(await new Promise(ok => { const q = indexedDB.open("op-studio"); q.onerror = () => ok([]); q.onsuccess = () => { try { const g = q.result.transaction("designs").objectStore("designs").getAll(); g.onsuccess = () => { ok((g.result || []).filter(d => !d.own || d.own === u.id)); q.result.close(); }; g.onerror = () => ok([]); } catch (e) { q.result.close(); ok([]); } }; })); } catch (e) {}
+    profile.ds = l.filter((d, i) => d && okPic(d.thumb) && l.findIndex(z => z && z.id === d.id) === i).sort((a, b) => String(b.updated_at).localeCompare(String(a.updated_at))).slice(0, 2);
+    if (profile.ds.length) clubPanel();
+  })();
 
   $("out").onclick = async () => { try { await s.sb.auth.signOut(); } catch (e) {} location.href = "account"; };
-  if ($("upgrade")) window.opTrack && opTrack("pro_view", { game: "account", val: FL > 0 ? "founding" : "offer" });
-  if ($("wdr") && $("buy")) { $("wdr").onchange = () => { $("buy").disabled = !$("wdr").checked; }; $("buy").onclick = () => { if ($("wdr").checked && buyUrl) { window.opTrack && opTrack("checkout_start", { game: "account", val: "overpro-monthly" }); location.href = buyUrl; } }; }
-  if ($("claim")) $("claim").onclick = async () => { window.opTrack && opTrack("checkout_start", { game: "account", val: "founding" }); const r = await s.sb.rpc("claim_founding"); if (r.error) return toast(r.error.message); toast("Welcome, Founding OverPRO member!"); setTimeout(() => location.reload(), 900); };
-  // Edit profile: picture (moderated), banner, bio
+  if ($("upgrade")) window.opTrack && opTrack("pro_view", { game: "account", val: "offer" });
+  if ($("buy")) $("buy").onclick = () => { if (buyUrl) { window.opTrack && opTrack("checkout_start", { game: "account", val: "overpro-monthly" }); location.href = buyUrl; } };
+  // Profile picture (checked before other people see it)
   const soon = m => /bucket|not found|column|schema cache|does not exist/i.test(m || "") ? "Profile pictures are switching on soon. Try again later." : m;
-  const refreshAva = () => { $("ava").innerHTML = avaHTML(); if ($("paAva")) $("paAva").innerHTML = avaHTML(); };
+  const refreshAva = () => { $("ava").innerHTML = avaHTML(); $("avaS").innerHTML = avaHTML(); if ($("paAva")) $("paAva").innerHTML = avaHTML(); };
   const al = $("acctlink"); if (al && p.avatar_url) al.innerHTML = `<img src="${esc(p.avatar_url)}" alt="">@${esc(uname)}`;
   if (s.tables && p.avatar_pending && !picMsg) { try { s.sb.storage.from("avatars-pending").createSignedUrl(p.avatar_pending, 600).then(r => { if (r && r.data && r.data.signedUrl) { pendUrl = r.data.signedUrl; refreshAva(); } }, () => {}); } catch (e) {} }
   const dlg = document.createElement("dialog"); dlg.className = "ed"; dlg.id = "ed"; app.append(dlg);
@@ -824,41 +975,24 @@ async function profile(s, welcome) {
     setTimeout(tick, 4000);
   }
   const openEdit = () => {
-    const start = bn;
-    dlg.innerHTML = `<div class="ed-h"><h2>Edit profile</h2><button class="ed-x" type="button" id="edX" aria-label="Close">${I.x}</button></div>
-      <section class="ed-s"><div class="eyb">Profile picture</div><div id="picArea"></div></section>
-      <section class="ed-s"><div class="eyb">Banner</div><div class="sw">${BAN.map(b => `<label class="bn-${b}"><input type="radio" name="bn" value="${b}" ${b === bn ? "checked" : ""}><span>${b[0].toUpperCase() + b.slice(1)}</span></label>`).join("")}</div></section>
-      <section class="ed-s"><div class="eyb">Bio</div><textarea id="edBio" maxlength="160" placeholder="A line about you: your club, what you write about.">${esc((p.bio || "").slice(0, 160))}</textarea><small id="edN"></small></section>
-      <div class="ed-f"><div class="msg2" id="edMsg"></div><button type="button" class="btn sec" id="edC">Cancel</button><button type="button" class="btn pri" id="edS">Save</button></div>`;
+    dlg.innerHTML = `<div class="ed-h"><h2>Profile picture</h2><button class="ed-x" type="button" id="edX" aria-label="Close">${I.x}</button></div>
+      <section class="ed-s"><div id="picArea"></div></section>`;
     picView();
-    const t = $("edBio"), n = () => $("edN").textContent = `${t.value.length}/160`; n(); t.oninput = n;
-    const setBan = b => { $("ban").className = "ph-ban bn-" + b; };
-    dlg.querySelectorAll('input[name="bn"]').forEach(r => r.onchange = () => { bn = r.value; setBan(bn); });
-    const close = () => { bn = start; setBan(bn); dlg.close(); };
-    $("edX").onclick = $("edC").onclick = close;
+    const close = () => dlg.close();
+    $("edX").onclick = close;
     dlg.oncancel = e => { e.preventDefault(); close(); };
-    $("edS").onclick = async () => {
-      const v = t.value.trim().slice(0, 160), m = $("edMsg"); $("edS").disabled = true;
-      let { error } = await s.sb.from("profiles").update({ bio: v, banner: bn }).eq("id", u.id);
-      let note = "";
-      if (error && /banner|column|schema cache/i.test(error.message)) { ({ error } = await s.sb.from("profiles").update({ bio: v }).eq("id", u.id)); note = "Bio saved. Banner styles are switching on soon."; if (!error) { bn = start; setBan(bn); } }
-      $("edS").disabled = false;
-      if (error) { m.textContent = error.message; m.className = "msg2 err"; return; }
-      p.bio = v; if (!note) p.banner = bn;
-      $("bioBox").innerHTML = bioView(); bindBioLink(); dlg.close(); toast(note || "Profile saved");
-    };
     dlg.showModal();
   };
-  const bindBioLink = () => { if ($("bioEd")) $("bioEd").onclick = openEdit; };
-  if ($("edOpen")) $("edOpen").onclick = openEdit;
-  bindBioLink();
+  if ($("edOpen")) $("edOpen").onclick = $("ava").onclick = openEdit;
+  const pwClose = () => { $("pwBox").hidden = true; $("pwBtn").hidden = false; };
+  $("pwX").onclick = pwClose;
   const pwOpen = () => { $("pwBox").hidden = false; $("pwBtn").hidden = true; $("pw1").focus(); };
   $("pwBtn").onclick = pwOpen;
   $("pwBox").onsubmit = async e => {
     e.preventDefault(); const a = $("pw1").value, b = $("pw2").value, m = $("pwMsg"), say = (t, ok) => { m.textContent = t; m.className = "msg2 " + (ok ? "ok" : "err"); };
     if (a.length < 12) return say("Password needs at least 12 characters."); if (a !== b) return say("The two passwords don't match.");
     const { error } = await s.sb.auth.updateUser({ password: a }); if (error) return say(error.message);
-    $("pw1").value = $("pw2").value = ""; say("Password changed.", true);
+    $("pw1").value = $("pw2").value = ""; pwClose(); toast("Password changed");
   };
 }
 

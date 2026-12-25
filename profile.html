@@ -6,12 +6,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(self!==top){var ok=0;try{ok=top.location.origin===location.origin}catch(e){}if(!ok){document.documentElement.style.display="none";try{top.location=location.href}catch(e){}}}</script>
 <script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
-<title>Profile · Overplay</title>
-<meta name="description" content="Overplay profile: posts, followers, views and likes.">
+<title>Your account · Overplay</title>
+<meta name="description" content="Your Overplay account.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
-<meta property="og:title" content="Profile · Overplay">
-<meta property="og:description" content="Overplay profile: posts, followers, views and likes.">
+<meta property="og:title" content="Your account · Overplay">
+<meta property="og:description" content="Your Overplay account.">
 <meta property="og:url" content="https://overplay.info/profile">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -25,49 +25,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797925209">
-<link rel="stylesheet" href="mobile.css?v=1797925209">
-<link rel="stylesheet" href="games.css?v=1797925209">
+<link rel="stylesheet" href="site.css?v=1798165067">
+<link rel="stylesheet" href="mobile.css?v=1798165067">
+<link rel="stylesheet" href="games.css?v=1798165067">
 <style>
-.phero{position:relative;overflow:hidden;border-radius:24px;padding:clamp(24px,4vw,44px);background:radial-gradient(120% 100% at 0% 0%,#5b3fa0,#2f1857 50%,#160b33);border:1px solid #2c1d57;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center}
-@media(max-width:760px){.phero{grid-template-columns:1fr;text-align:center;justify-items:center}}
-.phero::after{content:"";position:absolute;right:-90px;top:-90px;width:320px;aspect-ratio:1;border-radius:50%;border:3px solid #c3b2ff33}
-.pav{width:120px;height:120px;border-radius:50%;background:var(--lav);color:var(--pd);display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:60px}
-.phero h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,6vw,72px);line-height:.95;margin:0}
-.phero .bio{color:#d8cff3;margin:8px 0 0;max-width:56ch}
-.bdg{display:inline-block;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#e8b931;color:#241500;margin-right:6px}
-.bdg.l{background:var(--lav);color:var(--pd)}
-.pnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
-@media(max-width:640px){.pnums{grid-template-columns:repeat(2,1fr)}}
-.pnums div{background:#120a2b;border:1px solid #2c1d57;border-radius:16px;padding:16px;text-align:center}
-.pnums b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:42px;line-height:1}
-.pnums span{font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d90c6}
-.plist{display:grid;gap:10px}
-.pi{display:block;background:#120a2b;border:1px solid #2c1d57;border-radius:16px;padding:16px 18px;color:var(--w);text-decoration:none}
-.pi:hover{border-color:var(--lav)}
-.pi small{color:#9d90c6;font-weight:600}.pi b{display:block;font-size:18px;margin:4px 0}.pi p{margin:0;color:#cfc4ec}
+
 </style>
 </head>
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="opf.png" alt="Overplay" width="300" height="96"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
       <a href="competition">Competitions</a>
-      <a href="rating">Rating</a>
       <a href="players">Players</a>
       <a href="games">Games</a>
+      <a href="studio">Studio</a>
       <a href="blog">Blog</a>
       <a href="engine">Engine</a>
-      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a href="overworld">Overworld</a>
       <a class="cta" href="about#collaborate">Work with us</a>
-      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <div class="me"><a class="join" href="account#signup">Sign up</a><a class="acct" href="account" id="acctlink">Sign in</a></div>
     </div>
   </div>
 </nav>
-<main><div class="wrap" id="app"><p style="color:#9d90c6">Loading…</p></div></main>
+<main><div class="wrap" style="padding-top:40px"><p><a href="account">Go to your account</a></p></div></main>
 <footer class="band">
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
@@ -76,40 +59,13 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797925209"></script>
-<script src="acct.js?v=1797966900"></script>
-<script src="back.js?v=1797925209"></script>
-<script src="live.js?v=1797966900"></script>
-<script src="follow.js?v=1797925209"></script>
+<script src="games.js?v=1798165067"></script>
+<script src="acct.js?v=1798165067"></script>
+<script src="back.js?v=1798165067"></script>
+<script src="live.js?v=1798165067"></script>
+<script src="follow.js?v=1798165067"></script>
 <script>
-
-const { esc, toast } = OP;
-const $ = id => document.getElementById(id), app = $("app");
-const u = new URLSearchParams(location.search).get("u") || "";
-const KINDS = { post: "Post", article: "Article", tactics: "Tactical analysis", poll: "Poll", scouting: "Scouting report", ranking: "Ranking" };
-ACCT.ready.then(async s => {
-  if (!s.sb) { app.innerHTML = `<p>Profiles are unavailable right now.</p>`; return; }
-  const { data: c } = await s.sb.from("creator_stats").select("*").ilike("username", u.replace(/[\\%_]/g, m => "\\" + m)).maybeSingle();
-  if (!c) { app.innerHTML = `<div class="panel" style="padding:30px;text-align:center"><h2 style="font-family:Anton,Impact,sans-serif;font-weight:400;font-size:40px;margin:0">No profile found</h2><p style="color:#b9aed6">There's no Overplay user called @${esc(u)}.</p><a class="gbtn" href="blog">Back to the blog</a></div>`; return; }
-  document.title = `@${c.username} · Overplay`;
-  const { data: posts } = await s.sb.from("feed").select("id,kind,title,body,created_at,views,featured,award").eq("author", c.id).order("created_at", { ascending: false }).limit(50);
-  let following = false;
-  if (s.user && s.user.id !== c.id) { const r = await s.sb.from("follows").select("follower").eq("follower", s.user.id).eq("followee", c.id).maybeSingle(); following = !!r.data; }
-  const draw = () => {
-    app.innerHTML = `<section class="phero"><div class="pav">${esc(c.username[0].toUpperCase())}</div><div><div>${c.founding ? '<span class="bdg">Founding OverPRO</span>' : c.is_creator ? '<span class="bdg l">OverPRO</span>' : '<span class="bdg l">Member</span>'}</div><h1>@${esc(c.username)}</h1>${c.bio ? `<p class="bio">${esc(c.bio)}</p>` : ""}<p class="bio" style="color:#9d90c6;font-size:14px">On Overplay since ${new Date(c.created_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</p></div>
-      <div>${s.user && s.user.id === c.id ? `<a class="gbtn ghost" href="account">Edit profile</a>` : `<button class="gbtn" id="fol">${following ? "Following" : "Follow"}</button>`}</div></section>
-    <div class="pnums"><div><b>${c.followers}</b><span>Followers</span></div><div><b>${c.posts}</b><span>Posts</span></div><div><b>${c.views}</b><span>Views</span></div><div><b>${c.likes}</b><span>Likes</span></div></div>
-    <div class="plist">${(posts || []).map(p => `<a class="pi" href="blog#p=${p.id}"><small>${KINDS[p.kind] || "Post"} · ${new Date(p.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}${p.award ? " · Article of the month" : p.featured ? " · Featured" : ""}${p.views ? ` · ${p.views} views` : ""}</small><b>${esc(p.title || p.body.slice(0, 90))}</b>${p.title ? `<p>${esc(p.body.slice(0, 160))}${p.body.length > 160 ? "…" : ""}</p>` : ""}</a>`).join("") || `<p style="color:#9d90c6">No posts yet.</p>`}</div>`;
-    const f = $("fol"); if (f) f.onclick = async () => {
-      if (!s.user) { toast("Create a free account to follow creators"); return setTimeout(() => location.href = "account", 900); }
-      if (following) { await s.sb.from("follows").delete().eq("follower", s.user.id).eq("followee", c.id); following = false; c.followers--; }
-      else { const r = await s.sb.from("follows").insert({ follower: s.user.id, followee: c.id }); if (r.error) return toast("Couldn't follow"); following = true; c.followers++; }
-      draw();
-    };
-  };
-  draw();
-});
-
+location.replace(/^(localhost|127)/.test(location.hostname) ? "account.html" : "account");
 </script>
 </body>
 </html>

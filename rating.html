@@ -8,7 +8,7 @@
 <script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <meta charset="utf-8">
 <title>Overplay Rating</title>
-<meta name="claude:search" content="Overplay Rating: how Overplay's strict 0–10 football player rating works, its grade scale, the best single-match performances of the season and a searchable player bank of season ratings across 13 competitions, filterable by league and position. Deep purple and lavender, with coloured grade badges.">
+<meta name="claude:search" content="Overplay Rating: how Overplay's strict 0–10 football player rating works, its grade scale, the best single-match performances of the season and a searchable player bank of season ratings, filterable by league and position. Deep purple and lavender, with coloured grade badges.">
 <meta name="description" content="The Overplay Rating: every player in every match rated from 0 to 10 using full match stats. Season ratings for every league and the best single games.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
@@ -26,8 +26,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797925209">
-<link rel="stylesheet" href="mobile.css?v=1797925209">
+<link rel="stylesheet" href="site.css?v=1798165067">
+<link rel="stylesheet" href="mobile.css?v=1798165067">
 <style>
 .top{padding:clamp(28px,4vw,48px) max(5vw,16px) 0}
 .top .wrap{border-bottom:1px solid var(--rule)}
@@ -36,7 +36,9 @@
 .scale{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 4px;font-size:14px;color:var(--mute)}
 .scale>span{display:inline-flex;align-items:center;gap:8px}
 .scale .r{min-width:40px;font-size:13px;padding:3px 0}
-.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin-top:14px}
+.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin-top:14px;min-height:66px}
+#rows .ld td{height:2500px;vertical-align:top}
+body .tabs button.nl::before{background-image:none!important}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;background:none;border:0;padding:12px 0 11px;font:600 15px Inter,sans-serif;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
 .tabs button:hover{color:var(--ink)}
@@ -85,33 +87,32 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
 <body>
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="opf.png" alt="Overplay" width="300" height="96"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
       <a href="competition">Competitions</a>
-      <a href="rating" aria-current="page">Rating</a>
-      <a href="players">Players</a>
+      <a href="players" aria-current="page">Players</a>
       <a href="games">Games</a>
+      <a href="studio">Studio</a>
       <a href="blog">Blog</a>
       <a href="engine">Engine</a>
-      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a href="overworld">Overworld</a>
       <a class="cta" href="about#collaborate">Work with us</a>
-      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <div class="me"><a class="join" href="account#signup">Sign up</a><a class="acct" href="account" id="acctlink">Sign in</a></div>
     </div>
   </div>
 </nav>
 
 <header class="top">
   <div class="wrap">
-    <h1>Overplay Rating</h1>
+    <div class="psh"><h1>Overplay Rating</h1><nav class="psw" aria-label="Players and ratings"><a href="players">All players</a><a href="rating" aria-current="page">Best rated</a></nav></div>
     <div class="tabs" id="tabs" role="group" aria-label="Competition"></div>
   </div>
 </header>
 <main class="sheet" id="bank">
   <div class="wrap cols">
     <div>
-      <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><h2 id="title">Season ratings</h2><label class="sr" for="season">Season</label><select id="season" style="width:auto;min-height:40px;padding:6px 12px;border-radius:10px;font:inherit"><option value="">2026/27</option><option value="2025">2025/26</option><option value="2024">2024/25</option></select></div>
+      <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><h2 id="title">Premier League season ratings</h2><label class="sr" for="season">Season</label><select id="season" style="width:auto;min-height:40px;padding:6px 12px;border-radius:10px;font:inherit"><option value="">2026/27</option><option value="2025">2025/26</option><option value="2024">2024/25</option></select></div>
       <p class="sub" style="margin:4px 0 14px;color:var(--mute,#8a83a3)">A season rating is the average of a player's match ratings, weighted by minutes. Players need 40% of their team's minutes to appear. Not every player qualifies here: <a href="players" style="color:var(--ink);font-weight:600;text-underline-offset:3px">see all players</a>.</p>
       <div class="bar">
         <label class="sr" for="q">Search players or clubs</label>
@@ -123,7 +124,7 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
       <div class="scroll">
         <table class="st">
           <thead><tr><th class="l">#</th><th class="l">Player</th><th>Pos</th><th class="hide-s">Apps</th><th class="hide-s">Mins</th><th>Rating</th></tr></thead>
-          <tbody id="rows"><tr><td colspan="6" class="l">Loading…</td></tr></tbody>
+          <tbody id="rows"><tr class="ld"><td colspan="6" class="l">Loading…</td></tr></tbody>
         </table>
       </div>
       <p id="count" aria-live="polite"></p>
@@ -145,23 +146,30 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
   </div>
 </footer>
 
-<script src="faces.js?v=1797925209"></script>
+<script src="faces.js?v=1798165067"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const rc = r => r >= 8 ? "t" : r >= 7 ? "g" : r >= 6 ? "m" : "lo";
 const R = r => `<span class="r ${rc(r)}">${Number(r).toFixed(1)}</span>`;
-const logo = id => id ? `<img src="https://media.api-sports.io/football/teams/${Number(id)}.png" alt="" loading="lazy" width="22" height="22">` : "";
+const logo = id => id ? `<img src="crests/${Number(id)}.png" onerror="this.onerror=null;this.src='https://media.api-sports.io/football/teams/${Number(id)}.png'" alt="" loading="lazy" width="22" height="22">` : "";
 const POS = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
 let PIDX = {};
 // face (our crop of a free Wikimedia Commons photo, or our silhouette) with the club crest as a small badge
 const FACE = (n, tid) => `<span class="fw">${window.OPFace ? OPFace.html(PIDX[n + "|" + tid], n, 40) : ""}<span class="cb">${logo(tid)}</span></span>`;
-if (window.OPFace) OPFace.ready.then(() => { if (data) draw(); });
+if (window.OPFace) OPFace.ready.then(() => { if (data) { draw(); drawTops(); } });
 const PL = (n, tid) => { const id = PIDX[n + "|" + tid]; return id ? `<a class="plk" href="player?id=${Number(id)}">${esc(n)}</a>` : esc(n); };
 // follow star (follow.js): only for players with a page
 const STAR = (n, tid) => { const id = PIDX[n + "|" + tid]; return id && window.OPFOLLOW ? OPFOLLOW.button(id, n, "sm", "player") : ""; };
-fetch("data/pidx.json").then(r => r.json()).then(d => { PIDX = d.names || {}; if (data) { draw(); drawTops(); } }).catch(() => {});
+// player page numbers: this season's come in a small file made from the same ratings; the full list of names only for the earlier seasons
+const J = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
+const small = J("data/rid.json").catch(() => null); let names = null;
+const allNames = () => names || (names = J("data/pidx.json").then(d => d.names || {}).catch(() => ({})));
+const withIds = d => d.ids ? Promise.resolve(d) : small.then(x => {
+  if (d.label || !x || x.u !== d.updated || x.p.length !== d.players.length) return allNames();
+  const o = {}; d.players.forEach((p, i) => { if (x.p[i]) o[p[0] + "|" + p[7]] = x.p[i]; }); return Object.assign(o, x.t);
+}).then(o => { d.ids = o; return d; });
 function drawTops() {  // the selected competition's best games (each competition is rated on its own scale); older season files: all competitions
   const own = data.topBy && data.topBy[filt.lg];
   const h = $("topsh"); if (h) h.innerHTML = `Best single games <small style="font-weight:500;font-size:.6em;opacity:.7">${own ? esc(data.comps[filt.lg] || "") : "all competitions"}</small>`;
@@ -185,15 +193,18 @@ function draw() {
   try { history.replaceState(null, "", "#" + filt.lg.replace(/\./g, "-")); } catch (e) {}
 }
 
+// a league's logo is loaded when its tab comes into view
+const LGIO = window.IntersectionObserver ? new IntersectionObserver(L => L.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("nl"); LGIO.unobserve(e.target); } }), { rootMargin: "0px 260px" }) : null;
 let SEASON = "", CACHE = {};
 function load(yr) {
   const url = yr ? `data/ratings-${yr}.json` : "data/ratings.json";
   const got = CACHE[url] ? Promise.resolve(CACHE[url]) : fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  return got.then(d => { CACHE[url] = d; return d; });
+  return got.then(withIds).then(d => { CACHE[url] = d; return d; });
 }
 function show(d) {
-  data = d;
-  $("tabs").innerHTML = Object.entries(d.comps).map(([k, v]) => `<button type="button" data-c="${esc(k)}" aria-pressed="false">${esc(v)}</button>`).join("");
+  data = d; PIDX = d.ids || {};
+  $("tabs").innerHTML = Object.entries(d.comps).map(([k, v]) => `<button type="button" data-c="${esc(k)}" aria-pressed="false" class="nl">${esc(v)}</button>`).join("");
+  $("tabs").querySelectorAll(".nl").forEach(b => LGIO ? LGIO.observe(b) : b.classList.remove("nl"));
   const D = d.dist, f = x => x.toFixed(x < 1 ? 2 : 1) + "%";
   drawTops();
   const want = (location.hash || "").slice(1).replace(/-/g, ".");
@@ -211,9 +222,9 @@ $("pos").addEventListener("click", e => { const b = e.target.closest("button"); 
 $("more").addEventListener("click", () => { shown += 100; draw(); });
 }
 </script>
-<script src="acct.js?v=1797966900"></script>
-<script src="back.js?v=1797925209"></script>
-<script src="live.js?v=1797966900"></script>
-<script src="follow.js?v=1797925209"></script>
+<script src="acct.js?v=1798165067"></script>
+<script src="back.js?v=1798165067"></script>
+<script src="live.js?v=1798165067"></script>
+<script src="follow.js?v=1798165067"></script>
 </body>
 </html>

@@ -6,12 +6,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(self!==top){var ok=0;try{ok=top.location.origin===location.origin}catch(e){}if(!ok){document.documentElement.style.display="none";try{top.location=location.href}catch(e){}}}</script>
 <script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
-<title>Overa · Overplay AI</title>
-<meta name="description" content="Overa, the Overplay AI for OverPRO members: deep match previews, post-match breakdowns, scouting reports, comparisons and an AI post creator, built on Overplay's own football data.">
+<title>Overa · Overplay</title>
+<meta name="description" content="Overa, our football AI, is a work in progress.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
-<meta property="og:title" content="Overa · Overplay AI">
-<meta property="og:description" content="Overa, the Overplay AI for OverPRO members: deep match previews, post-match breakdowns, scouting reports, comparisons and an AI post creator, built on Overplay's own football data.">
+<meta property="og:title" content="Overa · Overplay">
+<meta property="og:description" content="Overa, our football AI, is a work in progress.">
 <meta property="og:url" content="https://overplay.info/ai">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -25,9 +25,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797925209">
-<link rel="stylesheet" href="mobile.css?v=1797925209">
-<link rel="stylesheet" href="games.css?v=1797925209">
+<link rel="stylesheet" href="site.css?v=1798165067">
+<link rel="stylesheet" href="mobile.css?v=1798165067">
+<link rel="stylesheet" href="games.css?v=1798165067">
 <style>
 
 body.g.pl{background:var(--paper);color:var(--ink)}
@@ -142,167 +142,37 @@ body.pl .pro-lock-bt{display:flex;gap:10px;flex-wrap:wrap}
   body.pl .pro-lock-bt .pro-btn{flex:1}
 }
 
-body.pl{--ca:light-dark(#2f1857,#c3b2ff);--cb2:light-dark(#cfc4ec,#4a3590)}
-.ch{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.ai-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.2vw,22px);min-width:0}
-.ai-card h2{font:700 20px/1.25 Inter,sans-serif;text-transform:none;margin:0;letter-spacing:-.01em}
-.ai-side h2{font-size:16px !important}
-.ai-ex{margin-top:28px;max-width:860px}
-.ai-ex>summary{cursor:pointer;list-style:none;color:var(--acc);font:600 15px Inter,sans-serif;display:inline-flex;gap:6px;align-items:center}
-.ai-ex>summary::-webkit-details-marker{display:none}
-.ai-ex[open]>summary{margin-bottom:16px}
-
-.ai-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.ai-bal{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 18px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
-.ai-bal b{font:700 28px/1 Inter,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
-.ai-bal small{display:block;color:var(--mute);font-size:12px;line-height:1.35}
-.ai-wf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.ai-wf button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:9px;padding:9px 14px 9px 10px;border-radius:12px;background:var(--soft);border:1px solid var(--line);color:var(--ink);min-height:46px;font:700 14px Inter,sans-serif;white-space:nowrap}
-.ai-wf button:hover{border-color:var(--rule)}
-.ai-wf button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--soft2)}
-.ai-wf button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.ai-wf i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--soft2);color:var(--acc);flex:none}
-.ai-wf i svg{width:16px;height:16px}
-.ai-wf em{font-style:normal;color:var(--mute);font-weight:600;font-size:12px}
-.ai-lockwf{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:16px 0}
-.ai-lockwf div{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
-.ai-lockwf i{grid-row:span 2;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--soft2);color:var(--acc)}
-.ai-lockwf i svg{width:16px;height:16px}
-.ai-lockwf b{font:800 14px Inter,sans-serif;color:var(--ink)}
-.ai-lockwf span{color:var(--mute);font-size:13px;line-height:1.35}
-.ai-main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
-.ai-main>div{display:grid;gap:16px;min-width:0}
-.ai-form{display:grid;gap:14px}
-.ai-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pro-fld textarea{width:100%;min-height:110px;font:500 16px/1.45 Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);outline:none;resize:vertical}
-.pro-fld textarea:focus{border-color:var(--acc)}
-.ai-pick{position:relative}
-.ai-sug{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);list-style:none;margin:0;padding:6px;border-radius:12px;background:var(--card);border:1px solid var(--rule);max-height:320px;overflow:auto;box-shadow:0 18px 40px #1d0f3826}
-.ai-sug li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14px;min-height:44px;box-sizing:border-box}
-.ai-sug li[aria-selected=true],.ai-sug li:hover{background:var(--soft)}
-.ai-sug li small{display:block;color:var(--mute);font-size:12px}
-.ai-sug .crest{width:22px;height:22px;flex:none}
-.ai-chosen{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--soft2);border:1px solid var(--rule);font-size:15px}
-.ai-chosen .crest{width:22px;height:22px}
-.ai-chosen button{all:unset;cursor:pointer;margin-left:auto;color:var(--mute);font-size:13px;padding:6px 8px;border-radius:6px}
-.ai-chosen button:hover{color:var(--ink);background:var(--soft)}
-.ai-mode{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
-.ai-mode button{all:unset;cursor:pointer;padding:9px 14px;border-radius:9px;color:var(--mute);font:700 14px Inter,sans-serif;min-height:24px}
-.ai-mode button small{display:block;font-weight:500;font-size:11.5px;color:var(--mute)}
-.ai-mode button[aria-pressed=true]{background:var(--card);color:var(--ink)}
-.ai-mode button[aria-pressed=true] small{color:var(--acc)}
-.ai-go{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
-.ai-est{color:var(--mute);font-size:13.5px;line-height:1.45}
-.ai-est b{color:var(--ink)}
-.ai-out{min-height:120px}
-.ai-status{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin-bottom:12px}
-.ai-spin{width:16px;height:16px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--acc) 20%,transparent);border-top-color:var(--acc);animation:aispin 1s linear infinite;flex:none}
-@keyframes aispin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.ai-spin{animation-duration:3s}}
-.ai-note{color:var(--mute);font-size:13px;margin:0 0 10px;padding-left:12px;border-left:2px solid var(--rule)}
-.md{color:var(--ink);font-size:15.5px;line-height:1.6;overflow-wrap:break-word}
-.md h2{font:700 20px/1.3 Inter,sans-serif;text-transform:none;letter-spacing:-.01em;margin:26px 0 10px;color:var(--ink)}
-.md h2:first-child{margin-top:0}
-.md h3{font:800 16px Inter,sans-serif;margin:18px 0 6px;color:var(--ink)}
-.md p{margin:0 0 12px}
-.md ul,.md ol{margin:0 0 14px;padding-left:22px}
-.md li{margin:4px 0}
-.md strong{color:var(--ink)}
-.md em{color:var(--mute)}
-.md code{font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:5px}
-.md pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:13px;white-space:pre-wrap}
-.md .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 14px}
-.md table{border-collapse:collapse;font-size:14px;min-width:100%}
-.md th{font:600 12px Inter,sans-serif;color:var(--mute);text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
-.md td{padding:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.md .chart{margin:6px 0 16px;padding:14px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
-.md .chart h4{margin:0 0 10px;font:800 13px Inter,sans-serif;color:var(--mute)}
-.md .chart svg{width:100%;max-width:640px;height:auto;display:block}
-.md .pcard{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;margin:8px 0 14px;padding:12px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
-.md .pcard .th{aspect-ratio:1080/1350;border-radius:8px;background:var(--soft2);display:block;width:96px;height:auto}
-.md .pcard b{display:block;font:700 16px/1.25 Inter,sans-serif;color:var(--ink)}
-.md .pcard b mark{background:var(--acc);color:var(--acc-ink);padding:0 4px}
-.md .pcard small{display:block;color:var(--mute);font-size:12.5px;margin:4px 0 10px}
-.md .pcard .pc-bt{display:flex;gap:8px;flex-wrap:wrap}
-.md .cap{margin:6px 0 16px;padding:14px;border-radius:12px;background:var(--soft);border:1px dashed var(--rule);white-space:pre-wrap;font-size:14.5px;line-height:1.5}
-.md .cap .pro-btn{margin-top:10px}
-.ai-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.ai-meta{color:var(--mute);font-size:13px;margin-top:10px}
-.ai-hist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.ai-hist button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:14px;min-height:44px}
-.ai-hist button:hover,.ai-hist button[aria-current=true]{background:var(--soft2)}
-.ai-hist b{display:block;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ai-hist small{color:var(--mute);font-size:12px}
-.ai-follow{display:flex;gap:8px;margin-top:14px}
-.ai-follow input{flex:1;min-width:0;min-height:46px;font:500 16px Inter,sans-serif;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);outline:none}
-.ai-follow input:focus{border-color:var(--acc)}
-.ai-q{margin:18px 0 8px;padding:10px 12px;border-radius:10px;background:var(--soft2);color:var(--mute);font-size:14px}
-.ai-sample{position:relative}
-.ai-sample .lbl{display:inline-block;margin-bottom:12px;color:var(--mute);font:600 13px Inter,sans-serif}
-.ai-packs{display:grid;gap:8px;margin-top:6px}
-.ai-plan{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:56px;box-sizing:border-box}
-a.ai-plan:hover{border-color:var(--acc)}
-.ai-plan.cur{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.ai-plan b{display:block;font:700 17px/1.2 Inter,sans-serif}
-.ai-plan small{display:block;color:var(--mute);font-size:12.5px;font-weight:500}
-.ai-plan .pr{font:800 18px Inter,sans-serif;text-align:right;white-space:nowrap}
-.ai-off{padding:14px 16px;border-radius:12px;background:light-dark(#fdecef,#2a1430);border:1px solid light-dark(#f3c4cc,#5a2a50);color:light-dark(#8a1f33,#f3d6e6);font-size:14px;margin-bottom:14px}
-.ai-err{padding:12px 14px;border-radius:12px;background:light-dark(#fdecef,#2a1430);border:1px solid light-dark(#f3c4cc,#5a2a50);color:light-dark(#8a1f33,#f3d6e6);font-size:14px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.ai-pipe{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
-.ai-pipe ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.ai-pipe li{display:grid;grid-template-columns:20px 1fr;gap:2px 10px;align-items:start;font-size:14px;color:var(--mute)}
-.ai-pipe li[data-st=running],.ai-pipe li[data-st=done]{color:var(--ink)}
-.ai-pipe li small{grid-column:2;color:var(--mute);font-size:12.5px;line-height:1.35}
-.ai-pipe .ic{width:16px;height:16px;margin-top:2px;border-radius:50%;border:2px solid var(--rule);box-sizing:border-box;display:grid;place-items:center;font:800 10px/1 Inter,sans-serif}
-.ai-pipe li[data-st=running] .ic{border-color:color-mix(in srgb,var(--acc) 20%,transparent);border-top-color:var(--acc);animation:aispin 1s linear infinite}
-.ai-pipe li[data-st=done] .ic{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.ai-pipe li[data-st=failed] .ic{border-color:light-dark(#c0475f,#a5456f);color:light-dark(#8a1f33,#f3d6e6)}
-.ai-pipe li[data-st=skipped] .ic{border-style:dashed}
-.ai-agents{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.ai-agents span{padding:3px 9px;border-radius:999px;background:var(--soft2);border:1px solid var(--line);font-size:12px;color:var(--mute);white-space:nowrap}
-.ai-agents span[data-st=done]{border-color:var(--acc)}
-.ai-agents span[data-st=failed]{border-color:light-dark(#c0475f,#a5456f);color:light-dark(#8a1f33,#f3d6e6)}
-.ai-how{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
-.ai-how>summary{cursor:pointer;font:800 13px Inter,sans-serif;color:var(--mute);min-height:32px;display:flex;align-items:center}
-.ai-how details{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line)}
-.ai-how details summary{cursor:pointer;font-size:14px;color:var(--ink);min-height:30px;display:flex;align-items:center;gap:8px}
-.ai-how ul{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:6px}
-.ai-how li{font-size:13.5px;line-height:1.45;color:var(--mute)}
-.ai-how li small{display:block;color:var(--mute);font-size:12px}
-.ai-chip{display:inline-block;padding:1px 7px;border-radius:999px;font:600 11px Inter,sans-serif;margin-right:6px;vertical-align:1px}
-.ai-chip.v{background:var(--soft2);color:var(--ink)}.ai-chip.c{background:var(--soft);color:var(--ink)}.ai-chip.d{background:light-dark(#fdecef,#3a1430);color:light-dark(#8a1f33,#f3d6e6);text-decoration:line-through}
-@media(prefers-reduced-motion:reduce){.ai-pipe li[data-st=running] .ic{animation-duration:3s}}
-@media(max-width:980px){.ai-main{grid-template-columns:1fr}}
-@media(max-width:600px){.ai-row{grid-template-columns:1fr}.ai-wf{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px 14px;padding:2px 14px 6px;scrollbar-width:none}.ai-wf::-webkit-scrollbar{display:none}.ai-wf em{display:none}#bal{width:100%}.ai-bal{width:100%;box-sizing:border-box;justify-content:space-between}.md .pcard{grid-template-columns:72px 1fr}.md .pcard .th{width:72px}.ai-go .pro-btn{width:100%}}
+.ow{max-width:560px;margin:clamp(40px,9vh,110px) auto;text-align:center;padding:0 16px}
+.ow i{position:relative;display:inline-block;width:92px;height:92px;margin-bottom:22px}
+.ow img{width:92px;height:92px;opacity:.55}
+.ow svg{position:absolute;right:-10px;top:-10px;width:36px;height:36px}
+.ow h1{font:800 clamp(26px,4vw,34px)/1.15 Inter,sans-serif;margin:0 0 10px;text-transform:none;letter-spacing:-.02em}
+.ow p{color:var(--mute);font-size:17px;line-height:1.55;margin:0 0 26px}
+.ow div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 
 </style>
 </head>
 <body class="g pl">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="opf.png" alt="Overplay" width="300" height="96"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
       <a href="competition">Competitions</a>
-      <a href="rating">Rating</a>
       <a href="players">Players</a>
       <a href="games">Games</a>
+      <a href="studio">Studio</a>
       <a href="blog">Blog</a>
       <a href="engine">Engine</a>
-      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a href="overworld">Overworld</a>
       <a class="cta" href="about#collaborate">Work with us</a>
-      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <div class="me"><a class="join" href="account#signup">Sign up</a><a class="acct" href="account" id="acctlink">Sign in</a></div>
     </div>
   </div>
 </nav>
-<main>
-  <div class="wrap">
-    <header class="pro-top"><a class="opback" href="creator"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span>OverPRO</span></a><div class="pro-top-row"><div><h1 class="pro-h1">Overa</h1><p class="pro-lede">Overplay's AI analyst. It writes match previews, post-match breakdowns, scouting reports and posts from our own data, and checks every number before you see it.</p></div><div id="bal"></div></div></header>
-    <div id="out"><div class="pro-skel" aria-hidden="true"></div></div>
-  </div>
-</main>
+<main><div class="wrap"><section class="ow"><i><img src="icons/overa-flat.svg" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1d0f38"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></i>
+<h1>Overa is a work in progress</h1><p>Our football AI is not open yet. You don't need it for anything else on Overplay.</p>
+<div><a class="pro-btn" href="studio">Open Studio</a><a class="pro-btn ghost" href="./">Home</a></div></section></div></main>
 <footer class="band">
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
@@ -311,484 +181,13 @@ a.ai-plan:hover{border-color:var(--acc)}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797925209"></script>
-<script src="acct.js?v=1797966900"></script>
-<script src="back.js?v=1797925209"></script>
-<script src="live.js?v=1797966900"></script>
-<script src="follow.js?v=1797925209"></script>
-<script src="pro.js?v=1797925209"></script>
+<script src="games.js?v=1798165067"></script>
+<script src="acct.js?v=1798165067"></script>
+<script src="back.js?v=1798165067"></script>
+<script src="live.js?v=1798165067"></script>
+<script src="follow.js?v=1798165067"></script>
+<script src="pro.js?v=1798165067"></script>
 <script>
-
-const $ = id => document.getElementById(id), esc = OP.esc, POST = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5L5 21"/></svg>`;
-const IC = {"preview": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M12 5v14\"/><circle cx=\"12\" cy=\"12\" r=\"2.4\"/><path d=\"M3 9.5h2.5v5H3M21 9.5h-2.5v5H21\"/></svg>", "post": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 19V9M10 19V5M16 19v-7M22 19H2\"/></svg>", "scout": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-3.5-3.5\"/><circle cx=\"11\" cy=\"9.5\" r=\"2\"/><path d=\"M7.8 14.6c.8-1.3 1.9-2 3.2-2s2.4.7 3.2 2\"/></svg>", "compare": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"8\" r=\"3\"/><path d=\"M2 20c.6-3 2.6-5 5-5s4.4 2 5 5M12 20c.6-3 2.6-5 5-5s4.4 2 5 5\"/></svg>", "ask": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z\"/><path d=\"M9.8 9.6a2.3 2.3 0 0 1 4.4.9c0 1.6-2.2 1.9-2.2 3.2M12 16.4h.01\"/></svg>", "creator": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"3\"/><path d=\"M7.5 9h9M7.5 12.5h6\"/><path d=\"M15.5 15.5l1 2.2 2.2 1-2.2 1-1 2.2\"/></svg>", "team": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z\"/><path d=\"M9 12h6M12 9v6\"/></svg>", "thread": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 6h14M5 10.5h14M5 15h9\"/><path d=\"M15 19l2 2 4-4\"/></svg>"};
-const WF = [
-  { k: "preview", t: "Match preview", d: "Deep preview of an upcoming match: key battles, likely XIs, scenarios, players to watch" },
-  { k: "post", t: "Post-match", d: "Turning points, who won the matchups, ratings explained, stat cards" },
-  { k: "scout", t: "Scouting report", d: "Strengths and weaknesses by percentile, form, value, similar players, fit" },
-  { k: "compare", t: "Compare", d: "Player vs player or team vs team, with the numbers" },
-  { k: "team", t: "Team analysis", d: "How a team plays, strengths and weaknesses, key players and load, how to beat them" },
-  { k: "ask", t: "Ask anything", d: "Any football question, answered from our data, with follow-ups" },
-  { k: "creator", t: "AI post creator", d: "Describe a post: it finds the numbers and designs it, with a caption" },
-  { k: "thread", t: "Captions", d: "Turn any report into an Instagram caption or an X thread" },
-];
-const LGN = { "eng.1": "Premier League", "eng.2": "Championship", "bel.1": "Jupiler Pro League", "tur.1": "Süper Lig", "gre.1": "Super League Greece", "bra.1": "Brasileirão Série A", "arg.1": "Liga Profesional", "usa.1": "Major League Soccer", "mex.1": "Liga MX", "col.1": "Primera A", "uru.1": "Primera División Uruguay", "ind.1": "Indian Super League", "blr.1": "Belarusian Premier League", "est.1": "Meistriliiga", "fro.1": "Betri deildin", "isl.1": "Besta deild", "irl.1": "League of Ireland Premier Division", "kos.1": "Kosovo Superliga", "lux.1": "BGL Ligue", "mkd.1": "Macedonian First League", "mlt.1": "Maltese Premier League", "mda.1": "Moldovan Super Liga", "mne.1": "Montenegrin First League", "nir.1": "NIFL Premiership", "smr.1": "Campionato Sammarinese", "wal.1": "Cymru Premier", "cze.1": "Chance Liga", "nor.1": "Eliteserien", "pol.1": "Ekstraklasa", "den.1": "Danish Superliga", "aut.1": "Austrian Bundesliga", "sui.1": "Swiss Super League", "sco.1": "Scottish Premiership", "swe.1": "Allsvenskan", "isr.1": "Ligat ha'Al", "cyp.1": "Cypriot First Division", "cro.1": "SuperSport HNL", "srb.1": "Serbian SuperLiga", "hun.1": "Hungarian NB I", "ukr.1": "Ukrainian Premier League", "svn.1": "Slovenian PrvaLiga", "svk.1": "Slovak Niké liga", "rou.1": "Romanian SuperLiga", "aze.1": "Azerbaijan Premier League", "bul.1": "Bulgarian First League", "kaz.1": "Kazakhstan Premier League", "bih.1": "Premijer Liga BiH", "arm.1": "Armenian Premier League", "lva.1": "Virslīga", "alb.1": "Kategoria Superiore", "ltu.1": "A Lyga", "fin.1": "Veikkausliiga", "geo.1": "Erovnuli Liga", "gib.1": "Gibraltar Football League", "and.1": "Primera Divisió", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League" };
-const norm = s => OP.norm(String(s || "")).replace(/[^a-z0-9 ]+/g, " ").trim();
-const DEV = OP_PRO.dev();
-const FN = DEV ? "/dev-ai" : (window.OP_MP && OP_MP.url ? OP_MP.url.replace(/\/$/, "") + "/functions/v1/" + ((window.OP_MP.aiFunction || "overplay-ai").replace(/[^a-z0-9_-]/gi, "")) : null);
-let ST = null, W = null, USER = null, K = "preview", MODE = "pro", SEL = {}, RUN = null, CUR = null, HIST = [];
-
-// ---------------- data for the pickers (public files) ----------------
-let FX = null, PIDX = null, TEAMS = null;
-const getJ = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-async function fixtures() {
-  if (FX) return FX;
-  const m = await getJ("data/matches.json"); FX = [];
-  (m && m.comps || []).forEach(c => (c.matches || []).forEach(x => FX.push({ ...x, comp: c.code, cn: c.name })));
-  return FX;
-}
-async function teams() {
-  if (TEAMS) return TEAMS;
-  const t = await getJ("data/tables.json"); const seen = new Map();
-  (t && t.comps || []).forEach(c => (c.rows || []).forEach(r => { const id = Number((String(r.logo || "").match(/teams\/(\d+)\.png/) || [])[1]) || 0; if (!seen.has(r.team)) seen.set(r.team, { n: r.team, id, lg: c.name }); }));
-  TEAMS = [...seen.values()];
-  return TEAMS;
-}
-async function players() {
-  if (PIDX) return PIDX;
-  const [p, tm] = await Promise.all([getJ("data/pidx.json"), teams()]);
-  const tn = new Map(tm.map(t => [t.id, t.n]));
-  PIDX = Object.entries((p && p.names) || {}).map(([k, id]) => { const i = k.lastIndexOf("|"), tid = Number(k.slice(i + 1)); return { id, n: k.slice(0, i), tid, t: tn.get(tid) || "", q: norm(k.slice(0, i)) }; });
-  return PIDX;
-}
-const day = ts => new Date(ts * 1000).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-
-// ---------------- pickers ----------------
-function picker(id, label, kind, ph) {
-  const v = SEL[id];
-  if (v) return `<div class="pro-fld"><span>${esc(label)}</span><div class="ai-chosen">${v.tid || v.hid ? OP.crest(v.tid || v.hid) : ""}<span>${esc(v.label)}</span><button type="button" data-clear="${id}" aria-label="Change ${esc(label)}">Change</button></div></div>`;
-  return `<label class="pro-fld ai-pick"><span>${esc(label)}</span><input type="text" data-pick="${id}" data-kind="${kind}" placeholder="${esc(ph)}" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="sug-${id}"><ul class="ai-sug" id="sug-${id}" role="listbox" hidden></ul></label>`;
-}
-async function suggest(inp) {
-  const id = inp.dataset.pick, kind = inp.dataset.kind, q = norm(inp.value), ul = $("sug-" + id);
-  let rows = [];
-  if (kind === "fx-up" || kind === "fx-done") {
-    const all = await fixtures(), up = kind === "fx-up";
-    rows = all.filter(m => (up ? m.status === "NS" : m.status !== "NS") && (!q || q.split(" ").every(w => norm(m.h + " " + m.a).includes(w))))
-      .sort((a, b) => up ? a.ts - b.ts : b.ts - a.ts).slice(0, 12)
-      .map(m => ({ v: { id: m.id, hid: m.hid, label: `${m.h} ${up ? "vs" : m.hg + "–" + m.ag} ${m.a}` }, h: `${OP.crest(m.hid)}<span><b>${esc(m.h)} ${up ? "vs" : `${m.hg}–${m.ag}`} ${esc(m.a)}</b><small>${esc(m.cn)} · ${esc(day(m.ts))}</small></span>` }));
-  } else if (kind === "player") {
-    if (q.length < 2) { ul.hidden = true; inp.setAttribute("aria-expanded", "false"); return; }
-    const all = await players(), ws = q.split(" ");
-    rows = all.filter(p => ws.every(w => p.q.includes(w))).sort((a, b) => (a.q.startsWith(q) ? 0 : 1) - (b.q.startsWith(q) ? 0 : 1) || a.n.length - b.n.length).slice(0, 10)
-      .map(p => ({ v: { id: p.id, tid: p.tid, label: p.n + (p.t ? " · " + p.t : "") }, h: `${OP.crest(p.tid)}<span><b>${esc(p.n)}</b><small>${esc(p.t || "")}</small></span>` }));
-  } else if (kind === "team") {
-    const all = await teams();
-    rows = all.filter(t => !q || norm(t.n).includes(q)).slice(0, 10).map(t => ({ v: { id: t.id, tid: t.id, name: t.n, label: t.n }, h: `${OP.crest(t.id)}<span><b>${esc(t.n)}</b><small>${esc(t.lg)}</small></span>` }));
-  }
-  ul._rows = rows; ul._sel = 0;
-  ul.innerHTML = rows.length ? rows.map((r, i) => `<li role="option" id="sug-${id}-${i}" data-i="${i}" aria-selected="${i === 0}">${r.h}</li>`).join("") : `<li aria-disabled="true"><span><small>Nothing found</small></span></li>`;
-  ul.hidden = false; inp.setAttribute("aria-expanded", "true");
-}
-function choose(id, row) { SEL[id] = row.v; form(); est(); }
-document.addEventListener("input", e => { const inp = e.target.closest("[data-pick]"); if (inp) suggest(inp); if (e.target.closest(".ai-form")) est(); });
-document.addEventListener("focusin", e => { const inp = e.target.closest("[data-pick]"); if (inp && inp.dataset.kind !== "player") suggest(inp); });
-document.addEventListener("keydown", e => {
-  const inp = e.target.closest("[data-pick]"); if (!inp) return;
-  const ul = $("sug-" + inp.dataset.pick); if (!ul || ul.hidden || !ul._rows || !ul._rows.length) return;
-  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); ul._sel = (ul._sel + (e.key === "ArrowDown" ? 1 : -1) + ul._rows.length) % ul._rows.length; [...ul.children].forEach((li, i) => li.setAttribute("aria-selected", String(i === ul._sel))); inp.setAttribute("aria-activedescendant", `sug-${inp.dataset.pick}-${ul._sel}`); }
-  if (e.key === "Enter") { e.preventDefault(); choose(inp.dataset.pick, ul._rows[ul._sel]); }
-  if (e.key === "Escape") { ul.hidden = true; inp.setAttribute("aria-expanded", "false"); }
-});
-document.addEventListener("mousedown", e => { const li = e.target.closest(".ai-sug li[data-i]"); if (li) { e.preventDefault(); const ul = li.parentElement; choose(ul.id.slice(4), ul._rows[Number(li.dataset.i)]); } });
-document.addEventListener("click", e => { if (!e.target.closest(".ai-pick")) document.querySelectorAll(".ai-sug").forEach(u => { u.hidden = true; }); });
-
-// ---------------- the form ----------------
-function form() {
-  const f = $("form"); if (!f) return;
-  const fields = {
-    preview: () => picker("match", "Upcoming match", "fx-up", "Search a team, e.g. Arsenal") + `<label class="pro-fld"><span>Focus (optional)</span><input type="text" id="focus" maxlength="300" placeholder="e.g. the battle on the flanks"></label>`,
-    post: () => picker("match", "Finished match", "fx-done", "Search a team, e.g. Barcelona") + `<label class="pro-fld"><span>Focus (optional)</span><input type="text" id="focus" maxlength="300" placeholder="e.g. why the favourite lost"></label>`,
-    scout: () => picker("player", "Player", "player", "Search a player") + `<label class="pro-fld"><span>Fit for a club or style (optional)</span><input type="text" id="style" maxlength="300" placeholder="e.g. a possession side that presses high"></label>`,
-    compare: () => `<div class="ai-mode" role="group" aria-label="Compare what"><button type="button" data-cmp="p" aria-pressed="${!SEL.teams}">Players</button><button type="button" data-cmp="t" aria-pressed="${!!SEL.teams}">Teams</button></div>`
-      + (SEL.teams ? `<div class="ai-row">${picker("ta", "Team A", "team", "Search a team")}${picker("tb", "Team B", "team", "Search a team")}</div>` : `<div class="ai-row">${picker("a", "Player A", "player", "Search a player")}${picker("b", "Player B", "player", "Search a player")}</div>`)
-      + `<label class="pro-fld"><span>Focus (optional)</span><input type="text" id="focus" maxlength="300" placeholder="e.g. who is the better buy"></label>`,
-    team: () => picker("team", "Team", "team", "Search a team, e.g. Arsenal") + `<label class="pro-fld"><span>Focus (optional)</span><input type="text" id="focus" maxlength="300" placeholder="e.g. how to beat them away from home"></label>`,
-    ask: () => `<label class="pro-fld"><span>Your question</span><textarea id="question" maxlength="2000" placeholder="e.g. Which under-21 midfielders in LaLiga have the best Overplay Rating, and what are they worth?"></textarea></label>`,
-    creator: () => `<label class="pro-fld"><span>Describe the post</span><textarea id="prompt" maxlength="600" placeholder="e.g. Yamal vs Olise this season, punchy"></textarea></label><p class="pro-note">You get an editable post graphic (blank template: add your own handle and logo if you like) and a caption.</p>`,
-    thread: () => `<label class="pro-fld"><span>Text to turn into captions</span><textarea id="source" maxlength="24000" placeholder="Paste a report, or open one of your results and press Captions">${esc(SEL.source || "")}</textarea></label><div class="ai-row"><label class="pro-fld"><span>Format</span><select id="format"><option value="caption">Instagram caption</option><option value="thread">X thread</option><option value="both">Both</option></select></label><label class="pro-fld"><span>Tone (optional)</span><input type="text" id="tone" maxlength="200" placeholder="e.g. punchy, analytical, funny"></label></div>`,
-  };
-  const w = W && W.workflows && W.workflows[K];
-  const modeBtn = (m, t, s) => `<button type="button" data-mode="${m}" aria-pressed="${MODE === m}">${t}<small>${s}</small></button>`;
-  f.innerHTML = `<div><h2>${esc(WF.find(x => x.k === K).t)}</h2><p class="pro-note" style="margin-top:6px;font-size:14px">${esc(WF.find(x => x.k === K).d)}</p></div>
-    ${fields[K]()}
-    <div class="ai-mode" role="group" aria-label="Depth">${modeBtn("pro", "Pro", K === "thread" ? "best writing" : "deepest analysis")}${modeBtn("quick", "Quick", "faster, fewer credits")}</div>
-    <div class="ai-go"><p class="ai-est" id="est"></p><button class="pro-btn" type="button" id="run">Run</button></div>`;
-}
-function input() {
-  const v = id => { const el = $(id); return el ? el.value.trim() : ""; };
-  const o = {};
-  if (K === "preview" || K === "post") { if (SEL.match) o.match = SEL.match.id; if (v("focus")) o.focus = v("focus"); }
-  if (K === "scout") { if (SEL.player) o.player = SEL.player.id; if (v("style")) o.style = v("style"); }
-  if (K === "compare") { if (SEL.teams) { if (SEL.ta) o.ta = SEL.ta.name; if (SEL.tb) o.tb = SEL.tb.name; } else { if (SEL.a) o.a = SEL.a.id; if (SEL.b) o.b = SEL.b.id; } if (v("focus")) o.focus = v("focus"); }
-  if (K === "team") { if (SEL.team) { o.team = SEL.team.name; if (SEL.team.id > 0) o.team_id = SEL.team.id; } if (v("focus")) o.focus = v("focus"); }
-  if (K === "ask") o.question = v("question");
-  if (K === "creator") o.prompt = v("prompt");
-  if (K === "thread") { o.source = v("source"); o.format = v("format") || "caption"; if (v("tone")) o.tone = v("tone"); }
-  return o;
-}
-function ready(o) {
-  if (K === "preview" || K === "post") return !!o.match;
-  if (K === "scout") return !!o.player;
-  if (K === "compare") return SEL.teams ? !!(o.ta && o.tb && o.ta !== o.tb) : !!(o.a && o.b && o.a !== o.b);
-  if (K === "team") return !!o.team;
-  if (K === "ask") return o.question.length > 3;
-  if (K === "creator") return o.prompt.length > 3;
-  if (K === "thread") return o.source.length > 20;
-}
-function est() {
-  const e = $("est"), b = $("run"); if (!e || !b) return;
-  const w = W && W.workflows && W.workflows[K] && W.workflows[K][MODE];
-  const ok = ready(input());
-  e.innerHTML = w ? `About <b>${w.est} credits</b> · at most ${w.max}, the rest is refunded${W.balance != null ? ` · you have ${W.balance}` : ""}` : "";
-  b.disabled = !ok || !!RUN || !W || !W.configured || (W.balance != null && w && W.balance < w.max);
-  b.textContent = RUN ? "Running…" : W && w && W.balance < w.max ? "Not enough credits" : "Run";
-}
-document.addEventListener("click", e => {
-  const wf = e.target.closest("[data-wf]"); if (wf) { K = wf.dataset.wf; document.querySelectorAll("[data-wf]").forEach(x => x.setAttribute("aria-pressed", String(x === wf))); form(); est(); return; }
-  const m = e.target.closest("[data-mode]"); if (m) { MODE = m.dataset.mode; document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", String(x === m))); est(); return; }
-  const c = e.target.closest("[data-cmp]"); if (c) { SEL.teams = c.dataset.cmp === "t"; form(); est(); return; }
-  const cl = e.target.closest("[data-clear]"); if (cl) { delete SEL[cl.dataset.clear]; form(); est(); const i = document.querySelector(`[data-pick="${cl.dataset.clear}"]`); if (i) i.focus(); return; }
-  if (e.target.closest("#run")) { const o = input(); if (ready(o)) run(K, MODE, o, null); return; }
-  if (e.target.closest("[data-buy]")) { packsModal(); return; }
-});
-
-// ---------------- markdown, charts and post cards (all text escaped first) ----------------
-const inl = s => esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>").replace(/`([^`]+)`/g, "<code>$1</code>");
-const cut = (v, n) => String(v == null ? "" : v).slice(0, n);
-const num = v => (typeof v === "number" && isFinite(v) ? Math.round(v * 100) / 100 : cut(v, 16));
-const crestP = v => (Number.isInteger(v) && v > 0 && v < 1e7) ? `crests/${v}.png` : (typeof v === "string" && /^crests\/\d{1,7}\.png$/.test(v) ? v : null);
-function cleanPost(o) {
-  if (!o || typeof o !== "object" || !["duel", "list", "big", "bars"].includes(o.kind)) return null;
-  let head = cut(o.head, 90), n = 0; head = head.replace(/\[([^\]]*)\]/g, (m0, t) => (n++ ? t : m0));
-  const s = { kind: o.kind, tag: cut(o.tag, 28), head, sub: cut(o.sub, 90), file: "post-" + cut(o.tag || o.kind, 30).toLowerCase().replace(/[^a-z0-9]+/g, "-") };
-  const rows = Array.isArray(o.rows) ? o.rows : [];
-  if (o.kind === "duel") { const side = p => ({ name: cut(p && p.name, 24), sub: cut(p && p.sub, 32), big: cut(p && p.big, 6), crest: crestP(p && p.crest) }); Object.assign(s, { a: side(o.a), b: side(o.b), bigLabel: cut(o.bigLabel, 32), ring: o.ring === "b" ? "b" : "a", rows: rows.slice(0, 7).map(r => [cut(r && r[0], 28), num(r && r[1]), num(r && r[2]), [0, 1].includes(r && r[3]) ? r[3] : -1]) }); }
-  else if (o.kind === "list") Object.assign(s, { rows: rows.slice(0, 7).map((r, i) => [cut(r && r[0] != null ? r[0] : i + 1, 3), cut(r && r[1], 28), cut(r && r[2], 40), num(r && r[3]), crestP(r && r[4])]), ring: Number.isInteger(o.ring) && o.ring >= 0 && o.ring < 7 ? o.ring : 0 });
-  else if (o.kind === "big") Object.assign(s, { value: cut(o.value, 8), label: cut(o.label, 36), rows: rows.slice(0, 5).map(r => [cut(r && r[0], 32), num(r && r[1])]) });
-  else Object.assign(s, { items: (Array.isArray(o.items) ? o.items : []).slice(0, 4).map(r => [cut(r && r[0], 28), Math.max(0, Math.min(1, Number(r && r[1]) || 0))]), ring: Number.isInteger(o.ring) && o.ring >= 0 && o.ring < 4 ? o.ring : 0 });
-  if (o.caption) s.caption = cut(o.caption, 300);
-  return s;
-}
-let POSTS = [];
-function chartSvg(c) {
-  if (!c || typeof c !== "object") return "";
-  const W2 = 640, rowH = 34;
-  if (c.type === "bars" && Array.isArray(c.items)) {
-    const it = c.items.slice(0, 10).filter(r => isFinite(Number(r && r[1]))), max = Math.max(...it.map(r => Math.abs(Number(r[1]))), 1e-9), top = it.reduce((a, r, i) => Number(r[1]) > Number(it[a][1]) ? i : a, 0);
-    if (!it.length) return "";
-    const h = it.length * rowH + 6;
-    return `<div class="chart">${c.title ? `<h4>${esc(cut(c.title, 80))}</h4>` : ""}<svg viewBox="0 0 ${W2} ${h}" role="img" aria-label="${esc(cut(c.title || "Chart", 80))}">${it.map((r, i) => { const w = Math.max(3, (Math.abs(Number(r[1])) / max) * (W2 - 250)), y = i * rowH + 4; return `<text x="0" y="${y + 21}" style="fill:var(--mute)" font-size="14" font-family="Inter,sans-serif">${esc(cut(r[0], 26))}</text><rect x="180" y="${y + 6}" width="${w}" height="20" rx="3" style="fill:${i === top ? "var(--ca)" : "var(--cb2)"}"/><text x="${186 + w}" y="${y + 21}" style="fill:var(--ink)" font-size="14" font-weight="700" font-family="Inter,sans-serif">${esc(String(num(Number(r[1]))) + cut(c.unit || "", 8))}</text>`; }).join("")}</svg></div>`;
-  }
-  if (c.type === "duel" && Array.isArray(c.rows)) {
-    const rs = c.rows.slice(0, 10).filter(r => isFinite(Number(r && r[1])) && isFinite(Number(r && r[2])));
-    if (!rs.length) return "";
-    const h = rs.length * rowH + 30, mid = W2 / 2, half = mid - 120;
-    return `<div class="chart">${c.title ? `<h4>${esc(cut(c.title, 80))}</h4>` : ""}<svg viewBox="0 0 ${W2} ${h}" role="img" aria-label="${esc(cut(c.title || "Comparison", 80))}"><text x="0" y="14" style="fill:var(--ca)" font-size="13" font-weight="800" font-family="Inter,sans-serif">${esc(cut(c.a, 24))}</text><text x="${W2}" y="14" text-anchor="end" style="fill:var(--ink)" font-size="13" font-weight="800" font-family="Inter,sans-serif">${esc(cut(c.b, 24))}</text>${rs.map((r, i) => { const a = Number(r[1]), b = Number(r[2]), m = Math.max(Math.abs(a), Math.abs(b), 1e-9), y = 26 + i * rowH, wa = Math.abs(a) / m * half, wb = Math.abs(b) / m * half; return `<rect x="${mid - 60 - wa}" y="${y + 6}" width="${wa}" height="18" rx="3" style="fill:${a >= b ? "var(--ca)" : "var(--cb2)"}"/><rect x="${mid + 60}" y="${y + 6}" width="${wb}" height="18" rx="3" style="fill:${b > a ? "var(--ca)" : "var(--cb2)"}"/><text x="${mid}" y="${y + 20}" text-anchor="middle" style="fill:var(--mute)" font-size="12" font-family="Inter,sans-serif">${esc(cut(r[0], 18))}</text><text x="${mid - 66 - wa}" y="${y + 20}" text-anchor="end" style="fill:var(--ink)" font-size="13" font-weight="700" font-family="Inter,sans-serif">${esc(String(num(a)))}</text><text x="${mid + 66 + wb}" y="${y + 20}" style="fill:var(--ink)" font-size="13" font-weight="700" font-family="Inter,sans-serif">${esc(String(num(b)))}</text>`; }).join("")}</svg></div>`;
-  }
-  return "";
-}
-function postCard(s) {
-  const i = POSTS.push(s) - 1;
-  const head = esc(s.head).replace(/\[([^\]]*)\]/, "<mark>$1</mark>");
-  return `<div class="pcard"><canvas class="th" width="216" height="270" data-thumb="${i}" aria-hidden="true"></canvas><div><span class="pro-eyb">${esc(s.tag || "Post")} · ${esc(s.kind)}</span><b>${head}</b><small>${esc(s.sub || "")}</small><span class="pc-bt"><button class="pro-btn sm" type="button" data-mkpost="${i}">${POST}Make this post</button><button class="pro-btn ghost sm" type="button" data-studio="${i}" title="Open as editable layers in the OverPRO Studio">Edit in studio</button></span></div></div>`;
-}
-function md(src, live) {
-  const out = []; const lines = String(src || "").replace(/\r/g, "").split("\n");
-  let i = 0, para = [], list = null;
-  const flushP = () => { if (para.length) { out.push(`<p>${inl(para.join(" "))}</p>`); para = []; } };
-  const flushL = () => { if (list) { out.push(`<${list.t}>${list.items.map(x => `<li>${inl(x)}</li>`).join("")}</${list.t}>`); list = null; } };
-  while (i < lines.length) {
-    const l = lines[i];
-    const fence = l.match(/^```\s*([a-z]*)/);
-    if (fence) {
-      flushP(); flushL();
-      const lang = fence[1]; const body = []; i++;
-      while (i < lines.length && !/^```/.test(lines[i])) body.push(lines[i++]);
-      const closed = i < lines.length; i++;
-      if (!closed && live) { out.push(`<p class="ai-note">${lang === "post" ? "Designing a post…" : lang === "chart" ? "Drawing a chart…" : "Writing…"}</p>`); break; }
-      const txt = body.join("\n");
-      if (lang === "chart") { try { out.push(chartSvg(JSON.parse(txt))); } catch (e) {} }
-      else if (lang === "post") { try { const s = cleanPost(JSON.parse(txt)); if (s) out.push(postCard(s)); } catch (e) {} }
-      else if (lang === "caption") out.push(`<div class="cap">${esc(txt)}<br><button class="pro-btn ghost sm" type="button" data-copy="${esc(encodeURIComponent(txt))}">Copy caption</button></div>`);
-      else out.push(`<pre>${esc(txt)}</pre>`);
-      continue;
-    }
-    let m;
-    if ((m = l.match(/^(#{2,4})\s+(.*)/))) { flushP(); flushL(); out.push(m[1].length === 2 ? `<h2>${inl(m[2])}</h2>` : `<h3>${inl(m[2])}</h3>`); i++; continue; }
-    if (/^\s*\|.*\|\s*$/.test(l)) {
-      flushP(); flushL(); const rows = [];
-      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) rows.push(lines[i++]);
-      const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
-      const body = rows.filter(r => !/^\s*\|[\s:|-]+\|\s*$/.test(r)).map(cells);
-      if (body.length) out.push(`<div class="tw"><table><thead><tr>${body[0].map(c => `<th>${inl(c)}</th>`).join("")}</tr></thead><tbody>${body.slice(1).map(r => `<tr>${r.map(c => `<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
-      continue;
-    }
-    if ((m = l.match(/^\s*[-*]\s+(.*)/))) { flushP(); if (!list || list.t !== "ul") { flushL(); list = { t: "ul", items: [] }; } list.items.push(m[1]); i++; continue; }
-    if ((m = l.match(/^\s*\d+[.)]\s+(.*)/))) { flushP(); if (!list || list.t !== "ol") { flushL(); list = { t: "ol", items: [] }; } list.items.push(m[1]); i++; continue; }
-    if (!l.trim()) { flushP(); flushL(); i++; continue; }
-    flushL(); para.push(l.trim()); i++;
-  }
-  flushP(); flushL();
-  return out.join("");
-}
-async function thumbs(root) {
-  for (const c of root.querySelectorAll("canvas[data-thumb]")) {
-    const s = POSTS[Number(c.dataset.thumb)]; if (!s || c._done) continue; c._done = 1;
-    try { const big = await OP_PRO.draw(s, {}); c.getContext("2d").drawImage(big, 0, 0, c.width, c.height); } catch (e) {}
-  }
-}
-
-// ---------------- running a workflow (Server-Sent Events over fetch) ----------------
-async function token() {
-  if (DEV) return "dev";
-  const s = await window.ACCT.ready; if (!s.sb) return null;
-  const { data } = await s.sb.auth.getSession();
-  return data && data.session ? data.session.access_token : null;
-}
-async function api(method, body, query) {
-  const t = await token(); if (!t || !FN) throw new Error("Sign in again to use Overa.");
-  const headers = { authorization: "Bearer " + t };
-  if (!DEV && window.OP_MP && OP_MP.key) headers.apikey = OP_MP.key;
-  if (body) headers["content-type"] = "application/json";
-  return fetch(FN + (query || ""), { method, headers, body: body ? JSON.stringify(body) : undefined });
-}
-function resultShell(title, sub) {
-  $("res").innerHTML = `<section class="ai-card ai-out" aria-live="polite"><div class="ch"><div><span class="pro-eyb">${esc(sub)}</span><h2 style="margin-top:6px">${esc(title)}</h2></div></div><div id="rpipe"></div><div id="rstatus"></div><div id="rnotes"></div><div class="md" id="rtext"></div><div id="racts"></div></section>`;
-}
-// ---------------- the pipeline as it runs (stages, specialists, fact-check) ----------------
-let PIPE = null;
-const ST_IC = { done: "✓", failed: "×", skipped: "–" };
-function pipeStart(stages) { PIPE = { stages: stages.map(s => ({ id: String(s.id), label: String(s.label), st: "pending", detail: "" })), agents: {} }; pipePaint(); }
-function pipeStage(d) { if (!PIPE) return; const s = PIPE.stages.find(x => x.id === d.id); if (!s) return; s.st = d.state; if (d.detail) s.detail = String(d.detail); pipePaint(); }
-function pipeAgent(d) { if (!PIPE) return; const a = PIPE.agents[d.id] || (PIPE.agents[d.id] = { label: String(d.label || d.id), st: "running", detail: "" }); if (d.state) a.st = d.state; if (d.detail) a.detail = String(d.detail); pipePaint(); }
-function pipeTool(d) { if (!PIPE || !d || !PIPE.agents[d.agent]) return; PIPE.agents[d.agent].detail = String(d.text || ""); pipePaint(); }
-function pipePaint() {
-  const el = $("rpipe"); if (!el || !PIPE) return;
-  const ag = Object.values(PIPE.agents);
-  el.innerHTML = `<div class="ai-pipe" role="status" aria-live="polite"><ol>${PIPE.stages.map(s => `<li data-st="${esc(s.st)}"><span class="ic" aria-hidden="true">${ST_IC[s.st] || ""}</span><span>${esc(s.label)}<span class="sr-only"> (${esc(s.st)})</span></span>${s.detail ? `<small>${esc(s.detail)}</small>` : ""}${s.id === "specialists" && ag.length ? `<div class="ai-agents">${ag.map(a => `<span data-st="${esc(a.st)}" title="${esc(a.detail)}">${esc(a.label)}${a.st === "done" ? " ✓" : a.st === "failed" ? " ×" : " …"}</span>`).join("")}</div>` : ""}</li>`).join("")}</ol></div>`;
-}
-const STATUS_CHIP = { verified: ["v", "verified"], corrected: ["c", "corrected"], dropped: ["d", "dropped"], pending: ["d", "unchecked"] };
-function howMade(meta) {
-  if (!meta || meta.engine !== "pipeline" || !Array.isArray(meta.specialists) || !meta.specialists.length) return "";
-  const c = meta.check || {};
-  const sp = meta.specialists.map(s => `<details><summary>${esc(s.label || s.role)} <small class="pro-note" style="margin:0">${s.state === "done" ? `${(s.findings || []).filter(f => f.status === "verified" || f.status === "corrected").length} verified of ${(s.findings || []).length}` : "did not finish"}</small></summary><ul>${(s.findings || []).map(f => { const ch = STATUS_CHIP[f.status] || STATUS_CHIP.pending; return `<li><span class="ai-chip ${ch[0]}">${ch[1]}</span>${esc(f.claim)}${f.kind === "inference" ? " <em>(interpretation)</em>" : ""}<small>${esc((f.sources || []).join(" · "))}${f.note && f.status !== "verified" ? " · " + esc(f.note) : ""}</small></li>`; }).join("") || `<li><small>No findings.</small></li>`}</ul></details>`).join("");
-  return `<details class="ai-how"><summary>How this was made: ${meta.specialists.length} specialists, ${Number(c.claims) || 0} claims checked, ${Number(c.verified) || 0} verified, ${Number(c.dropped) || 0} dropped</summary>${meta.plan && meta.plan.angle ? `<p class="pro-note" style="margin:8px 0 0">Lead angle: ${esc(meta.plan.angle)}</p>` : ""}${sp}</details>`;
-}
-function setStatus(t, spin) { const s = $("rstatus"); if (s) s.innerHTML = t ? `<div class="ai-status">${spin ? '<span class="ai-spin" aria-hidden="true"></span>' : ""}<span>${esc(t)}</span></div>` : ""; }
-async function run(kind, mode, inp, parent, prevThread) {
-  if (RUN) return;
-  RUN = { kind, text: "", turns: {}, turn: 0, hist: kind === "ask" && parent && CUR ? CUR.history || [] : [] }; est();
-  POSTS = [];
-  const wfT = WF.find(x => x.k === kind).t;
-  resultShell(prevThread ? "Follow-up" : "Working on it", wfT + (mode === "quick" ? " · Quick" : " · Pro"));
-  if (prevThread) $("rnotes").innerHTML = prevThread;
-  setStatus("Starting", true);
-  PIPE = null;
-  const request = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).replace(/[^0-9a-zA-Z]/g, "").slice(0, 40);
-  $("res").scrollIntoView({ behavior: "smooth", block: "start" });
-  let res;
-  window.opTrack && opTrack("overa_ask", { game: "overa", val: kind + "-" + mode + (parent ? "-followup" : "") });
-  try { res = await api("POST", { action: "run", kind, mode, input: inp, parent: parent || undefined, request }); }
-  catch (e) { return fail(e.message); }
-  if (!res.ok || !(res.headers.get("content-type") || "").includes("text/event-stream")) {
-    let j = {}; try { j = await res.json(); } catch (e) {}
-    wallet(j);
-    return fail(j.error || "Could not start the run.", j.code === "insufficient");
-  }
-  const rd = res.body.getReader(), dec = new TextDecoder(); let buf = "", finished = false, raf = 0;
-  const paint = () => { raf = 0; if (!RUN) return; const t = Object.keys(RUN.turns).sort((a, b) => a - b).map(k => RUN.turns[k]).join(""); $("rtext").innerHTML = md(t, true); };
-  const onEvent = (ev, d) => {
-    if (ev === "start") { CUR = { id: d.job, kind, title: d.title, input: inp, history: RUN.hist }; const h = document.querySelector("#res h2"); if (h) h.textContent = d.title; }
-    else if (ev === "status") setStatus(d.text, true);
-    else if (ev === "pipeline") pipeStart(Array.isArray(d.stages) ? d.stages : []);
-    else if (ev === "stage") pipeStage(d);
-    else if (ev === "agent") pipeAgent(d);
-    else if (ev === "tool") pipeTool(d);
-    else if (ev === "check") { const s = PIPE && PIPE.stages.find(x => x.id === "check"); if (s && d.claims != null) { s.detail = `${d.claims} claims: ${d.verified || 0} verified, ${d.corrected || 0} corrected, ${d.dropped || 0} dropped`; pipePaint(); } }
-    else if (ev === "delta") { RUN.turns[d.turn] = (RUN.turns[d.turn] || "") + d.t; if (!raf) raf = requestAnimationFrame(paint); }
-    else if (ev === "turn_end") { if (d.tools) { delete RUN.turns[d.turn]; if (!raf) raf = requestAnimationFrame(paint); } }
-    else if (ev === "note") { const n = $("rnotes"); if (n && n.children.length < 4) n.insertAdjacentHTML("beforeend", `<p class="ai-note">${esc(d.t)}</p>`); }
-    else if (ev === "cost") setStatus(`Working · ${d.credits} credits so far`, true);
-    else if (ev === "done") { finished = true; done(d, kind, inp); }
-    else if (ev === "error") { finished = true; wallet(d); fail(d.message + (d.charged ? ` (${d.charged} credits used)` : "")); }
-  };
-  try {
-    for (;;) {
-      const { value, done: end } = await rd.read(); if (end) break;
-      buf += dec.decode(value, { stream: true });
-      let k;
-      while ((k = buf.indexOf("\n\n")) >= 0) {
-        const block = buf.slice(0, k); buf = buf.slice(k + 2);
-        let ev = "message", data = "";
-        block.split("\n").forEach(l => { if (l.startsWith("event:")) ev = l.slice(6).trim(); else if (l.startsWith("data:")) data += l.slice(5).trim(); });
-        if (data) { try { onEvent(ev, JSON.parse(data)); } catch (e) {} }
-      }
-    }
-  } catch (e) { if (!finished) return fail("The connection dropped. Unused credits are refunded automatically; check your history in a minute."); }
-  if (!finished) fail("The run stopped before it finished. Unused credits are refunded automatically.");
-}
-function fail(msg, buy) {
-  RUN = null; est(); setStatus("");
-  const r = $("rtext"); if (!r) return;
-  r.innerHTML = `<div class="ai-err" role="alert">${esc(msg)}</div>${buy ? `<p style="margin-top:12px"><button class="pro-btn" type="button" data-buy>See AI plans</button></p>` : ""}`;
-}
-function done(d, kind, inp) {
-  const hist = kind === "ask" ? (RUN && RUN.hist || []).concat([{ q: inp.question, a: d.text }]) : null;
-  RUN = null;
-  wallet(d);
-  est(); setStatus("");
-  const j = { id: d.job, kind, title: d.title, status: "done", result: d.text, meta: d.meta, charged: d.charged, input: inp, history: hist, created_at: new Date().toISOString() };
-  if (DEV) { try { const L = JSON.parse(sessionStorage.getItem("op.dev.ai") || "[]"); L.unshift({ id: j.id, kind, title: j.title, status: "done", charged: j.charged, created_at: j.created_at }); sessionStorage.setItem("op.dev.ai", JSON.stringify(L.slice(0, 30))); sessionStorage.setItem("op.dev.ai.job." + j.id, JSON.stringify(j)); } catch (e) {} }
-  show(j);
-  loadHistory();
-}
-function show(j) {
-  CUR = j; POSTS = [];
-  const wfT = (WF.find(x => x.k === j.kind) || {}).t || "Result";
-  resultShell(j.title || wfT, wfT);
-  let thread = "";
-  if (j.kind === "ask" && Array.isArray(j.history) && j.history.length > 1) thread = j.history.slice(0, -1).map(h => `<div class="ai-q">${esc(h.q)}</div><div class="md">${md(h.a)}</div>`).join("") + `<div class="ai-q">${esc(j.history[j.history.length - 1].q)}</div>`;
-  else if (j.kind === "ask" && j.input && j.input.question) thread = `<div class="ai-q">${esc(j.input.question)}</div>`;
-  $("rnotes").innerHTML = thread;
-  $("rtext").innerHTML = md(j.result || "");
-  thumbs($("rtext"));
-  const note = j.meta && j.meta.note ? `<p class="ai-note">${esc(j.meta.note)}</p>` : "";
-  $("racts").innerHTML = `${note}<div class="ai-acts"><button class="pro-btn ghost sm" type="button" data-act="copy">Copy text</button>${navigator.share ? `<button class="pro-btn ghost sm" type="button" data-act="share">Share</button>` : ""}${j.kind !== "thread" ? `<button class="pro-btn ghost sm" type="button" data-act="captions">Captions from this</button>` : ""}${POSTS.length ? "" : `<button class="pro-btn ghost sm" type="button" data-act="studio">Open the studio</button>`}</div>
-    ${j.kind === "ask" ? `<form class="ai-follow" id="follow"><input type="text" id="fq" maxlength="2000" placeholder="Ask a follow-up" aria-label="Follow-up question"><button class="pro-btn" type="submit">Ask</button></form>` : ""}
-    ${howMade(j.meta)}
-    <p class="ai-meta">${j.charged != null ? `${j.charged} credits used · ` : ""}AI analysis of Overplay data: check it before you publish.</p>`;
-}
-document.addEventListener("click", async e => {
-  const mk = e.target.closest("[data-mkpost]"); if (mk) { const s = POSTS[Number(mk.dataset.mkpost)]; if (s) OP_PRO.post(s); return; }
-  const ms = e.target.closest("[data-studio]"); if (ms) { const s = POSTS[Number(ms.dataset.studio)]; if (s) { try { sessionStorage.setItem("op.studio.spec", JSON.stringify(s)); location.href = "studio"; } catch (err) { OP_PRO.post(s); } } return; }
-  const cp = e.target.closest("[data-copy]"); if (cp) { copy(decodeURIComponent(cp.dataset.copy)); return; }
-  const a = e.target.closest("[data-act]"); if (!a || !CUR) return;
-  if (a.dataset.act === "copy") copy(CUR.result || "");
-  if (a.dataset.act === "share") { try { await navigator.share({ title: CUR.title || "Overa", text: (CUR.result || "").slice(0, 8000) }); } catch (err) {} }
-  if (a.dataset.act === "captions") { SEL.source = (CUR.result || "").replace(/```(post|chart)[\s\S]*?```/g, "").split(/\n## (?:Post ideas|Post|Captions|Data used|Confidence notes)\n/)[0].slice(0, 24000); K = "thread"; document.querySelectorAll("[data-wf]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.wf === "thread"))); form(); est(); $("form").scrollIntoView({ behavior: "smooth" }); }
-  if (a.dataset.act === "studio") location.href = "studio";
-  const h = e.target.closest("[data-job]"); if (h) openJob(h.dataset.job);
-});
-document.addEventListener("submit", e => {
-  if (e.target.id !== "follow") return; e.preventDefault();
-  const q = $("fq").value.trim(); if (q.length < 3 || !CUR || RUN) return;
-  const prev = $("rnotes").innerHTML + `<div class="md">${md(CUR.result)}</div><div class="ai-q">${esc(q)}</div>`;
-  const hist = CUR.history || [{ q: (CUR.input && CUR.input.question) || CUR.title, a: CUR.result }];
-  const parent = CUR.id;
-  CUR = { ...CUR, history: hist };
-  run("ask", MODE, { question: q }, parent, prev);
-});
-async function copy(t) { try { await navigator.clipboard.writeText(t); OP.toast("Copied"); } catch (e) { OP.toast("Couldn't copy"); } }
-
-// ---------------- history ----------------
-async function loadHistory() {
-  const box = $("hist"); if (!box) return;
-  if (DEV) { try { HIST = JSON.parse(sessionStorage.getItem("op.dev.ai") || "[]"); } catch (e) { HIST = []; } }
-  else {
-    const s = await window.ACCT.ready;
-    const { data, error } = await s.sb.from("ai_jobs").select("id,kind,mode,title,status,charged,created_at").order("created_at", { ascending: false }).limit(30);
-    HIST = error ? [] : data;
-  }
-  const d = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-  box.innerHTML = HIST.length ? `<ul class="ai-hist">${HIST.map(j => `<li><button type="button" data-job="${esc(j.id)}" aria-current="${CUR && CUR.id === j.id}"><b>${esc(j.title || (WF.find(x => x.k === j.kind) || {}).t)}</b><small>${esc((WF.find(x => x.k === j.kind) || {}).t || "")} · ${esc(d(j.created_at))} · ${j.status === "done" ? `${j.charged} credits` : j.status === "running" ? "running" : "not charged"}</small></button></li>`).join("")}</ul>` : `<p class="pro-note">Your runs appear here.</p>`;
-}
-async function openJob(id) {
-  if (RUN) return;
-  let j = null;
-  if (DEV) { try { j = JSON.parse(sessionStorage.getItem("op.dev.ai.job." + id) || "null"); } catch (e) {} }
-  else { const s = await window.ACCT.ready; const r = await s.sb.from("ai_jobs").select("id,kind,title,status,result,meta,history,charged,input,error").eq("id", id).maybeSingle(); j = r.data; }
-  if (!j) return;
-  if (j.status !== "done") { resultShell(j.title || "Run", "History"); fail(j.error || (j.status === "running" ? "Still running." : "This run didn't finish. Nothing was charged for the unused part.")); return; }
-  show(j); loadHistory(); $("res").scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-// ---------------- balance and subscription ----------------
-const dLong = t => t ? new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
-function wallet(d) { if (!W || !d || d.balance == null) return; W.balance = d.balance; if (d.welcome != null) W.welcome = d.welcome; if (d.period != null) W.period = d.period; balance(); est(); }
-function balance() {
-  if (!W) return;
-  const sub = W.subscription && ["active", "trialing", "past_due"].includes(W.subscription.status) ? W.subscription : null;
-  const parts = [];
-  if (W.period) parts.push(`${W.period} monthly${W.period_end ? " · until " + dLong(W.period_end) : ""}`);
-  if (W.welcome != null) parts.push(`${W.welcome} welcome`);
-  $("bal").innerHTML = `<div class="ai-bal"><div><b>${W.balance ?? "–"}</b><small>credits${parts.length ? "<br>" + esc(parts.join(" · ")) : ""}${sub ? `<br>${esc(sub.plan || "AI plan")}` : ""}</small></div><button class="pro-btn ghost sm" type="button" data-buy>${sub ? "Plan" : "Get credits"}</button></div>`;
-}
-function packsModal() {
-  const list = (W && W.plans) || [];
-  const sub = W && W.subscription && ["active", "trialing", "past_due"].includes(W.subscription.status) ? W.subscription : null;
-  const m = document.createElement("div"); m.className = "pro-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-modal", "true"); m.setAttribute("aria-label", "AI plans");
-  const link = p => p.url + (p.url.includes("?") ? "&" : "?") + "client_reference_id=" + encodeURIComponent(USER || "");
-  const row = p => { const cur = sub && sub.plan === p.name; return `<${sub ? "div" : `a href="${esc(link(p))}" target="_blank" rel="noopener"`} class="ai-plan${cur ? " cur" : ""}"><span><b>${esc(p.name)}</b><small>${p.credits.toLocaleString("en-GB")} credits every month${cur ? " · your plan" : ""}</small></span><span class="pr">€${p.eur.toFixed(2)}<small>/month</small></span></${sub ? "div" : "a"}>`; };
-  m.innerHTML = `<div class="pro-modal-box"><div class="pro-modal-hd"><div><div class="pro-eyb">Overa</div><h3>${sub ? "Your plan" : "AI plans"}</h3></div><button type="button" class="pro-x" aria-label="Close">×</button></div>
-    ${sub ? `<p class="pro-modal-note" style="margin-top:0">${esc(sub.plan || "AI plan")} · ${sub.cancel_at_period_end ? "ends" : "renews"} on ${esc(dLong(sub.current_period_end))}${sub.status === "past_due" ? " · payment due: update your card" : ""}.</p>` : `<p class="pro-modal-note" style="margin-top:0">Every OverPRO member gets ${W && W.welcome_grant ? W.welcome_grant : 300} welcome credits once. For more, pick a monthly plan. Monthly credits renew with each payment and don't roll over; welcome credits never expire. You only pay what a run really uses.</p>`}
-    ${list.length ? `<div class="ai-packs">${list.map(row).join("")}</div>` : `<p class="pro-modal-note">Plans are coming soon.</p>`}
-    ${sub ? (W.portal ? `<p style="margin-top:14px"><a class="pro-btn" href="${esc(W.portal)}" target="_blank" rel="noopener">Manage subscription</a></p><p class="pro-modal-note">Change plan, update your card or cancel in Stripe's secure portal. A new plan's credits start at your next renewal.</p>` : `<p class="pro-modal-note">To change or cancel your plan, email overplayteam@overplay.info.</p>`)
-      : list.length && USER ? `<p class="pro-modal-note">Secure payment by Stripe. Credits arrive within a minute: reload this page. Cancel any time.</p>` : ""}</div>`;
-  document.body.append(m);
-  window.opTrack && opTrack("pro_view", { game: "overa", val: sub ? "ai-plan-current" : "ai-plans" });
-  m.addEventListener("click", e => { const a = e.target.closest("a.ai-plan"); if (a) window.opTrack && opTrack("checkout_start", { game: "overa", val: ((a.querySelector("b") || {}).textContent || "ai-plan").slice(0, 40) }); });
-  const close = () => { m.remove(); document.removeEventListener("keydown", onKey); };
-  const onKey = e => { if (e.key === "Escape") close(); };
-  document.addEventListener("keydown", onKey);
-  m.addEventListener("click", e => { if (e.target === m || e.target.closest(".pro-x")) close(); });
-  m.querySelector(".pro-x").focus();
-}
-
-// ---------------- locked preview (static example, clearly labelled) ----------------
-const SAMPLE = `## The verdict
-Bayer Leverkusen go in as clear favourites: the Overplay estimate gives them **70%** to win, 17% for a draw and 14% for Eintracht Frankfurt (match estimate). They are 3rd on 28 points with five straight wins; Frankfurt are 6th on 20 (league table).
-
-## Key battles
-- **Leverkusen's right side.** The full analysis shows where each team attacks and concedes, and which players face each other there.
-- **Midfield control.** Possession, passing and duel numbers for both sides, with the players behind them.
-
-| | Leverkusen | Frankfurt |
-|---|---|---|
-| Win chance (estimate) | 70% | 14% |
-| Table | 3rd, 28 pts | 6th, 20 pts |
-
-\`\`\`chart
-{"type":"bars","title":"Match estimate (%)","items":[["Leverkusen win",70],["Draw",17],["Frankfurt win",14]]}
-\`\`\`
-
-## Three scenarios
-The full report adds three scenarios from the 10,000-match simulation, players to watch, what would change the prediction, and three ready-to-post graphics.`;
-function locked(st) {
-  $("bal").innerHTML = "";
-  $("out").innerHTML = OP_PRO.lock({ title: "Overa is part of OverPRO", text: "OverPRO is €9.99 a month and includes 300 welcome credits for Overa. Monthly AI plans add more.", signedIn: st.signedIn })
-    .replace('<div class="pro-lock-bt">', `<ul class="pro-gets">${WF.map(w => `<li><b>${esc(w.t)}</b>: ${esc(w.d.charAt(0).toLowerCase() + w.d.slice(1))}</li>`).join("")}</ul><div class="pro-lock-bt">`)
-    + `<details class="ai-ex ai-sample"><summary>See an example (shortened)</summary><div class="ai-card"><h2 style="margin-bottom:14px">Bayer Leverkusen vs Eintracht Frankfurt</h2><div class="md">${md(SAMPLE)}</div></div></details>`;
-}
-
-// ---------------- start ----------------
-(async () => {
-  ST = await OP_PRO.status();
-  if (!ST.creator) return locked(ST);
-  if (!DEV) { const s = await window.ACCT.ready; USER = s.user && s.user.id; } else USER = "00000000-0000-0000-0000-000000000000";
-  try { const r = await api("GET", null, "?action=wallet"); W = r.ok ? await r.json() : null; } catch (e) { W = null; }
-  const q = new URLSearchParams(location.search);
-  if (WF.some(w => w.k === q.get("kind"))) K = q.get("kind");
-  const qm = Number(q.get("match"));
-  if (qm > 0 && (K === "preview" || K === "post")) { const m = (await fixtures()).find(x => x.id === qm); if (m) SEL.match = { id: m.id, hid: m.hid, label: `${m.h} ${m.status === "NS" ? "vs" : m.hg + "–" + m.ag} ${m.a}` }; }
-  const qp = Number(q.get("player"));
-  if (qp > 0 && K === "scout") { const p = (await players()).find(x => x.id === qp); if (p) SEL.player = { id: p.id, tid: p.tid, label: p.n + (p.t ? " · " + p.t : "") }; }
-  const off = !W ? `<div class="ai-off" role="status">Overa can't be reached right now. Try again in a minute.</div>` : !W.configured ? `<div class="ai-off" role="status">Overa is being switched on. You can look around; runs open soon.</div>` : "";
-  $("out").innerHTML = `${off}<div class="ai-wf" role="group" aria-label="Workflows">${WF.map(w => { const e2 = W && W.workflows && W.workflows[w.k]; return `<button type="button" data-wf="${w.k}" aria-pressed="${w.k === K}"><i>${IC[w.k]}</i>${esc(w.t)}${e2 ? ` <em>~${e2.pro.est}</em>` : ""}</button>`; }).join("")}</div>
-    <div class="ai-main"><div><section class="ai-card ai-form" id="form"></section><div id="res"></div></div>
-    <div><section class="ai-card"><div class="ch" style="margin-bottom:10px"><h2 style="font-size:22px">Your runs</h2></div><div id="hist"><div class="pro-skel" style="height:60px"></div></div></section>
-    <section class="ai-card"><h2 style="font-size:22px;margin-bottom:8px">How credits work</h2><p class="pro-note">Each run shows an estimate first. Credits for the most it can cost are held while it runs; you pay only what it really used and the rest comes straight back. If nothing is produced, nothing is charged. Monthly plan credits are used first; welcome credits never expire.</p><p style="margin-top:10px"><button class="pro-btn ghost sm" type="button" data-buy>See AI plans</button></p></section></div></div>`;
-  balance(); form(); est(); loadHistory();
-})();
 
 </script>
 </body>

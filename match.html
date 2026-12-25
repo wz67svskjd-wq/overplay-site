@@ -25,9 +25,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797925209">
-<link rel="stylesheet" href="mobile.css?v=1797925209">
-<link rel="stylesheet" href="games.css?v=1797925209">
+<link rel="stylesheet" href="site.css?v=1798165067">
+<link rel="stylesheet" href="mobile.css?v=1798165067">
+<link rel="stylesheet" href="games.css?v=1798165067">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.mp{padding:0 max(4vw,16px) 64px}
@@ -339,6 +339,7 @@ details.how p{margin-top:6px}
 .mu-g b{display:block;font-size:16px}.mu-g small{display:block;color:var(--mute);font-size:12px}.mu-g p{font-size:13px;margin-top:4px}
 .mu .vs{font-family:Anton,Impact,sans-serif;font-size:22px;color:var(--lav);padding-top:2px}
 .mu .note{margin-top:8px}
+.hm{list-style:none;margin:0;padding:0;display:grid;gap:10px}.hm li{border:1px solid var(--rule);border-radius:12px;padding:12px}.hm p{font-size:15px;line-height:1.5;margin:0}.hm small{display:block;color:var(--mute);font-size:12px;margin-top:6px}
 svg.bins,svg.xgc{width:100%;max-width:440px;height:auto;display:block;margin-top:8px;font:700 10px Inter,sans-serif;fill:var(--mute)}
 svg .gl{stroke:var(--rule);stroke-width:1}
 svg .bf{fill:light-dark(#2f1857,#c3b2ff)}svg .ba{fill:#ff5c6c;opacity:.75}
@@ -437,9 +438,9 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
 .sw-ax{position:absolute;bottom:0;transform:translateX(-50%);font:700 10.5px Inter,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
 .sw-sub{position:absolute;width:2px;height:9px;opacity:.6;transform:translateX(-50%)}.sw-sub.h{top:77px}.sw-sub.a{top:88px}
 .sw-cd{position:absolute;width:7px;height:10px;border-radius:1.5px;background:#f2c200;transform:translateX(-50%);box-shadow:0 0 0 1px #0000001f}.sw-cd.rd{background:#d93025}.sw-cd.h{top:66px}.sw-cd.a{top:98px}
-.sw-g{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);gap:2px;white-space:nowrap}
+.sw-g{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);gap:2px;white-space:nowrap}
 .sw-g b{display:grid;place-items:center;min-width:30px;height:20px;padding:0 5px;border-radius:10px;background:var(--c);color:var(--i);font:800 11px Inter,sans-serif;font-variant-numeric:tabular-nums}
-.sw-g em{font:700 11px Inter,sans-serif;font-style:normal;color:var(--ink)}
+.sw-g em{font:700 11px Inter,sans-serif;font-style:normal;color:var(--ink);background:var(--card,#fff);padding:0 2px;border-radius:3px}
 .sw-g.h{flex-direction:column-reverse}
 .sw-st{position:absolute;width:2px;transform:translateX(-50%)}
 .sw-g.l{transform:translateX(-12px);align-items:flex-start}.sw-g.r{transform:translateX(calc(-100% + 12px));align-items:flex-end}
@@ -457,19 +458,18 @@ details.prefull[open]>summary{margin-bottom:16px}
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="opf.png" alt="Overplay" width="300" height="96"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
       <a href="competition">Competitions</a>
-      <a href="rating">Rating</a>
       <a href="players">Players</a>
       <a href="games">Games</a>
+      <a href="studio">Studio</a>
       <a href="blog">Blog</a>
       <a href="engine">Engine</a>
-      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a href="overworld">Overworld</a>
       <a class="cta" href="about#collaborate">Work with us</a>
-      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <div class="me"><a class="join" href="account#signup">Sign up</a><a class="acct" href="account" id="acctlink">Sign in</a></div>
     </div>
   </div>
 </nav>
@@ -486,19 +486,19 @@ details.prefull[open]>summary{margin-bottom:16px}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797925209"></script>
-<script src="acct.js?v=1797966900"></script>
-<script src="back.js?v=1797925209"></script>
-<script src="pro.js?v=1797925209"></script>
-<script src="live.js?v=1797966900"></script>
-<script src="follow.js?v=1797925209"></script>
+<script src="games.js?v=1798165067"></script>
+<script src="acct.js?v=1798165067"></script>
+<script src="back.js?v=1798165067"></script>
+<script src="pro.js?v=1798165067"></script>
+<script src="live.js?v=1798165067"></script>
+<script src="follow.js?v=1798165067"></script>
 <script>
 
 const { esc } = OP;
 const $ = id => document.getElementById(id);
 const ID = +(new URLSearchParams(location.search).get("id") || 0);
 const DONE = ["FT", "AET", "PEN"], LIVE = ["1H", "HT", "2H", "ET", "BT", "P", "LIVE", "INT"], OFF = ["PST", "CANC", "ABD", "SUSP", "AWD", "WO"];
-const CSH = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "tur.1": "Süper Lig", "gre.1": "Super League Greece", "bra.1": "Brasileirão Série A", "arg.1": "Liga Profesional", "usa.1": "Major League Soccer", "mex.1": "Liga MX", "col.1": "Primera A", "uru.1": "Primera División Uruguay", "ind.1": "Indian Super League", "blr.1": "Belarusian Premier League", "est.1": "Meistriliiga", "fro.1": "Betri deildin", "isl.1": "Besta deild", "irl.1": "League of Ireland Premier Division", "kos.1": "Kosovo Superliga", "lux.1": "BGL Ligue", "mkd.1": "Macedonian First League", "mlt.1": "Maltese Premier League", "mda.1": "Moldovan Super Liga", "mne.1": "Montenegrin First League", "nir.1": "NIFL Premiership", "smr.1": "Campionato Sammarinese", "wal.1": "Cymru Premier", "cze.1": "Chance Liga", "nor.1": "Eliteserien", "pol.1": "Ekstraklasa", "den.1": "Danish Superliga", "aut.1": "Austrian Bundesliga", "sui.1": "Swiss Super League", "sco.1": "Scottish Premiership", "swe.1": "Allsvenskan", "isr.1": "Ligat ha'Al", "cyp.1": "Cypriot First Division", "cro.1": "SuperSport HNL", "srb.1": "Serbian SuperLiga", "hun.1": "Hungarian NB I", "ukr.1": "Ukrainian Premier League", "svn.1": "Slovenian PrvaLiga", "svk.1": "Slovak Niké liga", "rou.1": "Romanian SuperLiga", "aze.1": "Azerbaijan Premier League", "bul.1": "Bulgarian First League", "kaz.1": "Kazakhstan Premier League", "bih.1": "Premijer Liga BiH", "arm.1": "Armenian Premier League", "lva.1": "Virslīga", "alb.1": "Kategoria Superiore", "ltu.1": "A Lyga", "fin.1": "Veikkausliiga", "geo.1": "Erovnuli Liga", "gib.1": "Gibraltar Football League", "and.1": "Primera Divisió", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League", "ita.2": "Serie B", "ger.2": "2. Bundesliga", "fra.2": "Ligue 2", "ksa.1": "Saudi Pro League", "jpn.1": "J1 League", "eng.fa": "FA Cup", "eng.league_cup": "EFL Cup", "esp.copa_del_rey": "Copa del Rey", "ger.dfb_pokal": "DFB-Pokal", "ita.coppa_italia": "Coppa Italia", "fra.coupe_de_france": "Coupe de France", "conmebol.libertadores": "Copa Libertadores", "conmebol.sudamericana": "Copa Sudamericana", "eng.3": "League One", "eng.4": "League Two", "eng.5": "National League", "esp.3.1": "Primera Federación Group 1", "esp.3.2": "Primera Federación Group 2", "ita.3.1": "Serie C Girone A", "ita.3.2": "Serie C Girone B", "ita.3.3": "Serie C Girone C", "ger.3": "3. Liga", "ned.2": "Eerste Divisie", "por.2": "Liga Portugal 2", "bel.2": "Challenger Pro League", "tur.2": "TFF 1. Lig", "cze.2": "Czech FNL", "nor.2": "Norwegian 1st Division", "pol.2": "I Liga", "den.2": "Danish 1st Division", "aut.2": "Austrian 2. Liga", "sui.2": "Challenge League", "sco.2": "Scottish Championship", "sco.3": "Scottish League One", "swe.2": "Superettan", "bra.2": "Brasileirão Série B", "arg.2": "Primera Nacional", "usa.2": "USL Championship", "mex.2": "Liga de Expansión MX", "jpn.2": "J2 League" };
+const CSH = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "tur.1": "Süper Lig", "gre.1": "Super League Greece", "bra.1": "Brasileirão Série A", "arg.1": "Liga Profesional", "usa.1": "Major League Soccer", "mex.1": "Liga MX", "col.1": "Primera A", "uru.1": "Primera División Uruguay", "ind.1": "Indian Super League", "blr.1": "Belarusian Premier League", "est.1": "Meistriliiga", "fro.1": "Betri deildin", "isl.1": "Besta deild", "irl.1": "League of Ireland Premier Division", "kos.1": "Kosovo Superliga", "lux.1": "BGL Ligue", "mkd.1": "Macedonian First League", "mlt.1": "Maltese Premier League", "mda.1": "Moldovan Super Liga", "mne.1": "Montenegrin First League", "nir.1": "NIFL Premiership", "smr.1": "Campionato Sammarinese", "wal.1": "Cymru Premier", "cze.1": "Chance Liga", "nor.1": "Eliteserien", "pol.1": "Ekstraklasa", "den.1": "Danish Superliga", "aut.1": "Austrian Bundesliga", "sui.1": "Swiss Super League", "sco.1": "Scottish Premiership", "swe.1": "Allsvenskan", "isr.1": "Ligat ha'Al", "cyp.1": "Cypriot First Division", "cro.1": "SuperSport HNL", "srb.1": "Serbian SuperLiga", "hun.1": "Hungarian NB I", "ukr.1": "Ukrainian Premier League", "svn.1": "Slovenian PrvaLiga", "svk.1": "Slovak Niké liga", "rou.1": "Romanian SuperLiga", "aze.1": "Azerbaijan Premier League", "bul.1": "Bulgarian First League", "kaz.1": "Kazakhstan Premier League", "bih.1": "Premijer Liga BiH", "arm.1": "Armenian Premier League", "lva.1": "Virslīga", "alb.1": "Kategoria Superiore", "ltu.1": "A Lyga", "fin.1": "Veikkausliiga", "geo.1": "Erovnuli Liga", "gib.1": "Gibraltar Football League", "and.1": "Primera Divisió", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League", "ita.2": "Serie B", "ger.2": "2. Bundesliga", "fra.2": "Ligue 2", "ksa.1": "Saudi Pro League", "jpn.1": "J1 League", "eng.fa": "FA Cup", "eng.league_cup": "EFL Cup", "esp.copa_del_rey": "Copa del Rey", "ger.dfb_pokal": "DFB-Pokal", "ita.coppa_italia": "Coppa Italia", "fra.coupe_de_france": "Coupe de France", "conmebol.libertadores": "Copa Libertadores", "conmebol.sudamericana": "Copa Sudamericana", "eng.3": "League One", "eng.4": "League Two", "eng.5": "National League", "esp.3.1": "Primera Federación Group 1", "esp.3.2": "Primera Federación Group 2", "ita.3.1": "Serie C Girone A", "ita.3.2": "Serie C Girone B", "ita.3.3": "Serie C Girone C", "ger.3": "3. Liga", "ned.2": "Eerste Divisie", "por.2": "Liga Portugal 2", "bel.2": "Challenger Pro League", "tur.2": "TFF 1. Lig", "cze.2": "Czech FNL", "nor.2": "Norwegian 1st Division", "pol.2": "I Liga", "den.2": "Danish 1st Division", "aut.2": "Austrian 2. Liga", "sui.2": "Challenge League", "sco.2": "Scottish Championship", "sco.3": "Scottish League One", "swe.2": "Superettan", "bra.2": "Brasileirão Série B", "arg.2": "Primera Nacional", "usa.2": "USL Championship", "mex.2": "Liga de Expansión MX", "jpn.2": "J2 League", "ned.knvb_beker": "KNVB Beker", "por.taca_de_portugal": "Taça de Portugal", "por.taca_da_liga": "Taça da Liga", "bel.belgian_cup": "Belgian Cup", "tur.turkish_cup": "Turkish Cup", "gre.greek_cup": "Greek Cup", "cze.czech_cup": "Czech Cup", "nor.norwegian_cup": "Norwegian Cup", "pol.polish_cup": "Polish Cup", "den.danish_cup": "Danish Cup", "aut.austrian_cup": "ÖFB-Cup", "sui.swiss_cup": "Swiss Cup", "sco.scottish_cup": "Scottish Cup", "sco.league_cup": "Scottish League Cup", "swe.svenska_cupen": "Svenska Cupen", "isr.state_cup": "Israel State Cup", "cyp.cypriot_cup": "Cypriot Cup", "cro.croatian_cup": "Croatian Cup", "srb.serbian_cup": "Serbian Cup", "hun.magyar_kupa": "Magyar Kupa", "ukr.ukrainian_cup": "Ukrainian Cup", "svn.slovenian_cup": "Slovenian Cup", "svk.slovak_cup": "Slovak Cup", "rou.cupa_romaniei": "Cupa României", "aze.azerbaijan_cup": "Azerbaijan Cup", "bul.bulgarian_cup": "Bulgarian Cup", "kaz.kazakhstan_cup": "Kazakhstan Cup", "bih.bosnian_cup": "Bosnian Cup", "arm.armenian_cup": "Armenian Cup", "lva.latvian_cup": "Latvian Cup", "alb.albanian_cup": "Albanian Cup", "ltu.lithuanian_cup": "Lithuanian Cup", "fin.finnish_cup": "Finnish Cup", "geo.david_kipiani_cup": "David Kipiani Cup", "and.copa_constitucio": "Copa Constitució", "blr.belarusian_cup": "Belarusian Cup", "est.estonian_cup": "Estonian Cup", "fro.logmanssteypid": "Løgmanssteypið", "isl.icelandic_cup": "Icelandic Cup", "irl.fai_cup": "FAI Cup", "kos.kosovar_cup": "Kosovar Cup", "lux.luxembourg_cup": "Luxembourg Cup", "mkd.macedonian_cup": "Macedonian Cup", "mlt.fa_trophy": "Maltese FA Trophy", "mda.moldovan_cup": "Moldovan Cup", "mne.montenegrin_cup": "Montenegrin Cup", "nir.irish_cup": "Irish Cup", "nir.league_cup": "NI League Cup", "smr.coppa_titano": "Coppa Titano", "wal.welsh_cup": "Welsh Cup", "bra.copa_do_brasil": "Copa do Brasil", "arg.copa_argentina": "Copa Argentina", "usa.open_cup": "US Open Cup", "col.copa_colombia": "Copa Colombia", "uru.copa_uruguay": "Copa Uruguay", "ksa.kings_cup": "King's Cup", "jpn.emperors_cup": "Emperor's Cup", "jpn.league_cup": "J.League Cup" };
 const POS = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
 const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
 const CRU = t => t.cr ? `crests/${Number(t.id)}.png` : `https://media.api-sports.io/football/teams/${Number(t.id)}.png`;
@@ -529,6 +529,7 @@ function when(ts, long) {
 
 function notFound(msg) {
   $("sb").innerHTML = `<h1 class="sr">Match</h1>`;
+  $("sb").innerHTML = `<h1 class="nfh">Match not found</h1>`; document.title = "Match not found | Overplay";
   $("body").innerHTML = `<div class="empty2">${msg} <a href="competition#matches">See all matches</a></div>`;
 }
 if (!ID) notFound("No match was chosen.");
@@ -613,8 +614,27 @@ function stickyBar() {  // compact score bar above the tabs once the big score h
   sbObs = new IntersectionObserver(es => es.forEach(e => $("stk").classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top < 100)), { rootMargin: "-78px 0px 0px 0px" });
   sbObs.observe($("sb"));
 }
+/* the provider's event list against the final score: a goal the referee cancelled stays in the list without a player, a shoot-out is counted as goals,
+   and small cups send no events at all. Only what agrees with the score is shown as a goal. */
+function tidy(d) {
+  if (!d || d.hg == null || !d.ev) return d;
+  const isG = e => e[0] === "g" && !/Missed/.test(e[5] || ""), sc = [d.hg, d.ag], drop = new Set();
+  [0, 1].forEach(s => {
+    const g = d.ev.filter(e => isG(e) && e[2] === s); let k = g.length - sc[s]; if (k <= 0) return;
+    const off = e => d.ev.some(v => v[0] === "v" && v[2] === s && /cancel|disallow/i.test(v[5] || "") && Math.abs(v[1] - e[1]) <= 3);
+    const take = l => l.forEach(e => { if (k > 0 && !drop.has(e)) { drop.add(e); k--; } });
+    if (d.st === "PEN") take(g.filter(e => e[1] >= 90 && /Penalty/.test(e[5] || "")).reverse());
+    take(g.filter(e => e[3] == null && off(e))); take(g.filter(e => e[3] == null)); take(g.filter(off));
+  });
+  if (drop.size) d.ev = d.ev.filter(e => !drop.has(e));
+  const G = d.ev.filter(isG);
+  d.full = G.length === d.hg + d.ag;  // every goal is known
+  if (!d.full && !G.length) d.ht = null; else if (drop.size && d.full) d.ht = [0, 1].map(s => G.filter(e => e[2] === s && e[1] < 46).length);
+  return d;
+}
 function show(d) {
-  D = d; pp = d.pp || {};
+  D = tidy(d); pp = d.pp || {};
+  if (d.lu) d.lu = d.lu.map(l => l && l.xi && l.xi.length ? l : null);
   header();
   if (d.pred) { upcomingPage(); if (window.OPLIVE && OPLIVE.get(ID)) applyLive(OPLIVE.get(ID)); return; }
   D.rep = true;  // the full report (daily pipeline): final ratings; live data no longer changes this page
@@ -656,16 +676,18 @@ function potm() {
   if (!ps.length) return null;
   return ps.slice().sort((a, b) => b.r - a.r || b.min - a.min)[0];
 }
+// who won the shoot-out: "Excelsior won 4–2 on penalties"
+const pkw = d => { const p = d.st === "PEN" && d.pen; return p && p[0] !== p[1] ? `${p[0] > p[1] ? d.h.n : d.a.n} won ${Math.max(...p)}–${Math.min(...p)} on penalties` : ""; };
 // short neutral recap from the facts on this page (rules, no AI, no betting words)
 function recap() {
   const d = D, H = d.h.n, A = d.a.n, fh = d.hg || 0, fa = d.ag || 0, gl = goalsFlow(), on = d.prov && d.lv && OPLIVE.isLive(d.lv), T = [];
   if (on) T.push(`${H} ${fh}–${fa} ${A} (${OPLIVE.label(d.lv)}).`);
-  else if (fh === fa) T.push(`${H} and ${A} drew ${fh}–${fa}${d.v ? " at " + d.v : ""}.`);
+  else if (fh === fa) T.push(`${H} and ${A} drew ${fh}–${fa}${d.v ? " at " + d.v : ""}${pkw(d) ? "; " + pkw(d) : ""}.`);
   else T.push(fh > fa ? `${H} beat ${A} ${fh}–${fa}${d.v ? " at " + d.v : ""}.` : `${A} won ${fa}–${fh} away at ${H}.`);
-  if (gl.length) {
+  if (gl.length && (D.full !== false || on)) {
     const o = gl[0];
     T.push(`${pn(o.id) ? pn(o.id) + " opened the scoring" : (o.s ? A : H) + " scored first"} ${atMin(o.m)}${d.ht && !on && gl.length > 1 ? `, and it was ${d.ht[0]}–${d.ht[1]} at half time` : ""}.`);
-  } else if (!on) T.push("Neither side scored.");
+  } else if (!on && !(fh + fa)) T.push("Neither side scored.");
   (d.ev || []).filter(e => e[0] === "c" && /Red|second yellow/i.test(e[5])).slice(0, 2).forEach(e => T.push(`${pn(e[3]) || (e[2] ? A : H) + " had a player"} sent off ${atMin(e[1])}.`));
   const xg = statData().xg;
   if (xg && xg[0] != null && xg[1] != null) T.push(`Expected goals ${Number(xg[0]).toFixed(2)}–${Number(xg[1]).toFixed(2)}.`);
@@ -719,10 +741,10 @@ function summary() {
   rows.push(`<li class="div">${on ? "Now · " + esc(OPLIVE.label(d.lv)) : d.st === "AET" ? "After extra time" : d.st === "PEN" ? "Penalties " + (d.pen ? d.pen[0] + "–" + d.pen[1] : "") : "Full time"} ${d.hg}–${d.ag}</li>`);
   if (on) rows.reverse();  // live: newest first
   const tog = nsub ? `<button type="button" class="tgl" aria-pressed="${SHOWSUBS}" onclick="opSubs()">${SHOWSUBS ? "Hide substitutions" : `Show substitutions (${nsub})`}</button>` : "";
-  const mom = `<section class="card mom"><div class="ch2"><h2>Key moments</h2>${tog}</div>${ev.length || on ? `<ul class="tl${SHOWSUBS ? " all" : ""}">${rows.join("")}</ul>` : `<p class="note">No match events recorded.</p>`}</section>`;
+  const mom = `<section class="card mom"><div class="ch2"><h2>Key moments</h2>${tog}</div>${ev.length || on ? `<ul class="tl${SHOWSUBS ? " all" : ""}">${rows.join("")}</ul>` : `<p class="note">${d.hg + d.ag ? "The goalscorers of this match are not in our data." : "No cards or substitutions are in our data for this match."}</p>`}</section>`;
   // 3. headline stats
   const st = fullStats() ? `<section class="card hst"><h2>Headline stats</h2>${keyStats()}<p class="note"><a class="plk" ${goTab("stats")}><b>All stats →</b></a></p></section>`
-    : `<section class="card hst"><h2>Match data</h2>${cardsLine()}<p class="note">Our licensed data provider covers goals, cards, substitutions and line-ups for ${esc(d.cn || "this competition")}, but not shots, possession or player statistics, so there are no team stats or player ratings for this match.</p></section>`;
+    : `<section class="card hst"><h2>Match data</h2>${cardsLine()}<p class="note">${(d.ev || []).length ? "Our data provider sent the goals, cards and substitutions of this match, but no shots, possession or player statistics, so there are no team stats or player ratings." : "Our data provider sent only the score of this match: no goals by name, cards, statistics or player ratings."}</p></section>`;
   // 4. the public pre-match estimate, clearly labelled as made before kick-off
   let pre = "";
   if (d.prov && d.pred) pre = `<section class="card pre"><div class="ptags"><span class="ptime pr">Before kick-off</span></div><h2>Overplay estimate</h2>${probBar(d.pred.p)}${d.line ? `<p class="note">${esc(d.line)}</p>` : ""}</section>`;
@@ -958,6 +980,8 @@ function fillPro() {
 }
 // one section of the analysis at a time: a row of section pills under the heading instead of a long wall of cards
 let PSEC = "";
+const PTAB = { "Match in brief": "The match", "How the game swung": "The match", "Chance quality": "Chances and numbers", "Standout numbers": "Chances and numbers", "Key performers": "Players", "Above and below their level": "Players", "Substitutes' impact": "Players", "Expected before kick-off": "Before kick-off",
+  "Match simulation": "The match", "Key matchups": "The match", "How they match up": "The match", "Likely XIs and their strength": "Line-ups", "Formations": "Line-ups", "Players to watch": "Players", "Top Overplay ratings this season": "Players", "Game-state profile": "Form", "Form beyond results": "Form", "Fatigue": "Form", "Head to head": "History and referee", "Referee": "History and referee" };
 function proSections(el) {
   const kids = [...el.children].filter(c => !c.classList.contains("prohead"));
   if (kids.length < 4) return;
@@ -968,7 +992,9 @@ function proSections(el) {
     const t = h ? ([...h.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("").trim() || h.textContent.trim()) : "More";
     groups.push({ t: t.replace(/^(The|What we expected) /, m => m === "The " ? "" : "Expected ").replace(/^./, x => x.toUpperCase()), els: [c] });
   });
-  if (groups.length < 3) return;
+  // cards that answer one question share one tab, so every tab is a full page and all tabs fit on the screen
+  for (let i = 0; i < groups.length; i++) { const t = PTAB[groups[i].t] || groups[i].t, j = groups.findIndex(g => g.t === t && g !== groups[i]); if (j >= 0 && j < i) { groups[j].els.push(...groups[i].els); groups.splice(i--, 1); } else groups[i].t = t; }
+  if (groups.length < 2) return;
   if (!groups.some(g => g.t === PSEC)) PSEC = groups[0].t;
   const nav = document.createElement("div"); nav.className = "pnav"; nav.setAttribute("role", "tablist"); nav.setAttribute("aria-label", "Analysis sections");
   nav.innerHTML = groups.map((g, i) => `<button type="button" role="tab" data-ps="${i}" aria-pressed="${g.t === PSEC}">${esc(g.t)}</button>`).join("");
@@ -1008,7 +1034,7 @@ function teaser() {
     : ph === "live" ? "Made before kick-off, frozen while the match is played: simulation, likely XIs, key matchups and players to watch. The post-match analysis follows at full time."
     : "Simulation, likely XIs, key matchups, form and players to watch, frozen at kick-off.";
   const link = $("tabs") && !$("tabs").hidden && document.querySelector("[data-t=ana]") ? `<a class="plk" ${goTab("ana")}><b>${PRO ? "Open the analysis →" : "See what is inside →"}</b></a>` : "";
-  return `<section class="card prot"><h2>${title} <span class="tag">OverPRO</span></h2><p class="note" style="margin-top:0">${what}</p><div class="protf">${link}${PRO ? "" : `<a class="pbtn sm" href="account#upgrade">Get OverPRO</a>`}</div></section>`;
+  return `<section class="card prot"><h2>${title} <span class="tag">OverPRO</span></h2><p class="note" style="margin-top:0">${what}</p><div class="protf">${link}${PRO ? "" : window.OP_PRO && OP_PRO.get ? OP_PRO.get("pbtn sm") : ""}</div></section>`;
 }
 function locked() {
   const ph = phase();
@@ -1019,7 +1045,8 @@ function locked() {
   const sub = isPost ? "Built after full time from the final match data, followed by the pre-match simulation we made before kick-off and how it compared."
     : ph === "live" ? "Made before kick-off and frozen at kick-off. At full time it is joined by the post-match analysis."
     : "The full Overplay breakdown of this match, built from every match both teams have played this season, and frozen at kick-off.";
-  return `<section class="lock"><div class="lock-in"><div class="ptags"><span class="tag">OverPRO</span><span class="ptime ${isPost ? "po" : "pr"}">${isPost ? "After full time" : "Before kick-off"}</span></div><h2>${title}</h2><p>${sub}</p><ul>${(isPost ? post : pre).map(t => `<li>${t}</li>`).join("")}</ul><a class="pbtn" href="account#upgrade">Get OverPRO</a></div></section>`;
+  let first = ""; try { first = isPost ? briefCard(null) : D.pred ? `<section class="card pre"><h2>Who might win</h2>${probBar(D.pred.p)}<p class="txt">${esc(D.line || "")}</p></section>` : ""; } catch (e) { console.warn(e); }
+  return first + `<section class="lock"><div class="lock-in"><div class="ptags"><span class="tag">OverPRO</span><span class="ptime ${isPost ? "po" : "pr"}">${isPost ? "After full time" : "Before kick-off"}</span></div><h2>${first ? (isPost ? "The rest of the analysis" : "Why we think so") : title}</h2><p>${sub}</p><ul>${(isPost ? post : pre).map(t => `<li>${t}</li>`).join("")}</ul>${window.OP_PRO && OP_PRO.get ? OP_PRO.get("pbtn") : ""}</div></section>`;
 }
 
 /* ---------- post-match analysis (from the match data on this page: D.ev, D.stats, D.pl, D.lu) ---------- */
@@ -1049,21 +1076,15 @@ function avgOf(pid, s, P1, P2) {  // season average before this match (from the 
   for (const P of [P1, P2]) { const a = P && P.avg && P.avg[s]; if (a && a[String(pid)]) return a[String(pid)]; }
   return null;
 }
-function postAnalysis(P, pre) {
-  const d = D, C = tcol(), H = d.h.n, A = d.a.n, fh = d.hg || 0, fa = d.ag || 0, X = evIndex();
-  const win = fh > fa ? 0 : fa > fh ? 1 : -1, gl = goalsFlow();
-  const xg = sv2("xg"), sh = sv2("sh"), sot = sv2("sot"), poss = sv2("poss");
-  const pl = (d.pl || []).filter(p => p.r != null && p.min >= 10);
-  const out = [];
-  const sub = d.prov ? "Built after full time from the live match data: statistics, events and live Overplay ratings. Ratings stay provisional until our next update, when this analysis is rebuilt from the final data."
-    : "Built after full time from the final match statistics, events and Overplay ratings. Every number below is from the match itself.";
-  out.push(proHead("post", sub));
-
+/* what happened, in one paragraph and the main numbers: also the piece of the analysis that everybody can read */
+function briefCard(pre) {
+  const d = D, H = d.h.n, A = d.a.n, fh = d.hg || 0, fa = d.ag || 0, X = evIndex(), win = fh > fa ? 0 : fa > fh ? 1 : -1, gl = goalsFlow();
+  const xg = sv2("xg"), sh = sv2("sh"), sot = sv2("sot"), poss = sv2("poss"), pl = (d.pl || []).filter(p => p.r != null && p.min >= 10);
   // --- the match in brief (template text from the facts above, no AI) ---
   const T = [], venue = d.v ? ` at ${d.v}` : "";
-  if (win < 0) T.push(`${H} and ${A} drew ${fh}–${fa}${venue}.`);
+  if (win < 0) T.push(`${H} and ${A} drew ${fh}–${fa}${venue}${pkw(d) ? "; " + pkw(d) : ""}.`);
   else T.push(`${win ? A : H} ${win ? "won" : "beat"} ${win ? `${fa}–${fh} at ${H}` : `${A} ${fh}–${fa}${venue}`}.`);
-  if (gl.length) {
+  if (gl.length && d.full !== false) {
     const o = gl[0], who = pn(o.id) || "";
     T.push(`${who ? who + " (" + (o.s ? A : H) + ")" : (o.s ? A : H)} opened the scoring ${atMin(o.m)}${/Own/.test(o.det) ? " with an own goal for " + (o.s ? A : H) : /Penalty/.test(o.det) ? " from the penalty spot" : ""}.`);
     if (d.ht && (gl.length > 1 || o.m >= 46)) T.push(`It was ${d.ht[0]}–${d.ht[1]} at half time${d.ht[0] + d.ht[1] < fh + fa ? `, ${fh + fa - d.ht[0] - d.ht[1]} goal${fh + fa - d.ht[0] - d.ht[1] > 1 ? "s" : ""} came after the break` : ", and the second half did not change the score"}.`);
@@ -1071,7 +1092,7 @@ function postAnalysis(P, pre) {
     if (back) T.push(`${win ? A : H} came from behind to win.`);
     const w = gl.find(g => g.k === "Winning goal");
     if (w && w.m >= 80 && gl.indexOf(w) === gl.length - 1) T.push(`The winner came late, ${atMin(w.m)}.`);
-  } else T.push("Neither side scored.");
+  } else if (!(fh + fa)) T.push("Neither side scored.");
   const reds = (d.ev || []).filter(e => e[0] === "c" && /Red|second yellow/i.test(e[5]));
   reds.forEach(e => { const at = [0, 0]; gl.forEach(g => { if (g.m <= e[1]) at[g.s]++; }); T.push(`${pn(e[3]) || "A " + (e[2] ? A : H) + " player"} was sent off ${atMin(e[1])} with the score ${at[0]}–${at[1]}.`); });
   if (xg[0] != null && xg[1] != null) {
@@ -1090,7 +1111,20 @@ function postAnalysis(P, pre) {
     T.push(`Before kick-off the Overplay simulation rated ${nm[sim.fav]} most likely (${pct(sim.p[sim.fav])})${sim.fav === y ? "; that is how it ended" : `; it ended differently, ${y === 1 ? "a draw" : "the " + nm[y]} had a ${pct(sim.p[y])} chance`}${rk ? `, and ${fh}–${fa} ${rk.rank ? `was the ${rk.rank === 1 ? "most likely" : ordn(rk.rank) + " most likely"} simulated scoreline (${(rk.p * 100).toFixed(1)}%)` : "was not among the six most likely simulated scorelines"}` : ""}.`);
   }
   const kpi = `<div class="kv pk"><div><small>Score</small><b>${fh}–${fa}</b>${d.ht ? `<span>Half time ${d.ht[0]}–${d.ht[1]}</span>` : ""}</div>${xg[0] != null ? `<div><small>Expected goals</small><b>${f2(xg[0])}–${f2(xg[1])}</b><span>${sim ? `Expected before: ${f2(sim.xg[0])}–${f2(sim.xg[1])}` : "From the match"}</span></div>` : ""}${sh[0] != null ? `<div><small>Shots</small><b>${sh[0]}–${sh[1]}</b>${sot[0] != null ? `<span>${sot[0]}–${sot[1]} on target</span>` : ""}</div>` : ""}${poss[0] != null ? `<div><small>Possession</small><b>${poss[0]}–${poss[1]}%</b></div>` : ""}</div>`;
-  out.push(sec("The match in brief", `${kpi}<p class="txt">${esc(T.join(" "))}</p><p class="note">Written by rules from the numbers on this page, not by AI.</p>`));
+  return sec("The match in brief", `${kpi}<p class="txt">${esc(T.join(" "))}</p><p class="note">Written by rules from the numbers on this page, not by AI.</p>`);
+}
+function postAnalysis(P, pre) {
+  const d = D, C = tcol(), H = d.h.n, A = d.a.n, fh = d.hg || 0, fa = d.ag || 0, X = evIndex();
+  const win = fh > fa ? 0 : fa > fh ? 1 : -1, gl = goalsFlow();
+  const xg = sv2("xg"), sh = sv2("sh"), sot = sv2("sot"), poss = sv2("poss");
+  const pl = (d.pl || []).filter(p => p.r != null && p.min >= 10);
+  const out = [];
+  const sub = d.prov ? "Built after full time from the live match data: statistics, events and live Overplay ratings. Ratings stay provisional until our next update, when this analysis is rebuilt from the final data."
+    : "Built after full time from the final match statistics, events and Overplay ratings. Every number below is from the match itself.";
+  out.push(proHead("post", sub));
+
+  out.push(briefCard(pre));
+  const sim = pre && pre.sim;
 
   // --- how the game swung ---
   out.push(sec("How the game swung", swingChart(gl, C) + periodChart(gl, C) + turnsList(gl)));
@@ -1198,12 +1232,28 @@ function swingChart(gl, C) {
   [0, 15, 30, 45, 60, 75, 90].concat(et ? [105, 120] : []).forEach(m => { h += `<span class="sw-ax" style="left:${X(m)}%">${m === 45 ? "HT" : m}</span>`; });
   ev.filter(e => e[0] === "s").forEach(e => { h += `<i class="sw-sub ${e[2] ? "a" : "h"}" style="left:${X(e[1])}%;background:${C[e[2]]}" title="Substitution ${minute(e[1])}"></i>`; });
   ev.filter(e => e[0] === "c").forEach(e => { const rd = /Red|second yellow/i.test(e[5]); h += `<i class="sw-cd ${e[2] ? "a" : "h"}${rd ? " rd" : ""}" style="left:${X(e[1])}%" title="${rd ? "Red" : "Yellow"} card ${minute(e[1])}${pn(e[3]) ? ", " + esc(pn(e[3])) : ""}"></i>`; });
-  const last = [-99, -99], row = [0, 0];
-  gl.forEach(x => {
-    const pos = +X(x.m); row[x.s] = pos - last[x.s] < 13 ? (row[x.s] + 1) % 2 : 0; last[x.s] = pos;
-    const al = pos > 82 ? " r" : pos < 12 ? " l" : "";
-    const st = row[x.s] ? 46 : 6, vp = x.s ? `top:${88 + st}px` : `bottom:calc(100% - ${86 - st}px)`;
-    h += `<i class="sw-st" style="left:${pos}%;top:${x.s ? 88 : 86 - st}px;height:${st}px;background:${C[x.s]}"></i><span class="sw-g ${x.s ? "a" : "h"}${al}" style="left:${pos}%;${vp};--c:${C[x.s]};--i:${ink(C[x.s])}"><b>${x.sc[0]}–${x.sc[1]}</b><em>${esc(short(pn(x.id)) || "Goal")} ${minute(x.m)}</em></span>`;
+  // two rows of goals per side; where goals are too close for every name, the minute stays and the name is in the list below
+  const W = innerWidth <= 640 ? innerWidth - 80 : Math.min(innerWidth, 1148) - 100, cut = new Set(), A = gl.map(x => {
+    const pos = +X(x.m), al = pos > 82 ? " r" : pos < 12 ? " l" : "", px = pos * W / 100, who = `${short(pn(x.id)) || "Goal"} ${minute(x.m)}`;
+    return { x, pos, al, px, who, span: w => al === " r" ? [px + 12 - w, px + 12] : al ? [px - 12, px - 12 + w] : [px - w / 2, px + w / 2] };
+  });
+  for (let go = 0; go <= gl.length; go++) {
+    const end = [[-99, -99], [-99, -99]], prev = [[], []]; let bad = false;
+    for (const [i, o] of A.entries()) {
+      const sp = o.span(cut.has(i) ? 31 : Math.max(31, o.who.length * 6.6)), e = end[o.x.s], pv = prev[o.x.s];
+      let rw = [0, 1].find(k => sp[0] > e[k] + 2);
+      if (rw === undefined) {  // no room: shorten this one, then its two neighbours, and lay out again
+        const c = [i, ...pv.slice(-2).reverse()].find(k => !cut.has(k));
+        if (c !== undefined && go < gl.length) { cut.add(c); bad = true; break; }
+        rw = e[0] <= e[1] ? 0 : 1;
+      }
+      e[rw] = Math.max(e[rw], sp[1]); pv.push(i); o.rw = rw; o.lab = cut.has(i) ? minute(o.x.m) : o.who;
+    }
+    if (!bad) break;
+  }
+  A.forEach(({ x, pos, al, who, lab, rw = 0 }) => {
+    const st = rw ? 46 : 6, vp = x.s ? `top:${88 + st}px` : `bottom:calc(100% - ${86 - st}px)`;
+    h += `<i class="sw-st" style="left:${pos}%;top:${x.s ? 88 : 86 - st}px;height:${st}px;background:${C[x.s]}"></i><span class="sw-g ${x.s ? "a" : "h"}${al}" title="${esc(who)}" style="left:${pos}%;${vp};--c:${C[x.s]};--i:${ink(C[x.s])}"><b>${x.sc[0]}–${x.sc[1]}</b><em>${esc(lab)}</em></span>`;
   });
   return `<div class="sw-t"><span style="color:${C[0]}">${CR(d.h)}${esc(d.h.n)}</span></div><div class="swing${gl.some(x => x.s === 1) ? "" : " noa"}" role="img" aria-label="Match timeline: goals, cards and substitutions">${h}</div><div class="sw-t"><span style="color:${C[1]}">${CR(d.a)}${esc(d.a.n)}</span></div><div class="lg sw"><span><i style="background:var(--mute);height:10px;width:10px;border-radius:50%"></i>Goal (score after it)</span><span><i style="background:#f2c200;width:7px;height:10px;border-radius:1px"></i>Yellow</span><span><i style="background:#d93025;width:7px;height:10px;border-radius:1px"></i>Red</span><span><i style="background:var(--mute);width:2px;height:10px"></i>Substitution</span></div>`;
 }
@@ -1221,7 +1271,7 @@ function periodChart(gl, C) {
   return `<small class="cap" style="margin-top:14px">Goals by period</small><div class="pch${g[0].some(Boolean) ? "" : " noh"}${g[1].some(Boolean) ? "" : " noa"}" role="img" aria-label="Goals by 15-minute period">${B.map((_, i) => col(i)).join("")}</div><div class="kv">${half(h1, "First half")}${half(h2, "Second half")}<div><small>Went ahead from level</small><b>${gl.filter(x => x.sc[x.s] - x.sc[1 - x.s] === 1).length}</b><span>goals that broke a level score</span></div></div>`;
 }
 function turnsList(gl) {
-  if (!gl.length) return `<p class="note">No goals: the score never moved.</p>`;
+  if (!gl.length) return `<p class="note">${(D.hg || 0) + (D.ag || 0) ? "The minutes of the goals are not in our data for this match." : "No goals: the score never moved."}</p>`;
   return `<small class="cap" style="margin-top:14px">Turning points</small><ul class="turns">${gl.map(g => `<li><span class="mn">${minute(g.m)}</span><span><b>${esc(g.k)}</b> · ${plink(g.id, esc(pn(g.id) || "Goal"))}${/Own/.test(g.det) ? " (own goal)" : /Penalty/.test(g.det) ? " (penalty)" : ""}${g.as && pn(g.as) ? `, assist ${plink(g.as, esc(pn(g.as)))}` : ""}<small>${esc(TN(g.s))} · ${g.sc[0]}–${g.sc[1]}</small></span></li>`).join("")}</ul>`;
 }
 
@@ -1231,9 +1281,9 @@ function probBar(p) {
   return `<div class="prob" role="img" aria-label="${esc(D.h.n)} ${pct(p[0])}, draw ${pct(p[1])}, ${esc(D.a.n)} ${pct(p[2])}"><div class="ph" style="flex:${w(p[0])}">${pct(p[0])}</div><div class="pd" style="flex:${w(p[1])}">${pct(p[1])}</div><div class="pa" style="flex:${w(p[2])}">${pct(p[2])}</div></div><div class="plab"><span>${esc(D.h.n)} win</span><span>Draw</span><span>${esc(D.a.n)} win</span></div>`;
 }
 function upcomingPage() {
-  const d = D, started = d.ts * 1000 < Date.now();
+  const d = D, started = d.ts * 1000 < Date.now(), done = DONE.indexOf(d.st) >= 0 && d.hg != null;
   $("tabs").hidden = true;
-  $("body").innerHTML = `<section class="card"><div class="ptags"><span class="ptime pr">Before kick-off</span></div><h2>Who might win <span class="tag">Overplay estimate</span></h2>${probBar(d.pred.p)}<p class="txt">${esc(d.line || "")}</p><p class="note">${d.pred.lu ? "With the confirmed starting line-ups." : "Based on each team's usual line-up; it updates when the starting line-ups are confirmed."}</p>${started ? `<p class="note">Made before kick-off; the result is not in yet.</p>` : ""}
+  $("body").innerHTML = `${done ? `<section class="card"><h2>Full time</h2><p class="txt">${esc(d.hg === d.ag ? `${d.h.n} and ${d.a.n} drew ${d.hg}–${d.ag}.` : d.hg > d.ag ? `${d.h.n} beat ${d.a.n} ${d.hg}–${d.ag}.` : `${d.a.n} won ${d.ag}–${d.hg} away at ${d.h.n}.`)}</p><p class="note">The full report, with everything our data has on this match, appears here after our next update.</p></section>` : ""}<section class="card"><div class="ptags"><span class="ptime pr">Before kick-off</span></div><h2>${done ? "What we expected" : "Who might win"} <span class="tag">Overplay estimate</span></h2>${probBar(d.pred.p)}<p class="txt">${esc(d.line || "")}</p><p class="note">${d.pred.lu ? "With the confirmed starting line-ups." : "Based on each team's usual line-up; it updates when the starting line-ups are confirmed."}</p>${done ? `<p class="note">Made before kick-off and not changed afterwards.</p>` : started ? `<p class="note">Made before kick-off; the result is not in yet.</p>` : ""}
   <details class="how"><summary>How the estimate works</summary><p>Our own model, built only from match data: every team's attack and defence rating, updated after each match from a blend of goals and expected goals and carried over from earlier seasons, the strength of each league (learnt from European matches, so cup ties between leagues are rated fairly), home advantage, and, once they are published, the starting line-ups against each team's usual XI. It is an estimate, not a certainty: football is low scoring and one moment can change a match.</p><p id="trk">${track()}</p></details></section><div id="pro"></div>`;
   loadPro();
 }
@@ -1275,12 +1325,14 @@ function liveMap() {
   if (!st.yc) st.yc = cnt(/yellow/i);
   if (!st.rc) st.rc = cnt(/red|second yellow/i);
   D.stats = st;
+  tidy(D); D.lu = D.lu.map(l => l && l.xi.length ? l : null);
   D.prov = true;
   return true;
 }
 // full team statistics (shots, possession...), not just the card count every match has
 function fullStats() { return !!(D && D.stats && Object.keys(D.stats).some(k => k !== "yc" && k !== "rc")); }
 function cardsLine() {
+  if (!(D && D.ev && D.ev.length)) return "";  // nothing was recorded: no "0 yellow cards"
   const s = (D && D.stats) || {}, yc = s.yc || [0, 0], rc = s.rc || [0, 0];
   const one = (i) => `${yc[i] || 0} yellow${rc[i] ? `, ${rc[i]} red` : ""}`;
   return `<p style="margin:0 0 6px"><b>Cards</b> · ${esc(D.h.n)} ${one(0)} · ${esc(D.a.n)} ${one(1)}</p>`;
@@ -1300,7 +1352,7 @@ function liveCard() {
   const on = OPLIVE.isLive(L), fin = OPLIVE.isDone(L);
   if (!on && !fin) { const old = $("livecard"); if (old) old.remove(); return; }
   const tl = OPLIVE.timeline(L, { newestFirst: on });
-  const html = `<h2>${on ? '<span class="lvdot" aria-hidden="true"></span>Live' : "Full time"} · ${esc(OPLIVE.label(L))}</h2>${tl || `<p class="note" style="margin-top:0">No goals or cards yet.</p>`}<p class="note">${on ? "Updates by itself, no need to reload. " : ""}The full report, with lineups, statistics and Overplay ratings, follows after our next update.</p>`;
+  const html = `<h2>${on ? '<span class="lvdot" aria-hidden="true"></span>Live · ' + esc(OPLIVE.label(L)) : "What happened"}</h2>${tl || `<p class="note" style="margin-top:0">No goals or cards yet.</p>`}<p class="note">${on ? "Updates by itself, no need to reload. " : ""}The full report, with lineups, statistics and Overplay ratings, follows after our next update.</p>`;
   let el = $("livecard");
   if (!el) { el = document.createElement("section"); el.className = "card"; el.id = "livecard"; el.setAttribute("aria-live", "polite"); $("body").prepend(el); }
   el.innerHTML = html;
@@ -1372,6 +1424,11 @@ function proPre(P) {
     const card = m => { const s = m.t === d.h.id ? 0 : 1, o = 1 - s, side = m.side === "C" ? "through the centre" : `down their ${m.side === "L" ? "left" : "right"}`;
       return `<div class="mu"><div class="mu-h">${esc(TN(s))} ${side}</div><div class="mu-g"><div><b>${pl2(m.at.id, m.at.n, m.at.pg)}</b><small>${esc(TN(s))}</small><p>${m.at.p90} chances made a 90 · ${m.at.kp} key passes, ${m.at.sh} shots, ${m.at.drs} dribbles won in ${m.at.min}'</p></div><span class="vs">v</span><div><b>${pl2(m.df.id, m.df.n, m.df.pg)}</b><small>${esc(TN(o))}</small><p>${m.df.p90} leaks a 90 · dribbled past ${m.df.drp}×, ${m.df.dl} duels lost in ${m.df.min}'</p></div></div><p class="note">${Math.round(m.share * 100)}% of ${esc(TN(s))}'s attacking actions come ${side}; ${Math.round(m.oleak * 100)}% of ${esc(TN(o))}'s defensive leaks are on that side.</p></div>`; };
     out.push(sec("Key matchups", `${mu.length ? `<div class="mus">${mu.map(card).join("")}</div>` : ""}${two(lanesBlock(0), lanesBlock(1))}<p class="note">Last five matches, from lineup positions and player statistics. Attacking actions: dribbles won, key passes and shots by midfielders and forwards. Leaks: times dribbled past and duels lost by defenders.</p>`));
+  }
+  const hm = P.hm;
+  if (hm && hm.notes && hm.notes.length) {
+    const eff = n => n.moved == null ? "Already part of each team's strength in our estimate." : n.moved ? `Moved our estimate by ${n.moved > 0 ? "+" : ""}${n.moved} points.` : "Did not move our estimate.";
+    out.push(sec("How they match up", `<ul class="hm">${hm.notes.map(n => `<li><p>${esc(n.t)}</p><small>${eff(n)}</small></li>`).join("")}</ul><p class="note">This season's league matches${hm.n ? ` (${esc(d.h.n)} ${hm.n[0]}, ${esc(d.a.n)} ${hm.n[1]})` : ""}, from lineup positions and player statistics. Sides come from where each starter lined up; full-backs and wingers count to their side. ${esc(hm.eff || "")}</p>`));
   }
   const gs = P.gs || [];
   if (gs[0] || gs[1]) {

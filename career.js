@@ -54,7 +54,7 @@
   const num = n => Number(n || 0).toLocaleString("en-GB");
   const plur = (n, w, p) => `${num(n)} ${n === 1 ? w : (p || w + "s")}`;
   // cal: 0 European season, 1 calendar year, a year > 1: calendar seasons before it, provider "end year" seasons from it (J1 2027 = 2026/27)
-  const label = (s, cal) => cal > 1 ? (s >= cal ? `${s - 1}/${String(s).slice(2)}` : String(s)) : cal ? String(s) : `${s}/${String(s + 1).slice(2)}`;
+  const label = (s, cal) => cal < 0 ? (s > -cal ? `${s}/${String(s + 1).slice(2)}` : String(s)) : cal > 1 ? (s >= cal ? `${s - 1}/${String(s).slice(2)}` : String(s)) : cal ? String(s) : `${s}/${String(s + 1).slice(2)}`;
   const crest = (id, local) => `<img src="${local ? `crests/${Number(id)}.png` : `https://media.api-sports.io/football/teams/${Number(id)}.png`}" alt="" loading="lazy" width="18" height="18">`;
   const files = get("data/files.json");
   const meta = files.then(l => l && l.includes("career_meta.json") ? get("data/career_meta.json") : null);

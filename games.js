@@ -1,7 +1,8 @@
 // Overplay games: shared helpers (data, crests, flags, player search, storage).
 window.OP = (() => {
-  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const crest = id => id > 0 ? `<img class="crest" src="https://media.api-sports.io/football/teams/${Number(id)}.png" alt="" loading="lazy">` : "";
+  const NMF = { "GO Ahead Eagles": "Go Ahead Eagles", "Europa Fc": "Europa FC", "Atletico DE Rafaela": "Atlético de Rafaela", "St Joseph S Fc": "St Joseph's FC" };  // spelling mistakes in the source data, corrected wherever a name is shown
+  const esc = s => (Object.hasOwn(NMF, s) ? NMF[s] : String(s ?? "")).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const crest = id => id > 0 ? `<img class="crest" src="crests/${Number(id)}.png" onerror="this.onerror=null;this.src='https://media.api-sports.io/football/teams/${Number(id)}.png'" alt="" loading="lazy">` : "";
   const flag = code => code ? `<img class="flag" src="https://flagcdn.com/${esc(code)}.svg" alt="" loading="lazy">` : "";
   // search-friendly form: no accents, letters that don't decompose spelled out (Ødegaard = odegaard, Groß = gross), curly quotes and hyphens evened out
   const LETTER = { "ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ı": "i", "’": "'", "‘": "'", "`": "'", "-": " " };
@@ -15,9 +16,24 @@ window.OP = (() => {
   let cache;
   // loadAll: every player in the bank (player pages, compare). load: the game pool, without the leagues kept out of the
   // games (games.json "xl": 1, comps_config.json "games": false: e.g. MLS, Liga MX, Brasileirão), so daily puzzles stay on our core leagues
-  const loadAll = () => cache || (cache = fetch("data/games.json").then(r => r.json()).then(d => d.players));
-  let gcache = null;
-  const load = () => gcache || (gcache = loadAll().then(ps => ps.filter(p => !p.xl)));
+  // the bank comes in two packed files (website/games_pack.py): the players of the daily games first, everybody else only where a page needs them
+  const unpack = o => {
+    const n = o.c[0][0] ? o.c[0][2].length : o.c[0][1].length, out = Array.from({ length: n }, () => ({}));
+    o.k.forEach((k, j) => {
+      const c = o.c[j]; if (c[0]) { for (let i = 0; i < n; i++) if (c[2][i] !== c[3]) out[i][k] = c[1][c[2][i]]; return; }
+      const gone = c[2] && c[2].length ? new Set(c[2]) : null; for (let i = 0; i < n; i++) if (c[2] ? !gone || !gone.has(i) : c[1][i] !== null) out[i][k] = c[1][i];
+    });
+    for (let i = 0; i < n; i++) { const x = out[i].x = {}; for (let j = 0; j < o.x.length; j++) { const v = o.xc[j][i]; if (v !== null) x[o.x[j]] = v; } }
+    return out;
+  };
+  const file = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); }), whole = () => file("data/games.json").then(d => d.players);
+  let gcache = null, core = null;
+  const coreFile = () => core || (core = file("data/gp-core.json").then(o => ({ at: o.at, n: o.n, p: unpack(o) })));
+  const load = () => gcache || (gcache = coreFile().then(o => o.p.slice(), () => loadAll().then(ps => ps.filter(p => !p.xl))));
+  function loadAll() { return cache || (cache = Promise.all([coreFile(), file("data/gp-rest.json").then(unpack)]).then(([o, rest]) => {
+    if (o.n !== o.p.length + rest.length) throw 0;   // the two files are from different days
+    const all = new Array(o.n); o.at.forEach((i, j) => { all[i] = o.p[j]; }); let j = 0; for (let i = 0; i < o.n; i++) if (!all[i]) all[i] = rest[j++]; return all;
+  }).catch(whole)); }
   const rnd = n => Math.floor(Math.random() * n);
   const pick = a => a[rnd(a.length)];
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -36,6 +52,7 @@ window.OP = (() => {
   }
   // autocomplete over a player list; onPick(player). opts.history: true adds former players and the full current squads
   // from data/history.json (loaded on the first search), "current" adds only this season's squad players
+  const NM = new WeakMap();
   function search(input, list, onPick, opts) {
     opts = opts || {};
     const ul = document.createElement("ul"); ul.hidden = true; ul.setAttribute("role", "listbox"); input.parentNode.append(ul);
@@ -50,7 +67,7 @@ window.OP = (() => {
     input.addEventListener("input", () => {
       const q = norm(input.value.trim()); sel = 0;
       // best matches first: whole name, then a word that starts with what was typed, then anything containing it
-      const rank = p => { const f = norm(p.full), n = norm(p.name); if (f === q || n === q) return 0; if ((" " + f).includes(" " + q) || (" " + n).includes(" " + q)) return 1; return f.includes(q) || n.includes(q) ? 2 : 9; };
+      const rank = p => { let k = NM.get(p); if (!k) NM.set(p, k = [norm(p.full), norm(p.name)]); const [f, n] = k; if (f === q || n === q) return 0; if ((" " + f).includes(" " + q) || (" " + n).includes(" " + q)) return 1; return f.includes(q) || n.includes(q) ? 2 : 9; };
       hits = q.length < 2 ? [] : list().map(p => [rank(p), p]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).slice(0, 8).map(x => x[1]);
       // former players (data/history.json): loaded on the first search, listed after current players with the same rank
       if (opts.history && q.length >= 2) {

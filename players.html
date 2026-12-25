@@ -25,9 +25,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797925209">
-<link rel="stylesheet" href="mobile.css?v=1797925209">
-<link rel="stylesheet" href="games.css?v=1797925209">
+<link rel="stylesheet" href="site.css?v=1798165067">
+<link rel="stylesheet" href="mobile.css?v=1798165067">
+<link rel="stylesheet" href="games.css?v=1798165067">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.px{padding:0 max(4vw,16px) 56px}
@@ -35,6 +35,7 @@ body.g{background:var(--paper);color:var(--ink)}
 .pxh{padding:26px 0 16px}
 .pxh h1{font:400 clamp(32px,4.4vw,48px)/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.01em}
 .pxh p{margin:10px 0 0;max-width:660px;color:var(--mute);font-size:15px;line-height:1.5}
+.pxh p{min-height:68px}#rows .ld td{height:2600px} /* room for the text and the list that arrive with the data */
 .pxh p b{color:var(--ink);font-weight:700}
 .pxh p a{color:var(--ink);text-underline-offset:3px}
 .bar1{display:flex;gap:10px;align-items:center}
@@ -118,7 +119,7 @@ a.club:hover span{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1100px){.pt .h1{display:none}.flt{grid-template-columns:repeat(3,minmax(0,1fr))}.flt .chk{grid-column:auto}}
 @media(max-width:900px){.pt .h2{display:none}.who small{display:flex}}
 @media(max-width:720px){
-  .pxh{padding:18px 0 12px}.pxh p{font-size:14px}
+  .pxh{padding:18px 0 12px}.pxh p{font-size:14px;min-height:105px}
   .fbtn{display:inline-flex}
   .flt{display:none;position:fixed;z-index:60;left:0;right:0;bottom:0;margin:0;max-height:86vh;overflow:auto;grid-template-columns:1fr 1fr;gap:14px 12px;padding:0 16px calc(16px + env(safe-area-inset-bottom));background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -12px 40px #07051a66}
   body.sheet .flt{display:grid}
@@ -144,26 +145,25 @@ a.club:hover span{text-decoration:underline;text-underline-offset:3px}
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="opf.png" alt="Overplay" width="300" height="96"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
       <a href="competition">Competitions</a>
-      <a href="rating">Rating</a>
       <a href="players" aria-current="page">Players</a>
       <a href="games">Games</a>
+      <a href="studio">Studio</a>
       <a href="blog">Blog</a>
       <a href="engine">Engine</a>
-      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a href="overworld">Overworld</a>
       <a class="cta" href="about#collaborate">Work with us</a>
-      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <div class="me"><a class="join" href="account#signup">Sign up</a><a class="acct" href="account" id="acctlink">Sign in</a></div>
     </div>
   </div>
 </nav>
 <main class="px">
   <div class="wrap">
     <header class="pxh">
-      <h1>Players</h1>
+      <div class="psh"><h1>Players</h1><nav class="psw" aria-label="Players and ratings"><a href="players" aria-current="page">All players</a><a href="rating">Best rated</a></nav></div>
       <p id="lede">Every player with an Overplay page this season, including the ones who have not played enough to appear on the <a href="rating">Rating</a> list. Browse them by country on <a href="nations">National teams</a>.</p>
     </header>
     <div class="bar1">
@@ -186,11 +186,11 @@ a.club:hover span{text-decoration:underline;text-underline-offset:3px}
     <div class="tw">
       <table class="pt">
         <thead><tr id="thr"></tr></thead>
-        <tbody id="rows"></tbody>
+        <tbody id="rows"><tr class="ld"><td></td></tr></tbody>
       </table>
     </div>
     <div class="pg" id="pg" hidden><button type="button" id="prev" aria-label="Previous page">‹</button><span id="pgi"></span><button type="button" id="next" aria-label="Next page">›</button></div>
-    <p class="key"><span class="rb g">7.2</span> Season rating: the player has 40% of his team's minutes in that competition, so he is ranked on the <a href="rating" style="color:inherit">Rating</a> page. <span class="rb x">6.8</span> Low minutes: the average of his match ratings so far, not ranked yet. With all competitions selected, each player shows his league numbers (or his most-played competition).</p>
+    <p class="key"><span class="rb g">7.2</span> Season rating: the player has 40% of the team's minutes in that competition and is ranked on the <a href="rating" style="color:inherit">Rating</a> page. <span class="rb x">6.8</span> Low minutes: the average of his match ratings so far, not ranked yet. With all competitions selected, each player shows his league numbers (or his most-played competition).</p>
   </div>
 </main>
 <footer class="band">
@@ -201,12 +201,12 @@ a.club:hover span{text-decoration:underline;text-underline-offset:3px}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797925209"></script>
-<script src="faces.js?v=1797925209"></script>
-<script src="acct.js?v=1797966900"></script>
-<script src="back.js?v=1797925209"></script>
-<script src="live.js?v=1797966900"></script>
-<script src="follow.js?v=1797925209"></script>
+<script src="games.js?v=1798165067"></script>
+<script src="faces.js?v=1798165067"></script>
+<script src="acct.js?v=1798165067"></script>
+<script src="back.js?v=1798165067"></script>
+<script src="live.js?v=1798165067"></script>
+<script src="follow.js?v=1798165067"></script>
 <script>
 
 {
@@ -264,7 +264,7 @@ function compute() {
     if (a1 != null && !(p.age != null && p.age <= a1)) continue;
     if (S.nat && p.fl !== S.nat) continue;
     if (S.ql && !s[6]) continue;
-    if (toks.length && !toks.every(t => p.hay.includes(t))) continue;
+    if (toks.length && !toks.every(t => hay(p).includes(t))) continue;
     out.push({ p, s });
   }
   const k = S.s, d = dirOf();
@@ -311,6 +311,7 @@ function counts() {
 function render(keepPage) {
   if (!keepPage) S.pg = "1";
   compute(); head(); rows(); counts(); writeHash();
+  const br = document.querySelector('.psw a[href^="rating"]'); if (br) br.setAttribute("href", "rating" + (S.c ? "#" + S.c.replace(/\./g, "-") : ""));  // the best rated of the league you are looking at
 }
 function syncForm() {
   $("q").value = S.q; $("comp").value = S.c; $("pos").value = S.pos; $("a0").value = S.a0; $("a1").value = S.a1; $("nat").value = S.nat; $("ql").checked = !!S.ql;
@@ -389,11 +390,12 @@ $("sdone").addEventListener("click", () => sheet(false));
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("sheet") && $("clubl").hidden) sheet(false); });
 addEventListener("hashchange", () => { if (!D) return; const before = JSON.stringify(S); readHash(); if (JSON.stringify(S) !== before) { syncForm(); render(true); } });
 
+const hay = p => p.hay || (p.hay = norm(p.n + " " + p.club));  // only made when somebody searches
 function setup() {
   COMP = D.comps; CLUBS = D.clubs; NATS = D.nats;
   P = D.p.map(([id, n, tid, fl, age, role, pos, st]) => {
     const club = (CLUBS[tid] || [""])[0];
-    return { id, n, tid, fl, age, role, pos, grp: ROLE_POS[role] || pos, st, club, hay: norm(n + " " + club) };
+    return { id, n, tid, fl, age, role, pos, grp: ROLE_POS[role] || pos, st, club, hay: "" };
   });
   const used = new Set(P.flatMap(p => p.st.map(s => s[0])));
   $("comp").innerHTML = `<option value="">All competitions</option>` + COMP.filter((c, i) => used.has(i)).map(c => `<option value="${esc(c[0])}">${esc(c[1])}</option>`).join("");
@@ -404,7 +406,7 @@ function setup() {
   $("nat").innerHTML = `<option value="">All nationalities</option>` + Object.keys(nc).filter(f => NATS[f]).sort((a, b) => NATS[a].localeCompare(NATS[b])).map(f => `<option value="${esc(f)}">${esc(NATS[f])} (${nc[f]})</option>`).join("");
   $("msort").innerHTML = COLS.flatMap(([k, l]) => { const nm = k === "n" ? "Name" : CTITLE[k] && k !== "pos" ? CTITLE[k] : l; return STRK.has(k) ? [[k + ":1", nm + " (A–Z)"], [k + ":-1", nm + " (Z–A)"]] : [[k + ":-1", nm + " (high to low)"], [k + ":1", nm + " (low to high)"]]; }).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
   const nq = P.filter(p => p.st.some(s => s[6])).length;
-  $("lede").innerHTML = `<b>${P.length.toLocaleString("en-GB")}</b> players across <b>${used.size}</b> competitions this season. The <a href="rating">Rating</a> page ranks the ${nq.toLocaleString("en-GB")} with 40% of their team's minutes; here you find everyone else too. Browse them by country on <a href="nations">National teams</a>. Updated ${esc(D.upd || "")}.`;
+  $("lede").innerHTML = `<b>${P.length.toLocaleString("en-GB")}</b> players with stats this season, from <b>${used.size}</b> of our 163 competitions. <b>${nq.toLocaleString("en-GB")}</b> of them play enough (40% of their team's minutes) for a place in the <a href="rating">Rating</a> list. Browse them by country on <a href="nations">National teams</a>. Updated ${esc(D.upd || "")}.`;
 }
 const mq = matchMedia("(max-width:720px)"), ph = () => { $("q").placeholder = mq.matches ? "Player or club" : "Search a player or club"; };
 ph(); mq.addEventListener ? mq.addEventListener("change", ph) : mq.addListener(ph);

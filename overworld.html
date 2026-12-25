@@ -25,9 +25,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797925209">
-<link rel="stylesheet" href="mobile.css?v=1797925209">
-<link rel="stylesheet" href="games.css?v=1797925209">
+<link rel="stylesheet" href="site.css?v=1798165067">
+<link rel="stylesheet" href="mobile.css?v=1798165067">
+<link rel="stylesheet" href="games.css?v=1798165067">
 <style>
 
 html:has(body.owp){overflow:hidden;overscroll-behavior:none;height:100%}
@@ -366,19 +366,18 @@ a.ow-row:hover b{color:#c3b2ff}
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="opf.png" alt="Overplay" width="300" height="96"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
       <a href="competition">Competitions</a>
-      <a href="rating">Rating</a>
       <a href="players">Players</a>
       <a href="games">Games</a>
+      <a href="studio">Studio</a>
       <a href="blog">Blog</a>
       <a href="engine">Engine</a>
-      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a href="overworld" aria-current="page">Overworld</a>
       <a class="cta" href="about#collaborate">Work with us</a>
-      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" aria-current="page" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <div class="me"><a class="join" href="account#signup">Sign up</a><a class="acct" href="account" id="acctlink">Sign in</a></div>
     </div>
   </div>
 </nav>
@@ -415,7 +414,7 @@ a.ow-row:hover b{color:#c3b2ff}
     <div>
       <button type="button" class="ow-x" data-x aria-label="Close">&#x2715;</button>
       <h2 id="owabt">About this data</h2>
-      <p>Overworld places a player only where his birthplace is certain. Updated 22 December 2026.</p>
+      <p>Overworld places a player only where his birthplace is certain. Updated 25 December 2026.</p>
       <h3>Birthplaces</h3>
       <ul>
         <li>A player is shown in a town when his Wikidata entry gives that place of birth and it matches the birth country (and town, where given) from API-Football; or when API-Football's birth town matches exactly one populated place of that name in that country on Wikidata.</li>
@@ -423,7 +422,7 @@ a.ow-row:hover b{color:#c3b2ff}
         <li>A few hand-checked corrections are shown with a note, for example a player who grew up in a town other than his birthplace.</li>
         <li>When the two sources name different towns in the same country no more than 30 km apart (often where he was born and where he grew up), he is shown at his Wikidata place of birth. When API-Football has no birth data at all, he is shown only if his Wikidata entry matches his full name, exact birth date and current club.</li>
         <li>Players whose birthplace is unclear (for example a town name shared by several places) are left off the map rather than guessed.</li>
-        <li>24,247 of 39,757 players in our database are placed. Search finds every player; those not on the map link to their player page.</li>
+        <li>25,739 of 48,230 players in our database are placed. Search finds every player; those not on the map link to their player page.</li>
       </ul>
       <h3>Places, clubs and stadiums</h3>
       <ul>
@@ -454,16 +453,16 @@ a.ow-row:hover b{color:#c3b2ff}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797925209"></script>
-<script src="faces.js?v=1797925209"></script>
-<script src="acct.js?v=1797966900"></script>
-<script src="back.js?v=1797925209"></script>
-<script src="live.js?v=1797966900"></script>
-<script src="follow.js?v=1797925209"></script>
+<script src="games.js?v=1798165067"></script>
+<script src="faces.js?v=1798165067"></script>
+<script src="acct.js?v=1798165067"></script>
+<script src="back.js?v=1798165067"></script>
+<script src="live.js?v=1798165067"></script>
+<script src="follow.js?v=1798165067"></script>
 <script>
 document.body.classList.add("owp");
 (function(){const n=document.querySelector("nav[aria-label=Main]");const s=()=>document.documentElement.style.setProperty("--navh",(n&&n.offsetParent!==null?n.offsetHeight:0)+"px");s();addEventListener("resize",s);})();
-window.OW_V="d5aaa51e38";
+window.OW_V="49404e8d85";
 (function start(){if(!window.maplibregl){return setTimeout(start,30)}
 /* Overworld (overworld): the football map of the world.
    MapLibre GL JS (self-hosted, vendor/maplibre) + OpenFreeMap vector tiles (OpenMapTiles schema, OpenStreetMap data).

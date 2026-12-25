@@ -25,9 +25,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797925209">
-<link rel="stylesheet" href="mobile.css?v=1797925209">
-<link rel="stylesheet" href="games.css?v=1797925209">
+<link rel="stylesheet" href="site.css?v=1798165067">
+<link rel="stylesheet" href="mobile.css?v=1798165067">
+<link rel="stylesheet" href="games.css?v=1798165067">
 <style>
 
 main.wd{padding:0}
@@ -52,18 +52,18 @@ body.wd-playing footer.band{display:none}
 .wm-map{box-sizing:border-box;position:relative;display:grid;grid-template-rows:auto auto;border-radius:20px;background:radial-gradient(120% 90% at 50% 20%,#1d1446,#0b0722 70%);border:2px solid #2c1d57;overflow:hidden;min-width:0}
 .wm-map.on{border-color:var(--lav);box-shadow:0 0 0 4px #c3b2ff22}
 .wm-n{background:#2a1d5c!important;color:var(--lav)!important}
-.wm-chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:2px 0 4px;margin:0 52px}
+.wm-chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;padding:2px 0 4px;margin:0}
 .wm-chips::-webkit-scrollbar{display:none}
-.wm-chip{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr;justify-items:center;align-items:center;gap:4px;padding:7px 3px 6px;border-radius:14px;background:#120c30;border:2px solid #2c1d57;transition:border-color .15s}
+.wm-chip{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr;justify-items:center;align-items:center;gap:4px;padding:7px 1px 6px;border-radius:14px;background:#120c30;border:2px solid #2c1d57;transition:border-color .15s}
 .wm-chip img{width:40px;height:40px;object-fit:contain}
-.wm-chip span{font:700 10.5px/1.15 Inter,sans-serif;color:#cfc4ec;text-align:center;overflow-wrap:anywhere}
+.wm-chip span{font:700 10.5px/1.15 Inter,sans-serif;letter-spacing:-.015em;color:#cfc4ec;text-align:center}
 .wm-chip:hover:not(:disabled){border-color:#6b55b8}
 .wm-chip[aria-checked="true"]{border-color:var(--lav);background:#1f1650}
 .wm-chip[aria-checked="true"] span{color:var(--w)}
 .wm-chip:disabled{opacity:.35;cursor:default}
 .wm-chip:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
 .wm-rot{margin:0;color:#8f80bf;font-size:12.5px;text-align:center}
-.wm-art{display:grid;place-items:center;aspect-ratio:5/4;padding:14px}
+.wm-art{display:grid;place-items:center;grid-template-rows:minmax(0,1fr);aspect-ratio:5/4;min-height:0;padding:14px}
 .wm-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 18px #c3b2ff22)}
 .wm-mt{display:grid;gap:3px;padding:0 16px 16px}
 .wm-mt b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;line-height:1}
@@ -76,6 +76,7 @@ body.wd-playing footer.band{display:none}
 .wm-note b{color:var(--w)}
 @media(max-width:860px){.wm{grid-template-columns:1fr;padding-bottom:0}.wm-go{position:sticky;bottom:0;z-index:5;margin:0 calc(-1 * max(4vw,14px));padding:12px max(4vw,14px) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#07051a00,#07051a 28%)}.wm-go .gbtn{width:100%}.wm-note{font-size:13px}.wm-title{font-size:clamp(50px,15vw,76px)}.wm-lede{font-size:15px;margin:12px 0 16px}.wm-art{aspect-ratio:16/11;padding:8px}.wm-feat{grid-template-columns:38px minmax(0,1fr) 38px;gap:6px}.wm-arr{width:38px;height:38px}.wm-chips{order:-1;display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:max(4vw,14px);margin:0 calc(-1 * max(4vw,14px));padding:2px max(4vw,14px) 6px}.wm-chips::-webkit-scrollbar{display:none}.wm-chip{flex:0 0 78px}.wm-chip span{font-size:11px}.wm-mt{padding:0 12px 12px}}
 @media(max-width:420px){.wm-mt b{font-size:22px}.wm-art{padding:8px}.wm-feat{grid-template-columns:minmax(0,1fr)}.wm-arr{position:absolute;top:calc(50% - 40px);z-index:2;background:#1a1240e6}.wm-arr[data-d="-1"]{left:6px}.wm-arr[data-d="1"]{right:6px}}
+#wdapp:empty{min-height:100vh}
 .wd-src{max-width:1100px;margin:0 auto;padding:6px max(4vw,14px) 34px;color:#7d6db3;font-size:12px;line-height:1.5}
 .wd-src a{color:inherit}
 /* ---------- stage ---------- */
@@ -411,19 +412,18 @@ body.wd-playing footer.band{display:none}
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="opf.png" alt="Overplay" width="300" height="96"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
       <a href="competition">Competitions</a>
-      <a href="rating">Rating</a>
       <a href="players">Players</a>
       <a href="games" aria-current="page">Games</a>
+      <a href="studio">Studio</a>
       <a href="blog">Blog</a>
       <a href="engine">Engine</a>
-      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a href="overworld">Overworld</a>
       <a class="cta" href="about#collaborate">Work with us</a>
-      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <div class="me"><a class="join" href="account#signup">Sign up</a><a class="acct" href="account" id="acctlink">Sign in</a></div>
     </div>
   </div>
 </nav>
@@ -439,12 +439,12 @@ body.wd-playing footer.band{display:none}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797925209"></script>
-<script src="faces.js?v=1797925209"></script>
-<script src="acct.js?v=1797966900"></script>
-<script src="back.js?v=1797925209"></script>
-<script src="live.js?v=1797966900"></script>
-<script src="follow.js?v=1797925209"></script>
+<script src="games.js?v=1798165067"></script>
+<script src="faces.js?v=1798165067"></script>
+<script src="acct.js?v=1798165067"></script>
+<script src="back.js?v=1798165067"></script>
+<script src="live.js?v=1798165067"></script>
+<script src="follow.js?v=1798165067"></script>
 <script>
 document.body.classList.add("wd-body");
 (function(){const n=document.querySelector("nav");const s=()=>document.documentElement.style.setProperty("--navh",(n?n.offsetHeight:64)+"px");s();addEventListener("resize",s);})();
@@ -707,6 +707,10 @@ const aiLift = c => Math.min(FORM_MAX, (c.wins || 0) * FORM);
 // the clubs you can start with on a difficulty: that third of the map by team rating
 const pw = c => c.str + (c.tf || 0);  // squad strength plus real form: what a match actually uses
 function band(lv) { const srt = Object.values(CL).sort((a, b) => pw(b) - pw(a)), n = srt.length, b = LVS[lv].band, cut = [0, Math.round(n / 3), Math.round(2 * n / 3), n]; return srt.slice(cut[b], cut[b + 1]); }
+// a dead end is no start: one neighbour that is clearly stronger means the same lost match until your lives are gone, and a club whose every neighbour is far stronger has no first win either
+const TRAP1 = .15, TRAPN = .4;
+const trapped = c => { const d = rivals(c.id).map(id => pw(CL[id]) - pw(c)); return !d.length || Math.min(...d) > (d.length === 1 ? TRAP1 : TRAPN); };
+const starters = lv => { const b = band(lv), ok = b.filter(c => !trapped(c)); return ok.length >= 3 ? ok : b; };
 const sideLift = id => id === G.me ? lift() : aiLift(CL[id]);
 function fight(a, d) {
   const A = lineup(CL[a], sideLift(a) + (CL[a].tf || 0)), B = lineup(CL[d], HOME + sideLift(d) + (CL[d].tf || 0)), res = simMatch(A, B, R);
@@ -894,7 +898,7 @@ async function start(mk, sv) {
   rateClubs(mk);
   // the clubs you can start with: your difficulty's third of the map; the daily run offers three of them, the same for everyone
   if (!sv) {
-    const bd = band(lv);
+    const bd = starters(lv);
     if (mode === "daily") { const rr = OP.seeded(OP.daySeed("worldmap-pool", mk + lv)), b = bd.slice(); G.pool = []; while (G.pool.length < 3 && b.length) G.pool.push(b.splice(Math.floor(rr() * b.length), 1)[0].id); }
     else G.pool = bd.map(c => c.id);
   }
@@ -1271,7 +1275,7 @@ function pickPhase() {
   hud();
 }
 function selectPick(id, fromMap) {
-  if (G.pool && !G.pool.includes(id)) { OP.toast(G.mode === "daily" ? "Today's clubs are the three in the list" : `${LVS[G.lv].name}: ${LVS[G.lv].start.toLowerCase()}`); return; }
+  if (G.pool && !G.pool.includes(id)) { OP.toast(G.mode === "daily" ? "Today's clubs are the three in the list" : band(G.lv).includes(CL[id]) ? `${nm(CL[id])} can't start: every club next to it is clearly stronger. Pick another one` : `${LVS[G.lv].name}: ${LVS[G.lv].start.toLowerCase()}`); return; }
   const c = CL[id]; SND.tap();
   highlight([id]);
   camTo(vbFor(bbOf(terrOf(id)), .9));

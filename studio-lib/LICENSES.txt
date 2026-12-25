@@ -22,3 +22,375 @@ media.json     Photos (p/), videos (v/) and audio (a/): each entry lists title, 
                credit to paste in the caption for audio. Files were resized or re-encoded (photos to WebP max 1600 px,
                videos trimmed to 8 s loops, music re-encoded to AAC); for CC BY-SA items the adapted file stays under
                CC BY-SA.
+
+actions.json   Which photo (p/) shows which player and where the player stands in it. The players in c/9000xx.webp are
+               cut out of those same photos by Overplay. The photos are CC BY-SA 4.0 by the photographer named in each
+               row, via Wikimedia Commons; the cut-outs are adapted from them and stay under CC BY-SA 4.0. Studio puts
+               the credit on every design that uses one.
+
+emblems.json   Badge shapes, patterns and most symbols: our own, drawn by gen/studio_emblems.py, owned by Overplay.
+               Some symbols are Phosphor Icons (https://phosphoricons.com), MIT License.
+               Copyright (c) 2020-2026 Phosphor Icons. The MIT permission notice above applies.
+               Engraved figures (ids starting with h): heraldic drawings from Wikimedia Commons, all in the public domain
+               or CC0, most of them from A. C. Fox-Davies, A Complete Guide to Heraldry (1909), drawn by Graham Johnston.
+               Traced to two colours by gen/studio_heraldry.py. Name in Studio: file on Wikimedia Commons (licence; author)
+               Bell: Bell-1.svg (Public domain; Arthur Charles Fox-Davies)
+               Boar's head: Boar's head couped (scottish heraldry).svg (Public domain; Unknown, the book this image was taken f)
+               Engraved anchor: Coa Illustration Elements Anchor.svg (Public domain; Arthur Charles Fox-Davies)
+               Antelope: Coa Illustration Elements Animal Antelope Passant.svg (Public domain; Arthur Charles Fox-Davies)
+               Badger: Coa Illustration Elements Animal Badger Statant.svg (Public domain; Arthur Charles Fox-Davies and Illustrate)
+               Bear: Coa Illustration Elements Animal Bear Passant.svg (Public domain; Arthur Charles Fox-Davies)
+               Boar: Coa Illustration Elements Animal Boar Passant.svg (Public domain; Arthur Charles Fox-Davies)
+               Standing boar: Coa Illustration Elements Animal Boar Rampant.svg (Public domain; Arthur Charles Fox-Davies)
+               Wild boar's head: Coa Illustration Elements Animal Boar's Head Erased.svg (Public domain; Arthur Charles Fox-Davies)
+               Bull: Coa Illustration Elements Animal Bull Passant.svg (Public domain; Arthur Charles Fox-Davies)
+               Bull's head: Coa Illustration Elements Animal Bull's Head Caboshed.svg (Public domain; Arthur Charles Fox-Davies)
+               Wild cat: Coa Illustration Elements Animal Cat-a-Mountain Sejant Guardant.svg (Public domain; Arthur Charles Fox-Davies)
+               Cockatrice: Coa Illustration Elements Animal Cockatrice Sejant.svg (Public domain; Arthur Charles Fox-Davies)
+               Dolphin: Coa Illustration Elements Animal Dolphin Haurient.svg (Public domain; Arthur Charles Fox-Davies)
+               Leaping dolphin: Coa Illustration Elements Animal Dolphin Naiant.svg (Public domain; Arthur Charles Fox-Davies)
+               Two-headed eagle: Coa Illustration Elements Animal Double-Headed Eagle Displayed.svg (Public domain; Arthur Charles Fox-Davies and Illustrate)
+               Dragon: Coa Illustration Elements Animal Dragon Passant.svg (Public domain; Arthur Charles Fox-Davies and Illustrate)
+               Standing dragon: Coa Illustration Elements Animal Dragon Segreant.svg (Public domain; Arthur Charles Fox-Davies)
+               Eagle, wings low: Coa Illustration Elements Animal Eagle Displayed with Wings Inverted.svg (Public domain; Arthur Charles Fox-Davies)
+               Rising eagle: Coa Illustration Elements Animal Eagle Rising Wings Addorsed and Elevated.svg (Public domain; Arthur Charles Fox-Davies)
+               Heraldic eagle: Coa Illustration Elements Animal Eagle v2.svg (Public domain; Madboy74)
+               Elephant and tower: Coa Illustration Elements Animal Elephant Maintaining a Tower on its Back.svg (Public domain; Arthur Charles Fox-Davies)
+               Shell: Coa Illustration Elements Animal Escallop.svg (Public domain; Arthur Charles Fox-Davies)
+               Falcon: Coa Illustration Elements Animal Falcoln Belled.svg (Public domain; Arthur Charles Fox-Davies)
+               Fox: Coa Illustration Elements Animal Fox Passant.svg (Public domain; Arthur Charles Fox-Davies)
+               Griffin: Coa Illustration Elements Animal Griffin 1.svg (Public domain; Arthur Charles Fox-Davies)
+               Walking griffin: Coa Illustration Elements Animal Griffin Passant.svg (Public domain; Arthur Charles Fox-Davies and Illustrated by Graham Johnston)
+               Heron: Coa Illustration Elements Animal Heron.svg (Public domain; Arthur Charles Fox-Davies and Illustrated by Graham Johnston)
+               Rearing horse: Coa Illustration Elements Animal Horse Salient.svg (CC0; Gustav Völker)
+               Leopard: Coa Illustration Elements Animal Leopard Statant.svg (Public domain; Arthur Charles Fox-Davies)
+               Walking lion: Coa Illustration Elements Animal Lion Passant.svg (Public domain; Arthur Charles Fox-Davies)
+               Owl: Coa Illustration Elements Animal Owl Close Guardant.svg (Public domain; Arthur Charles Fox-Davies and Illustrated by Graham Johnston)
+               Winged horse: Coa Illustration Elements Animal Pegasus Passant.svg (Public domain; Arthur Charles Fox-Davies)
+               Ram: Coa Illustration Elements Animal Ram Statant.svg (Public domain; Arthur Charles Fox-Davies)
+               Raven: Coa Illustration Elements Animal Raven.svg (Public domain; Arthur Charles Fox-Davies and Illustrated by Graham Johnston)
+               Squirrel: Coa Illustration Elements Animal Squirrel Sejant Erect.svg (Public domain; Arthur Charles Fox-Davies)
+               Walking stag: Coa Illustration Elements Animal Stag Trippant.svg (Public domain; Arthur Charles Fox-Davies)
+               Tiger: Coa Illustration Elements Animal Tiger Passant.svg (Public domain; Arthur Charles Fox-Davies)
+               Unicorn: Coa Illustration Elements Animal Unicorn.svg (Public domain; Written and illustrated by John Vinycomb)
+               Winged lion: Coa Illustration Elements Animal Winged Lion Sejant Guardant.svg (Public domain; Arthur Charles Fox-Davies)
+               Wolf: Coa Illustration Elements Animal Wolf Passant.svg (Public domain; Arthur Charles Fox-Davies)
+               Wyvern: Coa Illustration Elements Animal Wyvern Rampant.svg (Public domain; Arthur Charles Fox-Davies)
+               Sword: Coa Illustration Elements Arms Sword v2.svg (Public domain; Arthur Charles Fox-Davies)
+               Battle axe: Coa Illustration Elements Battle-Axe.svg (Public domain; Arthur Charles Fox-Davies)
+               Stone tower: Coa Illustration Elements Building Tower 1.svg (Public domain; Arthur Charles Fox-Davies)
+               Hunting horn: Coa Illustration Elements Hunting Horn.svg (Public domain; Arthur Charles Fox-Davies)
+               Sailing ship: Coa Illustration Elements Lymphad with Oars Shipped.svg (Public domain; Arthur Charles Fox-Davies)
+               Phoenix in flames: Coa Illustration Elements Phoenix.svg (Public domain; Arthur Charles Fox-Davies)
+               Sun with a face: Coa Illustration Elements Planet Sun in his Splendor.svg (Public domain; Arthur Charles Fox-Davies)
+               Acorn: Coa Illustration Elements Plant Acorn Slipped and Leaved.svg (Public domain; Arthur Charles Fox-Davies)
+               Sheaf of wheat: Coa Illustration Elements Plant Garb of Wheat.svg (Public domain; Arthur Charles Fox-Davies https://heraldicart.org/fleur-de-lys/)
+               Old oak: Coa Illustration Elements Plant Oak Tree Fructed and Eradicated.svg (Public domain; Arthur Charles Fox-Davies http://heraldicart.org/a-complete-guide-to-h)
+               Heraldic rose: Coa Illustration Elements Plant Rose.svg (Public domain; Arthur Charles Fox-Davies and Illustrated by Graham Johnston)
+               Thistle: Coa Illustration Elements Plant Thistle.svg (Public domain; Arthur Charles Fox-Davies http://heraldicart.org/fleur-de-lys/)
+               Trefoil: Coa Illustration Elements Plant Trefoil.svg (Public domain; Arthur Charles Fox-Davies)
+               Hammer: Coa Illustration Elements Tool Hammer v6.svg (Public domain; Arthur Charles Fox-Davies and Illustrated by Graham Johnston)
+               Royal crown: Crown smpl.svg (Public domain; ICS241102.jpg: US Federal Government derivative work: Anka Friedrich ()
+               Proud lion: Detailed Lion Rampant Charge.svg (CC0; LuminousityLotusWiki)
+               Griffin's head: Griffin's head erased (heraldry).svg (Public domain; Unknown, the book this image was taken from is: A complete guide to he)
+               Standing bear: Heraldic Bear Supporter Rampant.svg (CC0; LuminousityLotusWiki)
+               Rampant lion: Heraldic Lion Rampant - Sable.svg (CC0; Rode raaf, Tom-L)
+               Rearing unicorn: Heraldic Unicorn.svg (CC0; Arch. Edits by Tom-L.)
+               Old ship: Heraldic ship.svg (Public domain; not named)
+               Swan: Heraldic swan - meuble.svg (Public domain; not named)
+               Lion's head: Lion head gules.svg (CC0; Pbrks)
+               Cockerel: Meuble coq sable.svg (Public domain; not named)
+               Standing lion: Meuble héraldique Lion.svg (Public domain; not named)
+               Leaping wolf: Meuble héraldique Loup ravissant.svg (Public domain; not named)
+               Trotting fox: Meuble héraldique Renard passant.svg (CC0; not named)
+               Stag's head: Stag's head erased (heraldry).svg (Public domain; Unknown author , the book this image was taken from is: A complet)
+
+m/             Mockup scenes and shirts: made for Overplay and owned by Overplay.
+
+elements.json  Drawn elements: made for Overplay and owned by Overplay.
+
+Added 22 December 2026 (all from Wikimedia Commons; the source page of every file is in media.json)
+
+v/v301-v346    Videos, trimmed to 5 to 8 seconds, some slowed down or cropped, sound removed. Every clip keeps
+               the licence of its source (CC BY-SA stays CC BY-SA).
+               PantheraLeo1359531 (CC BY-SA 4.0): v301 Corner kick, player raises his arm; v302 Close duel for
+                 the ball; v303 Midfielder runs with the ball; v304 Past the goalkeeper; v305 Fans laugh and
+                 cheer on the touchline; v306 Fans clap with their arms up; v307 Placing the ball for a free
+                 kick; v308 Coach waves the substitute onto the pitch; v309 Free kick over the wall; v310 Counter
+                 attack down the wing; v311 Players help each other up; v312 Corner cleared from the box; v313
+                 Corner swings into a full box; v314 Free kick close to goal; v315 Defender carries the ball
+                 forward; v316 Handshakes after the final whistle; v317 Shielding the ball in midfield; v318
+                 Team-mates applaud after the match; v319 Looking up for the pass; v320 Attack from midfield,
+                 wide view; v321 Shirt number 10 closes down the ball
+               Kevin Lomprez (CC BY 3.0): v322 Flying over rows of empty seats; v323 Through the tunnel into the
+                 stadium
+               Celsoazevedo (CC BY 4.0): v324 Flames and streamers on the pitch; v325 Full stadium on a sunny day
+               the Dronalist (CC BY 3.0): v326 Lit pitch in the dark city; v327 City pitch by the river at dusk;
+                 v328 Glass tower at dusk, drone view
+               Jove (CC0): v329 Huge stadium filling up
+               Like tears in rain (CC BY-SA 4.0): v330 Big flag waves over the pitch; v331 Sea of flags in the
+                 stand
+               Gaillac (CC BY-SA 4.0): v332 Penalty in front of the home fans
+               𐰇𐱅𐰚𐰤 (CC BY-SA 4.0): v333 Night match from the stand
+               Benoît Prieur (CC0): v334 Women's match, throw-in; v335 Long evening shadows on an empty pitch
+               Iñaki LL (CC0): v336 Red stand with flares before kick-off
+               NK Nafta 1903 (CC BY 3.0): v337 Squad jogs together at training
+               Marko Suvila (CC BY-SA 4.0): v338 Empty turf pitch from the air
+               Voltmetro (CC0): v339 Golden sparks on black; v340 Gold confetti over the fans
+               Eugenia Loli (CC BY 3.0): v341 Fog rolls over a red bridge
+               Christoph Pantel (CC BY 3.0): v342 Water splash in slow motion
+               Beachfront (CC BY 3.0): v343 Sun rises over dark hills; v344 Raindrops in a quiet park
+               peacezxp (CC BY 3.0): v345 City from day to night
+               stockfootage (CC BY 3.0): v346 Sun between dark orange clouds
+
+c/g*.webp      People cut out of their photos by Overplay (category "cutouts" in media.json). Every cut-out keeps
+               the licence of its photo (CC BY-SA stays CC BY-SA). People are named by what is seen, not by name.
+               Leandro Allochis (CC BY-SA 4.0): g8200836a03 Moustache man with an old leather ball
+               Umarxon III (CC BY-SA 4.0): g376076656b Player in blue, ball on his shoulder; gc1ee339fb2 Player
+                 in red spins the ball on his finger; gbd1948df9d Player in red points at you; g6e4b2346ce Player
+                 in blue, finger on his lips; gf8f0abcb5a Goalkeeper pushes the ball to you; ga36eae724a
+                 Goalkeeper, ball on his shoulder; g66112ab8f1 Goalkeeper puts on his gloves; gc578f3c741 Player
+                 in blue with the ball in his hand; g80c75c71c8 Player in blue with his fists up; ge561dc2ed5
+                 Player in blue controls the ball with his head; g4c50f2ba30 Player in red juggles the ball
+               Mehrdad1414 (CC BY-SA 4.0): gcd7845491f Goalkeeper holds the ball in both gloves
+               Al Jazeera English (CC BY-SA 2.0): g5bf8c18fd4 Man with red and yellow cards and a whistle
+               Tadeáš Bednarz (CC BY-SA 4.0): g7a8adb93fb Referee raises his arm; g4b32e02289 Goalkeeper in
+                 orange points upfield; gbc4cfe280f Midfielder in yellow controls the ball; g72ab874d9e
+                 Goalkeeper in orange strikes the ball; gc7aa3928b1 Winger in yellow at full speed; g8cef3f5e47
+                 Player in yellow looks for the pass
+               Katie Chan (CC BY-SA 4.0): g2e84f33c31 High kick, player in a blue bib
+               John Gillespie from New York, USA (CC BY-SA 2.0): gb0b67e7d62 Freestyler balances the ball on his
+                 head
+               Шкурко Михаил (CC BY-SA 4.0): g8f9627efc0 Team huddle in purple, back view
+               Maurizio Pesce from Milan, Italia (CC BY 2.0): g5e5a13a3eb Freestyler kicks high, arms up
+               Tonino81 (CC BY-SA 4.0): ge59398dbfb Street player in blue and yellow
+
+p/             Photos, resized and saved as WebP (long side up to 1920 px).
+               Tadeáš Bednarz (CC BY-SA 4.0): p4b32e02289 Goalkeeper points and shouts; p58ef7c9be2 Substitutes
+                 in the dugout; p7a8adb93fb Referee raises his arm; pd265282848 Referee sits with the flag;
+                 p37ae7209d4 Smiling referee with a yellow card; pe3946e8e86 Serious referee shows a yellow card;
+                 p5d7f1c3ac8 Midfielder on the run with the ball; pc7aa3928b1 Winger pushes the ball forward;
+                 pbc4cfe280f Midfielder controls the ball; pe60adef61a Hug after the winning goal; p2cad393af2
+                 Sprint for the loose ball; p950715ce4c Header between two defenders; p8cef3f5e47 Defender plays
+                 out from the back; p72ab874d9e Goalkeeper takes a goal kick; p4333643400 Village pitch below a
+                 castle ruin; p7a9008a2c7 Red sock and white boot, close-up; p4786a3fce8 Goal net with a blurred
+                 crowd
+               Dan Gold danielcgold (CC0): p80adb663e5 Goalkeeper seen through the net
+               david clarke davidclarke (CC0): p7a34cae951 Goalkeeper catches the ball at sunset
+               Tbatb (CC BY-SA 4.0): p2dbec161b8 Linesman runs the touchline
+               Futbolcu Olacak Çocuk (CC BY-SA 4.0): p27b1fa818c Smiling fan holds a ball to the camera
+               Beercha (CC BY 2.0): pfe99098c63 Woman with whistle and ball points the way
+               Leandro Allochis (CC BY-SA 4.0): p8200836a03 Moustache man with an old leather ball
+               Al Jazeera English (CC BY-SA 2.0): p5bf8c18fd4 Man with red and yellow cards and a whistle
+               Maurizio Pesce from Milan, Italia (CC BY 2.0): p3521388207 Freestyler looks up at the ball;
+                 p5e5a13a3eb Freestyler kicks high over the city
+               Solofutsalposadas (CC BY 4.0): pe90081c182 Futsal keeper leans on his knees
+               U.S. Navy photo by Seaman Apprentice Zachary Del Rio (Public domain): pdb06c5f331 Five-a-side duel
+                 on turf
+               Mehrdad1414 (CC BY-SA 4.0): pcd7845491f Goalkeeper holds the ball in both gloves
+               Umarxon III (CC BY-SA 4.0): p054a9da794 Goalkeeper gloves reach for the camera; pf8f0abcb5a
+                 Goalkeeper pushes the ball to the camera; p9b58ff9118 Oval stadium at dusk, wide view
+               Pierre-Yves Beaudouin (CC BY-SA 3.0): pf63cf1fe3d Team bench on a snowy day
+               Arne Müseler (CC BY-SA 3.0 de): paf3b2512dd Long blue bench beside the pitch; pf975b9b96a Walking
+                 out through the tunnel; pdcd3555fa3 Players' tunnel from the pitch
+               Fæ (CC BY-SA 3.0): p866936c34b Wooden lockers and bench
+               Fabio Bruna from Den Haag, Netherlands (CC BY-SA 4.0): p6602b39238 Yellow locker corridor
+               W.carter (Public domain): p337cb1585b Old metal lockers with a bench
+               John Hewat of Canberra, Australia (CC BY-SA 4.0): p28b156a6df Bright changing room with coloured
+                 doors
+               Matti Blume (CC BY-SA 4.0): p3480d24e30 Home dressing room with shirts on the wall
+               Пресс-служба градостроительного комплекса Москвы (CC BY 4.0): p5dad469ba9 Red and wood changing
+                 room
+               CDAG (CC BY 2.0): pa1496eafd3 Futsal final in a full arena
+               Storoc (CC BY-SA 4.0): p7466e1d2fc Night game on an outdoor court
+               Newfoundlandguy (CC BY-SA 4.0): p35e6f876ca Header in front of an autumn forest
+               U.S. Navy photo by Mass Communication Specialist 3rd Class Jonathan P. Idle (Public domain):
+                 p5525bf8093 Volley clearance in a friendly
+               Шкурко Михаил (CC BY-SA 4.0): p2c4b21f0e9 Sunday league duel in the corner; p8f9627efc0 Purple
+                 team huddle before kick-off
+               Edur 1960 (CC BY-SA 4.0): pf084020be0 Team huddle in light blue; p14be12e8d8 Two players race for
+                 the ball; pe1e3584ad5 Goalkeeper dives low to the left; pc11a579b38 Whole squad warms up in
+                 lines
+               Arqueros Bahia (CC BY-SA 3.0): pec5b786123 Flying save on a village pitch
+               Goalie1965 (CC BY-SA 4.0): p601d4e26e8 Goalkeeper saves on the ground
+               c w (CC BY 2.0): p8be65b8c0e Women's captain ready to shoot
+               University of the Fraser Valley (CC BY 2.0): p2f65036fa6 Women's match, race for the ball
+               huweijie07170 (CC0): pba80a751cb Two players in front of goal, back view
+               Valik2005 (CC BY-SA 4.0): pf3773b7deb Shot past the wall
+               marlon.net (CC BY 2.0): p892b7e2441 Football in the pouring rain
+               David Berkowitz from New York, NY, USA (CC BY 2.0): p6653d0b002 Juggling alone in the rain
+               Douglas O'Brien from Canada (CC BY-SA 2.0): p9f6e121f61 Coach and team on the turf
+               Rosmer33 (CC BY-SA 4.0): p42f3ee0ab5 Coaches with the tactics board and the kids
+               MC3 Kenneth Abbate (Public domain): p1538670b98 Carrying the goal together
+               Museruka Emmanuel (CC BY-SA 4.0): p19a5e0d3f8 Little fan on dad's shoulders; pd3b1b4c6ab Painted
+                 fan blows a horn
+               AgronBeqiri (CC BY-SA 3.0): p9655915eb8 Purple smoke in the away end; p032c1a9305 A whole stand
+                 with raised hands
+               chuttersnap chuttersnap (CC0): p2f2d10e141 Player on a rooftop corner, blue sky
+               Isaacdm (CC BY-SA 4.0): pe40f741ae9 First touch, ball at the feet
+               Katie Chan (CC BY-SA 4.0): p2e84f33c31 High kick in the warm-up
+               Basile Morin (CC BY-SA 4.0): paff2ffb495 Freestyler upside down over Paris; p7707399cbc Freestyler
+                 on a street lamp
+               John Gillespie from New York, USA (CC BY-SA 2.0): pb0b67e7d62 Freestyler balances the ball on his
+                 head
+               Ironman br (CC BY-SA 3.0): p319d37fdfc Freestyler sits above the city
+               Lance Cpl. Jose Lujano (Public domain): p9a40c64e0f Children watch a football clinic
+               Hmlarson (CC BY-SA 4.0): pdbd24df64a Goalkeeper with the ball at her feet
+               Arzarello (CC BY-SA 4.0): p79e95d9f3c Street party with flares
+               Kmreykjavik (CC BY-SA 4.0): p4228b6d957 Two players in green bibs
+               sportingvillenacf (CC BY-SA 4.0): p0ed106d638 Kids in a line at training
+               Stefileon (CC BY-SA 4.0): pe1e5cf8792 Volley in training, long shadows
+               Jimmy Cohen (CC BY-SA 4.0): p627d7dd43d Keeper waits for the shot, behind the net
+               Mike McBey (CC BY 2.0): p0fa5eabb28 Kickabout on holiday
+               Tonino81 (CC BY-SA 4.0): pe59398dbfb Street player in blue and yellow; p161ed7e594 Night street
+                 game in front of the clock tower; p923c4a0da1 Lit street pitch from above at night
+               Mepereshka (CC BY-SA 4.0): p511f6d0bb3 Boy and his shadow on a yellow wall
+               Salako Ayoola (CC0): p435e9a2b7b Street keeper waits for the shot; p582ca3f645 One against one in
+                 the street
+               Marlon Dias from São Paulo, BR (CC BY 2.0): pbc5ec06680 Rainy game in the park
+               Toms Sk. (CC BY 2.0): pdda74a7084 Two players in light and shadow
+               Ahmed Ibrahim (CC BY-SA 4.0): p741f53874f Street game on paving stones
+               Mohamed Hozyen Ahmed (CC BY-SA 4.0): p6572129872 Ball and long shadows, black and white
+               Sashopotiguar (CC BY-SA 4.0): pdfee6fd242 Beach player heads the ball
+               SrA Brett Clashman (Public domain): p6209422d7e Man in a blue shirt controls with the knee
+               Steffen Schmitz ( more photos ) (CC BY-SA 4.0): p993b45828a Neighbourhood court in Medellín
+               Sribit (CC BY-SA 4.0): pb0a14ea57f Empty sports hall with wooden floor
+               Danigra95 (CC BY-SA 4.0): p8825aa4e4b Futsal match from the stands
+               Park taeho (CC BY-SA 4.0): p516215d896 Corner line on dark turf; p6bdaa2c010 Curved white line on
+                 turf
+               Roy Tanck from Huizen, The Netherlands (CC0): p1b8893e2f0 Grass blades, macro
+               Krish1423 (CC BY-SA 4.0): p7e74f1c95b Grass in warm night light
+               Pebasport (CC BY-SA 3.0): pe41191f251 Bright artificial grass; pa41661c1bb Rolled piece of
+                 artificial turf
+               jakerome from Manhattan Beach, California (CC BY 2.0): p441c5d5454 Mown grass stripes
+               Marc Wilnauer wk25 (CC0): p911d474b18 Soft green grass texture
+               M0tty (CC BY-SA 3.0): pc70f9109a9 Plain grey concrete
+               John Harvey (Public domain): p415b41f5d0 Cracked concrete
+               Titus Tscharntke (Public domain): p6d565cee9d Concrete with board marks; p5e6cd936d1 Blue fabric;
+                 p75a323ef29 Orange fabric with soft folds
+               Herzi Pinki (CC BY-SA 4.0): pf5dddbfdd4 Pale plaster wall
+               böhringer friedrich (CC BY-SA 3.0 at): pa8ac4baa0a Triangle relief wall
+               Georges Grondin (Public domain): pa8adc55661 Peeling paint on concrete
+               Andreas Schwarzkopf (CC BY-SA 3.0): p67e1e83733 Smooth concrete wall with autumn leaves
+               Pink Sherbet Photography from Utah, USA (CC BY 2.0): pce7cc020e8 Brown leather-look paper;
+                 pae8d043833 Creased paper, green and grey; p4c93e34a14 Crumpled grey paper
+               Pink Sherbet Photography from Utah, US (CC BY 2.0): pc13a0af9b4 Crumpled brown paper
+               Pink Sherbet Photography from USA (CC BY 2.0): p8efdabd5cd Crumpled white paper; pd5800b4e2d
+                 Crumpled black paper; p9dc6bae409 Torn teal cardboard; pae31d7dd45 Dark wrinkled cloth
+               Unknown author Unknown author (Public domain): pf69d9e092f Old yellowed page
+               Aldude999 (CC BY-SA 3.0): p5573c63a87 Red paper strips
+               James Puckett from Boulder, USA (CC BY 2.0): pfa50643220 Vintage cream paper
+               Gerd Eichmann (CC BY-SA 4.0): p5004fde83e Rolls of coloured fabric
+               Matthew Bellemare (CC BY-SA 3.0): pc520b09b7e Turquoise shirt mesh
+               Laurent.Jamaire (CC0): p36acb0e06c Green woven net
+               mattbuck ( category ) (CC BY-SA 3.0): pbc02ab2576 Blue and purple draped fabric; pfc42dff1ff Blue
+                 fabric waves
+               Joebloggsy at English Wikipedia (Public domain): p97e6893cf5 Black denim
+               Thegreenj (CC BY-SA 3.0): pb1324ba906 Blue denim, macro
+               Liane Metzler liane (CC0): peeebfba2c2 Stadium pitch from straight above
+               Christian Widell christianwidell (CC0): pcbc3f05e3f Goal at the edge of the forest, morning sun
+               C MA chancema (CC0): p2a67a0a2dd Worn ball on a wet court with autumn leaves
+               Max Boettinger maxboettinger (CC0): pf860aff84b Pitches in an autumn forest from the air
+               Markus Spiske from Forchheim, Bavaria Upper Franconia (CC0): p4ddd1a36f4 Rows of yellow seats
+               Jace Grandinetti jacegrandinetti (CC0): p833e176e4e Pitch by the river, view over Paris
+               Glen Carrie glencarrie (CC0): p4f2476945f Small goal lost in the fog
+               Sonja Guina sonjulica (CC0): p58508833d0 Old wooden goal in the park
+               Abigail Keenan akeenster (CC0): p580677a871 One floodlight over a night game
+               Robert Katzki ro_ka (CC0): pc755012120 Corner arc on artificial turf
+               Mitchell Lawler dalawler (CC0): p18b3253fe0 Goal under a starry, cloudy sky
+               George Doumani georgiemd (CC0): p1727034220 Goal on a misty field at dusk
+               Pascal Swier pascalswier16 (CC0): p10ba67b95a Table football, red against white
+               Mahkeo mahkeo (CC0): p7b26289dec Small ground under a snowy mountain at night
+               Mario Klassen marioklassen (CC0): pc8bf27a816 Full stadium at night under the lights
+               Sandro Schuh schuh (CC0): p63803fd62e White line on fresh grass
+               Ludovic Péron (CC BY-SA 3.0): pafb5af69a7 Boot about to strike the ball
+               Danilo Borges/ copa2014.gov.br Licença Creative Commons Atribuição 3.0 Brasil (CC BY 3.0):
+                 pe580850d17 Dark stadium with red and blue roof lights
+               Sandro Halank , Wikimedia Commons (CC BY-SA 3.0): pa71486faea Green socks, ball ready to be struck
+               Photospook (CC BY-SA 4.0): pe4b6479e6a Green boots chase a red and white ball
+               Користувач:Turzh (CC BY-SA 3.0): p3d5b832428 Dachshund guarding the ball
+               GT1976 (CC BY-SA 4.0): p08824c4a25 Star ball on the touchline
+               Nurunnaby Chowdhury (Hasive) (CC BY-SA 4.0): p7e93e65cca Colourful ball on dry grass
+               Steindy ( talk ) 14:03, 12 November 2015 (UTC) (CC BY-SA 3.0): p04ea9ffccc A pile of training
+                 balls
+               Steindy ( talk ) 14:04, 12 November 2015 (UTC) (CC BY-SA 3.0): p7b7b988f5b Training balls and
+                 marker cones
+               Steindy ( talk ) 18:39, 8 October 2015 (UTC) (CC BY-SA 3.0): p8778c70141 Training goal full of
+                 balls
+               Sgt. Matthew Lucibello (Public domain): p795023b21a Match ball before kick-off, blue sky
+               Mohammad Talha Ghouri (CC BY 2.0): p2bc1d50a0a Old blue and white ball on a dirt pitch
+               James Boyes from UK (CC BY 2.0): p20a7dedf47 Glossy red ball on dark grass
+               Tim Reckmann from Hamm, Deutschland (CC BY 2.0): pc8c987c082 Red and white ball, dark background;
+                 p3f74842e01 Classic black and white ball on a green lawn; pf9a1be7352 Classic ball, extra close
+               Carlos Figueroa Rojas (CC BY-SA 4.0): p2753f673bc Match ball in evening light
+               Federação Pernambucana de Futebol from Brasil (Public domain): pc37e1800b0 Four match balls in a
+                 row
+               J Dimas (CC BY 2.0): p20f6d8e16b Park football at dusk with the skyline
+               Andy03 (CC0): p3fe9c7c84b Muddy classic ball in the grass
+               Hayden Schiff from Cincinnati, USA (CC BY 2.0): pccff89666f Red and white ball on frosty turf
+               joshjdss (CC BY 2.0): p7950e800f6 Corner flag in the winter sun
+               Idlir Fida from Vancouver, Canada (CC BY 2.0): p9cef78e124 Red corner flag on turf at dusk
+               Michael Barera (CC BY-SA 4.0): pe0a85fba7b City pitch and corner flag at blue hour
+               Chabe01 (CC BY-SA 4.0): p398d5b10fc Red and yellow corner flag in a small stadium
+               Tim Rademacher (CC BY-SA 4.0): pd5c5cd312d Fans in silhouette at a night match
+               Lamiot (CC BY 3.0): p7e84e9fa6d Round floodlight against a red sky
+               Delusion23 (CC BY-SA 4.0): pd963bfa509 Three floodlights over a green pitch
+               Carlos Figueroa (CC BY-SA 4.0): p68d29793d5 Tall floodlight and a blue sky
+               -wuppertaler (CC BY 4.0): p9b72c7039f Dome roof and floodlight tower
+               Estormiz (CC0): p294bd20d52 Floodlight beam in the mist
+               Joe Ravi (CC BY-SA 3.0): pb5ffa79c94 Floodlight head, close-up
+               Christopher Gladys (CC0): p53f06bbd2a Old stadium light in black and white
+               Taylor (CC BY-SA 3.0): pc8e539f566 Evening training in the fog
+               Leonhard Lenz (CC0): p98a829c561 Mountain valley pitch in low clouds
+               Federico Candoni (CC BY-SA 4.0): p9a13f121fa Bright floodlight tower on a dark sky
+               Sancos (CC BY 4.0): p5d9334511d Stadium lights and city towers at sunset
+               Juanedc from Zaragoza, España (CC BY 2.0): pb7b169becc Floodlight and roof edge, teal sky
+               Anonymous Account (CC BY 2.0): p3b9ff3ca00 Floodlight and pitch from above
+               JoeTroppmair (CC BY-SA 4.0): p889809b9cf Sunny village pitch before the storm
+               Frank Vincentz (CC BY-SA 3.0): p272f0ed86b Empty concrete terraces
+               Flocci Nivis (CC BY 4.0): p4a3b721223 Round white arena in the snow
+               Nikolai Bulykin (CC BY-SA 4.0): pe1edfdfe6a Worn old pitch and track from above
+               Tobi 87 (CC BY 3.0): p5b388d53e6 Oval arena by day; p2583f9c468 Oval arena by night
+               Dietmar Rabich (CC BY-SA 4.0): pf08ff85535 Yellow corner flag on a muddy local pitch; p25266b8b35
+                 Village pitch with a windmill; p84bf0c1b6b Red, orange and yellow seats; p61900dc289 Floating
+                 pitch on the water
+               Photograph by Mike Peel ( www.mikepeel.net ). (CC BY-SA 4.0): p955f0a5f81 Behind the goal in an
+                 old stadium
+               Werner100359 (CC BY-SA 3.0): p471d26cab7 Hundreds of scarves in the stand
+               Hayato.D (CC BY 2.0): pc6b087f33d Fans hold up a scarf before kick-off
+               Unknown author Unknown author (CC BY 4.0): p0e179203ae Vintage leather boots on white
+               Guillaume Baviere from Uppsala, Sweden (CC BY-SA 2.0): p73d1a3f1a7 Clouds behind a goal net
+               Santeri Viinamäki (CC BY-SA 4.0): pbdc70f927d Green net over a sunny pitch
+               Guilhem Vellut from Annecy, France (CC BY 2.0): paf1fa3db16 Net knots, close-up
+               ŠJů ( cs:ŠJů ) (CC BY-SA 3.0): pfc6780953b Forgotten goal in the tall grass
+               Mitte27 (CC BY-SA 4.0): p8f1f2cf9c2 Two goals on a wild meadow
+               Happiraphael (CC BY-SA 4.0): pddc73e5d07 Fireworks over the stadium roof
+               Lovemusicgermany (CC BY-SA 4.0): p1b7ba49447 Lit stadium in the dark, from the air
+               Franco237 (CC BY-SA 4.0): p328cf3500e Gold and red stadium fireworks
+               Zemszo (CC BY-SA 4.0): p75237284a6 Misty evening at a small stadium
+               Biber54 (CC BY-SA 4.0): pe97dfb6378 Green-lit stadium front
+               Jeanpierrekepseu (CC BY-SA 4.0): p98542d8891 Red smoke sky over the stadium; p40f93f57ce Green and
+                 red smoke over the stadium
+               Baggio na cestách (Public domain): p254d345406 Substitution board held up
+               Balkan Photos (CC BY-SA 2.0): pb8266de229 Free kick spray on the referee's belt
+               Walter Mains (Public domain): pc7f0a5ed92 Goalkeeper gloves and a cone
+               Gronsaker (CC BY-SA 4.0): p6b423d0414 Sunny turf pitch and goal
+               Genisisx99 (CC BY-SA 4.0): p936cba8876 Shot in training, turf flying
+               Frank Loonstra (CC BY-SA 4.0): p6606764956 Small ground with a covered stand
+               מקף־עברי (CC0): p1f80525741 Kickabout in the park at sunset
+               Poly95 (Public domain): p6028bfc678 Training below the mountains
+               Calvink255 (CC BY-SA 4.0): p5df96e412c Handmade ball on a string
+               Håkan Dahlström from Malmö, Sweden (CC BY 2.0): pb3dd6ffab8 First touch on golden turf
+               Marica Massaro (CC BY-SA 4.0): p8d8f0d48e3 Stand and pitch under a blue sky
+               TheRegentsInternationalSchoolBangkok (CC BY-SA 4.0): p986449a86f Fresh green pitch from the corner
+               R. Henrik Nilsson (CC BY 4.0): p315709d378 Old brass whistle
+               Anton Tiktak (Arte del Norte) / Collectie Groningen (Public domain): p47ee83ed70 Metal whistle on
+                 plain grey
+               Alno (CC BY-SA 1.0): p8ca6b36d35 Black whistle with a yellow cord
+               MuzKozMat (CC BY 4.0): pe9a7eebf4c Worn metal whistle, close-up
+               Markus Bärlocher (Public domain): p294f95277d Whistle on a plaited cord
+               Laisha np (CC BY-SA 4.0): p4822a443a6 Hundreds of coloured whistles
+
+Overplay's own pictures
+  x/pl/        Places and surfaces (tunnel, stairs, dressing room, pitch at night, cloth, concrete and so on). Modelled and
+               rendered by Overplay in Blender. No outside pictures, models or textures were used.

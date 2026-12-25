@@ -25,9 +25,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=1797925209">
-<link rel="stylesheet" href="mobile.css?v=1797925209">
-<link rel="stylesheet" href="games.css?v=1797925209">
+<link rel="stylesheet" href="site.css?v=1798165067">
+<link rel="stylesheet" href="mobile.css?v=1798165067">
+<link rel="stylesheet" href="games.css?v=1798165067">
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.cp{padding:0 max(4vw,16px) 64px}
@@ -49,7 +49,9 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
 .hst small{display:block;font:800 10px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#cfc4ec}
 .hst b{display:block;font:400 26px/1.15 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums;color:#fff;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hst .frm{margin-top:6px}
-@media(max-width:700px){.hst{grid-template-columns:repeat(2,minmax(0,1fr))}.hst div:last-child{grid-column:1/-1}.chd{gap:12px}.chd img{width:60px;height:60px;border-radius:14px;padding:5px}.mmeta{text-align:left}}
+.hst .wd2{display:none}
+@media(max-width:640px){.hst .wd1{display:none}.hst .wd2{display:inline}}
+@media(max-width:700px){#hd:empty{min-height:290px}.hst{grid-template-columns:repeat(2,minmax(0,1fr))}.hst div:last-child{grid-column:1/-1}.chd{gap:12px}.chd img{width:60px;height:60px;border-radius:14px;padding:5px}.mmeta{text-align:left}}
 .mtabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--rule);margin:18px 0 18px;position:sticky;top:78px;background:var(--paper);z-index:5}
 .mtabs::-webkit-scrollbar{display:none}
 .mtabs button{flex:none;background:none;border:0;padding:12px 0 11px;font:600 15px Inter,sans-serif;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
@@ -109,6 +111,7 @@ table.t td b{font-weight:700}
 /* creator (OverPRO team analysis): light, calm; one section at a time */
 .lock{border-radius:18px;margin-bottom:16px;background:light-dark(#f6f3fc,#24154a);color:var(--ink);padding:clamp(22px,4vw,36px)}
 .lock .tag{margin-left:0}
+.tz{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.tz>div{background:var(--card);border-radius:18px;padding:clamp(20px,3vw,28px);border:1px solid var(--rule)}.tz h2{font:700 18px/1.3 Inter,sans-serif;text-transform:none;letter-spacing:-.01em;margin:0 0 8px;color:var(--ink)}.tz p{font:500 17px/1.5 Inter,sans-serif;color:var(--ink)}@media(max-width:700px){.tz{grid-template-columns:1fr}}
 .lock h2{font:700 22px/1.25 Inter,sans-serif;text-transform:none;letter-spacing:-.01em;margin:10px 0 8px;color:var(--ink)}
 .lock p{color:var(--mute);max-width:62ch;font-size:15px;line-height:1.55}
 .lock ul{margin:16px 0 22px;padding:0;list-style:none;display:grid;gap:9px}
@@ -142,6 +145,7 @@ table.t td b{font-weight:700}
 .sum h3{margin:0 0 8px;font:600 14px Inter,sans-serif;color:var(--ink)}
 .sum ol{margin:0;padding-left:20px;display:grid;gap:7px;font-size:14px;line-height:1.45}
 .sum ol li::marker{font-weight:800;color:var(--mute)}
+.sum div:last-child:nth-child(odd){grid-column:1/-1}
 .sum div.hi{box-shadow:inset 0 0 0 2px var(--lav);border-color:transparent}
 .pr{display:grid;grid-template-columns:minmax(0,1.4fr) 62px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--rule);font-size:13px}
 .pr:first-of-type{border-top:0}
@@ -208,19 +212,18 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
 <body class="g">
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="home" href="/" aria-label="Overplay home"><img src="overplay-wordmark.png" alt="Overplay" width="1200" height="186"></a>
+    <a class="home" href="/" aria-label="Overplay home"><img src="opf.png" alt="Overplay" width="300" height="96"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navlinks"><span class="mb-ic" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button>
     <div class="links" id="navlinks">
       <a href="competition">Competitions</a>
-      <a href="rating">Rating</a>
       <a href="players">Players</a>
       <a href="games">Games</a>
+      <a href="studio">Studio</a>
       <a href="blog">Blog</a>
       <a href="engine">Engine</a>
-      <a class="acct" href="account" id="acctlink">Sign in</a>
+      <a href="overworld">Overworld</a>
       <a class="cta" href="about#collaborate">Work with us</a>
-      <a class="opf" href="/" aria-label="Overplay"><img src="opf.png" alt="OPF" width="300" height="96"></a>
-      <a class="ow" href="overworld" aria-label="Overworld" title="Overworld: the football map of the world"><svg class="ow-globe" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M12 2.8v18.4M3.4 8.6h17.2M3.4 15.4h17.2"/></svg><span>Overworld</span></a>
+      <div class="me"><a class="join" href="account#signup">Sign up</a><a class="acct" href="account" id="acctlink">Sign in</a></div>
     </div>
   </div>
 </nav>
@@ -229,8 +232,8 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
   <div id="hd"></div>
 </div></header>
 <main class="cp"><div class="wrap"><div class="mtabs" id="tabs" role="group" aria-label="Club sections" hidden></div><div id="body"><div class="empty2">Loading club…</div></div></div><div id="career-mount" data-k="club" hidden></div></main>
-<script src="career.js?v=1797925209" defer></script>
-<script src="ow.js?v=1797925209" defer></script>
+<script src="career.js?v=1798165067" defer></script>
+<script src="ow.js?v=1798165067" defer></script>
 <footer class="band">
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
@@ -239,21 +242,22 @@ svg.spk{color:light-dark(#2f1857,#c3b2ff);display:block}
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=1797925209"></script>
-<script src="acct.js?v=1797966900"></script>
-<script src="back.js?v=1797925209"></script>
-<script src="pro.js?v=1797925209"></script>
-<script src="live.js?v=1797966900"></script>
-<script src="follow.js?v=1797925209"></script>
+<script src="games.js?v=1798165067"></script>
+<script src="acct.js?v=1798165067"></script>
+<script src="back.js?v=1798165067"></script>
+<script src="pro.js?v=1798165067"></script>
+<script src="live.js?v=1798165067"></script>
+<script src="follow.js?v=1798165067"></script>
 <script>
 
 const { esc } = OP;
 const $ = id => document.getElementById(id);
 const ID = +(new URLSearchParams(location.search).get("id") || 0);
-const CSH = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "tur.1": "Süper Lig", "gre.1": "Super League Greece", "bra.1": "Brasileirão Série A", "arg.1": "Liga Profesional", "usa.1": "MLS", "mex.1": "Liga MX", "col.1": "Primera A", "uru.1": "Primera División Uruguay", "ind.1": "Indian Super League", "blr.1": "Belarusian Premier League", "est.1": "Meistriliiga", "fro.1": "Betri deildin", "isl.1": "Besta deild", "irl.1": "League of Ireland Premier Division", "kos.1": "Kosovo Superliga", "lux.1": "BGL Ligue", "mkd.1": "Macedonian First League", "mlt.1": "Maltese Premier League", "mda.1": "Moldovan Super Liga", "mne.1": "Montenegrin First League", "nir.1": "NIFL Premiership", "smr.1": "Campionato Sammarinese", "wal.1": "Cymru Premier", "cze.1": "Chance Liga", "nor.1": "Eliteserien", "pol.1": "Ekstraklasa", "den.1": "Danish Superliga", "aut.1": "Austrian Bundesliga", "sui.1": "Swiss Super League", "sco.1": "Scottish Premiership", "swe.1": "Allsvenskan", "isr.1": "Ligat ha'Al", "cyp.1": "Cypriot First Division", "cro.1": "SuperSport HNL", "srb.1": "Serbian SuperLiga", "hun.1": "Hungarian NB I", "ukr.1": "Ukrainian Premier League", "svn.1": "Slovenian PrvaLiga", "svk.1": "Slovak Niké liga", "rou.1": "Romanian SuperLiga", "aze.1": "Azerbaijan Premier League", "bul.1": "Bulgarian First League", "kaz.1": "Kazakhstan Premier League", "bih.1": "Premijer Liga BiH", "arm.1": "Armenian Premier League", "lva.1": "Virslīga", "alb.1": "Kategoria Superiore", "ltu.1": "A Lyga", "fin.1": "Veikkausliiga", "geo.1": "Erovnuli Liga", "gib.1": "Gibraltar Football League", "and.1": "Primera Divisió", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League", "uefa": "European cups", "ita.2": "Serie B", "ger.2": "2. Bundesliga", "fra.2": "Ligue 2", "ksa.1": "Saudi Pro League", "jpn.1": "J1 League", "eng.fa": "FA Cup", "eng.league_cup": "EFL Cup", "esp.copa_del_rey": "Copa del Rey", "ger.dfb_pokal": "DFB-Pokal", "ita.coppa_italia": "Coppa Italia", "fra.coupe_de_france": "Coupe de France", "conmebol.libertadores": "Copa Libertadores", "conmebol.sudamericana": "Copa Sudamericana", "eng.3": "League One", "eng.4": "League Two", "eng.5": "National League", "esp.3.1": "Primera Federación Group 1", "esp.3.2": "Primera Federación Group 2", "ita.3.1": "Serie C Girone A", "ita.3.2": "Serie C Girone B", "ita.3.3": "Serie C Girone C", "ger.3": "3. Liga", "ned.2": "Eerste Divisie", "por.2": "Liga Portugal 2", "bel.2": "Challenger Pro League", "tur.2": "TFF 1. Lig", "cze.2": "Czech FNL", "nor.2": "Norwegian 1st Division", "pol.2": "I Liga", "den.2": "Danish 1st Division", "aut.2": "Austrian 2. Liga", "sui.2": "Challenge League", "sco.2": "Scottish Championship", "sco.3": "Scottish League One", "swe.2": "Superettan", "bra.2": "Brasileirão Série B", "arg.2": "Primera Nacional", "usa.2": "USL Championship", "mex.2": "Liga de Expansión MX", "jpn.2": "J2 League" };
-const CAB = { "eng.1": "PL", "eng.2": "CH", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "BL", "fra.1": "L1", "ned.1": "ERE", "por.1": "LP", "bel.1": "JPL", "tur.1": "TSL", "gre.1": "SLG", "bra.1": "BSA", "arg.1": "LPF", "usa.1": "MLS", "mex.1": "LMX", "col.1": "COL", "uru.1": "URU", "ind.1": "ISL", "blr.1": "BLR", "est.1": "EST", "fro.1": "FRO", "isl.1": "ISL", "irl.1": "LOI", "kos.1": "KOS", "lux.1": "LUX", "mkd.1": "MKD", "mlt.1": "MLT", "mda.1": "MDA", "mne.1": "MNE", "nir.1": "NIFL", "smr.1": "SMR", "wal.1": "CYM", "cze.1": "CZL", "nor.1": "ELI", "pol.1": "EKS", "den.1": "DSL", "aut.1": "ABL", "sui.1": "SSL", "sco.1": "SPFL", "swe.1": "ALL", "isr.1": "LHA", "cyp.1": "CYP", "cro.1": "HNL", "srb.1": "SRB", "hun.1": "NB1", "ukr.1": "UPL", "svn.1": "PRV", "svk.1": "SVK", "rou.1": "ROU", "aze.1": "AZE", "bul.1": "BUL", "kaz.1": "KAZ", "bih.1": "BIH", "arm.1": "ARM", "lva.1": "VIR", "alb.1": "ALB", "ltu.1": "ALY", "fin.1": "VEI", "geo.1": "GEO", "gib.1": "GIB", "and.1": "AND", "esp.2": "LL2", "uefa.champions": "UCL", "uefa.europa": "UEL", "uefa.europa.conf": "UECL", "ita.2": "SB", "ger.2": "BL2", "fra.2": "L2", "ksa.1": "SPL", "jpn.1": "J1", "eng.fa": "FAC", "eng.league_cup": "EFL", "esp.copa_del_rey": "CDR", "ger.dfb_pokal": "DFB", "ita.coppa_italia": "CI", "fra.coupe_de_france": "CDF", "conmebol.libertadores": "LIB", "conmebol.sudamericana": "SUD", "eng.3": "L1E", "eng.4": "L2E", "eng.5": "NL", "esp.3.1": "PF1", "esp.3.2": "PF2", "ita.3.1": "SCA", "ita.3.2": "SCB", "ita.3.3": "SCC", "ger.3": "3L", "ned.2": "KKD", "por.2": "LP2", "bel.2": "CPL", "tur.2": "TF1", "cze.2": "FNL", "nor.2": "NO1", "pol.2": "PL1", "den.2": "DK1", "aut.2": "AT2", "sui.2": "CHL", "sco.2": "SCH", "sco.3": "SL1", "swe.2": "SUP", "bra.2": "BSB", "arg.2": "PNA", "usa.2": "USL", "mex.2": "LEX", "jpn.2": "J2" };
+const CSH = { "eng.1": "Premier League", "eng.2": "Championship", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "Bundesliga", "fra.1": "Ligue 1", "ned.1": "Eredivisie", "por.1": "Liga Portugal", "bel.1": "Jupiler Pro League", "tur.1": "Süper Lig", "gre.1": "Super League Greece", "bra.1": "Brasileirão Série A", "arg.1": "Liga Profesional", "usa.1": "MLS", "mex.1": "Liga MX", "col.1": "Primera A", "uru.1": "Primera División Uruguay", "ind.1": "Indian Super League", "blr.1": "Belarusian Premier League", "est.1": "Meistriliiga", "fro.1": "Betri deildin", "isl.1": "Besta deild", "irl.1": "League of Ireland Premier Division", "kos.1": "Kosovo Superliga", "lux.1": "BGL Ligue", "mkd.1": "Macedonian First League", "mlt.1": "Maltese Premier League", "mda.1": "Moldovan Super Liga", "mne.1": "Montenegrin First League", "nir.1": "NIFL Premiership", "smr.1": "Campionato Sammarinese", "wal.1": "Cymru Premier", "cze.1": "Chance Liga", "nor.1": "Eliteserien", "pol.1": "Ekstraklasa", "den.1": "Danish Superliga", "aut.1": "Austrian Bundesliga", "sui.1": "Swiss Super League", "sco.1": "Scottish Premiership", "swe.1": "Allsvenskan", "isr.1": "Ligat ha'Al", "cyp.1": "Cypriot First Division", "cro.1": "SuperSport HNL", "srb.1": "Serbian SuperLiga", "hun.1": "Hungarian NB I", "ukr.1": "Ukrainian Premier League", "svn.1": "Slovenian PrvaLiga", "svk.1": "Slovak Niké liga", "rou.1": "Romanian SuperLiga", "aze.1": "Azerbaijan Premier League", "bul.1": "Bulgarian First League", "kaz.1": "Kazakhstan Premier League", "bih.1": "Premijer Liga BiH", "arm.1": "Armenian Premier League", "lva.1": "Virslīga", "alb.1": "Kategoria Superiore", "ltu.1": "A Lyga", "fin.1": "Veikkausliiga", "geo.1": "Erovnuli Liga", "gib.1": "Gibraltar Football League", "and.1": "Primera Divisió", "esp.2": "LaLiga Hypermotion", "uefa.champions": "Champions League", "uefa.europa": "Europa League", "uefa.europa.conf": "Conference League", "uefa": "European cups", "ita.2": "Serie B", "ger.2": "2. Bundesliga", "fra.2": "Ligue 2", "ksa.1": "Saudi Pro League", "jpn.1": "J1 League", "eng.fa": "FA Cup", "eng.league_cup": "EFL Cup", "esp.copa_del_rey": "Copa del Rey", "ger.dfb_pokal": "DFB-Pokal", "ita.coppa_italia": "Coppa Italia", "fra.coupe_de_france": "Coupe de France", "conmebol.libertadores": "Copa Libertadores", "conmebol.sudamericana": "Copa Sudamericana", "eng.3": "League One", "eng.4": "League Two", "eng.5": "National League", "esp.3.1": "Primera Federación Group 1", "esp.3.2": "Primera Federación Group 2", "ita.3.1": "Serie C Girone A", "ita.3.2": "Serie C Girone B", "ita.3.3": "Serie C Girone C", "ger.3": "3. Liga", "ned.2": "Eerste Divisie", "por.2": "Liga Portugal 2", "bel.2": "Challenger Pro League", "tur.2": "TFF 1. Lig", "cze.2": "Czech FNL", "nor.2": "Norwegian 1st Division", "pol.2": "I Liga", "den.2": "Danish 1st Division", "aut.2": "Austrian 2. Liga", "sui.2": "Challenge League", "sco.2": "Scottish Championship", "sco.3": "Scottish League One", "swe.2": "Superettan", "bra.2": "Brasileirão Série B", "arg.2": "Primera Nacional", "usa.2": "USL Championship", "mex.2": "Liga de Expansión MX", "jpn.2": "J2 League", "ned.knvb_beker": "KNVB Beker", "por.taca_de_portugal": "Taça de Portugal", "por.taca_da_liga": "Taça da Liga", "bel.belgian_cup": "Belgian Cup", "tur.turkish_cup": "Turkish Cup", "gre.greek_cup": "Greek Cup", "cze.czech_cup": "Czech Cup", "nor.norwegian_cup": "Norwegian Cup", "pol.polish_cup": "Polish Cup", "den.danish_cup": "Danish Cup", "aut.austrian_cup": "ÖFB-Cup", "sui.swiss_cup": "Swiss Cup", "sco.scottish_cup": "Scottish Cup", "sco.league_cup": "Scottish League Cup", "swe.svenska_cupen": "Svenska Cupen", "isr.state_cup": "Israel State Cup", "cyp.cypriot_cup": "Cypriot Cup", "cro.croatian_cup": "Croatian Cup", "srb.serbian_cup": "Serbian Cup", "hun.magyar_kupa": "Magyar Kupa", "ukr.ukrainian_cup": "Ukrainian Cup", "svn.slovenian_cup": "Slovenian Cup", "svk.slovak_cup": "Slovak Cup", "rou.cupa_romaniei": "Cupa României", "aze.azerbaijan_cup": "Azerbaijan Cup", "bul.bulgarian_cup": "Bulgarian Cup", "kaz.kazakhstan_cup": "Kazakhstan Cup", "bih.bosnian_cup": "Bosnian Cup", "arm.armenian_cup": "Armenian Cup", "lva.latvian_cup": "Latvian Cup", "alb.albanian_cup": "Albanian Cup", "ltu.lithuanian_cup": "Lithuanian Cup", "fin.finnish_cup": "Finnish Cup", "geo.david_kipiani_cup": "David Kipiani Cup", "and.copa_constitucio": "Copa Constitució", "blr.belarusian_cup": "Belarusian Cup", "est.estonian_cup": "Estonian Cup", "fro.logmanssteypid": "Løgmanssteypið", "isl.icelandic_cup": "Icelandic Cup", "irl.fai_cup": "FAI Cup", "kos.kosovar_cup": "Kosovar Cup", "lux.luxembourg_cup": "Luxembourg Cup", "mkd.macedonian_cup": "Macedonian Cup", "mlt.fa_trophy": "Maltese FA Trophy", "mda.moldovan_cup": "Moldovan Cup", "mne.montenegrin_cup": "Montenegrin Cup", "nir.irish_cup": "Irish Cup", "nir.league_cup": "NI League Cup", "smr.coppa_titano": "Coppa Titano", "wal.welsh_cup": "Welsh Cup", "bra.copa_do_brasil": "Copa do Brasil", "arg.copa_argentina": "Copa Argentina", "usa.open_cup": "US Open Cup", "col.copa_colombia": "Copa Colombia", "uru.copa_uruguay": "Copa Uruguay", "ksa.kings_cup": "King's Cup", "jpn.emperors_cup": "Emperor's Cup", "jpn.league_cup": "J.League Cup" };
+const CAB = { "eng.1": "PL", "eng.2": "CH", "esp.1": "LaLiga", "ita.1": "Serie A", "ger.1": "BL", "fra.1": "L1", "ned.1": "ERE", "por.1": "LP", "bel.1": "JPL", "tur.1": "TSL", "gre.1": "SLG", "bra.1": "BSA", "arg.1": "LPF", "usa.1": "MLS", "mex.1": "LMX", "col.1": "COL", "uru.1": "URU", "ind.1": "ISL", "blr.1": "BLR", "est.1": "EST", "fro.1": "FRO", "isl.1": "ISL", "irl.1": "LOI", "kos.1": "KOS", "lux.1": "LUX", "mkd.1": "MKD", "mlt.1": "MLT", "mda.1": "MDA", "mne.1": "MNE", "nir.1": "NIFL", "smr.1": "SMR", "wal.1": "CYM", "cze.1": "CZL", "nor.1": "ELI", "pol.1": "EKS", "den.1": "DSL", "aut.1": "ABL", "sui.1": "SSL", "sco.1": "SPFL", "swe.1": "ALL", "isr.1": "LHA", "cyp.1": "CYP", "cro.1": "HNL", "srb.1": "SRB", "hun.1": "NB1", "ukr.1": "UPL", "svn.1": "PRV", "svk.1": "SVK", "rou.1": "ROU", "aze.1": "AZE", "bul.1": "BUL", "kaz.1": "KAZ", "bih.1": "BIH", "arm.1": "ARM", "lva.1": "VIR", "alb.1": "ALB", "ltu.1": "ALY", "fin.1": "VEI", "geo.1": "GEO", "gib.1": "GIB", "and.1": "AND", "esp.2": "LL2", "uefa.champions": "UCL", "uefa.europa": "UEL", "uefa.europa.conf": "UECL", "ita.2": "SB", "ger.2": "BL2", "fra.2": "L2", "ksa.1": "SPL", "jpn.1": "J1", "eng.fa": "FAC", "eng.league_cup": "EFL", "esp.copa_del_rey": "CDR", "ger.dfb_pokal": "DFB", "ita.coppa_italia": "CI", "fra.coupe_de_france": "CDF", "conmebol.libertadores": "LIB", "conmebol.sudamericana": "SUD", "eng.3": "L1E", "eng.4": "L2E", "eng.5": "NL", "esp.3.1": "PF1", "esp.3.2": "PF2", "ita.3.1": "SCA", "ita.3.2": "SCB", "ita.3.3": "SCC", "ger.3": "3L", "ned.2": "KKD", "por.2": "LP2", "bel.2": "CPL", "tur.2": "TF1", "cze.2": "FNL", "nor.2": "NO1", "pol.2": "PL1", "den.2": "DK1", "aut.2": "AT2", "sui.2": "CHL", "sco.2": "SCH", "sco.3": "SL1", "swe.2": "SUP", "bra.2": "BSB", "arg.2": "PNA", "usa.2": "USL", "mex.2": "LEX", "jpn.2": "J2", "ned.knvb_beker": "KNVB", "por.taca_de_portugal": "TDP", "por.taca_da_liga": "TDL", "bel.belgian_cup": "BEC", "tur.turkish_cup": "TUC", "gre.greek_cup": "GRC", "cze.czech_cup": "CZC", "nor.norwegian_cup": "NOC", "pol.polish_cup": "PLC", "den.danish_cup": "DKC", "aut.austrian_cup": "ÖFB", "sui.swiss_cup": "SUC", "sco.scottish_cup": "SCO", "sco.league_cup": "SLC", "swe.svenska_cupen": "SVC", "isr.state_cup": "ISC", "cyp.cypriot_cup": "CYC", "cro.croatian_cup": "CRC", "srb.serbian_cup": "SRC", "hun.magyar_kupa": "MK", "ukr.ukrainian_cup": "UKC", "svn.slovenian_cup": "SIC", "svk.slovak_cup": "SKC", "rou.cupa_romaniei": "CRO", "aze.azerbaijan_cup": "AZC", "bul.bulgarian_cup": "BUC", "kaz.kazakhstan_cup": "KZC", "bih.bosnian_cup": "BHC", "arm.armenian_cup": "AMC", "lva.latvian_cup": "LVC", "alb.albanian_cup": "ALC", "ltu.lithuanian_cup": "LTC", "fin.finnish_cup": "FIC", "geo.david_kipiani_cup": "DKK", "and.copa_constitucio": "COC", "blr.belarusian_cup": "BYC", "est.estonian_cup": "EEC", "fro.logmanssteypid": "LØG", "isl.icelandic_cup": "ICC", "irl.fai_cup": "FAI", "kos.kosovar_cup": "KOC", "lux.luxembourg_cup": "LUC", "mkd.macedonian_cup": "MKC", "mlt.fa_trophy": "MFT", "mda.moldovan_cup": "MDC", "mne.montenegrin_cup": "MNC", "nir.irish_cup": "IRC", "nir.league_cup": "NLC", "smr.coppa_titano": "TIT", "wal.welsh_cup": "WEC", "bra.copa_do_brasil": "CDB", "arg.copa_argentina": "COA", "usa.open_cup": "USO", "col.copa_colombia": "CCO", "uru.copa_uruguay": "CUR", "ksa.kings_cup": "KSC", "jpn.emperors_cup": "EMP", "jpn.league_cup": "JLC" };
 const POS = { G: "GK", D: "DEF", M: "MID", F: "FWD" };
 const POSL = { G: "Goalkeepers", D: "Defenders", M: "Midfielders", F: "Forwards" };
+const THE = c => (/^(LaLiga|Serie|Ligue|Liga)/.test(CSH[c] || "") ? "" : "the ") + esc(CSH[c]);  // "in LaLiga", "in the Premier League"
 const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
 const CRU = (id, cr) => cr ? `crests/${Number(id)}.png` : `https://media.api-sports.io/football/teams/${Number(id)}.png`;
 const CR = (id, cr) => `<img src="${CRU(id, cr)}" alt="" loading="lazy" width="22" height="22">`;
@@ -274,9 +278,9 @@ if (!ID) none();
 else get("data/clubs.json").then(l => Array.isArray(l) && !l.some(x => x[0] === ID) ? null : get(`data/club/${ID}.json`)).then(d => d && d.id === ID ? show(d) : none());
 
 function none() {
-  $("tabs").hidden = true; $("hd").innerHTML = ""; $("meta").textContent = "";
+  $("tabs").hidden = true; $("hd").innerHTML = `<h1 class="nfh">Club not found</h1>`; $("meta").textContent = "";
   $("body").innerHTML = `<div class="empty2">We have no page for this club. Clubs from the leagues and European cups we cover are on the <a href="competition#table">tables</a> and <a href="competition#matches">matches</a> pages.</div>`;
-  document.title = "Club · Overplay";
+  document.title = "Club not found | Overplay";
 }
 
 // latest Overplay Newsroom stories tagged with this club (last 7 days, else the 3 most recent within 30 days)
@@ -294,6 +298,8 @@ function clubNews(id) {
 function show(d) {
   setTimeout(() => clubNews(d.id), 0);
   D = d;
+  if (d.tab && d.tab.pts == null) d.tab.pts = 3 * d.tab.w + d.tab.d;  // the provider leaves "0 points" empty
+  const all = d.sq || []; d.sq = all.filter(p => p[1]); d.nn = all.length - d.sq.length;  // small clubs: some substitutes come without a name
   const t = d.t, tab = d.tab, lgc = d.lg || (d.cups[0] && d.cups[0].c) || "";
   document.title = `${t.n} · Overplay`;
   $("back").href = lgc ? `competition?c=${lgc}#table` : "competition#table";
@@ -380,11 +386,11 @@ const mvTag = t => t && t.mv ? ` <span class="lvmv ${t.mv > 0 ? "up" : "dn"}" ar
 const lvTag = on => on ? ` <span class="lvtag">Live</span>` : "";
 function head() {
   const d = D, t = d.t, tab = TAB();
-  const posLine = tab ? `<b>${ordn(tab.rk)}</b>${mvTag(tab)} in the ${esc(CSH[tab.c])} · ${plur(tab.pts, "point")}${lvTag(tab.pv)}` : d.cups.length ? CUPS().map(c => c.rk ? `<b>${ordn(c.rk)}</b> in the ${esc(CSH[c.c])} table` : esc(CSH[c.c])).join(" · ") : "";
+  const posLine = tab ? `<b>${ordn(tab.rk)}</b>${mvTag(tab)} in ${THE(tab.c)} · ${plur(tab.pts, "point")}${lvTag(tab.pv)}` : d.cups.length ? CUPS().map(c => c.rk ? `<b>${ordn(c.rk)}</b> in the ${esc(CSH[c.c])} table` : esc(CSH[c.c])).join(" · ") : "";
   const R0 = REC(), rec = (R0.lg || R0.all);
   const form = RESP().slice(-5);  // oldest to newest, like the form card
   $("hd").innerHTML = `<div class="chd"><img src="${CRU(t.id, t.cr)}" alt="" width="84" height="84"><div><h1>${esc(t.n)}</h1><p>${posLine}</p>${window.OPFOLLOW ? `<div class="fol">${OPFOLLOW.button(t.id, t.n, "pill")}</div>` : ""}</div></div>
-    <div class="hst"><div><small>${tab ? "Position" : "Matches"}</small><b>${tab ? ordn(tab.rk) + " / " + tab.n : R0.all.p}${mvTag(tab)}</b></div><div><small>${tab ? "Points" : "Points (all)"}</small><b>${rec.pts}</b></div><div><small>Won-drawn-lost</small><b>${rec.w}-${rec.d}-${rec.l}</b></div><div><small>Goals</small><b>${rec.gf}:${rec.ga}</b></div><div><small>Last 5</small><span class="frm">${form.map(f => fchip(f)).join("") || "–"}</span></div></div>`;
+    <div class="hst"><div><small>${tab ? "Position" : "Matches"}</small><b>${tab ? ordn(tab.rk) + " / " + tab.n : R0.all.p}${mvTag(tab)}</b></div>${tab || R0.lg ? `<div><small>${tab ? "Points" : "Points (all)"}</small><b>${rec.pts}</b></div>` : `<div><small>Matches won</small><b>${rec.p ? Math.round(rec.w / rec.p * 100) + "%" : "–"}</b></div>`}<div><small><span class="wd1">Won-drawn-lost</span><span class="wd2">W-D-L</span></small><b>${rec.w}-${rec.d}-${rec.l}</b></div><div><small>Goals</small><b>${rec.gf}:${rec.ga}</b></div><div><small>Last 5</small><span class="frm">${form.map(f => fchip(f)).join("") || "–"}</span></div></div>`;
   if (window.OWLink) { const h = document.querySelector("#hd .chd > div"); if (h) { const w = document.createElement("p"); w.style.margin = "10px 0 0"; h.append(w); OWLink.club(t.id, w, "Stadium on the map"); } }
 }
 function go(t, push) {
@@ -415,16 +421,16 @@ function mrow(f, done) {
 }
 function recTable() {
   const r = REC(), rows = [];
-  const line = (l, x, k) => x ? `<tr${r.pv.has(k) ? ' class="lvpvr"' : ""}><td class="l">${l}${lvTag(r.pv.has(k))}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td class="gx">${x.gf}</td><td class="gx">${x.ga}</td><td>${x.gf - x.ga > 0 ? "+" : ""}${x.gf - x.ga}</td><td><b>${x.pts}</b></td><td>${x.p ? (x.pts / x.p).toFixed(2) : "–"}</td></tr>` : "";
+  const line = (l, x, k) => x ? `<tr${r.pv.has(k) ? ' class="lvpvr"' : ""}><td class="l">${l}${lvTag(r.pv.has(k))}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td class="gx">${x.gf}</td><td class="gx">${x.ga}</td><td>${x.gf - x.ga > 0 ? "+" : ""}${x.gf - x.ga}</td>${r.lg ? `<td><b>${x.pts}</b></td><td>${x.p ? (x.pts / x.p).toFixed(2) : "–"}</td>` : ""}</tr>` : "";
   if (r.lg) rows.push(line(esc(CSH[D.lg]), r.lg, "lg"), line("Home", r.home, "home"), line("Away", r.away, "away"));
   rows.push(line(r.lg ? "All competitions" : "All matches", r.all, "all"));
-  return (r.pv.size ? `<p class="note lvn"><i class="lvdt" aria-hidden="true"></i>Includes the match in progress at the current score.</p>` : "") + `<div class="tbl"><table class="t rec"><thead><tr><th class="l"></th><th>P</th><th>W</th><th>D</th><th>L</th><th class="gx">GF</th><th class="gx">GA</th><th>GD</th><th>Pts</th><th title="Points a match">Pts/m</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+  return (r.pv.size ? `<p class="note lvn"><i class="lvdt" aria-hidden="true"></i>Includes the match in progress at the current score.</p>` : "") + `<div class="tbl"><table class="t rec"><thead><tr><th class="l"></th><th>P</th><th>W</th><th>D</th><th>L</th><th class="gx">GF</th><th class="gx">GA</th><th>GD</th>${r.lg ? `<th>Pts</th><th title="Points a match">Pts/m</th>` : ""}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 }
 function overview() {
   const d = D, out = [];
   const tab = TAB();
   let pos = "";
-  if (tab) pos = `<p class="note" style="margin-top:0">${ordn(tab.rk)}${mvTag(tab)} of ${tab.n}${lvTag(tab.pv)} in the ${esc(CSH[tab.c])}${tab.grp ? ` (${esc(tab.grp.replace(/^.*?:\s*/, ""))})` : ""}${tab.zone ? ` · ${esc(tab.zone.replace(/^Promotion\s*-\s*/i, ""))}` : ""}. <a class="plk" href="competition?c=${tab.c}#table"><b>Full table</b></a></p>`;
+  if (tab) pos = `<p class="note" style="margin-top:0">${ordn(tab.rk)}${mvTag(tab)} of ${tab.n}${lvTag(tab.pv)} in ${THE(tab.c)}${tab.grp ? ` (${esc(tab.grp.replace(/^.*?:\s*/, ""))})` : ""}${tab.zone ? ` · ${esc(tab.zone.replace(/^Promotion\s*-\s*/i, ""))}` : ""}. <a class="plk" href="competition?c=${tab.c}#table"><b>Full table</b></a></p>`;
   const cups = CUPS().filter(c => c.rk).map(c => `<div><small>${esc(CSH[c.c])}</small><b>${ordn(c.rk)}${c.n ? ` <span style="display:inline;font-size:13px">of ${c.n}</span>` : ""}</b><span>${plur(c.pts || 0, "point")}${c.zone ? " · " + esc(c.zone.replace(/^Promotion\s*-\s*/i, "")) : ""}</span></div>`).join("");
   out.push(`<section class="card"><h2>Record</h2>${pos}${recTable()}${cups ? `<div class="kv three" style="margin-top:12px">${cups}</div>` : ""}</section>`);
   if (LVX.live.length) out.unshift(`<section class="card lvcard"><h2><i class="lvdt" aria-hidden="true"></i> Live now</h2><ul class="ml">${LVX.live.map(f => mrow(f, true)).join("")}</ul></section>`);
@@ -463,7 +469,7 @@ function squad() {
   const g = sq.reduce((s, p) => s + p[6], 0), a = sq.reduce((s, p) => s + p[7], 0);
   setTimeout(() => { const t = document.querySelector("table.sq"); if (t) t.onclick = e => { const b = e.target.closest("button[data-k]"); if (b) { SQK = b.dataset.k; $("body").innerHTML = squad(); } }; }, 0);
   return `<section class="card"><h2>Squad · ${plur(sq.length, "player")} used</h2><div class="tbl"><table class="t sq"><thead><tr>${head.map(h => `<th class="${h[2] || ""}"><button type="button" data-k="${h[0]}" style="all:unset;cursor:pointer${SQK === h[0] ? ";color:var(--ink)" : ""}" aria-pressed="${SQK === h[0]}">${h[1]}</button></th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
-    <p class="note">Every player used this season in the competitions we cover: ${plur(g, "goal")}, ${plur(a, "assist")}. ${d.dsq ? "Where the data provider has no player statistics, appearances, minutes, goals, assists and cards come from the match line-ups and events (no ratings)." : "Season Overplay Rating from 90 minutes."} Tap a column to sort.</p></section>`;
+    <p class="note">Every player used this season in the competitions we cover: ${plur(g, "goal")}, ${plur(a, "assist")}. ${d.dsq ? "Where the data provider has no player statistics, appearances, minutes, goals, assists and cards come from the match line-ups and events (no ratings)." : "Season Overplay Rating from 90 minutes."}${d.nn ? ` ${plur(d.nn, "more player")} came without a name and ${d.nn > 1 ? "are" : "is"} left out.` : ""} Tap a column to sort.</p></section>`;
 }
 
 /* ---------- creator analysis: delivered only to signed-in creators ----------
@@ -478,6 +484,7 @@ function loadPro() {
   Promise.all([Promise.resolve(r).catch(() => null), Promise.resolve(st).catch(() => null)]).then(([x, s]) => {
     PRO = x && typeof x === "object" && x.id === ID && x.kind === "club" ? x : null;
     SIGNED = s ? !!s.signedIn : null;
+    if (!PRO && !TEASE) { TEASE = {}; const c = (TAB() || {}).c || D.lg; if (/^[\w.-]+$/.test(c || "")) get(`data/ct/${c}.json`).then(t => { TEASE = t && t[ID] || {}; fillPro(); }); }
     proDone = true; fillPro();
   });
 }
@@ -491,10 +498,15 @@ function fillPro() {
   el.querySelectorAll(".pnav button").forEach(x => x.onclick = () => { PSEC = x.dataset.s; el.querySelectorAll(".pnav button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === PSEC))); el.querySelectorAll("[data-psec]").forEach(d => { d.hidden = d.dataset.psec !== PSEC; }); const nv = el.querySelector(".pnav"); if (nv && nv.getBoundingClientRect().top < 120) window.scrollTo({ top: nv.getBoundingClientRect().top + scrollY - 130 }); });
 }
 const LOCK_ITEMS = ["Tactical summary: five strengths, five weaknesses, how to beat them and how they beat you", "Team identity: formations and results with each, the usual XI, rotation, age, depth by position and Overplay Value", "Style profile against the league: percentiles for 20 measures and a radar", "Attack: where the goals come from, chance creators, finishing against xG, dependency on the top scorer", "Defence: when they concede, xG against, clean sheets, the weakest flank, goalkeepers", "Game states: points from winning and losing positions, scoring first, late goals, comebacks", "Form and trend: rolling team rating, xG trend, home and away, strength of schedule, next fixtures with the Overplay estimate", "Players: top performers, risers and fallers, who is out, minutes load, transfers", "Compared with last season: what changed"];
+let TEASE = null; // one real finding for who is not a member yet (club_tease.py): [strength, way to beat them, and how many of each there are]
 function locked(compact) {
-  const n = esc(D.t.n);
+  const n = esc(D.t.n), z = Array.isArray(TEASE) ? TEASE : null, more = (k, a, b) => k > 0 ? `${k} ${k === 1 ? a : b}` : "";
+  if (z && compact) return `<section class="lock sm"><div><h2>How to beat ${n}</h2><p>${esc(z[1])}</p></div><div class="bt"><button type="button" class="ghost" data-go="1" style="border:0;cursor:pointer;background:none">See the team analysis</button></div></section>`;
+  if (z) { const rest = [more(z[2] - 1, "more strength", "more strengths"), more(z[3], "weakness", "weaknesses"), more(z[4] - 1, "more way to beat them", "more ways to beat them"), more(z[5], "way they beat you", "ways they beat you")].filter(Boolean), w = rest.length > 1 ? rest.slice(0, -1).join(", ") + " and " + rest[rest.length - 1] : rest[0] || "the full report";
+    return `<section class="tz"><div><h2>What ${n} do well</h2><p>${esc(z[0])}</p></div><div><h2>How to beat ${n}</h2><p>${esc(z[1])}</p></div></section>
+    <section class="lock"><span class="tag">OverPRO</span><h2>The rest of the analysis of ${n}</h2><p>${w[0].toUpperCase() + w.slice(1)}. Built from every match they have played this season and last.</p><ul>${LOCK_ITEMS.slice(1).map(t => `<li>${t}</li>`).join("")}</ul><div class="bt">${window.OP_PRO && OP_PRO.get ? OP_PRO.get("pbtn") : ""}${SIGNED === false ? `<a class="ghost" href="account">Sign in</a>` : ""}</div></section>`; }
   if (compact) return `<section class="lock sm"><div><span class="tag">OverPRO</span><h2>Team analysis</h2><p>The full Overplay breakdown of ${n}: tactics, style, attack, defence, form and players.</p></div><div class="bt"><button type="button" class="ghost" data-go="1" style="border:0;cursor:pointer;background:none">See what's in it</button></div></section>`;
-  return `<section class="lock"><span class="tag">OverPRO</span><h2>Team analysis of ${n}</h2><p>Built from every match they have played this season and last.</p><ul>${LOCK_ITEMS.map(t => `<li>${t}</li>`).join("")}</ul><div class="bt"><a class="pbtn" href="account#upgrade">Get OverPRO</a>${SIGNED === false ? `<a class="ghost" href="account">Sign in</a>` : ""}</div></section>`;
+  return `<section class="lock"><span class="tag">OverPRO</span><h2>Team analysis of ${n}</h2><p>Built from every match they have played this season and last.</p><ul>${LOCK_ITEMS.map(t => `<li>${t}</li>`).join("")}</ul><div class="bt">${window.OP_PRO && OP_PRO.get ? OP_PRO.get("pbtn") : ""}${SIGNED === false ? `<a class="ghost" href="account">Sign in</a>` : ""}</div></section>`;
 }
 function teaserOpen() {
   const s = PRO.sum || {};
