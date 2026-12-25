@@ -182,7 +182,7 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
 <link rel="preload" as="fetch" crossorigin href="data/tables.json">
 <link rel="preload" as="fetch" crossorigin href="data/faces.json">
 <script>(function(){var q=new URLSearchParams(location.search),i=q.get("id")||"",c=q.get("c")||"";(/^\d{1,9}$/.test(i)?["pm/"+i,"tr/"+i%256]:[]).forEach(function(u){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="data/"+u+".json";document.head.appendChild(l)})})()</script>
-<script type="speculationrules">{"prerender":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/competition"},{"href_matches":"/players"},{"href_matches":"/player"},{"href_matches":"/club"},{"href_matches":"/match"},{"href_matches":"/nation"},{"href_matches":"/blog"},{"href_matches":"/engine"},{"href_matches":"/about"},{"href_matches":"/rating"}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/data/*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prerender":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/competition"},{"href_matches":"/players"},{"href_matches":"/player"},{"href_matches":"/club"},{"href_matches":"/match"},{"href_matches":"/nation"},{"href_matches":"/blog"},{"href_matches":"/story/*"},{"href_matches":"/engine"},{"href_matches":"/about"},{"href_matches":"/rating"}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/data/*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="g">
 <nav aria-label="Main">
