@@ -119,7 +119,7 @@ window.OP_PRO = (() => {
   document.addEventListener("click", e => { const a = e.target.closest && e.target.closest(".pro-lock a"); if (a) window.opTrack && opTrack("cta", { game: page(), val: "pro-lock" }); });
   const LOCK_IC = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
   let lockSeen = false;
-  const page = () => (location.pathname.split("/").pop() || "index").replace(/\.html$/, "").slice(0, 40);
+  const page = () => (window.OPPG || location.pathname.split("/").pop() || "index").replace(/\.html$/, "").slice(0, 40);
   // OverPRO is for later while overproOpen is false in mp-config.js: no button and no price, only a cross with "Work in progress"
   const open = () => !!(window.OP_MP || {}).overproOpen;
   const get = cls => open() ? `<a class="${cls}" href="account#upgrade">Get OverPRO</a>` : `<span class="opwip"><i></i>Work in progress</span>`;

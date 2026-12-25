@@ -213,9 +213,9 @@ body .tabs.ctabs a:focus-visible{outline:2px solid #7c5cff;outline-offset:-2px}
 
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="games.js?v=662612e4e2">
+<link rel="preload" as="script" href="games.js?v=5678e05d05">
 <link rel="preload" as="script" href="mp-config.js?v=6b63244337">
-<link rel="preload" as="script" href="acct.js?v=20958e0158">
+<link rel="preload" as="script" href="acct.js?v=e9fe30b8bd">
 <link rel="preload" as="script" href="back.js?v=de2dec4cbe">
 <link rel="preload" as="script" href="live.js?v=f0e5223ee9">
 <link rel="preload" as="script" href="follow.js?v=d9c4c2b2e9">
@@ -223,7 +223,7 @@ body .tabs.ctabs a:focus-visible{outline:2px solid #7c5cff;outline-offset:-2px}
 <link rel="preload" as="fetch" crossorigin href="data/clubs.json">
 <link rel="preload" as="fetch" crossorigin href="data/comp/index.json">
 <script>(function(){var q=new URLSearchParams(location.search),i=q.get("id")||"",c=q.get("c")||"";(/^[a-z]{2,12}(\.[a-z0-9_]{1,30}){1,3}$/.test(c)?["comp/"+c]:location.hash||c?[]:["comp/eng.1"]).forEach(function(u){var l=document.createElement("link");l.rel="preload";l.as="fetch";l.crossOrigin="anonymous";l.href="data/"+u+".json";document.head.appendChild(l)})})()</script>
-<script type="speculationrules">{"prerender":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/competition"},{"href_matches":"/players"},{"href_matches":"/player"},{"href_matches":"/club"},{"href_matches":"/match"},{"href_matches":"/nation"},{"href_matches":"/blog"},{"href_matches":"/story/*"},{"href_matches":"/engine"},{"href_matches":"/about"},{"href_matches":"/rating"}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/data/*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+<script type="speculationrules">{"prerender":[{"where":{"or":[{"href_matches":"/"},{"href_matches":"/competition"},{"href_matches":"/players"},{"href_matches":"/player"},{"href_matches":"/club"},{"href_matches":"/match"},{"href_matches":"/nation"},{"href_matches":"/blog"},{"href_matches":"/story/*"},{"href_matches":"/team/*"},{"href_matches":"/league/*"},{"href_matches":"/national-team/*"},{"href_matches":"/footballer/*"},{"href_matches":"/clubs"},{"href_matches":"/engine"},{"href_matches":"/about"},{"href_matches":"/rating"}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/data/*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="g">
 <nav aria-label="Main">
@@ -256,13 +256,13 @@ body .tabs.ctabs a:focus-visible{outline:2px solid #7c5cff;outline-offset:-2px}
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
     <p>overplay.info · © 2026 Overplay</p>
-    <p class="flinks"><a href="about">About</a><a href="terms">Terms of use</a><a href="terms#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
+    <p class="flinks"><a href="about">About</a><a href="clubs">All clubs</a><a href="terms">Terms of use</a><a href="terms#privacy">Privacy</a><a href="mailto:overplayteam@overplay.info">Contact</a><a href="about#collaborate">Work with us</a><a class="ig" href="https://www.instagram.com/overplayfootball/" target="_blank" rel="noopener" aria-label="Overplay on Instagram" title="Instagram"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" style="display:block"><defs><radialGradient id="igg" cx="28%" cy="105%" r="130%"><stop offset="0" stop-color="#fdd56b"/><stop offset=".12" stop-color="#fdd56b"/><stop offset=".45" stop-color="#ee2a7b"/><stop offset=".72" stop-color="#c13584"/><stop offset="1" stop-color="#5b51d8"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#igg)"/><rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="24" cy="24" r="6.3" fill="none" stroke="#fff" stroke-width="3.2"/><circle cx="31.6" cy="16.4" r="1.9" fill="#fff"/></svg></a></p>
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=662612e4e2"></script>
+<script src="games.js?v=5678e05d05"></script>
 <script src="mp-config.js?v=6b63244337"></script>
-<script src="acct.js?v=20958e0158"></script>
+<script src="acct.js?v=e9fe30b8bd"></script>
 <script src="back.js?v=de2dec4cbe"></script>
 <script src="live.js?v=f0e5223ee9"></script>
 <script src="follow.js?v=d9c4c2b2e9"></script>
@@ -597,7 +597,7 @@ function header() {
   const u = C && C.updated ? new Date(C.updated) : null;
   $("trail").innerHTML = crumb([c[3] ? [c[3], ctyUrl(c[3])] : null, [c[4]]].filter(Boolean));
   $("hd").innerHTML = `<div class="lg"><img src="${LGU(c[2])}" alt="" width="34" height="34" onerror="this.style.visibility='hidden'"></div><div><h1>${esc(c[4])}</h1><p>${meta}</p></div><div class="cxr">${u && !isNaN(u) ? `<span class="upd">Updated ${u.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>` : ""}${window.OPFOLLOW ? OPFOLLOW.button(code, c[4], "pill lite", "comp") : ""}</div>`;
-  document.title = `${c[4]} · Matches, table, stats · Overplay`;
+  document.title = window.OPCC === code ? OPTT : `${c[4]} · Matches, table, stats · Overplay`;
 }
 function render() {
   $("ctab").querySelectorAll("a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + tab));
@@ -616,7 +616,7 @@ function loadHistory() {
   get(`data/comp/${code}-history.json`).then(d => { if (want !== code) return; H = d || { seasons: [], titles: [], at: {}, big: [] }; (H.lc || []).forEach(i => LC.add(i)); if (tab === "history") render(); else if (tab === "overview") ovHistory(); });
 }
 function setUrl(push) {
-  const u = `competition?c=${encodeURIComponent(code)}#${tab}`;
+  const u = window.OPCC === code ? location.origin + OPPU + (tab === "overview" ? "" : "#" + tab) : `competition?c=${encodeURIComponent(code)}#${tab}`;
   try { history[push ? "pushState" : "replaceState"](null, "", u); } catch (e) {}
 }
 function loadComp(c) {
@@ -626,11 +626,11 @@ function loadComp(c) {
   const my = ++busy;
   header();
   $("view").innerHTML = `<div class="sk"></div>`;
-  return get(`data/comp/${code}.json`).then(d => { if (my !== busy) return; C = d; if (C) [C.table || [], ...(C.groups || []).map(g => g.rows || g[1] || [])].forEach(T => T.forEach(r => { if (Array.isArray(r) && r[9] == null) r[9] = 3 * r[3] + r[4]; }));  /* the provider leaves "0 points" empty */ if (C) (C.lc || []).forEach(i => LC.add(i)); if (window.OPLIVE) { LV.clear(); OPLIVE.rows().forEach(r => { if (r.comp === code) LV.set(r.fixture_id, r); }); } header(); render(); });
+  return get(`data/comp/${code}.json`).then(d => { if (my !== busy) return; C = d; if (d) OP.canon(d.u); if (C) [C.table || [], ...(C.groups || []).map(g => g.rows || g[1] || [])].forEach(T => T.forEach(r => { if (Array.isArray(r) && r[9] == null) r[9] = 3 * r[3] + r[4]; }));  /* the provider leaves "0 points" empty */ if (C) (C.lc || []).forEach(i => LC.add(i)); if (window.OPLIVE) { LV.clear(); OPLIVE.rows().forEach(r => { if (r.comp === code) LV.set(r.fixture_id, r); }); } header(); render(); });
 }
 function readUrl() {
   const q = new URLSearchParams(location.search), h = (location.hash || "").slice(1);
-  let c = q.get("c") || "", t = TABS.includes(h) ? h : "overview";
+  let c = q.get("c") || (window.OPCC && location.pathname === OPPU ? OPCC : ""), t = TABS.includes(h) ? h : "overview";
   if (!c && h && !TABS.includes(h)) c = h.replace(/-/g, ".");  // old matches / tables style: #eng-1
   if (!COMPS.some(x => x[0] === c)) c = (COMPS.find(x => x[0] === "eng.1") || COMPS[0])[0];
   return [c, t];

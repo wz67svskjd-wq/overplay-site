@@ -157,7 +157,7 @@
         .then(function (r) { if (!r.ok && retry) retry(r.status); }).catch(function () {});
     }
     // one name per page: /blog and /blog.html count as the same page, /index and /index.html as "/"
-    function path() { var p = (location.pathname || "/").replace(/\.html$/, ""); if (p === "/index" || p === "") p = "/"; return p.slice(0, 120); }
+    function path() { if (window.OPPG) return "/" + window.OPPG; var p = (location.pathname || "/").replace(/\.html$/, ""); if (p === "/index" || p === "") p = "/"; return p.slice(0, 120); }
     function start() {
       var b = { p_id: id, p_path: path(), p_ref: document.referrer ? document.referrer.slice(0, 200) : null, p_w: window.innerWidth || null };
       if (fv) b.p_cohort = fv;

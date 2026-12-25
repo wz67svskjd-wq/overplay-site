@@ -198,7 +198,7 @@
     if (body.querySelector("#pro")) start();
   }
 
-  const id = +(new URLSearchParams(location.search).get("id") || 0);
+  const id = +(window.OPID || new URLSearchParams(location.search).get("id") || 0);
   if (!id) return;
   const mount = document.getElementById("career-mount");
   if (!mount) return;
