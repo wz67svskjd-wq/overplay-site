@@ -819,8 +819,37 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   M.bestFormation = function (tid) { return M.formationFits(tid)[0][0]; };
 
   // the user's saved line-up, repaired if someone is injured or suspended (the assistant picks the best stand-in)
+  // The usual team is S.user. What is changed on the day of a match is a copy, S.user.day, and counts for that match only.
+  M.plan = function () { var U = M.S.user, D = U.day; return D && D.d === M.S.d && D.tid === U.tid ? D : U; };
+  M.dayPlan = function () {
+    var U = M.S.user; if (M.plan() === U) U.day = { d: M.S.d, tid: U.tid, form: U.form, xi: (U.xi || []).slice(), bench: (U.bench || []).slice(), tac: Object.assign({}, U.tac), inst: Object.assign({}, U.inst), setp: Object.assign({}, U.setp) };
+    return U.day;
+  };
+  // A stand-in keeps the place warm. U.cov: {p: who cannot play, by: who plays there now, u: rested until this day, f: the man he was covering for himself}
+  M.cover = function (was, now, rest) {  // after every change of the usual eleven: who made way only because he could not play?
+    var S = M.S, U = S.user, C = U.cov || [];
+    was.forEach(function (id, i) {
+      if (!id || now.indexOf(id) >= 0) return; var p = S.p[id], by = now[i], own = C.filter(function (c) { return c.by === id; })[0];
+      if (by) C.forEach(function (c) { if (c.by === id) c.by = by; });
+      if (by && p && p.tid === U.tid && (rest || !M.available(p))) { C = C.filter(function (c) { return c.p !== id; }); C.push({ p: id, by: by, u: M.available(p) ? rest || 0 : 0, f: own ? own.p : 0 }); }
+    });
+    U.cov = C.filter(function (c) { return now.indexOf(c.p) < 0; });
+  };
+  M.comeBack = function () {  // whoever can play again gets his place back
+    var S = M.S, U = S.user; if (!U || !U.cov || !U.cov.length) return; var F = M.FORMATIONS[U.form], drop = function (id, all) { U.cov = U.cov.filter(function (c) { return c.p !== id && !(all && c.f === id); }); };
+    U.cov.slice().sort(function (a, b) { return (a.f ? 1 : 0) - (b.f ? 1 : 0); }).forEach(function (c) {
+      if (U.cov.indexOf(c) < 0) return; var p = S.p[c.p]; if (!p || p.tid !== U.tid || U.xi.indexOf(c.p) >= 0) return drop(c.p);
+      if (!M.available(p) || S.d <= c.u) return;
+      var i = U.xi.indexOf(c.by), bv = 0;
+      if (i < 0 || M.penFor(p, F[i][0]) > 6) { i = -1; U.xi.forEach(function (id, j) { var q = S.p[id], g = M.penFor(p, F[j][0]) > 4 ? 0 : !q ? 99 : (p.ovr - M.penFor(p, F[j][0])) - (q.ovr - M.penFor(q, F[j][0])); if (g > bv) { bv = g; i = j; } }); }  // another shape since then: the place where he helps most
+      drop(c.p, 1); if (i < 0) return;
+      var out = U.xi[i], b = (U.bench || []).indexOf(c.p); U.xi[i] = c.p; U.cov.forEach(function (x) { if (x.by === out) x.by = c.p; });
+      if (b >= 0) { if (out) U.bench[b] = out; else U.bench.splice(b, 1); } else if (out && U.bench.length < 9 && U.bench.indexOf(out) < 0) U.bench.push(out);
+      U.back = (U.back || []).filter(function (x) { return x !== c.p; }).concat(c.p).slice(-3);
+    });
+  };
   M.userLineup = function (warn) {
-    var S = M.S, U = S.user, tid = U.tid, F = M.FORMATIONS[U.form], notes = [];
+    M.comeBack(); var S = M.S, U = M.plan(), tid = U.tid, F = M.FORMATIONS[U.form], notes = [];
     var gk = M.ensureKeeper(tid); if (gk) notes.push(gk.n + " comes up from the academy to keep goal");
     var slots = (U.xi || []).slice(0, F.length), used = {};
     slots.forEach(function (id, i) { var p = S.p[id]; if (!p || p.tid !== tid || !M.available(p) || used[id]) { if (p && p.tid === tid) notes.push(p.n + (p.inj > 0 ? " is injured" : p.sus > 0 ? " is suspended" : " is unavailable")); slots[i] = null; } else used[id] = 1; });
@@ -838,7 +867,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       if (bg) { if (bench.length >= 9) bench.pop(); bench.unshift(bg.id); used[bg.id] = 1; }
     }
     M.pickBench(left).forEach(function (id) { if (bench.length < 9 && !used[id]) { bench.push(id); used[id] = 1; } });
-    if (warn) U.xi = slots.slice();
+    if (warn) { var was = (U.xi || []).slice(0, F.length); U.xi = slots.slice(); U.bench = (U.bench || []).filter(function (id) { return U.xi.indexOf(id) < 0; }); if (U === S.user) M.cover(was, U.xi); S.user.back = []; }
     return { form: U.form, slots: slots, bench: bench, notes: notes };
   };
 
@@ -1101,7 +1130,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   M.startMatch = function (f, quick) {
     var S = M.S, sides = [f.h, f.a].map(function (tid, s) {
       var isUser = !!(S.user && S.user.tid === tid), c = S.c[tid];
-      if (isUser) return M.mkSide(tid, quick ? M.restTired(M.userLineup(true), tid) : M.userLineup(true), S.user.tac, S.user.inst, S.user.setp, true);
+      if (isUser) return M.mkSide(tid, quick ? M.restTired(M.userLineup(true), tid) : M.userLineup(true), M.plan().tac, M.plan().inst, M.plan().setp, true);
       if (!c.style) M.styleFor(tid); if (!c.form) c.form = M.bestFormation(tid);
       return M.mkSide(tid, M.aiPrepare(f, tid, s ? f.h : f.a), M.tacOf(c.style), {}, {}, false);
     });
@@ -1613,7 +1642,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   // ---------- opposition report ----------
   M.sideNow = function (tid) {  // the side a club would send out today (not random, nothing is changed)
     var S = M.S, c = S.c[tid];
-    if (M.isUser(tid)) return M.mkSideQuiet(tid, M.userLineup(false), S.user.tac, S.user.inst, true);
+    if (M.isUser(tid)) return M.mkSideQuiet(tid, M.userLineup(false), M.plan().tac, M.plan().inst, true);
     if (!c.style) M.styleFor(tid);
     var f = S.user && M.userFxToday(); if (f && (f.h === tid || f.a === tid)) return M.mkSideQuiet(tid, M.aiPrepare(f, tid, S.user.tid), M.tacOf(c.style), {}, false);
     return M.mkSideQuiet(tid, M.pickLineup(tid, c.form || M.bestFormation(tid)), M.tacOf(c.style), {}, false);
@@ -1662,7 +1691,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       tip = tip.charAt(0).toUpperCase() + tip.slice(1) + ". ";
       if (e[lk] > e[2 - lk] + 0.05) { var men = laneMen(U, T, lk); advice = Object.assign({}, advice, { lane: LN[lk] }); tip += "Attack down the " + M.LANE_NAME[LN[lk]] + (men[0] && men[1] ? ": " + men[0].p.n + " against " + men[1].p.n + " is " + (e[lk] > 0 ? "your best chance." : "the more even duel.") : "."); }
       else { var ex = edges({ t: [U, T], home: 0 }).filter(function (x) { return x[1] === 0; })[0]; if (ex) tip += ex[3].replace(un + "'s", "Your").replace(un, "You").replace("You have", "You have") + "."; }
-      for (k = 0; k < 1; k++) { var rd = M.readCount(Object.assign({ form: S.user.form }, S.user.tac)); if (rd >= 4) tip += " You have used this plan " + rd + " matches running" + (rd >= 14 ? " or more" : "") + ", so they will be ready for it."; }
+      for (k = 0; k < 1; k++) { var rd = M.readCount(Object.assign({ form: M.plan().form }, M.plan().tac)); if (rd >= 4) tip += " You have used this plan " + rd + " matches running" + (rd >= 14 ? " or more" : "") + ", so they will be ready for it."; }
     }
     return { style: Object.assign({}, c.style, { form: T.form }), form: tb ? tb[7] : "", xi: T.slots.slice(), strong: cut(strong), weak: cut(weak), danger: danger, tip: tip.trim(), plan: advice, lvl: Math.round(L) };
   };
@@ -2161,6 +2190,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       if (p.fit < 100) { var a = M.age(p); p.fit = Math.min(100, p.fit + (a < 24 ? 7 : a < 29 ? 6 : a < 33 ? 5 : 4)); }
       if (p.inj <= 0 && p.fit >= 100) delete S._sore[id];
     });
+    M.comeBack();
     M.checkCompetitions();
     if (M.windowOpen()) M.aiTransferDay();
     else if (M.chance(0.25)) M.aiFreeAgents();
@@ -3186,7 +3216,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     c.coach = { n: S.mgr.n, since: S.d, user: 1, q: 0.6 };
     if (!c.style) M.styleFor(tid);
     var form = M.bestFormation(tid), lu = M.pickLineup(tid, form);
-    S.user = { tid: tid, form: form, xi: lu.slots, bench: lu.bench.slice(0, 9), tac: { ment: 2, press: 1, width: 1, tempo: 1, line: 1, lane: "" }, inst: {}, setp: {}, hab: [] };
+    S.user = { tid: tid, form: form, xi: lu.slots, bench: lu.bench.slice(0, 9), tac: { ment: 2, press: 1, width: 1, tempo: 1, line: 1, lane: "" }, inst: {}, setp: {}, hab: [], cov: [] };
     S.youth = S.youth && !first ? { regions: S.youth.regions, pros: [], acad: [] } : { regions: [{ flag: M.flagOfCountry(c.cty) || "", pos: null, q: 0 }], pros: [], acad: [] };
     M.setObjectives(); if (!first) M.fitObjectives();
     if (!first) M.news(c.n + " appoint " + S.mgr.n, S.mgr.n + " is the new head coach of " + c.n + ".", "coach", [tid]);
@@ -3780,7 +3810,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (!(S.v >= 1 && S.v <= M.VERSION)) throw new Error("This save was made with a newer version of the game. Reload the page and try again.");
     M.W = W; M.S = S; M.indexFx();
     if (S.v < M.VERSION) M.migrate(S);
-    M.newRatings(W, S); M.newPlayers(W, S); M.newPositions(W, S); M.newWages(S); M.newFair(S);
+    M.newRatings(W, S); M.newPlayers(W, S); M.newPositions(W, S); M.newWages(S); M.newFair(S); M.newCover(S);
     Object.keys(S.comps || {}).forEach(function (k) { var c = S.comps[k]; if (c.kind === "euro" && c.paid == null && c.round) c.paid = c.stage; });  // stage money is paid once
     M.check(true);
     return S;
@@ -3830,6 +3860,15 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     Object.keys(S.c).forEach(function (id) { var c = S.c[id], old = M.WAGE_OLD[c.lg]; up[id] = old ? Math.max(1, M.leaguePay(c) / old) : 1; if (up[id] > 1 && c.wb) c.wb = M.roundWage(c.wb * up[id]); });
     Object.keys(S.p).forEach(function (id) { var p = S.p[id], r = up[p.own || p.tid] || 1; if (r > 1 && p.w) { p.w = M.roundWage(p.w * r); n++; } });
     S.wg = 2; return n;
+  };
+  // careers from before 26 December 2026: a stand-in kept the place for good. Whoever is out now and was a regular gets a claim to his place
+  M.newCover = function (S) {
+    var U = S.user; if (!U || U.cov || !U.xi) return 0; U.cov = []; var F = M.FORMATIONS[U.form], took = {};
+    M.squadOf(U.tid).filter(function (p) { return !M.available(p) && U.xi.indexOf(p.id) < 0 && p.st.ap >= 4 && p.st.ap >= (S.c[U.tid]._games || 0) * 0.4; }).sort(function (a, b) { return b.ovr - a.ovr; }).forEach(function (p) {
+      var bi = -1, bv = 0; U.xi.forEach(function (id, i) { var q = S.p[id], pen = M.penFor(p, F[i][0]); if (!q || took[id] || pen > 2) return; var g = p.ovr - pen - (q.ovr - M.penFor(q, F[i][0])); if (g > bv) { bv = g; bi = i; } });
+      if (bi >= 0) { took[U.xi[bi]] = 1; U.cov.push({ p: p.id, by: U.xi[bi], u: 0, f: 0 }); }
+    });
+    return U.cov.length;
   };
   // careers from before the board and the moods were put right (25 December 2026): other clubs were far too happy from the winter on, and boards asked for more than their squad could do
   M.newFair = function (S) {
@@ -4581,7 +4620,7 @@ const MCL = (() => {
   "use strict";
   const M = MG, NIGHT = "#07051a", PURPLE = "#2f1857", INK = "#1d0f38";
   let W = null, root = null;
-  const U = { screen: "load", tab: "today", sub: {}, sheet: null, live: null, post: null, sel: null, mk: { show: "fit", q: "", pos: "", lg: "", amax: 0, sort: "", dir: 1, n: 40 }, saved: 0 };
+  const U = { screen: "load", tab: "today", sub: {}, sheet: null, live: null, post: null, sel: null, mk: { show: "fit", q: "", pos: "", lg: "", amax: 0, sort: "", dir: 1, n: 25 }, saved: 0 };
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const calm = () => !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -4751,7 +4790,7 @@ const MCL = (() => {
     const lu = safe(() => M.pickLineup(tid, form, true), { slots: [] }), xi = r && r.xi && r.xi.length >= 11 && pl(r.xi[0]) ? r.xi.slice(0, 11) : lu.slots;
     const out = { form, xi, style: r ? (typeof r.style === "string" ? r.style : r.style && r.style.name) || styleName(tid) : styleName(tid), res: r && typeof r.form === "string" && /^[WDL]+$/.test(r.form) ? r.form : ((M.S.leagues[c.lg] || { tbl: {} }).tbl[tid] || [])[7] || "", strong: ((r && r.strong) || []).map(x => dot(txt(x))).filter(Boolean), weak: ((r && r.weak) || []).map(x => dot(txt(x))).filter(Boolean), plan: (r && r.plan) || null, danger: ((r && r.danger) || []).filter(id => pl(id)), tip: (r && r.tip) || "" };
     if (!r) {
-      const U0 = M.S.user, me = lineLevels(U0.tid, M.userLineup(false).slots, U0.form), th = lineLevels(tid, lu.slots, form);
+      const U0 = M.plan(), me = lineLevels(U0.tid, M.userLineup(false).slots, U0.form), th = lineLevels(tid, lu.slots, form);
       [["ATT", "DEF", "Their attack", "your defence"], ["MID", "MID", "Their midfield", "yours"], ["DEF", "ATT", "Their defence", "your attack"]].forEach(x => { const d = (th[x[0]] || 0) - (me[x[1]] || 0); if (d >= 2) out.strong.push(`${x[2]} rates ${th[x[0]]}, ${x[3]} ${me[x[1]]}.`); else if (d <= -2) out.weak.push(`${x[2]} rates ${th[x[0]]}, ${x[3]} ${me[x[1]]}.`); });
     }
     if (!out.danger.length) out.danger = lu.slots.filter((id, i) => id && M.W_ATT[M.FORMATIONS[form][i][0]] >= 0.8).sort((a, b) => pl(b).ovr + pl(b).frm * 2 - pl(a).ovr - pl(a).frm * 2).slice(0, 2);
@@ -4857,18 +4896,19 @@ const MCL = (() => {
   }
   function render(top) {
     const ae = document.activeElement, foc = ae && root.contains(ae) && ae.dataset && (ae.dataset.a || ae.dataset.k) ? Object.assign({}, ae.dataset) : null, sc = $(".sheet-in") ? $(".sheet-in").scrollTop : 0;
-    const S = M.S; let h, night = false; theme(); const app = U.screen === "game" && !!S, keep = {}; root.querySelectorAll("[data-sc]").forEach(e => { keep[e.dataset.sc] = e.scrollTop; }); document.documentElement.classList.toggle("mg-app", app);
+    const S = M.S; let h, night = false; theme(); const app = U.screen === "game" && !!S, keep = {}, mom = app && !U.live && !U.post ? safe(momNow, null) : null; root.querySelectorAll("[data-sc]").forEach(e => { keep[e.dataset.sc] = e.scrollTop; }); document.documentElement.classList.toggle("mg-app", app);
     if (U.screen === "start") h = startView();
     else if (!app) return;
     else if (U.live) { root.className = "app night live"; root.innerHTML = liveView(); liveBind(); return; }
     else if (U.post) { h = postView(); night = true; }
+    else if (mom) { root.className = "app"; document.documentElement.classList.remove("mg-lock"); root.innerHTML = momView(mom); momBind(mom); return; }
     else if (S.ended && !U.review) h = `<div class="scr flow">${endView()}</div>`;
     else if (U.review) h = reviewView();
     else if (!S.user) h = `<div class="scr flow">${jobsView()}</div>`;
     else if (U.pre && M.userFxToday()) { h = U.mday ? mdayView() : preView(); night = !U.mday; }
     else { U.pre = false; U.mday = 0; h = strip() + `<main class="scr s-${U.tab}" id="pg">${({ today: todayView, team: teamView, market: marketView, fixtures: fixturesView, club: clubView })[U.tab]()}</main>`; }
     if (U.sheet) h += `<div class="veil" data-a="close"></div><section class="sheet${U.sheet.wide ? " wide" : ""}" role="dialog" aria-modal="true" aria-label="${esc(U.sheet.l || "Details")}"><button type="button" class="x" data-a="close" aria-label="Close"><svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button><div class="sheet-in">${U.sheet.f()}</div></section>`;
-    root.className = (app ? "app" : "") + (night ? " night" : ""); root.innerHTML = h;
+    root.className = (app ? "app" : "stt") + (night ? " night" : ""); root.innerHTML = h;
     document.documentElement.classList.toggle("mg-lock", !!U.sheet);
     root.querySelectorAll("[data-sc]").forEach(e => { if (!top && keep[e.dataset.sc]) e.scrollTop = keep[e.dataset.sc]; else { const m = e.dataset.me && e.querySelector(".me,.nxr"); if (m) e.scrollTop = m.offsetTop - e.clientHeight / 2 + m.offsetHeight / 2; } });
     if (top) { window.scrollTo(0, 0); if (toast.at && Date.now() - toast.at > 500) { const t = $("#mg-toast"); if (t) t.className = ""; } }
@@ -4934,7 +4974,7 @@ const MCL = (() => {
     if (!M.S) M.S = { c: {} };  // the cover shirt only needs two kits
     const duelS = (() => { const c0 = M.S, mk = x => ({ k1: W.clubs[x][4], k2: W.clubs[x][5], n: W.clubs[x][0], crest: W.clubs[x][3] }); M.S = { c: { [a]: mk(a), [b]: mk(b) }, p: {} }; const kk = P2D.kitPair(M.S.c[a], M.S.c[b]), s = duel(a, b, kk, [wcname(a), wcname(b)]); M.S = c0; return s; })();
     M.S = keep;
-    const row = (t, h) => `<button type="button" class="pickrow" data-a="nclub" data-id="${t}"><span class="ps">${crest(t, 48)}</span><span class="pt">${h ? `<strong>${h}</strong>` : ""}<b>${esc(wcname(t))}</b><span>${esc(pv[t].aim[0])}, with ${money(pv[t].tb)} to spend. ${esc(W.leagues.filter(l => l.code === pv[t].lg)[0].name)}.</span></span>${crest(t, 40)}</button>`;
+    const row = (t, h) => `<button type="button" class="pickrow" data-a="nclub" data-id="${t}"><span class="ps">${crest(t, 48)}</span><span class="pt">${h ? `<strong>${h}</strong>` : ""}<b>${esc(wcname(t))}</b><span>${esc(pv[t].aim[0])}, with ${money(pv[t].tb)} to spend. ${esc(W.leagues.filter(l => l.code === pv[t].lg)[0].name)}.</span></span></button>`;
     const lg = NC.lg || "eng.1", q = norm(NC.q), all = q ? Object.keys(pv).filter(t => norm(wcname(t)).includes(q)) : W.leagues.filter(l => l.code === lg)[0].teams.slice(); all.sort((x, y) => pv[y].lv - pv[x].lv);
     return `<main class="start"><section class="cover"><div class="in"><div class="ct"><h1 style="--fd:112px;--fp:64px">Career<br>Mode</h1><p class="lead">Take over a real club in the summer of 2026. Fifteen seasons, real squads, the real fixture list. After that it is your story.</p>${U.err ? `<p class="note bad" role="alert">${esc(U.err)}</p>` : ""}
       ${S.length ? `<div class="saves">${S.map(x => `<div class="save">${x.tid ? crest(x.tid, 40) : ""}<div><b>${esc(x.club)}</b><span>${esc(x.n)}, ${M.fmtDate(x.d)}${x.ended ? ", finished" : ""}${x.get ? ". In your account" : ""}</span></div>${btn("open", x.ended ? "Look back" : "Continue", { c: "b", d: { id: x.id } })}${U.arm === "del" + x.id ? btn("del", "Delete for good", { c: "tx bad", d: { id: x.id } }) : btn("arm", "Delete", { c: "tx", d: { v: "del" + x.id } })}</div>`).join("")}</div>` : noAcct() ? `<div class="btns">${btn("signin", "Sign in to play", { c: "b" })} ${btn("signin", "Create a free account", { c: "b2", d: { v: "new" } })}</div><p class="acn">Your career is saved in your account, so you can go on from any phone or computer.</p>${MCL.test ? btn("tlocal", "Play this test copy without signing in", { c: "tx" }) : ""}` : btn("tojobs", "Pick a club", { c: "b" })}</div>${duelS}</div></section>${noAcct() ? "</main>" : ""}` + (noAcct() ? "" : `
@@ -4979,7 +5019,7 @@ const MCL = (() => {
   }
   // ---------------- news: a picture, real crests and the headline ----------------
   const PIC = { "clubs-agree": [498, 280], "deal-handshake": [700, 394], "player-signs": [536, 302], "contract-pen": [430, 184], "trophy-lift": [600, 338], injury: [320, 180] };
-  const photo2 = p => `<span class="np1">${OPFace.html(p.id, p.n, 208)}</span>`;
+  const photo2 = p => `<span class="np1">${BIG.has(p.id) ? `<span class="opf-fc"><img src="pfb/${p.id}.webp" alt="${esc(p.n)}" decoding="async"></span>` : OPFace.html(p.id, p.n, 208)}</span>`;
   function newsPic(n, big) {  // no picture ever shows somebody else as the player of the story: his own photo, or hands, a pen and a cup
     const S = M.S, t = (n.tids || n.c || []).filter(club), p = n.p && pl(n.p), ph = p && hasFace(p), k = t[0] ? kitOf(t[0]) : { f: PURPLE, s: "#c3b2ff", t: "#ffffff" }, cs = big ? 72 : 44, f = n.f != null ? M.fxById(n.f) : null, L = n.lg && S.leagues[n.lg];
     const photo = (x, over) => `<img class="ph" src="mgr-img/${x}.webp" width="${PIC[x][0]}" height="${PIC[x][1]}" style="max-width:${Math.round(PIC[x][0] * 1.3)}px" alt="" loading="lazy" decoding="async">${over ? `<span class="over">${over}</span>` : ""}`, two = t.slice(0, 2).reverse().map(x => crest(x, cs));
@@ -5022,19 +5062,23 @@ const MCL = (() => {
     return `<div class="pl2${planK === r.k ? " now" : ""}"><h3>${r.l}</h3>${step(ix - 1, "back", "<svg viewBox='0 0 10 14' aria-hidden='true'><path d='M8 1 2 7l6 6'/></svg>")}<div class="vl" aria-live="polite"><b>${r.o[ix]}</b><span>${bar}</span></div>${step(ix + 1, "forward", "<svg viewBox='0 0 10 14' aria-hidden='true'><path d='m2 1 6 6-6 6'/></svg>")}</div>`;
   };
   const planList = (T, act, keys) => { const l = PLAN.filter(r => planOn(r) && (!keys || keys.includes(r.k))), n = l.find(r => r.k === planK), v = n && (n.v || n.o.map((_, i) => i)), ix = n ? Math.max(0, v.indexOf(T[n.k] == null ? (n.v ? "" : 1) : T[n.k])) : 0; return `<div class="pls">${l.map(r => planRow(T, act, r)).join("")}${n && n.o[ix] !== "Normal" && n.o[ix] !== "Balanced" && n.o[ix] !== "Anywhere" ? `<p>${n.x[ix]}</p>` : ""}</div>`; };
+  // the team on screen: before a match it is the team for that match, everywhere else the usual one
+  const TM = () => U.pre ? M.plan() : M.S.user;
+  function change(f, rest) { const S = M.S; if (!U.pre) delete S.user.day; const A = U.pre ? M.dayPlan() : S.user, was = (A.xi || []).slice(0, 11), r = f(A); if (A === S.user) M.cover(was, A.xi, rest); saveSoon(); return r; }
   function fixUser() {
-    const S = M.S, A = S.user, F = M.FORMATIONS[A.form], on = {}; A.xi = (A.xi || []).slice(0, F.length); while (A.xi.length < F.length) A.xi.push(null);
+    const S = M.S, A = TM(), F = M.FORMATIONS[A.form], on = {}; A.xi = (A.xi || []).slice(0, F.length); while (A.xi.length < F.length) A.xi.push(null);
     A.xi = A.xi.map(id => { const p = pl(id); if (!p || p.tid !== A.tid || on[id]) return null; on[id] = 1; return id; });
     A.bench = (A.bench || []).filter(id => { const p = pl(id); if (!p || p.tid !== A.tid || on[id]) return false; on[id] = 2; return true; }).slice(0, 9);
   }
-  const reserves = () => { const A = M.S.user, on = {}; A.xi.concat(A.bench).forEach(id => { if (id) on[id] = 1; }); return squad().filter(p => !on[p.id]).sort((a, b) => M.POS.indexOf(a.pos) - M.POS.indexOf(b.pos) || b.ovr - a.ovr); };
-  const getSlot = (k, i) => { const A = M.S.user; if (k === "xi") return A.xi[i]; if (k === "bench") return A.bench[i]; const r = reserves()[i]; return r ? r.id : null; };
-  function swap(a, b) {
-    const A = M.S.user, ia = getSlot(a.k, a.i), ib = getSlot(b.k, b.i); if (a.k === "res" && b.k === "res") return;
+  const reserves = () => { const A = TM(), on = {}; A.xi.concat(A.bench).forEach(id => { if (id) on[id] = 1; }); return squad().filter(p => !on[p.id]).sort((a, b) => M.POS.indexOf(a.pos) - M.POS.indexOf(b.pos) || b.ovr - a.ovr); };
+  const getSlot = (k, i) => { const A = TM(); if (k === "xi") return A.xi[i]; if (k === "bench") return A.bench[i]; const r = reserves()[i]; return r ? r.id : null; };
+  const swap = (a, b) => change(A => swapIn(A, a, b));
+  function swapIn(A, a, b) {
+    const ia = getSlot(a.k, a.i), ib = getSlot(b.k, b.i); if (a.k === "res" && b.k === "res") return;
     const set = (k, i, id) => { if (k === "xi") A.xi[i] = id || null; else if (k === "bench") { if (id == null) A.bench.splice(i, 1); else A.bench[i] = id; } };
     if (a.k === "res") set(b.k, b.i, ia); else if (b.k === "res") set(a.k, a.i, ib); else { set(a.k, a.i, ib); set(b.k, b.i, ia); }
     A.bench = A.bench.filter(x => x != null);
-    if (a.k !== "res" || b.k !== "res") { const n = pl(ia) && pl(ib) ? `${pl(ia).n} and ${pl(ib).n} swapped.` : ""; if (n) toast(n); } saveSoon();
+    if (a.k !== "res" || b.k !== "res") { const n = pl(ia) && pl(ib) ? `${pl(ia).n} and ${pl(ib).n} swapped.` : ""; if (n) toast(n); }
   }
   function teamView() { const s = U.sub.team || "lineup"; return s === "squad" ? squadView() : teamCore(); }
   function fitLine(p, pos) { const pen = M.penFor(p, pos), o = lastPlayed(p); return (o ? o + ". " : "") + (p.pos === pos ? "In his natural position" : pen === 0 ? "He plays here just as well" : pen <= 4 ? "Comfortable here" : pen <= 8 ? `A ${POSN[p.pos]} by trade, and it shows` : `A ${POSN[p.pos]}, badly out of position`) + `. Fitness ${Math.round(isFinite(p.fit) ? p.fit : 100)}%, form ${formWord(p.frm)}, ${moodWord(p.mor)}.`; }
@@ -5105,8 +5149,9 @@ const MCL = (() => {
     if (!(of && (of.type === "loan" || of.type === "ltb"))) T.log.push([1, `${money(T.w)} a week until June ${T.base + T.y}, ${ROLE[T.role].toLowerCase()}.`]);
     if (T.oid) { r = M.talkOffer(T.oid, o); T.tries++; } else { r = M.contractAnswer(p, S.user.tid, o, T.tries++); if (r.ok) M.signContract(p, S.user.tid, o); }
     if (r.counter) T.log.push([0, `Not enough. I'd sign for ${money(r.counter)} a week.`]); else T.log.push([0, r.ok ? (T.renew ? "Done. Happy to stay." : "Deal. See you at training.") : r.msg]);
-    if (r.counter) T.w = r.counter; if (r.ok || r.end) { T.done = 1; T.ok = !!r.ok; } if (r.ok) toast(r.msg);
-    saveNow(); render();
+    if (r.counter) T.w = r.counter; if (r.ok || r.end) { T.done = 1; T.ok = !!r.ok; }
+    if (r.ok && !T.renew) U.mom = safe(() => bigSign(p, T.oid ? offer(T.oid) : null), null); if (U.mom) { U.sheet = null; U.talk = null; } else if (r.ok) toast(r.msg);
+    saveNow(); render(!!U.mom);
   }
   function openDeal(oid) {
     const o = offer(oid); if (!o) return toast("That offer is gone.");
@@ -5410,8 +5455,7 @@ const MCL = (() => {
   const bar0 = () => `<a class="lg" href="/" aria-label="Overplay"><img src="overplay-wordmark.png" alt="Overplay" height="16"></a><a class="bk" href="games">All games</a>`;
   function strip() {
     const S = M.S, c = club(S.user.tid), today = M.userFxToday(), cnt = { team: late() ? ending().length : 0, market: offers().length, club: mailN() };
-    return `<header class="bar"><div class="brand">${bar0()}</div>${btn("tab", crest(c.id, 30) + `<span><b>${esc(c.n)}</b><em>${esc(S.mgr.n)}</em></span>`, { c: "clb", d: { t: "today" }, l: c.n + ", Central" })}<p class="when"><b><i class="wdy">${wd(S.d)} </i>${dm(S.d)}<i class="yr1"> ${M.date(S.d).getUTCFullYear()}</i></b><span class="savemark${U.noSave || CL.bad ? " bad" : ""}">${savedTxt()}</span></p>${today ? "" : btn("skip", "Skip to", { c: "tx sk" })}${btn("advance", today ? "Match day" : "Continue", { c: "go" })}</header>
-      <div class="mtabs"><nav class="gtabs" aria-label="Game">${TABS.map(t => `<button type="button" data-a="tab" data-t="${t[0]}"${U.tab === t[0] ? ' aria-current="page"' : ""}>${t[1]}${cnt[t[0]] ? `<i class="n">${cnt[t[0]]}</i>` : ""}</button>`).join("")}</nav>${SUBS[U.tab] ? subs(U.tab, U.sub[U.tab] || SUBS[U.tab][0][0]) : ""}</div>`;
+    return `<header class="bar${U.tab === "today" ? " onhub" : ""}"><div class="brand">${bar0()}</div>${btn("tab", crest(c.id, 30) + `<span><b>${esc(c.n)}</b></span>`, { c: "clb", d: { t: "today" }, l: c.n + ", Central" })}<nav class="gtabs" aria-label="Game">${TABS.map(t => `<button type="button" data-a="tab" data-t="${t[0]}"${U.tab === t[0] ? ' aria-current="page"' : ""}>${t[1]}${cnt[t[0]] ? `<i class="n">${cnt[t[0]]}</i>` : ""}</button>`).join("")}</nav><p class="when"><b><i class="wdy">${wd(S.d)} </i>${dm(S.d)}<i class="yr1"> ${M.date(S.d).getUTCFullYear()}</i></b><span class="savemark${U.noSave || CL.bad ? " bad" : ""}">${savedTxt()}</span></p>${btn("advance", today ? "Match day" : "Continue", { c: "go" })}</header>${SUBS[U.tab] ? `<div class="mtabs">${subs(U.tab, U.sub[U.tab] || SUBS[U.tab][0][0])}${U.tab === "market" && !phone() ? mktLine() : ""}</div>` : ""}`;
   }
   // panels next to each other; on a phone one at a time, chosen with tabs
   function panes(id, items, c) {
@@ -5442,28 +5486,30 @@ const MCL = (() => {
     return `<h3>The dressing room</h3><p>${v >= 72 ? "The players are very happy." : v >= 58 ? "The mood is good." : v >= 45 ? "The mood is mixed." : "The mood is bad, and it shows on the pitch."}${low.length ? ` Unhappy: ${low.slice(0, 3).map(x => plink(x)).join(", ")}${low.length > 3 ? ` and ${low.length - 3} more` : ""}.` : ""}</p>${m.length ? `<ul class="pts moods">${m.map(x => `<li class="${x[1] > 0 ? "up" : x[1] < 0 ? "dn" : ""}">${esc(cap(x[2]))}<time>${dm(x[0])}</time></li>`).join("")}</ul>` : ""}`;
   }
   const dby = f => M.isDerby(f.h, f.a) ? '<i class="dby">Derby</i>' : "";
-  function nextTile() {
-    const S = M.S, tid = S.user.tid, f = M.nextUserFx();
-    if (!f) return `<section class="tile next off"><div class="nx0"><h2>The season is over</h2><p>${M.slabel(S.y + 1)} starts on 1 July.</p>${btn("advance", "Continue", { c: "b" })}</div></section>`;
-    const n = f.d - S.d, kk = P2D.kitPair(club(f.h), club(f.a)), f1 = f.first ? M.fxById(f.first) : null;
-    return `<section class="tile next">${duel(f.h, f.a, kk, [cname(f.h), cname(f.a)], five)}<div class="nx"><p><b>${esc(cap(stage(f)))}${dby(f)}</b><span>${dlong(f.d)}, ${f.neutral ? "neutral ground" : f.h === tid ? "at home" : "away"}${n > 0 ? `, ${n === 1 ? "tomorrow" : "in " + n + " days"}` : ""}${f1 && f1.hg != null ? `. First leg ${f1.hg}–${f1.ag}` : ""}</span></p>${btn("scout", "Report", { c: "b2", d: { id: oppOf(f, tid) } })}${btn("advance", n > 0 ? "To match day" : "Play match", { c: "b" })}</div></section>`;
+  function mainTile() {
+    const S = M.S, tid = S.user.tid, f = M.nextUserFx(), n = f ? f.d - S.d : 0, f1 = f && f.first ? M.fxById(f.first) : null, D = M.date(S.d), L = f && S.leagues[f.c];
+    const row = t => { const q = L ? posOf(t) : 0, p = L && L.tbl[t] && L.tbl[t][0]; return `<li>${crest(t, 64)}<b style="--len:${cname(t).length}">${esc(cname(t))}</b><span>${p ? M.ord(q) : ""}${five0(t)}</span></li>`; };
+    return `<section class="hm"><span class="mbg" aria-hidden="true">${crest(tid, 200)}</span><h1>${wdl(S.d)} <span>${D.getUTCDate()} ${MONTHS[D.getUTCMonth()]}</span></h1>${f ? `<p class="hs">${n === 0 ? "Match day" : n === 1 ? "Next match tomorrow" : `Next match in ${n} days`}</p><p class="hc"><b>${esc(cap(stage(f)))}</b>${dby(f)}<span>${n > 0 ? dlong(f.d) + ", " : ""}${f.neutral ? "neutral ground" : f.h === tid ? "at home" : "away"}${f1 && f1.hg != null ? `. First leg ${f1.hg}–${f1.ag}` : ""}</span></p><ul class="ht">${row(f.h)}${row(f.a)}</ul>` : `<p class="hs">The season is over. ${M.slabel(S.y + 1)} starts on 1 July.</p>`}<div class="hg">${btn("advance", f && n === 0 ? "Go to the match" : "Continue", { c: "b hgo" })}${n > 0 || !f ? btn("skip", "Skip ahead", { c: "b2" }) : ""}${f ? btn("scout", f && "Opponent", { c: "b2 rp", d: { id: oppOf(f, tid) } }) : ""}</div>${waits()}</section>`;
   }
-  function tableTile() { const S = M.S, c = club(S.user.tid), L = S.leagues[c.lg], t = M.leagueTable(c.lg); return `<section class="tile stand"><header><h2>${btn("go", esc(L.name), { c: "tl", d: { t: "fixtures", s: "tables" } })}</h2></header><div class="pb" data-sc="hubt" data-me="1"><table class="tb"><thead><tr><th></th><th class="l">Club</th><th>P</th><th>+/−</th><th>Pts</th></tr></thead><tbody>${t.map((x, j) => { const r = L.tbl[x], g = r[4] - r[5]; return `<tr${x === c.id ? ' class="me"' : ""}><td>${j + 1}</td><td class="l"><span class="cl">${crest(x, 20)}${esc(cname(x))}</span></td><td>${r[0]}</td><td>${g > 0 ? "+" + g : g}</td><td><b>${r[6]}</b></td></tr>`; }).join("")}</tbody></table></div></section>`; }
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], wdl = d => ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][M.date(d).getUTCDay()];
+  const five0 = tid => { const h = five(tid); return h.includes("nof") ? "" : h; };
+  function waits() {  // what needs an answer, with the face it is about; the inbox is the last line
+    const j = todo(), e = ending(), n = unread(), l = [], o = id => { const m = M.S.inbox.filter(x => x.i === +id)[0], a = m && m.act; return a && a.o && offer(a.o) ? pl(offer(a.o).pid) : null; }; if (e.length && late()) l.push([e[0], `${plural(e.length, "contract")} ${e.length > 1 ? "end" : "ends"} in June ${M.S.y + 1}.`, btn("ending", "Renew", { c: "b2" })]);
+    j.slice(0, 3 - l.length).forEach(x => l.push([x.a === "doswap" ? pl(x.d.id) : x.a === "mail" ? o(x.d.id) : null, x.t, btn(x.a, x.l, { c: "b2", d: x.d })]));
+    return `<ul class="hw">${l.map(x => `<li>${x[0] ? face(x[0], 36) : `<i class="dot"></i>`}<p>${esc(x[1])}</p>${x[2]}</li>`).join("")}<li class="ibl"><i class="dot${n ? " on" : ""}"></i>${btn("go", n ? `${plural(n, "new message")}` : "Inbox", { c: "ln", d: { t: "club", s: "messages" } })}</li></ul>`;
+  }
+  function tableTile() { const S = M.S, c = club(S.user.tid), L = S.leagues[c.lg], t = M.leagueTable(c.lg), at = Math.max(0, Math.min(t.length - 5, t.indexOf(c.id) - 2)); return `<section class="tile stand"><header><h2>${btn("go", esc(L.name), { c: "tl", d: { t: "fixtures", s: "tables" } })}</h2></header><div class="pb"><table class="tb"><thead><tr><th></th><th class="l">Club</th><th>P</th><th>+/−</th><th>Pts</th></tr></thead><tbody>${t.slice(at, at + 5).map((x, i) => { const j = at + i, r = L.tbl[x], g = r[4] - r[5]; return `<tr${x === c.id ? ' class="me"' : ""}><td>${j + 1}</td><td class="l"><span class="cl">${crest(x, 20)}${esc(cname(x))}</span></td><td>${r[0]}</td><td>${g > 0 ? "+" + g : g}</td><td><b>${r[6]}</b></td></tr>`; }).join("")}</tbody></table></div></section>`; }
   function newsTile() { const l = tops(4); U.nw = l.length ? (U.nw || 0) % l.length : 0; return `<section class="tile nws" id="nws">${newsInner(l)}</section>`; }
   function newsInner(l) { const n = l[U.nw || 0]; if (!n) return `<div class="nt"><h3>News</h3><p>Quiet so far.</p></div>`; return `${newsPic(n, 1) || '<span class="np crs"></span>'}<div class="nt"><h3>${btn("news", esc(n.t), { c: "nh", d: { v: U.nw } })}</h3><p>${esc(n.b)}</p><div class="dotr">${l.map((x, i) => btn("nw", "", { c: "", d: { v: i }, on: i === U.nw, l: "Story " + (i + 1) })).join("")}<time>${dm(n.d)}</time></div></div>`; }
-  function inboxTile() {
-    const j = todo(), u = mailN(), last = M.S.inbox[0], e = ending(), hot = e.length && late() ? `<button type="button" class="hot" data-a="ending"><span><b>${plural(e.length, "contract")} ${e.length > 1 ? "end" : "ends"} in June ${M.S.y + 1}</b>${esc(list(e.slice(0, 2).map(p => short(p.n)).concat(e.length > 2 ? [plural(e.length - 2, "other")] : [])))} will leave for nothing.</span><i>Renew</i></button>` : "";
-    return `<section class="tile inb"><header><h2>${btn("go", "Inbox", { c: "tl", d: { t: "club", s: "messages" } })}</h2>${u ? `<i class="n">${u}</i>` : ""}</header>${hot}<div class="pb" data-sc="hubi">${j.length ? `<ul class="todo">${j.slice(0, 5).map(x => `<li><p>${esc(x.t)}</p>${btn(x.a, x.l, { c: "b2", d: x.d })}</li>`).join("")}</ul>` : ""}${M.S.inbox.filter(m => !mailLive(m)).slice(0, Math.max(0, 4 - j.length)).map(m => `<button type="button" class="ml sm2" data-a="mail" data-id="${m.i}"><span>${esc(m.f)}, ${dm(m.d)}</span><b>${esc(m.s)}</b></button>`).join("")}${j.length ? "" : last && !hot ? `<p class="mu">Nobody is waiting for an answer.</p>` : hot ? "" : `<p class="mu">No messages.</p>`}</div></section>`;
+  function boardTile() {
+    const S = M.S, v = S.mgr.conf; return `<section class="tile brd"><header><h2>${btn("go", "Board", { c: "tl", d: { t: "club", s: "board" } })}</h2></header><div class="meter" role="img" aria-label="Board confidence ${v} of 100"><i class="${tone(v, 55, 30)}" style="width:${v}%"></i></div><p class="why1">${esc(confWord(v))}${v < 55 && S.mgr.why && S.mgr.why.length ? " " + esc(cap(S.mgr.why[0])) + "." : ""}</p><ul class="goals">${S.obj ? S.obj.list.slice().sort((a, b) => b.w - a.w).slice(0, 2).map(o => { const x = M.objStatus(o); return `<li class="${x[0] >= 0.8 ? "g" : x[0] >= 0.45 ? "y" : "r"}"><b>${esc(o.t)}</b><span>${esc(x[1])}</span></li>`; }).join("") : ""}</ul></section>`;
   }
-  function calTile() {
-    const S = M.S, tid = S.user.tid, by = {}; S.fx.forEach(f => { if (f.h === tid || f.a === tid) by[f.d] = f; }); const k = M.market();
-    return `<section class="tile cal"><header><h2>${btn("go", M.MONTHS_L[M.date(S.d).getUTCMonth()], { c: "tl", d: { t: "fixtures", s: "yours" } })}</h2><span>${k.open ? "Market closes " + dm(k.until) : "Market opens " + dm(k.next)}</span></header>${M.userFxToday() ? "" : btn("skip", "Skip", { c: "skp", l: "Skip ahead to a date" })}<ol class="days">${[0, 1, 2, 3, 4, 5, 6].map(i => { const d = S.d + i, f = by[d], o = f && oppOf(f, tid); return `<li class="${i ? "" : "now"}${f ? " mt" : ""}"><span>${wd(d)}</span><b>${M.date(d).getUTCDate()}</b>${f ? `${crest(o, 26)}<em>${f.neutral ? "N" : f.h === tid ? "H" : "A"}</em>` : ""}</li>`; }).join("")}</ol><ul class="nxt">${S.fx.filter(f => f.d > S.d && f.hg == null && (f.h === tid || f.a === tid)).sort((a, b) => a.d - b.d).slice(0, 4).map(f => { const o = oppOf(f, tid); return `<li><time>${dm(f.d)}</time>${crest(o, 20)}<b>${esc(cname(o))}</b><span>${f.neutral ? "Neutral" : f.h === tid ? "Home" : "Away"}</span></li>`; }).join("")}</ul></section>`;
-  }
-  function boardTile() { const S = M.S, v = S.mgr.conf; return `<section class="tile brd"><header><h2>${btn("go", "Board", { c: "tl", d: { t: "club", s: "board" } })}</h2><span>Confidence ${v}</span></header><div class="meter" role="img" aria-label="Board confidence ${v} of 100"><i class="${tone(v, 55, 30)}" style="width:${v}%"></i></div>${S.mgr.why && S.mgr.why.length ? `<p class="why1">${esc(cap(S.mgr.why[0]))}.</p>` : ""}<ul class="goals">${S.obj ? S.obj.list.slice().sort((a, b) => b.w - a.w).slice(0, 3).map(o => { const x = M.objStatus(o); return `<li class="${x[0] >= 0.8 ? "g" : x[0] >= 0.45 ? "y" : "r"}"><b>${esc(o.t)}</b><span>${esc(x[1])}</span></li>`; }).join("") : ""}</ul><dl class="bud"><div><dt>Transfer budget</dt><dd>${money(club(S.user.tid).tb)}</dd></div><div><dt>Free in wages, a week</dt><dd>${money(room())}</dd></div></dl></section>`; }
-  function todayView() { return `<div class="hub">${nextTile()}${newsTile()}${tableTile()}${inboxTile()}${calTile()}${boardTile()}</div>`; }
+  function todayView() { return `<div class="hub">${mainTile()}${newsTile()}${tableTile()}${boardTile()}</div>`; }
   setInterval(() => { if (U.screen !== "game" || U.tab !== "today" || U.sheet || U.pre || U.live || U.post || U.review || calm() || !M.S || !M.S.user) return; const e = $("#nws"); if (!e || e.matches(":hover") || e.contains(document.activeElement)) return; const l = tops(4); if (l.length < 2) return; U.nw = ((U.nw || 0) + 1) % l.length; e.innerHTML = newsInner(l); }, 8000);
 
   // ---------------- the line-up: pitch and players in one screen ----------------
+  const PK = y => (phone() ? 0.86 : 0.74) + (phone() ? 0.14 : 0.26) * y / 100, PX = (x, y) => 50 + (x - 50) * PK(y);
+  const pitchLines = () => { const P = l => "M" + l.map(q => PX(q[0], q[1]).toFixed(2) + " " + q[1]).join("L"), C = Array.from({ length: 41 }, (_, i) => [50 + 13 * Math.cos(i * Math.PI / 20), 41 + 9 * Math.sin(i * Math.PI / 20)]); return `<svg class="bl pv" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="gr" d="${P([[1, 1], [99, 1], [99, 99], [1, 99]])}Z"/><path d="${P([[1, 1], [99, 1], [99, 99], [1, 99]])}Z${P([[1, 41], [99, 41]])}${P([[21, 99], [21, 82], [79, 82], [79, 99]])}${P([[36, 99], [36, 93], [64, 93], [64, 99]])}${P([[21, 1], [21, 8], [79, 8], [79, 1]])}${P(C)}"/></svg>`; };
   const SP = {};
   function spots(f, F) {  // the shape on the pitch, pushed apart until no two shirts touch
     if (SP[f]) return SP[f]; const wide = x => { const d = Math.abs(x - 50), g = x < 50 ? -1 : 1; return 50 + g * (d === 0 ? 0 : d < 11 ? 17 : d < 15 ? 15 : d < 23 ? Math.max(d, 21) : d > 29 ? 39 : d); }, P = F.map(s => [4 + wide(s[1]) * 0.92, s[0] === "GK" ? 90.5 : 80 - s[2] * 0.8]);
@@ -5474,8 +5520,8 @@ const MCL = (() => {
     const F = M.FORMATIONS[o.form] || M.FORMATIONS["4-3-3"], k = kitOf(o.tid), sel = U.sel, cand = !o.quiet && sel && sel.k !== "xi" ? pl(getSlot(sel.k, sel.i)) : null, nm = boardNames(o.slots);
     const pos = spots(o.form, F);
     const gains = cand ? F.map((s, i) => { const p = pl(o.slots[i]); return inPos(cand, s[0]) - (p ? inPos(p, s[0]) : 40); }) : null, fits = cand ? F.map(s => M.penFor(cand, s[0]) <= 4) : null;
-    return `<div class="board${o.quiet ? " quiet" : ""}${cand ? " picking" : ""}">${BL(0)}${F.map((s, i) => {
-      const p = pl(o.slots[i]), st = `left:${pos[i][0].toFixed(1)}%;top:${pos[i][1].toFixed(1)}%`;
+    return `<div class="board${o.quiet ? " quiet" : ""}${cand ? " picking" : ""}">${pitchLines()}${F.map((s, i) => {
+      const p = pl(o.slots[i]), st = `left:${PX(pos[i][0], pos[i][1]).toFixed(1)}%;top:${pos[i][1].toFixed(1)}%`;
       const at = o.quiet ? (p ? `data-a="player" data-id="${p.id}"` : "disabled") : `data-a="pick" data-k="xi" data-i="${i}" data-drop="xi:${i}"${p ? ` data-drag="xi:${i}"` : ""}`;
       if (!p) return `<button type="button" class="tk empty${fits && fits[i] ? " fit" : ""}" style="${st}" ${at}><span class="hole">${s[0]}</span><b>Empty</b></button>`;
       const out = lastPlayed(p), pen = Math.round(M.penFor(p, s[0])), on = !o.quiet && sel && sel.k === "xi" && sel.i === i, d = gains ? gains[i] : 0;
@@ -5489,7 +5535,7 @@ const MCL = (() => {
   }
   const avgXI = (ids) => { const l = ids.map(pl).filter(Boolean); return l.length ? Math.round(l.reduce((t, p) => t + p.ovr, 0) / l.length) : 0; };
   function teamCore() {
-    fixUser(); const S = M.S, A = S.user, F = M.FORMATIONS[A.form], f = M.nextUserFx(), sel = U.sel, side = U.side || "men", G = U.tpos || "", inG = p => !G || [p.pos].concat(also(p)).some(x => M.GROUP[x] === G);
+    fixUser(); const S = M.S, A = TM(), F = M.FORMATIONS[A.form], f = M.nextUserFx(), sel = U.sel, side = U.side || "men", G = U.tpos || "", inG = p => !G || [p.pos].concat(also(p)).some(x => M.GROUP[x] === G);
     const best = safe(() => M.pickLineup(A.tid, A.form).slots.some((id, i) => id !== A.xi[i]), false), sp = sel && sel.k === "xi" ? pl(A.xi[sel.i]) : null, pos = sel && sel.k === "xi" ? F[sel.i][0] : "", other = sel && sel.k !== "xi" ? pl(getSlot(sel.k, sel.i)) : null;
     let panel, bar = "";
     if (sel) bar = `<div class="pickbar">${sel.k === "xi" ? `<p>${sp ? `Who replaces <b>${esc(short(sp.n))}</b>?` : `Who plays <b>${POSN[pos]}</b>?`}</p>${sp ? btn("player", "Profile", { c: "b2", d: { id: sp.id } }) : ""}` : `<p>Where does <b>${esc(other ? short(other.n) : "he")}</b> play?</p>${other ? btn("player", "Profile", { c: "b2", d: { id: other.id } }) : ""}`}${btn("unpick", "Cancel", { c: "tx" })}</div>`;
@@ -5508,14 +5554,16 @@ const MCL = (() => {
 
   // ---------------- before the match: both teams, the report and the plan ----------------
   function preView() {
-    const S = M.S, f = M.userFxToday(), tid = S.user.tid, opp = oppOf(f, tid), R = scout(opp), A = S.user, same = samePlan(A.tac, R.plan), stake = safe(() => stakes(f, opp), ""), f1 = f.first ? M.fxById(f.first) : null, kk = P2D.kitPair(club(f.h), club(f.a)), s = U.prs || "rep"; let way = "kick"; try { way = localStorage.getItem("opmgr-way") || "kick"; } catch (e) { } fixUser(); const lu = M.userLineup(false);
-    const side = `<div class="stabs">${seg("prs", [["rep", "Report"], ["plan", "Your plan"]], s, {}, "Show")}</div>${s === "rep" ? `<p>${esc(oppLine(opp, R, 0))}</p>${report(R)}${R.plan && !same ? btn("useplan", "Play it this way", { c: "b2" }) : ""}${stake ? `<p class="mu">${esc(stake)}</p>` : ""}` : planList(A.tac, "tac")}`;
-    const you = ["you", `Your line-up<small>${esc(A.form)}, ${avgXI(lu.slots)}</small>`, board({ form: A.form, slots: lu.slots, tid, quiet: 1 }), "brdp"], them = ["opp", `${esc(cname(opp))}<small>${esc(R.form)}, ${avgXI(R.xi)}</small>`, board({ form: R.form, slots: R.xi, tid: opp, quiet: 1 }), "brdp"];
+    const S = M.S, f = M.userFxToday(), tid = S.user.tid, opp = oppOf(f, tid), R = scout(opp), A = TM(), same = samePlan(A.tac, R.plan), stake = safe(() => stakes(f, opp), ""), f1 = f.first ? M.fxById(f.first) : null, kk = P2D.kitPair(club(f.h), club(f.a)); let way = "kick"; try { way = localStorage.getItem("opmgr-way") || "kick"; } catch (e) { } fixUser(); const lu = M.userLineup(false);
+    const s0 = R.strong[0] || "", star = R.xi.filter(id => pl(id) && s0.includes(pl(id).n))[0] || R.danger[0];  // the man in the picture is the man in the sentence
+    const outs = lu.notes.filter(x => / comes (in|up) /.test(x)), bk = (S.user.back || []).map(pl).filter(p => p && lu.slots.includes(p.id));
+    const side = `${bk.length || outs.length ? `<p class="bck">${bk.length ? `<b>${esc(list(bk.map(p => short(p.n))))}</b> can play again and ${bk.length > 1 ? "are" : "is"} back in your team. ` : ""}${outs.length ? esc(outs.join(". ")) + "." : ""}</p>` : ""}<p class="opl">${esc(oppLine(opp, R, 0))}</p>${stake ? `<p>${esc(stake)}</p>` : ""}${star || s0 ? `<h3>Watch out for</h3>${star ? dangerRow({ danger: [star] }) : ""}${s0 ? `<p>${esc(s0)}</p>` : ""}` : ""}${R.weak.length ? `<h3>Your chance</h3><p>${esc(R.weak[0])}</p>` : ""}<p class="acts">${R.plan && !same ? btn("useplan", "Use the coach's plan", { c: "b2" }) : ""}${btn("scout", "Full report", { c: "b2", d: { id: opp } })}</p>`;
+    const chg = btn("pregoto", "Change", { c: "b2 chg", l: "Change the line-up or the tactics" });
     return `<div class="pre"><header class="vsb"><div style="${kv(kk[0])}">${crest(f.h, 56)}<b>${esc(cname(f.h))}</b></div><p><strong>${esc(cap(stage(f)))}${dby(f)}</strong><span>${dlong(f.d)}, ${f.neutral ? "neutral ground" : f.h === tid ? "at home" : "away"}${f1 && f1.hg != null ? `. First leg ${f1.hg}–${f1.ag}` : ""}</span></p><div style="${kv(kk[1])}"><b>${esc(cname(f.a))}</b>${crest(f.a, 56)}</div></header>
-      ${panes("pre", (f.h === tid ? [you, them] : [them, you]).concat([["side", "Report and plan", side, "sidep"]]), "p3")}
-      <div class="acts4 fv5">${btn("kick", "<b>Play match</b><span>Watch it from above</span>", { c: way === "slow" ? "" : "big" })}${btn("slow", "<b>Slow simulation</b><span>Minute by minute, with your decisions</span>", { c: way === "slow" ? "big" : "" })}${btn("instant", "<b>Just the result</b><span>Your plan, no watching</span>", { c: "" })}${btn("pregoto", "<b>Team management</b><span>Line-up and tactics</span>", { c: "" })}${btn("preback", "<b>Back</b><span>Central</span>", { c: "" })}</div></div>`;
+      ${panes("pre", [["you", `Your line-up<small>${esc(A.form)}, ${avgXI(lu.slots)}</small>${chg}`, board({ form: A.form, slots: lu.slots, tid, quiet: 1 }), "brdp", "Your line-up"], ["side", esc(cname(opp)), side, "sidep"]], "p2")}
+      <div class="acts4 fv3">${btn("kick", "<b>Play match</b><span>Watch it from above</span>", { c: way === "slow" ? "" : "big" })}${btn("slow", "<b>Slow simulation</b><span>Minute by minute, you decide</span>", { c: way === "slow" ? "big" : "" })}${btn("instant", "<b>Just the result</b><span>No watching</span>", { c: "" })}</div><p class="bkl">${btn("preback", "Back to Central", { c: "tx" })}</p></div>`;
   }
-  function mdayView() { const S = M.S, f = M.userFxToday(), opp = oppOf(f, S.user.tid); return `<header class="bar md">${btn("mdback", "Back to the match", { c: "b2" })}<p class="mdt">${crest(S.user.tid, 26)}<b>Your team against ${esc(cname(opp))}</b>${crest(opp, 26)}</p>${btn("kick", "Play match", { c: "go" })}</header><div class="scr">${teamCore()}</div>`; }
+  function mdayView() { const S = M.S, f = M.userFxToday(), opp = oppOf(f, S.user.tid); return `<header class="bar md">${btn("mdback", "Back to the match", { c: "b2" })}<p class="mdt">${crest(S.user.tid, 26)}<b>For this match only</b>${crest(opp, 26)}</p>${btn("kick", "Play match", { c: "go" })}</header><div class="scr">${teamCore()}</div>`; }
 
   // ---------------- papers: offers and contracts, signed by both ----------------
   const pick = (k, label, v, o) => { o = o || {}; const h = d => `<button type="button" data-a="${o.act || "step"}" data-k="${k}" data-d="${d}" aria-label="${d < 0 ? "Less" : "More"}: ${esc(label)}"><svg viewBox="0 0 10 12" width="13" height="15" aria-hidden="true"><path d="${d < 0 ? "M10 0L0 6l10 6z" : "M0 0l10 6L0 12z"}" fill="currentColor"/></svg></button>`; return `<div class="slr${o.on ? " on" : ""}" data-slr><span>${label}</span><div>${h(-1)}${o.type ? `<input data-k="t${k}" value="${esc(v)}" inputmode="decimal" autocomplete="off" aria-label="${esc(label)}">` : `<b aria-live="polite">${v}</b>`}${h(1)}</div></div>`; };
@@ -5525,7 +5573,7 @@ const MCL = (() => {
   const parseSum = s => { const m = String(s).toLowerCase().replace(/[€\s]/g, "").replace(",", ".").match(/^(\d+(?:\.\d+)?)(m|k|b)?/); if (!m) return null; const n = +m[1]; return Math.round(n * (m[2] === "m" ? 1e6 : m[2] === "k" ? 1e3 : m[2] === "b" ? 1e9 : 1)); };
 
   // ---------------- Transfers ----------------
-  function mktLine() { const S = M.S, k = M.market(), c = club(S.user.tid), n = k.days; return `<div class="mkt ${k.open ? "open" : "shut"}"><p title="${esc(k.text)}"><b>${k.open ? (k.until === S.d ? "Deadline day" : cap(k.kind) + " market open") : "Market closed"}</b> <span>${k.open ? (k.until === S.d ? "Closes tonight" : `Closes ${dm(k.until)}, ${n === 1 ? "tomorrow" : n + " days left"}`) : `Opens ${dm(k.next)}, in ${plural(n, "day")}. Free agents and new contracts are still possible${M.date(S.d).getUTCMonth() <= 5 ? ", and pre-contracts" : ""}`}</span></p><dl><div><dt>Transfers</dt><dd>${money(c.tb)}</dd></div><div><dt>Wages a week</dt><dd>${money(room())}</dd></div></dl></div>`; }
+  function mktLine() { const S = M.S, k = M.market(), c = club(S.user.tid), n = k.days; return `<div class="mkt ${k.open ? "open" : "shut"}"><p title="${esc(k.text)}"><b>${k.open ? (k.until === S.d ? "Deadline day" : cap(k.kind) + " market open") : "Market closed"}</b> <span>${k.open ? (k.until === S.d ? "Closes tonight" : `Closes ${dm(k.until)}, ${n === 1 ? "tomorrow" : n + " days left"}`) : `Opens ${dm(k.next)}. Players without a club can still sign`}</span></p><dl><div><dt>Transfers</dt><dd>${money(c.tb)}</dd></div><div><dt>Wages a week</dt><dd>${money(room())}</dd></div></dl></div>`; }
   // ---------------- Season ----------------
   function newsView() {
     const f = U.newsf || "all", T = { all: "Top stories", mine: "Your club", transfers: "Transfers", result: "Results", title: "Trophies", awards: "Awards", coach: "Coaches", injury: "Injuries" }, me = M.S.user.tid, n = f === "all" ? tops(30) : news().filter(x => f === "mine" ? (x.tids || x.c || []).includes(me) : x.g === f).slice(0, 50), i = Math.min(U.nsel || 0, n.length - 1);
@@ -5549,6 +5597,18 @@ const MCL = (() => {
     const k = bandOf(p), f = p.frm, mt = tone(p.mor, 45, 28);
     return `<div class="pcard" style="${kv(k)}"><header>${p.tid ? crest(p.tid, 40) : ""}<div><b>${esc(p.n)}</b><span>${p.tid ? esc(cname(p.tid)) : "No club"}</span></div></header><div class="pcb">${photo(p)}<dl><div class="t"><dt>OVR</dt><dd>${p.ovr}</dd></div><div class="t"><dt>POS</dt><dd${also(p).length ? ` class="two" title="${esc(cap(POSN[p.pos]) + ", also " + also(p).map(x => POSN[x]).join(", "))}"` : ""}>${p.pos}${also(p).length ? `<small>${also(p).slice(0, 3).join(" ")}</small>` : ""}</dd></div><div class="t"><dt>AGE</dt><dd>${M.age(p)}</dd></div><div class="w"><dt>Value</dt><dd>${money(M.value(p))}</dd></div><div class="w"><dt>Form</dt><dd class="${f >= 6.95 ? "g" : f >= 6.4 || !f ? "y" : "r"}">${cap(formWord(f || 6.7))}</dd></div><div class="w"><dt>Morale</dt><dd class="${mt}">${p.tid && !p.ya ? cap(moodWord(p.mor)) : "Not known"}</dd></div></dl></div></div>`;
   }
+  const BIG = new Set([5,9,29,44,153,184,217,247,257,278,281,290,306,328,483,497,502,509,542,556,563,567,619,631,637,730,753,756,762,794,895,897,903,931,972,978,1096,1100,1145,1149,1157,1165,1257,1271,1323,1422,1460,1485,1496,1622,1640,1864,1946,2068,2489,2864,2897,2926,2937,5996,6009,6716,8492,10135,16367,18979,19281,19354,19465,19617,21393,21509,22090,22224,24760,24953,25282,25368,26243,30399,30417,30558,30776,31009,31010,36798,37127,38695,38746,41150,47237,47315,47516,47519,67971,81573,115589,116117,118307,125171,128384,129033,129718,133609,137210,138787,138908,147859,152654,152849,152856,152982,153430,156477,158698,161671,161800,161904,162453,162511,163189,180496,181421,181812,182219,182718,203224,206254,263482,265595,274300,283058,284492,284797,288006,291964,301528,304853,307123,323935,328033,331832,335051,336657,340153,340626,343027,374058,386828,396623]);
+  function portrait(p) { const k = bandOf(p); return hasFace(p) ? `<span class="por"><img src="${BIG.has(p.id) ? "pfb/" + p.id + ".webp" : "pf/" + p.id + ".jpg"}" alt="${esc(p.n)}" decoding="async"></span>` : `<span class="por ini" style="background:${esc(k.f)};color:${esc(k.t)}">${esc(initials(p))}</span>`; }
+  function hero(p) {  // the man himself: photo, name, overall, and what you want to know first
+    const k = bandOf(p), f = p.frm, mt = tone(p.mor, 45, 28);
+    return `<div class="hero" style="${kv(k)};--gl:${esc(P2D.onNight(k.f))}">${p.tid ? `<span class="mbg" aria-hidden="true">${crest(p.tid, 200)}</span>` : ""}${portrait(p)}<div class="hx"><h2>${esc(p.n)}</h2><p>${p.tid ? crest(p.tid, 22) + esc(cname(p.tid)) : "No club"}</p><p>${cap(POSN[p.pos])}${also(p).length ? " (" + also(p).slice(0, 3).join(", ") + ")" : ""}, ${M.age(p)}${p.gen ? ", generated" : ""}</p><p class="hv"><b>${money(M.value(p))}</b>${p.tid && !p.ya ? `<span class="${mt === "g" ? "gt" : mt === "y" ? "yt" : "rt"}">${cap(moodWord(p.mor))}</span>` : ""}<span class="${f >= 6.95 ? "gt" : f >= 6.4 || !f ? "" : "rt"}">Form ${formWord(f || 6.7)}</span></p></div><strong class="ho">${p.ovr}</strong></div>`;
+  }
+  const six = p => { const gk = p.pos === "GK", n = gk ? M.ATTR.gk : M.ATTR.out; return `<div class="six">${n.map((x, i) => `<div><span>${ATN[x]}</span><b class="${p.at[i] >= 75 ? "hi" : p.at[i] < 55 ? "lo" : ""}">${p.at[i]}</b></div>`).join("")}</div>`; };
+  function mcard(p) {  // beside the list in Transfers
+    if (!p) return ""; const b = bestOf(p, vsAll()), d = b.d, on = M.S.tr.short.includes(p.id), x = M.canDeal(p, p.tid ? "buy" : "free"), pr = p.tid ? M.canDeal(p, "pre") : { ok: false }, no = x.ok || pr.ok ? "" : x.why;
+    return `${hero(p)}<div class="mcb">${six(p)}${pside(p)}${d == null ? "" : `<div class="pside agn"><div class="ar"><span>Against ${esc(short(b.v.p.n))}, your ${POSN[b.v.slot] || "man there"}</span><b class="${d > 0 ? "gt" : d < 0 ? "rt" : ""}">${d > 0 ? "+" + d : d === 0 ? "Just as good" : "−" + -d}</b></div></div>`}</div><div class="acts2">${btn("bid", !p.tid ? "Offer a contract" : x.ok || !pr.ok ? "Make an offer" : "Offer a pre-contract", { d: { id: p.id }, off: !!no })}${btn("player", "Full profile", { c: "b2", d: { id: p.id } })}</div>${no ? `<p class="note">${esc(no)}</p>` : ""}`;
+  }
+  function mktSel(id, scroll) { const p = pl(id), c = $("#mcard"); if (!p || !c) return ACT.player({ id }); U.msel = p.id; c.innerHTML = mcard(p); root.querySelectorAll(".mlist tr[data-id]").forEach(r => { const on = +r.dataset.id === p.id; r.setAttribute("aria-selected", on); if (on && scroll) r.scrollIntoView({ block: "nearest" }); }); }
   const AG = [["Attack", [1, 3, 2]], ["Defence", [4]], ["Physical", [0, 5]]], AGK = [["Goalkeeping", [0, 1, 3, 5]], ["On the ball", [2]], ["Physical", [4]]];
   function skills(p) {
     const gk = p.pos === "GK", names = gk ? M.ATTR.gk : M.ATTR.out, mine = M.S.user && p.tid === M.S.user.tid, cmp = !mine && M.S.user ? starter(p.pos) : null;
@@ -5588,7 +5648,7 @@ const MCL = (() => {
     return `<div class="pside">${L.map(x => x[0] ? `<div class="ar"><span>${x[0]}</span>${x[1]}</div>` : `<p>${x[1]}</p>`).join("")}</div>`;
   }
   const strip2 = p => { const st = p.st, gk = p.pos === "GK"; return `<h4 class="h4">This season</h4><div class="sst">${[["Matches", st.ap], gk ? ["Clean sheets", st.cs] : ["Goals", st.g], gk ? ["Conceded", st.gc == null ? "–" : st.gc] : ["Assists", st.a], ["Average", st.ap ? (st.rt / st.ap).toFixed(2) : "–"]].filter(x => x[0] !== "Conceded" || x[1] !== "–").map(x => `<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join("")}</div>`; };
-  function playerSheet(id) { const p = pl(id); return p ? `<div class="rep2 win"><div class="rl">${pcard(p)}${pside(p)}</div><div class="rr">${pbody(p, "pw")}</div></div>` : "<p>This player has left the game.</p>"; }
+  function playerSheet(id) { const p = pl(id); return p ? `<div class="win2">${hero(p)}<div class="rep2 win"><div class="rl">${pside(p)}</div><div class="rr">${pbody(p, "pw")}</div></div></div>` : "<p>This player has left the game.</p>"; }
 
   // ---------------- Squad report ----------------
   function repList() {
@@ -5600,15 +5660,15 @@ const MCL = (() => {
   function squadView() {
     const R = repList(), sel = R.ps.filter(p => p.id === U.rsel)[0] || R.ps[0]; if (sel) U.rsel = sel.id;
     const ls = [["all", "Whole squad"], ["ending", "Contract ending"], ["young", "21 and under"], ["sale", "Up for sale or loan"], ["loan", "On loan"]], mark = p => p.inj > 0 ? '<i class="mk bad">Injured</i>' : p.sus > 0 ? '<i class="mk bad">Banned</i>' : p.tl ? '<i class="mk">For sale</i>' : p.ll ? '<i class="mk">Loan</i>' : p.pre ? '<i class="mk bad">Leaving</i>' : p.ce <= M.S.y && !p.own ? `<i class="mk bad">Ends ${M.S.y + 1}</i>` : "";
-    return `<div class="rep2"><section class="pn rl"><div class="rh"><h2>Squad report</h2><label class="f"><select data-k="repf" aria-label="Show">${ls.map(x => `<option value="${x[0]}"${x[0] === R.f ? " selected" : ""}>${x[1]} (${R.L[x[0]].length})</option>`).join("")}</select></label></div><div id="rcard">${sel ? pcard(sel) : ""}</div><div class="rlist" data-sc="rlist" tabindex="0" role="listbox" aria-label="Players"><table class="tb dt2">${thead(R.cols, R.st, "sqs")}<tbody>${R.ps.map(p => `<tr data-a="rsel" data-id="${p.id}" role="option" aria-selected="${p.id === U.rsel}">${R.cols.map(c => `<td class="${c[3] || ""}">${c[0] === "n" ? `${esc(p.n)}${mark(p)}` : c[2](p)}</td>`).join("")}</tr>`).join("")}</tbody></table>${R.ps.length ? "" : '<p class="none">No players here.</p>'}</div></section><section class="pn rr" id="rbody">${sel ? pbody(sel, "rep") : ""}</section></div>`;
+    return `<div class="rep2"><section class="pn rl"><div class="rh"><h2>Players</h2><label class="f"><select data-k="repf" aria-label="Show">${ls.map(x => `<option value="${x[0]}"${x[0] === R.f ? " selected" : ""}>${x[1]} (${R.L[x[0]].length})</option>`).join("")}</select></label></div><div class="rlist" data-sc="rlist" tabindex="0" role="listbox" aria-label="Players"><table class="tb dt2">${thead(R.cols, R.st, "sqs")}<tbody>${R.ps.map(p => `<tr data-a="rsel" data-id="${p.id}" role="option" aria-selected="${p.id === U.rsel}">${R.cols.map(c => `<td class="${c[3] || ""}">${c[0] === "n" ? `${esc(p.n)}${mark(p)}` : c[2](p)}</td>`).join("")}</tr>`).join("")}</tbody></table>${R.ps.length ? "" : '<p class="none">No players here.</p>'}</div></section><section class="pn rr"><div id="rcard">${sel ? hero(sel) : ""}</div><div id="rbody">${sel ? pbody(sel, "rep") : ""}</div></section></div>`;
   }
   function repSel(id, scroll) {
-    const p = pl(id); if (!p || U.rsel === p.id) return; U.rsel = p.id; U.arm = null; const c = $("#rcard"), b = $("#rbody"); if (!c || !b) return; c.innerHTML = pcard(p); b.innerHTML = pbody(p, "rep");
+    const p = pl(id); if (!p || U.rsel === p.id) return; U.rsel = p.id; U.arm = null; const c = $("#rcard"), b = $("#rbody"); if (!c || !b) return; c.innerHTML = hero(p); b.innerHTML = pbody(p, "rep");
     root.querySelectorAll(".rlist [data-id]").forEach(r => { const on = +r.dataset.id === p.id; r.setAttribute("aria-selected", on); if (on && scroll) r.scrollIntoView({ block: "nearest" }); });
   }
   let hov = 0; document.addEventListener("mouseover", e => { const r = e.target.closest && e.target.closest(".rlist tr[data-id]"); clearTimeout(hov); if (r && !phone()) hov = setTimeout(() => repSel(r.dataset.id), 70); });
   document.addEventListener("mouseout", e => { if (e.target.closest && e.target.closest(".rlist")) clearTimeout(hov); });
-  function repKey(e) { const l = $(".rlist"); if (!l || U.sheet || !(e.key === "ArrowDown" || e.key === "ArrowUp") || !(l.contains(document.activeElement) || document.activeElement === document.body)) return false; const r = [...l.querySelectorAll("tr[data-id]")], i = r.findIndex(x => +x.dataset.id === U.rsel) + (e.key === "ArrowDown" ? 1 : -1); if (r[i]) repSel(r[i].dataset.id, 1); return true; }
+  function repKey(e) { const ml = $(".mlist"); if (ml && !U.sheet && (e.key === "ArrowDown" || e.key === "ArrowUp") && (ml.contains(document.activeElement) || document.activeElement === document.body)) { const r = [...ml.querySelectorAll("tr[data-id]")], i = r.findIndex(x => +x.dataset.id === U.msel) + (e.key === "ArrowDown" ? 1 : -1); if (r[i]) mktSel(r[i].dataset.id, 1); return true; } const l = $(".rlist"); if (!l || U.sheet || !(e.key === "ArrowDown" || e.key === "ArrowUp") || !(l.contains(document.activeElement) || document.activeElement === document.body)) return false; const r = [...l.querySelectorAll("tr[data-id]")], i = r.findIndex(x => +x.dataset.id === U.rsel) + (e.key === "ArrowDown" ? 1 : -1); if (r[i]) repSel(r[i].dataset.id, 1); return true; }
 
   // ---------------- Search players, Shortlist ----------------
   const SHOW = [["fit", "Realistic targets"], ["any", "Every player"], ["start", "Better than yours"], ["young", "Prospects"]], TST = [["", "Any status"], ["listed", "For sale"], ["loan", "On the loan list"], ["free", "Free agents"], ["ending", "Contract ending"]];
@@ -5627,17 +5687,18 @@ const MCL = (() => {
     return { best, ps: out };
   }
   function ptable(ps, st, act, best) {
-    const w = p => p.tid ? interest(p) : 2, cols = [["s", "", star2, "sx"], ["pos", "Pos", p => p.pos + (also(p).length ? `<small>${also(p).join(" ")}</small>` : ""), "ps1", p => -M.POS.indexOf(p.pos)], ["n", "Name", p => `<span class="wh">${face(p, 28)}<span class="nm">${btn("player", esc(p.n), { c: "pnb", d: { id: p.id } })}${p.gen ? "<i class=\"mk\">Generated</i>" : ""}<span class="sm">${posn(p)}, ${M.age(p)}, ${p.tid ? esc(cname(p.tid)) : "no club"}</span></span></span>`, "l", p => p.n, 1], ["age", "Age", p => M.age(p), "w1", p => M.age(p)], ["ovr", "Ovr", p => nbox(p.ovr), "", p => p.ovr], ["pot", "Could reach", pot, "w1", p => potR(p)[1]], ["cl", "Club", p => p.tid ? `<span class="cl">${crest(p.tid, 20)}${esc(cname(p.tid))}</span>` : "No club", "l w1", p => p.tid ? cname(p.tid) : "", 1],
-      ["price", "Price", p => p.own ? "On loan" : p.tid ? money(askOf(p)) : "Free", "", p => askOf(p)], ["w", "Wage", p => money(p.w), "w3", p => p.w], ["ce", "Contract", p => p.tid ? "Jun " + (p.ce + 1) : "–", "w3", p => p.ce || 0], ["vs", "Against yours", p => { const x = bestOf(p, best), v = x.v, d = x.d; return d == null ? "–" : `<b class="${d > 0 ? "gt" : d < 0 ? "rt" : ""}">${d > 0 ? "+" + d : d === 0 ? "=" : "−" + -d}</b> ${esc(surname(v.p.id))}`; }, "l w2", p => { const d = bestOf(p, best).d; return d == null ? -99 : d; }], ["in", "Would he come?", p => `<b class="${["rt", "yt", "gt"][w(p)]}">${["No", "Perhaps", "Yes"][w(p)]}</b>`, "l w1", p => w(p)]];
-    return `<table class="tb dt2 mk2">${thead(cols, st, act)}<tbody>${sorter(cols, st, ps).slice(0, U.mk.n).map(p => `<tr data-a="player" data-id="${p.id}">${cols.map(c => `<td class="${c[3] || ""}">${c[2](p)}</td>`).join("")}</tr>`).join("")}</tbody></table>${ps.length > U.mk.n ? `<p class="acts">${btn("more", "Show 40 more", { c: "b2" })}</p>` : ""}`;
+    const w = p => p.tid ? interest(p) : 2, yg = st === U.mk && U.mk.show === "young", big = !phone(), rowA = big ? "msel" : "player", cols = [["s", "", star2, "sx"], ["n", "Player", p => `<span class="wh">${face(p, 40)}<span class="nm">${btn(rowA, esc(p.n), { c: "pnb", d: { id: p.id } })}${p.gen ? "<i class=\"mk\">Generated</i>" : ""}<span class="sm">${cap(POSN[p.pos])}, ${M.age(p)}, ${p.tid ? esc(cname(p.tid)) : "no club"}</span></span></span>`, "l", p => p.n, 1], ["ovr", phone() ? "Ovr" : "Overall", p => nbox(p.ovr), "", p => p.ovr]].concat(yg ? [["pot", "Could reach", pot, "w2", p => potR(p)[1]]] : [], [
+      ["price", "Price", p => p.own ? "On loan" : p.tid ? money(askOf(p)) : "Free", "", p => askOf(p)], ["in", "Would he come?", p => `<b class="${["rt", "yt", "gt"][w(p)]}">${["No", "Perhaps", "Yes"][w(p)]}</b>`, "l w1", p => w(p)]]);
+    const l = sorter(cols, st, ps).slice(0, U.mk.n), sel = big ? l.filter(p => p.id === U.msel)[0] || l[0] : null; if (sel) U.msel = sel.id;
+    return `<section class="pn one flush"><div class="pb mlist" data-sc="mlist" tabindex="-1"><table class="tb dt2 mk2">${thead(cols, st, act)}<tbody>${l.map(p => `<tr data-a="${rowA}" data-id="${p.id}"${big ? ` aria-selected="${p === sel}"` : ""}>${cols.map(c => `<td class="${c[3] || ""}">${c[2](p)}</td>`).join("")}</tr>`).join("")}</tbody></table>${ps.length > U.mk.n ? `<p class="acts">${btn("more", "Show more", { c: "b2" })}</p>` : ""}</div></section>${big ? `<aside class="pn mcard" id="mcard" aria-live="polite">${mcard(sel)}</aside>` : ""}`;
   }
-  function foundView() { const r = found(); return r.ps.length ? ptable(r.ps, U.mk, "msort", r.best) : `<p class="none">Nobody matches. ${btn("clear", "Clear the filters", { c: "ln" })}</p>`; }
+  function foundView() { const r = found(); return r.ps.length ? ptable(r.ps, U.mk, "msort", r.best) : fill("nob", `<p class="none">Nobody matches. ${btn("clear", "Clear the filters", { c: "ln" })}</p>`); }
   function findView() {
     const K = U.mk, n = [K.lg, K.amax, K.omin, K.st].filter(Boolean).length, sl = (k, l, o) => `<label class="f"><span>${l}</span><select data-k="${k}">${o}</select></label>`, op = (l, v) => l.map(x => `<option value="${x[0]}"${String(x[0]) === String(v || "") ? " selected" : ""}>${esc(x[1])}</option>`).join("");
-    return `<div class="fnd${U.flt ? " more" : ""}"><label class="f grow"><span>Name or club</span><input type="search" data-k="q" value="${esc(K.q)}" autocomplete="off"></label>${sl("mshow", "Show", op(SHOW, K.show))}${sl("mpos", "Position", op([["", "Any"]].concat(M.POS.map(x => [x, cap(POSN[x])])), K.pos))}${btn("flt", "Filters" + (n ? " " + n : ""), { c: "b2 fb", on: !!U.flt })}${sl("mlg", "League", op([["", "Any"]].concat(Object.keys(M.S.leagues).map(x => [x, M.S.leagues[x].name])), K.lg))}${sl("mst", "Status", op(TST, K.st))}${sl("mage", "Age", op([["", "Any"]].concat([19, 21, 23, 26, 29, 32].map(x => [x, "Up to " + x])), K.amax))}${sl("mmin", "Overall", op([["", "Any"]].concat([65, 70, 75, 78, 80, 82, 84, 86, 88].map(x => [x, x + " or more"])), K.omin))}</div>${fill("find", `<div id="found">${foundView()}</div>`, "", "flush")}`;
+    return `<div class="fnd${U.flt ? " more" : ""}"><label class="f grow"><span>Name or club</span><input type="search" data-k="q" value="${esc(K.q)}" autocomplete="off"></label>${sl("mshow", "Show", op(SHOW, K.show))}${sl("mpos", "Position", op([["", "Any"]].concat(M.POS.map(x => [x, cap(POSN[x])])), K.pos))}${btn("flt", (phone() ? "Filters" : U.flt ? "Fewer filters" : "More filters") + (n && !U.flt ? " " + n : ""), { c: "b2 fb", on: !!U.flt })}${sl("mlg", "League", op([["", "Any"]].concat(Object.keys(M.S.leagues).map(x => [x, M.S.leagues[x].name])), K.lg))}${sl("mst", "Status", op(TST, K.st))}${sl("mage", "Age", op([["", "Any"]].concat([19, 21, 23, 26, 29, 32].map(x => [x, "Up to " + x])), K.amax))}${sl("mmin", "Overall", op([["", "Any"]].concat([65, 70, 75, 78, 80, 82, 84, 86, 88].map(x => [x, x + " or more"])), K.omin))}</div><div class="lp" id="found">${foundView()}</div>`;
   }
-  function shortView() { const b = vsAll(), l = M.S.tr.short.map(pl).filter(p => p && !p.ret); U.ss = U.ss || { sort: "", dir: 1 }; return fill("short", l.length ? ptable(l, U.ss, "ssort", b) : `<p class="none">Your shortlist is empty. Press the star next to a player in Search players or in his window. ${btn("sub", "Search players", { c: "b2", d: { t: "market", s: "find" } })}</p>`, "", "flush"); }
-  function marketView() { const s = U.sub.market || "find"; return mktLine() + ({ find: findView, short: shortView, offers: offersView, talks: talksView, done: doneView })[s](); }
+  function shortView() { const b = vsAll(), l = M.S.tr.short.map(pl).filter(p => p && !p.ret); U.ss = U.ss || { sort: "", dir: 1 }; return l.length ? `<div class="lp">${ptable(l, U.ss, "ssort", b)}</div>` : fill("short", `<p class="none">Your shortlist is empty. Press the star next to a player in Search players or in his window. ${btn("sub", "Search players", { c: "b2", d: { t: "market", s: "find" } })}</p>`); }
+  function marketView() { const s = U.sub.market || "find"; return (phone() ? mktLine() : "") + ({ find: findView, short: shortView, offers: offersView, talks: talksView, done: doneView })[s](); }
 
   // ---------------- offers: an open folder, the player on the left, the paper to sign on the right ----------------
   function paper(o) {
@@ -5671,7 +5732,7 @@ const MCL = (() => {
     return paper({ t: loan ? "Loan offer" : "Transfer offer", com, p, crest: from, info, signed: wait, body, foot: wait ? (M.userFxToday() ? "" : btn("waitfor", "Wait for the answer", {})) + btn("close", "Back", { c: "b2" }) : btn("answer", "Submit answer", {}) });
   }
   Object.assign(MORE, {
-    opt: d => { U.talk.opt = d.v; U.talk.err = ""; render(); }, ppg: d => { U.ppg = d.v; const r = $("#rbody"); if (r && !U.sheet && pl(U.rsel)) r.innerHTML = pbody(pl(U.rsel), "rep"); else render(); }, rsel: d => { if (phone() && U.rsel === +d.id) return ACT.player({ id: d.id }); repSel(d.id); }, ssort: d => { const s = U.ss; if (s.sort === d.k) s.dir *= -1; else { s.sort = d.k; s.dir = 1; } render(); },
+    msel: d => mktSel(d.id), opt: d => { U.talk.opt = d.v; U.talk.err = ""; render(); }, ppg: d => { U.ppg = d.v; const r = $("#rbody"); if (r && !U.sheet && pl(U.rsel)) r.innerHTML = pbody(pl(U.rsel), "rep"); else render(); }, rsel: d => { if (phone() && U.rsel === +d.id) return ACT.player({ id: d.id }); repSel(d.id); }, ssort: d => { const s = U.ss; if (s.sort === d.k) s.dir *= -1; else { s.sort = d.k; s.dir = 1; } render(); },
     unblock: d => { pl(d.id).nb = 0; toast("Clubs can make offers again."); saveSoon(); render(); },
     answer: () => {
       const T = U.talk, o = offer(T.oid), p = pl(o.pid); if (T.opt === "ct") return ACT.ocount(); if (T.opt === "ok") return ACT.oyes({}); if (T.opt === "no") return ACT.ono({});
@@ -5730,9 +5791,9 @@ const MCL = (() => {
   function liveView() {
     const L = U.live, m = L.m, f = m.f, full = L.brk || L.so;
     return `<section class="lv${L.slow && !full ? " slow" : ""}${full ? " still" : ""}${L.so && L.so.st === "kick" ? " pens" : ""}" aria-label="Match" data-panel="${L.panel}">${liveHead(L)}
-      ${L.so ? shootView() : L.brk ? breakView() : L.slow ? slowView() : `<div class="mid"><aside class="ownp" id="lown" aria-label="Players and tactics"></aside><div class="stage"><p id="lcall" role="status"></p><div class="cv"><canvas id="pitch2d" role="img" aria-label="The match from above"></canvas><div id="lgoal" hidden></div></div></div>
+      ${L.so ? shootView() : L.brk ? breakView() : L.slow ? slowView() : `<div class="mid"><div class="stage"><p id="lcall" role="status"></p><div class="cv"><canvas id="pitch2d" role="img" aria-label="The match from above"></canvas><div id="lgoal" hidden></div></div></div>
       <aside><div id="lmom"></div><div class="ltabs" role="group" aria-label="Match information">${(phone() ? [["pitch", "Pitch"]] : []).concat([["story", "Story"], ["stats", "Stats"], ["duels", "Tactics"], ["men", "Players"]], L.others.length ? [["other", "Other games"]] : []).map(x => btn("lpanel", x[1], { c: "", d: { v: x[0] }, on: L.panel === x[0] })).join("")}</div><div id="lpan" class="lpan"></div></aside></div>
-      <div class="lc"><div class="quick" id="lquick"></div><div class="ctl"><div id="lplay"></div>${seg("lmode", MODES, L.mode, {}, "What you watch")}${btn("lx2", `<span>Speed&nbsp;</span>${L.sp}×`, { c: "b2 lx2", on: L.sp === 2, l: "Speed, now " + L.sp + "×" })}<label class="spd"><select data-k="lmode" aria-label="What you watch">${MODES.map(x => `<option value="${x[0]}"${x[0] === L.mode ? " selected" : ""}>${x[1]}</option>`).join("")}</select></label>${btn("lchange", "Subs<span>&nbsp;and tactics</span>", { c: "b2", l: "Subs and tactics" })}${btn("lshout", "Shout", { c: "b2 shb" })}${btn("lshape", "Team lines", { c: "b2 lsh", on: L.lines })}${sndBtn()}${btn("lend", "Skip<span> to the end</span>", { c: "tx", l: "Skip to the end" })}</div></div>`}
+      <div class="lc"><div class="quick" id="lquick"></div><div class="ctl"><div id="lplay"></div>${seg("lmode", MODES, L.mode, {}, "What you watch")}${btn("lx2", `<span>Speed&nbsp;</span>${L.sp}×`, { c: "b2 lx2", on: L.sp === 2, l: "Speed, now " + L.sp + "×" })}<label class="spd"><select data-k="lmode" aria-label="What you watch">${MODES.map(x => `<option value="${x[0]}"${x[0] === L.mode ? " selected" : ""}>${x[1]}</option>`).join("")}</select></label>${btn("lchange", "Subs<span>&nbsp;and tactics</span>", { c: "b2", l: "Subs and tactics" })}${sndBtn()}${btn("lend", "Skip<span> to the end</span>", { c: "tx", l: "Skip to the end" })}</div></div>`}
       ${L.menu ? `<div class="veil" data-a="lresume"></div><section class="sheet wide dk" role="dialog" aria-modal="true" aria-label="Subs and tactics"><button type="button" class="x" data-a="lresume">Back to the match</button><div class="sheet-in">${benchView()}</div></section>` : ""}</section>`;
   }
   function momSVG(Q, m, k, W0) {
@@ -5755,7 +5816,7 @@ const MCL = (() => {
   function panel() {
     const L = U.live, m = L.m, Q = L.Q, nm = [cname(m.f.h), cname(m.f.a)];
     if (L.panel === "stats") return stats(liveStats(m), nm, L.k) + lanes(Q, L.k, nm);
-    if (L.panel === "duels") { const E = edges(m); return `${tactics()}<h3 class="sp">Where it is decided</h3>${E.length ? `<ul class="edges">${E.map(x => `<li style="--g:${lk(x.side).n}"><p>${esc(dot(x.t))}</p><span class="${x.side === L.side ? "gt" : "rt"}">${x.side === L.side ? "Good for you" : "Good for them"}</span></li>`).join("")}</ul>` : `<p class="mu">Nothing between the sides yet.</p>`}`; }
+    if (L.panel === "duels") { const E = edges(m); return `<p class="lnb">${btn("lshape", "Show the team lines on the pitch", { c: "b2 lsh", on: L.lines })}</p>${tactics()}<h3 class="sp">Where it is decided</h3>${E.length ? `<ul class="edges">${E.map(x => `<li style="--g:${lk(x.side).n}"><p>${esc(dot(x.t))}</p><span class="${x.side === L.side ? "gt" : "rt"}">${x.side === L.side ? "Good for you" : "Good for them"}</span></li>`).join("")}</ul>` : `<p class="mu">Nothing between the sides yet.</p>`}`; }
     if (L.panel === "men") return `<div class="men">${[L.side, 1 - L.side].map(s => `<div><h3>${esc(nm[s])}</h3><ul>${M.onPitch(m.t[s]).map(id => { const o = m.t[s].on[id]; return `<li><b>${esc(surname(id))}</b>${o.g ? `<em>${plural(o.g, "goal")}</em>` : ""}${o.yc ? '<i class="yc" aria-label="Booked"></i>' : ""}${energy(o.st)}${mrate(M.playerRating(m, s, id))}</li>`; }).join("")}</ul></div>`).join("")}</div>`;
     if (L.panel === "other") return `<ul class="oth">${L.others.map(o => `<li><span>${esc(cname(o.m.f.h))}</span><b>${o.m.sc[0]}–${o.m.sc[1]}</b><span>${esc(cname(o.m.f.a))}</span></li>`).join("")}</ul>`;
     return Q.feed.length ? `<ol class="feed">${feedHTML(Q.feed, L.k)}</ol>` : `<p class="mu">The story of the match will build up here.</p>`;
@@ -5803,7 +5864,6 @@ const MCL = (() => {
     return `<svg class="shp" viewBox="-1 -1 107 70" role="img" aria-label="${esc(cname(m.t[s].tid))} with the ball"><path d="M0 0h105v68H0z" fill="#1f6b45"/><path d="M0 0h105v68H0zM52.500 0v68M0 14h16v40H0M105 14H89v40h16" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width=".7"/>${d(b, 1, k[1 - s])}${d(a, 0, k[s])}</svg>`;
   }
   function tactics() { const L = U.live, m = L.m; return [L.side, 1 - L.side].map(s => `<div class="tcs"><h3>${esc(cname(m.t[s].tid))} with the ball</h3>${shapeSVG(m, s, L.k)}<p><b>${esc(m.t[s].form)}.</b> ${esc(safe(() => M.shape(m, s).note, ""))}</p></div>`).join(""); }
-  function ownPanel() { const L = U.live, m = L.m, R = [L.side, 1 - L.side]; return R.map(s => `<h3>${esc(cname(m.t[s].tid))}, ${esc(m.t[s].form)}</h3><ul class="own">${M.onPitch(m.t[s]).map(id => { const o = m.t[s].on[id]; return `<li><b>${esc(surname(id))}</b>${o.g ? `<em>${plural(o.g, "goal")}</em>` : ""}${o.yc ? '<i class="yc" role="img" aria-label="Booked"></i>' : ""}${energy(o.st)}${mrate(M.playerRating(m, s, id))}</li>`; }).join("")}</ul><p class="mu">${esc(safe(() => M.shape(m, s).note, ""))}</p>`).join(""); }
 
   // ---------------- the match-day team: from the preparation, and back to it ----------------
   let raf = 0, ival = 0;
@@ -6050,6 +6110,53 @@ const MCL = (() => {
     snd: () => { SND.on = !SND.on; try { localStorage.setItem("opmgr-snd", SND.on ? "1" : "0"); } catch (e) { } root.querySelectorAll(".sndb").forEach(b => { b.outerHTML = sndBtn(); }); if (SND.on) SND.whistle(1); }
   });
 
+  // ---------------- the big moments: a full screen each, then back to the game ----------------
+  // first day at a club, a signing that lifts the team, a trophy, going up, going down. Everything else stays a line of text.
+  function momNow() {
+    if (U.mom) return U.mom; const S = M.S, G = S.mgr; if (!S.user) return null;
+    if (!G.mom) G.mom = { t: G.trophies.length, m: 0 };  // careers from before: what has been won already is not shown again
+    if (G.trophies.length > G.mom.t) { const x = G.trophies[G.mom.t]; if (club(x[2])) return { k: "cup", y: x[0], c: x[1], tid: x[2] }; G.mom.t++; }
+    const tid = S.user.tid, mv = G.mom.m !== S.y + 1 && (S.moves || []).filter(m => m.up.includes(tid) || m.down.includes(tid))[0]; if (!mv) return null;
+    const lg = club(tid).lg, up = mv.up.includes(tid); return up && G.trophies.some(x => x[0] === S.y && x[1] === lg) ? null : { k: up ? "up" : "down", tid, lg };
+  }
+  function momDone() { const x = momNow(), G = M.S.mgr; if (U.mom) U.mom = null; else if (x && x.k === "cup") G.mom.t++; else if (x) G.mom.m = M.S.y + 1; saveSoon(); render(true); }
+  // a signing gets the full screen when he walks into the team, or when the club has never paid more
+  function bigSign(p, of) {
+    const S = M.S, tid = S.user.tid, over = squad().filter(q => q.id !== p.id && q.ovr > p.ovr).length, fee = of ? of.fee || 0 : 0, loan = of && (of.type === "loan" || of.type === "ltb"), top = Math.max(0, ...S.tr.log.filter(x => x.t === tid && x.p !== p.id && x.fee).map(x => x.fee));
+    if (over > 3 && !(fee > top && top > 0 && over < 11)) return null;
+    return { k: "sign", p: p.id, from: of && of.from, fee, loan, pre: of && of.type === "pre", over, rec: fee > top && top > 0, tid };
+  }
+  const sibling = (lg, d) => { const S = M.S, t = S.leagues[lg]; return Object.keys(S.leagues).map(k => S.leagues[k]).filter(l => l.code !== lg && l.code.slice(0, 3) === lg.slice(0, 3) && l.tier === t.tier + d)[0]; };
+  function momView(x) {
+    const S = M.S, c = club(x.tid || S.user.tid), k = kitOf(c.id); let big, line, facts = [], pic = "", go = "Continue";
+    if (x.k === "sign") {
+      const p = pl(x.p); big = p.n; pic = `<span class="mfc">${photo2(p)}</span>`; if (!hasFace(p)) pic = `<span class="mfc ini">${esc(initials(p))}</span>`;
+      line = x.pre ? `joins ${c.n} on 1 July` : x.loan ? `joins ${c.n} until the end of the season` : `signs for ${c.n} until June ${p.ce + 1}`;
+      facts = [[x.over === 0 ? "The best player in your team" : x.rec ? "Your most expensive signing so far" : `One of your ${["", "two", "three", "four"][x.over] || "eleven"} best players`], [`${cap(POSN[p.pos])}, ${M.age(p)}, overall ${p.ovr}`], [x.loan ? `On loan from ${cname(x.from)}` : x.pre || !x.fee ? "Free transfer" : `${money(x.fee)} from ${cname(x.from)}`]];
+      go = "Welcome him";
+    } else if (x.k === "job") {
+      big = S.mgr.n; pic = `<span class="mfc">${mface(208)}</span>`; line = `is the new manager of ${c.n}`; go = "Start";
+      const o = S.obj && S.obj.list.slice().sort((a, b) => b.w - a.w)[0]; facts = [o && [`The board wants: ${o.t.charAt(0).toLowerCase() + o.t.slice(1)}`], [`${money(c.tb)} for new players`]].filter(Boolean);
+    } else if (x.k === "cup") {
+      const L = S.leagues[x.c], n = S.mgr.trophies.slice(0, S.mgr.mom.t + 1).length; big = L ? "Champions" : "Winners"; line = `${c.n} win ${M.the(comp(x.c))}`;
+      if (L && x.y === S.y) { const t = M.leagueTable(x.c), a = L.tbl[t[0]], b = L.tbl[t[1]]; if (t[0] === c.id) facts.push([a[6] > b[6] ? `${plural(a[6] - b[6], "point")} clear of ${cname(t[1])}` : `Level with ${cname(t[1])}, ahead on goal difference`]); if (L.tier === 2) { const T = sibling(x.c, -1); if (T) facts.push([`${T.name} next season`]); } }
+      if (!L) { const f = S.fx.concat(S.oldFx || []).filter(f => f.c === x.c && f.final && f.hg != null && (f.h === c.id || f.a === c.id)).sort((a, b) => b.d - a.d)[0]; if (f) facts.push([`${Math.max(f.hg, f.ag)}–${Math.min(f.hg, f.ag)} against ${cname(oppOf(f, c.id))} in the final${f.pens ? ", won on penalties" : ""}`]); }
+      facts.push([n === 1 ? "The first trophy of your career" : `Trophy number ${n} of your career`]);
+    } else {
+      const T = sibling(x.lg, x.k === "up" ? -1 : 1), p = posOf(c.id); big = x.k === "up" ? "Promoted" : "Relegated"; line = `${c.n} go ${x.k} ${T ? `to ${M.the(T.name)}` : "a division"}`; facts = [[`${cap(M.ord(p))} in ${M.the(S.leagues[x.lg].name)}`]];
+    }
+    const len = Math.max(6, ...String(big).split(" ").map(w => w.length)), sad = x.k === "down";
+    return `<section class="mom1 m-${x.k}${sad ? " sad" : ""}" style="${sad ? "--c:#14102b;--ct:#fff;--cs:#6d5f9c" : kv(k)}" aria-label="${esc(big + " " + line)}"><span class="mbg" aria-hidden="true">${crest(c.id, 700)}</span><canvas aria-hidden="true"></canvas>
+      <div class="min"><div class="mtx"><h1 style="--len:${len}">${esc(big)}</h1><p class="mln">${esc(line)}</p><ul>${facts.map(f => `<li>${esc(f[0])}</li>`).join("")}</ul>${btn("momok", go, { c: "mgo" })}</div>${x.k === "cup" || x.k === "up" || sad ? `<span class="mcr">${crest(c.id, 260)}</span>` : `<div class="mph">${pic}<span class="mcr">${crest(c.id, 92)}</span></div>`}</div></section>`;
+  }
+  let cfT = 0;
+  function momBind(x) {  // paper in the club's colours for a few seconds; nothing moves for people who asked for less motion
+    const g = $(".mgo"); if (g) g.focus({ preventScroll: true }); const cv = $(".mom1 canvas"); cancelAnimationFrame(cfT); if (!cv || x.k === "down" || x.k === "job" || calm()) return;
+    const W1 = cv.width = cv.clientWidth, H1 = cv.height = cv.clientHeight, q = cv.getContext("2d"), k = kitOf(x.tid || M.S.user.tid), col = ["#ffffff", k.s, k.t, "#c3b2ff"].filter(z => z && z.toLowerCase() !== String(k.f).toLowerCase()), n = x.k === "sign" ? 70 : 170, t0 = performance.now();
+    const l = Array.from({ length: n }, () => ({ x: Math.random() * W1, y: -20 - Math.random() * H1 * 0.9, v: 0.12 + Math.random() * 0.16, w: 5 + Math.random() * 7, r: Math.random() * 6.3, s: 0.002 + Math.random() * 0.005, d: (Math.random() - 0.5) * 0.06, c: col[Math.floor(Math.random() * col.length)] })); let a = t0;
+    (function fr(t) { if (!cv.isConnected) return; const dt = Math.min(40, t - a), e = t - t0; a = t; q.clearRect(0, 0, W1, H1); if (e > 6500) return; q.globalAlpha = Math.min(1, (6500 - e) / 1200); l.forEach(p => { p.y += p.v * dt; p.x += p.d * dt; p.r += p.s * dt; if (p.y > H1 + 20 && e < 3600) { p.y = -20; p.x = Math.random() * W1; } q.save(); q.translate(p.x, p.y); q.rotate(p.r); q.fillStyle = p.c; q.fillRect(-p.w / 2, -p.w * 0.3 * Math.cos(p.r * 2), p.w, p.w * 0.6 * Math.cos(p.r * 2)); q.restore(); }); cfT = requestAnimationFrame(fr); })(t0);
+  }
+
   const SHOTT = { goal: 1, save: 1, miss: 1, penmiss: 1 };
   function tick(t, frame) {
     const L = U.live; if (!L) return; const dt = Math.min(400, t - L.last); if (dt <= 0) return; L.last = t;
@@ -6092,9 +6199,9 @@ const MCL = (() => {
   function paintLive() {
     const L = U.live; if (!L) return; const m = L.m, set = (id, h) => { const e = $(id); if (e && e._h !== h) { e._h = h; e.innerHTML = h; } }, T = m.t[L.side];
     paintHead(L); if (L.slow && !L.brk && !L.so) { slPaint(); return; }
-    set("#lmom", onTop(L.Q, m, L.k, phone(), m.f)); if ($("#lpan")) set("#lpan", panel()); const ow = $("#lown"); if (ow && ow.offsetParent) set("#lown", ownPanel());
+    set("#lmom", onTop(L.Q, m, L.k, phone(), m.f)); if ($("#lpan")) set("#lpan", panel());
     set("#lplay", btn("lpause", L.pause ? "Play" : "Pause", { c: "b" }));
-    if (L.brk || L.so) return; const a = PLAN[0], pr = PLAN[1]; set("#lquick", [[a, "ment", "Attitude"], [pr, "press", "Pressing"]].map(([p, k, l]) => { const v = T.tac[k], n = p.o.length, ar = (d, x) => btn("ltac", `<svg viewBox="0 0 10 14" aria-hidden="true"><path d="${d < 0 ? "M8 1L2 7l6 6" : "M2 1l6 6-6 6"}"/></svg>`, { c: "ar", d: { k, v: Math.max(0, Math.min(n - 1, v + d)) }, off: v + d < 0 || v + d >= n, l: `${l}: ${x}` }); return `<div class="qk">${ar(-1, "less")}<div><span>${l}</span><b>${p.o[v]}</b></div>${ar(1, "more")}</div>`; }).join(""));
+    if (L.brk || L.so) return; set("#lquick", [[PLAN[0], "ment", "Attitude"]].map(([p, k, l]) => { const v = T.tac[k], n = p.o.length, ar = (d, x) => btn("ltac", `<svg viewBox="0 0 10 14" aria-hidden="true"><path d="${d < 0 ? "M8 1L2 7l6 6" : "M2 1l6 6-6 6"}"/></svg>`, { c: "ar", d: { k, v: Math.max(0, Math.min(n - 1, v + d)) }, off: v + d < 0 || v + d >= n, l: `${l}: ${x}` }); return `<div class="qk">${ar(-1, "less")}<div><span>${l}</span><b>${p.o[v]}</b></div>${ar(1, "more")}</div>`; }).join(""));
     P2D.edges(edges(m).filter(x => edgeLane(x) && Math.abs(x.v || 0) > 0).slice(0, 2).map(x => ({ side: x.side, lane: edgeLane(x) })));
   }
   function benchView() {
@@ -6128,36 +6235,23 @@ const MCL = (() => {
   }
 
   // ---------------- after: what happened, why, and what it changed ----------------
-  function keyMoment(f, Q) {
-    const r = f.hg === f.ag ? null : f.hg > f.ag ? 0 : 1, lose = r == null ? 0 : [f.hg, f.ag][1 - r]; let n = 0, k = null;
-    if (r != null) Q.shots.forEach(s => { if (s.g && s.s === r && ++n === lose + 1) k = Object.assign({ w: "The goal that won it" }, s); });
-    if (!k) { const miss = Q.shots.filter(s => !s.g).sort((a, b) => b.xg - a.xg)[0], last = Q.shots.filter(s => s.g).slice(-1)[0]; if (r == null && last && last.m >= 70) k = Object.assign({ w: "The goal that made it level" }, last); else if (miss && miss.xg >= 0.12) k = Object.assign({ w: "The chance that got away" }, miss); else if (last) k = Object.assign({ w: "The last word" }, last); }
-    return k;
-  }
-  function momentPic(k, kit) {  // the move drawn on the attacking half, goal at the top
-    const x = { L: 20, C: 50, R: 80 }[k.lane] || 50, set = k.how === "set", pen = k.how === "pen", sx = 50 + (x - 50) * 0.32, sy = pen ? 26 : k.how === "long" ? 52 : k.how === "cross" || set ? 17 : 27, ax = pen ? sx : set ? (x > 50 ? 98 : 2) : x, ay = pen ? 26 : set ? 2 : k.how === "cross" ? 14 : k.how === "counter" ? 88 : 64, gx = k.g ? 47 : 60;
-    return `<svg class="mpic" viewBox="0 0 100 92" role="img" aria-label="${esc(k.w)}"><path d="M0 1h100v91H0z" fill="#1f6b45"/><path d="M20 1v24h60V1M36 1v9h28V1M41 25c2 7 16 7 18 0" fill="none" stroke="#ffffff" stroke-opacity=".6"/><path d="M44 0h12" stroke="#ffffff" stroke-width="3"/>${pen ? "" : `<path d="M${ax} ${ay}Q${(ax + sx) / 2 + (x < 50 ? -6 : 6)} ${(ay + sy) / 2 - 4} ${sx} ${sy}" fill="none" stroke="#ffffff" stroke-width="1.200" stroke-dasharray="3 2.400"/>${k.a ? `<circle cx="${Math.max(4, Math.min(96, ax))}" cy="${Math.max(5, ay)}" r="3.400" fill="${kit.f}" stroke="${kit.s}"/>` : ""}`}<path d="M${sx} ${sy}L${gx} 1.500" stroke="#ffffff" stroke-width="2"/><circle cx="${sx}" cy="${sy}" r="4" fill="${kit.f}" stroke="${kit.s}" stroke-width="1.300"/></svg>`;
-  }
   function scorers(f, s) { const g = {}, k = id => "p" + id; (f.ev || []).forEach(e => { if (e[1] === "goal" && e[2] === s) (g[k(e[3])] = g[k(e[3])] || []).push(e[0] + "'" + (e[5] ? " pen" : "") + (e[4] && pn(e[4]) ? ` (${surname(e[4])})` : "")); else if (e[1] === "rc" && e[2] === s) (g[k(e[3])] = g[k(e[3])] || []).push("sent off " + e[0] + "'"); }); return Object.keys(g).map(q => `<li>${esc(short(pn(q.slice(1)) || "Player"))} ${g[q].join(", ")}</li>`).join(""); }
   const ratings = f => f.lu ? `<div class="rat">${[0, 1].map(s => `<div><h3>${esc(cname(s ? f.a : f.h))}</h3><ul>${f.lu[s].map(r => { const p = pl(r[0]); return `<li><span>${p ? plink(p) : "Player"}${r[3] ? `<em>${plural(r[3], "goal")}</em>` : ""}${r[4] ? `<em>${plural(r[4], "assist")}</em>` : ""}</span><i>${r[2]}'</i>${mrate(r[1])}</li>`; }).join("")}</ul></div>`).join("")}</div>` : "";
   function changes(P) {
     const S = M.S, f = P.f, me = S.user ? S.user.tid : null, o = [], L = S.leagues[f.c]; if (!me) return "";
     if (L) { const p = posOf(me), b = P.Q.before.pos, r = L.tbl[me]; o.push([crest(me, 28), played(me) <= 1 || b === p ? `${cap(M.ord(p))} in ${L.name}` : `${cap(M.ord(p))} in ${L.name}, ${p < b ? "up" : "down"} from ${M.ord(b)}`, `${plural(r[6], "point")} from ${plural(r[0], "match", "matches")}`]); }
     else if (f.ko || f.leg === 2) o.push([crest(me, 28), f.final ? (resOf(f, me) === "W" ? `You have won the ${comp(f.c)}` : `You lose the ${comp(f.c)} final`) : M.S.comps[f.c] && M.S.comps[f.c].ties && M.S.comps[f.c].ties[f.tie] ? (M.S.comps[f.c].ties[f.tie].w === me ? "You go through to the next round" : "You are out of the " + comp(f.c)) : comp(f.c), ""]);
-    const mv = Object.keys(P.Q.before.frm).map(id => [pl(id), pl(id) ? pl(id).frm - P.Q.before.frm[id] : 0]).filter(x => x[0]).sort((a, b) => b[1] - a[1]), up = mv[0], dn = mv[mv.length - 1];
-    if (up && up[1] > 0.08) o.push([face(up[0], 32), `${up[0].n} is in better form`, cap(formWord(up[0].frm))]); if (dn && dn[1] < -0.08) o.push([face(dn[0], 32), `${dn[0].n} loses form`, cap(formWord(dn[0].frm))]);
     squad().filter(p => p.played === S.d && (p.inj > 0 || p.sus > 0)).slice(0, 3).forEach(p => o.push([face(p, 32), p.inj > 0 ? `${p.n} is injured` : `${p.n} is suspended`, p.inj > 0 ? "Out for " + M.duration(p.inj) : "Misses " + plural(p.sus, "match", "matches")]));
-    const ob = S.obj && S.obj.list[0]; if (ob && L && played(me) >= 4) { const x = M.objStatus(ob); o.push([mface(32), `The board: ${ob.t.charAt(0).toLowerCase() + ob.t.slice(1)}`, x[1]]); }
-    return `<ul class="deals">${o.map(x => `<li>${x[0]}<div><b>${esc(x[1])}</b></div><span>${esc(x[2])}</span></li>`).join("")}</ul>`;
+    return o.length ? `<ul class="deals">${o.map(x => `<li>${x[0]}<div><b>${esc(x[1])}</b></div><span>${esc(x[2])}</span></li>`).join("")}</ul>` : "";
   }
   function stars(f, me) {  // the player of the match and the best of your team, with what they really did
     const a = f.mw && pl(f.mw.id) ? f.mw : f.mom && pl(f.mom) ? { id: f.mom, why: "" } : null, b = f.mu && pl(f.mu.id) ? f.mu : null, one = (x, t) => { const p = pl(x.id), k = kitFor(p); return `<button type="button" class="star" data-a="player" data-id="${p.id}" style="--c:${esc(k.f)};--ct:${esc(k.t)}"><span class="pic">${face(p, 96)}</span><span><i>${t}</i><b>${esc(p.n)}</b>${x.why ? `<em>${esc(cap(x.why))}</em>` : ""}</span></button>`; };
     if (!a) return ""; const same = b && String(b.id) === String(a.id); void me; return `<section class="stars">${one(a, same ? "Player of the match, and your best" : "Player of the match")}${b && !same ? one(b, "Best of your team") : ""}</section>`;
   }
   function postView() {
-    const P = U.post, f = P.f, Q = P.Q, S = M.S, me = Q.side === 0 ? f.h : f.a, r = resOf(f, me), k = keyMoment(f, Q), nm = [cname(f.h), cname(f.a)], nx = S.user ? M.nextUserFx() : null, kt = onPaper(P.k);
+    const P = U.post, f = P.f, Q = P.Q, S = M.S, me = Q.side === 0 ? f.h : f.a, r = resOf(f, me), nm = [cname(f.h), cname(f.a)], nx = S.user ? M.nextUserFx() : null, kt = onPaper(P.k);
     return `<div class="postw"><header class="lhd pst">${[0, 1].map(i => `<div class="tm ${i ? "a" : "h"}" style="--c:${esc(kt[i].f)};--ct:${esc(kt[i].t)};--cs:${esc(kt[i].s)}">${crest(i ? f.a : f.h, 72)}<div><b>${esc(nm[i])}</b><ul>${scorers(f, i)}</ul></div></div>`).join(`<p><span>${esc(cap(stage(f)))}</span><strong>${f.hg}<i>–</i>${f.ag}</strong><span>${f.pens ? `${esc(nm[f.pens[0] > f.pens[1] ? 0 : 1])} win ${Math.max(...f.pens)}–${Math.min(...f.pens)} on penalties` : f.et ? "After extra time" : "Full time"}</span></p>`)}</header>
-      ${panes("post", [["sum", "The match", `${stars(f, me)}<h3>What it changed</h3>${changes(P)}`], ["why", `Why it ended ${f.hg}–${f.ag}`, `<ul class="pts">${why(f).map(x => `<li>${esc(dot(x))}</li>`).join("")}</ul>${k ? `<h3>${esc(k.w)}</h3><div class="mom2">${momentPic(k, kt[k.s])}<p><b>${k.m}', ${esc(pn(k.p))}.</b> ${esc(cap(`${HOW[k.how] || ""}${k.how === "pen" ? "" : k.lane === "C" ? " through the middle" : " from the " + LANE[k.lane]}${k.a && pn(k.a) ? `, set up by ${pn(k.a)}` : ""}.`))} A chance like this goes in ${Math.max(1, Math.round(k.xg * 100))} times out of 100.</p></div>` : ""}${decView(Q, f)}`, "", "Why"], ["num", "Numbers", stats(f.st, nm, kt) + onTop(Q, { min: Math.max(90, Q.mom.length) }, kt, 0, f, "Who was on top") + lanes(Q, kt, nm)], ["rat", "Ratings", ratings(f)]], "p4")}
+      ${panes("post", [["sum", "The match", `${stars(f, me)}<h3>Why it ended ${f.hg}–${f.ag}</h3><ul class="pts">${why(f).slice(0, 2).map(x => `<li>${esc(dot(x))}</li>`).join("")}</ul>${changes(P)}${decView(Q, f)}`], ["num", "Numbers", rows(oldRows(f.st).slice(0, 5), kt) + onTop(Q, { min: Math.max(90, Q.mom.length) }, kt, 0, f, "Who was on top")], ["rat", "Ratings", ratings(f)]], "p3b")}
       <div class="bgo"><p>${{ W: "You win.", D: "A draw.", L: "You lose." }[r]}${nx ? ` Next: ${esc(cname(oppOf(nx, me)))}, ${dlong(nx.d)}.` : ""}</p>${btn("postdone", "Continue", {})}</div></div>`;
   }
   function repSheet(id) { const f = M.fxById(id) || (M.S.oldFx || []).filter(x => x.i === id)[0]; if (!f || f.hg == null) return "<p>This match has not been played.</p>"; const k = onPaper(P2D.kitPair(club(f.h), club(f.a))); return `<p class="mu">${esc(cap(stage(f)))}, ${M.fmtDate(f.d, true)}</p><div class="fs sm"><div>${crest(f.h, 48)}<b>${esc(cname(f.h))}</b><ul>${scorers(f, 0)}</ul></div><strong>${f.hg}<i>–</i>${f.ag}</strong><div>${crest(f.a, 48)}<b>${esc(cname(f.a))}</b><ul>${scorers(f, 1)}</ul></div></div>${f.pens ? `<p class="mu">${f.pens[0]}–${f.pens[1]} on penalties</p>` : ""}<ul class="pts">${why(f).map(x => `<li>${esc(dot(x))}</li>`).join("")}</ul>${f.st ? stats(f.st, [cname(f.h), cname(f.a)], k) : ""}${ratings(f)}`; }
@@ -6235,9 +6329,9 @@ const MCL = (() => {
     player: d => { U.arm = null; sheet(pn(d.id), () => playerSheet(+d.id), { wide: 1 }); }, club: d => sheet(cname(d.id), () => clubSheet(d.id)), hseason: d => sheet(comp(d.v), () => hseasonSheet(+d.i, d.v)), scout: d => sheet("Report on " + cname(d.id), () => scoutSheet(d.id), { wide: 1 }), rep: d => sheet("Match report", () => repSheet(+d.id), { wide: 1 }), mail: d => openMail(+d.id), review: d => { U.review = { i: +d.i }; U.sheet = null; render(true); }, endreview: () => { U.review = null; U.tab = "today"; render(true); },
     share: d => openShare(d.v), sharego: () => { navigator.share({ files: [new File([U.card.b], "overplay-career-mode.png", { type: "image/png" })] }).catch(() => { }); },
     // team
-    pick: d => pickTok(d.k, +d.i), unpick: () => { U.sel = null; render(); }, side: d => { U.side = d.v; render(); }, best: () => { const A = M.S.user, l = M.pickLineup(A.tid, A.form); A.xi = l.slots; A.bench = l.bench.slice(0, 9); U.sel = null; toast("Strongest side picked."); saveSoon(); render(); },
-    tac: d => { planK = d.k; setTac(M.S.user.tac, d.k, d.v); saveSoon(); render(); }, useplan: () => { const f = M.userFxToday() || M.nextUserFx(), R = scout(oppOf(f, M.S.user.tid)); if (R.plan) { const A = M.S.user; ["ment", "press", "width", "tempo", "line", "lane"].forEach(k => { if (R.plan[k] != null) A.tac[k] = R.plan[k]; }); toast("Plan changed."); saveSoon(); } render(); },
-    inst: d => { const A = M.S.user; A.inst = A.inst || {}; if (d.v) A.inst[+d.i] = d.v; else delete A.inst[+d.i]; saveSoon(); render(); }, rest: d => { const A = M.S.user, inn = []; fixUser(); String(d.v).split(",").forEach(x => { const [i, id] = x.split(":").map(Number), o = A.xi[i], bi = A.bench.indexOf(id); if (A.xi.includes(id) || !pl(id)) return; if (bi >= 0) A.bench[bi] = o; A.xi[i] = id; inn.push(short(pn(id))); }); A.bench = A.bench.filter(Boolean); toast(`${list(inn)} ${inn.length > 1 ? "start" : "starts"} the next match.`); saveSoon(); render(); }, doswap: d => { fixUser(); const A = M.S.user, id = +d.id, o = A.xi[+d.i], bi = A.bench.indexOf(id), xi = A.xi.indexOf(id); if (xi >= 0) A.xi[xi] = o; else if (bi >= 0) A.bench[bi] = o; A.xi[+d.i] = id; A.bench = A.bench.filter(Boolean); toast(`${pn(id)} starts${o ? " instead of " + pn(o) : ""}.`); saveSoon(); render(); },
+    pick: d => pickTok(d.k, +d.i), unpick: () => { U.sel = null; render(); }, side: d => { U.side = d.v; render(); }, best: () => { change(A => { const l = M.pickLineup(A.tid, A.form); A.xi = l.slots; A.bench = l.bench.slice(0, 9); }); U.sel = null; toast("Strongest side picked."); render(); },
+    tac: d => { planK = d.k; change(A => setTac(A.tac, d.k, d.v)); render(); }, useplan: () => { const f = M.userFxToday() || M.nextUserFx(), R = scout(oppOf(f, M.S.user.tid)); if (R.plan) { change(A => ["ment", "press", "width", "tempo", "line", "lane"].forEach(k => { if (R.plan[k] != null) A.tac[k] = R.plan[k]; })); toast(U.pre ? "Plan changed for this match." : "Plan changed."); } render(); },
+    inst: d => { change(A => { A.inst = A.inst || {}; if (d.v) A.inst[+d.i] = d.v; else delete A.inst[+d.i]; }); render(); }, rest: d => { const inn = [], nf = M.nextUserFx(); fixUser(); change(A => { String(d.v).split(",").forEach(x => { const [i, id] = x.split(":").map(Number), o = A.xi[i], bi = A.bench.indexOf(id); if (A.xi.includes(id) || !pl(id)) return; if (bi >= 0) A.bench[bi] = o; A.xi[i] = id; inn.push(short(pn(id))); }); A.bench = A.bench.filter(Boolean); }, nf ? nf.d : 0); toast(`${list(inn)} ${inn.length > 1 ? "start" : "starts"} the next match only.`); render(); }, doswap: d => { fixUser(); const id = +d.id; let o; change(A => { o = A.xi[+d.i]; const bi = A.bench.indexOf(id), xi = A.xi.indexOf(id); if (xi >= 0) A.xi[xi] = o; else if (bi >= 0) A.bench[bi] = o; A.xi[+d.i] = id; A.bench = A.bench.filter(Boolean); }); toast(`${pn(id)} starts${o ? (M.available(pl(o)) ? " instead of " : " until he can play again, for ") + pn(o) : ""}.`); render(); },
     sqf: d => { U.sq.f = d.v; render(); }, sqs: d => { const s = U.sq; if (s.sort === d.k) s.dir *= -1; else { s.sort = d.k; s.dir = 1; } render(); },
     // market
     msort: d => { const s = U.mk; if (s.sort === d.k) s.dir *= -1; else { s.sort = d.k; s.dir = 1; } render(); }, more: () => { U.mk.n += 40; render(); }, clear: () => { Object.assign(U.mk, { q: "", pos: "", lg: "", amax: 0, omin: 0, st: "", show: "fit", n: 40 }); render(); }, logf: d => { U.logf = d.v; render(); },
@@ -6251,7 +6345,7 @@ const MCL = (() => {
     release: d => { const p = pl(d.id); U.arm = null; if (squad().length <= 18) { toast("You need at least 18 players."); render(); return; } M.release(p, true); closeSheet(); toast(`${p.n} has left the club.`); saveNow(); }, scoutp: d => { toast(M.scoutPlayer(+d.id).msg); saveSoon(); render(); }, short: d => { const l = M.S.tr.short, i = l.indexOf(+d.id); if (i >= 0) l.splice(i, 1); else l.push(+d.id); saveSoon(); render(); },
     // club and fixtures
     newsf: d => { U.newsf = d.v; U.nsel = 0; render(); }, eut: d => { U.tbl = d.v; U.sub.fixtures = "tables"; render(); }, ysign: d => { toast(M.signYouth(+d.id).msg); saveNow(); render(); }, ypromote: d => { toast(M.promoteYouth(+d.id).msg); saveNow(); render(); }, yrelease: d => { U.arm = null; M.releaseYouth(+d.id); saveNow(); render(); }, yadd: () => { const y = M.S.youth.regions, f = REG.map(x => x[0]).filter(x => W.names[x] && !y.some(r => r.flag === x))[0]; y.push({ flag: f || "es", pos: null, q: 0 }); saveSoon(); render(); }, yrm: d => { M.S.youth.regions.splice(+d.i, 1); saveSoon(); render(); },
-    takejob: d => { U.arm = null; U.sheet = null; M.takeJob(d.id); M.S.mgr.offers = null; U.tab = "today"; toast("Welcome to " + cname(d.id) + "."); saveNow(); render(true); },
+    takejob: d => { U.arm = null; U.sheet = null; M.takeJob(d.id); M.S.mgr.offers = null; U.tab = "today"; U.mom = { k: "job", tid: d.id }; saveNow(); render(true); }, momok: () => momDone(),
     // match day
     kick: () => startLive(), instant: () => instant(), preback: () => { U.pre = false; U.mday = 0; U.tab = "today"; render(true); }, pregoto: () => { U.mday = 1; U.sel = null; U.side = "men"; render(true); }, mdback: () => { U.mday = 0; U.sel = null; render(true); },
     postdone: () => { U.post = null; U.tab = "today"; render(true); },
@@ -6281,27 +6375,28 @@ const MCL = (() => {
     careers().then(s => {
       if (s.length) { err("You already have a career, and everyone has one at a time. Delete it on the front page to start a new one."); return; }
       M.newGame(W, { seed: NC.seed, tid: NC.tid, name: NC.name, face: NC.face, id: "c" + Date.now().toString(36) }); track("team_pick", { team: NC.tid, val: preview()[NC.tid].lg });
-      U.screen = "game"; U.tab = "today"; U.sub = {}; U.sheet = null; U.err = ""; saveNow(); render(true);
+      U.screen = "game"; U.tab = "today"; U.sub = {}; U.sheet = null; U.err = ""; U.mom = { k: "job", tid: NC.tid }; saveNow(); render(true);
     });
   }
-  function newShape(v) {  // the same eleven in another shape; a role stays with the man if his new place knows it
-    const A = M.S.user, F0 = M.FORMATIONS[A.form], F = M.FORMATIONS[v], had = {}; (A.xi || []).slice(0, 11).forEach((id, i) => { if (id && A.inst && A.inst[i]) had[id] = A.inst[i]; });
+  const newShape = v => change(A => shapeIn(A, v));
+  function shapeIn(A, v) {  // the same eleven in another shape; a role stays with the man if his new place knows it
+    const F0 = M.FORMATIONS[A.form], F = M.FORMATIONS[v], had = {}; (A.xi || []).slice(0, 11).forEach((id, i) => { if (id && A.inst && A.inst[i]) had[id] = A.inst[i]; });
     const xi = M.reseat((A.xi || []).slice(0, 11), v), inst = {}; xi.forEach((id, i) => { if (id && had[id] && (INST[F[i][0]] || []).includes(had[id])) inst[i] = had[id]; });
     A.form = v; A.xi = xi; A.inst = inst; const odd = xi.filter((id, i) => id && M.penFor(pl(id), F[i][0]) >= 6).length; void F0; toast(odd ? `Same players in a ${v}. ${plural(odd, "man", "men")} out of position.` : `Same players in a ${v}.`);
   }
   function pickTok(k, i) { if (U.sel && U.sel.k === k && U.sel.i === i) { U.sel = null; render(); return; } if (!U.sel || (U.sel.k === "res" && k === "res")) { if (getSlot(k, i) || k === "xi") { U.sel = { k, i }; if (k === "xi" && U.side === "plan") U.side = "men"; } render(); if (k === "xi") { const e = $(".sidep .pb"); if (e) e.scrollTop = 0; } return; } swap(U.sel, { k, i }); U.sel = null; render(); }
   function onChange(e) {
     const t = e.target, k = t.dataset.k, S = M.S; if (!k) return; const v = t.value; if (k === "lmode") return ACT.lmode({ v });
-    if (k === "nlg") { NC.lg = v; NC.q = ""; render(); } else if (k === "form") { newShape(v); U.sel = null; saveSoon(); render(); }
-    else if (k === "setp") { S.user.setp = S.user.setp || {}; S.user.setp[t.dataset.s] = v ? +v : null; saveSoon(); }
-    else if (/^t(fee|buy|ask|w)$/.test(k)) { const x = parseSum(v), T = U.talk, q = k.slice(1); if (x != null) T[q] = q !== "w" && x < 1000 ? x * 1e6 : x; render(); } else if (k === "inst") { const A = S.user; A.inst = A.inst || {}; if (v) A.inst[+t.dataset.i] = v; else delete A.inst[+t.dataset.i]; saveSoon(); }
-    else if (k === "mshow" || k === "mst") { U.mk[k.slice(1)] = v; U.mk.sort = ""; U.mk.n = 40; render(); } else if (k === "mmin") { U.mk.omin = +v; U.mk.n = 40; render(); } else if (k === "repf") { U.repf = v; render(); }
-    else if (k === "mpos") { U.mk.pos = v; U.mk.n = 40; render(); } else if (k === "mlg") { U.mk.lg = v; U.mk.n = 40; render(); } else if (k === "mage") { U.mk.amax = +v; U.mk.n = 40; render(); }
+    if (k === "nlg") { NC.lg = v; NC.q = ""; render(); } else if (k === "form") { newShape(v); U.sel = null; render(); }
+    else if (k === "setp") change(A => { A.setp = A.setp || {}; A.setp[t.dataset.s] = v ? +v : null; });
+    else if (/^t(fee|buy|ask|w)$/.test(k)) { const x = parseSum(v), T = U.talk, q = k.slice(1); if (x != null) T[q] = q !== "w" && x < 1000 ? x * 1e6 : x; render(); } else if (k === "inst") change(A => { A.inst = A.inst || {}; if (v) A.inst[+t.dataset.i] = v; else delete A.inst[+t.dataset.i]; });
+    else if (k === "mshow" || k === "mst") { U.mk[k.slice(1)] = v; U.mk.sort = ""; U.mk.n = 25; render(); } else if (k === "mmin") { U.mk.omin = +v; U.mk.n = 25; render(); } else if (k === "repf") { U.repf = v; render(); }
+    else if (k === "mpos") { U.mk.pos = v; U.mk.n = 25; render(); } else if (k === "mlg") { U.mk.lg = v; U.mk.n = 25; render(); } else if (k === "mage") { U.mk.amax = +v; U.mk.n = 25; render(); }
     else if (k === "tbl") { U.tbl = v; render(); } else if (k === "cup") { U.cup = v; render(); } else if (k === "stlg") { U.stlg = v; render(); } else if (k === "hcomp") { U.hcomp = v; render(); }
     else if (k === "yreg") { S.youth.regions[+t.dataset.i].flag = v; saveSoon(); } else if (k === "ypos") { S.youth.regions[+t.dataset.i].pos = v || null; saveSoon(); }
   }
   let typing = 0;
-  function onInput(e) { const k = e.target.dataset.k; if (k === "mv" && U.mv) { U.mv.d = +e.target.value; mvNow().forEach((x, i) => { const n = $(`[data-mv="${i}"]`); if (n) n.textContent = x; }); const b = $('[data-a="mvdo"]'); if (b) b.disabled = !U.mv.d; return; } if (k !== "q" && k !== "nq") return; const v = e.target.value; clearTimeout(typing); typing = setTimeout(() => { if (k === "q") { U.mk.q = v; U.mk.n = 40; const f = $("#found"); if (f) { f.innerHTML = foundView(); press("preset", v ? "" : U.mk.preset); } } else { NC.q = v; const el = document.activeElement, p = el && el.selectionStart; render(); const i = $('[data-k="nq"]'); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange(p, p); } } }, 160); }
+  function onInput(e) { const k = e.target.dataset.k; if (k === "mv" && U.mv) { U.mv.d = +e.target.value; mvNow().forEach((x, i) => { const n = $(`[data-mv="${i}"]`); if (n) n.textContent = x; }); const b = $('[data-a="mvdo"]'); if (b) b.disabled = !U.mv.d; return; } if (k !== "q" && k !== "nq") return; const v = e.target.value; clearTimeout(typing); typing = setTimeout(() => { if (k === "q") { U.mk.q = v; U.mk.n = 25; const f = $("#found"); if (f) { f.innerHTML = foundView(); press("preset", v ? "" : U.mk.preset); } } else { NC.q = v; const el = document.activeElement, p = el && el.selectionStart; render(); const i = $('[data-k="nq"]'); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange(p, p); } } }, 160); }
   function onKey(e) {
     if (e.key === "Escape") { if (U.live && U.live.menu) ACT.lresume(); else if (U.live) return; else if (U.sheet) closeSheet(); else if (U.sel) ACT.unpick(); else if (U.pre && U.mday) ACT.mdback(); else if (U.pre) ACT.preback(); else if (U.screen === "game" && !U.live && !U.post && !U.review && M.S.user && U.tab !== "today" && !/^(INPUT|SELECT)$/.test(e.target.tagName)) ACT.tab({ t: "today" }); return; }
     if (repKey(e)) { e.preventDefault(); return; }
