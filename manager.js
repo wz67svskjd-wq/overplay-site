@@ -127,7 +127,61 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     "4-5-1": [["GK", 50, 5], ["RB", 84, 26], ["CB", 62, 20], ["CB", 38, 20], ["LB", 16, 26], ["RM", 84, 56], ["CM", 66, 50], ["CDM", 50, 42], ["CM", 34, 50], ["LM", 16, 56], ["ST", 50, 82]],
     "3-5-2": [["GK", 50, 5], ["CB", 72, 20], ["CB", 50, 18], ["CB", 28, 20], ["RWB", 88, 46], ["CM", 64, 50], ["CDM", 50, 40], ["CM", 36, 50], ["LWB", 12, 46], ["ST", 60, 80], ["ST", 40, 80]],
     "3-4-3": [["GK", 50, 5], ["CB", 72, 20], ["CB", 50, 18], ["CB", 28, 20], ["RM", 86, 50], ["CM", 60, 46], ["CM", 40, 46], ["LM", 14, 50], ["RW", 76, 76], ["ST", 50, 84], ["LW", 24, 76]],
-    "5-3-2": [["GK", 50, 5], ["RWB", 88, 30], ["CB", 70, 20], ["CB", 50, 18], ["CB", 30, 20], ["LWB", 12, 30], ["CM", 68, 48], ["CDM", 50, 42], ["CM", 32, 48], ["ST", 60, 78], ["ST", 40, 78]]
+    "5-3-2": [["GK", 50, 5], ["RWB", 88, 30], ["CB", 70, 20], ["CB", 50, 18], ["CB", 30, 20], ["LWB", 12, 30], ["CM", 68, 48], ["CDM", 50, 42], ["CM", 32, 48], ["ST", 60, 78], ["ST", 40, 78]],
+    "4-4-1-1": [["GK", 50, 5], ["RB", 84, 26], ["CB", 62, 20], ["CB", 38, 20], ["LB", 16, 26], ["RM", 84, 52], ["CM", 60, 46], ["CM", 40, 46], ["LM", 16, 52], ["CAM", 50, 66], ["ST", 50, 85]],
+    "4-2-1-3": [["GK", 50, 5], ["RB", 84, 26], ["CB", 62, 20], ["CB", 38, 20], ["LB", 16, 26], ["CDM", 60, 40], ["CDM", 40, 40], ["CAM", 50, 60], ["RW", 80, 74], ["ST", 50, 84], ["LW", 20, 74]],
+    "4-2-2-2": [["GK", 50, 5], ["RB", 84, 26], ["CB", 62, 20], ["CB", 38, 20], ["LB", 16, 26], ["CDM", 60, 40], ["CDM", 40, 40], ["CAM", 74, 62], ["CAM", 26, 62], ["ST", 60, 82], ["ST", 40, 82]],
+    "4-1-3-2": [["GK", 50, 5], ["RB", 84, 26], ["CB", 62, 20], ["CB", 38, 20], ["LB", 16, 26], ["CDM", 50, 38], ["RM", 82, 58], ["CM", 50, 55], ["LM", 18, 58], ["ST", 60, 82], ["ST", 40, 82]],
+    "4-3-1-2": [["GK", 50, 5], ["RB", 84, 26], ["CB", 62, 20], ["CB", 38, 20], ["LB", 16, 26], ["CM", 72, 46], ["CM", 50, 42], ["CM", 28, 46], ["CAM", 50, 64], ["ST", 60, 82], ["ST", 40, 82]],
+    "4-3-2-1": [["GK", 50, 5], ["RB", 84, 26], ["CB", 62, 20], ["CB", 38, 20], ["LB", 16, 26], ["CM", 72, 44], ["CDM", 50, 40], ["CM", 28, 44], ["CAM", 66, 65], ["CAM", 34, 65], ["ST", 50, 84]],
+    "4-2-4": [["GK", 50, 5], ["RB", 84, 26], ["CB", 62, 20], ["CB", 38, 20], ["LB", 16, 26], ["CM", 60, 46], ["CM", 40, 46], ["RW", 84, 74], ["ST", 60, 82], ["ST", 40, 82], ["LW", 16, 74]],
+    "3-4-2-1": [["GK", 50, 5], ["CB", 72, 20], ["CB", 50, 18], ["CB", 28, 20], ["RWB", 88, 46], ["CM", 60, 44], ["CM", 40, 44], ["LWB", 12, 46], ["CAM", 68, 66], ["CAM", 32, 66], ["ST", 50, 84]],
+    "3-4-1-2": [["GK", 50, 5], ["CB", 72, 20], ["CB", 50, 18], ["CB", 28, 20], ["RWB", 88, 46], ["CM", 60, 44], ["CM", 40, 44], ["LWB", 12, 46], ["CAM", 50, 63], ["ST", 60, 82], ["ST", 40, 82]],
+    "3-1-4-2": [["GK", 50, 5], ["CB", 72, 20], ["CB", 50, 18], ["CB", 28, 20], ["CDM", 50, 37], ["RM", 86, 54], ["CM", 63, 52], ["CM", 37, 52], ["LM", 14, 54], ["ST", 60, 82], ["ST", 40, 82]],
+    "5-4-1": [["GK", 50, 5], ["RWB", 88, 28], ["CB", 70, 20], ["CB", 50, 18], ["CB", 30, 20], ["LWB", 12, 28], ["RM", 82, 54], ["CM", 60, 46], ["CM", 40, 46], ["LM", 18, 54], ["ST", 50, 82]],
+    "5-2-3": [["GK", 50, 5], ["RWB", 88, 30], ["CB", 70, 20], ["CB", 50, 18], ["CB", 30, 20], ["LWB", 12, 30], ["CM", 60, 46], ["CM", 40, 46], ["RW", 78, 74], ["ST", 50, 82], ["LW", 22, 74]],
+    "5-2-1-2": [["GK", 50, 5], ["RWB", 88, 30], ["CB", 70, 20], ["CB", 50, 18], ["CB", 30, 20], ["LWB", 12, 30], ["CM", 62, 44], ["CM", 38, 44], ["CAM", 50, 62], ["ST", 60, 82], ["ST", 40, 82]]
+  };
+  // ---------- a shape of your own ----------
+  // It is written out as its eleven positions, "GK-RB-CB-CB-LB-CDM-CM-CM-CAM-ST-ST", so it needs nothing else to be saved, played or read back.
+  var ORD = ["GK", "RB", "RWB", "CB", "LB", "LWB", "CDM", "RM", "CM", "CAM", "LM", "RW", "ST", "CF", "LW"], OWN = {}, MOST = { GK: 1, RB: 1, RWB: 1, LB: 1, LWB: 1, CB: 3, CDM: 3, RM: 1, CM: 3, CAM: 3, LM: 1, RW: 1, ST: 3, LW: 1 };
+  var ROW = { CB: [20, 14], CDM: [40, 11], CM: [48, 13], CAM: [64, 15], ST: [82, 10] };  // height, and half the room between two of them
+  var count = function (l, r) { return l.filter(function (p) { return r.test(p); }).length; };
+  function lay(l) {  // the places of a shape of your own on the pitch
+    var three = count(l, /^CB$/) > 2, n = {}, k = {}; l.forEach(function (p) { n[p] = (n[p] || 0) + 1; });
+    return l.map(function (p) {
+      var i = k[p] = (k[p] || 0) + 1; i--;
+      if (p === "GK") return [p, 50, 5]; if (/^[RL]B$/.test(p)) return [p, p === "RB" ? 84 : 16, 26]; if (/WB$/.test(p)) return [p, p === "RWB" ? 88 : 12, three ? 44 : 32];
+      if (/^[RL]M$/.test(p)) return [p, p === "RM" ? 84 : 16, 56]; if (/^[RL]W$/.test(p)) return [p, p === "RW" ? 80 : 20, 74];
+      var r = ROW[p] || ROW.ST, w = n[p] === 3 ? Math.max(20, r[1] * 1.6) : r[1], x = 50 + ((n[p] - 1) / 2 - i) * (n[p] === 3 ? w : 2 * w); return [p, Math.round(x), r[0] - (p === "CB" && n[p] === 3 && i === 1 ? 2 : 0)];
+    });
+  }
+  M.shape11 = function (f) {  // the eleven places of a shape: one of the list, or one of your own
+    var F = M.FORMATIONS[f]; if (F) return F; if (OWN[f]) return OWN[f]; var l = String(f || "").split("-");
+    return l.length === 11 && l[0] === "GK" && l.every(function (p) { return MOST[p]; }) ? OWN[f] = lay(l) : M.FORMATIONS["4-3-3"];
+  };
+  M.isOwn = function (f) { return !M.FORMATIONS[f] && String(f || "").split("-").length === 11; };
+  M.shapeName = function (f) {  // how it is written: 4-2-3-1
+    if (!M.isOwn(f)) return f; var l = f.split("-"), wb = count(l, /WB$/), three = count(l, /^CB$/) > 2, am = count(l, /^CAM$/), wide = count(l, /^[RL]M$/);
+    return [count(l, /^(CB|RB|LB)$/) + (three ? 0 : wb), count(l, /^(CDM|CM)$/) + (three ? wb : 0) + (am ? 0 : wide), am ? am + wide : 0, count(l, /^(RW|LW|ST|CF)$/)].filter(Boolean).join("-");
+  };
+  M.shapeFault = function (l) {  // what a team cannot do without, or ""
+    var n = {}, d = count(l, /^([RL]?W?B|CB)$/), m = count(l, /^(CDM|CM|CAM|RM|LM)$/), a = count(l, /^(RW|LW|ST|CF)$/); l.forEach(function (p) { n[p] = (n[p] || 0) + 1; });
+    if (count(l, /^GK$/) !== 1) return "You need one goalkeeper."; var full = l.filter(function (p) { return n[p] > (MOST[p] || 0); })[0]; if (full) return "There is no room for another " + M.POSNAME[full] + ".";
+    if (n.RB && n.RWB || n.LB && n.LWB) return "One man is enough on that side of the defence."; if ((n.CB || 0) < 2) return "Keep at least two centre-backs."; if (d < 3) return "Keep at least three defenders."; if (d > 5) return "Five defenders is the most."; if (m < 2) return "Keep at least two midfielders."; if (a < 1) return "Keep at least one forward."; if (a > 4) return "Four forwards is the most."; return "";
+  };
+  // men in places, [{id, pos, x}]: the listed shape with exactly these places, or one of your own; the order from right to left stays
+  M.seat = function (men, prefer) {
+    var key = function (l) { return l.map(function (p) { return ORD.indexOf(p) + 10; }).sort().join(); }, pl = men.map(function (o) { return o.pos; }), k = key(pl), F = M.FORMATIONS, fit = function (f) { return F[f] && key(F[f].map(function (s) { return s[0]; })) === k; };
+    var form = fit(prefer) ? prefer : Object.keys(F).filter(fit)[0], by = men.slice().sort(function (a, b) { return ORD.indexOf(a.pos) - ORD.indexOf(b.pos) || b.x - a.x; }); if (!form) form = by.map(function (o) { return o.pos; }).join("-");
+    var used = [], S11 = M.shape11(form), slots = new Array(11).fill(null);
+    S11.map(function (s, i) { return [s, i]; }).sort(function (a, b) { return b[0][1] - a[0][1]; }).forEach(function (q) { var o = by.filter(function (x) { return x.pos === q[0][0] && used.indexOf(x) < 0; })[0]; if (o) { used.push(o); slots[q[1]] = o.id == null ? null : o.id; } });
+    return { form: form, slots: slots };
+  };
+  M.moveTo = function (form, slots, i, pos) {  // the man in place i goes to another position: {form, slots}, or {err}
+    var F = M.shape11(form); if (F[i][0] === "GK" || pos === "GK") return { err: "Your goalkeeper stays in goal." };
+    var l = F.map(function (s, j) { return j === i ? pos : s[0]; }), e = M.shapeFault(l); if (e) return { err: e };
+    return M.seat(F.map(function (s, j) { return { id: slots[j], pos: l[j], x: j === i ? s[1] + 0.5 * (s[1] > 50 ? -1 : 1) : s[1] }; }), form);
   };
   // slot weights in team attack / defence / midfield ratings
   M.W_ATT = { GK: 0, CB: 0.12, RB: 0.35, LB: 0.35, RWB: 0.5, LWB: 0.5, CDM: 0.35, CM: 0.65, RM: 0.8, LM: 0.8, CAM: 0.95, RW: 1, LW: 1, CF: 1, ST: 1.05 };
@@ -700,35 +754,43 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   // shapes: how wide, how many central midfielders, two strikers or one, a back three/five or a back four
   var SH = {
     "4-3-3": [0.9, 0.1, -0.2, -0.6], "4-4-2": [0.5, -1, 0.9, -0.6], "4-2-3-1": [0.5, 0.3, -0.5, -0.5], "4-1-2-1-2": [-1, 1, 0.7, -0.5], "4-1-4-1": [0.4, 0.6, -0.8, -0.4],
-    "4-5-1": [0.2, 0.8, -0.9, -0.3], "3-5-2": [-0.6, 0.7, 0.7, 0.8], "3-4-3": [0.9, -0.9, 0.1, 0.8], "5-3-2": [-0.7, 0.2, 0.7, 1]
+    "4-5-1": [0.2, 0.8, -0.9, -0.3], "3-5-2": [-0.6, 0.7, 0.7, 0.8], "3-4-3": [0.9, -0.9, 0.1, 0.8], "5-3-2": [-0.7, 0.2, 0.7, 1],
+    "4-4-1-1": [0.5, -0.3, -0.1, -0.5], "4-2-1-3": [0.9, 0.2, -0.2, -0.6], "4-2-2-2": [-0.5, 0.5, 0.8, -0.5], "4-1-3-2": [0.4, -0.3, 0.8, -0.6], "4-3-1-2": [-1, 1, 0.7, -0.5], "4-3-2-1": [-0.8, 1, -0.4, -0.5],
+    "4-2-4": [0.9, -1, 0.9, -0.7], "3-4-2-1": [-0.3, 0.4, -0.3, 0.8], "3-4-1-2": [-0.5, 0.2, 0.7, 0.8], "3-1-4-2": [0, 0.5, 0.7, 0.7], "5-4-1": [0.2, -0.5, -0.8, 1], "5-2-3": [0.7, -0.9, 0, 1], "5-2-1-2": [-0.7, 0.1, 0.7, 1]
   };
-  var SHK = [
+  function shv(f) {  // the same four numbers for a shape of your own, read from its places
+    if (SH[f]) return SH[f]; if (OWNV[f]) return OWNV[f]; var n = {}; M.shape11(f).forEach(function (s) { n[s[0]] = (n[s[0]] || 0) + 1; }); var c = function (p) { return n[p] || 0; }, w = c("RW") + c("LW"), h = c("RM") + c("LM"), wb = c("RWB") + c("LWB"), st = c("ST"), k = function (v, a, b) { return Math.round(M.clamp(v, a, b) * 100) / 100; };
+    return OWNV[f] = [k(-1 + 0.95 * w + 0.75 * h + 0.2 * wb, -1, 0.9), k((c("CDM") + c("CM") + c("CAM") - 2) * 1.1 - 1 + 0.12 * h + 0.2 * wb, -1, 1), k(st > 1 ? 0.75 : st ? -0.85 + 0.3 * w + 0.2 * c("CAM") : -1, -1, 0.9), c("CB") > 2 ? (wb ? 0.9 : 0.8) : -0.5];
+  }
+  var OWNV = {}, SHK = [
     ["wide", 0.05, function (a, b) { return a[0] * b[1] - b[0] * a[1]; }],     // wide shapes go round a packed middle
     ["middle", 0.055, function (a, b) { return a[1] * b[2] - b[1] * a[2]; }],  // extra central midfielders beat a shape with two up front and a thin middle
     ["back3", 0.04, function (a, b) { return a[3] * b[2] - b[3] * a[2]; }],     // a third centre-back leaves a spare man against two strikers
     ["wing3", 0.045, function (a, b) { return a[0] * b[3] - b[0] * a[3]; }],     // wingers attack the space beside a back three
     ["twoup", 0.04, function (a, b) { return a[2] * b[0] - b[2] * a[0]; }]      // two strikers occupy both centre-backs of an open 4-3-3
   ];
-  var FORMS = Object.keys(SH), USE = { "4-3-3": 3, "4-2-3-1": 3, "4-4-2": 2, "3-4-3": 1, "3-5-2": 1, "5-3-2": 1, "4-1-4-1": 1, "4-5-1": 1, "4-1-2-1-2": 1 }, SHT = {};
+  var FORMS = Object.keys(SH), USE = { "4-3-3": 3, "4-2-3-1": 3, "4-4-2": 2, "3-4-3": 1, "3-5-2": 1, "5-3-2": 1, "4-1-4-1": 1, "4-5-1": 1, "4-1-2-1-2": 1 }, SHT = {}, MEAN = {};
+  function rawShape(f, g) { var v = 0; SHK.forEach(function (k) { v += k[1] * k[2](shv(f), shv(g)); }); return v; }
   (function () {  // table of shape against shape, centred so that no shape is better than the others on average
-    var raw = {}, mean = {}, tw = 0;
-    FORMS.forEach(function (f) { tw += USE[f]; });
-    FORMS.forEach(function (f) { raw[f] = {}; mean[f] = 0; FORMS.forEach(function (g) { var v = 0; SHK.forEach(function (k) { v += k[1] * k[2](SH[f], SH[g]); }); raw[f][g] = v; mean[f] += v * USE[g] / tw; }); });
-    FORMS.forEach(function (f) { SHT[f] = {}; FORMS.forEach(function (g) { SHT[f][g] = raw[f][g] - mean[f] + mean[g]; }); });
+    var tw = 0; FORMS.forEach(function (f) { if (!USE[f]) USE[f] = /^(4-1-3-2|4-3-2-1|4-2-4|3-1-4-2|5-2-3|5-2-1-2)$/.test(f) ? 0.1 : 0.45; tw += USE[f]; }); USE._ = tw;
+    FORMS.forEach(function (f) { SHT[f] = {}; FORMS.forEach(function (g) { SHT[f][g] = shapeOf(f, g); }); });
   })();
-  M.shapeEdge = function (f, g) { return SHT[f] && SHT[f][g] != null ? SHT[f][g] : 0; };
+  function meanShape(f) { if (MEAN[f] == null) { MEAN[f] = 0; FORMS.forEach(function (g) { MEAN[f] += rawShape(f, g) * USE[g] / USE._; }); } return MEAN[f]; }
+  function shapeOf(f, g) { return rawShape(f, g) - meanShape(f) + meanShape(g); }
+  M.shapeEdge = function (f, g) { if (!f || !g) return 0; var t = SHT[f] || (SHT[f] = {}); return t[g] != null ? t[g] : (t[g] = shapeOf(f, g)); };
+  M.FORMS_USED = USE;
   M.vec = function (t) { return [(t.ment - 2) / 2, t.press - 1, t.width - 1, t.tempo - 1, (t.line == null ? 1 : t.line) - 1]; };
   M.planEdge = function (a, b) { var v = 0; for (var i = 0; i < TACT.length; i++) v += TACT[i][1] * TACT[i][2](a, b); return v; };
 
   // named styles: [mentality, press, width, tempo, line], shapes the coach likes
   M.STYLES = {
-    "High press": { v: [3, 2, 1, 1, 2], f: ["4-3-3", "4-2-3-1", "3-4-3"], d: "win the ball high up the pitch" },
-    "Possession": { v: [3, 1, 1, 0, 2], f: ["4-3-3", "4-2-3-1", "4-1-4-1"], d: "keep the ball and wait for the gap" },
-    "Counter-attack": { v: [1, 1, 1, 2, 0], f: ["4-2-3-1", "4-4-2", "5-3-2"], d: "sit in and break at speed" },
-    "Direct": { v: [2, 1, 1, 2, 1], f: ["4-4-2", "3-5-2", "4-3-3"], d: "move the ball forward early" },
-    "Low block": { v: [1, 0, 0, 1, 0], f: ["5-3-2", "4-5-1", "4-1-4-1"], d: "defend deep with everyone behind the ball" },
-    "Wing play": { v: [2, 1, 2, 1, 1], f: ["4-3-3", "3-4-3", "4-4-2"], d: "attack down the sides and cross" },
-    "Midfield control": { v: [2, 1, 0, 0, 1], f: ["4-1-2-1-2", "3-5-2", "4-1-4-1"], d: "crowd the middle and play through it" },
+    "High press": { v: [3, 2, 1, 1, 2], f: ["4-3-3", "4-2-3-1", "3-4-3", "4-2-2-2"], d: "win the ball high up the pitch" },
+    "Possession": { v: [3, 1, 1, 0, 2], f: ["4-3-3", "4-2-3-1", "4-1-4-1", "3-4-2-1"], d: "keep the ball and wait for the gap" },
+    "Counter-attack": { v: [1, 1, 1, 2, 0], f: ["4-2-3-1", "4-4-2", "5-3-2", "4-4-1-1"], d: "sit in and break at speed" },
+    "Direct": { v: [2, 1, 1, 2, 1], f: ["4-4-2", "3-5-2", "4-3-3", "3-4-1-2"], d: "move the ball forward early" },
+    "Low block": { v: [1, 0, 0, 1, 0], f: ["5-3-2", "4-5-1", "4-1-4-1", "5-4-1"], d: "defend deep with everyone behind the ball" },
+    "Wing play": { v: [2, 1, 2, 1, 1], f: ["4-3-3", "3-4-3", "4-4-2", "4-2-1-3"], d: "attack down the sides and cross" },
+    "Midfield control": { v: [2, 1, 0, 0, 1], f: ["4-1-2-1-2", "3-5-2", "4-1-4-1", "4-3-1-2"], d: "crowd the middle and play through it" },
     "Balanced": { v: [2, 1, 1, 1, 1], f: ["4-2-3-1", "4-4-2", "4-3-3"], d: "have no fixed way of playing and adapt to the opponent" }
   };
   M.tacOf = function (st) { return { ment: st.ment, press: st.press, width: st.width, tempo: st.tempo, line: st.line, lane: st.lane || "" }; };
@@ -775,7 +837,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   };
   // rotate: falsy = strongest side today; true or {rest, easy} = the coach thinks about the next match as well
   M.pickLineup = function (tid, form, rotate) {
-    var S = M.S, F = M.FORMATIONS[form] ? M.FORMATIONS[form] : M.FORMATIONS["4-3-3"], n = F.length;
+    var S = M.S, F = M.shape11(form), n = F.length;
     M.ensureKeeper(tid);
     var pool = M.squadOf(tid).filter(M.available), k = Math.max(pool.length, n), val = new Float64Array(n * k), i, j;
     var rest = rotate ? (rotate.rest || 0) : 0, easy = rotate ? (rotate.easy || 0) : 0, base = pool.map(function (p) {
@@ -793,7 +855,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     return { form: form, slots: slots, bench: M.pickBench(pool.filter(function (p) { return !used[p.id]; })) };
   };
   M.reseat = function (ids, form) {  // the same eleven in another shape, everybody where he suits best; no new names
-    var S = M.S, F = M.FORMATIONS[form], ps = ids.map(function (id) { return S.p[id]; }).filter(Boolean), n = F.length, k = Math.max(ps.length, n), val = new Float64Array(n * k), i, j;
+    var S = M.S, F = M.shape11(form), ps = ids.map(function (id) { return S.p[id]; }).filter(Boolean), n = F.length, k = Math.max(ps.length, n), val = new Float64Array(n * k), i, j;
     for (i = 0; i < n; i++) for (j = 0; j < k; j++) val[i * k + j] = j < ps.length ? ps[j].ovr - M.penFor(ps[j], F[i][0]) : -60;
     return assign(val, n, k).map(function (x) { return ps[x] ? ps[x].id : undefined; });
   };
@@ -805,7 +867,8 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     return out;
   };
   M.formationFits = function (tid) {  // every shape with the value of the best eleven in it, best first
-    var S = M.S, st = S.c[tid].style, like = st && M.STYLES[st.name] ? M.STYLES[st.name].f : [];
+    var S = M.S, st = S.c[tid].style, like = st && M.STYLES[st.name] ? M.STYLES[st.name].f : [], co = S.c[tid].coach;
+    if (like.length > 3) like = hash("shape" + tid + "|" + (co ? co.n : "")) < 0.34 ? [like[3]].concat(like.slice(0, 3)) : like.slice(0, 3);  // one coach in three swears by something less common
     M.ensureKeeper(tid);
     var pool = M.squadOf(tid).filter(function (p) { return p.inj < 21; }), k = Math.max(pool.length, 11), rows = {};
     var row = function (pos) { if (rows[pos]) return rows[pos]; var a = rows[pos] = new Float64Array(k).fill(30); for (var j = 0; j < pool.length; j++) a[j] = pool[j].ovr - M.penFor(pool[j], pos); return a; };  // the same position comes back in most shapes: worked out once
@@ -836,7 +899,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     U.cov = C.filter(function (c) { return now.indexOf(c.p) < 0; });
   };
   M.comeBack = function () {  // whoever can play again gets his place back
-    var S = M.S, U = S.user; if (!U || !U.cov || !U.cov.length) return; var F = M.FORMATIONS[U.form], drop = function (id, all) { U.cov = U.cov.filter(function (c) { return c.p !== id && !(all && c.f === id); }); };
+    var S = M.S, U = S.user; if (!U || !U.cov || !U.cov.length) return; var F = M.shape11(U.form), drop = function (id, all) { U.cov = U.cov.filter(function (c) { return c.p !== id && !(all && c.f === id); }); };
     U.cov.slice().sort(function (a, b) { return (a.f ? 1 : 0) - (b.f ? 1 : 0); }).forEach(function (c) {
       if (U.cov.indexOf(c) < 0) return; var p = S.p[c.p]; if (!p || p.tid !== U.tid || U.xi.indexOf(c.p) >= 0) return drop(c.p);
       if (!M.available(p) || S.d <= c.u) return;
@@ -849,7 +912,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     });
   };
   M.userLineup = function (warn) {
-    M.comeBack(); var S = M.S, U = M.plan(), tid = U.tid, F = M.FORMATIONS[U.form], notes = [];
+    M.comeBack(); var S = M.S, U = M.plan(), tid = U.tid, F = M.shape11(U.form), notes = [];
     var gk = M.ensureKeeper(tid); if (gk) notes.push(gk.n + " comes up from the academy to keep goal");
     var slots = (U.xi || []).slice(0, F.length), used = {};
     slots.forEach(function (id, i) { var p = S.p[id]; if (!p || p.tid !== tid || !M.available(p) || used[id]) { if (p && p.tid === tid) notes.push(p.n + (p.inj > 0 ? " is injured" : p.sus > 0 ? " is suspended" : " is unavailable")); slots[i] = null; } else used[id] = 1; });
@@ -938,7 +1001,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     M.autoSetPieces(T);
     return T;
   };
-  M.slotPos = function (T, i) { return M.FORMATIONS[T.form][i][0]; };
+  M.slotPos = function (T, i) { return M.shape11(T.form)[i][0]; };
   M.onPitch = function (T) { var out = []; for (var i = 0; i < T.slots.length; i++) { var id = T.slots[i], o = id && T.on[id]; if (o && o.out == null) out.push(id); } return out; };
   M.autoSetPieces = function (T) {
     var S = M.S, ids = M.onPitch(T), outf = ids.filter(function (id) { return S.p[id].pos !== "GK"; });
@@ -958,7 +1021,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   // team strength by lane, from the players on the pitch: rating in position, fatigue, instructions
   M.rate = function (T) {
     if (!T.dirty) return;
-    var F = M.FORMATIONS[T.form], N = M.posNorm(), act = [], i, k;
+    var F = M.shape11(T.form), N = M.posNorm(), act = [], i, k;
     var aS = [0, 0, 0], aM = [0, 0, 0], dS = [0, 0, 0], dM = [0, 0, 0], ap = [0, 0, 0], ad = [0, 0, 0], aw = [0, 0, 0], dp = [0, 0, 0], dd = [0, 0, 0], dw = [0, 0, 0], a0 = 0, d0 = 0, m0 = 0, Mi = 0, mM = 0;
     var bS = 0, bW = 0, pS = 0, pW = 0, hS = 0, hW = 0, gS = 0, gW = 0, st = 0, ns = 0, lanes = [[], [], []], hole = [0, 0, 0];
     for (i = 0; i < F.length; i++) {
@@ -1007,7 +1070,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (vx[1] > 0 && X.legs < 78) { px = vx.slice(); px[1] *= M.clamp((X.legs - 42) / 36, 0.2, 1); }
     if (vy[1] > 0 && Y.legs < 78) { py = vy.slice(); py[1] *= M.clamp((Y.legs - 42) / 36, 0.2, 1); }
     for (i = 0; i < TACT.length; i++) { v = TACT[i][1] * TACT[i][2](px, py); G += v; if (out) out.push([TACT[i][0], v]); }
-    v = SHT[X.form][Y.form]; G += v; if (out) out.push(["shape", v]);
+    v = M.shapeEdge(X.form, Y.form); G += v; if (out) out.push(["shape", v]);
     // the same plan depends on who has to carry it out
     v = M.clamp(0.011 * ((X.pq - Y.bq) * (0.4 + 0.6 * px[1]) * (px[1] < -0.6 ? 0 : 1) - (Y.pq - X.bq) * (0.4 + 0.6 * py[1]) * (py[1] < -0.6 ? 0 : 1)), -0.25, 0.25); G += v; if (out) out.push(["pressq", v]);
     v = M.clamp(0.009 * ((X.hq - Y.gq) * (0.5 + 0.5 * vx[2]) - (Y.hq - X.gq) * (0.5 + 0.5 * vy[2])), -0.2, 0.2); G += v; if (out) out.push(["air", v]);
@@ -1109,13 +1172,13 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (M.clubLevel(tid) - M.clubLevel(opp) >= 5 && w < 0.75) easy = 1;
     var oc = S.c[opp], hab = M.isUser(opp) ? M.habit() : null, of = hab ? hab.form : oc.form;
     if (c.forms && of && M.chance(0.35 + q * 0.5)) {  // a second or third shape that suits this opponent better, when the squad can play it
-      var bv = -1e9; c.forms.forEach(function (x) { var v = SHT[x[0]] && SHT[x[0]][of] != null ? SHT[x[0]][of] * 0.75 + x[1] / 11 / SCALE * 2 : -9; if (x[0] === form) v += 0.03; if (v > bv) { bv = v; form = x[0]; } });
+      var bv = -1e9; c.forms.forEach(function (x) { var v = of ? M.shapeEdge(x[0], of) * 0.75 + x[1] / 11 / SCALE * 2 : -9; if (x[0] === form) v += 0.03; if (v > bv) { bv = v; form = x[0]; } });
     }
     return M.pickLineup(tid, form, { rest: rest, easy: easy });
   };
   // when a match is only simulated, the assistant leaves out men who are too tired to start (the saved line-up does not change)
   M.restTired = function (lu, tid) {
-    var S = M.S, F = M.FORMATIONS[lu.form];
+    var S = M.S, F = M.shape11(lu.form);
     lu.slots = lu.slots.slice(); lu.bench = lu.bench.slice();
     lu.slots.forEach(function (id, i) {
       var p = S.p[id]; if (!p || p.fit >= 84 || F[i][0] === "GK") return;
@@ -1191,7 +1254,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       T.act.forEach(function (o) { o.dr = (o.pos === "GK" ? 0.06 : run + (o.ins && o.ins.run || 0)) * o.legs; });
     }
     // possession: midfield quality first, then style (keeping the ball, pressing, holding a high line)
-    var z = (X.Mi - Y.Mi) / 9 + 0.02 * (X.bq - Y.bq) - 0.17 * (vx[3] - vy[3]) + 0.09 * (vx[1] - vy[1]) + 0.08 * (vx[4] - vy[4]) + 0.06 * (vx[0] - vy[0]) + (m.home ? 0.08 : 0) + (SH[X.form][1] - SH[Y.form][1]) * 0.05;
+    var z = (X.Mi - Y.Mi) / 9 + 0.02 * (X.bq - Y.bq) - 0.17 * (vx[3] - vy[3]) + 0.09 * (vx[1] - vy[1]) + 0.08 * (vx[4] - vy[4]) + 0.06 * (vx[0] - vy[0]) + (m.home ? 0.08 : 0) + (shv(X.form)[1] - shv(Y.form)[1]) * 0.05;
     m.pH = 1 / (1 + Math.exp(-z)); m.next = m.min + 6; if (X.lift || Y.lift) m.next = Math.min(m.next, M.liftEnd(m)); m.refN = (m.refN || 0) + 1;
     if (m.keep) { note(m); if (m.min <= 1 || m.min === 46 || m.t[0].red + m.t[1].red !== m._rd) { m._rd = m.t[0].red + m.t[1].red; noteText(m); } }
   };
@@ -1240,7 +1303,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   M.offside = function (m, s, out) {
     var T = m.t[s], men = T.act.filter(function (o) { return o.out == null && o.pos !== "GK"; }); if (men.length < 3) return;
     var w = function (o) { return (/^(ST|CF)$/.test(o.pos) ? 6 : /^(LW|RW)$/.test(o.pos) ? 3.2 : /^(CAM|LM|RM)$/.test(o.pos) ? 1.3 : 0.12) * (o.ins && T.inst && T.inst[o.slot] === "behind" ? 1.6 : 1); }, r = M.wpick(men, w);
-    var by = M.wpick(men.filter(function (o) { return o !== r; }), function (o) { return /^(CM|CAM|CDM)$/.test(o.pos) ? 3 : 1; }), pos = M.FORMATIONS[T.form][T.on[r.id].slot][1];
+    var by = M.wpick(men.filter(function (o) { return o !== r; }), function (o) { return /^(CM|CAM|CDM)$/.test(o.pos) ? 3 : 1; }), pos = M.shape11(T.form)[T.on[r.id].slot][1];
     m.st.off[s]++; out.push({ m: m.min, t: "off", s: s, p: r.id, a: by.id, lane: pos < 34 ? "L" : pos > 66 ? "R" : "C", kept: 1 });
   };
   // one chance: where it comes from, how it is made, who shoots. xg is the real probability that the engine then rolls.
@@ -1267,7 +1330,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   };
   // how the chance came about, as steps on the pitch: {p, x, y, a, o}. x: 0 own goal, 100 their goal. y: 0 the attacker's
   // left touchline, 100 his right. o: 1 for a man of the defending side. Uses its own numbers, so watching never changes a result.
-  M.spot = function (T, id) { var o = T.on[id], f = M.FORMATIONS[T.form][o ? o.slot : 10] || ["ST", 50, 82]; return [f[2], f[1]]; };
+  M.spot = function (T, id) { var o = T.on[id], f = M.shape11(T.form)[o ? o.slot : 10] || ["ST", 50, 82]; return [f[2], f[1]]; };
   M.seqOf = function (m, e) {
     var T = m.t[e.s], O = m.t[1 - e.s], n = 0, h0 = "q" + m.f.i + "." + m.min + "." + e.s + "." + m.st.sh[e.s], R = function (a, b) { return a + (b - a) * hash(h0 + "." + n++); }, out = [];
     var side = e.lane === "L" ? 0 : e.lane === "R" ? 2 : 1, ly = side === 0 ? [6, 22] : side === 2 ? [78, 94] : [38, 62], p = e.p, a = e.a || e.c || null; if (a === p || a && !T.on[a]) a = null;
@@ -1300,7 +1363,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   };
   // where a side stands with and without the ball, from its shape and instructions; same axes as seq
   M.shape = function (m, s) {
-    var T = m.t[s], t = T.tac, F = M.FORMATIONS[T.form], out = { with: [], without: [], line: 0, width: 0, press: t.press }; if (T.dirty) M.rate(T);
+    var T = m.t[s], t = T.tac, F = M.shape11(T.form), out = { with: [], without: [], line: 0, width: 0, press: t.press }; if (T.dirty) M.rate(T);
     var back = 13 + 8.5 * t.line + 2 * t.press, deep = 34 + 7 * t.press + 2 * (t.ment - 2), nar = 0.66 + 0.07 * t.width + 0.04 * t.line, wide = 0.84 + 0.13 * t.width, up = 6 + 5 * t.line + 3.5 * (t.ment - 2), sh = t.lane === "L" ? -5 : t.lane === "R" ? 5 : 0, mn = 99, mx = 0, dl = 0, dn = 0;
     T.slots.forEach(function (id, i) {
       var o = id && T.on[id]; if (!o || o.out != null || !F[i]) return; var pos = F[i][0], y = F[i][1], x = F[i][2];
@@ -1443,6 +1506,23 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (!M.aiSub(m, s, id, true)) { o.out = m.min; T.dirty = true; if (M.slotPos(T, o.slot) === "GK") M.newKeeper(m, s, o.slot); }
   };
 
+  // the user changes the line-up during the match: who comes on for whom, the shape, and everybody's place in it, all in one go
+  // plan: {form, slots, inst, subs: [[off, on], ...]}. Nobody who has gone off comes back; places without a man stay empty (red card).
+  M.rearrange = function (m, s, plan) {
+    var T = m.t[s], out = [], hurt = T.needSub, moved = 0, was = T.form;
+    (plan.subs || []).forEach(function (x) { if (M.sub(m, s, x[0], x[1])) out.push(m._subEv); });
+    var on = M.onPitch(T), ok = {}, sl = plan.slots.map(function (id) { if (id == null || on.indexOf(id) < 0 || ok[id]) return null; ok[id] = 1; return id; });
+    on.forEach(function (id) { if (!ok[id]) { var i = sl.indexOf(null); if (i >= 0) sl[i] = id; } });
+    T.form = plan.form; T.inst = Object.assign({}, plan.inst || {}); T.slots = sl; T.gap = null; sl.forEach(function (id, i) { if (id == null) return; if (T.on[id].slot !== i) moved++; T.on[id].slot = i; });
+    if (hurt && T.on[hurt] && T.on[hurt].out != null) T.needSub = null; T.dirty = true; M.autoSetPieces(T); M.rate(T);
+    return { subs: out, form: was !== T.form, moved: moved };
+  };
+  M.ten = function (ids, form) {  // fewer than eleven in another shape: the place that stays open is one up front
+    var S = M.S, F = M.shape11(form), ps = ids.map(function (id) { return S.p[id]; }).filter(Boolean), n = F.length, k = Math.max(ps.length, n), val = new Float64Array(n * k), i, j;
+    for (i = 0; i < n; i++) for (j = 0; j < k; j++) val[i * k + j] = j < ps.length ? ps[j].ovr - M.penFor(ps[j], F[i][0]) : -20 - M.W_DEF[F[i][0]] * 60;
+    return assign(val, n, k).map(function (x) { return ps[x] ? ps[x].id : null; });
+  };
+
   // substitutions (user or AI): playerOut leaves, playerIn takes his slot
   M.sub = function (m, s, outId, inId) {
     var S = M.S, T = m.t[s];
@@ -1553,7 +1633,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     return "";
   }
   function shapeWord(f, g, an, bn) {
-    var a = SH[f], b = SH[g], best = null, bv = 0; SHK.forEach(function (k) { var v = k[1] * k[2](a, b); if (v > bv) { bv = v; best = k[0]; } });
+    var a = shv(f), b = shv(g), best = null, bv = 0; f = M.shapeName(f); g = M.shapeName(g); SHK.forEach(function (k) { var v = k[1] * k[2](a, b); if (v > bv) { bv = v; best = k[0]; } });
     var t = { wide: an + "'s wide " + f + " goes round " + bn + "'s packed middle", middle: an + " outnumber " + bn + " in midfield (" + f + " against " + g + ")", back3: an + " have a spare defender against " + bn + "'s strikers", wing3: an + "'s wide forwards attack the space beside " + bn + "'s back three", twoup: an + "'s two strikers keep both of " + bn + "'s centre-backs busy" }[best];
     return t || an + "'s " + f + " suits this match better than " + bn + "'s " + g;
   }
@@ -1699,7 +1779,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   // ---------- the assistant ----------
   M.assistant = function () {
     var S = M.S, U = S.user, out = []; if (!U) return out;
-    var c = S.c[U.tid], L = M.clubLevel(U.tid), F = M.FORMATIONS[U.form], xi = (U.xi || []).slice(0, 11), on = {}, add = function (v, k, t, act) { out.push({ v: v, k: k, t: t, act: act || null }); };
+    var c = S.c[U.tid], L = M.clubLevel(U.tid), F = M.shape11(U.form), xi = (U.xi || []).slice(0, 11), on = {}, add = function (v, k, t, act) { out.push({ v: v, k: k, t: t, act: act || null }); };
     var sq = M.squadOf(U.tid); xi.forEach(function (id) { if (id) on[id] = 1; });
     xi.forEach(function (id, i) {
       var p = S.p[id], pos = F[i][0]; if (!p || p.tid !== U.tid) return;
@@ -2619,7 +2699,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   M.PGP = { GK: ["GK"], RB: ["RB"], LB: ["LB"], CB: ["CB"], MID: ["CDM", "CM", "CAM"], W: ["RW", "LW"], ST: ["ST"] };
   M.needs = function (c) {  // per position group: {g, n starters, top: [ovr], first: ids of the starters, count, v: how badly it needs work, why}
     var S = M.S; if (c._nd && c._ndD > S.d - 7 && c._ndN === c.sq.length) return c._nd;
-    var F = M.FORMATIONS[c.form || (c.style && c.style.form) || "4-3-3"] || M.FORMATIONS["4-3-3"], n = { GK: 0, RB: 0, LB: 0, CB: 0, MID: 0, W: 0, ST: 0 }, lvl = M.clubLevel(c.id), by = {}, out = {};
+    var F = M.shape11(c.form || (c.style && c.style.form) || "4-3-3"), n = { GK: 0, RB: 0, LB: 0, CB: 0, MID: 0, W: 0, ST: 0 }, lvl = M.clubLevel(c.id), by = {}, out = {};
     F.forEach(function (s) { n[M.PG[s[0]]]++; }); ["W", "RB", "LB"].forEach(function (g) { if (!n[g]) n[g] = 1; });
     Object.keys(n).forEach(function (g) { by[g] = []; });
     c.sq.forEach(function (id) { var p = S.p[id]; if (p && p.tid === c.id) by[M.PG[p.pos]].push(p); });
@@ -3863,7 +3943,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   };
   // careers from before 26 December 2026: a stand-in kept the place for good. Whoever is out now and was a regular gets a claim to his place
   M.newCover = function (S) {
-    var U = S.user; if (!U || U.cov || !U.xi) return 0; U.cov = []; var F = M.FORMATIONS[U.form], took = {};
+    var U = S.user; if (!U || U.cov || !U.xi) return 0; U.cov = []; var F = M.shape11(U.form), took = {};
     M.squadOf(U.tid).filter(function (p) { return !M.available(p) && U.xi.indexOf(p.id) < 0 && p.st.ap >= 4 && p.st.ap >= (S.c[U.tid]._games || 0) * 0.4; }).sort(function (a, b) { return b.ovr - a.ovr; }).forEach(function (p) {
       var bi = -1, bv = 0; U.xi.forEach(function (id, i) { var q = S.p[id], pen = M.penFor(p, F[i][0]); if (!q || took[id] || pen > 2) return; var g = p.ovr - pen - (q.ovr - M.penFor(q, F[i][0])); if (g > bv) { bv = g; bi = i; } });
       if (bi >= 0) { took[U.xi[bi]] = 1; U.cov.push({ p: p.id, by: U.xi[bi], u: 0, f: 0 }); }
@@ -3961,7 +4041,7 @@ var P2D = (function () {
 
   // the traditional number of each position, for the discs on the pitch
   var NUM = { GK: [1], RB: [2, 12], RWB: [2, 12], LB: [3, 13], LWB: [3, 13], CB: [5, 4, 6], CDM: [6, 14, 8], CM: [8, 14, 6], CAM: [10, 14], RM: [7, 17], RW: [7, 17], LM: [11, 18], LW: [11, 18], ST: [9, 10, 19], CF: [9, 10] };
-  function numbers(form) { var used = {}; return M.FORMATIONS[form].map(function (s) { var n = (NUM[s[0]] || []).filter(function (x) { return !used[x]; })[0]; for (var i = 15; !n; i++) if (!used[i]) n = i; used[n] = 1; return n; }); }
+  function numbers(form) { var used = {}; return M.shape11(form).map(function (s) { var n = (NUM[s[0]] || []).filter(function (x) { return !used[x]; })[0]; for (var i = 15; !n; i++) if (!used[i]) n = i; used[n] = 1; return n; }); }
 
   // ---------- set-up ----------
   // How players move: everybody has a top speed (his pace) and needs time to get going, turn and stop. Nobody is ever put
@@ -3986,7 +4066,7 @@ var P2D = (function () {
   function keeper(s) { return V.t[s].filter(function (p) { return p.gk; })[0] || V.t[s][0]; }
   function syncPlayers(reset) {
     [0, 1].forEach(function (s) {
-      var T = V.m.t[s], F = M.FORMATIONS[T.form], old = {}, nums = numbers(T.form), hid = reset || V.board || V.mode !== "full", stay = {};
+      var T = V.m.t[s], F = M.shape11(T.form), old = {}, nums = numbers(T.form), hid = reset || V.board || V.mode !== "full", stay = {};
       V.t[s].forEach(function (p) { old[p.id] = p; });
       V.t[s] = [];
       T.slots.forEach(function (id, i) {
@@ -4110,7 +4190,7 @@ var P2D = (function () {
   function pt(s, q) { return at(s, clamp(q.x / 100 * L, 0.6, L - 0.6), clamp(q.y / 100 * H, 0.6, H - 0.6)); }
   function plan(m, e) {
     if (e.planned) return e; e.planned = 1;
-    var T = m.t[e.s], F = M.FORMATIONS[T.form], how = e.how = e.how || (e.pen || e.t === "penmiss" ? "pen" : "open"), mk = e.a || e.c, mates = [], seq = e.seq || [];
+    var T = m.t[e.s], F = M.shape11(T.form), how = e.how = e.how || (e.pen || e.t === "penmiss" ? "pen" : "open"), mk = e.a || e.c, mates = [], seq = e.seq || [];
     T.slots.forEach(function (id, i) { var o = id && T.on[id]; if (o && (o.out == null || o.out >= m.min) && F[i][0] !== "GK") mates.push({ id: id, w: F[i][1], l: F[i][2] }); });
     if (e.head == null) e.head = (how === "cross" && Math.random() < 0.65) || (how === "set" && Math.random() < 0.7) ? 1 : 0;
     var blk = seq.filter(function (q) { return q.a === "block"; })[0], shot = seq.filter(function (q) { return q.a === "shot"; }).slice(-1)[0], to = shot && shot.to;
@@ -4821,7 +4901,7 @@ const MCL = (() => {
     const S = M.S, out = [], seen = {};
     S.inbox.forEach(m => { if (mailLive(m)) { const k = m.act.k + (m.act.o || m.act.t); if (seen[k]) return; seen[k] = 1; out.push({ t: m.s, b: m.b, l: { bid: "Answer them", loanbid: "Answer them", talks: "Open talks", counter: "Answer them", job: "Read it" }[m.act.k], a: "mail", d: { id: m.i } }); } });
     let as = has("assistant") ? safe(() => M.assistant(), []) : null;
-    const used = {}, F = M.FORMATIONS[S.user.form], xi0 = S.user.xi || [], nf = M.nextUserFx(), dd = nf ? nf.d - S.d : 9, fitAt = p => Math.min(100, p.fit + dd * (M.age(p) < 24 ? 7 : M.age(p) < 29 ? 6 : M.age(p) < 33 ? 5 : 4));
+    const used = {}, F = M.shape11(S.user.form), xi0 = S.user.xi || [], nf = M.nextUserFx(), dd = nf ? nf.d - S.d : 9, fitAt = p => Math.min(100, p.fit + dd * (M.age(p) < 24 ? 7 : M.age(p) < 29 ? 6 : M.age(p) < 33 ? 5 : 4));
     if (as) {  // changes to the eleven: only men who can really play there, and nobody twice
       const swaps = [], cov = (p, i, gap) => { const pos = F[i][0], on = xi0.slice(0, 11); const l = squad().filter(q => !on.includes(q.id) && !used[q.id] && M.available(q) && fitAt(q) >= 86 && M.penFor(q, pos) <= 4 && inPos(q, pos) >= inPos(p, pos) - gap).sort((a, b) => M.eff(b, pos) - M.eff(a, pos)); return l[0]; };
       const eleven = xi0.slice(0, 11).map((id, i) => [pl(id), i]).filter(x => x[0] && F[x[1]]);
@@ -5063,16 +5143,23 @@ const MCL = (() => {
   };
   const planList = (T, act, keys) => { const l = PLAN.filter(r => planOn(r) && (!keys || keys.includes(r.k))), n = l.find(r => r.k === planK), v = n && (n.v || n.o.map((_, i) => i)), ix = n ? Math.max(0, v.indexOf(T[n.k] == null ? (n.v ? "" : 1) : T[n.k])) : 0; return `<div class="pls">${l.map(r => planRow(T, act, r)).join("")}${n && n.o[ix] !== "Normal" && n.o[ix] !== "Balanced" && n.o[ix] !== "Anywhere" ? `<p>${n.x[ix]}</p>` : ""}</div>`; };
   // the team on screen: before a match it is the team for that match, everywhere else the usual one
-  const TM = () => U.pre ? M.plan() : M.S.user;
+  const TM = () => U.live && U.live.dr ? U.live.dr : U.pre ? M.plan() : M.S.user;
   function change(f, rest) { const S = M.S; if (!U.pre) delete S.user.day; const A = U.pre ? M.dayPlan() : S.user, was = (A.xi || []).slice(0, 11), r = f(A); if (A === S.user) M.cover(was, A.xi, rest); saveSoon(); return r; }
   function fixUser() {
-    const S = M.S, A = TM(), F = M.FORMATIONS[A.form], on = {}; A.xi = (A.xi || []).slice(0, F.length); while (A.xi.length < F.length) A.xi.push(null);
+    const S = M.S, A = TM(), F = M.shape11(A.form), on = {}; A.xi = (A.xi || []).slice(0, F.length); while (A.xi.length < F.length) A.xi.push(null);
     A.xi = A.xi.map(id => { const p = pl(id); if (!p || p.tid !== A.tid || on[id]) return null; on[id] = 1; return id; });
     A.bench = (A.bench || []).filter(id => { const p = pl(id); if (!p || p.tid !== A.tid || on[id]) return false; on[id] = 2; return true; }).slice(0, 9);
   }
   const reserves = () => { const A = TM(), on = {}; A.xi.concat(A.bench).forEach(id => { if (id) on[id] = 1; }); return squad().filter(p => !on[p.id]).sort((a, b) => M.POS.indexOf(a.pos) - M.POS.indexOf(b.pos) || b.ovr - a.ovr); };
   const getSlot = (k, i) => { const A = TM(); if (k === "xi") return A.xi[i]; if (k === "bench") return A.bench[i]; const r = reserves()[i]; return r ? r.id : null; };
-  const swap = (a, b) => change(A => swapIn(A, a, b));
+  const swap = (a, b) => U.live && U.live.dr ? liveSwap(a, b) : b.k === "to" ? a.k === "xi" ? change(A => moveIn(A, a.i, b.i)) : toast("Put him in the place of somebody in the team first.") : change(A => swapIn(A, a, b));
+  // a man of the eleven goes to another position: the shape changes with him, everybody else stays where he is
+  function moveIn(A, i, pos) {
+    const id = A.xi[i], r = M.moveTo(A.form, A.xi, i, pos), had = {}; if (r.err) { toast(r.err); return false; } A.xi.forEach((x, j) => { if (x && (A.inst || {})[j]) had[x] = A.inst[j]; });
+    A.form = r.form; A.xi = r.slots; A.inst = {}; const F = M.shape11(r.form); r.slots.forEach((x, j) => { if (x && had[x] && (INST[F[j][0]] || []).includes(had[x])) A.inst[j] = had[x]; });
+    toast(`${id && pl(id) ? pl(id).n + " plays " + POSN[pos] : "Changed"}. Your shape is ${M.shapeName(r.form)}.`); return true;
+  }
+  const shapeOpts = f => Object.keys(M.FORMATIONS).sort().map(x => `<option value="${x}"${x === f ? " selected" : ""}>${x}</option>`).join("") + (M.isOwn(f) ? `<option value="${f}" selected>${M.shapeName(f)}, your own</option>` : "");
   function swapIn(A, a, b) {
     const ia = getSlot(a.k, a.i), ib = getSlot(b.k, b.i); if (a.k === "res" && b.k === "res") return;
     const set = (k, i, id) => { if (k === "xi") A.xi[i] = id || null; else if (k === "bench") { if (id == null) A.bench.splice(i, 1); else A.bench[i] = id; } };
@@ -5095,7 +5182,7 @@ const MCL = (() => {
   function gtable(id, cols, rs, o) { o = o || {}; const st = (U.srt || {})[id] || { sort: o.sort || "", dir: 1 }, a = sorter(cols, st, rs.slice()); return `<div class="twr"><table class="tb ${o.c || "pl"}">${thead(cols, st, "srt", id)}<tbody>${a.map(r => `<tr${o.row ? o.row(r) : ""}>${cols.map(c => `<td class="${c[3] || ""}">${c[2](r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`; }
   // ---------------- Market ----------------
   function versusSlot(pos) {  // who would make way for a player of this position in your current shape: {p, val, pen, slot} or null
-    const A = M.S.user, F = M.FORMATIONS[A.form], c = A.xi.map((id, i) => ({ p: pl(id), slot: F[i][0], pen: M.posPen(pos, F[i][0]) })).filter(x => x.p && x.pen <= 6).map(x => Object.assign(x, { val: x.p.ovr - M.penFor(x.p, x.slot) }));
+    const A = M.S.user, F = M.shape11(A.form), c = A.xi.map((id, i) => ({ p: pl(id), slot: F[i][0], pen: M.posPen(pos, F[i][0]) })).filter(x => x.p && x.pen <= 6).map(x => Object.assign(x, { val: x.p.ovr - M.penFor(x.p, x.slot) }));
     if (!c.length) return null; const m = Math.min(...c.map(x => x.pen)); return c.filter(x => x.pen <= m + 1).sort((a, b) => a.val + a.pen - b.val - b.pen)[0];
   }
   const ALLP = M.POS.concat(["RWB", "LWB", "RM", "LM"]), also = p => p.alt || [], posn = p => [p.pos].concat(also(p)).join(", ");  // every position he plays, his main one first
@@ -5516,17 +5603,26 @@ const MCL = (() => {
     for (let n = 0; n < 400; n++) P.forEach((a, i) => P.forEach((b, j) => { if (j <= i) return; const dx = Math.abs(a[0] - b[0]), dy = b[1] - a[1]; if (dx > 18.1 || Math.abs(dy) >= 17.9) return; const up = F[j][2] >= F[i][2] ? -1 : 1, m = (17.9 - Math.abs(dy)) / 2; [[i, -up], [j, up]].forEach(q => { if (F[q[0]][0] !== "GK") P[q[0]][1] = M.clamp(P[q[0]][1] + q[1] * m, 9, 72.6); }); }));
     return SP[f] = P;
   }
+  // where a man can go: one dashed place for every position that is still open, as far from the others as it gets
+  const TOP = { RB: [[84, 26]], RWB: [[88, 40]], CB: [[50, 18], [50, 13], [72, 20], [28, 20], [62, 20], [38, 20]], LB: [[16, 26]], LWB: [[12, 40]], CDM: [[50, 38], [64, 37], [36, 37], [57, 32], [43, 32], [50, 31], [72, 36], [28, 36]], RM: [[86, 54], [82, 60]], CM: [[50, 51], [66, 50], [34, 50], [76, 45], [24, 45], [50, 57], [62, 57], [38, 57]], CAM: [[50, 65], [68, 65], [32, 65], [62, 60], [38, 60], [50, 60]], LM: [[14, 54], [18, 60]], RW: [[82, 76], [86, 68]], ST: [[50, 86], [66, 84], [34, 84], [64, 88], [36, 88]], LW: [[18, 76], [14, 68]] };
+  function holes(form, F, pos, i) {
+    const l = F.map(s => s[0]), put = [], out = []; Object.keys(TOP).forEach(p => {
+      const ok = i >= 0 ? l[i] !== p && l[i] !== "GK" && !M.shapeFault(l.map((q, j) => j === i ? p : q)) : true; if (i >= 0 && !ok) return;
+      let best = null, bv = 0; TOP[p].forEach(q => { const x = 4 + q[0] * 0.92, y = 80 - q[1] * 0.8, v = Math.min(14, ...pos.map(a => Math.max(Math.abs(a[0] - x) - 2, Math.abs(a[1] - y) + 1)), ...put.map(a => Math.hypot(a[0] - x, a[1] - y) + 1)); if (v > bv + 0.5) { bv = v; best = [x, y]; } });
+      if (best && bv >= 8.5) { put.push(best); out.push({ p, x: best[0], y: best[1] }); }
+    }); return out;
+  }
   function board(o) {  // o: {form, slots, tid, quiet}. The number on a shirt is the overall; what lowers it is shown next to it
-    const F = M.FORMATIONS[o.form] || M.FORMATIONS["4-3-3"], k = kitOf(o.tid), sel = U.sel, cand = !o.quiet && sel && sel.k !== "xi" ? pl(getSlot(sel.k, sel.i)) : null, nm = boardNames(o.slots);
-    const pos = spots(o.form, F);
+    const F = M.shape11(o.form), k = kitOf(o.tid), sel = U.sel, lv = o.live || null, cand = !o.quiet && sel && sel.k !== "xi" ? pl(getSlot(sel.k, sel.i)) : null, nm = boardNames(o.slots);
+    const pos = spots(o.form, F), free = o.quiet ? [] : holes(o.form, F, pos, sel && sel.k === "xi" ? sel.i : -1);
     const gains = cand ? F.map((s, i) => { const p = pl(o.slots[i]); return inPos(cand, s[0]) - (p ? inPos(p, s[0]) : 40); }) : null, fits = cand ? F.map(s => M.penFor(cand, s[0]) <= 4) : null;
-    return `<div class="board${o.quiet ? " quiet" : ""}${cand ? " picking" : ""}">${pitchLines()}${F.map((s, i) => {
+    return `<div class="board${o.quiet ? " quiet" : ""}${cand ? " picking" : ""}${sel && sel.k === "xi" && !o.quiet ? " moving" : ""}">${pitchLines()}${free.map(x => `<button type="button" class="spot${x.off ? " off" : ""}" style="left:${PX(x.x, x.y).toFixed(1)}%;top:${x.y.toFixed(1)}%" data-a="pick" data-k="to" data-i="${x.p}" data-drop="to:${x.p}" aria-label="Move him to ${POSN[x.p]}">${x.p}</button>`).join("")}${F.map((s, i) => {
       const p = pl(o.slots[i]), st = `left:${PX(pos[i][0], pos[i][1]).toFixed(1)}%;top:${pos[i][1].toFixed(1)}%`;
       const at = o.quiet ? (p ? `data-a="player" data-id="${p.id}"` : "disabled") : `data-a="pick" data-k="xi" data-i="${i}" data-drop="xi:${i}"${p ? ` data-drag="xi:${i}"` : ""}`;
-      if (!p) return `<button type="button" class="tk empty${fits && fits[i] ? " fit" : ""}" style="${st}" ${at}><span class="hole">${s[0]}</span><b>Empty</b></button>`;
-      const out = lastPlayed(p), pen = Math.round(M.penFor(p, s[0])), on = !o.quiet && sel && sel.k === "xi" && sel.i === i, d = gains ? gains[i] : 0;
-      const mark = out ? `<i class="w">${p.inj > 0 ? "Injured" : "Banned"}</i>` : cand ? `<i class="df ${d > 0 ? "up" : d < 0 ? "dn" : ""}">${d > 0 ? "+" + d : d === 0 ? "=" : "−" + -d}</i>` : pen > 0 ? `<i class="w" title="${esc(cap(POSN[p.pos]))} playing as ${esc(POSN[s[0]])}"><u>${s[0]} </u>−${pen}</i>` : "";
-      return `<button type="button" class="tk${on ? " on" : ""}${out ? " out" : ""}${fits && fits[i] ? " fit" : ""}" style="${st}" ${at} aria-label="${esc(`${p.n}, ${POSN[s[0]]}, overall ${p.ovr}${pen ? ", " + pen + " points less here" : ""}${out ? ", " + out : ""}`)}"><span class="fb2">${face(p, 44)}${nbox(p.ovr)}</span><b${nm[i].length > 10 ? ' class="lgn"' : ""}>${esc(nm[i])}${formArrow(p)}</b>${o.quiet ? "" : energy(p.fit)}${mark}</button>`;
+      if (!p) return `<button type="button" class="tk empty${fits && fits[i] ? " fit" : ""}" style="${st}" ${at}><span class="hole">${s[0]}</span><b>Empty</b></button>`; const w = lv && lv(p);
+      const out = w ? "" : lastPlayed(p), pen = Math.round(M.penFor(p, s[0])), on = !o.quiet && sel && sel.k === "xi" && sel.i === i, d = gains ? gains[i] : 0;
+      const mark = out ? `<i class="w">${p.inj > 0 ? "Injured" : "Banned"}</i>` : w && w.hurt ? `<i class="w">Hurt</i>` : cand ? `<i class="df ${d > 0 ? "up" : d < 0 ? "dn" : ""}">${d > 0 ? "+" + d : d === 0 ? "=" : "−" + -d}</i>` : pen > 0 ? `<i class="w" title="${esc(cap(POSN[p.pos]))} playing as ${esc(POSN[s[0]])}"><u>${s[0]} </u>−${pen}</i>` : "";
+      return `<button type="button" class="tk${on ? " on" : ""}${out ? " out" : ""}${fits && fits[i] ? " fit" : ""}" style="${st}" ${at} aria-label="${esc(`${p.n}, ${POSN[s[0]]}, overall ${p.ovr}${pen ? ", " + pen + " points less here" : ""}${out ? ", " + out : ""}`)}"><span class="fb2">${face(p, 44)}${w && w.rt ? mrate(w.rt) : nbox(p.ovr)}${w && w.yc ? '<i class="yc" role="img" aria-label="Booked"></i>' : ""}${w && w.on ? '<i class="cmg">On</i>' : ""}</span><b${nm[i].length > 10 ? ' class="lgn"' : ""}>${esc(nm[i])}${w ? "" : formArrow(p)}</b>${o.quiet ? "" : energy(w ? w.st : p.fit)}${mark}</button>`;
     }).join("")}</div>`;
   }
   function prow(p, k, i, diff) {
@@ -5535,10 +5631,10 @@ const MCL = (() => {
   }
   const avgXI = (ids) => { const l = ids.map(pl).filter(Boolean); return l.length ? Math.round(l.reduce((t, p) => t + p.ovr, 0) / l.length) : 0; };
   function teamCore() {
-    fixUser(); const S = M.S, A = TM(), F = M.FORMATIONS[A.form], f = M.nextUserFx(), sel = U.sel, side = U.side || "men", G = U.tpos || "", inG = p => !G || [p.pos].concat(also(p)).some(x => M.GROUP[x] === G);
+    fixUser(); const S = M.S, A = TM(), F = M.shape11(A.form), f = M.nextUserFx(), sel = U.sel, side = U.side || "men", G = U.tpos || "", inG = p => !G || [p.pos].concat(also(p)).some(x => M.GROUP[x] === G);
     const best = safe(() => M.pickLineup(A.tid, A.form).slots.some((id, i) => id !== A.xi[i]), false), sp = sel && sel.k === "xi" ? pl(A.xi[sel.i]) : null, pos = sel && sel.k === "xi" ? F[sel.i][0] : "", other = sel && sel.k !== "xi" ? pl(getSlot(sel.k, sel.i)) : null;
     let panel, bar = "";
-    if (sel) bar = `<div class="pickbar">${sel.k === "xi" ? `<p>${sp ? `Who replaces <b>${esc(short(sp.n))}</b>?` : `Who plays <b>${POSN[pos]}</b>?`}</p>${sp ? btn("player", "Profile", { c: "b2", d: { id: sp.id } }) : ""}` : `<p>Where does <b>${esc(other ? short(other.n) : "he")}</b> play?</p>${other ? btn("player", "Profile", { c: "b2", d: { id: other.id } }) : ""}`}${btn("unpick", "Cancel", { c: "tx" })}</div>`;
+    if (sel) bar = `<div class="pickbar">${sel.k === "xi" ? `<p>${sp ? `<b>${esc(short(sp.n))}</b>: tap who replaces him, or a dashed place.` : `Who plays <b>${POSN[pos]}</b>?`}</p>${sp ? btn("player", "Profile", { c: "b2", d: { id: sp.id } }) : ""}` : `<p>Where does <b>${esc(other ? short(other.n) : "he")}</b> play?</p>${other ? btn("player", "Profile", { c: "b2", d: { id: other.id } }) : ""}`}${btn("unpick", "Cancel", { c: "tx" })}</div>`;
     if (side === "plan") { const t = f ? scout(oppOf(f, A.tid)) : null; panel = (t && t.tip ? `<p class="tip"><b>${esc(cname(oppOf(f, A.tid)))} next.</b> ${esc(t.tip)}</p>` : "") + planList(A.tac, "tac"); }
     else if (side === "set") {
       const s0 = A.setp || {}, sl = sel && sel.k === "xi" ? sel.i : -1;
@@ -5549,7 +5645,7 @@ const MCL = (() => {
       const b = ord(B).filter(x => pos || inG(x[0])), r = ord(R).filter(x => pos || inG(x[0]));
       panel += `<h3>Bench<small>${A.bench.length} of 9</small></h3><div class="rows">${b.map(row).join("")}${A.bench.length < 9 ? `<button type="button" class="pr add" data-a="pick" data-k="bench" data-i="${A.bench.length}" data-drop="bench:${A.bench.length}">Free place</button>` : ""}</div>${r.length ? `<h3>Not in the squad for the match</h3><div class="rows">${r.map(row).join("")}</div>` : ""}`;
     }
-    return `<div class="team"><section class="pn pit"><div class="tbar"><label class="f row"><span>Shape</span><select data-k="form">${Object.keys(M.FORMATIONS).map(x => `<option${x === A.form ? " selected" : ""}>${x}</option>`).join("")}</select></label><p class="avg">Team <b>${avgXI(A.xi)}</b></p>${btn("best", best ? "Best eleven" : "Best eleven picked", { c: "b2", off: !best })}</div>${board({ form: A.form, slots: A.xi, tid: A.tid })}</section><section class="pn sidep">${`<div class="stabs">${seg("side", [["men", "Players"], ["plan", "Tactics"], ["set", "Roles"]], side, {}, "Show")}</div>`}<div class="pb" data-sc="team-${side}">${panel}</div></section></div>`;
+    return `<div class="team"><section class="pn pit"><div class="tbar"><label class="f row"><span>Shape</span><select data-k="form">${shapeOpts(A.form)}</select></label><p class="avg">Team <b>${avgXI(A.xi)}</b></p>${btn("best", best ? "Best eleven" : "Best eleven picked", { c: "b2", off: !best })}</div>${board({ form: A.form, slots: A.xi, tid: A.tid })}</section><section class="pn sidep">${`<div class="stabs">${seg("side", [["men", "Players"], ["plan", "Tactics"], ["set", "Roles"]], side, {}, "Show")}</div>`}<div class="pb" data-sc="team-${side}">${panel}</div></section></div>`;
   }
 
   // ---------------- before the match: both teams, the report and the plan ----------------
@@ -5560,7 +5656,7 @@ const MCL = (() => {
     const side = `${bk.length || outs.length ? `<p class="bck">${bk.length ? `<b>${esc(list(bk.map(p => short(p.n))))}</b> can play again and ${bk.length > 1 ? "are" : "is"} back in your team. ` : ""}${outs.length ? esc(outs.join(". ")) + "." : ""}</p>` : ""}<p class="opl">${esc(oppLine(opp, R, 0))}</p>${stake ? `<p>${esc(stake)}</p>` : ""}${star || s0 ? `<h3>Watch out for</h3>${star ? dangerRow({ danger: [star] }) : ""}${s0 ? `<p>${esc(s0)}</p>` : ""}` : ""}${R.weak.length ? `<h3>Your chance</h3><p>${esc(R.weak[0])}</p>` : ""}<p class="acts">${R.plan && !same ? btn("useplan", "Use the coach's plan", { c: "b2" }) : ""}${btn("scout", "Full report", { c: "b2", d: { id: opp } })}</p>`;
     const chg = btn("pregoto", "Change", { c: "b2 chg", l: "Change the line-up or the tactics" });
     return `<div class="pre"><header class="vsb"><div style="${kv(kk[0])}">${crest(f.h, 56)}<b>${esc(cname(f.h))}</b></div><p><strong>${esc(cap(stage(f)))}${dby(f)}</strong><span>${dlong(f.d)}, ${f.neutral ? "neutral ground" : f.h === tid ? "at home" : "away"}${f1 && f1.hg != null ? `. First leg ${f1.hg}–${f1.ag}` : ""}</span></p><div style="${kv(kk[1])}"><b>${esc(cname(f.a))}</b>${crest(f.a, 56)}</div></header>
-      ${panes("pre", [["you", `Your line-up<small>${esc(A.form)}, ${avgXI(lu.slots)}</small>${chg}`, board({ form: A.form, slots: lu.slots, tid, quiet: 1 }), "brdp", "Your line-up"], ["side", esc(cname(opp)), side, "sidep"]], "p2")}
+      ${panes("pre", [["you", `Your line-up<small>${esc(M.shapeName(A.form))}, ${avgXI(lu.slots)}</small>${chg}`, board({ form: A.form, slots: lu.slots, tid, quiet: 1 }), "brdp", "Your line-up"], ["side", esc(cname(opp)), side, "sidep"]], "p2")}
       <div class="acts4 fv3">${btn("kick", "<b>Play match</b><span>Watch it from above</span>", { c: way === "slow" ? "" : "big" })}${btn("slow", "<b>Slow simulation</b><span>Minute by minute, you decide</span>", { c: way === "slow" ? "big" : "" })}${btn("instant", "<b>Just the result</b><span>No watching</span>", { c: "" })}</div><p class="bkl">${btn("preback", "Back to Central", { c: "tx" })}</p></div>`;
   }
   function mdayView() { const S = M.S, f = M.userFxToday(), opp = oppOf(f, S.user.tid); return `<header class="bar md">${btn("mdback", "Back to the match", { c: "b2" })}<p class="mdt">${crest(S.user.tid, 26)}<b>For this match only</b>${crest(opp, 26)}</p>${btn("kick", "Play match", { c: "go" })}</header><div class="scr">${teamCore()}</div>`; }
@@ -5597,7 +5693,7 @@ const MCL = (() => {
     const k = bandOf(p), f = p.frm, mt = tone(p.mor, 45, 28);
     return `<div class="pcard" style="${kv(k)}"><header>${p.tid ? crest(p.tid, 40) : ""}<div><b>${esc(p.n)}</b><span>${p.tid ? esc(cname(p.tid)) : "No club"}</span></div></header><div class="pcb">${photo(p)}<dl><div class="t"><dt>OVR</dt><dd>${p.ovr}</dd></div><div class="t"><dt>POS</dt><dd${also(p).length ? ` class="two" title="${esc(cap(POSN[p.pos]) + ", also " + also(p).map(x => POSN[x]).join(", "))}"` : ""}>${p.pos}${also(p).length ? `<small>${also(p).slice(0, 3).join(" ")}</small>` : ""}</dd></div><div class="t"><dt>AGE</dt><dd>${M.age(p)}</dd></div><div class="w"><dt>Value</dt><dd>${money(M.value(p))}</dd></div><div class="w"><dt>Form</dt><dd class="${f >= 6.95 ? "g" : f >= 6.4 || !f ? "y" : "r"}">${cap(formWord(f || 6.7))}</dd></div><div class="w"><dt>Morale</dt><dd class="${mt}">${p.tid && !p.ya ? cap(moodWord(p.mor)) : "Not known"}</dd></div></dl></div></div>`;
   }
-  const BIG = new Set([5,9,29,44,153,184,217,247,257,278,281,290,306,328,483,497,502,509,542,556,563,567,619,631,637,730,753,756,762,794,895,897,903,931,972,978,1096,1100,1145,1149,1157,1165,1257,1271,1323,1422,1460,1485,1496,1622,1640,1864,1946,2068,2489,2864,2897,2926,2937,5996,6009,6716,8492,10135,16367,18979,19281,19354,19465,19617,21393,21509,22090,22224,24760,24953,25282,25368,26243,30399,30417,30558,30776,31009,31010,36798,37127,38695,38746,41150,47237,47315,47516,47519,67971,81573,115589,116117,118307,125171,128384,129033,129718,133609,137210,138787,138908,147859,152654,152849,152856,152982,153430,156477,158698,161671,161800,161904,162453,162511,163189,180496,181421,181812,182219,182718,203224,206254,263482,265595,274300,283058,284492,284797,288006,291964,301528,304853,307123,323935,328033,331832,335051,336657,340153,340626,343027,374058,386828,396623]);
+  const BIG = new Set([5,6,9,17,23,29,33,44,50,69,78,86,98,109,126,133,134,153,168,169,184,194,198,207,217,219,231,241,247,249,257,269,272,278,280,281,283,289,290,293,306,312,328,369,372,399,415,454,483,497,502,509,511,519,524,526,532,533,538,542,544,545,556,563,567,617,619,626,629,631,636,637,643,644,653,656,702,714,715,723,726,730,744,745,753,754,756,762,778,782,792,794,807,833,851,855,862,863,875,876,882,886,889,895,897,903,907,909,927,931,963,971,972,978,984,1095,1096,1100,1119,1125,1135,1138,1140,1145,1148,1149,1150,1153,1157,1165,1231,1243,1257,1271,1323,1337,1358,1361,1417,1422,1445,1454,1455,1457,1460,1462,1464,1465,1468,1485,1496,1561,1578,1622,1627,1640,1697,1800,1807,1844,1864,1904,1924,1934,1942,1946,2032,2068,2165,2194,2218,2252,2278,2279,2285,2286,2287,2291,2298,2413,2467,2489,2598,2669,2724,2725,2729,2735,2762,2780,2799,2802,2806,2810,2864,2869,2887,2897,2915,2926,2932,2937,3246,5996,6002,6009,6231,6503,6610,6716,7318,7327,7328,7332,7334,7562,8489,8492,8543,8574,9363,9971,10077,10097,10135,10238,11379,12724,13736,14701,15622,15870,15908,15911,16367,17597,18592,18744,18766,18778,18784,18846,18872,18883,18906,18929,18959,18963,18967,18970,18979,19030,19088,19163,19170,19187,19191,19192,19201,19221,19235,19245,19263,19281,19298,19337,19354,19428,19465,19495,19545,19549,19586,19599,19617,19720,19760,19959,20093,20589,20649,20689,20696,20995,21138,21393,21509,21694,21997,22090,22136,22147,22160,22221,22222,22224,22236,22254,24760,24845,24903,24953,25004,25073,25158,25282,25297,25342,25368,25916,25917,25918,25927,26232,26243,26300,26301,26315,26475,26644,30399,30407,30415,30417,30425,30432,30435,30441,30497,30504,30544,30558,30765,30776,30784,30937,31009,31010,31042,31056,31146,31156,31173,32862,32893,36776,36798,36922,37127,37143,37155,37604,37749,38695,38734,38735,38746,38749,38750,39043,39064,39071,39145,41103,41104,41150,41585,41621,44814,45826,46672,46731,46746,46815,47181,47237,47254,47270,47294,47296,47301,47311,47315,47323,47348,47380,47400,47438,47439,47516,47519,47522,47582,47969,48119,48389,48392,48648,49866,50739,50856,53535,61431,61837,63274,64003,66019,66275,66407,66817,67943,67971,70100,70747,73868,80296,80552,80752,81573,85041,90590,94562,106725,115589,116117,118307,122734,125171,126949,127609,127817,128384,128398,128533,128768,128772,129033,129681,129711,129718,129791,130423,133185,133609,133729,134590,135505,136723,137210,137303,137721,138780,138787,138816,138835,138908,141901,142959,143648,147831,147859,149551,152654,152849,152856,152953,152967,152982,153430,156477,157052,157997,158054,158644,158694,158698,161585,161661,161671,161747,161800,161897,161904,161907,161922,161928,161933,161939,161948,162007,162012,162033,162037,162123,162141,162188,162267,162453,162489,162498,162511,162590,163004,163189,174918,177665,178077,180496,181421,181812,182219,182718,183799,183849,184226,194536,195100,195103,195106,196855,198654,199578,200139,202501,202696,203224,203474,203762,204039,204043,206254,226803,237129,262845,263482,263538,265595,265820,266657,268341,270139,270509,270510,271444,274300,275651,277003,277306,278370,278392,280074,282126,283058,284230,284300,284322,284428,284457,284492,284797,286711,288006,288699,290549,291649,291964,294684,295026,295793,296667,301528,304228,304853,305834,307123,307835,308689,309792,311067,312964,313245,313353,314511,315237,319572,322984,323935,323936,326102,327659,328033,328089,328105,329578,329715,329728,331832,335051,335056,335094,336585,336657,336671,338735,338751,340077,340151,340153,340573,340626,342022,342063,342918,343027,343202,343320,345388,345808,347211,347316,348205,348568,350037,350856,354753,356041,360114,361497,365331,368030,368737,374058,377122,383685,383780,386828,387521,387643,391822,396623,400948,401073,407806,409303,414359,425714,433396,446249,505295,513776]);
   function portrait(p) { const k = bandOf(p); return hasFace(p) ? `<span class="por"><img src="${BIG.has(p.id) ? "pfb/" + p.id + ".webp" : "pf/" + p.id + ".jpg"}" alt="${esc(p.n)}" decoding="async"></span>` : `<span class="por ini" style="background:${esc(k.f)};color:${esc(k.t)}">${esc(initials(p))}</span>`; }
   function hero(p) {  // the man himself: photo, name, overall, and what you want to know first
     const k = bandOf(p), f = p.frm, mt = tone(p.mor, 45, 28);
@@ -5725,7 +5821,7 @@ const MCL = (() => {
     const T = U.talk, raw = offer(T.oid), o = offers().filter(x => x.id === T.oid)[0], p = raw && pl(raw.pid), S = M.S; if (!p) return "<p>This player has left.</p>"; const loan = T.loan = raw.dir === "loanin", from = raw.buyer;
     const info = [["Team", esc(cname(from))], ["Type", loan ? "Loan" : "Buy"], loan ? ["They pay", (raw.pct || 0) + "% of his wage"] : ["Offered sum", money(raw.fee)]].concat(raw.sell ? [["Later sale", raw.sell + "%"]] : [], o ? [["Open until", dm(o.until)]] : []);
     if (!o) return paper({ t: "Offer received", com: esc(raw.no || "This offer is over."), p, crest: from, info, body: buds(), foot: btn("close", "Back", { c: "b2" }) });
-    const A = S.user, F = M.FORMATIONS[A.form], ix = A.xi.indexOf(p.id), pos = ix >= 0 ? F[ix][0] : p.pos, next = squad().filter(q => q !== p && !A.xi.includes(q.id)).sort((a, b) => inPos(b, pos) - inPos(a, pos))[0], v = o.value, wait = o.state === "waiting", ag = o.state === "agreed", op = T.opt || (T.opt = "ok"), lv = M.clubLevel(S.user.tid);
+    const A = S.user, F = M.shape11(A.form), ix = A.xi.indexOf(p.id), pos = ix >= 0 ? F[ix][0] : p.pos, next = squad().filter(q => q !== p && !A.xi.includes(q.id)).sort((a, b) => inPos(b, pos) - inPos(a, pos))[0], v = o.value, wait = o.state === "waiting", ag = o.state === "agreed", op = T.opt || (T.opt = "ok"), lv = M.clubLevel(S.user.tid);
     const com = `${esc(p.n)} is ${p.ovr >= lv ? "one of our top players" : ix >= 0 ? "in our first eleven" : "not in our first eleven"}. ${loan ? "" : `He is probably worth between ${money(M.roundFee(v * 0.95))} and ${money(M.roundFee(v * 1.15))} if you want to counter.`}${ix >= 0 && next ? ` ${esc(next.n)} (${next.ovr}) would step in.` : ""}`;
     const row = (k, l, x) => `<div class="an1${op === k ? " on" : ""}"><button type="button" role="radio" aria-checked="${op === k}" data-a="opt" data-v="${k}"><i></i>${l}</button>${x || ""}</div>`;
     const body = buds() + `<h3>${wait ? "The talks" : "Your answer"}</h3>` + (o.log.length > 1 ? talkLog(o.log.slice(1).map(x => [x.who === "you", x.t.replace(/^You ask/, "We ask"), cname(o.from)])) : "") + (wait ? `<p class="cons"><b>${esc(cname(o.from))} will answer within two days.</b></p>` : `<div class="anw" role="radiogroup" aria-label="Your answer">${row("ok", ag ? "Accept the new offer" : "Accept offer")}${ag ? "" : row("ct", "Counter offer", op === "ct" ? "" : `<span>${loan ? T.lp + "%" : money(T.ask)}</span>`)}${ag || op !== "ct" ? "" : loan ? pick("lp", "Ask them to pay", T.lp + "%", { on: 1 }) : pick("ask", "Sum", money(T.ask), { on: 1, type: 1 }) + pick("sell", "Share of a later sale", (T.sell || 0) + "%")}${ag || raw.stall ? "" : row("st", "Stall: ask for three more days")}${row("no", "Reject offer")}${row("nb", "Reject all and block future offers")}</div>`) + (T.err ? `<p class="note bad" role="alert">${esc(T.err)}</p>` : "");
@@ -5794,7 +5890,7 @@ const MCL = (() => {
       ${L.so ? shootView() : L.brk ? breakView() : L.slow ? slowView() : `<div class="mid"><div class="stage"><p id="lcall" role="status"></p><div class="cv"><canvas id="pitch2d" role="img" aria-label="The match from above"></canvas><div id="lgoal" hidden></div></div></div>
       <aside><div id="lmom"></div><div class="ltabs" role="group" aria-label="Match information">${(phone() ? [["pitch", "Pitch"]] : []).concat([["story", "Story"], ["stats", "Stats"], ["duels", "Tactics"], ["men", "Players"]], L.others.length ? [["other", "Other games"]] : []).map(x => btn("lpanel", x[1], { c: "", d: { v: x[0] }, on: L.panel === x[0] })).join("")}</div><div id="lpan" class="lpan"></div></aside></div>
       <div class="lc"><div class="quick" id="lquick"></div><div class="ctl"><div id="lplay"></div>${seg("lmode", MODES, L.mode, {}, "What you watch")}${btn("lx2", `<span>Speed&nbsp;</span>${L.sp}×`, { c: "b2 lx2", on: L.sp === 2, l: "Speed, now " + L.sp + "×" })}<label class="spd"><select data-k="lmode" aria-label="What you watch">${MODES.map(x => `<option value="${x[0]}"${x[0] === L.mode ? " selected" : ""}>${x[1]}</option>`).join("")}</select></label>${btn("lchange", "Subs<span>&nbsp;and tactics</span>", { c: "b2", l: "Subs and tactics" })}${sndBtn()}${btn("lend", "Skip<span> to the end</span>", { c: "tx", l: "Skip to the end" })}</div></div>`}
-      ${L.menu ? `<div class="veil" data-a="lresume"></div><section class="sheet wide dk" role="dialog" aria-modal="true" aria-label="Subs and tactics"><button type="button" class="x" data-a="lresume">Back to the match</button><div class="sheet-in">${benchView()}</div></section>` : ""}</section>`;
+      ${L.menu ? `<div class="veil" data-a="lresume"></div><section class="sheet lw" tabindex="-1" role="dialog" aria-modal="true" aria-label="Your line-up during the match"><div class="sheet-in">${benchView()}</div></section>` : ""}</section>`;
   }
   function momSVG(Q, m, k, W0) {
     const n = Math.max(90, m.min), w = 360, h = W0 ? 38 : 74, bw = w / n;
@@ -5863,7 +5959,7 @@ const MCL = (() => {
     const a = M.shape(m, s).with, b = M.shape(m, 1 - s).without, d = (l, f, kit) => l.map(q => { const x = f ? 100 - q.x : q.x, y = f ? 100 - q.y : q.y; return `<circle cx="${(x * 1.05).toFixed(1)}" cy="${(y * 0.68).toFixed(1)}" r="2.900" fill="${kit.f}" stroke="${kit.s}" stroke-width=".9"/>`; }).join("");
     return `<svg class="shp" viewBox="-1 -1 107 70" role="img" aria-label="${esc(cname(m.t[s].tid))} with the ball"><path d="M0 0h105v68H0z" fill="#1f6b45"/><path d="M0 0h105v68H0zM52.500 0v68M0 14h16v40H0M105 14H89v40h16" fill="none" stroke="#ffffff" stroke-opacity=".4" stroke-width=".7"/>${d(b, 1, k[1 - s])}${d(a, 0, k[s])}</svg>`;
   }
-  function tactics() { const L = U.live, m = L.m; return [L.side, 1 - L.side].map(s => `<div class="tcs"><h3>${esc(cname(m.t[s].tid))} with the ball</h3>${shapeSVG(m, s, L.k)}<p><b>${esc(m.t[s].form)}.</b> ${esc(safe(() => M.shape(m, s).note, ""))}</p></div>`).join(""); }
+  function tactics() { const L = U.live, m = L.m; return [L.side, 1 - L.side].map(s => `<div class="tcs"><h3>${esc(cname(m.t[s].tid))} with the ball</h3>${shapeSVG(m, s, L.k)}<p><b>${esc(M.shapeName(m.t[s].form))}.</b> ${esc(safe(() => M.shape(m, s).note, ""))}</p></div>`).join(""); }
 
   // ---------------- the match-day team: from the preparation, and back to it ----------------
   let raf = 0, ival = 0;
@@ -5950,8 +6046,8 @@ const MCL = (() => {
     const L = U.live, S = L.slow, m = L.m; if (!$("#fsx0")) return; if (!S.mem.sq) S.mem.sq = slSquads(m); const K = slMarks(L);
     if (!S.busy || !S.snap) { S.snap = {}; [0, 1].forEach(s => { const T = m.t[s]; Object.keys(T.on).forEach(id => { S.snap[id] = [T.on[id].st, M.playerRating(m, s, +id)]; }); }); }
     [0, 1].forEach(s => {
-      const T = m.t[s], F = M.FORMATIONS[T.form], mine = s === L.side, left = T.maxSubs - T.subs, set = (id, h) => { const e = $(id); if (e && e._h !== h) { e._h = h; e.innerHTML = h; } };
-      set("#fsh" + s, `<b>${esc(T.form)}</b>`); set("#fsk" + s, `<b>Bench</b><span>${left ? plural(left, "change") + " left" : "No changes left"}</span>`);
+      const T = m.t[s], F = M.shape11(T.form), mine = s === L.side, left = T.maxSubs - T.subs, set = (id, h) => { const e = $(id); if (e && e._h !== h) { e._h = h; e.innerHTML = h; } };
+      set("#fsh" + s, `<b>${esc(M.shapeName(T.form))}</b>`); set("#fsk" + s, `<b>Bench</b><span>${left ? plural(left, "change") + " left" : "No changes left"}</span>`);
       [["x", S.mem.sq[s].x], ["b", S.mem.sq[s].b]].forEach(([k, l]) => { const box = $("#fs" + k + s); if (k === "b") { const n = Math.max(S.mem.sq[0].b.length, S.mem.sq[1].b.length, 5), g = $("#stg").style; g.setProperty("--nb", n); g.setProperty("--nr", n + "fr"); } l.forEach(id => {
         const p = pl(id); if (!p) return; const o = T.on[id], x = K[id] || {}, was = k === "x" || x.on != null, out = was && (x.off != null || x.rc || o && o.out != null && !S.busy), on = was && !out, v = S.snap[id], act = mine && !m.done && (on ? left : !was && left);
         const h = `<i class="fs-p">${esc(o ? F[o.slot] ? F[o.slot][0] : p.pos : p.pos)}</i>${face(p, 26)}<b class="fs-n">${esc(surname(id))}</b><span class="fs-i">${x.on != null ? AR(1, x.on) : ""}${x.g ? `<i class="fs-g" title="${plural(x.g, "goal")}">${MK.goal.repeat(Math.min(3, x.g))}${x.g > 3 ? x.g : ""}</i>` : ""}${x.a ? `<i class="fs-a" title="${plural(x.a, "assist")}">A${x.a > 1 ? x.a : ""}</i>` : ""}${x.pm ? `<i class="fs-c" title="Missed a penalty">${MK.pm}</i>` : ""}${x.yc && !x.rc ? '<i class="yc" role="img" aria-label="Booked"></i>' : ""}${x.rc ? '<i class="yc rc" role="img" aria-label="Sent off"></i>' : ""}${x.inj ? `<i class="fs-c fs-h" title="Hurt">${MK.inj}</i>` : ""}${x.off != null ? AR(0, x.off) : ""}</span>${on && v ? energy(v[0]) : ""}${was && v ? mrate(v[1]) : ""}`;
@@ -6010,7 +6106,7 @@ const MCL = (() => {
     const L = U.live, m = L.m, S = L.slow, T = m.t[L.side], sc0 = L.others.map(o => o.m.sc[0] + o.m.sc[1]).join(), ev = M.step(m); stepOthers(false); if (m.min % 5 === 2) setTimeout(keepLive, 0); momentum(L.Q, m, ev); S.w += PERM * (m.min >= 80 && Math.abs(m.sc[0] - m.sc[1]) <= 1 ? 1.35 : 1);
     const c = $("#lmin"); if (c) { c.textContent = clock(m); c._h = null; } if (m.min - (L.callM || 0) > 3) call("");
     slQueue(ev); if (S.q.length) S.busy = 1;  // what has just happened is not on the sheet before it is told
-    S.q.push({ w: 0, f: () => { S.busy = 0; S.win = M.chanceNow(m, L.shown); (L.Q.win = L.Q.win || []).push([m.min, S.win.map(x => Math.round(x * 100))]); slElse(sc0); slSpell(); slPaint(); if (T.needSub) { if (m.done) { T.on[T.needSub].out = m.min; T.needSub = null; } else { S.want = ""; L.menu = "subs"; L.off = T.needSub; reLive(); return; } } if (S.brk) { const b = S.brk; S.brk = 0; S.want = ""; if (b === "pens") L.so = { st: "order", order: M.takers(m, L.side).slice(), log: [], wait: 900 }; else L.brk = b; render(true); return; } if (S.want && !m.done) { const w = S.want; S.want = ""; L.menu = w; reLive(); return; } if (!m.done) slQuestion(); } });
+    S.q.push({ w: 0, f: () => { S.busy = 0; S.win = M.chanceNow(m, L.shown); (L.Q.win = L.Q.win || []).push([m.min, S.win.map(x => Math.round(x * 100))]); slElse(sc0); slSpell(); slPaint(); if (T.needSub) { if (m.done) { T.on[T.needSub].out = m.min; T.needSub = null; } else { S.want = ""; L.menu = "subs"; L.off = T.needSub; reLive(); return; } } if (S.brk) { const b = S.brk; S.brk = 0; S.want = ""; if (b === "pens") L.so = { st: "order", order: M.takers(m, L.side).slice(), log: [], wait: 900 }; else L.brk = b; render(true); return; } if (S.want && !m.done) { const w = S.want; S.want = ""; L.menu = w; L.off = S.whom || null; S.whom = 0; reLive(); return; } if (!m.done) slQuestion(); } });
   }
   function slQueue(ev, front) {
     const L = U.live, m = L.m, S = L.slow, q = [];
@@ -6092,7 +6188,7 @@ const MCL = (() => {
     slSet("#lquick", [[PLAN[0], "ment", "Attitude"], [PLAN[1], "press", "Pressing"]].map(([p, k, l]) => { const v = T.tac[k], n = p.o.length, ar = (d, x) => btn("ltac", `<svg viewBox="0 0 10 14" aria-hidden="true"><path d="${d < 0 ? "M8 1L2 7l6 6" : "M2 1l6 6-6 6"}"/></svg>`, { c: "ar", d: { k, v: Math.max(0, Math.min(n - 1, v + d)) }, off: v + d < 0 || v + d >= n, l: `${l}: ${x}` }); return `<div class="qk">${ar(-1, "less")}<div><span>${l}</span><b>${p.o[v]}</b></div>${ar(1, "more")}</div>`; }).join(""));
   }
   function slOpen(menu, off) {  // subs, tactics and shouts: at once, or right after the attack that is on
-    const L = U.live, S = L.slow; if (L.m.done || S.ask) return; if (S.busy && !L.pause) { S.want = menu; toast("Right after this attack."); return; } L.menu = menu; L.off = off || null; reLive(); const x = $(".sheet .x"); if (x) x.focus();
+    const L = U.live, S = L.slow; if (L.m.done || S.ask) return; if (S.busy && !L.pause) { S.want = menu; S.whom = off || 0; toast("Right after this attack."); return; } L.menu = menu; L.off = off || null; reLive(); const x = $(".sheet.lw"); if (x) x.focus({ preventScroll: true });
   }
   // ---------------- what you say to them: at half-time, and from the line ----------------
   function talkRows(act, off) { return `<ul class="tlk">${Object.keys(M.TALK).map(k => `<li>${btn(act, `<b>${M.TALK[k][0]}</b><span>${M.TALK[k][1]}</span>`, { c: "", d: { k }, off })}</li>`).join("")}</ul>`; }
@@ -6105,8 +6201,8 @@ const MCL = (() => {
   }
   Object.assign(MORE, {
     slow: () => startLive(1), slx: d => { const S = U.live.slow; S.sx = +d.v; try { localStorage.setItem("opmgr-sx", d.v); } catch (e) { } press("slx", d.v); }, slans: d => slAnswer(+d.i), slquiet: () => { const L = U.live, S = L.slow; S.quiet = 1; S.ask = null; slAskPaint(); L.last = performance.now(); },
-    slman: d => { const L = U.live; if (L.slow.busy) return; slOpen("subs", +d.id); }, lshout: () => { const L = U.live; if (L.m.done) return; if (sheets(L)) { slOpen("talk"); return; } L.menu = "talk"; reLive(); const x = $(".sheet .x"); if (x) x.focus(); },
-    ltalk: d => { const L = U.live, r = M.talk(L.m, L.side, d.k, 1); L.menu = null; L.last = performance.now(); L.Q.feed.push({ m: L.m.min, s: L.side, c: "you", h: `You: “${M.TALK[d.k][0].toLowerCase()}”`, t: r.t }); call(r.t, L.side); reLive(); }, lhalf: d => { const L = U.live; L.talk = Object.assign(M.talk(L.m, L.side, d.k), { b: L.brk }); const e = $(".htk"); if (e) e.outerHTML = halfTalk(); },
+    slman: d => slOpen("subs", +d.id), lshout: () => { const L = U.live; if (L.m.done) return; if (sheets(L)) { slOpen("talk"); return; } L.menu = "talk"; reLive(); const x = $(".sheet.lw"); if (x) x.focus({ preventScroll: true }); },
+    ltalk: d => { applyPlan(); const L = U.live, r = M.talk(L.m, L.side, d.k, 1); L.menu = null; L.last = performance.now(); L.Q.feed.push({ m: L.m.min, s: L.side, c: "you", h: `You: “${M.TALK[d.k][0].toLowerCase()}”`, t: r.t }); call(r.t, L.side); reLive(); }, lhalf: d => { const L = U.live; L.talk = Object.assign(M.talk(L.m, L.side, d.k), { b: L.brk }); const e = $(".htk"); if (e) e.outerHTML = halfTalk(); },
     snd: () => { SND.on = !SND.on; try { localStorage.setItem("opmgr-snd", SND.on ? "1" : "0"); } catch (e) { } root.querySelectorAll(".sndb").forEach(b => { b.outerHTML = sndBtn(); }); if (SND.on) SND.whistle(1); }
   });
 
@@ -6195,7 +6291,8 @@ const MCL = (() => {
     });
     if (P2D.busy()) { const c = $("#lmin"); if (c) { c.textContent = clock(m); c._h = null; } } else paintLive();
   }
-  function reLive() { const L = U.live, y = $(".sheet-in") ? $(".sheet-in").scrollTop : 0; const h = document.createElement("div"); h.innerHTML = liveView(); [...root.querySelectorAll(".lv>.veil,.lv>.sheet")].forEach(x => x.remove()); [...h.querySelectorAll(".lv>.veil,.lv>.sheet")].forEach(x => $(".lv").appendChild(x)); document.documentElement.classList.toggle("mg-lock", !!L.menu); const s = $(".sheet-in"); if (s) s.scrollTop = y; paintLive(); }
+  function reLive() { const L = U.live, y = $(".sheet-in") ? $(".sheet-in").scrollTop : 0, keep = {}, ae = document.activeElement, foc = ae && ae.closest && ae.closest(".sheet") && ae.dataset.a ? Object.assign({}, ae.dataset) : null; root.querySelectorAll(".lw [data-sc]").forEach(e => { keep[e.dataset.sc] = e.scrollTop; }); const h = document.createElement("div"); h.innerHTML = liveView(); [...root.querySelectorAll(".lv>.veil,.lv>.sheet")].forEach(x => x.remove()); [...h.querySelectorAll(".lv>.veil,.lv>.sheet")].forEach(x => $(".lv").appendChild(x)); document.documentElement.classList.toggle("mg-lock", !!L.menu); const s = $(".sheet-in"); if (s) s.scrollTop = y; root.querySelectorAll(".lw [data-sc]").forEach(e => { if (keep[e.dataset.sc]) e.scrollTop = keep[e.dataset.sc]; }); if (foc) { const b = [...root.querySelectorAll(".sheet [data-a]")].filter(e => Object.keys(foc).every(k => e.dataset[k] === foc[k]))[0]; if (b && !b.disabled) b.focus({ preventScroll: true }); } paintLive(); }
+  const redo = () => U.live ? reLive() : render();
   function paintLive() {
     const L = U.live; if (!L) return; const m = L.m, set = (id, h) => { const e = $(id); if (e && e._h !== h) { e._h = h; e.innerHTML = h; } }, T = m.t[L.side];
     paintHead(L); if (L.slow && !L.brk && !L.so) { slPaint(); return; }
@@ -6204,16 +6301,61 @@ const MCL = (() => {
     if (L.brk || L.so) return; set("#lquick", [[PLAN[0], "ment", "Attitude"]].map(([p, k, l]) => { const v = T.tac[k], n = p.o.length, ar = (d, x) => btn("ltac", `<svg viewBox="0 0 10 14" aria-hidden="true"><path d="${d < 0 ? "M8 1L2 7l6 6" : "M2 1l6 6-6 6"}"/></svg>`, { c: "ar", d: { k, v: Math.max(0, Math.min(n - 1, v + d)) }, off: v + d < 0 || v + d >= n, l: `${l}: ${x}` }); return `<div class="qk">${ar(-1, "less")}<div><span>${l}</span><b>${p.o[v]}</b></div>${ar(1, "more")}</div>`; }).join(""));
     P2D.edges(edges(m).filter(x => edgeLane(x) && Math.abs(x.v || 0) > 0).slice(0, 2).map(x => ({ side: x.side, lane: edgeLane(x) })));
   }
-  function benchView() {
-    const L = U.live, m = L.m, T = m.t[L.side], F = M.FORMATIONS[T.form], left = T.maxSubs - T.subs, off = L.off && T.on[L.off] && T.on[L.off].out == null ? L.off : null, tab = L.menu === "tac" ? "tac" : "subs"; let h = seg("lmenu", [["subs", "Substitutions"], ["tac", "Tactics"]].concat(L.brk ? [] : [["talk", "Shout"]]), L.menu === "talk" ? "talk" : tab, {}, "Show"); if (L.menu === "talk") return h + shoutView();
-    if (tab === "tac") return h + `<p class="mu">${m.min}', ${esc(cname(m.f.h))} ${L.shown[0]}–${L.shown[1]} ${esc(cname(m.f.a))}. Changes count from the next minute.</p>` + planList(T.tac, "ltac");
-    if (T.needSub) h += `<p class="note bad">${esc(pn(T.needSub))} is hurt and has to come off.</p>`;
-    h += `<p class="mu">${left ? `${plural(left, "substitution")} left.` : "You have used all your substitutions."}</p>`;
-    if (off) {
-      const o = T.on[off], pos = F[o.slot][0], cur = M.eff(pl(off), pos) - Math.max(0, 72 - o.st) * 0.22, b = T.bench.map(pl).filter(Boolean).sort((x, y) => M.eff(y, pos) - M.eff(x, pos));
-      return h + `<div class="hd"><h2>Who comes on for ${esc(pn(off))}?</h2>${T.needSub ? "" : btn("loff", "Someone else", { c: "tx", d: { id: "" } })}</div>${b.length && left ? `<div class="rows">${b.map(p => { const d = Math.round(M.eff(p, pos) - cur); return `<button type="button" class="pr" data-a="lon" data-id="${p.id}">${face(p, 36)}<span class="nm"><b>${esc(p.n)}</b><span>${cap(POSN[p.pos])}</span></span><i class="dl ${d > 0 ? "up" : d < 0 ? "dn" : ""}">${d > 0 ? "+" + d : d === 0 ? "same" : d}</i>${ratep(p)}</button>`; }).join("")}</div>` : `<p class="note">${left ? "Nobody is left on the bench." : "No substitutions left."} You play on with ten.</p>${T.needSub ? btn("lten", "Play on with ten", {}) : ""}`}`;
+  // ---------------- during the match: your line-up, the bench and the plan in one window ----------------
+  // What you do here is a plan (L.dr). It goes to the pitch when you go back to the match, so a wrong tap costs nothing.
+  const onNow = T => M.onPitch(T);
+  function newPlan() {
+    const L = U.live, T = L.m.t[L.side], on = onNow(T), i = L.off ? T.slots.indexOf(L.off) : -1, j = L.off ? T.bench.indexOf(L.off) : -1;
+    L.dr = { tid: T.tid, form: T.form, xi: T.slots.map(id => id && on.includes(id) ? id : null), bench: T.bench.slice(), inst: Object.assign({}, T.inst), setp: T.setp, tac: T.tac, by: {} }; L.d0 = JSON.stringify([L.dr.form, L.dr.xi, L.dr.inst]);
+    U.sel = i >= 0 && on.includes(L.off) ? { k: "xi", i } : j >= 0 ? { k: "bench", i: j } : null; L.off = null; return L.dr;
+  }
+  const planChanged = () => { const L = U.live, D = L && L.dr; return !!D && JSON.stringify([D.form, D.xi, D.inst]) !== L.d0; };
+  const coming = (D, T) => { const on = onNow(T); return D.xi.filter(id => id && !on.includes(id)); };
+  function liveSwap(a, b) {
+    const L = U.live, T = L.m.t[L.side], D = L.dr, on = onNow(T), F = M.shape11(D.form), nm = id => pn(id), stay = "Your goalkeeper stays in goal.";
+    if (b.k === "to") { if (a.k === "xi") moveIn(D, a.i, b.i); else toast("Put him in the place of somebody on the pitch first."); return; }
+    if (a.k === "bench" && b.k === "bench") return;
+    if (a.k === "xi" && b.k === "xi") {
+      const g = [a.i, b.i].filter(i => F[i][0] === "GK")[0]; if (g != null && D.xi[g] && pl(D.xi[g]).pos === "GK") { toast(stay); return; }
+      const x = D.xi[a.i], y = D.xi[b.i], r = D.inst[a.i], q = D.inst[b.i], keep = (i, v) => { if (v && (INST[F[i][0]] || []).includes(v)) D.inst[i] = v; else delete D.inst[i]; }; if (!x && !y) return;
+      D.xi[a.i] = y; D.xi[b.i] = x; keep(a.i, q); keep(b.i, r); toast(x && y ? `${nm(x)} and ${nm(y)} swap places.` : `${nm(x || y)} plays ${POSN[F[x ? b.i : a.i][0]]}.`); return;
     }
-    return h + `<h2>Who comes off?</h2><div class="rows">${T.slots.map((id, i) => { const o = id && T.on[id]; if (!o || o.out != null) return ""; const p = pl(id); return `<button type="button" class="pr" data-a="loff" data-id="${id}"${left && !m.done ? "" : " disabled"}>${face(p, 36)}<span class="nm"><b>${esc(p.n)}</b><span>${cap(POSN[F[i][0]])}${o.yc ? ", booked" : ""}${o.st < 55 ? ", tired" : ""}</span></span>${energy(o.st)}${mrate(M.playerRating(m, L.side, id))}</button>`; }).join("")}</div>`;
+    const i = a.k === "xi" ? a.i : b.i, k = a.k === "bench" ? a.i : b.i, off = D.xi[i], id = D.bench[k]; if (!id) return;
+    if (!off) { toast("That place stays open: you are a man short. Take somebody off first."); return; }
+    const gk = F[i][0] === "GK", isG = pl(id).pos === "GK"; if (isG && !gk) { toast(`${nm(id)} is a goalkeeper.`); return; } if (gk && !isG && D.bench.some(x => pl(x).pos === "GK")) { toast("Only a goalkeeper can take that place."); return; }
+    const nx = D.xi.slice(); nx[i] = id; const n = nx.filter(x => x && !on.includes(x)).length, left = T.maxSubs - T.subs; if (n > left) { toast(left ? `You have ${plural(left, "substitution")} left, and they are all in this plan.` : "You have used all your substitutions."); return; }
+    D.xi = nx; D.bench[k] = off; D.by[id] = on.includes(off) ? off : D.by[off]; toast(on.includes(id) ? `${nm(id)} stays on.` : `${nm(id)} for ${nm(D.by[id] || off)}.`);
+  }
+  function liveShape(v) {  // another shape with the men who are on
+    const L = U.live, D = L.dr, F0 = M.shape11(D.form), F = M.shape11(v), ids = D.xi.filter(Boolean), had = {}; D.xi.forEach((id, i) => { if (id && D.inst[i]) had[id] = D.inst[i]; }); void F0;
+    const xi = ids.length < 11 ? M.ten(ids, v) : M.reseat(ids, v); D.form = v; D.xi = xi.map(x => x || null); D.inst = {}; D.xi.forEach((id, i) => { if (id && had[id] && (INST[F[i][0]] || []).includes(had[id])) D.inst[i] = had[id]; });
+    const odd = D.xi.filter((id, i) => id && M.penFor(pl(id), F[i][0]) >= 6).length; toast(odd ? `${M.shapeName(v)}. ${plural(odd, "man", "men")} out of position.` : `${M.shapeName(v)}.`);
+  }
+  function applyPlan(ten) {  // back to the match: everything you changed happens now, and counts for this match only
+    const L = U.live, m = L.m, T = m.t[L.side], D = L.dr; if (!D) return; const ch = planChanged(); L.dr = null; U.sel = null; if (m.done || !ch && !ten) return;
+    let keep = -1; if (ten && T.needSub) { const id = T.needSub; keep = T.on[id].slot; T.on[id].out = m.min; T.needSub = null; T.dirty = true; D.xi = D.xi.map(x => x === id ? null : x); if (M.slotPos(T, keep) !== "GK") keep = -1; }
+    const on = onNow(T), ins = coming(D, T), outs = on.filter(id => !D.xi.includes(id)), subs = []; ins.forEach(id => { const k = outs.indexOf(D.by[id]); if (k >= 0) subs.push([outs.splice(k, 1)[0], id]); }); ins.forEach(id => { if (!subs.some(x => x[1] === id) && outs.length) subs.push([outs.shift(), id]); });
+    const r = M.rearrange(m, L.side, { form: D.form, slots: D.xi, inst: D.inst, subs }); if (keep >= 0) M.newKeeper(m, L.side, D.xi.indexOf(null) >= 0 ? T.slots.indexOf(null) : keep); r.subs.forEach(e => push(e, m));
+    if (r.form) { L.Q.feed.push({ m: m.min, s: L.side, c: "you", h: "Your call:", t: `${cname(T.tid)} now play ${M.shapeName(T.form)}.` }); call(`${cname(T.tid)} switch to ${M.shapeName(T.form)}`, L.side); }
+    P2D.sync(); L.wait = Math.max(L.wait || 0, 700); L.last = performance.now(); setTimeout(keepLive, 0);
+  }
+  function benchRow(p, i, o) {  // a man beside the pitch: how fit he is, and what he would add in the place you picked
+    const s = U.sel && U.sel.k === "bench" && U.sel.i === i; return `<button type="button" class="pr${s ? " on" : ""}${o.off ? " leaving" : ""}${o.fit ? " fit" : ""}" data-a="pick" data-k="bench" data-i="${i}" data-drag="bench:${i}" data-drop="bench:${i}">${face(p, 34)}<span class="nm"><b>${esc(short(p.n))}</b><span>${o.off ? "Coming off" : posn(p)}</span></span>${o.d != null ? `<i class="dl ${o.d > 0 ? "up" : o.d < 0 ? "dn" : ""}">${o.d > 0 ? "+" + o.d : o.d === 0 ? "=" : "−" + -o.d}</i>` : ""}${energy(o.st)}${ratep(p)}</button>`;
+  }
+  function benchView() {
+    const L = U.live, m = L.m, T = m.t[L.side], D = L.dr || newPlan(), F = M.shape11(D.form), on = onNow(T), tab = L.menu === "tac" || L.menu === "talk" ? L.menu : "subs", left = T.maxSubs - T.subs - coming(D, T).length, sel = U.sel, st = p => T.on[p.id] && T.on[p.id].out == null ? T.on[p.id].st : p.fit;
+    const worth = (p, pos) => M.eff(p, pos) - Math.max(0, 72 - st(p)) * 0.22, lv = p => { const o = T.on[p.id]; return o && o.out == null ? { st: o.st, rt: M.playerRating(m, L.side, p.id), yc: o.yc, hurt: T.needSub === p.id } : { st: p.fit, on: 1 }; };
+    const sp = sel && sel.k === "xi" ? pl(D.xi[sel.i]) : null, pos = sel && sel.k === "xi" ? F[sel.i][0] : "", other = sel && sel.k === "bench" ? pl(D.bench[sel.i]) : null, ch = planChanged(), hurt = T.needSub && D.xi.includes(T.needSub) ? T.needSub : 0;
+    let panel = "";
+    if (tab === "tac") panel = `<p class="mu">Changes count from the next minute.</p>${planList(T.tac, "ltac")}`; else if (tab === "talk") panel = shoutView();
+    else {
+      const cur = sp ? worth(sp, pos) : 40, B = D.bench.map((id, i) => { const p = pl(id); return p && { p, i, off: on.includes(id), st: st(p), d: pos && (pos === "GK") === (p.pos === "GK") ? Math.round(worth(p, pos) - cur) : null, fit: pos && M.penFor(p, pos) <= 4 }; }).filter(Boolean); if (pos) B.sort((a, b) => a.off - b.off || (b.d == null ? -99 : b.d) - (a.d == null ? -99 : a.d));
+      panel = (sel ? `<div class="pickbar"><p>${sp ? `<b>${esc(short(sp.n))}</b>: tap who comes on, a teammate, or a dashed place.` : other ? `Who makes way for <b>${esc(short(other.n))}</b>?` : `Tap who has to play ${POSN[pos]}.`}</p>${btn("unpick", "Cancel", { c: "tx" })}</div>` : hurt ? "" : `<p class="mu lwt">Tap or drag a player to swap him, move him or take him off.</p>`)
+        + (hurt ? `<p class="note bad">${esc(pn(hurt))} is hurt and has to come off. ${btn("lten", "Play on with ten", { c: "tx" })}</p>` : "")
+        + `<h3>Bench<small>${left ? plural(left, "substitution") + " left" : "No substitutions left"}</small></h3><div class="rows">${B.map(x => benchRow(x.p, x.i, x)).join("")}</div>${T.used.length ? `<p class="mu gone">Already off: ${esc(list(T.used.map(id => surname(id))))}.</p>` : ""}`;
+    }
+    return `<header class="lwh"><p><b>${esc(clock(m))}</b><span>${esc(cname(m.f.h))} <strong>${L.shown[0]}–${L.shown[1]}</strong> ${esc(cname(m.f.a))}</span></p>${ch ? btn("lundo", "Undo", { c: "b2" }) : ""}${btn("lresume", ch ? "Confirm" : "Back to the match", { c: "b lwx" })}</header>
+      <div class="team"><section class="pn pit"><div class="tbar"><label class="f row"><span>Shape</span><select data-k="form">${shapeOpts(D.form)}</select></label><p class="avg">Team <b>${avgXI(D.xi)}</b></p></div>${board({ form: D.form, slots: D.xi, tid: D.tid, live: lv })}</section><section class="pn sidep"><div class="stabs">${seg("lmenu", [["subs", "Bench"], ["tac", "Tactics"]].concat(L.brk ? [] : [["talk", "Shout"]]), tab, {}, "Show")}</div><div class="pb" data-sc="lw-${tab}">${panel}</div></section></div>`;
   }
   function settle(m, Q) {  // the final whistle: result, tables, form
     const S = M.S; M.finishMatch(m); const f = m.f;
@@ -6329,7 +6471,7 @@ const MCL = (() => {
     player: d => { U.arm = null; sheet(pn(d.id), () => playerSheet(+d.id), { wide: 1 }); }, club: d => sheet(cname(d.id), () => clubSheet(d.id)), hseason: d => sheet(comp(d.v), () => hseasonSheet(+d.i, d.v)), scout: d => sheet("Report on " + cname(d.id), () => scoutSheet(d.id), { wide: 1 }), rep: d => sheet("Match report", () => repSheet(+d.id), { wide: 1 }), mail: d => openMail(+d.id), review: d => { U.review = { i: +d.i }; U.sheet = null; render(true); }, endreview: () => { U.review = null; U.tab = "today"; render(true); },
     share: d => openShare(d.v), sharego: () => { navigator.share({ files: [new File([U.card.b], "overplay-career-mode.png", { type: "image/png" })] }).catch(() => { }); },
     // team
-    pick: d => pickTok(d.k, +d.i), unpick: () => { U.sel = null; render(); }, side: d => { U.side = d.v; render(); }, best: () => { change(A => { const l = M.pickLineup(A.tid, A.form); A.xi = l.slots; A.bench = l.bench.slice(0, 9); }); U.sel = null; toast("Strongest side picked."); render(); },
+    pick: d => pickTok(d.k, d.k === "to" ? d.i : +d.i), unpick: () => { U.sel = null; redo(); }, side: d => { U.side = d.v; render(); }, best: () => { change(A => { const l = M.pickLineup(A.tid, A.form); A.xi = l.slots; A.bench = l.bench.slice(0, 9); }); U.sel = null; toast("Strongest side picked."); render(); },
     tac: d => { planK = d.k; change(A => setTac(A.tac, d.k, d.v)); render(); }, useplan: () => { const f = M.userFxToday() || M.nextUserFx(), R = scout(oppOf(f, M.S.user.tid)); if (R.plan) { change(A => ["ment", "press", "width", "tempo", "line", "lane"].forEach(k => { if (R.plan[k] != null) A.tac[k] = R.plan[k]; })); toast(U.pre ? "Plan changed for this match." : "Plan changed."); } render(); },
     inst: d => { change(A => { A.inst = A.inst || {}; if (d.v) A.inst[+d.i] = d.v; else delete A.inst[+d.i]; }); render(); }, rest: d => { const inn = [], nf = M.nextUserFx(); fixUser(); change(A => { String(d.v).split(",").forEach(x => { const [i, id] = x.split(":").map(Number), o = A.xi[i], bi = A.bench.indexOf(id); if (A.xi.includes(id) || !pl(id)) return; if (bi >= 0) A.bench[bi] = o; A.xi[i] = id; inn.push(short(pn(id))); }); A.bench = A.bench.filter(Boolean); }, nf ? nf.d : 0); toast(`${list(inn)} ${inn.length > 1 ? "start" : "starts"} the next match only.`); render(); }, doswap: d => { fixUser(); const id = +d.id; let o; change(A => { o = A.xi[+d.i]; const bi = A.bench.indexOf(id), xi = A.xi.indexOf(id); if (xi >= 0) A.xi[xi] = o; else if (bi >= 0) A.bench[bi] = o; A.xi[+d.i] = id; A.bench = A.bench.filter(Boolean); }); toast(`${pn(id)} starts${o ? (M.available(pl(o)) ? " instead of " : " until he can play again, for ") + pn(o) : ""}.`); render(); },
     sqf: d => { U.sq.f = d.v; render(); }, sqs: d => { const s = U.sq; if (s.sort === d.k) s.dir *= -1; else { s.sort = d.k; s.dir = 1; } render(); },
@@ -6351,9 +6493,9 @@ const MCL = (() => {
     postdone: () => { U.post = null; U.tab = "today"; render(true); },
     lx2: () => { const L = U.live; L.sp = L.sp === 2 ? 1 : 2; try { localStorage.setItem("opmgr-x", L.sp); } catch (e) { } const b = $(".lx2"); if (b) { b.innerHTML = "<span>Speed&nbsp;</span>" + L.sp + "×"; b.setAttribute("aria-pressed", L.sp === 2); b.setAttribute("aria-label", "Speed, now " + L.sp + "×"); } },
     lmode: d => { const L = U.live; L.mode = d.v; try { localStorage.setItem("opmgr-speed", d.v); } catch (e) { } press("lmode", d.v); P2D.mode(d.v); L.acc = 0; const sl = $(".spd select"); if (sl) sl.value = d.v; }, lpanel: d => { U.live.panel = d.v; $(".lv").dataset.panel = d.v; press("lpanel", d.v); paintLive(); }, lpause: () => { U.live.pause = !U.live.pause; paintLive(); },
-    lchange: () => { const L = U.live; if (L.m.done) return; if (sheets(L)) { slOpen("subs"); return; } L.menu = "subs"; L.off = null; P2D.flush(); reLive(); const x = $(".sheet .x"); if (x) x.focus(); }, lmenu: d => { U.live.menu = d.v; reLive(); }, loff: d => { U.live.off = d.id ? +d.id : null; reLive(); },
-    lon: d => { const L = U.live, off = L.off, hurt = L.m.t[L.side].needSub === off; if (M.sub(L.m, L.side, off, +d.id)) { if (hurt) { L.menu = null; L.wait = 700; L.last = performance.now(); } push(L.m._subEv, L.m); P2D.sync(); L.off = null; toast(`${pn(d.id)} on, ${pn(off)} off.`); } reLive(); }, lten: () => { const L = U.live, T = L.m.t[L.side]; if (T.needSub) { T.on[T.needSub].out = L.m.min; T.needSub = null; T.dirty = true; P2D.sync(); } L.menu = null; if (L.brk) render(); else reLive(); },
-    lresume: () => { const L = U.live; if (L.m.t[L.side].needSub) { toast("Choose who comes on first."); return; } L.menu = null; L.last = performance.now(); if (L.brk) { render(); return; } reLive(); const b = $('[data-a="lchange"]'); if (b) b.focus(); },
+    lchange: d => { const L = U.live; if (L.m.done) return; if (sheets(L)) { slOpen("subs", d && d.id ? +d.id : 0); return; } L.menu = "subs"; L.off = null; P2D.flush(); reLive(); const x = $(".sheet.lw"); if (x) x.focus({ preventScroll: true }); }, lmenu: d => { U.live.menu = d.v; reLive(); },
+    lten: () => { const L = U.live; applyPlan(1); L.menu = null; if (L.brk) render(); else reLive(); }, lundo: () => { U.live.dr = null; newPlan(); U.sel = null; const T = U.live.m.t[U.live.side]; if (T.needSub) U.sel = { k: "xi", i: T.slots.indexOf(T.needSub) }; reLive(); },
+    lresume: () => { const L = U.live, T = L.m.t[L.side]; if (T.needSub && (!L.dr || L.dr.xi.includes(T.needSub))) { toast("Choose who comes on first."); return; } applyPlan(); L.menu = null; L.last = performance.now(); if (L.brk) { render(); return; } reLive(); const b = $('[data-a="lchange"]'); if (b) b.focus(); },
     ltac: d => { const L = U.live, T = L.m.t[L.side], r = PLAN.filter(x => x.k === d.k)[0]; if (L.m.done) return; planK = d.k; setTac(T.tac, d.k, d.v); T.dirty = true; if (T.base) T.base = Object.assign({}, T.tac); T.lastC = r.x[(r.v || r.o.map((_, i) => i)).findIndex(v => String(v) === d.v)]; if (L.menu) reLive(); else paintLive(); },
     lend: () => finishLive(), lshape: () => { const L = U.live; L.lines = L.lines ? 0 : 1; P2D.shapes(!!L.lines); const b = $(".lsh"); if (b) b.setAttribute("aria-pressed", !!L.lines); },
     ptab: d => { U.pt = U.pt || {}; U.pt[d.p] = d.v; root.querySelectorAll(`.panes[data-id="${d.p}"]>.pn`).forEach(e => e.classList.toggle("on", e.dataset.p === d.v)); root.querySelectorAll(`[data-a=ptab][data-p="${d.p}"]`).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === d.v)); }, nw: d => { U.nw = +d.v; const e = $("#nws"); if (e) e.innerHTML = newsInner(tops(4)); }, news: d => { U.newsf = "all"; U.nsel = +d.v; U.tab = "fixtures"; U.sub.fixtures = "news"; render(true); }, nsel: d => { U.nsel = +d.v; render(); }, tpos: d => { U.tpos = d.v; render(); }, prs: d => { U.prs = d.v; render(); }, flt: () => { U.flt = !U.flt; render(); }, ptb: d => { U.ptb = d.v; render(); },
@@ -6380,14 +6522,14 @@ const MCL = (() => {
   }
   const newShape = v => change(A => shapeIn(A, v));
   function shapeIn(A, v) {  // the same eleven in another shape; a role stays with the man if his new place knows it
-    const F0 = M.FORMATIONS[A.form], F = M.FORMATIONS[v], had = {}; (A.xi || []).slice(0, 11).forEach((id, i) => { if (id && A.inst && A.inst[i]) had[id] = A.inst[i]; });
+    const F = M.shape11(v), had = {}; (A.xi || []).slice(0, 11).forEach((id, i) => { if (id && A.inst && A.inst[i]) had[id] = A.inst[i]; });
     const xi = M.reseat((A.xi || []).slice(0, 11), v), inst = {}; xi.forEach((id, i) => { if (id && had[id] && (INST[F[i][0]] || []).includes(had[id])) inst[i] = had[id]; });
-    A.form = v; A.xi = xi; A.inst = inst; const odd = xi.filter((id, i) => id && M.penFor(pl(id), F[i][0]) >= 6).length; void F0; toast(odd ? `Same players in a ${v}. ${plural(odd, "man", "men")} out of position.` : `Same players in a ${v}.`);
+    A.form = v; A.xi = xi; A.inst = inst; const odd = xi.filter((id, i) => id && M.penFor(pl(id), F[i][0]) >= 6).length; toast(odd ? `Same players in a ${M.shapeName(v)}. ${plural(odd, "man", "men")} out of position.` : `Same players in a ${M.shapeName(v)}.`);
   }
-  function pickTok(k, i) { if (U.sel && U.sel.k === k && U.sel.i === i) { U.sel = null; render(); return; } if (!U.sel || (U.sel.k === "res" && k === "res")) { if (getSlot(k, i) || k === "xi") { U.sel = { k, i }; if (k === "xi" && U.side === "plan") U.side = "men"; } render(); if (k === "xi") { const e = $(".sidep .pb"); if (e) e.scrollTop = 0; } return; } swap(U.sel, { k, i }); U.sel = null; render(); }
+  function pickTok(k, i) { if (k === "to") { if (U.sel) swap(U.sel, { k, i }); U.sel = null; redo(); return; } if (U.sel && U.sel.k === k && U.sel.i === i) { U.sel = null; redo(); return; } if (!U.sel || (U.sel.k === "res" && k === "res") || U.live && U.sel.k === "bench" && k === "bench") { if (getSlot(k, i) || k === "xi") { U.sel = { k, i }; if (k === "xi" && U.side === "plan") U.side = "men"; if (U.live) U.live.menu = "subs"; } redo(); if (k === "xi") { const e = $(".sidep .pb"); if (e) e.scrollTop = 0; } return; } swap(U.sel, { k, i }); U.sel = null; redo(); }
   function onChange(e) {
     const t = e.target, k = t.dataset.k, S = M.S; if (!k) return; const v = t.value; if (k === "lmode") return ACT.lmode({ v });
-    if (k === "nlg") { NC.lg = v; NC.q = ""; render(); } else if (k === "form") { newShape(v); U.sel = null; render(); }
+    if (k === "nlg") { NC.lg = v; NC.q = ""; render(); } else if (k === "form") { if (U.live) { if (U.live.dr) liveShape(v); } else newShape(v); U.sel = null; redo(); }
     else if (k === "setp") change(A => { A.setp = A.setp || {}; A.setp[t.dataset.s] = v ? +v : null; });
     else if (/^t(fee|buy|ask|w)$/.test(k)) { const x = parseSum(v), T = U.talk, q = k.slice(1); if (x != null) T[q] = q !== "w" && x < 1000 ? x * 1e6 : x; render(); } else if (k === "inst") change(A => { A.inst = A.inst || {}; if (v) A.inst[+t.dataset.i] = v; else delete A.inst[+t.dataset.i]; });
     else if (k === "mshow" || k === "mst") { U.mk[k.slice(1)] = v; U.mk.sort = ""; U.mk.n = 25; render(); } else if (k === "mmin") { U.mk.omin = +v; U.mk.n = 25; render(); } else if (k === "repf") { U.repf = v; render(); }
@@ -6398,7 +6540,7 @@ const MCL = (() => {
   let typing = 0;
   function onInput(e) { const k = e.target.dataset.k; if (k === "mv" && U.mv) { U.mv.d = +e.target.value; mvNow().forEach((x, i) => { const n = $(`[data-mv="${i}"]`); if (n) n.textContent = x; }); const b = $('[data-a="mvdo"]'); if (b) b.disabled = !U.mv.d; return; } if (k !== "q" && k !== "nq") return; const v = e.target.value; clearTimeout(typing); typing = setTimeout(() => { if (k === "q") { U.mk.q = v; U.mk.n = 25; const f = $("#found"); if (f) { f.innerHTML = foundView(); press("preset", v ? "" : U.mk.preset); } } else { NC.q = v; const el = document.activeElement, p = el && el.selectionStart; render(); const i = $('[data-k="nq"]'); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange(p, p); } } }, 160); }
   function onKey(e) {
-    if (e.key === "Escape") { if (U.live && U.live.menu) ACT.lresume(); else if (U.live) return; else if (U.sheet) closeSheet(); else if (U.sel) ACT.unpick(); else if (U.pre && U.mday) ACT.mdback(); else if (U.pre) ACT.preback(); else if (U.screen === "game" && !U.live && !U.post && !U.review && M.S.user && U.tab !== "today" && !/^(INPUT|SELECT)$/.test(e.target.tagName)) ACT.tab({ t: "today" }); return; }
+    if (e.key === "Escape") { if (U.live && U.live.menu) { if (U.sel) ACT.unpick(); else ACT.lresume(); } else if (U.live) return; else if (U.sheet) closeSheet(); else if (U.sel) ACT.unpick(); else if (U.pre && U.mday) ACT.mdback(); else if (U.pre) ACT.preback(); else if (U.screen === "game" && !U.live && !U.post && !U.review && M.S.user && U.tab !== "today" && !/^(INPUT|SELECT)$/.test(e.target.tagName)) ACT.tab({ t: "today" }); return; }
     if (repKey(e)) { e.preventDefault(); return; }
     if (/^Arrow/.test(e.key) && U.screen === "game" && arrows(e)) { e.preventDefault(); return; }
     if (e.key === "Enter" && e.target.id === "nm") { e.preventDefault(); create(); return; }
@@ -6409,14 +6551,15 @@ const MCL = (() => {
   // drag a player onto another: mouse at once, finger after a short hold so the page still scrolls
   const drag = { moved: false };
   function dragDown(e) {
-    const s = e.target.closest("[data-drag]"); drag.moved = false; if (!s || e.button > 0 || U.live) return; const x0 = e.clientX, y0 = e.clientY, touch = e.pointerType !== "mouse"; let on = !touch, g = null, over = null, hold = touch ? setTimeout(() => { on = true; begin(x0, y0); }, 220) : 0;
-    const begin = (x, y) => { drag.moved = true; g = s.cloneNode(true); g.removeAttribute("data-a"); g.className += " ghost"; const r = s.getBoundingClientRect(); g.style.cssText = `position:fixed;left:0;top:0;width:${Math.min(r.width, 260)}px;margin:0;pointer-events:none;z-index:90`; g._w = Math.min(r.width, 260); g._h = r.height; root.appendChild(g); s.classList.add("lift"); at(x, y); };
+    const s = e.target.closest("[data-drag]"); drag.moved = false; if (!s || e.button > 0 || U.live && !U.live.dr) return; const x0 = e.clientX, y0 = e.clientY, touch = e.pointerType !== "mouse"; let on = !touch, g = null, over = null, hold = touch ? setTimeout(() => { on = true; begin(x0, y0); }, 220) : 0;
+    const begin = (x, y) => { drag.moved = true; g = s.cloneNode(true); g.removeAttribute("data-a"); g.className += " ghost"; const r = s.getBoundingClientRect(); g.style.cssText = `position:fixed;left:0;top:0;width:${Math.min(r.width, 260)}px;margin:0;pointer-events:none;z-index:90`; g._w = Math.min(r.width, 260); g._h = r.height; root.appendChild(g); s.classList.add("lift"); const q = s.dataset.drag.split(":"), B = $(".board:not(.quiet)"); if (B && q[0] === "xi") { const A = TM(), F = M.shape11(A.form), l = F.map(z => z[0]); if (l[+q[1]] !== "GK") { B.querySelectorAll(".spot").forEach(z => { const p = z.dataset.i; z.classList.toggle("off", l[+q[1]] === p || !!M.shapeFault(l.map((a, j) => j === +q[1] ? p : a))); }); B.classList.add("moving"); } } at(x, y); };
     const at = (x, y) => { g.style.transform = `translate(${x - g._w / 2}px,${y - g._h / 2}px)`; const o = document.elementFromPoint(x, y), t = o && o.closest("[data-drop]"); if (over && over !== t) over.classList.remove("over"); over = t && t !== s ? t : null; if (over) over.classList.add("over"); };
     const mv = ev => { if (!on) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) > 8) up(ev); return; } if (!g) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 6) return; begin(ev.clientX, ev.clientY); } at(ev.clientX, ev.clientY); }, tm = ev => { if (g) ev.preventDefault(); };
-    const up = ev => { clearTimeout(hold); document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up); document.removeEventListener("touchmove", tm); if (g) { g.remove(); s.classList.remove("lift"); if (over && ev.type === "pointerup") { const a = s.dataset.drag.split(":"), b = over.dataset.drop.split(":"); swap({ k: a[0], i: +a[1] }, { k: b[0], i: +b[1] }); U.sel = null; } render(); setTimeout(() => { drag.moved = false; }, 60); } };
+    const up = ev => { clearTimeout(hold); document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up); document.removeEventListener("touchmove", tm); if (g) { g.remove(); s.classList.remove("lift"); if (over && ev.type === "pointerup") { const a = s.dataset.drag.split(":"), b = over.dataset.drop.split(":"); swap({ k: a[0], i: +a[1] }, { k: b[0], i: b[0] === "to" ? b[1] : +b[1] }); U.sel = null; } redo(); setTimeout(() => { drag.moved = false; }, 60); } };
     document.addEventListener("pointermove", mv); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up); document.addEventListener("touchmove", tm, { passive: false });
   }
 
+  document.addEventListener("dragstart", e => { if (e.target.closest && e.target.closest("#mg [data-drag]")) e.preventDefault(); });  // the man moves, not his photo
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && M.S && U.screen === "game") { if (U.live) { keepLive(); cloudSoon(1); } else saveNow().then(() => cloudSoon(1)); } });
   window.addEventListener("online", () => { if (CL.next) cloudSoon(1); });
   window.addEventListener("pagehide", () => { if (!M.S || U.screen !== "game") return; if (U.live) keepLive(); else saveNow(); });

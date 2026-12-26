@@ -978,9 +978,32 @@ html:has(#mg.stt) body{background:#090617}
 @media (max-width:1180px) and (min-width:761px){#mg.app .mkt p{display:none}#mg .hero h2{font-size:25px;margin-bottom:4px}#mg .hx{padding:8px 0 10px}#mg .hx p{font-size:14px;line-height:1.4}#mg .hv span:last-child{display:none}#mg .ho{font-size:52px;padding:10px 14px 0 0}#mg .win2 .ho{padding-right:60px}}
 @media (max-width:900px) and (min-width:761px){#mg.app .bar .gtabs button{font:600 14.5px Inter,system-ui,sans-serif;padding:0 8px}#mg.app .bar .when span{display:none}#mg.app .bar .clb{display:none}#mg.app .hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.7fr) minmax(0,1fr);grid-template-areas:"hm nws" "hm brd"}#mg.app .hub .stand{display:none}#mg .hm{padding-right:14px!important}#mg .hg{flex-wrap:wrap}#mg.app .hgo{flex:1 1 100%}#mg .hg .b2{flex:1}#mg.app .mk2 th:last-child,#mg.app .mk2 td:last-child{display:none}#mg .hero{--p:104px!important;gap:10px}#mg .hero h2{font-size:21px}#mg .ho{font-size:40px;padding-right:10px}#mg .six{grid-template-columns:repeat(3,1fr)}#mg .lp{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
 
+/* moving a man in the line-up: the places that are open */
+#mg.app .spot{display:none;position:absolute;transform:translate(-50%,-50%);width:clamp(32px,min(7.4cqh,10cqw),46px);height:clamp(32px,min(7.4cqh,10cqw),46px);border:2px dashed rgba(255,255,255,.62);border-radius:50%;place-items:center;font-size:clamp(11px,min(2.3cqh,3cqw),13px);font-weight:700;line-height:1;color:#fff;background:rgba(7,5,26,.3);padding:0;z-index:1}
+#mg.app .moving .spot{display:grid}#mg.app .moving .spot.off{display:none}#mg.app .spot:hover,#mg.app .spot.over,#mg.app .spot:focus-visible{background:var(--lav);border-color:var(--lav);border-style:solid;color:#0b0720}
+#mg.app .tk{z-index:2}#mg.app .tk.over{z-index:3}#mg.app .tk.over .opf-fc,#mg.app .tk.over .noph{box-shadow:0 0 0 4px var(--lav)}#mg.app .tk.over b:not(.nb):not(.mrt){background:var(--lav);color:#0b0720}
+/* the line-up during a match */
+#mg.app .lw{--paper:#15102b;--ink:#fff;--mute:#b3aacf;--line:rgba(255,255,255,.1);--soft:rgba(255,255,255,.08);--purple:#4b2c94;--tp:#cbbcff;--good:#5fdc9c;--warn:#ffcf5c;--bad:#ff8088;--clubi:var(--clubn);--w0:rgba(255,255,255,.05);--w1:rgba(255,255,255,.075);--w2:rgba(255,255,255,.1);--h0:transparent;--i0:#fff;--i1:#b3aacf;--l0:rgba(255,255,255,.12);color:#fff;color-scheme:dark}
+#mg.app .sheet.lw{width:min(1240px,calc(100vw - 24px));height:min(860px,calc(100dvh - 24px));max-height:none;background:radial-gradient(95% 130% at 100% 0,color-mix(in srgb,var(--club) 50%,#090617) 0,color-mix(in srgb,var(--club) 16%,#090617) 46%,#090617 80%);box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.14)}
+#mg.app .lw .sheet-in{padding:0 16px 16px;gap:12px;flex:1;min-height:0;overflow:hidden}#mg.app .lw .sheet-in>.team{flex:1 1 auto}
+#mg .lwh{display:flex;align-items:center;gap:12px;min-height:64px;border-bottom:1px solid rgba(255,255,255,.12);margin:0 -16px;padding:0 16px}#mg .lwh p{flex:1;min-width:0;display:flex;align-items:baseline;gap:14px;font-size:17px;white-space:nowrap;overflow:hidden}#mg .lwh p b{font:400 26px/1.2 Anton,Impact,sans-serif}#mg .lwh p span{overflow:hidden;text-overflow:ellipsis;color:#d8d0ee}#mg .lwh p strong{color:#fff;font-size:19px;margin:0 6px}
+#mg.app .lw .b{background:var(--lav);color:#0b0720;border-radius:3px;font-weight:700}#mg.app .lw .b:hover{background:#fff}#mg.app .lw .b2{border-radius:3px;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.34)}#mg.app .lw .b2:hover{box-shadow:inset 0 0 0 1.5px #fff}#mg.app .lw select option{background:#15102b;color:#fff}
+#mg.app .lw .note.bad{background:rgba(255,128,136,.15);color:#ffb3b8}#mg.app .lw .note .tx{color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:36px;padding:0}#mg .lw .mu{color:#b3aacf;font-size:14.5px}#mg .lw .lwt{padding:10px 0 0;margin:0}#mg .lw .gone{margin:10px 0 0}
+#mg.app .lw .sidep h3{display:flex;justify-content:space-between;align-items:baseline;color:#fff;font-size:15px}#mg .lw .sidep h3 small{color:#d8d0ee;font-size:14px;margin:0}#mg.app .lw .sidep .pb>h2{font-size:19px;margin:12px 0 4px}
+#mg .lw .leaving .nm b,#mg .lw .leaving .opf-fc,#mg .lw .leaving .rp{opacity:.55}#mg .lw .leaving .nm span{color:#ff9aa0}#mg .lw .dl{color:#cfc6ec}#mg .lw i.up{color:#6fdca6}#mg .lw i.dn{color:#ff9aa0}#mg .lw .pr.fit{background:rgba(111,220,166,.09)}
+#mg.app .tk .fb2 .mrt{position:absolute;right:-12px;bottom:3px;margin:0;padding:0 4px;min-width:0;font-size:clamp(11px,min(2.7cqh,3.6cqw),15px);line-height:1.3;border-radius:2px;background:#5a5078;color:#fff;box-shadow:0 0 0 1.5px #fff;z-index:3}#mg.app .tk .fb2 .mrt.g{background:#0e7a45}#mg.app .tk .fb2 .mrt.y{background:#a26a0c}#mg.app .tk .fb2 .mrt.r{background:#8d2130}
+#mg.app .tk .fb2 .yc{position:absolute;left:-9px;top:1px;width:9px;height:13px;border-radius:1px;background:#f2c230;box-shadow:0 0 0 1.5px #07051a;z-index:3}#mg.app .tk .fb2 .cmg{position:absolute;left:-14px;bottom:3px;font-style:normal;font-weight:800;font-size:12px;line-height:17px;padding:0 5px;background:#5fdc9c;color:#07051a;border-radius:2px;z-index:3}
+@media (max-width:760px){#mg.app .sheet.lw{width:100vw;height:100dvh;border-radius:0}#mg.app .lw .sheet-in{padding:0 8px 8px;gap:6px}#mg .lwh{min-height:52px;margin:0 -8px;padding:0 10px;gap:8px}#mg .lwh p{gap:8px;font-size:14px}#mg .lwh p b{font-size:20px}#mg .lwh p strong{font-size:16px;margin:0 3px}#mg.app .lwh .b,#mg.app .lwh .b2{min-height:40px;padding:0 12px;font-size:14px}#mg .lw .lwt{padding:4px 4px 0;font-size:13.5px}#mg.app .tk .fb2 .mrt{right:-10px;bottom:0}}
+html.mg-app body:has(#mg .lw) #mg-toast{top:calc((100dvh - min(860px,100dvh - 24px)) / 2 + 9px);bottom:auto;padding:10px 18px;width:max-content;max-width:min(480px,44vw)}
+@media (max-width:760px){html.mg-app body:has(#mg .lw) #mg-toast{top:auto;bottom:12px;max-width:92vw}}
+#mg.app .sheet.lw:focus{outline:none}
+#mg.app [data-drag] img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+@media (min-width:761px){html.mg-app body:has(#mg .s-team) #mg-toast{top:66px;padding:9px 18px}}
+@media (max-height:480px) and (min-width:641px){#mg.app .sheet.lw{width:100vw;height:100dvh;border-radius:0}#mg.app .lw .sheet-in{padding:0 8px 6px;gap:6px}#mg .lwh{min-height:44px;margin:0 -8px;padding:0 12px}#mg .lwh p b{font-size:19px}#mg.app .lwh .b,#mg.app .lwh .b2{min-height:36px;padding:0 14px;font-size:14px}#mg.app .lw .tbar{position:absolute;left:8px;top:6px;z-index:5;padding:0;margin:0;min-height:0;width:auto;background:none;border:0}#mg.app .lw .tbar .f span,#mg.app .lw .tbar .avg{display:none}#mg.app .lw .tbar select{min-height:34px;height:34px;font-size:13px;width:104px}#mg.app .lw .pit{position:relative}#mg.app .lw .tk .fb2 .mrt{right:-22px;bottom:4px}#mg.app .lw .tk .fb2 .cmg{left:-22px}#mg.app .lw .tk .pen,#mg.app .lw .lwt{display:none}html.mg-app body:has(#mg .lw) #mg-toast{top:4px;padding:7px 14px;font-size:14px}}
+
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="manager.js?v=ff3ca8c231">
+<link rel="preload" as="script" href="manager.js?v=707783d603">
 <link rel="preload" as="script" href="games.js?v=4b554b20e5">
 <link rel="preload" as="script" href="faces.js?v=bd3a7624ef">
 <link rel="preload" as="script" href="mp-config.js?v=6b63244337">
@@ -1010,7 +1033,7 @@ html:has(#mg.stt) body{background:#090617}
   </div>
 </nav>
 <main><div id="mg"><p class="mg-load">Loading the clubs and squads</p></div></main>
-<script src="manager.js?v=ff3ca8c231" defer></script>
+<script src="manager.js?v=707783d603" defer></script>
 <footer class="band">
   <div class="wrap">
     <div class="flogo"><img src="overplay-wordmark.png" alt="Overplay"><img src="opf.png" alt="OPF" class="fopf"></div>
