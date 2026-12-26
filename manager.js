@@ -3152,7 +3152,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   // ---------- coaches, board, jobs ----------
   M.expectedRank = function (tid) {
     var S = M.S, c = S.c[tid], L = S.leagues[c.lg]; if (!L) return 1;
-    var order = L.teams.slice().sort(function (a, b) { return (S.c[b].rep * 0.15 + M.clubLevel(b) * 1.2) - (S.c[a].rep * 0.15 + M.clubLevel(a) * 1.2); });  // the players decide what may be asked, a name only between two equal squads
+    var order = L.teams.slice().sort(function (a, b) { return (S.c[b].rep * 0.05 + M.clubLevel(b) * 1.2) - (S.c[a].rep * 0.05 + M.clubLevel(a) * 1.2); });  // the players decide what may be asked, a name only between two equal squads
     return order.indexOf(tid) + 1;
   };
   M.setExpected = function (code) { var S = M.S; S.leagues[code].teams.slice().map(function (t) { return [t, M.expectedRank(t)]; }).forEach(function (x) { S.c[x[0]].exp = x[1]; }); };  // the place every club is expected to take, set in the summer
@@ -3201,6 +3201,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       else if (e <= slots[0]) lg = { k: "lg", t: "Qualify for the Champions League", r: slots[0] };
       else if (e <= slots[0] + slots[1] + slots[2]) lg = { k: "lg", t: "Qualify for Europe", r: slots[0] + slots[1] + slots[2] };
       else if (e <= n / 2) lg = { k: "lg", t: "Finish in the top half", r: Math.floor(n / 2) };
+      else if (e <= n * 0.65 && M.PROMO.some(function (x) { return x.top === c.lg; })) lg = { k: "lg", t: "Finish " + M.ord(e + 3) + " or higher", r: e + 3 };  // a mid-table squad is asked for more than staying up, with some room
       else lg = { k: "lg", t: M.PROMO.some(function (x) { return x.top === c.lg; }) ? "Avoid relegation" : "Finish in the top two thirds", r: M.PROMO.some(function (x) { return x.top === c.lg; }) ? n - 3 : Math.floor(n * 2 / 3) };
     } else {
       if (e <= 3) lg = { k: "lg", t: "Win promotion", r: 2 };
@@ -3212,7 +3213,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (cup) obj.push({ k: "cup", t: e <= 2 ? "Reach the cup semi-finals" : e <= 6 ? "Reach the cup quarter-finals" : "Win a cup tie", r: e <= 2 ? 4 : e <= 6 ? 8 : 1, w: 15 });
     ["ucl", "uel", "uecl"].forEach(function (k) {
       var E = S.comps[k]; if (!E || E.teams.indexOf(tid) < 0) return;
-      var rk = Object.keys(S.c).filter(function (x) { return E.teams.indexOf(x) >= 0; }).sort(function (a, b) { return M.clubLevel(b) * 1.2 + S.c[b].rep * 0.15 - M.clubLevel(a) * 1.2 - S.c[a].rep * 0.15; }).indexOf(tid) + 1;
+      var rk = Object.keys(S.c).filter(function (x) { return E.teams.indexOf(x) >= 0; }).sort(function (a, b) { return M.clubLevel(b) * 1.2 + S.c[b].rep * 0.05 - M.clubLevel(a) * 1.2 - S.c[a].rep * 0.05; }).indexOf(tid) + 1;
       obj.push({ k: "eu", c: k, t: rk <= 4 ? "Reach the " + M.EURO[k] + " semi-finals" : rk <= 12 ? "Reach the " + M.EURO[k] + " round of 16" : "Reach the " + M.EURO[k] + " knockout stage", r: rk <= 4 ? "sf" : rk <= 12 ? "r16" : "po", w: 20 });
     });
     obj.push({ k: "fin", t: "Stay within the wage budget", w: 15 });
@@ -5700,7 +5701,7 @@ const MCL = (() => {
   const onTop = (Q, m, k, W0, f, t) => W0 ? `<h3 class="momh">Who is on top${[f.h, f.a].map((c, i) => `<span style="--c:${esc(k[i].n)}">${esc(cname(c))}</span>`).join("")}</h3>${momSVG(Q, m, k, W0)}` : `<h3>${t || "Who is on top"}</h3><div class="momw"><p style="--c:${esc(k[0].n)}">${esc(cname(f.h))}</p>${momSVG(Q, m, k, W0)}<p class="dn" style="--c:${esc(k[1].n)}">${esc(cname(f.a))}</p></div>`;
   const LK = "opmgr-live", dropLive = () => { try { localStorage.removeItem(LK); } catch (e) { } };
   function keepLive() {
-    const L = U.live, S = M.S; if (!L || !S) return; const add = (Q, e) => { const x = line(L.m, e); if (x && !x.hide) { x.m = e.m; x.s = e.s; Q.feed.push(x); } }, Q = Object.assign({}, L.Q, { f: 0, feed: L.Q.feed.slice(), shots: L.Q.shots.map(x => Object.assign({}, x, { hid: 0 })) });
+    const L = U.live, S = M.S; if (!L || !S) return; const add = (Q, e) => { const x = line(L.m, e); if (x && !x.hide) { x.m = e.m; x.s = e.s; x.k = MARK[e.t] || ""; Q.feed.push(x); } }, Q = Object.assign({}, L.Q, { f: 0, feed: L.Q.feed.slice(), shots: L.Q.shots.map(x => Object.assign({}, x, { hid: 0 })) });
     if (L.slow) L.slow.todo.forEach(e => { if (!e.told) add(Q, e); }); L.hold.forEach(e => add(Q, e)); const kk = k => Object.assign({}, k, { pic: 0, gpic: 0 });
     safe(() => localStorage.setItem(LK, JSON.stringify({ id: S.id, i: L.m.f.i, d: S.d, m: M.packMatch(L.m), o: L.others.map(o => M.packMatch(o.m)), Q, sl: L.slow ? 1 : 0, mem: L.slow ? L.slow.mem : 0, brk: L.brk || L.next || L.slow && L.slow.brk || "", so: L.so ? { st: L.so.st, order: L.so.order, log: L.so.log.map(kk), over: L.so.over || 0 } : 0 })), 0);
   }
@@ -5720,7 +5721,7 @@ const MCL = (() => {
   }
   function liveState(m, Q, side, others, slow) {
     let mode = "key", sp = 1; try { mode = localStorage.getItem("opmgr-speed") || "key"; sp = +localStorage.getItem("opmgr-x") === 2 ? 2 : 1; } catch (e) { } if (mode === "fast") mode = "goals"; if (!PER[mode]) mode = "key";
-    U.live = { m, Q, side, mode, sp, pause: false, acc: 0, last: 0, others, k: P2D.kitsFor(m), shown: m.sc.slice(), panel: phone() && !slow ? "pitch" : "story", call: "", wait: 0, lines: 0, hold: [] }; if (slow) { m.askPen = true; U.live.slow = newSlow(U.live); } said = said.slice(-20); U.pre = false; U.mday = 0; U.sel = null; U.sheet = null; return U.live;
+    U.live = { m, Q, side, mode, sp, pause: false, acc: 0, last: 0, others, k: P2D.kitsFor(m), shown: m.sc.slice(), panel: phone() ? slow ? "men" : "pitch" : "story", call: "", wait: 0, lines: 0, hold: [] }; if (slow) { m.askPen = true; U.live.slow = newSlow(U.live); } said = said.slice(-20); U.pre = false; U.mday = 0; U.sel = null; U.sheet = null; return U.live;
   }
   const lk = s => U.live.k[s];
   const clock = m => m.phase === "pens" ? "Penalties" : m.done ? (m.pens ? "Penalties " + m.pens[0] + "–" + m.pens[1] : m.et ? "After extra time" : "Full-time") : U.live && U.live.brk ? BRK[U.live.brk][0] : m.min + "'" + (m.et ? ", extra time" : "");
@@ -5737,6 +5738,12 @@ const MCL = (() => {
   function momSVG(Q, m, k, W0) {
     const n = Math.max(90, m.min), w = 360, h = W0 ? 38 : 74, bw = w / n;
     return `<svg class="mom" viewBox="0 0 ${w} ${h + (W0 ? 0 : 14)}" role="img" aria-label="Who is on top, minute by minute"><path d="M0 ${h / 2}H${w}" stroke="#ffffff" stroke-opacity=".25"/><path d="M${45 * bw} 4V${h - 4}" stroke="#ffffff" stroke-opacity=".18"/>${Q.mom.map((v, i) => { const a = Math.max(0.8, Math.abs(v) * (h / 2 - 8)); return `<rect x="${(i * bw + 0.4).toFixed(1)}" y="${(v >= 0 ? h / 2 - a : h / 2).toFixed(1)}" width="${(bw - 0.8).toFixed(1)}" height="${a.toFixed(1)}" fill="${k[v >= 0 ? 0 : 1].n}"/>`; }).join("")}${Q.shots.filter(s => s.g && !s.hid).map(s => { const x = Math.min(w - 5, (s.m - 0.5) * bw), y = s.s ? h - 5 : 5; return `<circle cx="${x.toFixed(1)}" cy="${y}" r="4.500" fill="#ffffff" stroke="${NIGHT}" stroke-width="1.500"/><circle cx="${x.toFixed(1)}" cy="${y}" r="1.600" fill="${NIGHT}"/>`; }).join("")}${W0 ? "" : `<text x="0" y="${h + 11}" class="ax">Kick-off</text><text x="${45 * bw}" y="${h + 11}" class="ax" text-anchor="middle">Half-time</text><text x="${w}" y="${h + 11}" class="ax" text-anchor="end">${n}'</text>`}</svg>`;
+  }
+  function onPaper(k) {  // the two club colours for white paper: both can be seen (a white shirt gets its second colour) and nobody mixes them up
+    const x = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), far = (a, b) => Math.hypot(...x(a).map((v, i) => v - x(b)[i])), t = [];
+    const ok = s => [k[s].f, k[s].s, "#1d0f38", "#8a7fa8"].map((c, i) => [c, i]).filter(([c]) => /^#[0-9a-f]{6}$/i.test(c) && P2D.contrast(c, "#ffffff") >= 1.9), b = ok(1);
+    ok(0).forEach(([p, i]) => b.forEach(([q, j]) => { if (far(p, q) >= 120) t.push([i + j, p, q]); })); t.sort((p, q) => p[0] - q[0]);
+    const c = t.length ? t[0].slice(1) : ["#1d0f38", "#8a7fa8"]; return k.map((z, i) => Object.assign({}, z, { n: c[i] }));
   }
   function lanes(Q, k, names) {  // shots by lane; each side seen from its own direction of attack
     const c = [0, 1].map(s => ["L", "C", "R"].map(l => Q.shots.filter(x => x.s === s && x.lane === l && !x.hid).length)), mx = Math.max(1, ...c[0], ...c[1]);
@@ -5819,12 +5826,13 @@ const MCL = (() => {
   window.addEventListener("resize", () => { if (U.live) { fitLive(); P2D.resize(); } });
   // the pitch always fits its space, also when the buttons below it get taller later
   const seePitch = window.ResizeObserver ? new ResizeObserver(() => { if (U.live && !phone()) P2D.resize(); }) : null;
-  function push(e, m) { const L = U.live, x = line(m, e); if (!x || x.hide) return; x.m = e.m; x.s = e.s; L.Q.feed.push(x); if (x.call || ["goal", "tac", "big", "big bk", "mark"].includes(x.c)) call(x.call || (x.c === "goal" && x.h ? x.h : (x.h ? x.h + ": " : "") + x.t), e.s); }
+  function push(e, m) { const L = U.live, x = line(m, e); if (!x || x.hide) return; x.m = e.m; x.s = e.s; x.k = MARK[e.t] || ""; L.Q.feed.push(x); if (x.call || ["goal", "tac", "big", "big bk", "mark"].includes(x.c)) call(x.call || (x.c === "goal" && x.h ? x.h : (x.h ? x.h + ": " : "") + x.t), e.s); }
   function landed(e, quick) { const L = U.live; if (!L) return; if (e.t === "goal") { L.shown[e.s]++; if (!quick) { goalCard(e); SND.goal(e.s === L.side); } } else if (!quick && (e.xg || 0) >= 0.2) SND.near(); const sh = L.Q.shots.filter(x => x.hid && x.m === e.m && x.s === e.s && x.p === e.p)[0]; if (sh) sh.hid = 0; push(e, L.m); paintLive(); }
   function stepOthers(end) { U.live.others.forEach(o => { if (o.fin) return; o.m.auto = true; if (end) M.runToEnd(o.m); else if (!o.m.done) M.step(o.m); if (o.m.done) { o.fin = true; M.finishMatch(o.m); } }); }
   // ================ MINUTE BY MINUTE: the slow simulation ================
-  // The same match engine as the 2D match, told slowly: a tactical pitch where the men who matter get a face, every move step
-  // by step, the match line, the chance to win, and questions from the bench. Everything that is shown comes from the engine.
+  // The same match engine as the 2D match, told on two team sheets: both line-ups face each other, every goal, card and change
+  // lands next to the name, a chance travels from name to name, and the other matches of the day run beside it.
+  // Everything that is shown comes from the engine; nothing is shown before it is told.
   const SND = {  // made in the browser, off until somebody turns it on
     on: (() => { try { return localStorage.getItem("opmgr-snd") === "1"; } catch (e) { return false; } })(), ctx: null,
     ac() { if (!this.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ctx = new A(); } if (this.ctx.state === "suspended") this.ctx.resume(); return this.ctx; },
@@ -5839,7 +5847,7 @@ const MCL = (() => {
   function newSlow(L) {
     let sx = 1; try { sx = +localStorage.getItem("opmgr-sx") || 1; } catch (e) { } if (!SPD.includes(sx)) sx = 1;
     const mem = { n: 0, last: 0, used: {}, prev: askedBefore }; askedBefore = mem.used;
-    return { sx, q: [], w: 1100, mem, marks: [], side: L.side, ask: null, todo: [], win: M.chanceNow(L.m), spell: 0, pos: livePos(L), html: {}, own: 0 };
+    return { sx, q: [], w: 1100, mem, ask: null, todo: [], win: M.chanceNow(L.m), spell: 0, pos: livePos(L), html: {}, lit: {}, want: "" };
   }
   const nmz = t => String(t).replace(/\{(-?\d+)\}/g, (_, id) => surname(+id) || "him");
   const slMs = v => v / L_().slow.sx, L_ = () => U.live;
@@ -5847,83 +5855,91 @@ const MCL = (() => {
   // ---------------- the frame ----------------
   function liveHead(L) {  // both clubs in their own colours, the score in the middle, the scorers under the name
     const m = L.m, f = m.f, one = (s, t) => `<div class="tm ${s ? "a" : "h"}" style="--c:${esc(lk(s).f)};--ct:${esc(lk(s).t)};--cs:${esc(lk(s).s)}">${crest(t, 52)}<div><b>${esc(cname(t))}</b><ul id="lg${s}"></ul></div></div>`;
-    return `<header class="lhd">${one(0, f.h)}<p><strong id="lsc" aria-live="polite"></strong><span id="lmin"></span></p>${one(1, f.a)}</header>`;
+    return `<header class="lhd">${one(0, f.h)}<p><strong id="lsc" aria-live="polite"></strong><span id="${sheets(L) ? "lcmp" : "lmin"}"></span></p>${one(1, f.a)}</header>`;
   }
+  const sheets = L => L.slow && !L.brk && !L.so;  // the team sheets are on the screen
   function paintHead(L) {
-    const m = L.m, set = (id, h) => { const e = $(id); if (e && e._h !== h) { e._h = h; e.innerHTML = h; } };
-    set("#lsc", `${L.shown[0]}<i>–</i>${L.shown[1]}`); set("#lmin", clock(m) + (m.agg ? `, ${L.shown[0] + m.agg[0]}–${L.shown[1] + m.agg[1]} on aggregate` : ""));
+    const m = L.m, set = (id, h) => { const e = $(id); if (e && e._h !== h) { e._h = h; e.innerHTML = h; } }, agg = m.agg ? `${L.shown[0] + m.agg[0]}–${L.shown[1] + m.agg[1]} on aggregate` : "";
+    set("#lsc", `${L.shown[0]}<i>–</i>${L.shown[1]}`); set("#lmin", clock(m) + (agg && !sheets(L) ? ", " + agg : "")); set("#lcmp", esc(agg || stage(m.f)));
     [0, 1].forEach(s => { const g = {}; L.Q.shots.forEach(x => { if (x.g && x.s === s && !x.hid) (g[x.p] = g[x.p] || []).push(x.m + "'" + (x.how === "pen" ? " pen" : "")); }); set("#lg" + s, Object.keys(g).map(id => `<li>${esc(surname(+id))} ${g[id].join(", ")}</li>`).join("")); });
   }
-  const PITCH = '<svg class="tbl" viewBox="-2 -2 109 72" aria-hidden="true"><path d="M-2-2h109v72H-2z" fill="#1c5f3e"/>' + [0, 1, 2, 3, 4, 5].map(i => `<path d="M${i * 17.5} 0h8.750v68h-8.750z" fill="#ffffff" fill-opacity=".035"/>`).join("") + '<g fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width=".35"><path d="M0 0h105v68H0zM52.500 0v68M0 13.840h16.500v40.320H0M105 13.840H88.500v40.320H105M0 24.840h5.500v18.320H0M105 24.840h-5.500v18.320h5.500"/><circle cx="52.500" cy="34" r="9.150"/><path d="M16.500 26.700a9.150 9.150 0 0 1 0 14.600M88.500 26.700a9.150 9.150 0 0 0 0 14.600"/></g><path d="M0 30.340h-1.600v7.320H0M105 30.340h1.600v7.320H105" fill="#ffffff" fill-opacity=".25" stroke="#ffffff" stroke-width=".4"/><g fill="#ffffff" fill-opacity=".6"><circle cx="52.500" cy="34" r=".5"/><circle cx="11" cy="34" r=".45"/><circle cx="94" cy="34" r=".45"/></g></svg>';
+  const slTabs = L => (phone() ? [["men", "Teams"]] : []).concat([["story", "Events"], ["stats", "Stats"], ["duels", "Tactics"]], phone() ? (L.others.length || leagueOf(L) ? [["other", "Scores"]] : []) : leagueOf(L) ? [["tbl", "Table"]] : []);
   function slowView() {
-    const L = U.live, S = L.slow, tabs = [["story", "Story"], ["stats", "Stats"], ["duels", "Tactics"]].concat(phone() ? [["team", "Players"]] : [], leagueOf(L) ? [["tbl", "Live table"]] : L.others.length ? [["other", "Other games"]] : []); if (!tabs.some(x => x[0] === L.panel)) L.panel = "story";
-    return `<div class="slw" id="slw" role="img"></div><div class="slt" id="slt"></div>
-      <div class="slm"><aside class="sla" aria-label="Players"><div class="ltabs" role="group" aria-label="Which team">${[L.side, 1 - L.side].map(s => btn("slside", esc(cname(L.m.t[s].tid)), { c: "", d: { v: s }, on: S.side === s })).join("")}</div><div id="slteam" class="lpan"></div></aside>
-      <div class="slc"><div class="spt" id="stg">${PITCH}<svg class="tbm" viewBox="-2 -2 109 72" id="stl" aria-hidden="true"></svg><div class="tbp" id="stp"></div><p class="tbh" id="sth" hidden></p><p class="tbx" id="stx" hidden></p><div class="tbg" id="stgl" hidden></div><div class="tba" id="sta" hidden></div></div><p id="lcall" role="status"></p></div>
-      <aside class="slin"><div class="ltabs" role="group" aria-label="Match information">${tabs.map(x => btn("lpanel", x[1], { c: "", d: { v: x[0] }, on: L.panel === x[0] })).join("")}</div><div id="lpan" class="lpan"></div></aside></div>
+    const L = U.live, S = L.slow, tabs = slTabs(L); if (!tabs.some(x => x[0] === L.panel)) L.panel = tabs[0][0];
+    const pale = s => P2D.contrast(lk(s).f, "#ffffff") < 1.5, lc = s => pale(s) ? [lk(s).t, lk(s).s, "#1d0f38"].filter(c => P2D.contrast(c, "#ffffff") >= 2.5)[0] : lk(s).f;  // a white shirt does not show on paper: the man with the ball then gets the other colour
+    const side = s => `<section class="fs-t ${s ? "a" : "h"}" style="--c:${esc(lk(s).f)};--ct:${esc(lk(s).t)};--l:${esc(lc(s))};--lt:${esc(pale(s) ? "#ffffff" : lk(s).t)}" aria-label="${esc(cname(L.m.t[s].tid))}"><h3 id="fsh${s}"></h3><ul id="fsx${s}"></ul><h3 id="fsk${s}"></h3><ul id="fsb${s}"></ul></section>`;
+    return `<div class="slw" id="slw" role="img"></div>
+      <div class="fsm"><div class="fsp" id="stg">${side(0)}<section class="fs-m"><h3>Who is on top</h3><div id="slt"></div><h3>The numbers</h3><div id="fsnum"></div></section>${side(1)}<i class="fs-ball" id="fsball" aria-hidden="true">${MK.goal}</i></div>
+      <aside class="fsr"><div class="fsn"><p class="fs-k"><b id="lmin"></b><span id="sth" hidden></span></p><ol id="fsl" aria-hidden="true"></ol><p id="lcall" role="status"></p><p id="stx" hidden></p><p id="fsq"></p></div>
+      <div class="ltabs" role="group" aria-label="Match information">${tabs.map(x => btn("lpanel", x[1], { c: "", d: { v: x[0] }, on: L.panel === x[0] })).join("")}</div><div id="lpan" class="lpan"></div>${L.others.length ? `<section class="fs-o"><h3>Latest scores<span id="fspos"></span></h3><div id="fsoth"></div></section>` : ""}</aside>
+      <div class="tbg" id="stgl" hidden></div><div class="tba" id="sta" hidden></div></div>
       <div class="lc sll"><div class="ctl"><div id="lplay"></div>${seg("slx", SPD.map(x => [x, x + "×"]), S.sx, {}, "Speed")}</div><div class="quick" id="lquick"></div><div class="ctl">${btn("lshout", "Shout", { c: "b2" })}${btn("lchange", "Subs<span>&nbsp;and tactics</span>", { c: "b2", l: "Subs and tactics" })}${sndBtn()}${btn("lend", "Skip<span> to the end</span>", { c: "tx", l: "Skip to the end" })}</div></div>`;
   }
-  // ---------------- the tactical pitch ----------------
-  const pct = (X, Y) => [(X * 1.05 + 2) / 109, (Y * 0.68 + 2) / 72], axes = (s, x, y) => s ? [100 - x, 100 - y] : [x, y];
-  let DOT = {}, STG = null;
-  function slBind() {
-    STG = $("#stg"); DOT = {}; if (!STG) return; if (STG._ro) STG._ro.disconnect(); if (window.ResizeObserver) { STG._ro = new ResizeObserver(() => { Object.keys(DOT).forEach(id => place(DOT[id])); }); STG._ro.observe(STG); }
-    slDots(); slIdle(1); slPaint(); const S = U.live.slow; if (S.ask) slAskPaint();
+  // ---------------- the two team sheets ----------------
+  let ROW = {};  // every man of both squads has one row for the whole match
+  function slBind() { if (!$("#stg")) return; ROW = {}; slPaint(); if (U.live.slow.ask) slAskPaint(); }
+  function slSquads(m) {  // the eleven that started and the bench, in the order they began; also right for a match that is picked up again
+    return [0, 1].map(s => { const T = m.t[s], x = T.slots.slice(), b = T.bench.slice(); m.ev.filter(e => e.t === "sub" && e.s === s).reverse().forEach(e => { const i = x.indexOf(e.p); if (i >= 0) x[i] = e.o; b.unshift(e.p); }); const l = x.filter(Boolean); Object.keys(T.on).forEach(id => { if (!l.includes(+id) && !b.includes(+id)) l.push(+id); }); return { x: l, b }; });
   }
-  function place(d) { if (!d || !STG) return; const [a, b] = pct(d.X, d.Y), w = STG.clientWidth, h = STG.clientHeight; d.el.style.transform = `translate(${(a * w).toFixed(1)}px,${(b * h).toFixed(1)}px)`; }
-  function put(id, X, Y) { const d = DOT[id]; if (!d) return; d.X = Math.max(0.5, Math.min(99.5, X)); d.Y = Math.max(2, Math.min(98, Y)); place(d); }
-  function slDots() {  // one marker for everybody who is on the pitch right now
-    const L = U.live, m = L.m, box = $("#stp"); if (!box) return; const on = {};
-    [0, 1].forEach(s => { const T = m.t[s], num = P2D.numbers(T.form); M.onPitch(T).forEach(id => { on[id] = 1; const o = T.on[id], p = pl(id), gk = M.slotPos(T, o.slot) === "GK", k = gk ? (s ? { f: "#5fd0c5", s: "#1c1c33", t: "#1c1c33" } : gkKit) : lk(s); if (DOT[id]) { DOT[id].slot = o.slot; return; }
-      const el = document.createElement("div"); el.className = "td"; el.innerHTML = `<i style="background:${esc(k.f)};border-color:${esc(k.s)};color:${esc(k.t)}">${num[o.slot] || ""}</i>`; box.appendChild(el); DOT[id] = { el, id: +id, s, gk, slot: o.slot, X: 50, Y: 50, p, k, kf: lk(s) }; }); });
-    if (!DOT.ball) { const el = document.createElement("div"); el.className = "td ball"; el.innerHTML = "<i></i>"; box.appendChild(el); DOT.ball = { el, id: "ball", X: 50, Y: 50 }; }
-    Object.keys(DOT).forEach(id => { if (id !== "ball" && !on[id]) { DOT[id].el.remove(); delete DOT[id]; } });
+  function slMarks(L) {  // what everybody has done, as far as it has been told
+    const hid = L.slow.todo.filter(e => !e.told), o = {}, g = id => o[id] = o[id] || { g: 0, a: 0 };
+    L.m.ev.forEach(e => { if (hid.includes(e)) return; if (e.t === "goal") { g(e.p).g++; if (e.a) g(e.a).a++; } else if (e.t === "yc") g(e.p).yc = 1; else if (e.t === "rc") g(e.p).rc = e.m; else if (e.t === "inj") g(e.p).inj = 1; else if (e.t === "penmiss") g(e.p).pm = 1; else if (e.t === "sub") { g(e.p).on = e.m; g(e.o).off = e.m; } }); return o;
   }
-  function dur(ms) { if (STG) STG.style.setProperty("--t", Math.round(calm() ? 0 : ms) + "ms"); }
-  function slIdle(first) {  // nothing special: the side with the ball spreads out, the other one closes up, the block moves with the ball
-    const L = U.live, m = L.m, S = L.slow; if (!STG) return; const own = first ? S.own : Math.random() < (m.lastPoss == null ? 0.5 : m.lastPoss) ? 0 : 1; S.own = own; const bx = first === 1 && !m.min ? 50 : m.ball, sh = (bx - 50) * 0.34; let best = null, bv = 1e9;
-    [[own, "with"], [1 - own, "without"]].forEach(([s, w]) => { safe(() => M.shape(m, s)[w], []).forEach(q => { const a = axes(s, q.x, q.y), gk = q.pos === "GK", X = Math.max(3, Math.min(97, a[0] + sh * (gk ? 0.12 : 1) + (Math.random() - 0.5) * 3)), Y = a[1] + (gk ? 0 : (Math.random() - 0.5) * 5); put(q.id, X, Y); if (s === own && !gk) { const v = Math.abs(X - bx) + Math.random() * 20; if (v < bv) { bv = v; best = [X, Y]; } } }); });
-    if (best) put("ball", best[0] + (own ? -1.6 : 1.6), best[1] + 1.5);
+  const AR = (up, t) => `<i class="ar2 ${up ? "u" : "d"}" title="${up ? "On" : "Off"} in the ${M.ord(t)} minute"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="${up ? "M6 11V2M2 6l4-4 4 4" : "M6 1v9M2 6l4 4 4-4"}"/></svg>${t}'</i>`;
+  function slRows() {
+    const L = U.live, S = L.slow, m = L.m; if (!$("#fsx0")) return; if (!S.mem.sq) S.mem.sq = slSquads(m); const K = slMarks(L);
+    if (!S.busy || !S.snap) { S.snap = {}; [0, 1].forEach(s => { const T = m.t[s]; Object.keys(T.on).forEach(id => { S.snap[id] = [T.on[id].st, M.playerRating(m, s, +id)]; }); }); }
+    [0, 1].forEach(s => {
+      const T = m.t[s], F = M.FORMATIONS[T.form], mine = s === L.side, left = T.maxSubs - T.subs, set = (id, h) => { const e = $(id); if (e && e._h !== h) { e._h = h; e.innerHTML = h; } };
+      set("#fsh" + s, `<b>${esc(T.form)}</b>`); set("#fsk" + s, `<b>Bench</b><span>${left ? plural(left, "change") + " left" : "No changes left"}</span>`);
+      [["x", S.mem.sq[s].x], ["b", S.mem.sq[s].b]].forEach(([k, l]) => { const box = $("#fs" + k + s); if (k === "b") { const n = Math.max(S.mem.sq[0].b.length, S.mem.sq[1].b.length, 5), g = $("#stg").style; g.setProperty("--nb", n); g.setProperty("--nr", n + "fr"); } l.forEach(id => {
+        const p = pl(id); if (!p) return; const o = T.on[id], x = K[id] || {}, was = k === "x" || x.on != null, out = was && (x.off != null || x.rc || o && o.out != null && !S.busy), on = was && !out, v = S.snap[id], act = mine && !m.done && (on ? left : !was && left);
+        const h = `<i class="fs-p">${esc(o ? F[o.slot] ? F[o.slot][0] : p.pos : p.pos)}</i>${face(p, 26)}<b class="fs-n">${esc(surname(id))}</b><span class="fs-i">${x.on != null ? AR(1, x.on) : ""}${x.g ? `<i class="fs-g" title="${plural(x.g, "goal")}">${MK.goal.repeat(Math.min(3, x.g))}${x.g > 3 ? x.g : ""}</i>` : ""}${x.a ? `<i class="fs-a" title="${plural(x.a, "assist")}">A${x.a > 1 ? x.a : ""}</i>` : ""}${x.pm ? `<i class="fs-c" title="Missed a penalty">${MK.pm}</i>` : ""}${x.yc && !x.rc ? '<i class="yc" role="img" aria-label="Booked"></i>' : ""}${x.rc ? '<i class="yc rc" role="img" aria-label="Sent off"></i>' : ""}${x.inj ? `<i class="fs-c fs-h" title="Hurt">${MK.inj}</i>` : ""}${x.off != null ? AR(0, x.off) : ""}</span>${on && v ? energy(v[0]) : ""}${was && v ? mrate(v[1]) : ""}`;
+        let r = ROW[id]; if (!r) { const li = document.createElement("li"); box.appendChild(li); r = ROW[id] = { el: li, s, id: +id }; } const wrap = act ? `<button type="button" data-a="${on ? "slman" : "lchange"}" data-id="${id}" aria-label="${on ? "Take off " : "Bring on "}${esc(p.n)}">${h}</button>` : `<div>${h}</div>`;
+        if (r.h !== wrap) { r.h = wrap; r.el.innerHTML = wrap; } const c = (on ? "" : out ? "out" : "res") + (S.lit[id] ? " l" + S.lit[id] : ""); if (r.c !== c) { r.c = c; r.el.className = c; }
+      }); });
+    });
   }
-  function lightOn(id) { const d = DOT[id]; if (!d || !d.p) return; if (!d.fc) { d.fc = 1; d.el.insertAdjacentHTML("beforeend", `<span class="tf" style="--c:${esc(d.kf.n)}">${face(d.p, phone() ? 32 : 44)}</span><b>${esc(surname(d.id))}</b>`); } d.el.classList.add("on"); }
-  function lightsOut() { if (STG) STG.classList.remove("mov"); Object.keys(DOT).forEach(id => DOT[id].el.classList.remove("on", "yc", "rc", "hurt")); const l = $("#stl"); if (l) l.innerHTML = ""; ["#sth", "#stx", "#stgl"].forEach(x => { const e = $(x); if (e) e.hidden = true; }); }
-  function trace(a, b, how) { const l = $("#stl"); if (!l) return; const P = q => [q[0] * 1.05, q[1] * 0.68], [x1, y1] = P(a), [x2, y2] = P(b), bow = how === "cross" ? `Q${((x1 + x2) / 2 + (y2 - y1) * 0.22).toFixed(1)} ${((y1 + y2) / 2 - (x2 - x1) * 0.22).toFixed(1)} ` : "L"; l.insertAdjacentHTML("beforeend", `<path class="${how}" pathLength="1" d="M${x1.toFixed(1)} ${y1.toFixed(1)}${bow}${x2.toFixed(1)} ${y2.toFixed(1)}"/>`); }
+  function lit(id, v) { const S = U.live.slow, r = ROW[id]; if (v) S.lit[id] = v; else delete S.lit[id]; if (r) { r.c = r.el.className = r.el.className.replace(/ ?l[123]\b/g, "") + (v ? " l" + v : ""); } }
+  function litOff() { Object.keys(U.live.slow.lit).forEach(id => lit(id, 0)); }
+  function ballTo(id, ms, off) {  // the ball lies next to the name of the man who has it
+    const b = $("#fsball"), g = $("#stg"), r = ROW[id]; if (!b) return; if (!r || !g.offsetParent) { b.classList.remove("on"); return; }
+    const G = g.getBoundingClientRect(), q = r.el.getBoundingClientRect(), w = b.offsetWidth, x = (r.s ? q.left - w - 3 : q.right + 3) - G.left, y = q.top + q.height / 2 - G.top - w / 2 + (off || 0) * q.height, fresh = !b.classList.contains("on");
+    b.style.transition = fresh || calm() ? "none" : `transform ${Math.round(slMs(ms))}ms cubic-bezier(.35,.05,.3,1)`; b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; b.classList.add("on");
+  }
   // ---------------- a move, step by step ----------------
+  function sayNow(t, s) { const c = $("#lcall"), l = $("#fsl"); if (!t) return; if (c && l && c.textContent) { const li = document.createElement("li"); li.textContent = c.textContent; l.appendChild(li); while (l.children.length > 2) l.firstChild.remove(); } call(t, s); }
+  function calmDown() { litOff(); const b = $("#fsball"); if (b) b.classList.remove("on"); ["#sth", "#stx", "#stgl"].forEach(x => { const e = $(x); if (e) e.hidden = true; }); const l = $("#fsl"); if (l) l.innerHTML = ""; }
+  function title(t, s) { const h = $("#sth"); if (!h) return; h.textContent = t; h.style.cssText = `--c:${lk(s).f};--ct:${lk(s).t}`; h.hidden = false; }
   const MOVE = { counter: "{c} break", set: "Set piece for {c}", pen: "Penalty for {c}", press: "{c} win it high up", cross: "{c} attack down the {l}", through: "{c} look for the gap", long: "{c} have room to shoot", open: "{c} build an attack" };
   function slMove(e) {  // the queue of everything that happens in one chance
-    const L = U.live, m = L.m, S = L.slow, s = e.s, T = m.t[s]; P2D.plan(m, e); const act = e.seq.filter(q => q.a !== "save" && q.a !== "block" && DOT[q.p]), big = e.t === "goal" || e.t === "penmiss" || (e.xg || 0) >= 0.12 || e.end === "post", mid = !big && (e.xg || 0) >= 0.055, last = act[act.length - 1], out = [];
+    const L = U.live, m = L.m, s = e.s, T = m.t[s]; P2D.plan(m, e); const act = (e.seq || []).filter(q => q.a !== "save" && q.a !== "block" && ROW[q.p]), big = e.t === "goal" || e.t === "penmiss" || (e.xg || 0) >= 0.12 || e.end === "post", mid = !big && (e.xg || 0) >= 0.055, last = act[act.length - 1], out = [];
     if (!last || (!big && !mid) || calm() && e.t !== "goal") return [{ f: () => told(e, 0), w: 420 }];
-    const use = big ? act : act.slice(-2), P = q => axes(s, q.x, q.y), info = q => { const d = DOT[q.p]; return { id: q.p, slot: d ? d.slot : 0 }; }, near = (X, Y, ball) => {  // the defenders who can do something about it, and the keeper
-      Object.keys(DOT).map(id => DOT[id]).filter(d => d.p && d.s !== s && !d.gk && !d.el.classList.contains("on")).sort((a, b) => Math.hypot(a.X - X, (a.Y - Y) * 0.65) - Math.hypot(b.X - X, (b.Y - Y) * 0.65)).slice(0, 2).forEach((d, i) => { const gx = s ? 0 : 100, tx = X + (gx - X) * (0.16 + i * 0.12) , ty = Y + (50 - Y) * (0.12 + i * 0.12) + (i ? 5 : -2); put(d.id, d.X + (tx - d.X) * 0.7, d.Y + (ty - d.Y) * 0.7); });
-      const g = Object.keys(DOT).map(id => DOT[id]).filter(d => d.p && d.s !== s && d.gk)[0]; if (g) put(g.id, s ? 2.5 : 97.5, 50 + (Y - 50) * 0.16); void ball;
-    };
+    const use = big ? act : act.slice(-2), info = q => { const o = m.t[ROW[q.p].s].on[q.p]; return { id: q.p, slot: o ? o.slot : 0 }; };
     use.forEach((q, i) => {
-      const prev = use[i - 1], p = info(q), from = prev && info(prev), to = P(q);
+      const prev = use[i - 1], p = info(q), from = prev && info(prev);
       out.push({ w: i ? BEAT : BEAT * 1.15, f: () => {
-        if (!i) { S.busy = 1; lightsOut(); STG.classList.add("mov"); const h = $("#sth"); h.textContent = (big ? MOVE[e.how] || MOVE.open : "{c} come forward").replace("{c}", cname(T.tid)).replace("{l}", { L: "left", R: "right", C: "flank" }[e.lane]); h.style.cssText = `--c:${lk(s).f};--ct:${lk(s).t}`; h.hidden = false; if (big) SND.build(); }
-        dur(slMs(BEAT * 0.72)); lightOn(q.p); put(q.p, to[0], to[1]); put("ball", to[0] + (s ? -1.7 : 1.7), to[1] + 1.4); near(to[0], to[1]);
-        if (prev && !(prev.a === "tackle")) trace(P(prev), to, prev.a === "clear" ? "loose" : prev.p === q.p ? "run" : prev.a === "cross" ? "cross" : "ps");
-        const x = !i ? stepLine("start", e, p, null, q.a) : q.a === "clear" ? stepLine("clear", e, p, from) : prev.p === q.p ? stepLine("carry", e, p, from) : stepLine(prev.a === "clear" ? "loose" : prev.a === "cross" ? "cross" : "pass", e, p, from); if (x) call(x, s); if (prev && prev.p !== q.p) SND.kick();
+        if (!i) { calmDown(); call(""); title((big ? MOVE[e.how] || MOVE.open : "{c} come forward").replace("{c}", cname(T.tid)).replace("{l}", { L: "left", R: "right", C: "flank" }[e.lane]), s); if (big) SND.build(); }
+        if (prev && prev.p !== q.p) { lit(prev.p, 2); SND.kick(); } lit(q.p, 1); ballTo(q.p, BEAT * 0.62);
+        sayNow(!i ? stepLine("start", e, p, null, q.a) : q.a === "clear" ? stepLine("clear", e, p, from) : prev.p === q.p ? stepLine("carry", e, p, from) : stepLine(prev.a === "clear" ? "loose" : prev.a === "cross" ? "cross" : "pass", e, p, from), s);
       } });
     });
-    const at = P(last), sp = e.seq.filter(q => q.a === "shot").slice(-1)[0], tg = sp && sp.to ? axes(s, sp.to[0], sp.to[1]) : axes(s, 100, e.t === "goal" ? 47 : 40);
-    out.push({ w: big ? 780 : 420, f: () => { call(stepLine(e.head ? "head" : "shot", e, info(last)), s); const x = $("#stx"); if (x && big && e.xg) { x.innerHTML = `Goes in <b>${Math.max(1, Math.round(e.xg * 100))}</b> times out of 100`; x.hidden = false; } } });
-    out.push({ w: 330, f: () => { dur(slMs(260)); SND.kick(); trace(at, tg, "sh"); put("ball", tg[0], tg[1]); const g = e.gk && DOT[e.gk]; if (g && e.end !== "blocked") { lightOn(e.gk); put(e.gk, s ? 2 : 98, tg[1] + (e.t === "goal" ? (tg[1] > 50 ? -9 : 9) : 0)); } if (e.blk && DOT[e.blk]) { lightOn(e.blk); put(e.blk, tg[0], tg[1]); } } });
-    out.push({ w: e.t === "goal" ? 2900 : big ? 1500 : 950, f: () => { told(e, 1); if (e.t === "goal") slGoal(e); else if (big) SND.near(); } });
-    out.push({ w: 120, f: () => { S.busy = 0; lightsOut(); call(""); } });
+    out.push({ w: big ? 780 : 420, f: () => { lit(last.p, 3); sayNow(stepLine(e.head ? "head" : "shot", e, info(last)), s); const x = $("#stx"); if (x && big && e.xg) { x.innerHTML = `Goes in <b>${Math.max(1, Math.round(e.xg * 100))}</b> times out of 100`; x.hidden = false; } } });
+    out.push({ w: 360, f: () => { SND.kick(); const b = e.end === "blocked" && ROW[e.blk] ? e.blk : ROW[e.gk] ? e.gk : 0; if (b) { lit(b, e.t === "goal" ? 2 : 1); ballTo(b, 300, e.t === "goal" || e.t === "save" || b === e.blk ? 0 : -1.1); } } });
+    out.push({ w: e.t === "goal" ? 3000 : big ? 1500 : 950, f: () => { told(e, 1); if (e.t === "goal") slGoal(e); else if (big) SND.near(); } });
+    out.push({ w: 120, f: () => { calmDown(); call(""); } });
     return out;
   }
   function slGoal(e) {
     const g = $("#stgl"), p = pl(e.p), L = U.live; if (!g || !p) return; const k = lk(e.s); SND.goal(e.s === L.side || !e.s);
-    g.style.cssText = `--c:${k.f};--ct:${k.t};--cs:${k.s}`; g.innerHTML = `<span class="gp">${face(p, 132)}</span><div><b>${esc(p.n)}</b><p>${e.m}'${e.how === "pen" ? ", penalty" : ""}${e.a && pn(e.a) ? `. Assist: ${esc(pn(e.a))}` : ""}</p><strong>${L.shown[0]}<i>–</i>${L.shown[1]}</strong></div>${crest(L.m.t[e.s].tid, 76)}`; g.hidden = false;
+    g.style.cssText = `--c:${k.f};--ct:${k.t};--cs:${k.s}`; g.innerHTML = `<span class="gp">${face(p, 116)}</span><div><b>${esc(p.n)}</b><p>${e.m}'${e.how === "pen" ? ", penalty" : ""}${e.a && pn(e.a) ? `. Assist: ${esc(pn(e.a))}` : ""}</p></div><strong>${L.shown[0]}<i>–</i>${L.shown[1]}</strong>`; g.hidden = false;
   }
   const MARK = { goal: "goal", penmiss: "pm", yc: "yc", rc: "rc", sub: "sub", inj: "inj" };
-  function told(e, shown) {  // now it is known: the score, the match line, the story
-    const L = U.live, S = L.slow, m = L.m; e.told = 1; if (e.t === "goal") L.shown[e.s]++;
+  function told(e, shown) {  // now it is known: the score, the names, the match line, the story
+    const L = U.live, m = L.m; e.told = 1; if (e.t === "goal") L.shown[e.s]++;
     const sh = L.Q.shots.filter(x => x.hid && x.m === e.m && x.s === e.s && x.p === e.p)[0]; if (sh) sh.hid = 0;
-    const x = line(m, e); if (x && !x.hide) { x.m = e.m; x.s = e.s; L.Q.feed.push(x); if (shown || e.t !== "save" && e.t !== "miss") call(x.call || (x.h ? x.h + (x.c === "goal" ? "" : ": " + x.t) : x.t), e.s); }
-    if (MARK[e.t] || (e.xg || 0) >= 0.25) S.marks.push({ m: e.m, s: e.s, k: MARK[e.t] || "big", t: `${e.m}' ${x ? (x.h ? x.h + ". " : "") + x.t : ""}` });
-    paintHead(L); slStory();
+    const x = line(m, e); if (x && !x.hide) { x.m = e.m; x.s = e.s; x.k = MARK[e.t] || ((e.xg || 0) >= 0.25 ? "big" : ""); L.Q.feed.push(x); if (shown || e.t !== "save" && e.t !== "miss") sayNow(x.call || (x.h ? x.h + (x.c === "goal" ? "" : ": " + x.t) : x.t), e.s); }
+    paintHead(L); slRows(); slLine(); slStory();
   }
   // ---------------- the clock ----------------
   function slTick(dt) {
@@ -5932,20 +5948,21 @@ const MCL = (() => {
   }
   function slMinute() {
     const L = U.live, m = L.m, S = L.slow, T = m.t[L.side], sc0 = L.others.map(o => o.m.sc[0] + o.m.sc[1]).join(), ev = M.step(m); stepOthers(false); if (m.min % 5 === 2) setTimeout(keepLive, 0); momentum(L.Q, m, ev); S.w += PERM * (m.min >= 80 && Math.abs(m.sc[0] - m.sc[1]) <= 1 ? 1.35 : 1);
-    const c = $("#lmin"); if (c) { c.textContent = clock(m); c._h = null; } dur(slMs(PERM * 0.95)); slIdle(); if (m.min - (L.callM || 0) > 3) call("");
-    slQueue(ev); S.q.push({ w: 0, f: () => { S.busy = 0; slDots(); S.win = M.chanceNow(m, L.shown); (L.Q.win = L.Q.win || []).push([m.min, S.win.map(x => Math.round(x * 100))]); slElse(sc0); slSpell(); slPaint(); if (T.needSub) { if (m.done) { T.on[T.needSub].out = m.min; T.needSub = null; } else { L.menu = "subs"; L.off = T.needSub; reLive(); return; } } if (!S.brk && !m.done) slQuestion(); if (S.brk) { const b = S.brk; S.brk = 0; if (b === "pens") L.so = { st: "order", order: M.takers(m, L.side).slice(), log: [], wait: 900 }; else L.brk = b; render(true); } } });
+    const c = $("#lmin"); if (c) { c.textContent = clock(m); c._h = null; } if (m.min - (L.callM || 0) > 3) call("");
+    slQueue(ev); if (S.q.length) S.busy = 1;  // what has just happened is not on the sheet before it is told
+    S.q.push({ w: 0, f: () => { S.busy = 0; S.win = M.chanceNow(m, L.shown); (L.Q.win = L.Q.win || []).push([m.min, S.win.map(x => Math.round(x * 100))]); slElse(sc0); slSpell(); slPaint(); if (T.needSub) { if (m.done) { T.on[T.needSub].out = m.min; T.needSub = null; } else { S.want = ""; L.menu = "subs"; L.off = T.needSub; reLive(); return; } } if (S.brk) { const b = S.brk; S.brk = 0; S.want = ""; if (b === "pens") L.so = { st: "order", order: M.takers(m, L.side).slice(), log: [], wait: 900 }; else L.brk = b; render(true); return; } if (S.want && !m.done) { const w = S.want; S.want = ""; L.menu = w; reLive(); return; } if (!m.done) slQuestion(); } });
   }
   function slQueue(ev, front) {
     const L = U.live, m = L.m, S = L.slow, q = [];
     ev.forEach(e => {
       record(L.Q, m, e); if (!e.kept || e.t !== "pen") S.todo.push(e);
-      if (SHOTT[e.t]) { L.Q.shots[L.Q.shots.length - 1].hid = 1; let done = null; q.push({ w: 0, f: () => { done = slMove(e); S.q.unshift(...done); } }); return; }
+      if (SHOTT[e.t]) { L.Q.shots[L.Q.shots.length - 1].hid = 1; q.push({ w: 0, f: () => { S.q.unshift(...slMove(e)); } }); return; }
       if (e.t === "pen") { q.push({ w: 0, f: () => slPen(e) }); return; }
       if (e.t === "corner") { e.told = 1; return; }
       if (e.t === "ht" || e.t === "et" || e.t === "etht" || e.t === "shoot") { q.push({ w: 1200, f: () => { told(e, 1); SND.whistle(2); S.brk = e.t === "shoot" ? "pens" : e.t; } }); return; }
       if (e.t === "ft") { q.push({ w: 200, f: () => told(e, 1) }); return; }
-      q.push({ w: { yc: 1000, rc: 2000, inj: 1500, sub: 900, tac: 1300, off: 650 }[e.t] || 500, f: () => { told(e, 1); const d = DOT[e.p]; if (e.t === "sub") slDots(); else if (d && e.t !== "off") { lightOn(e.p); d.el.classList.add(e.t === "inj" ? "hurt" : e.t); } if (e.t === "yc" || e.t === "rc") SND.card(); } });
-      if (e.t !== "off" && e.t !== "tac") q.push({ w: 0, f: () => lightsOut() });
+      q.push({ w: { yc: 1100, rc: 2000, inj: 1500, sub: 1000, tac: 1300, off: 650 }[e.t] || 500, f: () => { told(e, 1); if (e.t !== "off" && e.t !== "tac") { lit(e.p, 1); if (e.o) lit(e.o, 2); } if (e.t === "yc" || e.t === "rc") SND.card(); } });
+      if (e.t !== "off" && e.t !== "tac") q.push({ w: 0, f: () => litOff() });
     });
     if (front) S.q.unshift(...q); else S.q.push(...q);
   }
@@ -5959,15 +5976,15 @@ const MCL = (() => {
   function slPen(e) { const L = U.live, S = L.slow; if (e.s !== L.side || !L.m.pend) return; const l = M.penMen(L.m); call("Penalty for " + cname(L.m.t[e.s].tid), e.s); SND.whistle(1); S.ask = { k: "pen", pen: 1, m: L.m.min, h: "Penalty. Who takes it?", t: "", o: l.map(x => ({ l: pn(x.id), t: `Finishing ${x.fin}${x.g ? `, ${plural(x.g, "goal")} today` : ""}${x.reg ? ". Your regular taker" : ""}`, on: x.id })) }; slAskPaint(); }
   const fxTxt = e => { const p = v => Math.abs(v) < 0.015 ? "the same" : (v > 0 ? "+" : "−") + Math.round(Math.abs(v) * 100) + "%"; return e ? `<span class="efx"><i>Your chances <b class="${e[0] > 0.015 ? "g" : e[0] < -0.015 ? "r" : ""}">${p(e[0])}</b></i><i>Their chances <b class="${e[1] < -0.015 ? "g" : e[1] > 0.015 ? "r" : ""}">${p(e[1])}</b></i></span>` : ""; };
   function slAskPaint() {
-    const L = U.live, S = L.slow, a = $("#sta"), q = S.ask; if (!a) return; if (!q) { a.hidden = true; a.innerHTML = ""; $(".slm").classList.remove("asking"); return; } const w = q.who && pl(q.who);
+    const L = U.live, S = L.slow, a = $("#sta"), q = S.ask; if (!a) return; if (!q) { a.hidden = true; a.innerHTML = ""; $(".fsm").classList.remove("asking"); return; } const w = q.who && pl(q.who);
     a.innerHTML = `<section class="ask" tabindex="-1" role="dialog" aria-label="${esc(nmz(q.h))}"><header>${w ? face(w, 58) : ""}<div><h2>${esc(nmz(q.h))}</h2>${q.t ? `<p>${esc(nmz(q.t))}</p>` : ""}</div></header><ul>${q.o.map((o, i) => `<li><button type="button" data-a="slans" data-i="${i}">${o.on && pl(o.on) ? face(pl(o.on), 40) : ""}<span><b>${esc(nmz(o.l))}</b><em>${esc(nmz(o.t || ""))}</em></span>${fxTxt(o.e)}</button></li>`).join("")}</ul>${q.pen ? "" : `<p class="mut">${btn("slquiet", "No more questions in this match", { c: "tx" })}</p>`}</section>`;
-    a.hidden = false; $(".slm").classList.add("asking"); a.firstChild.focus({ preventScroll: true });
+    a.hidden = false; $(".fsm").classList.add("asking"); a.firstChild.focus({ preventScroll: true });
   }
   function slAnswer(i) {
     const L = U.live, S = L.slow, m = L.m, q = S.ask, o = q && q.o[i]; if (!o) return; S.ask = null; slAskPaint(); L.last = performance.now(); S.w = 500;
     if (q.pen) { slQueue(M.penTake(m, o.on), 1); return; }
     const kept = !Object.keys(o.fx).length, ev = M.benchDo(m, L.side, o);
-    (L.Q.dec = L.Q.dec || []).push({ m: m.min, h: nmz(q.h), l: nmz(o.l), kept, sc: L.shown.slice() }); L.Q.feed.push({ m: m.min, s: L.side, c: "you", h: "Your call:", t: dot(nmz(o.l)) }); call(nmz(o.l), L.side); ev.forEach(e => { S.todo.push(e); told(e, 1); }); slDots(); slPaint();
+    (L.Q.dec = L.Q.dec || []).push({ m: m.min, h: nmz(q.h), l: nmz(o.l), kept, sc: L.shown.slice() }); L.Q.feed.push({ m: m.min, s: L.side, c: "you", h: "Your call:", t: dot(nmz(o.l)) }); call(nmz(o.l), L.side); ev.forEach(e => { S.todo.push(e); told(e, 1); }); slPaint();
   }
   // ---------------- the panels ----------------
   const leagueOf = L => M.S.leagues[L.m.f.c] || null;
@@ -5981,27 +5998,41 @@ const MCL = (() => {
     const x = liveTbl(L), me = M.S.user.tid, now = {}; if (!x) return ""; L.others.concat([{ m: { f: L.m.f, sc: L.shown } }]).forEach(o => { now[o.m.f.h] = [o.m.sc[0], o.m.sc[1]]; now[o.m.f.a] = [o.m.sc[1], o.m.sc[0]]; }); const old = M.leagueTable(L.m.f.c);
     return `<table class="ltb"><thead><tr><th></th><th>Club</th><th>Now</th><th>+/−</th><th>Pts</th></tr></thead><tbody>${x.o.map((t, i) => { const r = x.t[t], d = old.indexOf(t) - i, g = r[4] - r[5], s = now[t]; return `<tr class="${t === me ? "me" : ""}"><td>${i + 1}</td><td>${crest(t, 20)}${esc(cname(t))}${d && r[0] > 1 ? `<i class="mv ${d > 0 ? "up" : "dn"}" role="img" aria-label="${d > 0 ? "Up" : "Down"} ${Math.abs(d)}"></i>` : ""}</td><td>${s ? `<span class="${s[0] > s[1] ? "gt" : s[0] < s[1] ? "rt" : ""}">${s[0]}–${s[1]}</span>` : ""}</td><td>${g > 0 ? "+" + g : g}</td><td>${r[6]}</td></tr>`; }).join("")}</tbody></table>`;
   }
-  function sheetHTML(L, s) {
-    const m = L.m, T = m.t[s], mine = s === L.side, left = T.maxSubs - T.subs, F = M.FORMATIONS[T.form];
-    return `<ul class="tsh">${M.onPitch(T).map(id => { const o = T.on[id], p = pl(id), h = `${face(p, 30)}<span class="pnm"><b>${esc(surname(id))}</b><em>${F[o.slot][0]}</em></span><span class="ic">${o.g ? `<i class="gb" title="${plural(o.g, "goal")}">${o.g > 1 ? o.g : ""}</i>` : ""}${o.a ? `<i class="as" title="${plural(o.a, "assist")}">A${o.a > 1 ? o.a : ""}</i>` : ""}${o.yc ? '<i class="yc" role="img" aria-label="Booked"></i>' : ""}</span>${energy(o.st)}${mrate(M.playerRating(m, s, id))}`; return `<li>${mine && left ? `<button type="button" data-a="slman" data-id="${id}" aria-label="Take off ${esc(p.n)}">${h}</button>` : `<div>${h}</div>`}</li>`; }).join("")}</ul><p class="mu">${esc(T.form)}. ${esc(safe(() => M.shape(m, s).note, ""))}${mine ? ` ${left ? plural(left, "substitution") + " left." : "No substitutions left."}` : ""}</p>`;
+  function scoresHTML(L) {  // the other matches of this competition: the last goal on top
+    const l = L.others.map((o, i) => { const g = o.m.ev.filter(e => e.t === "goal"), x = g[g.length - 1]; return { m: o.m, i, x, t: x ? x.m : -1 }; }).sort((a, b) => b.t - a.t || a.i - b.i);
+    return `<ul class="fs-ls">${l.map(({ m, x }) => `<li class="${x && L.m.min - x.m < 3 && !L.m.done ? "nw" : ""}"><span>${crest(m.f.h, 20)}<b>${esc(cname(m.f.h))}</b></span><strong>${m.sc[0]}–${m.sc[1]}</strong><span class="r"><b>${esc(cname(m.f.a))}</b>${crest(m.f.a, 20)}</span>${x ? `<em class="${x.s ? "r" : ""}">${esc(surname(x.p) || "Goal")} ${x.m}'</em>` : ""}</li>`).join("")}</ul>`;
+  }
+  const FI = k => MK[k] ? `<i class="fi">${MK[k]}</i>` : "<i></i>";
+  function slFeed(L) {  // newest on top, with the same signs as on the sheets
+    return `<ol class="feed fs-f">${L.Q.feed.slice().reverse().slice(0, 60).map(e => `<li class="${e.c || ""}"${e.c === "goal" ? ` style="--g:${esc(lk(e.s).n)}"` : ""}><time>${e.tm || e.m + "'"}</time>${FI(e.k || (e.c === "goal" ? "goal" : ""))}<p>${e.h ? `<b>${esc(e.h)}</b> ` : ""}${esc(e.t)}</p></li>`).join("")}</ol>`;
   }
   function slHTML(k) {  // what a tab shows; while a chance is being played it keeps showing the moment before, so nothing is given away
-    const L = U.live, S = L.slow; if (k === "story") { const e = L.Q.feed.length ? [] : edges(L.m); return e.length ? `<h3>What to watch</h3><ul class="wtw">${e.map(x => `<li>${esc(x.t)}</li>`).join("")}</ul>` : panelOf("story"); } if (S.busy && S.html[k]) return S.html[k];
-    return S.html[k] = k === "team" ? [L.side, 1 - L.side].map(s => `<h3>${esc(cname(L.m.t[s].tid))}</h3>${sheetHTML(L, s)}`).join("") : k === "t0" || k === "t1" ? sheetHTML(L, +k[1]) : k === "tbl" ? tblHTML(L) : panelOf(k);
+    const L = U.live, S = L.slow; if (k === "men") k = "story"; if (k === "story") { const e = L.Q.feed.length ? [] : edges(L.m); return e.length ? `<h3>What to watch</h3><ul class="wtw">${e.map(x => `<li>${esc(x.t)}</li>`).join("")}</ul>` : L.Q.feed.length ? slFeed(L) : panelOf("story"); } if (S.busy && S.html[k]) return S.html[k];
+    return S.html[k] = k === "tbl" ? tblHTML(L) : k === "other" ? `${L.others.length ? scoresHTML(L) : ""}${leagueOf(L) ? `<h3 class="sp">The table right now</h3>${tblHTML(L)}` : ""}` : panelOf(k);
   }
   const panelOf = k => { const L = U.live, was = L.panel; L.panel = k; const h = panel(); L.panel = was; return h; };
-  function slStory() { const L = U.live, e = $("#lpan"); if (!e || L.panel !== "story") return; const h = slHTML("story"); if (e._h !== h) { e._h = h; e.innerHTML = h; } }
+  const slSet = (id, h) => { const e = $(id); if (e && e._h !== h) { e._h = h; e.innerHTML = h; } };
+  function slStory() { if (["story", "men"].includes(U.live.panel)) slSet("#lpan", slHTML("story")); }
   const MK = { goal: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#fff" stroke="#07051a" stroke-width="1.200"/><path d="M8 4.700l3 2.200-1.200 3.500H6.200L5 6.900z" fill="#07051a"/><path d="M8 4.700V1.600M11 6.900l3-.9M9.800 10.400l1.900 2.500M6.200 10.400l-1.900 2.500M5 6.900l-3-.9" stroke="#07051a" stroke-width="1"/></svg>', pm: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#fff" stroke="#07051a"/><path d="M5 5l6 6M11 5l-6 6" stroke="#c22f3d" stroke-width="2"/></svg>', yc: '<svg viewBox="0 0 16 16"><path d="M4 2h8v12H4z" fill="#f2c230"/></svg>', rc: '<svg viewBox="0 0 16 16"><path d="M4 2h8v12H4z" fill="#e5484d"/></svg>', sub: '<svg viewBox="0 0 16 16"><path d="M5 14V4M2 7l3-3 3 3" stroke="#6fdca6" stroke-width="2" fill="none"/><path d="M11 2v10M8 9l3 3 3-3" stroke="#ff9aa0" stroke-width="2" fill="none"/></svg>', inj: '<svg viewBox="0 0 16 16"><path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4z" fill="#ff9aa0"/></svg>', big: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.500" fill="none" stroke="#fff" stroke-width="2"/></svg>' };
-  function lineHTML(L) {  // the match line: who is on top minute by minute, and everything that happened
-    const Q = L.Q, m = L.m, n = m.et || m.min > 90 ? 120 : 90, k = L.k, near = {}, mk = L.slow.marks.map(x => { const i = x.s + "." + Math.round(x.m / (n / 60)), c = near[i] = (near[i] || 0) + 1; return `<i class="smk ${x.s ? "a" : "h"} ${x.k}" style="left:${((x.m - 0.5) / n * 100).toFixed(2)}%;--n:${c - 1}" title="${esc(x.t)}">${MK[x.k]}</i>`; }).join("");
-    return `<div class="tlc">${crest(m.f.h, 22)}${crest(m.f.a, 22)}</div><div class="tln"><svg viewBox="0 0 ${n} 60" preserveAspectRatio="none" role="img" aria-label="Who is on top, minute by minute">${Q.mom.map((v, i) => { const a = Math.max(0.7, Math.abs(v) * 27); return `<rect x="${i + 0.12}" y="${(v >= 0 ? 30 - a : 30).toFixed(1)}" width=".76" height="${a.toFixed(1)}" fill="${k[v >= 0 ? 0 : 1].n}"/>`; }).join("")}<path d="M0 30H${n}" stroke="#ffffff" stroke-opacity=".28" stroke-width=".6" vector-effect="non-scaling-stroke"/></svg><u style="left:${45 / n * 100}%"></u>${n > 90 ? `<u style="left:${90 / n * 100}%"></u>` : ""}${mk}<b style="left:${Math.min(100, m.min / n * 100)}%"></b></div>`;
+  const slInks = () => onPaper([lk(0), lk(1)]).map(x => x.n);
+  function slLine() {  // the match line: who is on top minute by minute, from kick-off at the top to the last minute at the bottom
+    const L = U.live, Q = L.Q, m = L.m, n = m.et || m.min > 90 ? 120 : 90, near = {},  hid = L.slow.todo.filter(e => !e.told), c = slInks(); if (!$("#slt")) return;
+    const mk = m.ev.filter(e => MARK[e.t] && e.t !== "sub" && !hid.includes(e)).map(e => { const i = e.s + "." + Math.round(e.m / (n / 22)), q = near[i] = (near[i] || 0) + 1; return `<i class="${e.s ? "a" : "h"}${e.t === "inj" ? " hu" : ""}" style="top:${((e.m - 0.5) / n * 100).toFixed(2)}%;--n:${q - 1}" title="${e.m}' ${esc(surname(e.p))}">${MK[MARK[e.t]]}</i>`; }).join(""), mom = L.slow.busy ? Q.mom.slice(0, -1) : Q.mom;
+    slSet("#slt", `<svg viewBox="0 0 60 ${n}" preserveAspectRatio="none" role="img" aria-label="Who is on top, minute by minute">${mom.map((v, i) => { const a = Math.max(0.6, Math.abs(v) * 23); return `<rect x="${(v >= 0 ? 30 - a : 30).toFixed(1)}" y="${i + 0.14}" width="${a.toFixed(1)}" height=".72" fill="${c[v >= 0 ? 0 : 1]}"/>`; }).join("")}</svg>${[15, 30, 45, 60, 75, 90, 105].filter(t => t < n).map(t => `<u class="${t === 45 || t === 90 ? "ht" : ""}" style="top:${(t / n * 100).toFixed(2)}%"><s>${t === 45 ? "HT" : t}</s></u>`).join("")}${mk}<b style="top:${Math.min(100, m.min / n * 100).toFixed(2)}%"></b>`);
+  }
+  function quiet(L) {  // a line for the minutes in which nothing happens
+    const l = L.Q.mom.slice(-6), v = l.reduce((a, b) => a + b, 0) / (l.length || 1); if (L.m.done || L.m.phase === "pens") return ""; if (L.pause) return "Paused. Press Play to go on."; if (L.m.min < 4) return "They are under way."; return Math.abs(v) < 0.16 ? "Neither side is on top at the moment." : `${cname(L.m.t[v > 0 ? 0 : 1].tid)} ${Math.abs(v) > 0.42 ? "are all over them at the moment" : "have the better of it at the moment"}.`;
   }
   function slPaint() {
-    const L = U.live, S = L.slow, m = L.m, T = m.t[L.side], set = (id, h) => { const e = $(id); if (e && e._h !== h) { e._h = h; e.innerHTML = h; } }; paintHead(L);
+    const L = U.live, S = L.slow, m = L.m, T = m.t[L.side]; paintHead(L); slRows(); slLine();
     const w = S.win, ko = m.ko || m.agg, W = w.map(x => Math.round(x * 100)), nm = [cname(m.f.h), cname(m.f.a)], e = $("#slw"); W[1] = 100 - W[0] - W[2];
     if (e) { e.setAttribute("aria-label", `Chance to win: ${nm[0]} ${W[0]}%, ${ko ? "extra time" : "draw"} ${W[1]}%, ${nm[1]} ${W[2]}%`); if (!e.firstChild) e.innerHTML = "<div><b></b><span></span></div><div><b></b><span></span></div><div><b></b><span></span></div>"; [nm[0], ko ? (m.et ? "Penalties" : "Extra time") : "Draw", nm[1]].forEach((t, i) => { const d = e.children[i]; d.style.cssText = `flex:${Math.max(0.5, W[i])} 1 0;--c:${i === 1 ? "#33295c" : lk(i ? 1 : 0).f};--ct:${i === 1 ? "#ffffff" : lk(i ? 1 : 0).t}`; d.children[0].textContent = W[i] + "%"; d.children[1].textContent = t; d.className = W[i] < 5 ? "xs" : W[i] < (phone() ? 34 : 15) ? "sm" : ""; }); }
-    set("#slt", lineHTML(L)); set("#slteam", slHTML("t" + S.side)); set("#lpan", slHTML(L.panel)); set("#lplay", btn("lpause", L.pause ? "Play" : "Pause", { c: "b" }));
-    set("#lquick", [[PLAN[0], "ment", "Attitude"], [PLAN[1], "press", "Pressing"]].map(([p, k, l]) => { const v = T.tac[k], n = p.o.length, ar = (d, x) => btn("ltac", `<svg viewBox="0 0 10 14" aria-hidden="true"><path d="${d < 0 ? "M8 1L2 7l6 6" : "M2 1l6 6-6 6"}"/></svg>`, { c: "ar", d: { k, v: Math.max(0, Math.min(n - 1, v + d)) }, off: v + d < 0 || v + d >= n, l: `${l}: ${x}` }); return `<div class="qk">${ar(-1, "less")}<div><span>${l}</span><b>${p.o[v]}</b></div>${ar(1, "more")}</div>`; }).join(""));
+    if (!S.busy || !S.num) { const x = liveStats(m); S.num = [["Possession", x.poss + "%", 100 - x.poss + "%"], ["Shots", ...x.sh], ["On target", ...x.sot], ["Expected goals", x.xg[0].toFixed(1), x.xg[1].toFixed(1)], ["Corners", ...x.cor], ["Fouls", ...x.fou]].map(r => `<p><b class="${parseFloat(r[1]) > parseFloat(r[2]) ? "m" : ""}">${r[1]}</b><span>${r[0]}</span><b class="${parseFloat(r[2]) > parseFloat(r[1]) ? "m" : ""}">${r[2]}</b></p>`).join(""); if (!S.busy) ["stats", "tbl", "other"].forEach(k => { delete S.html[k]; if (k !== L.panel) slHTML(k); }); }
+    slSet("#fsnum", S.num); slSet("#lpan", slHTML(L.panel)); if ($("#fsoth")) { slSet("#fsoth", scoresHTML(L)); slSet("#fspos", S.pos ? `You are ${M.ord(S.pos)} right now` : ""); } slSet("#fsq", esc(quiet(L))); slSet("#lplay", btn("lpause", L.pause ? "Play" : "Pause", { c: "b" }));
+    slSet("#lquick", [[PLAN[0], "ment", "Attitude"], [PLAN[1], "press", "Pressing"]].map(([p, k, l]) => { const v = T.tac[k], n = p.o.length, ar = (d, x) => btn("ltac", `<svg viewBox="0 0 10 14" aria-hidden="true"><path d="${d < 0 ? "M8 1L2 7l6 6" : "M2 1l6 6-6 6"}"/></svg>`, { c: "ar", d: { k, v: Math.max(0, Math.min(n - 1, v + d)) }, off: v + d < 0 || v + d >= n, l: `${l}: ${x}` }); return `<div class="qk">${ar(-1, "less")}<div><span>${l}</span><b>${p.o[v]}</b></div>${ar(1, "more")}</div>`; }).join(""));
+  }
+  function slOpen(menu, off) {  // subs, tactics and shouts: at once, or right after the attack that is on
+    const L = U.live, S = L.slow; if (L.m.done || S.ask) return; if (S.busy && !L.pause) { S.want = menu; toast("Right after this attack."); return; } L.menu = menu; L.off = off || null; reLive(); const x = $(".sheet .x"); if (x) x.focus();
   }
   // ---------------- what you say to them: at half-time, and from the line ----------------
   function talkRows(act, off) { return `<ul class="tlk">${Object.keys(M.TALK).map(k => `<li>${btn(act, `<b>${M.TALK[k][0]}</b><span>${M.TALK[k][1]}</span>`, { c: "", d: { k }, off })}</li>`).join("")}</ul>`; }
@@ -6013,8 +6044,8 @@ const MCL = (() => {
     return `<h3>Your decisions</h3><ul class="dcs">${Q.dec.map((d, i) => { const to = Math.min(d.m + 20, i + 1 < Q.dec.length ? Math.max(Q.dec[i + 1].m, d.m + 8) : 130), l = Q.shots.filter(x => x.m > d.m && x.m <= to), a = l.filter(x => x.s === me), b = l.filter(x => x.s !== me), ga = a.filter(x => x.g), gb = b.filter(x => x.g), end = Math.min(to, f.et ? 120 : 90) - d.m; return `<li><time>${d.m}'</time><p><b>${esc(dot(d.l))}</b> ${end < 3 ? "" : `${plural(a.length, "shot")} for you and ${b.length} for them in the ${end} minutes after it.`}${ga.length ? ` ${esc(ga.map(x => surname(x.p)).join(" and "))} scored.` : ""}${gb.length ? ` They scored${gb.length > 1 ? " " + gb.length + " times" : ""}.` : ""}</p></li>`; }).join("")}</ul>`;
   }
   Object.assign(MORE, {
-    slow: () => startLive(1), slx: d => { const S = U.live.slow; S.sx = +d.v; try { localStorage.setItem("opmgr-sx", d.v); } catch (e) { } press("slx", d.v); }, slside: d => { U.live.slow.side = +d.v; press("slside", d.v); slPaint(); }, slans: d => slAnswer(+d.i), slquiet: () => { const L = U.live, S = L.slow; S.quiet = 1; S.ask = null; slAskPaint(); L.last = performance.now(); },
-    slman: d => { const L = U.live; if (L.m.done || L.slow.busy || L.slow.ask) return; L.menu = "subs"; L.off = +d.id; reLive(); }, lshout: () => { const L = U.live; if (L.m.done || L.slow && (L.slow.busy || L.slow.ask)) return; L.menu = "talk"; reLive(); const x = $(".sheet .x"); if (x) x.focus(); },
+    slow: () => startLive(1), slx: d => { const S = U.live.slow; S.sx = +d.v; try { localStorage.setItem("opmgr-sx", d.v); } catch (e) { } press("slx", d.v); }, slans: d => slAnswer(+d.i), slquiet: () => { const L = U.live, S = L.slow; S.quiet = 1; S.ask = null; slAskPaint(); L.last = performance.now(); },
+    slman: d => { const L = U.live; if (L.slow.busy) return; slOpen("subs", +d.id); }, lshout: () => { const L = U.live; if (L.m.done) return; if (sheets(L)) { slOpen("talk"); return; } L.menu = "talk"; reLive(); const x = $(".sheet .x"); if (x) x.focus(); },
     ltalk: d => { const L = U.live, r = M.talk(L.m, L.side, d.k, 1); L.menu = null; L.last = performance.now(); L.Q.feed.push({ m: L.m.min, s: L.side, c: "you", h: `You: “${M.TALK[d.k][0].toLowerCase()}”`, t: r.t }); call(r.t, L.side); reLive(); }, lhalf: d => { const L = U.live; L.talk = Object.assign(M.talk(L.m, L.side, d.k), { b: L.brk }); const e = $(".htk"); if (e) e.outerHTML = halfTalk(); },
     snd: () => { SND.on = !SND.on; try { localStorage.setItem("opmgr-snd", SND.on ? "1" : "0"); } catch (e) { } root.querySelectorAll(".sndb").forEach(b => { b.outerHTML = sndBtn(); }); if (SND.on) SND.whistle(1); }
   });
@@ -6124,12 +6155,12 @@ const MCL = (() => {
     if (!a) return ""; const same = b && String(b.id) === String(a.id); void me; return `<section class="stars">${one(a, same ? "Player of the match, and your best" : "Player of the match")}${b && !same ? one(b, "Best of your team") : ""}</section>`;
   }
   function postView() {
-    const P = U.post, f = P.f, Q = P.Q, S = M.S, me = Q.side === 0 ? f.h : f.a, r = resOf(f, me), k = keyMoment(f, Q), nm = [cname(f.h), cname(f.a)], nx = S.user ? M.nextUserFx() : null, kt = P.k;
+    const P = U.post, f = P.f, Q = P.Q, S = M.S, me = Q.side === 0 ? f.h : f.a, r = resOf(f, me), k = keyMoment(f, Q), nm = [cname(f.h), cname(f.a)], nx = S.user ? M.nextUserFx() : null, kt = onPaper(P.k);
     return `<div class="postw"><header class="lhd pst">${[0, 1].map(i => `<div class="tm ${i ? "a" : "h"}" style="--c:${esc(kt[i].f)};--ct:${esc(kt[i].t)};--cs:${esc(kt[i].s)}">${crest(i ? f.a : f.h, 72)}<div><b>${esc(nm[i])}</b><ul>${scorers(f, i)}</ul></div></div>`).join(`<p><span>${esc(cap(stage(f)))}</span><strong>${f.hg}<i>–</i>${f.ag}</strong><span>${f.pens ? `${esc(nm[f.pens[0] > f.pens[1] ? 0 : 1])} win ${Math.max(...f.pens)}–${Math.min(...f.pens)} on penalties` : f.et ? "After extra time" : "Full time"}</span></p>`)}</header>
       ${panes("post", [["sum", "The match", `${stars(f, me)}<h3>What it changed</h3>${changes(P)}`], ["why", `Why it ended ${f.hg}–${f.ag}`, `<ul class="pts">${why(f).map(x => `<li>${esc(dot(x))}</li>`).join("")}</ul>${k ? `<h3>${esc(k.w)}</h3><div class="mom2">${momentPic(k, kt[k.s])}<p><b>${k.m}', ${esc(pn(k.p))}.</b> ${esc(cap(`${HOW[k.how] || ""}${k.how === "pen" ? "" : k.lane === "C" ? " through the middle" : " from the " + LANE[k.lane]}${k.a && pn(k.a) ? `, set up by ${pn(k.a)}` : ""}.`))} A chance like this goes in ${Math.max(1, Math.round(k.xg * 100))} times out of 100.</p></div>` : ""}${decView(Q, f)}`, "", "Why"], ["num", "Numbers", stats(f.st, nm, kt) + onTop(Q, { min: Math.max(90, Q.mom.length) }, kt, 0, f, "Who was on top") + lanes(Q, kt, nm)], ["rat", "Ratings", ratings(f)]], "p4")}
       <div class="bgo"><p>${{ W: "You win.", D: "A draw.", L: "You lose." }[r]}${nx ? ` Next: ${esc(cname(oppOf(nx, me)))}, ${dlong(nx.d)}.` : ""}</p>${btn("postdone", "Continue", {})}</div></div>`;
   }
-  function repSheet(id) { const f = M.fxById(id) || (M.S.oldFx || []).filter(x => x.i === id)[0]; if (!f || f.hg == null) return "<p>This match has not been played.</p>"; const k = P2D.kitPair(club(f.h), club(f.a)).map(x => Object.assign({}, x, { n: P2D.contrast(x.f, "#ffffff") >= 1.8 ? x.f : P2D.contrast(x.s, "#ffffff") >= 1.8 ? x.s : PURPLE })); return `<p class="mu">${esc(cap(stage(f)))}, ${M.fmtDate(f.d, true)}</p><div class="fs sm"><div>${crest(f.h, 48)}<b>${esc(cname(f.h))}</b><ul>${scorers(f, 0)}</ul></div><strong>${f.hg}<i>–</i>${f.ag}</strong><div>${crest(f.a, 48)}<b>${esc(cname(f.a))}</b><ul>${scorers(f, 1)}</ul></div></div>${f.pens ? `<p class="mu">${f.pens[0]}–${f.pens[1]} on penalties</p>` : ""}<ul class="pts">${why(f).map(x => `<li>${esc(dot(x))}</li>`).join("")}</ul>${f.st ? stats(f.st, [cname(f.h), cname(f.a)], k) : ""}${ratings(f)}`; }
+  function repSheet(id) { const f = M.fxById(id) || (M.S.oldFx || []).filter(x => x.i === id)[0]; if (!f || f.hg == null) return "<p>This match has not been played.</p>"; const k = onPaper(P2D.kitPair(club(f.h), club(f.a))); return `<p class="mu">${esc(cap(stage(f)))}, ${M.fmtDate(f.d, true)}</p><div class="fs sm"><div>${crest(f.h, 48)}<b>${esc(cname(f.h))}</b><ul>${scorers(f, 0)}</ul></div><strong>${f.hg}<i>–</i>${f.ag}</strong><div>${crest(f.a, 48)}<b>${esc(cname(f.a))}</b><ul>${scorers(f, 1)}</ul></div></div>${f.pens ? `<p class="mu">${f.pens[0]}–${f.pens[1]} on penalties</p>` : ""}<ul class="pts">${why(f).map(x => `<li>${esc(dot(x))}</li>`).join("")}</ul>${f.st ? stats(f.st, [cname(f.h), cname(f.a)], k) : ""}${ratings(f)}`; }
   function clubSheet(tid) { const S = M.S, c = club(tid); if (!c) return "<p>Club not found.</p>"; const ps = c.sq.map(pl).filter(p => p && p.tid === tid).sort((a, b) => b.ovr - a.ovr), sn = styleName(tid); return `<div class="jobhead">${crest(tid, 84)}<div><h2 class="an">${esc(c.n)}</h2><p>${esc(c.lg ? M.leagueName(c.lg) : c.cty)}${c.lg && played(tid) ? ", " + M.ord(posOf(tid)) : ""}. ${sn ? esc(sn) + " under " : "Coached by "}${esc(M.isUser(tid) ? "you" : c.coach.n)}. Best eleven ${Math.round(M.clubLevel(tid))}.</p></div></div>${honours(tid)}${gtable("cl", [["n", "Player", p => who(p, `${posn(p)}, ${M.age(p)}`), "l", p => p.n, 1], ["o", "Now", p => ratep(p), "", p => p.ovr], ["p", "Could be", pot, "", p => potR(p)[1]], ["v", "Value", p => money(M.value(p)), "w1", p => M.value(p)]], ps, { row: p => ` data-a="player" data-id="${p.id}"` })}`; void S; }
 
   // ================ TIME ================
@@ -6226,8 +6257,8 @@ const MCL = (() => {
     postdone: () => { U.post = null; U.tab = "today"; render(true); },
     lx2: () => { const L = U.live; L.sp = L.sp === 2 ? 1 : 2; try { localStorage.setItem("opmgr-x", L.sp); } catch (e) { } const b = $(".lx2"); if (b) { b.innerHTML = "<span>Speed&nbsp;</span>" + L.sp + "×"; b.setAttribute("aria-pressed", L.sp === 2); b.setAttribute("aria-label", "Speed, now " + L.sp + "×"); } },
     lmode: d => { const L = U.live; L.mode = d.v; try { localStorage.setItem("opmgr-speed", d.v); } catch (e) { } press("lmode", d.v); P2D.mode(d.v); L.acc = 0; const sl = $(".spd select"); if (sl) sl.value = d.v; }, lpanel: d => { U.live.panel = d.v; $(".lv").dataset.panel = d.v; press("lpanel", d.v); paintLive(); }, lpause: () => { U.live.pause = !U.live.pause; paintLive(); },
-    lchange: () => { const L = U.live; if (L.m.done) return; L.menu = "subs"; L.off = null; P2D.flush(); reLive(); const x = $(".sheet .x"); if (x) x.focus(); }, lmenu: d => { U.live.menu = d.v; reLive(); }, loff: d => { U.live.off = d.id ? +d.id : null; reLive(); },
-    lon: d => { const L = U.live, off = L.off, hurt = L.m.t[L.side].needSub === off; if (M.sub(L.m, L.side, off, +d.id)) { if (hurt) { L.menu = null; L.wait = 700; L.last = performance.now(); } push(L.m._subEv, L.m); P2D.sync(); if (L.slow && !L.brk) { L.slow.marks.push({ m: L.m.min, s: L.side, k: "sub", t: `${L.m.min}' ${pn(d.id)} for ${pn(off)}` }); slDots(); } L.off = null; toast(`${pn(d.id)} on, ${pn(off)} off.`); } reLive(); }, lten: () => { const L = U.live, T = L.m.t[L.side]; if (T.needSub) { T.on[T.needSub].out = L.m.min; T.needSub = null; T.dirty = true; P2D.sync(); } L.menu = null; if (L.brk) render(); else reLive(); },
+    lchange: () => { const L = U.live; if (L.m.done) return; if (sheets(L)) { slOpen("subs"); return; } L.menu = "subs"; L.off = null; P2D.flush(); reLive(); const x = $(".sheet .x"); if (x) x.focus(); }, lmenu: d => { U.live.menu = d.v; reLive(); }, loff: d => { U.live.off = d.id ? +d.id : null; reLive(); },
+    lon: d => { const L = U.live, off = L.off, hurt = L.m.t[L.side].needSub === off; if (M.sub(L.m, L.side, off, +d.id)) { if (hurt) { L.menu = null; L.wait = 700; L.last = performance.now(); } push(L.m._subEv, L.m); P2D.sync(); L.off = null; toast(`${pn(d.id)} on, ${pn(off)} off.`); } reLive(); }, lten: () => { const L = U.live, T = L.m.t[L.side]; if (T.needSub) { T.on[T.needSub].out = L.m.min; T.needSub = null; T.dirty = true; P2D.sync(); } L.menu = null; if (L.brk) render(); else reLive(); },
     lresume: () => { const L = U.live; if (L.m.t[L.side].needSub) { toast("Choose who comes on first."); return; } L.menu = null; L.last = performance.now(); if (L.brk) { render(); return; } reLive(); const b = $('[data-a="lchange"]'); if (b) b.focus(); },
     ltac: d => { const L = U.live, T = L.m.t[L.side], r = PLAN.filter(x => x.k === d.k)[0]; if (L.m.done) return; planK = d.k; setTac(T.tac, d.k, d.v); T.dirty = true; if (T.base) T.base = Object.assign({}, T.tac); T.lastC = r.x[(r.v || r.o.map((_, i) => i)).findIndex(v => String(v) === d.v)]; if (L.menu) reLive(); else paintLive(); },
     lend: () => finishLive(), lshape: () => { const L = U.live; L.lines = L.lines ? 0 : 1; P2D.shapes(!!L.lines); const b = $(".lsh"); if (b) b.setAttribute("aria-pressed", !!L.lines); },
