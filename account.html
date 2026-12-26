@@ -79,7 +79,7 @@ body.ag main,body.ag #app{flex:1;display:flex;flex-direction:column;min-height:0
 .msg2{min-height:22px;font-weight:700;font-size:14px;margin:8px 0}
 .msg2.err{color:#ff8f9a}.msg2.ok{color:#5fd69a}
 .ibx-to{margin:8px 0 clamp(12px,2.4vh,20px);font:500 16px/1.5 Inter,sans-serif;color:#3f3a55}.ibx-to b{color:#1b1628;overflow-wrap:anywhere}
-.mails{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:clamp(12px,2.4vh,20px)}.mails .bt+.bt{margin-top:0}
+.mails{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:clamp(12px,2.4vh,20px)}.mails.one{grid-template-columns:1fr}
 .rs{font:500 15px/1.5 Inter,sans-serif;color:#5b5670}.rs p{margin:0 0 6px}
 .closed{max-width:460px;margin:auto;padding:24px;text-align:center}.closed h1{margin:0;font:400 40px/1.05 Anton,Impact,sans-serif;color:#1d0f38}.closed p{font:500 16px/1.5 Inter,sans-serif;color:#5b5670}
 @media(max-width:860px){.au{grid-template-columns:minmax(0,1fr)}.au-v{display:none}.au-f{justify-content:flex-start;padding:clamp(18px,4vh,44px) 20px 20px}}
@@ -370,7 +370,10 @@ const GAMES = [
 // ---------- Signed-out account flow: one screen at a time ----------
 // Read email-link parameters before supabase-js consumes them, and remember what kind of link it was across the reload acct.js does on sign-in.
 const LH = new URLSearchParams(location.hash.slice(1)), LQ = new URLSearchParams(location.search);
-const LINK = { err: LH.get("error_code") || LQ.get("error_code") || (LH.get("error") || LQ.get("error")), desc: LH.get("error_description") || LQ.get("error_description") || "", type: LH.get("type") || LQ.get("type"), token: LH.get("access_token"), code: LQ.get("code") };
+const LINK = { err: LH.get("error_code") || LQ.get("error_code") || (LH.get("error") || LQ.get("error")), desc: LH.get("error_description") || LQ.get("error_description") || "", type: LH.get("type") || LQ.get("type"), token: LH.get("access_token"), code: LQ.get("code"), th: LQ.get("token_hash") };
+// Our emails link here with a one-time token (supabase/emails). It is used only when the person presses the button: mail providers open links on their own, and that would use it up.
+const TAP = { signup: ["email", "Confirm your email", "One tap and your account is ready.", "Confirm my email"], magiclink: ["email", "Welcome back", "One tap and you're signed in.", "Sign in"], recovery: ["recovery", "Reset your password", "Go on to choose a new password.", "Choose a new password"], email_change: ["email_change", "Confirm your new email", "From now on you sign in with this address.", "Confirm new email"] };
+if (LINK.th) history.replaceState(null, "", location.pathname); // the token does not stay in the address bar
 const SS = { get: k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} } };
 if (LINK.token || LINK.code) { if (LINK.type === "recovery") SS.set("op.recovery", "1"); else if (LINK.type === "signup" || LINK.type === "invite" || LINK.code) SS.set("op.welcome", "1"); }
 const REDIRECT = location.origin + "/account.html";
@@ -456,7 +459,7 @@ function bindStrength() { $("pw").oninput = () => { const n = $("pw").value.leng
 
 function go(screen, d = {}) {
   if (!S || !S.sb) { shell(`<h1>Accounts</h1><p class="au-sub">Accounts are being switched on. Try again shortly.</p>`); return; }
-  const SCR = { signup, signin, forgot, inbox, newpw, expired, wait };
+  const SCR = { signup, signin, forgot, inbox, newpw, expired, wait, tap };
   (SCR[screen] || signin)(d);
   if (screen === "signup" || screen === "signin") history.replaceState(null, "", location.pathname + location.search + (F.pro ? "#upgrade" : screen === "signup" ? "#signup" : ""));
   bindGo();
@@ -560,14 +563,34 @@ function forgot() {
   tsMount($("ts"));
   $("f").onsubmit = async e => { e.preventDefault(); clearMsg(); F.email = $("em").value.trim(); if (!okEmail(F.email)) { $("em").focus(); return say("Enter a valid email address."); } if (await send("reset", $("go"))) go("inbox", { kind: "reset" }); };
 }
+function mailBox(em) { // one button to the mailbox of this address; none when we don't know the provider
+  const d = String(em || "").toLowerCase().split("@")[1] || "", b = [[/^(gmail|googlemail)\./, "Gmail", "https://mail.google.com/mail/u/0/#search/from%3Aoverplay.info"], [/^(outlook|hotmail|live|msn)\./, "Outlook", "https://outlook.live.com/mail/0/"], [/^(icloud|me|mac)\.com$/, "iCloud Mail", "https://www.icloud.com/mail"], [/^(yahoo|ymail|rocketmail)\./, "Yahoo Mail", "https://mail.yahoo.com/"], [/^(proton|protonmail|pm)\./, "Proton Mail", "https://mail.proton.me/"]].find(x => x[0].test(d));
+  return b ? `<div class="mails one"><a class="bt pri" href="${b[2]}" target="_blank" rel="noopener">Open ${b[1]}</a></div>` : "";
+}
+function tap({ type }) { // the page behind the button in our emails
+  const t = TAP[type] || TAP.magiclink;
+  shell(`<h1>${t[1]}</h1><p class="au-sub">${t[2]}</p><div class="msg" id="msg"></div><button class="bt pri" type="button" id="go">${t[3]}</button>`);
+  $("go").onclick = async () => {
+    clearMsg(); busy($("go"), true, "One moment…");
+    if (type === "recovery") SS.set("op.recovery", "1"); else if (type === "signup") SS.set("op.welcome", "1"); // read after the reload that signing in causes
+    let r; try { r = await S.sb.auth.verifyOtp({ token_hash: LINK.th, type: t[0] }); } catch (x) { r = { error: x }; }
+    if (r.error) {
+      SS.set("op.recovery", null); SS.set("op.welcome", null); busy($("go"), false);
+      if (/fetch|network|failed to/i.test(r.error.message || "")) return fail(r.error); // the link is still good: they can press again
+      return go("expired", { desc: "", kind: { signup: "signup", recovery: "reset" }[type] || "magic" });
+    }
+    window.opTrack && opTrack("login", { game: "account", val: { recovery: "reset-link", signup: "confirm-link" }[type] || "email-link" });
+    setTimeout(() => location.reload(), 300);
+  };
+}
 function inbox({ kind = "signup" }) {
   const what = { signup: "a link to confirm your account", magic: "a sign-in link", reset: "a link to choose a new password" }[kind];
   const back = { signup: "signup", magic: "signin", reset: "forgot" }[kind];
   shell(`<h1>Check your inbox</h1>
     <p class="ibx-to">We sent ${what} to <b>${esc(F.email)}</b>. Open it on this device.</p>
-    <div class="mails"><a class="bt pri" href="https://mail.google.com/mail/u/0/#search/from%3Aoverplay.info" target="_blank" rel="noopener">Open Gmail</a><a class="bt sec" href="https://outlook.live.com/mail/0/" target="_blank" rel="noopener">Open Outlook</a></div>
+    ${mailBox(F.email)}
     <div id="ts" class="ts"></div><div class="msg" id="msg"></div>
-    <div class="rs"><p>Nothing after a minute? Look in spam, or <button class="ln" type="button" id="rs">send it again</button>.</p><p>Wrong address? <button class="ln" type="button" id="again">Change it</button></p></div>`);
+    <div class="rs"><p>Nothing after a minute? Look in Spam or Junk, or <button class="ln" type="button" id="rs">send it again</button>.</p><p>Wrong address? <button class="ln" type="button" id="again">Change it</button></p></div>`);
   tsMount($("ts"));
   const rs = $("rs"); let t = null;
   const tick = () => { const left = Math.ceil((RESEND_AT - Date.now()) / 1000); if (!rs.isConnected) return clearInterval(t); if (left > 0) { rs.disabled = true; rs.textContent = `send it again in ${left}s`; } else { rs.disabled = false; rs.textContent = "send it again"; clearInterval(t); } };
@@ -590,19 +613,20 @@ function newpw() {
     toast("Password saved. You're signed in."); profile(S);
   };
 }
-function expired({ desc }) {
+function expired({ desc, kind = "signup" }) {
   shell(`<h1>That link has expired</h1><p class="au-sub">${desc ? esc(desc.replace(/\+/g, " ")) + ". " : ""}Links work once, for one hour. We'll send you a new one.</p>
     <form id="f" novalidate><label class="fld"><span>Email</span><input id="em" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" value="${esc(F.email)}"></label>
       <div id="ts" class="ts"></div><div class="msg" id="msg"></div><button class="bt pri" type="submit" id="go">Send a new link</button></form>
     <p class="au-foot">Already confirmed? <button class="ln" type="button" data-go="signin">Sign in</button></p>`);
   tsMount($("ts"));
-  $("f").onsubmit = async e => { e.preventDefault(); clearMsg(); F.email = $("em").value.trim(); if (!okEmail(F.email)) { $("em").focus(); return say("Enter a valid email address."); } if (await send("signup", $("go"))) go("inbox", { kind: "signup" }); };
+  $("f").onsubmit = async e => { e.preventDefault(); clearMsg(); F.email = $("em").value.trim(); if (!okEmail(F.email)) { $("em").focus(); return say("Enter a valid email address."); } if (await send(kind, $("go"))) go("inbox", { kind }); };
 }
 function wait({ title = "One moment" }) { shell(`<h1>${esc(title)}</h1><p class="au-sub" style="display:flex;align-items:center;gap:10px"><span class="sp"></span>This takes a second.</p>`); }
 
 ACCT.ready.then(async s => {
   S = s;
   if (s.closed) { document.body.classList.add("ag"); app.innerHTML = `<div class="closed"><h1>Accounts open soon</h1><p>You can't sign up or sign in for a moment. Everything else on Overplay works without an account.</p></div>`; return; }
+  if (LINK.th && s.sb) return go("tap", { type: TAP[LINK.type] ? LINK.type : "magiclink" });
   const fromLink = !!(LINK.token || LINK.code || LINK.err);
   if (!s.user && s.sb && (LINK.token || LINK.code)) { // came from an email link: wait for supabase-js to sign in
     go("wait", { title: LINK.type === "recovery" ? "Opening your reset link" : "Signing you in" });
