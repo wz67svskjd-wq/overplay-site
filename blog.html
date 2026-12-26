@@ -541,7 +541,7 @@ const TABS = {
   home: [["all", "For you"], ["following", "Following"]],
   news: [["news", "All"], ["results", "Results"], ["previews", "Previews"], ["transfers", "Transfers"], ["teamnews", "Team news"]],
   data: [["overplay", "All"], ["ratings", "Ratings"], ["stats", "Stats"], ["tables", "Tables"]],
-  articles: [["articles", "All"], ["reviews", "Reviews"], ["analysis", "Analysis"]], saved: [["saved", "Saved"]], explore: [["explore", "News pages"]]
+  articles: [["articles", "All"], ["partners", "Partners"], ["reviews", "Reviews"], ["analysis", "Analysis"]], saved: [["saved", "Saved"]], explore: [["explore", "News pages"]]
 };
 const GROUP = Object.fromEntries(Object.entries(TABS).flatMap(([g, t]) => t.map(([k]) => [k, g])));
 const MENU = [["home", "all", "Home", I.home], ["news", "news", "News", I.news], ["articles", "articles", "Articles", I.art], ["data", "overplay", "Stats", I.data], ["saved", "saved", "Saved", I.save], ["explore", "explore", "News pages", I.pages, 1]];
@@ -604,15 +604,21 @@ const forYou = () => FY || (FY = mix([...everything(), ...OFF.filter(a => a.slug
 const isLong = it => it.k === "p" || it.k === "s" && !!it.x.long;
 const PARTS = { news: ["News", it => it.k === "n"], reports: ["Match reports", it => it.x.tag === "Match report" || it.x.tag === "Result"], articles: ["Articles", it => isLong(it) || it.k === "d" || it.k === "s" && !it.x.sc] };
 const ofDesk = d => newest([...everything(), ...PST.map(R), ...(d === "stats" ? OFF.map(D) : [])].filter(it => desksOf(it).includes(d)));
+// News and the country pages go by the clock: an article from another publisher that we put online in the last ten days takes the third place, the eighth, and so on
+const weave = L => {
+  const isNew = it => it.k === "p" && it.x.added && Date.now() - born(it) < 864e6, A = L.filter(isNew), B = L.filter(it => !isNew(it));
+  A.forEach((it, i) => B.splice(2 + i * 5, 0, it)); return B;
+};
 function listFor(k) {
-  if (DESK) { const L = ofDesk(DESK); return PARTS[PART1] ? L.filter(PARTS[PART1][1]) : PART1 ? L.filter(it => lgOf(it.x).has(PART1)) : L; }
+  if (DESK) { const L = ofDesk(DESK); return PARTS[PART1] ? L.filter(PARTS[PART1][1]) : PART1 ? L.filter(it => lgOf(it.x).has(PART1)) : weave(L); }
   if (LG) return withPl().filter(it => lgOf(it.x).has(LG));
   if (k === "all") return forYou();
   if (k === "following") return withPl().map(it => { const m = mineOf(it); return m ? m.page ? it : { ...it, why: m.n } : null; }).filter(Boolean);
-  if (k === "news") return newsAll().filter(it => it.k !== "s" || it.x.imp >= 48);
+  if (k === "news") return weave(newsAll().filter(it => it.k !== "s" || it.x.imp >= 48));
   if (NTAG[k]) return newsAll().filter(it => it.k === "p" ? k === "results" && isRep(it.x) : NTAG[k].includes(it.x.tag));
   if (k === "overplay") return [...OFF.map(D), ...mix(stories().filter(it => sort1(it) === "data"), null)];
   if (GROUP[k] === "data") { const t = { ratings: ["Ratings"], stats: ["Stats", "On a run"], tables: ["Tables"] }[k]; return [...OFF.filter(a => t.includes(a.tag)).map(D), ...stories().filter(it => t.includes(it.x.tag))]; }
+  if (k === "partners") return newest(PART.map(P));
   if (GROUP[k] === "articles") return mix(everything().filter(isLong).filter(it => k === "articles" || (k === "analysis") === (it.k === "p" || it.x.tag === "Feature")), k === "articles" ? ["partner", "read", "review"] : null);
   if (k === "saved") { const all = new Map([...withPl(), ...OFF.map(D)].map(x => [x.key, x])); return saved().map(k => all.get(k)).filter(Boolean); }
   return [];
