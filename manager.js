@@ -247,7 +247,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   M.newGame = function (W, o) {
     M.W = W;
     var seed = (o.seed >>> 0) || 1;
-    var S = M.S = { v: M.VERSION, rt: W.rt || 0, ad: (W.added || []).length, al: 2, wg: 2, id: o.id || ("c" + seed.toString(36)), rng: seed, created: Date.now(), d: 0, y: 2026,
+    var S = M.S = { v: M.VERSION, rt: W.rt || 0, ad: (W.added || []).length, al: 2, wg: 2, fair: 1, id: o.id || ("c" + seed.toString(36)), rng: seed, created: Date.now(), d: 0, y: 2026,
       c: {}, p: {}, leagues: {}, comps: {}, fx: [], fxSeq: 1, news: [], inbox: [], inSeq: 1, nextPid: 9000000,
       tr: { offers: [], scout: [], short: [], log: [], seq: 1 }, hist: { seasons: [], bdo: [], records: {} }, names: {},
       flags: {}, mgr: null, user: null, stats: { matches: 0 } };
@@ -1450,9 +1450,9 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (min < 25) return;
     var c = S.c[T.tid], q = T.user ? 0.6 : c.coach && c.coach.q != null ? c.coach.q : 0.5, diff = tieDiff(m, s), lim = m.et ? 120 : 90;
     var look = min === 46 || min === 60 || min === 70 || min === 80 || min === 86 && Math.abs(diff) <= 2 || min === 30 && O.user || (m.goalAt && min === m.goalAt + 2 && min > 50);
-    if (look && !T.user) {
+    if (look && (!T.user || m.auto)) {  // when a match of yours is only simulated your assistant reacts as every other bench does, one step at a time from your plan
       var old = Object.assign({}, T.tac), left = Math.max(0.03, (lim - min) / 90);
-      var ch = M.choosePlan(T, O, m.home, s, { q: q, max: min < 40 ? 1 : 2, diff: diff, left: left, ko: m.ko || m.f.leg === 2, vo: M.vec(O.tac).map(function (x) { return x * (0.25 + 0.4 * q); }), base: T.base || T.tac, lim: diff < 0 && min >= 70 ? 2 : 1, lanes: q > 0.5 && min >= 46 });
+      var ch = M.choosePlan(T, O, m.home, s, { q: q, max: min < 40 || T.user ? 1 : 2, diff: diff, left: left, ko: m.ko || m.f.leg === 2, vo: M.vec(O.tac).map(function (x) { return x * (0.25 + 0.4 * q); }), base: T.base || T.tac, lim: diff < 0 && min >= 70 ? 2 : 1, lanes: q > 0.5 && min >= 46 });
       if (diff <= -2 && min >= 60 && q > 0.25) { var b0 = (T.base || T.tac).ment, up = Math.min(4, b0 + (min >= 78 && diff === -2 ? 2 : 1)); if (ch.tac.ment < up) ch.tac.ment = up; }  // two behind: nothing left to protect
       // where are they hurting us? double up on that side
       var g0 = T.guard, lx = m.lx[1 - s], tl = lx[0] + lx[1] + lx[2], g = "";
@@ -1460,10 +1460,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       if (g && g !== g0) T.guard = g;
       Object.assign(T.tac, ch.tac); T.dirty = true;
       var txt = planText(S.c[T.tid].n, old, T.tac, diff, left, S.c[O.tid].n, g && g !== g0 ? g : "");
-      if (txt && out) out.push({ m: min, t: "tac", s: s, k: txt[0], txt: txt[1] });
-    } else if (T.user && m.auto && (min === 65 || min === 80)) {  // quick sim keeps the manager's plan; only the urgency follows the score
-      var b = T.base || (T.base = Object.assign({}, T.tac)), want = diff < 0 ? Math.min(4, b.ment + 1) : diff === 1 && min === 80 ? Math.max(1, Math.min(b.ment, b.ment - 1)) : b.ment;
-      if (want !== T.tac.ment) { T.tac.ment = want; T.dirty = true; }
+      if (txt && out && !T.user) out.push({ m: min, t: "tac", s: s, k: txt[0], txt: txt[1] });
     }
     // four moments to change, a little different in every match; most coaches use four or five of their five changes
     if (!T.when) T.when = [M.ri(54, 61), M.ri(63, 69), M.ri(71, 77), M.ri(80, 86)];
@@ -2451,6 +2448,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
           delete p.prom;
         }
         var dm = 0, top = w[0]; w.forEach(function (x) { dm += x[0]; if (Math.abs(x[0]) > Math.abs(top[0])) top = x; });
+        if (dm > 0) dm *= M.clamp((80 - p.mor) / 25, 0, 1);  // a content player does not get happier every month just by playing: without this every club drifts up to 95 by the spring
         p.mor = Math.round(M.clamp(p.mor + dm + (62 - p.mor) * 0.08, 5, 99)); if (user) p.mw = Math.abs(top[0]) >= 1.5 ? top[1] : "";
         if (p.mor < 26 && !p.req && M.age(p) >= 19 && p.role !== 4 && !p.own) {
           p.req = 1; p.tl = 1;
@@ -3154,7 +3152,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   // ---------- coaches, board, jobs ----------
   M.expectedRank = function (tid) {
     var S = M.S, c = S.c[tid], L = S.leagues[c.lg]; if (!L) return 1;
-    var order = L.teams.slice().sort(function (a, b) { return (S.c[b].rep * 0.5 + M.clubLevel(b) * 1.2) - (S.c[a].rep * 0.5 + M.clubLevel(a) * 1.2); });
+    var order = L.teams.slice().sort(function (a, b) { return (S.c[b].rep * 0.15 + M.clubLevel(b) * 1.2) - (S.c[a].rep * 0.15 + M.clubLevel(a) * 1.2); });  // the players decide what may be asked, a name only between two equal squads
     return order.indexOf(tid) + 1;
   };
   M.setExpected = function (code) { var S = M.S; S.leagues[code].teams.slice().map(function (t) { return [t, M.expectedRank(t)]; }).forEach(function (x) { S.c[x[0]].exp = x[1]; }); };  // the place every club is expected to take, set in the summer
@@ -3182,7 +3180,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     S.mgr.rep = Math.max(S.mgr.rep, Math.round(c.rep * 0.62));  // a big club gives you a name
     if (S.mgr.tid && S.mgr.stint) { S.mgr.stint.to = S.d; S.mgr.hist.push(S.mgr.stint); }
     var left = S.user && S.user.tid !== tid && S.c[S.user.tid]; if (left && left.coach && left.coach.user) { left.coach = M.newCoach(left); S.user = null; M.styleFor(left.id); }  // the old club finds a new coach
-    S.mgr.run = null; S.mgr.log = []; if (!first) { S.mgr.conf = 60; S.mgr.last = []; S.mgr.pz = {}; S.mgr.why = null; S.mgr.sackedWhy = null; S.inbox = []; S.tr.offers.forEach(function (o) { if (/^(open|talks|counter|waiting|agreed)$/.test(o.st)) o.st = "void"; });
+    S.mgr.run = null; S.mgr.log = []; if (!first) { S.mgr.conf = 60; S.mgr.last = []; S.mgr.pz = {}; S.mgr.why = null; S.mgr.sackedWhy = null; S.mgr.back = null; S.inbox = []; S.tr.offers.forEach(function (o) { if (/^(open|talks|counter|waiting|agreed)$/.test(o.st)) o.st = "void"; });
       Object.keys(S.p).forEach(function (id) { var p = S.p[id]; if (p.ya || p.yac) delete S.p[id]; else if (p.pre && left0 && p.pre.to === left0) delete p.pre; }); }
     S.mgr.tid = tid; S.mgr.stint = { tid: tid, from: S.d, to: null, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, tr: [] };
     c.coach = { n: S.mgr.n, since: S.d, user: 1, q: 0.6 };
@@ -3190,7 +3188,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     var form = M.bestFormation(tid), lu = M.pickLineup(tid, form);
     S.user = { tid: tid, form: form, xi: lu.slots, bench: lu.bench.slice(0, 9), tac: { ment: 2, press: 1, width: 1, tempo: 1, line: 1, lane: "" }, inst: {}, setp: {}, hab: [] };
     S.youth = S.youth && !first ? { regions: S.youth.regions, pros: [], acad: [] } : { regions: [{ flag: M.flagOfCountry(c.cty) || "", pos: null, q: 0 }], pros: [], acad: [] };
-    M.setObjectives();
+    M.setObjectives(); if (!first) M.fitObjectives();
     if (!first) M.news(c.n + " appoint " + S.mgr.n, S.mgr.n + " is the new head coach of " + c.n + ".", "coach", [tid]);
     M.mail("The board", "Welcome to " + c.n, "The board has set out its expectations for the season. You can see them in Office › Board & money.");
   };
@@ -3214,12 +3212,18 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (cup) obj.push({ k: "cup", t: e <= 2 ? "Reach the cup semi-finals" : e <= 6 ? "Reach the cup quarter-finals" : "Win a cup tie", r: e <= 2 ? 4 : e <= 6 ? 8 : 1, w: 15 });
     ["ucl", "uel", "uecl"].forEach(function (k) {
       var E = S.comps[k]; if (!E || E.teams.indexOf(tid) < 0) return;
-      var rk = Object.keys(S.c).filter(function (x) { return E.teams.indexOf(x) >= 0; }).sort(function (a, b) { return S.c[b].rep - S.c[a].rep; }).indexOf(tid) + 1;
+      var rk = Object.keys(S.c).filter(function (x) { return E.teams.indexOf(x) >= 0; }).sort(function (a, b) { return M.clubLevel(b) * 1.2 + S.c[b].rep * 0.15 - M.clubLevel(a) * 1.2 - S.c[a].rep * 0.15; }).indexOf(tid) + 1;
       obj.push({ k: "eu", c: k, t: rk <= 4 ? "Reach the " + M.EURO[k] + " semi-finals" : rk <= 12 ? "Reach the " + M.EURO[k] + " round of 16" : "Reach the " + M.EURO[k] + " knockout stage", r: rk <= 4 ? "sf" : rk <= 12 ? "r16" : "po", w: 20 });
     });
     obj.push({ k: "fin", t: "Stay within the wage budget", w: 15 });
     if (c.rep < 80) obj.push({ k: "youth", t: "Give 1,500 minutes to players aged 21 or under", r: 1500, w: 10 });
     S.obj = { y: S.y, list: obj };
+  };
+  M.fitObjectives = function () {  // nobody is asked to repair in March what others lost in autumn
+    var S = M.S, tid = S.user.tid, L = S.leagues[S.c[tid].lg], row = L.tbl[tid], n = L.teams.length, g = S.obj.list[0], rk = M.leagueTable(S.c[tid].lg).indexOf(tid) + 1; if (row[0] < 8) return;
+    S.obj.list = S.obj.list.filter(function (o) { return o.k !== "cup" && o.k !== "eu" && o.k !== "youth" || M.objStatus(o)[1] !== "Knocked out" && o.k !== "youth"; });
+    if (rk <= g.r + 2) return;
+    g.r = rk >= n - 4 ? n - 3 : Math.min(n - 3, Math.round((rk + g.r) / 2) + (row[0] > (n - 1) * 1.4 ? 1 : 0)); g.t = g.r >= n - 3 ? (L.tier === 1 ? "Avoid relegation" : "Stay out of the bottom three") : "Finish " + M.ord(g.r) + " or higher";
   };
   M.fate = function (tid) {  // once the season is over: "up", "down" or ""
     var S = M.S, lg = S.c[tid].lg, f = ""; if (!(S.comps[lg] && S.comps[lg].done)) return "";
@@ -3283,6 +3287,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (E.stage === "po" && E.seeds && E.seeds.indexOf(tid) >= 0) return true;
     return M.rt(E).some(function (t) { return (t.a === tid || t.b === tid) && !t.w; }) || M.rt(E).some(function (t) { return t.w === tid; });
   };
+  M.SACK_AT = 20;
   M.boardMonth = function () {
     var S = M.S; if (!S.user || !S.obj) return;
     var mo = M.date(S.d).getUTCMonth(); if (mo === 6 || mo === 7) return;
@@ -3290,10 +3295,11 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     S.obj.list.forEach(function (o) { var r = M.objStatus(o); sc += r[0] * o.w; wt += o.w; if (r[0] >= 0.8 && r[1] !== "Too early to judge") good.push([o.w * r[0], o.t, r[1]]); else if (r[0] <= 0.5 && o.k !== "youth") bad.push([o.w * (1 - r[0]), o.t, r[1]]); });
     var target = sc / wt * 100, last = (S.mgr.last || []).filter(function (x) { return x[0] > S.d - 32; }), form = last.reduce(function (a, x) { return a + x[1]; }, 0);
     target = M.clamp(target + M.clamp(form * 4, -14, 14), 0, 100);  // results against what was expected this month
-    var L = S.leagues[S.c[S.user.tid].lg], row = L.tbl[S.user.tid], rk = M.leagueTable(L.code || S.c[S.user.tid].lg).indexOf(S.user.tid) + 1, goal = S.obj.list[0], crisis = "";
-    if (row[0] >= 9) {
-      var ppg = row[6] / row[0], n = L.teams.length;
-      if (ppg < 0.55) { target = Math.min(target, 4); crisis = "only " + M.pts(row[6]) + " from " + row[0] + " matches"; } else if (rk > goal.r + n * 0.4) { target = Math.min(target, 16); crisis = M.ord(rk) + " place is far below what was asked"; } else if (rk > goal.r && rk >= n - 1) { target = Math.min(target, 18); crisis = M.ord(rk) + " place means relegation"; }
+    // a crisis is measured against the place this squad should take, as at every other club, and only after ten matches of your own
+    var c0 = S.c[S.user.tid], L = S.leagues[c0.lg], row = L.tbl[c0.id], rk = M.leagueTable(c0.lg).indexOf(c0.id) + 1, goal = S.obj.list[0], crisis = "", st0 = S.mgr.stint, own = st0.p ? (st0.w * 3 + st0.d) / st0.p : 1, n = L.teams.length, e = Math.max(c0.exp || 1, M.expectedRank(c0.id));
+    if (row[0] >= 10 && st0.p >= 10 && rk > goal.r) {
+      var ppg = row[6] / row[0], poor = e > n - 4 ? 0.35 : 0.6;
+      if (ppg < poor && own < poor + 0.1) { target = Math.min(target, 4); crisis = "only " + M.pts(row[6]) + " from " + row[0] + " matches"; } else if (rk - Math.max(e, goal.r) >= Math.max(5, n / 4)) { target = Math.min(target, 14); crisis = M.ord(rk) + " place is far below what this squad should reach"; } else if (rk >= n - 1 && e <= n - 5) { target = Math.min(target, 16); crisis = M.ord(rk) + " place means relegation"; }
     }
     var old = S.mgr.conf; S.mgr.conf = Math.round(M.clamp(old + (target - old) * (crisis ? 0.5 : 0.35), 0, 100));
     var by = function (a, b) { return b[0] - a[0]; }, why = [];
@@ -3304,11 +3310,18 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     S.mgr.why = why; S.mgr.log = (S.mgr.log || []).concat([[S.d, S.mgr.conf, why.join("; ")]]).slice(-24);
     if (S.mgr.conf < 35 && old >= 35) M.mail("The board", "The board is worried", "Confidence in you has dropped to " + S.mgr.conf + "%. " + M.sentence(why) + " Results have to improve.");
     else if (S.mgr.conf - old >= 9) M.mail("The board", "The board is pleased", "Confidence in you has risen from " + old + "% to " + S.mgr.conf + "%. " + M.sentence(why));
-    if (S.mgr.conf < 25 && old < 35 && (mo >= 10 || mo <= 4)) M.sack("The board has lost confidence: " + why.join(", ") + ".");
+    // sacked: only after two months of warnings, below the mark, and never in a month in which results were better than expected
+    var was = S.mgr.log.slice(-3, -1); if (S.mgr.conf < M.SACK_AT && was.length === 2 && was.every(function (x) { return x[1] < 35; }) && form < 0.5 && st0.p >= 12 && (mo >= 10 || mo <= 4)) M.sack("The board has lost confidence: " + why.join(", ") + ".");
   };
   // the mood in the dressing room changes with a reason
+  M.moodOf = function (tid, v) {  // the happier they are the less another win adds, the lower they are the less another defeat takes away
+    M.S.c[tid].sq.forEach(function (id) { var p = M.S.p[id]; if (p) p.mor = Math.round(M.clamp(p.mor + v * (v > 0 ? M.clamp((88 - p.mor) / 20, 0.2, 1) : M.clamp((p.mor - 35) / 20, 0.2, 1)), 5, 99)); });
+  };
+  M.surprise = function (tid, opp, home, got) {  // a result against what the two squads made likely, -1 to 1
+    return got - 1 / (1 + Math.exp(-(M.clubLevel(tid) - M.clubLevel(opp) + (home == null ? 0 : home ? 1.5 : -1.5)) / 4.2));
+  };
   M.mood = function (v, why) {
-    var S = M.S; if (!S.user) return; M.squadOf(S.user.tid).forEach(function (p) { p.mor = Math.round(M.clamp(p.mor + v, 5, 99)); });
+    var S = M.S; if (!S.user) return; M.moodOf(S.user.tid, v);
     S.mgr.mood = (S.mgr.mood || []).concat([[S.d, v, why]]).slice(-12);
   };
   // after every match of the user: results against expectation, runs, and what the press and the players make of it
@@ -3348,8 +3361,8 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     M.news(M.clubName(me) + (tie.rd === "Final" ? " face " : " draw ") + M.clubName(o) + " in the " + c.name, tie.rd + (one ? ". One match, " + (f.neutral ? "on neutral ground" : tie.a === me ? "at home" : "away") : ". Two matches, the first " + (tie.a === me ? "at home" : "away")) + ", on " + M.fmtDate(f.d, 1) + ".", c.kind === "euro" ? "europe" : "league", [me, o], { r: tie.rd === "Final" ? 75 : 52, img: "crest" });
   };
   M.afterUserMatch = function (f, us, gf, ga) {
-    var S = M.S, opp = us ? f.h : f.a, o = S.c[opp], me = S.c[S.user.tid], gap = M.clubLevel(me.id) - M.clubLevel(opp) + (f.neutral ? 0 : us ? -1.5 : 1.5);
-    var ex = 1 / (1 + Math.exp(-gap / 4.2)), got = gf > ga ? 1 : gf < ga ? 0 : f.pens ? (f.pens[us] > f.pens[1 - us] ? 0.75 : 0.35) : 0.5, sur = got - ex;
+    var S = M.S, opp = us ? f.h : f.a, o = S.c[opp], me = S.c[S.user.tid];
+    var got = gf > ga ? 1 : gf < ga ? 0 : f.pens ? (f.pens[us] > f.pens[1 - us] ? 0.75 : 0.35) : 0.5, sur = M.surprise(me.id, opp, f.neutral ? null : !us, got);
     S.mgr.last = (S.mgr.last || []).concat([[S.d, Math.round(sur * 100) / 100, got]]).slice(-10);
     var run = S.mgr.run = S.mgr.run || { w: 0, l: 0, u: 0 }; if (gf > ga) { run.w++; run.u++; run.l = 0; } else if (gf < ga) { run.l++; run.w = 0; run.u = 0; } else { run.w = 0; run.l = 0; run.u++; }
     var sc = gf + "–" + ga, ws = M.why(f), key = function (x) { return x.slice(0, 14); }, why = ws.slice(1).filter(function (x) { return key(x) !== S.mgr.lw; })[0] || ws[0] || ""; S.mgr.lw = key(why);  // not the same reason twice running
@@ -3452,6 +3465,10 @@ var MG = (typeof MG !== "undefined" && MG) || {};
   // results: the user's records, upsets
   M.onResult = function (f, m) {
     var S = M.S;
+    [0, 1].forEach(function (s) {  // the other clubs feel their results exactly as yours does
+      var t = s ? f.a : f.h, o = s ? f.h : f.a, g = s ? f.ag - f.hg : f.hg - f.ag; if (M.isUser(t) || !S.c[t] || !S.c[o]) return;
+      var v = M.clamp(Math.round(M.surprise(t, o, f.neutral ? null : !s, g > 0 ? 1 : g < 0 ? 0 : f.pens ? (f.pens[s] > f.pens[1 - s] ? 0.75 : 0.35) : 0.5) * 4), -3, 3); if (v) M.moodOf(t, v);
+    });
     if (S.user && (f.h === S.user.tid || f.a === S.user.tid)) {
       var us = f.h === S.user.tid ? 0 : 1, st = S.mgr.stint, gf = us ? f.ag : f.hg, ga = us ? f.hg : f.ag;
       st.p++; st.gf += gf; st.ga += ga; if (gf > ga) st.w++; else if (gf < ga) st.l++; else st.d++;
@@ -3520,10 +3537,10 @@ var MG = (typeof MG !== "undefined" && MG) || {};
       var rw = S.leagues[c.lg].tbl[c.id];
       M.news(H.user.pos === 1 ? c.n + " are champions: the season in numbers" : c.n + " end the season in " + M.ord(H.user.pos) + " place", rw[1] + " wins, " + rw[2] + " draws and " + rw[3] + " defeats, " + M.pts(rw[6]) + "." + (H.user.top ? " " + H.user.top[1] + " scored most, with " + H.user.top[2] + " goals in all competitions." : "") + (H.user.best ? " " + H.user.best[1] + " had the best average rating: " + H.user.best[2].toFixed(2) + "." : ""), "title", [c.id], H.user.best ? { p: H.user.best[0], r: 72, big: 1 } : { r: 72, big: 1 });
       var sc = 0, wt = 0; S.obj.list.forEach(function (o) { var r = M.objStatus(o); sc += r[0] * o.w; wt += o.w; });
-      var grade = sc / wt;
+      var grade = sc / wt, conf0 = S.mgr.conf, eR = c.exp || M.expectedRank(c.id);
       S.mgr.rep = Math.round(M.clamp(S.mgr.rep + (grade - 0.55) * 14, 1, 100));
       S.mgr.conf = Math.round(M.clamp(S.mgr.conf * 0.5 + grade * 100 * 0.5, 0, 100));
-      if (grade < 0.3) { M.sack("The board judged the season a failure."); }
+      if (grade < 0.3 && S.mgr.stint.p >= 20 && (conf0 < 38 || M.fate(S.user.tid) === "down" && eR <= tab.length - 6)) { M.sack("The board judged the season a failure: " + (M.fate(S.user.tid) === "down" ? "relegated with a squad that was expected to finish " + M.ord(eR) : M.ord(H.user.pos) + " place, with a squad that was expected to finish " + M.ord(eR)) + "."); }
       else if (M.fate(S.user.tid) === "down") M.mail("The board", "End-of-season review", "We are relegated, and that hurts. The board keeps faith in you, and expects us to come straight back up.");
       else if (M.fate(S.user.tid) === "up") M.mail("The board", "End-of-season review", "Promotion! The board is delighted and thanks you for a season nobody here will forget.");
       else M.mail("The board", "End-of-season review", grade >= 0.8 ? "An excellent season. The board is delighted." : grade >= 0.55 ? "A solid season. The board expects progress next year." : "A disappointing season. The board expects a clear improvement.");
@@ -3762,7 +3779,7 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     if (!(S.v >= 1 && S.v <= M.VERSION)) throw new Error("This save was made with a newer version of the game. Reload the page and try again.");
     M.W = W; M.S = S; M.indexFx();
     if (S.v < M.VERSION) M.migrate(S);
-    M.newRatings(W, S); M.newPlayers(W, S); M.newPositions(W, S); M.newWages(S);
+    M.newRatings(W, S); M.newPlayers(W, S); M.newPositions(W, S); M.newWages(S); M.newFair(S);
     Object.keys(S.comps || {}).forEach(function (k) { var c = S.comps[k]; if (c.kind === "euro" && c.paid == null && c.round) c.paid = c.stage; });  // stage money is paid once
     M.check(true);
     return S;
@@ -3812,6 +3829,26 @@ var MG = (typeof MG !== "undefined" && MG) || {};
     Object.keys(S.c).forEach(function (id) { var c = S.c[id], old = M.WAGE_OLD[c.lg]; up[id] = old ? Math.max(1, M.leaguePay(c) / old) : 1; if (up[id] > 1 && c.wb) c.wb = M.roundWage(c.wb * up[id]); });
     Object.keys(S.p).forEach(function (id) { var p = S.p[id], r = up[p.own || p.tid] || 1; if (r > 1 && p.w) { p.w = M.roundWage(p.w * r); n++; } });
     S.wg = 2; return n;
+  };
+  // careers from before the board and the moods were put right (25 December 2026): other clubs were far too happy from the winter on, and boards asked for more than their squad could do
+  M.newFair = function (S) {
+    if (S.fair) return 0; S.fair = 1; var U = S.user, u = U && U.tid, low = 0;
+    Object.keys(S.p).forEach(function (id) { var p = S.p[id]; if (!isFinite(p.mor)) return; if (p.mor > 72 && p.tid !== u) p.mor = Math.round(72 + (p.mor - 72) * 0.2); else if (u && p.tid === u && p.mor < 60) { p.mor = Math.round(60 - (60 - p.mor) * 0.4); low++; } });
+    Object.keys(S.leagues).forEach(function (k) { M.setExpected(k); });
+    if (u) {
+      var old = S.obj && S.obj.y === S.y ? S.obj.list[0] : null, was = S.mgr.conf, L = S.leagues[S.c[u].lg], done = S.comps[S.c[u].lg] && S.comps[S.c[u].lg].done;
+      if (old && !done) { var list = S.obj.list; M.setObjectives(); var now = S.obj.list[0]; S.obj.list = list; if (now.r > old.r) list[0] = now; }
+      if (was < 55) { S.mgr.conf = 55; S.mgr.log = []; }
+      if (was < 55 || S.obj.list[0] !== old) M.mail("The board", "The board looks at your work again", "Two things in the game were not fair and are corrected. Players at the other clubs were far too happy from the winter on, which made your opponents better than they should be, and the board asked for more than this squad can do." + (S.obj.list[0] !== old ? " The new goal in the league: " + S.obj.list[0].t.charAt(0).toLowerCase() + S.obj.list[0].t.slice(1) + "." : "") + (was < 55 ? " Confidence in you goes from " + was + "% back to 55%." : ""));
+      void L;
+    }
+    // sacked this season because of it: the old club would like him back
+    var h = (S.mgr.hist || []).filter(function (x) { return x.sacked && x.to != null && M.seasonOf(x.to) === S.y; }).slice(-1)[0], c = h && S.c[h.tid];
+    if (c && !c.guest && c.id !== u) {
+      if (!u) { S.mgr.rep = Math.min(100, S.mgr.rep + 8); S.mgr.offers = [c.id].concat(((S.mgr.offers && S.mgr.offers.length ? S.mgr.offers : M.jobsFor(S.mgr.rep))).filter(function (t) { return t !== c.id; })).slice(0, 5); S.mgr.back = c.id; }
+      else M.mail(c.n, c.n + " want you back", c.n + " let you go this season, and that was not fair: the game made your opponents too strong and the board too strict. Both are corrected. They would like you back as their head coach. The offer is open for three weeks.", { k: "job", t: c.id, exp: S.d + 21 });
+    }
+    return 1;
   };
   // version 1 -> 2: clubs get a style and their coaches a quality, plans get a defensive line and a side to attack
   M.migrate = function (S) {
@@ -5154,7 +5191,7 @@ const MCL = (() => {
   const confWord = v => v >= 75 ? "The board is delighted with you." : v >= 55 ? "The board is happy with you." : v >= 38 ? "The board is watching you closely." : v >= 20 ? "The board is losing patience." : "Your job is in danger.";
   function boardView() {
     const S = M.S, c = club(S.user.tid), f = c.fin, bill = M.wageBill(c.id), v = S.mgr.conf, r = (l, x, n) => `<tr><td class="l">${l}</td><td class="${n || !x ? "" : "gt"}">${x ? (n ? "−" : "+") : ""}${money(x || 0)}</td></tr>`;
-    return panes("board", [["conf", "Board", `<p class="lead">${confWord(v)}</p><div class="meter" role="img" aria-label="Board confidence ${v} of 100"><i class="${tone(v, 55, 30)}" style="width:${v}%"></i><u style="left:25%"></u></div><p class="mu">Confidence ${v} of 100. Below the mark after a warning, and you are sacked.</p>${S.mgr.why && S.mgr.why.length ? `<h3>Why</h3><ul class="pts">${S.mgr.why.map(x => `<li>${esc(cap(x))}</li>`).join("")}</ul>` : ""}${moodBox()}<h3>What they asked for in ${M.slabel(S.y)}</h3><ul class="aims">${S.obj.list.slice().sort((a, b) => b.w - a.w).map(o => { const x = M.objStatus(o); return `<li><b>${esc(o.t)}</b><span class="${x[0] >= 0.8 ? "gt" : x[0] >= 0.45 ? "yt" : "rt"}">${esc(x[1])}</span></li>`; }).join("")}</ul>`], ["money", "Money", `<dl class="facts"><div><dt>In the bank</dt><dd>${money(c.bal)}</dd></div><div><dt>For transfers</dt><dd>${money(c.tb)}</dd></div><div><dt>Wages a week</dt><dd>${money(bill)} of ${money(c.wb)}</dd></div></dl><p class="acts">${btn("mvopen", "Move money", { c: "b2" })}${btn("pays", "Money by league", { c: "b2" })}${btn("savenow", "Save now", { c: "b2" })}${btn("tostart", "All careers", { c: "tx" })}</p>`], ["now", "This season so far", `<table class="tb"><tbody>${r("Television and league", f.tv)}${r("Tickets", f.gate)}${r("Prize money", f.prize)}${r("Sponsors", f.spon)}${r("Players sold", f.tin)}${r("Wages", f.wages, 1)}${r("Staff, stadium and academy", f.run, 1)}${r("Players bought", f.tout, 1)}</tbody></table>`]]);
+    return panes("board", [["conf", "Board", `<p class="lead">${confWord(v)}</p><div class="meter" role="img" aria-label="Board confidence ${v} of 100"><i class="${tone(v, 55, 30)}" style="width:${v}%"></i><u style="left:${M.SACK_AT}%"></u></div><p class="mu">Confidence ${v} of 100. You are only sacked when it stays below 35 for two months and then falls under the mark.</p>${S.mgr.why && S.mgr.why.length ? `<h3>Why</h3><ul class="pts">${S.mgr.why.map(x => `<li>${esc(cap(x))}</li>`).join("")}</ul>` : ""}${moodBox()}<h3>What they asked for in ${M.slabel(S.y)}</h3><ul class="aims">${S.obj.list.slice().sort((a, b) => b.w - a.w).map(o => { const x = M.objStatus(o); return `<li><b>${esc(o.t)}</b><span class="${x[0] >= 0.8 ? "gt" : x[0] >= 0.45 ? "yt" : "rt"}">${esc(x[1])}</span></li>`; }).join("")}</ul>`], ["money", "Money", `<dl class="facts"><div><dt>In the bank</dt><dd>${money(c.bal)}</dd></div><div><dt>For transfers</dt><dd>${money(c.tb)}</dd></div><div><dt>Wages a week</dt><dd>${money(bill)} of ${money(c.wb)}</dd></div></dl><p class="acts">${btn("mvopen", "Move money", { c: "b2" })}${btn("pays", "Money by league", { c: "b2" })}${btn("savenow", "Save now", { c: "b2" })}${btn("tostart", "All careers", { c: "tx" })}</p>`], ["now", "This season so far", `<table class="tb"><tbody>${r("Television and league", f.tv)}${r("Tickets", f.gate)}${r("Prize money", f.prize)}${r("Sponsors", f.spon)}${r("Players sold", f.tin)}${r("Wages", f.wages, 1)}${r("Staff, stadium and academy", f.run, 1)}${r("Players bought", f.tout, 1)}</tbody></table>`]]);
   }
   function openPays() {  // money by league: what clubs win for their final place, and what they pay their players
     sheet("Money by league", () => {
@@ -5224,7 +5261,7 @@ const MCL = (() => {
   function endView() { const S = M.S, t = totals(), last = stints().slice(-1)[0], tid = last ? last.tid : Object.keys(S.c)[0], by = {}; S.mgr.trophies.forEach(x => { by[compAny(x[1])] = (by[compAny(x[1])] || 0) + 1; });
     return `<main class="review"><section class="cover"><div class="in"><div class="ct"><p class="yr">${M.slabel(2026)} to ${M.slabel(2025 + M.MAX_SEASONS)}</p><h1 style="--fd:96px;--fp:calc((100vw - 40px) / ${(Math.max(8, S.mgr.n.length) * 0.5).toFixed(2)})">${esc(S.mgr.n)}</h1><p class="lead">Fifteen seasons, ${plural(t.clubs, "club")}, ${plural(t.p, "match", "matches")}, ${t.p ? Math.round(t.w / t.p * 100) : 0}% won and ${plural(t.tr, "trophy", "trophies")}.</p><p class="acts">${btn("share", "Make a share card", { d: { v: "career" } })}${btn("tostart", "Start a new career", { c: "b2" })}</p></div><div class="lone">${crest(tid, 240)}</div></div></section><div class="pg">${Object.keys(by).length ? `<section class="cups">${Object.keys(by).map(k => `<div>${CUP(64)}<b>${by[k] > 1 ? by[k] + " × " : ""}${esc(k)}</b></div>`).join("")}</section>` : ""}${timeline()}</div></main>`; }
   function jobsView() { const S = M.S, o = S.mgr.offers = (S.mgr.offers && S.mgr.offers.length ? S.mgr.offers : M.jobsFor(S.mgr.rep)).filter(t => club(t)), l = stints().slice(-1)[0];
-    return `<main class="start"><section class="cover off"><div class="in"><div class="ct"><h1 style="--fd:96px;--fp:60px">Out of<br>a job</h1><p class="lead">${l ? esc(cname(l.tid)) + " let you go" + (l.p ? ` after ${plural(l.p, "match", "matches")} and ${plural(l.w, "win")}` : "") + ". " : ""}${plural(o.length, "club")} would take you on now.</p>${S.mgr.sackedWhy ? `<p class="why0">${esc(S.mgr.sackedWhy)}</p>` : ""}</div>${l ? `<div class="lone">${crest(l.tid, 220)}</div>` : ""}</div></section><section class="pg jobs"><h2>Who still believes in you</h2><div class="picks">${o.map(t => { const c = club(t); return `<button type="button" class="pickrow" data-a="takejob" data-id="${t}"><span class="ps">${crest(t, 48)}</span><span class="pt"><b>${esc(c.n)}</b><span>${esc(M.leagueName(c.lg))}${played(t) ? ", " + M.ord(posOf(t)) + " now" : ""}. ${money(c.tb)} for transfers, best eleven ${Math.round(M.clubLevel(t))}.</span></span><i class="goa">Take over</i></button>`; }).join("")}</div></section></main>`; }
+    return `<main class="start"><section class="cover off"><div class="in"><div class="ct"><h1 style="--fd:96px;--fp:60px">Out of<br>a job</h1><p class="lead">${l ? esc(cname(l.tid)) + " let you go" + (l.p ? ` after ${plural(l.p, "match", "matches")} and ${plural(l.w, "win")}` : "") + ". " : ""}${plural(o.length, "club")} would take you on now.</p>${S.mgr.sackedWhy ? `<p class="why0">${S.mgr.back && club(S.mgr.back) ? `${esc(cname(S.mgr.back))} were too hard on you: a mistake in the game made your opponents too strong. It is corrected, and you can have your old job back.` : esc(S.mgr.sackedWhy)}</p>` : ""}</div>${l ? `<div class="lone">${crest(l.tid, 220)}</div>` : ""}</div></section><section class="pg jobs"><h2>Who still believes in you</h2><div class="picks">${o.map(t => { const c = club(t); return `<button type="button" class="pickrow" data-a="takejob" data-id="${t}"><span class="ps">${crest(t, 48)}</span><span class="pt"><b>${esc(c.n)}</b><span>${esc(M.leagueName(c.lg))}${played(t) ? ", " + M.ord(posOf(t)) + " now" : ""}. ${money(c.tb)} for transfers, best eleven ${Math.round(M.clubLevel(t))}.</span></span><i class="goa">${S.mgr.back === t ? "Go back" : "Take over"}</i></button>`; }).join("")}</div></section></main>`; }
 
   // ---------------- share card ----------------
   function shareCard(v) {
