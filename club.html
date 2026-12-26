@@ -306,9 +306,10 @@ function clubNews(id) {
     const now = Date.now(), mine = (b.c[id] || []).map(i => b.s[i]);
     let L = mine.filter(a => now - a[3] < 7 * 864e5); if (!L.length) L = mine.filter(a => now - a[3] < 30 * 864e5).slice(0, 3);
     if (!L.length) return;
+    const all = `<a class="plk" href="blog#club=${id}"><b>${mine.length > L.length ? `All ${D && D.t ? esc(D.t.n) + " " : ""}stories` : "Open in the blog"}</b></a>`;   // every story that talks about the club
     const li = a => `<li><a href="${esc(a[0])}"><small>${esc(a[1])} · ${new Date(a[3]).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</small><b>${esc(a[2])}</b></a></li>`;
-    el.innerHTML = `<h2>Latest news</h2><ul class="nl">${L.slice(0, 6).map(li).join("")}</ul>${L.length > 6 ? `<button class="plk" type="button"><b>Show all ${L.length} stories</b></button>` : `<a class="plk" href="blog#f=news"><b>All news</b></a>`}`;
-    const b1 = el.querySelector("button.plk"); if (b1) b1.onclick = () => { el.querySelector(".nl").innerHTML = L.map(li).join(""); b1.outerHTML = '<a class="plk" href="blog#f=news"><b>All news</b></a>'; };
+    el.innerHTML = `<h2>Latest news</h2><ul class="nl">${L.slice(0, 6).map(li).join("")}</ul>${L.length > 6 ? `<button class="plk" type="button"><b>Show all ${L.length} stories</b></button>` : all}`;
+    const b1 = el.querySelector("button.plk"); if (b1) b1.onclick = () => { el.querySelector(".nl").innerHTML = L.map(li).join(""); b1.outerHTML = all; };
     el.hidden = false;
   });
 }
