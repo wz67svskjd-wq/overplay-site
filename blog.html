@@ -576,16 +576,19 @@ const mineOf = it => {
 };
 // one feed out of everything: a fixed rhythm of news, match reports, articles and stats, the freshest and most important of each,
 // and never the same page or club again and again
-const sort1 = it => it.x.pn ? "player" : it.k === "n" ? "news" : it.k === "p" ? it.x.translated_from ? "report" : "read" : it.k === "d" ? "data" : { "Match report": "report", Preview: "preview", "On a run": "data", Stats: "data", Ratings: "data", Feature: "read" }[it.x.tag] || "review";
+const isRep = x => !!x.translated_from && /\d-\d|\b(lose|beat|defeat|sweep past)\b/.test(x.title);   // a translated partner article about one match
+const sort1 = it => it.x.pn ? "player" : it.k === "n" ? "news" : it.k === "p" ? "partner" : it.k === "d" ? "data" : { "Match report": "report", Preview: "preview", "On a run": "data", Stats: "data", Ratings: "data", Feature: "read" }[it.x.tag] || "review";
 // how big the stage is, 16 to 100 per competition (stories_data.py). For you leans a little to the bigger leagues; what you follow comes first
 // whatever its size, and a small club beating a big one (x.up) is for everybody
 let REACH = {}; const reach = c => REACH[c] ?? (/\.1$/.test(c) ? 24 : 16), stage = it => { const L = [...lgOf(it.x)]; return L.length ? Math.max(...L.map(reach)) : 62; };
 const UPH = 120, isUp = it => !!it.x.up && Date.now() - it.t < UPH * 36e5, sortFY = it => isUp(it) ? "up" : sort1(it), pairOf = x => (x.tags || []).filter(t => t.t === "club").slice(0, 2).map(t => t.id).sort().join("-");
 const worth = (it, m, UP) => { const s = stage(it); let v = isUp(it) ? it.x.imp + 20 : it.k === "s" ? it.x.long ? it.x.imp : it.x.imp + (100 - s) * .2 : it.k === "d" ? 100 : 100 - (100 - s) * .35; if (it.k === "n" && UP.has(pairOf(it.x))) v += 25; return m ? Math.max(v, 100) + m.w : v; };
-const AGE = { news: .9, report: .8, player: .8, preview: .5, read: .06, review: .3, data: .25 }, RHYTHM = ["news", "report", "up", "news", "player", "read", "news", "data", "news", "preview", "up", "review", "news", "report", "player", "news", "data", "read", "news", "report"];
+// articles from other publishers have their own places in the feed (founder, 26 Dec: "i havent see any of them in the blog for a long time"); their age counts from the day we published them
+const AGE = { news: .9, report: .8, player: .8, preview: .5, partner: .3, read: .06, review: .3, data: .25 }, RHYTHM = ["news", "report", "partner", "up", "news", "player", "read", "news", "partner", "data", "news", "preview", "up", "partner", "review", "news", "report", "player", "news", "partner", "data", "read", "news", "report"];
+const born = it => it.k === "p" && it.x.added ? Math.max(it.t, Date.parse(it.x.added) || 0) : it.t;
 function mix(L, rhythm = RHYTHM, kind = sort1) {
   const now = Date.now(), Q1 = {}, out = [], last = [], UP = new Set(ST.filter(x => x.up).map(pairOf)); let left = L.length, turn = 0;
-  L.forEach(it => { const m = mineOf(it), h = Math.max(0, (now - it.t) / 36e5); (Q1[kind(it)] ||= []).push({ it, m, d: desksOf(it)[0] || it.x.publisher || "", c: (it.x.tags || []).filter(t => t.t === "club").map(t => t.id), s: worth(it, m, UP) - Math.min(90, h * (isUp(it) ? .5 : AGE[sort1(it)])) }); });
+  L.forEach(it => { const m = mineOf(it), h = Math.max(0, (now - born(it)) / 36e5); (Q1[kind(it)] ||= []).push({ it, m, d: desksOf(it)[0] || it.x.publisher || "", c: (it.x.tags || []).filter(t => t.t === "club").map(t => t.id), s: worth(it, m, UP) - Math.min(90, h * (isUp(it) ? .5 : AGE[sort1(it)])) }); });
   Object.values(Q1).forEach(q => q.sort((a, b) => b.s - a.s));
   const kinds = Object.keys(Q1), R1 = rhythm || kinds;
   while (left) {
@@ -598,7 +601,7 @@ function mix(L, rhythm = RHYTHM, kind = sort1) {
 }
 let FY = null;
 const forYou = () => FY || (FY = mix([...everything(), ...OFF.filter(a => a.slug !== "top-rated-players").map(D)], RHYTHM, sortFY));   // worked out once; again when somebody follows something
-const isLong = it => it.k === "p" ? !it.x.translated_from : it.k === "s" && !!it.x.long;
+const isLong = it => it.k === "p" || it.k === "s" && !!it.x.long;
 const PARTS = { news: ["News", it => it.k === "n"], reports: ["Match reports", it => it.x.tag === "Match report" || it.x.tag === "Result"], articles: ["Articles", it => isLong(it) || it.k === "d" || it.k === "s" && !it.x.sc] };
 const ofDesk = d => newest([...everything(), ...PST.map(R), ...(d === "stats" ? OFF.map(D) : [])].filter(it => desksOf(it).includes(d)));
 function listFor(k) {
@@ -607,10 +610,10 @@ function listFor(k) {
   if (k === "all") return forYou();
   if (k === "following") return withPl().map(it => { const m = mineOf(it); return m ? m.page ? it : { ...it, why: m.n } : null; }).filter(Boolean);
   if (k === "news") return newsAll().filter(it => it.k !== "s" || it.x.imp >= 48);
-  if (NTAG[k]) return newsAll().filter(it => it.k === "p" ? k === "results" : NTAG[k].includes(it.x.tag));
+  if (NTAG[k]) return newsAll().filter(it => it.k === "p" ? k === "results" && isRep(it.x) : NTAG[k].includes(it.x.tag));
   if (k === "overplay") return [...OFF.map(D), ...mix(stories().filter(it => sort1(it) === "data"), null)];
   if (GROUP[k] === "data") { const t = { ratings: ["Ratings"], stats: ["Stats", "On a run"], tables: ["Tables"] }[k]; return [...OFF.filter(a => t.includes(a.tag)).map(D), ...stories().filter(it => t.includes(it.x.tag))]; }
-  if (GROUP[k] === "articles") return mix(everything().filter(isLong).filter(it => k === "articles" || (k === "analysis") === (it.k === "p" || it.x.tag === "Feature")), k === "articles" ? ["read", "review"] : null);
+  if (GROUP[k] === "articles") return mix(everything().filter(isLong).filter(it => k === "articles" || (k === "analysis") === (it.k === "p" || it.x.tag === "Feature")), k === "articles" ? ["partner", "read", "review"] : null);
   if (k === "saved") { const all = new Map([...withPl(), ...OFF.map(D)].map(x => [x.key, x])); return saved().map(k => all.get(k)).filter(Boolean); }
   return [];
 }
@@ -637,7 +640,7 @@ const pageOf = it => DBY[DESK && VIEW === "feed" && !Q && desksOf(it).includes(D
 const avOf = it => ours(it) ? `<a class="avl" href="blog#d=${(pageOf(it) || {}).id || "international"}" tabindex="-1" aria-hidden="true">${deskAv(pageOf(it))}</a>` : `<span class="xav p">${initials(it.x.publisher)}</span>`;
 const nameOf = it => ours(it) ? (pageOf(it) || { n: "Overplay News" }).n : it.x.publisher;
 const nameRow = it => ours(it) && pageOf(it) ? `<b><a href="blog#d=${pageOf(it).id}">${esc(nameOf(it))}</a></b>${I.tick}` : `<b>${esc(nameOf(it))}</b>`;
-const kindOf = it => it.k === "p" ? (it.x.translated_from ? "Match report" : "Analysis") : it.x.tag || "News";
+const kindOf = it => it.k === "p" ? (isRep(it.x) ? "Match report" : it.x.translated_from ? "Article" : "Analysis") : it.x.tag || "News";
 const byRow = it => `<div class="xby">${nameRow(it)}${kindOf(it) === "Rumour" ? '<span class="r">Rumour</span>' : it.x.up ? '<span class="r u">Upset</span>' : `<span class="m kd">${esc(kindOf(it))} ·</span>`}<span class="m">${when(it)}</span><button class="xmo" data-more aria-label="More options">${I.more}</button></div>`;
 const small = src => src.replace(/\/(1280|1920)px-/, "/960px-");
 const photo = (ph, href, eager) => { const img = `<img src="${esc(small(ph.src))}" data-full="${esc(ph.src)}" alt="" loading="${eager ? "eager" : "lazy"}" decoding="async"${phPos(ph)} onerror="this.onerror=null;this.src=this.dataset.full">`; return href ? `<a class="xph" href="${href}" tabindex="-1" aria-hidden="true">${img}</a>` : `<div class="xph">${img}</div>`; };
