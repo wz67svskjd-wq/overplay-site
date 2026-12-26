@@ -31,7 +31,7 @@
 <style>
 body.g{background:var(--paper);color:var(--ink)}
 .g main.cp{padding:0 max(4vw,16px) 64px}
-a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;text-underline-offset:3px}
+a.plk{color:inherit;text-decoration:none}button.plk{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}button.plk:hover{text-decoration:underline;text-underline-offset:3px}a.plk:hover{text-decoration:underline;text-underline-offset:3px}
 .mh{background:#2f1857;color:#fff;padding:18px max(4vw,16px) 24px;border-bottom:1px solid #ffffff14}
 .mtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .pback{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px 0 12px;border-radius:999px;border:1.5px solid #c3b2ff66;color:#fff;font:700 14px Inter,sans-serif;text-decoration:none;background:#ffffff0d}
@@ -298,16 +298,17 @@ function none() {
   document.title = "Club not found | Overplay";
 }
 
-// latest Overplay Newsroom stories tagged with this club (last 7 days, else the 3 most recent within 30 days)
+// newest stories about this club: newsroom, our match reports, previews and runs (data/pnews.json, player_news.py): last 7 days, else the 3 most recent within 30 days
 let CNB = null;
 function clubNews(id) {
-  (CNB = CNB || get("data/blog.json")).then(b => {
-    const el = document.getElementById("cnews"); if (!el || !b || !b.articles) return;
-    const now = Date.now(), mine = b.articles.filter(a => (a.tags || []).some(t => t.t === "club" && t.id === id) && a.ts).sort((x, y) => y.ts - x.ts);
-    let L = mine.filter(a => now - a.ts < 7 * 864e5); if (!L.length) L = mine.filter(a => now - a.ts < 30 * 864e5).slice(0, 3);
+  (CNB = CNB || get("data/pnews.json")).then(b => {
+    const el = document.getElementById("cnews"); if (!el || !b || !b.c) return;
+    const now = Date.now(), mine = (b.c[id] || []).map(i => b.s[i]);
+    let L = mine.filter(a => now - a[3] < 7 * 864e5); if (!L.length) L = mine.filter(a => now - a[3] < 30 * 864e5).slice(0, 3);
     if (!L.length) return;
-    const dd = ts => new Date(ts).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-    el.innerHTML = `<h2>Latest news</h2><ul class="nl">${L.slice(0, 5).map(a => `<li><a href="${a.u ? "story/" + esc(a.u) : "blog#a=" + encodeURIComponent(a.slug)}"><small>${esc(a.tag || "News")} · ${dd(a.ts)}</small><b>${esc(a.title)}</b></a></li>`).join("")}</ul><a class="plk" href="blog#news"><b>All news</b></a>`;
+    const li = a => `<li><a href="${esc(a[0])}"><small>${esc(a[1])} · ${new Date(a[3]).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</small><b>${esc(a[2])}</b></a></li>`;
+    el.innerHTML = `<h2>Latest news</h2><ul class="nl">${L.slice(0, 6).map(li).join("")}</ul>${L.length > 6 ? `<button class="plk" type="button"><b>Show all ${L.length} stories</b></button>` : `<a class="plk" href="blog#f=news"><b>All news</b></a>`}`;
+    const b1 = el.querySelector("button.plk"); if (b1) b1.onclick = () => { el.querySelector(".nl").innerHTML = L.map(li).join(""); b1.outerHTML = '<a class="plk" href="blog#f=news"><b>All news</b></a>'; };
     el.hidden = false;
   });
 }

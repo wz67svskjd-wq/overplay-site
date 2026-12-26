@@ -135,6 +135,8 @@ a.plk{color:inherit;text-decoration:none}a.plk:hover{text-decoration:underline;t
 .comps{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .comps th{font:700 10px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);text-align:right;padding:0 6px 8px}
 .comps td{padding:9px 6px;border-top:1px solid var(--rule);text-align:right}.comps .l{text-align:left}
+/* news */
+.nl{list-style:none;margin:0;padding:0}.nl li{border-top:1px solid var(--rule)}.nl li:first-child{border-top:0}.nl a{display:block;padding:10px 0;color:inherit;text-decoration:none}.nl li:first-child a{padding-top:0}.nl a:hover b{text-decoration:underline}.nl small{display:block;font:600 12px Inter,sans-serif;color:var(--mute)}.nl b{display:block;font-size:15px;line-height:1.35;margin-top:2px;font-weight:600}
 /* transfers */
 .tl{list-style:none;margin:0;padding:0;position:relative}
 .tl li{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--rule)}
@@ -250,12 +252,12 @@ const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
 const opt = f => get("data/files.json").then(l => l && l.includes(f) ? get("data/" + f) : null);  // optional files: only fetch when built
 // match log: players in the bank always have one; others only when the name index lists them (avoids 404s for bad ids)
 const pmFor = players => !PID ? null : players.some(p => p.id === PID) ? get(`data/pm/${PID}.json`) : get("data/pidx.json").then(x => x && Object.values(x.names).includes(PID) ? get(`data/pm/${PID}.json`) : null);
-Promise.all([OP.loadAll(), OP.loadAll().then(pmFor), PID ? get(`data/tr/${PID % 256}.json`) : null, get("data/tables.json")]).then(([players, pm, TR, TAB]) => {
+Promise.all([OP.loadAll(), OP.loadAll().then(pmFor), PID ? get(`data/tr/${PID % 256}.json`) : null, get("data/tables.json"), PID ? get("data/pnews.json") : null]).then(([players, pm, TR, TAB, PN]) => {
   OP.search($("q"), () => players, p => location.href = "player?id=" + p.id);
   const g = players.find(p => p.id === PID);
   if (!g && !pm) return notFound(players);
   players.forEach(p => LOCAL.add(p.teamId));
-  render(g, pm, players, (TR || {})[PID] || [], TAB);
+  render(g, pm, players, (TR || {})[PID] || [], TAB, PN && PN.p[PID] ? PN.p[PID].map(i => PN.s[i]) : []);
   get(`data/px/${PID}.json`).then(extras);  // written for every player with a page (player_extra_build.py)
 }).catch(err => { console.warn(err); $("hero").innerHTML = `<p class="load">This page could not load. Try again later.</p>`; });
 
@@ -372,7 +374,7 @@ function similar(g, pool) {
   return cand.map(p => ({ p, d: vec(p).reduce((a, x, i) => a + (x - v0[i]) ** 2, 0) })).sort((a, b) => a.d - b.d).slice(0, 6).map(o => o.p);
 }
 
-function render(g, pm, players, TR, TAB) {
+function render(g, pm, players, TR, TAB, NEWS) {
   const info = pm ? pm.p : {};
   const name = info.name || (g && g.full) || "Player";
   const team = g ? g.team : info.team, teamId = g ? g.teamId : info.teamId, pos = g ? g.pos : info.pos;
@@ -477,6 +479,11 @@ function render(g, pm, players, TR, TAB) {
   }
   if (pm && pm.s.length > 1 || (pm && pm.s.length && !g)) {
     left.push(`<section class="psec"><h2>By competition</h2><div class="box"><table class="comps"><thead><tr><th class="l">Competition</th><th>Apps</th><th>Mins</th><th>Rating</th></tr></thead><tbody>${pm.s.map(s => `<tr><td class="l">${esc(COMP[s[0]] || s[0])}</td><td>${s[1]}</td><td>${s[2].toLocaleString("en")}</td><td>${R(s[3])}</td></tr>`).join("")}</tbody></table></div></section>`);
+  }
+  if (NEWS.length) {   // every story that names him, newest first (data/pnews.json, player_news.py); rankings we renew every morning carry no date
+    const li = a => `<li><a href="${esc(a[0])}"><small>${esc(a[1])}${a[4] ? "" : " · " + new Date(a[3]).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</small><b>${esc(a[2])}</b></a></li>`;
+    right.push(`<section class="psec" id="pnews"><h2>News</h2><div class="box"><ul class="nl" id="nrows">${NEWS.slice(0, 5).map(li).join("")}</ul>${NEWS.length > 5 ? `<button class="more" id="nmore" type="button">Show all ${NEWS.length} stories</button>` : ""}</div></section>`);
+    setTimeout(() => { const b = $("nmore"); if (b) b.onclick = () => { $("nrows").innerHTML = NEWS.map(li).join(""); b.remove(); rebalance(); }; });
   }
   let pool = [];
   if (g) {
