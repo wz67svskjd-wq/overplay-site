@@ -171,7 +171,7 @@ const isRep = x => !!x.translated_from && /\d-\d|\b(lose|beat|defeat|sweep past)
 const sort1 = it => it.x.pn ? "player" : it.k === "n" ? "news" : it.k === "p" ? "partner" : it.k === "d" ? "data" : { "Match report": "report", Preview: "preview", "On a run": "data", Stats: "data", Ratings: "data", Feature: "read" }[it.x.tag] || "review";
 // how big the stage is, 16 to 100 per competition (stories_data.py). For you leans a little to the bigger leagues; what you follow comes first
 // whatever its size, and a small club beating a big one (x.up) is for everybody
-let REACH = {}; const reach = c => REACH[c] ?? (/\.1$/.test(c) ? 24 : 16), stage = it => { const L = [...lgOf(it.x)]; return L.length ? Math.max(...L.map(reach)) : 62; };
+let REACH = {}, CW = {}; const reach = c => REACH[c] ?? (/\.1$/.test(c) ? 24 : 16), stage = it => { const L = [...lgOf(it.x)]; return L.length ? Math.max(...L.map(reach)) : 62; };
 const UPH = 120, isUp = it => !!it.x.up && Date.now() - it.t < UPH * 36e5, sortFY = it => isUp(it) ? "up" : sort1(it), pairOf = x => (x.tags || []).filter(t => t.t === "club").slice(0, 2).map(t => t.id).sort().join("-");
 const worth = (it, m, UP) => { const s = stage(it); let v = isUp(it) ? it.x.imp + 20 : it.k === "s" ? it.x.long ? it.x.imp : it.x.imp + (100 - s) * .2 : it.k === "d" ? 100 : 100 - (100 - s) * .35; if (it.k === "n" && UP.has(pairOf(it.x))) v += 25; return m ? Math.max(v, 100) + m.w : v; };
 // articles from other publishers have their own places in the feed (founder, 26 Dec: "i havent see any of them in the blog for a long time"); their age counts from the day we published them
@@ -327,9 +327,10 @@ function item(it, i = 9) {
 
 /* ---------- side pieces ---------- */
 function inNews() {
+  // everything of the last seven days counts: news, match stories, articles from other publishers and the player stories (CW: counted by stories_data.py)
   const wk = Date.now() - 7 * 864e5, n = new Map();
-  NEWS.forEach(a => { if ((a.ts || isoTime(a.date)) < wk) return; (a.tags || []).forEach(t => { if (t.t !== "club" || !t.id) return; const o = n.get(t.id) || { id: Number(t.id), n: t.n, c: 0 }; o.c++; n.set(t.id, o); }); });
-  const L = [...n.values()].sort((a, b) => b.c - a.c).slice(0, 5); if (L.length < 3) return "";
+  [...NEWS.map(N), ...stories(), ...PART.map(P)].forEach(it => { if (born(it) < wk) return; (it.x.tags || []).forEach(t => { if (t.t !== "club" || !t.id) return; const o = n.get(Number(t.id)) || { id: Number(t.id), n: t.n, c: CW[t.id] || 0, s: reach(t.lg || "") }; o.c++; n.set(o.id, o); }); });
+  const L = [...n.values()].sort((a, b) => b.c * (60 + b.s) - a.c * (60 + a.s)).slice(0, 5).sort((a, b) => b.c - a.c); if (L.length < 3) return "";
   return `<section class="xs"><h2>In the news this week</h2><ul>${L.map(c => `<li><a class="nt" href="club?id=${c.id}" tabindex="-1" aria-hidden="true"><span class="fc" style="--s:40px" data-ok>${crestImg(c.id)}</span></a><a href="club?id=${c.id}"><b>${esc(c.n)}</b><small><span>${c.c} ${c.c === 1 ? "story" : "stories"}</span></small></a>${follow(c.id, c.n)}</li>`).join("")}</ul></section>`;
 }
 const follow = (id, n, kind) => `<button type="button" class="fstar fw" data-follow="${esc(id)}"${kind ? ` data-kind="${kind}"` : ""} data-name="${esc(n)}"><span>Follow</span></button>`;
@@ -615,7 +616,7 @@ app.addEventListener("click", e => {
 if (!$("xm")) app.innerHTML = `<div class="x3"><div class="xn" id="xn" role="navigation" aria-label="Blog"></div><section class="xm" id="xm"><div class="ld"><div class="xspin"></div></div></section><aside class="xr" id="xr"></aside></div><div class="xb5" id="xb" role="navigation" aria-label="Blog sections"></div>`;
 const J = (u, d) => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status)).catch(e => { if (d === undefined) throw e; return d; });
 Promise.all([J("data/blog.json"), J("data/stories.json", {}), J("data/partners.json", { articles: [] }), J("data/blog_photos.json", { photos: {} })]).then(([b, st, pa, bp]) => {
-  PART = pa.articles || []; ST = st.st || []; REACH = st.w || {}; Object.assign(DN, st.nd); Object.assign(PEOPLE, st.np); (st.desks || []).forEach(d => { DC[d.id] = d.k; });
+  PART = pa.articles || []; ST = st.st || []; REACH = st.w || {}; CW = st.cw || {}; Object.assign(DN, st.nd); Object.assign(PEOPLE, st.np); (st.desks || []).forEach(d => { DC[d.id] = d.k; });
   NEWS = b.articles.filter(isNews); OFF = b.articles.filter(a => !isNews(a)); UPD = b.updated; const PD = st.pd || {}, GR = st.g || {};
   const BP = (bp && bp.photos) || {};  // Commons photos picked per story (blog_photos_data.py); they replace any older automatic pick
   NEWS.forEach(a => { if (okPhoto(BP[a.slug])) a.photo = BP[a.slug]; }); PART.forEach(a => { if (okPhoto(BP[a.id])) a.photo = BP[a.id]; if (PD[a.id]) Object.assign(a, PD[a.id]);  (a.dk || []).forEach(d => { DC[d] = (DC[d] || 0) + 1; }); }); ST.forEach(a => { if (a.g && GR[a.g]) a.photo = GR[a.g]; });
