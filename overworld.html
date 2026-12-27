@@ -133,8 +133,8 @@ body.owp footer.band{display:none}
 .ow-m{flex:1;min-width:0}
 .ow-m b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ow-m small{display:block;color:#a99bd0;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ow-cr{object-fit:contain;flex:none}
-.ow-cr0{display:inline-block;border-radius:50%;background:#2a1f55}
+.ow-cr{object-fit:contain;flex:none}.ow-far{border-radius:22%}.ow-crestrow a,.owapp a:has(>.ow-cr0){text-decoration:none}
+.ow-cr0{display:inline-grid;place-items:center;box-sizing:border-box;border-radius:50%;background:#2a1f55;color:#d9ceff;font-weight:700;line-height:1;letter-spacing:.02em}
 .ow-crs{display:flex;flex:none}
 .ow-crs .ow-cr+.ow-cr{margin-left:-8px}
 .ow-go{flex:none;font:800 11px Inter,sans-serif;letter-spacing:.06em;color:#c3b2ff;border:1px solid #c3b2ff66;border-radius:6px;padding:4px 6px}
@@ -425,7 +425,7 @@ a.ow-row:hover b{color:#c3b2ff}
     <div>
       <button type="button" class="ow-x" data-x aria-label="Close">&#x2715;</button>
       <h2 id="owabt">About this data</h2>
-      <p>Overworld places a player only where his birthplace is certain. Updated 25 December 2026.</p>
+      <p>Overworld places a player only where his birthplace is certain. Updated 27 December 2026.</p>
       <h3>Birthplaces</h3>
       <ul>
         <li>A player is shown in a town when his Wikidata entry gives that place of birth and it matches the birth country (and town, where given) from API-Football; or when API-Football's birth town matches exactly one populated place of that name in that country on Wikidata.</li>
@@ -433,7 +433,7 @@ a.ow-row:hover b{color:#c3b2ff}
         <li>A few hand-checked corrections are shown with a note, for example a player who grew up in a town other than his birthplace.</li>
         <li>When the two sources name different towns in the same country no more than 30 km apart (often where he was born and where he grew up), he is shown at his Wikidata place of birth. When API-Football has no birth data at all, he is shown only if his Wikidata entry matches his full name, exact birth date and current club.</li>
         <li>Players whose birthplace is unclear (for example a town name shared by several places) are left off the map rather than guessed.</li>
-        <li>25,739 of 48,230 players in our database are placed. Search finds every player; those not on the map link to their player page.</li>
+        <li>26,229 of 48,242 players in our database are placed. Search finds every player; those not on the map link to their player page.</li>
       </ul>
       <h3>Places, clubs and stadiums</h3>
       <ul>
@@ -474,7 +474,7 @@ a.ow-row:hover b{color:#c3b2ff}
 <script>
 document.body.classList.add("owp");
 (function(){const n=document.querySelector("nav[aria-label=Main]");const s=()=>document.documentElement.style.setProperty("--navh",(n&&n.offsetParent!==null?n.offsetHeight:0)+"px");s();addEventListener("resize",s);})();
-window.OW_V="49404e8d85";
+window.OW_V="e5c94e4b27";
 (function start(){if(!window.maplibregl){return setTimeout(start,30)}
 /* Overworld (overworld): the football map of the world.
    MapLibre GL JS (self-hosted, vendor/maplibre) + OpenFreeMap vector tiles (OpenMapTiles schema, OpenStreetMap data).
@@ -578,6 +578,13 @@ window.OW_V="49404e8d85";
   }
 
   // ------------------------------------------------------------------ crest icons: crest on a round night plate with the lavender ring and a short stem
+  // our own small badge file, or the provider's badge for the small clubs (flag 2, set in world_data.py). No badge anywhere: the club's letters
+  const crFlag = t => { const c = D.clIdx[t], n = D.cn && D.cn[t]; return (c && c[3]) || (n && n[1]) || 0; };
+  const crSrc = t => crFlag(t) === 2 ? `https://media.api-sports.io/football/teams/${t}.png` : `crests/${t}.png`;
+  const crLet = nm => { const w = String(nm || "").replace(/[^\p{L}\d ]/gu, " ").trim().split(/\s+/).filter(x => x && !/^(FC|CF|SC|AC|AFC|SK|FK|CD|UD|SV|KF|NK|IF|BK|IK|the|de|la|of)$/i.test(x)), a = w.length ? w : [String(nm || "?")]; return (a.length > 1 ? a[0][0] + a[1][0] : a[0].slice(0, 2)).toUpperCase(); };
+  const crNone = (nm, s, cls = "ow-cr") => `<span class="${cls} ow-cr0" style="width:${s}px;height:${s}px;font-size:${Math.max(8, Math.round(s * 0.36))}px" aria-hidden="true">${esc(crLet(nm))}</span>`;
+  const crName = t => { const c = D.clIdx[t], n = D.cn && D.cn[t]; return (c && c[1]) || (n && n[0]) || ""; };
+  window.addEventListener("error", e => { const i = e.target; if (i && i.tagName === "IMG" && i.dataset && i.dataset.cr) i.outerHTML = crNone(crName(i.dataset.cr), i.width || 28, "ow-cr"); }, true); // a badge that does not load is never an empty hole
   const iconBusy = new Set();
   function crestIcon(tid) {
     const id = "cr-" + tid;
@@ -585,6 +592,7 @@ window.OW_V="49404e8d85";
     iconBusy.add(id);
     const img = new Image();
     img.decoding = "async";
+    if (crFlag(tid) === 2) { img.crossOrigin = "anonymous"; img.referrerPolicy = "no-referrer"; }
     img.onload = () => {
       const W = 88, H = 112, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
       const g = cv.getContext("2d");
@@ -593,13 +601,16 @@ window.OW_V="49404e8d85";
       g.fillStyle = "#130c2e"; g.beginPath(); g.arc(W / 2, 42, 38, 0, 7); g.fill();
       g.strokeStyle = "#c3b2ff"; g.lineWidth = 3; g.beginPath(); g.arc(W / 2, 42, 38, 0, 7); g.stroke();
       const s = Math.min(50 / img.naturalWidth, 50 / img.naturalHeight), w = img.naturalWidth * s, h = img.naturalHeight * s;
-      g.drawImage(img, W / 2 - w / 2, 42 - h / 2, w, h);
+      let box = false; { const q = document.createElement("canvas"); q.width = q.height = 24; const x = q.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data; box = [[1, 1], [22, 1], [1, 22], [22, 22]].filter(([a, b]) => { const i = (b * 24 + a) * 4; return d[i + 3] > 200 && d[i] + d[i + 1] + d[i + 2] > 600; }).length > 2; }
+      if (box) { g.save(); g.beginPath(); g.arc(W / 2, 42, 36.5, 0, 7); g.fillStyle = "#fff"; g.fill(); g.clip(); } // a badge saved on a white square: the whole plate is white, so no box shows
+      g.drawImage(img, W / 2 - w / 2, 42 - h / 2, w, h); if (box) g.restore();
       if (!map.hasImage(id)) map.addImage(id, g.getImageData(0, 0, W, H), { pixelRatio: 2 });
     };
     img.onerror = () => { const cv = document.createElement("canvas"); cv.width = 88; cv.height = 112; const g = cv.getContext("2d");
       g.fillStyle = "#130c2e"; g.beginPath(); g.arc(44, 42, 38, 0, 7); g.fill(); g.strokeStyle = "#c3b2ff"; g.lineWidth = 3; g.stroke();
+      g.beginPath(); g.moveTo(44, 81); g.lineTo(44, 108); g.stroke(); g.fillStyle = "#e6deff"; g.font = "700 27px Inter, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(crLet(crName(tid)), 44, 43);
       if (!map.hasImage(id)) map.addImage(id, g.getImageData(0, 0, 88, 112), { pixelRatio: 2 }); };
-    img.src = tid > 0 ? `crests/${tid}.png` : "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+    if (tid > 0 && crFlag(tid)) img.src = crSrc(tid); else img.onerror();
   }
 
   // ------------------------------------------------------------------ data
@@ -642,10 +653,10 @@ window.OW_V="49404e8d85";
   // a club whose ground is not confirmed stands at its town and opens the town
   const RES = /\s(II|III|B|C|2|U-?\d\d|Reserves?|Jong)$|^Jong /i;
   function badges() {
-    const out = [], order = (a, b) => (b[3] || 0) - (a[3] || 0) || a[7] - b[7];
+    const out = [], order = (a, b) => (b[3] ? 1 : 0) - (a[3] ? 1 : 0) || a[7] - b[7];
     const put = (list, xy, o) => {
       const main = list.filter(c => !RES.test(c[1]));
-      (main.length ? main : list.slice(0, 1)).sort(order).slice(0, 9).forEach((c, k) => out.push({ type: "Feature", properties: Object.assign({ t: c[3] ? c[0] : 0, k, nm: k ? "" : o.nm, cap: o.cap - k }, o.v != null ? { v: o.v } : { p: c[2], c: c[0] }), geometry: { type: "Point", coordinates: xy } }));
+      (main.length ? main : list.slice(0, 1)).sort(order).slice(0, 9).forEach((c, k) => out.push({ type: "Feature", properties: Object.assign({ t: c[0], k, nm: k ? "" : o.nm, cap: o.cap - k }, o.v != null ? { v: o.v } : { p: c[2], c: c[0] }), geometry: { type: "Point", coordinates: xy } }));
     };
     D.ve.forEach((v, k) => put((D.vcl[k] || []).map(club), [v[2], v[1]], { v: k, nm: v[0], cap: v[3] || 0 }));
     const town = {};
@@ -748,12 +759,12 @@ window.OW_V="49404e8d85";
   function placeVenues(i) { const fam = new Set(family(i)); return D.ve.map((v, k) => [v, k]).filter(([v]) => fam.has(v[7])).sort((a, b) => (b[0][3] || 0) - (a[0][3] || 0)); }
   const vcap = c => c[5] >= 0 ? D.ve[c[5]][3] || 0 : 0;
   function placeClubs(i) { const fam = new Set(family(i)); return D.cl.filter(c => fam.has(c[2])).sort((a, b) => (Math.min(a[7], 30) - Math.min(b[7], 30)) || vcap(b) - vcap(a) || a[1].localeCompare(b[1])); }
-  function crest(t, nm, s = 28) { return t > 0 && club(t) && club(t)[3] ? `<img class="ow-cr" src="crests/${t}.png" alt="" width="${s}" height="${s}" loading="lazy">` : `<span class="ow-cr ow-cr0" style="width:${s}px;height:${s}px" aria-hidden="true"></span>`; }
+  function crest(t, nm, s = 28) { return t > 0 && crFlag(t) ? `<img class="ow-cr${crFlag(t) === 2 ? " ow-far" : ""}" src="${crSrc(t)}" data-cr="${t}" alt="" width="${s}" height="${s}" loading="lazy">` : crNone(nm || crName(t), s); }
   function clubLink(t, inner) { const c = club(t); return c && c[4] ? `<a href="club?id=${t}"${TGT}>${inner}</a>` : inner; }
   function face(pid, nm, s = 40, tid = 0) {
     if (window.OPFace && OPFace.has(pid)) return OPFace.html(pid, nm, s);
     const c = tid && D.cn && D.cn[tid];
-    if (c && c[1]) return `<span class="ow-nf" style="width:${s}px;height:${s}px" role="img" aria-label="${esc(nm)}"><img src="crests/${tid}.png" alt="" loading="lazy"></span>`;
+    if (c && c[1]) return `<span class="ow-nf" style="width:${s}px;height:${s}px" role="img" aria-label="${esc(nm)}"><img src="${crSrc(tid)}" alt="" loading="lazy"></span>`;
     const ini = String(nm || "?").trim().split(/\s+/).map(w => w[0]).filter(Boolean).slice(0, 2).join("").toUpperCase();
     return `<span class="ow-nf ow-ini" style="width:${s}px;height:${s}px;font-size:${Math.round(s * 0.36)}px" role="img" aria-label="${esc(nm)}">${esc(ini)}</span>`;
   }
@@ -851,7 +862,7 @@ window.OW_V="49404e8d85";
   }
   // every bank club (name, local crest, club page), for players at clubs that are not on the map
   const cinfo = t => (D.cn && D.cn[t]) || null;
-  function badge(t, s) { const c = cinfo(t); return c && c[1] ? `<img class="ow-badge" src="crests/${t}.png" alt="" width="${s}" height="${s}" loading="lazy">` : ""; }
+  function badge(t, s) { const c = cinfo(t); return c && c[1] ? `<img class="ow-badge" src="${crSrc(t)}" alt="" width="${s}" height="${s}" loading="lazy">` : ""; }
   function prow(r, hi, withClub) {
     const rt = r[5] ? (r[5] / 10).toFixed(1) : "";
     const sub = r[8] || "", cn = withClub && cinfo(r[7]) ? cinfo(r[7])[0] : "";
@@ -868,7 +879,7 @@ window.OW_V="49404e8d85";
   }
   function groupHtml([t, rs], focus) {
     const c = cinfo(t), nm = t ? c[0] : "Other clubs";
-    const head = t ? `${c[1] ? `<img class="ow-cr" src="crests/${t}.png" alt="" width="22" height="22" loading="lazy">` : '<span class="ow-cr ow-cr0" style="width:22px;height:22px"></span>'}<b>${esc(nm)}</b>` : `<b>${nm}</b>`;
+    const head = t ? `${crest(t, nm, 22)}<b>${esc(nm)}</b>` : `<b>${nm}</b>`;
     const link = t && c[2] ? `<a href="club?id=${t}"${TGT}>${head}</a>` : `<span>${head}</span>`;
     return `<li class="ow-grp"><div class="ow-gh">${link}<span class="ow-gn">${rs.length}</span></div><ul class="ow-list ow-pl">${rs.map(r => prow(r, r[0] === +focus)).join("")}</ul></li>`;
   }
