@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="site.css?v=b069c789cb">
 <link rel="stylesheet" href="mobile.css?v=120b0168a7">
 <link rel="stylesheet" href="games.css?v=c1beab138c">
-<script>(function(){'use strict'; let has = false; try { has = Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)); } catch (e) {} if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]pro=1/.test(location.search)) has = true; if (!has) return; var add = function (as, u, i) { var l = document.createElement("link"); l.rel = "preload"; l.as = as; if (as === "fetch" || i) l.crossOrigin = "anonymous"; if (i) l.integrity = i; l.href = u; document.head.appendChild(l); }; add("script", "studio-app.js?v=26ab540650"); add("script", "https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js", "sha384-K2R7AzsJQPCDnhTlIEZr5pifaODgyx7XqbqkZMtLKzGJNo/Irtg9yU85F+1YwL8X"); ["gp-core", "tables", "matches", "mxi"].forEach(function (n) { add("fetch", "data/" + n + ".json"); }); })()</script>
+<script>(function(){'use strict'; let has = false; try { has = Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)); } catch (e) {} if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]pro=1/.test(location.search)) has = true; if (!has) return; var add = function (as, u, i) { var l = document.createElement("link"); l.rel = "preload"; l.as = as; if (as === "fetch" || i) l.crossOrigin = "anonymous"; if (i) l.integrity = i; l.href = u; document.head.appendChild(l); }; add("script", "studio-app.js?v=d6baae8e40"); add("script", "https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js", "sha384-K2R7AzsJQPCDnhTlIEZr5pifaODgyx7XqbqkZMtLKzGJNo/Irtg9yU85F+1YwL8X"); ["gp-core", "tables", "matches", "mxi"].forEach(function (n) { add("fetch", "data/" + n + ".json"); }); })()</script>
 <style>
 /* Overplay creator studio. Spacing scale: 4 8 12 16 24. One accent (lavender), deep purple surfaces. */
 .g main{padding:10px max(1vw,8px) 0;display:block}
@@ -2014,21 +2014,21 @@ html:not(.ova-on):not(.ova-later) :is(.hrail [data-rail=overa],.rail .rova){disp
 'use strict';
 // not signed in: only the visitor page, without the editor. Signed in: the editor (studio-app.js)
 let has = false; try { has = Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)); } catch (e) {} if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]pro=1/.test(location.search)) has = true;
-if (has) { const s = document.createElement("script"); s.src = "studio-app.js?v=26ab540650"; s.onerror = () => { document.getElementById("app").innerHTML = '<div class="panel lock"><h2>Studio offline</h2><p>The editor could not load. Check your connection and reload the page.</p></div>'; }; document.body.append(s); return; }
+if (has) { const s = document.createElement("script"); s.src = "studio-app.js?v=d6baae8e40"; s.onerror = () => { document.getElementById("app").innerHTML = '<div class="panel lock"><h2>Studio offline</h2><p>The editor could not load. Check your connection and reload the page.</p></div>'; }; document.body.append(s); return; }
 const app = document.getElementById("app");
 /* =====================================================================================================
    THE STUDIO SQUARE: six letters are the grid of a poster that never stands still. The lines between them move,
-   so every letter stretches and makes room: a player stands in for the I, arms in the air make the U, a ball
-   turns inside the O, somebody runs through the word. Point at a letter and it grows.
+   so every letter stretches and makes room: a player stands in for the I, one strikes the ball inside the U, one
+   celebrates on his knees in front of the D, a ball turns inside the O. Point at a letter and it grows.
    sqArt(canvas) draws it; it stops by itself when it is out of sight, and is a still for people who prefer that.
    ===================================================================================================== */
-const SQP = { stand: ["stand", 455, 1200], arms: ["arms", 1181, 1200], run: ["run", 911, 1200], ball: ["ball", 600, 600] }; // icons/studio/sq/*.webp
+const SQP = { stand: ["pedri"], kick: ["bellingham"], knee: ["salah"], ball: ["ball"] }; // icons/studio/sq/*.webp
 const SQK = [ // y: the line between the rows; a, b: the lines in the upper and lower row; c: [main, dark, light]; cells: colour of the ground of S T U D I O (0 main, 1 dark, 2 light)
   { y: .5, a: [.36, .68], b: [.4, .56], c: ["#5b3fd1", "#1d0f3d", "#ffffff"], g: [0, 2, 1, 1, 0, 2], ms: 2300, p: "ball" },
   { y: .27, a: [.33, .66], b: [.27, .72], c: ["#e4002b", "#16060a", "#ffffff"], g: [1, 2, 0, 2, 0, 1], ms: 3000, p: "stand" },
-  { y: .7, a: [.2, .36], b: [.36, .56], c: ["#7cc4f2", "#0c1d3f", "#ffffff"], g: [1, 2, 0, 2, 1, 0], ms: 3000, p: "arms" },
+  { y: .7, a: [.24, .39], b: [.36, .56], c: ["#7cc4f2", "#0c1d3f", "#ffffff"], g: [1, 2, 0, 2, 1, 0], ms: 3000, p: "kick" },
   { y: .3, a: [.4, .7], b: [.2, .33], c: ["#ffcf10", "#14130f", "#ffffff"], g: [0, 1, 2, 1, 2, 0], ms: 2700, p: "ball" },
-  { y: .5, a: [.34, .67], b: [.4, .57], c: ["#0e8a4b", "#06281a", "#ffffff"], g: [2, 0, 1, 0, 1, 2], ms: 3300, p: "run" }
+  { y: .35, a: [.33, .55], b: [.64, .79], c: ["#0e8a4b", "#06281a", "#ffffff"], g: [2, 0, 1, 0, 1, 2], ms: 3000, p: "knee" }
 ];
 const sqEase = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(2, -10 * t) * Math.cos(t * 7.2) * (1 - t * .15); // quick, a little too far, then home
 const sqHex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -2052,8 +2052,7 @@ function sqArt(cv, o = {}) {
   const at = ms => { let t = ((ms % total) + total) % total, i = 0; while (t >= K[i].ms) t -= K[i++].ms; return { i, t, ms }; };
   function draw({ i, t, ms }) {
     size(); const k = K[i], z = K[(i + K.length - 1) % K.length], e = sqEase(t / 1150), e2 = sqEase((t - 90) / 1150), e3 = sqEase((t - 170) / 1150), L = (a, b, q) => a + (b - a) * q, br = Math.sin(ms / 900) * .006, br2 = Math.cos(ms / 760) * .008;
-    let y = L(z.y, k.y, e) + br, a = [L(z.a[0], k.a[0], e2) + br2, L(z.a[1], k.a[1], e3) - br], b = [L(z.b[0], k.b[0], e3) - br2, L(z.b[1], k.b[1], e2) + br]; const run = k.p === "run" ? (t - 500) / 2300 : -1; // the runner: the letters give way where he is
-    if (run > 0 && run < 1) { const u = run * 1.5 - .25, w = Math.sin(Math.PI * run) * .07, sh = v => v + (v < u ? -1 : 1) * w * Math.exp(-Math.pow((v - u) / .24, 2)); a = a.map(sh); b = b.map(sh); }
+    let y = L(z.y, k.y, e) + br, a = [L(z.a[0], k.a[0], e2) + br2, L(z.a[1], k.a[1], e3) - br], b = [L(z.b[0], k.b[0], e3) - br2, L(z.b[1], k.b[1], e2) + br];
     if (F.k > .001) { const f = F.k, c = F.c < 0 ? F.l || 0 : F.c, R = F.r; /* pointer gone: the letter it was on shrinks back */ y = L(y, R ? .3 : .7, f * .8); const q = R ? b : a, w = [[.56, .78], [.22, .78], [.22, .44]][c]; q[0] = L(q[0], w[0], f); q[1] = L(q[1], w[1], f); } // the letter under the pointer grows
     const cells = [[0, 0, a[0], y], [a[0], 0, a[1], y], [a[1], 0, 1, y], [0, y, b[0], 1], [b[0], y, b[1], 1], [b[1], y, 1, 1]];
     x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, S, S); const over = []; "STUDIO".split("").forEach((ch, n) => {
@@ -2061,11 +2060,10 @@ function sqArt(cv, o = {}) {
       const pad = S * .032, lw = Math.min(S * .098, (w - 2 * pad) * (ch === "I" ? 1 : .36), (h - 2 * pad) * (ch === "S" ? .24 : .34)), bx = Math.floor(x0), by = Math.floor(y0), bw = Math.ceil(x1) - bx, bh = Math.ceil(y1) - by;
       const cell = (c, g, q) => { x.save(); x.beginPath(); n % 2 ? x.rect(bx, by + bh * (1 - q), bw, bh * q) : x.rect(bx, by, bw * q, bh); x.clip(); x.fillStyle = c[g]; x.fillRect(bx, by, bw, bh); if (up < .98) { x.strokeStyle = c[g === 1 ? 0 : g === 2 ? 1 : 2]; x.lineWidth = Math.max(1, ch === "I" ? Math.min(w - 2 * pad, S * .15) : lw); x.lineJoin = "miter"; const v = x.lineWidth / 2; if (up > 0) x.translate(0, h * 1.1 * up); x.beginPath(); SQL[ch](x, x0 + pad + v, y0 + pad + v, x1 - pad - v, y1 - pad - v, S * .5); x.stroke(); } x.restore(); };
       if (we < 1) cell(z.c, z.g[n], 1); if (we > 0) cell(k.c, k.g[n], we); // the new colour slides over the old one
-      if (P[i]) { if (stand) over.push([P[i], (x0 + x1) / 2, S * 1.015, h * 1.235, up, 0]); if (k.p === "arms" && ch === "U") over.push([P[i], (x0 + x1) / 2, y1 + S * .02, Math.min(h * .94, w * 1.12), sqEase((t - 260) / 900), 0, [x0, y0, x1, y1]]); if (k.p === "ball" && ch === "O") { const r = Math.min(w - 2 * pad - lw * 2, h - 2 * pad - lw * 2) * (i ? .5 : .47), q = sqEase((t - 240) / 1000); if (r > 4) over.push(["ball", P[i], (x0 + x1) / 2, (y0 + y1) / 2 - (1 - q) * S * .9, r, (ms / 1000) * 1.5 + q * 3]); } }
+      if (P[i]) { if (stand) over.push([P[i], (x0 + x1) / 2, S * 1.015, h * 1.235, up, 0]); if (k.p === "kick" && ch === "U") over.push([P[i], (x0 + x1) / 2, y1 + S * .005, Math.min(h * .93, w * 1.24), sqEase((t - 260) / 900), 0, [x0, y0, x1, y1]]); if (k.p === "knee" && ch === "D") over.push([P[i], (x0 + x1) / 2, S * 1.01, Math.min(h, w * 1.32), sqEase((t - 260) / 900), 0]); if (k.p === "ball" && ch === "O") { const r = Math.min(w - 2 * pad - lw * 2, h - 2 * pad - lw * 2) * (i ? .5 : .47), q = sqEase((t - 240) / 1000); if (r > 4) over.push(["ball", P[i], (x0 + x1) / 2, (y0 + y1) / 2 - (1 - q) * S * .9, r, (ms / 1000) * 1.5 + q * 3]); } }
     });
     const out = Math.min(1, Math.max(0, (k.ms - t) / 200)); for (const v of over) { if (v[0] === "ball") { const [, im, cx, cy, r, an] = v; x.save(); x.translate(cx, cy); x.scale(out, out); x.rotate(an); x.drawImage(im, -r, -r, 2 * r, 2 * r); x.restore(); continue; }
       const [im, cx, bot, h, q, , clip] = v, w = im.width / im.height * h; x.save(); if (clip) { x.beginPath(); x.rect(0, 0, S, clip[3]); x.clip(); } x.drawImage(im, cx - w / 2, bot - h + (1 - q * (.5 + out / 2)) * h * 1.05, w, h); x.restore(); }
-    if (run > 0 && run < 1 && P[i]) { const im = P[i], h = S * .84, w = im.width / im.height * h, u = run * 1.5 - .25; x.drawImage(im, u * S - w / 2, S * .1 - Math.abs(Math.sin(run * Math.PI * 4.5)) * S * .025, w, h); }
   }
   const tick = n => { if (!on) return; const dt = Math.min(60, n - last); last = n; clock += dt * (1 - F.k * .75); F.k += ((F.c >= 0 ? 1 : 0) - F.k) * Math.min(1, dt / 130); draw(at(clock)); raf = requestAnimationFrame(tick); }, go = v => { v = v && !still && !document.hidden; if (v === on) return; on = v; cancelAnimationFrame(raf); if (on) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   let seen = false; const io = new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting; if (!cv.isConnected) { io.disconnect(); document.removeEventListener("visibilitychange", vis); return go(false); } go(seen); }), vis = () => go(seen); io.observe(cv); document.addEventListener("visibilitychange", vis);
