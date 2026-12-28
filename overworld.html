@@ -172,6 +172,17 @@ body.owp footer.band{display:none}
 .ow-ti li>span:nth-child(2){flex:1;min-width:0}
 .ow-ti li>span:nth-child(2) small{display:block;color:#8f83b8;font-size:11.5px}
 .ow-tn{font:400 18px Anton,Impact,sans-serif;text-align:right}
+.ow-hon{border-bottom:1px solid #2a1d58;padding:4px 0}
+.ow-hon>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:8px 0;font-size:15px}
+.ow-hon>summary::-webkit-details-marker{display:none}
+.ow-hon>summary b{flex:1;min-width:0}
+.ow-hon>summary>span:last-child{font:400 18px Anton,Impact,sans-serif;color:#c3b2ff}
+.ow-hon .ow-ti{padding:2px 0 8px}
+.ow-hon .ow-ti li{align-items:flex-start}
+.ow-hon .ow-ti li>span:first-child{flex:1;min-width:0}
+.ow-hon .ow-ti small{display:block;color:#8f83b8;font-size:11.5px;line-height:1.6}
+.ow-hon-more>summary{cursor:pointer;color:#c3b2ff;font-size:13px;padding:4px 0 8px}
+.ow-hon-note{color:#8f83b8;font-size:11.5px}
 .ow-tn small{display:block;font:500 11px Inter,sans-serif;color:#a99bd0}
 .ow-notable{margin:0;font-size:14px;line-height:2}
 .ow-notable a{color:#fff}
@@ -425,7 +436,7 @@ a.ow-row:hover b{color:#c3b2ff}
     <div>
       <button type="button" class="ow-x" data-x aria-label="Close">&#x2715;</button>
       <h2 id="owabt">About this data</h2>
-      <p>Overworld places a player only where his birthplace is certain. Updated 27 December 2026.</p>
+      <p>Overworld places a player only where his birthplace is certain. Updated 28 December 2026.</p>
       <h3>Birthplaces</h3>
       <ul>
         <li>A player is shown in a town when his Wikidata entry gives that place of birth and it matches the birth country (and town, where given) from API-Football; or when API-Football's birth town matches exactly one populated place of that name in that country on Wikidata.</li>
@@ -433,14 +444,14 @@ a.ow-row:hover b{color:#c3b2ff}
         <li>A few hand-checked corrections are shown with a note, for example a player who grew up in a town other than his birthplace.</li>
         <li>When the two sources name different towns in the same country no more than 30 km apart (often where he was born and where he grew up), he is shown at his Wikidata place of birth. When API-Football has no birth data at all, he is shown only if his Wikidata entry matches his full name, exact birth date and current club.</li>
         <li>Players whose birthplace is unclear (for example a town name shared by several places) are left off the map rather than guessed.</li>
-        <li>26,311 of 48,242 players in our database are placed. Search finds every player; those not on the map link to their player page.</li>
+        <li>26,368 of 48,247 players in our database are placed. Search finds every player; those not on the map link to their player page.</li>
       </ul>
       <h3>Places, clubs and stadiums</h3>
       <ul>
         <li>Place names, coordinates and population: <a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a> (CC0).</li>
         <li>Town outlines: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL), simplified by Overplay: the boundary linked from the town's Wikidata entry, the OpenStreetMap boundary tagged with the town's Wikidata ID, or the one that carries the town's name and contains its centre. Where no boundary exists we draw the built-up area as mapped in OpenStreetMap. A town that shows only a dot has neither yet.</li>
         <li>Stadiums: each club's current home ground from API-Football, placed where Wikidata or OpenStreetMap locates it; capacity and opening year where known. When the ground could not be confirmed, the badge stands at the club's town. Club founding years: Wikidata and API-Football.</li>
-        <li>Titles: Overplay's competition history. Ratings: the <a href="engine">Overplay Rating</a> for this season.</li>
+        <li>Trophies: Wikidata winner lists and Overplay's competition history. Ratings: the <a href="engine">Overplay Rating</a> for this season.</li>
         <li>Player stats and birth data: API-Football (licensed). Player photos: Wikimedia Commons (see <a href="credits">credits</a>). Crests belong to their clubs and are shown for identification only.</li>
       </ul>
       <h3>Map</h3>
@@ -474,7 +485,7 @@ a.ow-row:hover b{color:#c3b2ff}
 <script>
 document.body.classList.add("owp");
 (function(){const n=document.querySelector("nav[aria-label=Main]");const s=()=>document.documentElement.style.setProperty("--navh",(n&&n.offsetParent!==null?n.offsetHeight:0)+"px");s();addEventListener("resize",s);})();
-window.OW_V="8a36cc6095";
+window.OW_V="763380d902";
 (function start(){if(!window.maplibregl){return setTimeout(start,30)}
 /* Overworld (overworld): the football map of the world.
    MapLibre GL JS (self-hosted, vendor/maplibre) + OpenFreeMap vector tiles (OpenMapTiles schema, OpenStreetMap data).
@@ -903,23 +914,44 @@ window.OW_V="8a36cc6095";
     if (focus && !(PHONE() && panel.dataset.s !== "full")) { const li = el.querySelector("li.hi"); if (li) setTimeout(() => scrollPanel(li, true), 400); }
   }
 
+  // every season's winner (data/ow/honours.json, website/world_honours.py), loaded when a place is first opened
+  let honReady = null;
+  const HONON = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);  // the full trophy lists: only on this computer until every number is checked (28 Dec 2026)
+  const loadHonours = () => !HONON ? Promise.resolve(null) : honReady || (honReady = fetch(`data/ow/honours.json?v=${V}-${encodeURIComponent(D.upd || "")}`).then(r => r.ok ? r.json() : null).catch(() => null));
   function renderHistory(i) {
+    if (!$("#owhi")) return;
+    loadHonours().then(H => { if (cur === i) historyHTML(i, H); });
+  }
+  function historyHTML(i, H) {
     const el = $("#owhi"); if (!el) return;
     const items = [];
-    const cls = placeClubs(i).filter(c => c[6]).sort((a, b) => a[6] - b[6]);
-    for (const c of cls) items.push(`<li><span class="ow-yr">${c[6]}</span><span>${clubLink(c[0], esc(c[1]))} founded</span></li>`);
-    const ven = placeVenues(i).filter(([v]) => v[5]).sort((a, b) => a[0][5] - b[0][5]);
-    for (const [v] of ven) items.push(`<li><span class="ow-yr">${v[5]}</span><span>${esc(v[0])} opened</span></li>`);
-    items.sort((a, b) => +/ow-yr">(\d+)/.exec(a)[1] - +/ow-yr">(\d+)/.exec(b)[1]);
-    const ti = [];
-    for (const c of placeClubs(i)) for (const t of D.ti[c[0]] || []) ti.push([c, t]);
-    ti.sort((a, b) => b[1][1] - a[1][1] || b[1][2] - a[1][2]);
+    const add = (y, html) => items.push([y, `<li><span class="ow-yr">${y}</span><span>${html}</span></li>`]);
+    const clubs = placeClubs(i);
+    for (const c of clubs) if (c[6]) add(c[6], `${clubLink(c[0], esc(c[1]))} founded`);
+    for (const [v] of placeVenues(i)) if (v[5]) add(v[5], `${esc(v[0])} opened`);
+    // the first world or continental cup, league title and national cup of each club; skipped where seasons are missing
+    const hon = c => ((H && H.t[c[0]]) || []).map(([k, ys]) => [H.comps[k], ys]);
+    for (const c of clubs) for (const [[name, tier, partial], ys] of hon(c))
+      if (tier < 3 && !partial) add(ys[0], `${esc(c[1])} won ${tier === 1 && /champions$/.test(name) ? "the title" : (/^(LaLiga|Serie|Ligue|Primeira|Eredivisie|Major|Liga|Süper|Super|Ekstraklasa|Allsvenskan|Eliteserien)/.test(name) ? "" : "the ") + esc(name)}${ys.length > 1 ? " for the first time" : ""}`);
+    items.sort((a, b) => a[0] - b[0]);
     const top = playersOf(i).filter(r => r[6]).slice(0, 3);
     let h = "";
-    if (items.length) h += `<ol class="ow-tl">${items.join("")}</ol>`;
-    if (ti.length) h += `<h4>League titles</h4><ul class="ow-ti">${ti.slice(0, 10).map(([c, t]) => `<li>${crest(c[0], "", 22)}<span><b>${esc(c[1])}</b> ${esc(t[0])}<small>${t[3] ? "since " + t[3] : ""}</small></span><span class="ow-tn">${t[1]}×<small>${t[2] ? "last " + esc(t[2]) : ""}</small></span></li>`).join("")}</ul>`;
+    const row = ([[name, , partial], ys]) => `<li><span><b>${esc(name)}</b><small>${ys.join(", ")}</small></span><span class="ow-tn">${ys.length}${partial ? "+" : "×"}</span></li>`;
+    const won = clubs.map(c => [c, hon(c)]).filter(x => x[1].length).sort((a, b) => b[1].reduce((n, r) => n + r[1].length, 0) - a[1].reduce((n, r) => n + r[1].length, 0));
+    if (won.length) h += `<h4>Trophies</h4>` + won.map(([c, rows], n) => {
+      const main = rows.filter(r => r[0][1] < 3), more = rows.filter(r => r[0][1] === 3);
+      return `<details class="ow-hon"${n ? "" : " open"}><summary>${crest(c[0], "", 22)}<b>${esc(c[1])}</b><span>${rows.reduce((t, r) => t + r[1].length, 0)}</span></summary><ul class="ow-ti">${(main.length ? main : more).map(row).join("")}</ul>${main.length && more.length ? `<details class="ow-hon-more"><summary>Other cups</summary><ul class="ow-ti">${more.map(row).join("")}</ul></details>` : ""}</details>`;
+    }).join("");
+    if (items.length) h += `<h4>Timeline</h4><ol class="ow-tl">${items.map(x => x[1]).join("")}</ol>`;
+    if (!H) {  // the honours file did not load: the titles from the first paint
+      const ti = [];
+      for (const c of clubs) for (const t of D.ti[c[0]] || []) ti.push([c, t]);
+      ti.sort((a, b) => b[1][1] - a[1][1] || b[1][2] - a[1][2]);
+      if (ti.length) h += `<h4>League titles</h4><ul class="ow-ti">${ti.slice(0, 10).map(([c, t]) => `<li>${crest(c[0], "", 22)}<span><b>${esc(c[1])}</b> ${esc(t[0])}<small>${t[3] ? "since " + t[3] : ""}</small></span><span class="ow-tn">${t[1]}×<small>${t[2] ? "last " + esc(t[2]) : ""}</small></span></li>`).join("")}</ul>`;
+    }
+    if (won.length) h += `<p class="ow-hon-note">Winners from Wikidata and our competition records. A + means some seasons are missing.</p>`;
     if (top.length) h += `<h4>Best rated now</h4><p class="ow-notable">${top.map(r => `<a href="player?id=${r[0]}"${TGT}>${esc(r[1])}</a> <span class="ow-rt sm">${(r[5] / 10).toFixed(1)}</span>`).join(" ")}</p>`;
-    if (!h) { el.className = "ow-empty"; el.textContent = "No founding dates or titles on record for clubs here yet."; return; }
+    if (!h) { el.className = "ow-empty"; el.textContent = "No founding dates or trophies on record for clubs here yet."; return; }
     el.className = "";
     el.innerHTML = h;
   }
