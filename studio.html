@@ -7,11 +7,11 @@
 <script>if(self!==top){var ok=0;try{ok=top.location.origin===location.origin}catch(e){}if(!ok){document.documentElement.style.display="none";try{top.location=location.href}catch(e){}}}</script>
 <script>(function(){var p=location.pathname;if(/\.html$/.test(p)){p=p.replace(/\/index\.html$/,"/").replace(/\.html$/,"");try{history.replaceState(history.state,"",p+location.search+location.hash)}catch(e){}}})();</script>
 <title>Overplay Studio: free football design maker</title>
-<meta name="description" content="Make matchday posts, line-ups, YouTube thumbnails, club logos and football videos for free, or draw your plays on the tactical board. For small clubs, coaches and fans.">
+<meta name="description" content="Free football design editor: matchday posts, line-ups, club logos with a print file (PDF) and SVG, kits, videos, presentations and a tactical board. For small clubs, coaches and fans.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Overplay">
 <meta property="og:title" content="Overplay Studio: free football design maker">
-<meta property="og:description" content="Make matchday posts, line-ups, YouTube thumbnails, club logos and football videos for free, or draw your plays on the tactical board. For small clubs, coaches and fans.">
+<meta property="og:description" content="Free football design editor: matchday posts, line-ups, club logos with a print file (PDF) and SVG, kits, videos, presentations and a tactical board. For small clubs, coaches and fans.">
 <meta property="og:url" content="https://overplay.info/studio">
 <meta property="og:image" content="https://overplay.info/og.png">
 <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="site.css?v=b069c789cb">
 <link rel="stylesheet" href="mobile.css?v=120b0168a7">
 <link rel="stylesheet" href="games.css?v=c1beab138c">
-<script>(function(){'use strict'; let has = false; try { has = Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)); } catch (e) {} if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]pro=1/.test(location.search)) has = true; if (!has) return; var add = function (as, u, i) { var l = document.createElement("link"); l.rel = "preload"; l.as = as; if (as === "fetch" || i) l.crossOrigin = "anonymous"; if (i) l.integrity = i; l.href = u; document.head.appendChild(l); }; add("script", "studio-app.js?v=54584dbde2"); add("script", "https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js", "sha384-K2R7AzsJQPCDnhTlIEZr5pifaODgyx7XqbqkZMtLKzGJNo/Irtg9yU85F+1YwL8X"); ["gp-core", "tables", "matches", "mxi"].forEach(function (n) { add("fetch", "data/" + n + ".json"); }); })()</script>
+<script>(function(){'use strict'; let has = false; try { has = Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)); } catch (e) {} if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]pro=1/.test(location.search)) has = true; if (!has) return; var add = function (as, u, i) { var l = document.createElement("link"); l.rel = "preload"; l.as = as; if (as === "fetch" || i) l.crossOrigin = "anonymous"; if (i) l.integrity = i; l.href = u; document.head.appendChild(l); }; add("script", "studio-app.js?v=c97869ed97"); add("script", "https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js", "sha384-K2R7AzsJQPCDnhTlIEZr5pifaODgyx7XqbqkZMtLKzGJNo/Irtg9yU85F+1YwL8X"); ["gp-core", "tables", "matches", "mxi"].forEach(function (n) { add("fetch", "data/" + n + ".json"); }); })()</script>
 <style>
 /* Overplay creator studio. Spacing scale: 4 8 12 16 24. One accent (lavender), deep purple surfaces. */
 .g main{padding:10px max(1vw,8px) 0;display:block}
@@ -2105,6 +2105,18 @@ html:not(.ova-on):not(.ova-later) :is(.hrail [data-rail=overa],.rail .rova){disp
 @media(max-width:820px){.copg,.cotl,#coMine{margin-left:14px!important;margin-right:14px!important}}
 .cotl .tl img{width:min(72%,156px)}.cotl .tl b{font-size:clamp(14px,1.25vw,18px)}
 @media(max-width:430px){.hrail:has([data-rail=coach]) button{font-size:10px;letter-spacing:-.02em}.hrail:has([data-rail=coach]) button span{white-space:nowrap}}
+/* the page for visitors: everything in Studio, below the first screen */
+body.sgate .ld{flex:none;min-height:calc(100vh - var(--hh,79px));min-height:calc(100dvh - var(--hh,79px))}
+.la{display:grid;grid-template-columns:minmax(300px,5fr) minmax(0,8fr);background:#fff;color:#1b1628;scroll-margin-top:var(--hh,79px)}
+.la-h{align-self:start;position:sticky;top:calc(var(--hh,79px) + 12px);padding:72px clamp(28px,3.4vw,56px) 72px max(32px,calc((100vw - 1360px)/2))}
+.la h2{margin:0 0 16px;font:400 clamp(38px,3.9vw,60px)/1.04 Anton,Impact,sans-serif;letter-spacing:0;text-transform:none;color:#1d0f38;max-width:9ch}
+.la-h p{margin:0 0 24px;font:500 17px/1.5 Inter,sans-serif;color:#3f3a55;max-width:30ch}
+.la-h .ld-go{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:14px;font:800 17px Inter,sans-serif;text-decoration:none}.la-h .ld-go:focus-visible{outline:3px solid #c3b2ff;outline-offset:2px}
+.la-l{padding:72px max(32px,calc((100vw - 1360px)/2)) 88px clamp(8px,2vw,28px)}
+.la h3{margin:0 0 8px;font:800 22px/1.3 Inter,sans-serif;letter-spacing:0;text-transform:none;color:#5b3fd1}.la dl+h3{margin-top:52px}
+.la dl{margin:0}.la dl>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:24px;padding:18px 0;border-top:1px solid #e6e2f0}
+.la dt{font:800 17px/1.45 Inter,sans-serif;color:#1b1628}.la dd{margin:0;font:500 16.5px/1.5 Inter,sans-serif;color:#4b4661;max-width:58ch}
+@media(max-width:900px){.la{grid-template-columns:minmax(0,1fr)}.la-h{position:static;padding:44px 20px 8px}.la h2{max-width:none}.la-h p{max-width:none;margin-bottom:18px;font-size:16.5px}.la-h .ld-go{display:flex;justify-content:center}.la-l{padding:36px 20px 56px}.la dl+h3{margin-top:40px}.la dl>div{grid-template-columns:minmax(0,1fr);gap:3px;padding:14px 0}.la dd{font-size:16px}}
 
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2154,7 +2166,7 @@ html:not(.ova-on):not(.ova-later) :is(.hrail [data-rail=overa],.rail .rova){disp
 'use strict';
 // not signed in: only the visitor page, without the editor. Signed in: the editor (studio-app.js)
 let has = false; try { has = Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)); } catch (e) {} if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]pro=1/.test(location.search)) has = true;
-if (has) { const s = document.createElement("script"); s.src = "studio-app.js?v=54584dbde2"; s.onerror = () => { document.getElementById("app").innerHTML = '<div class="panel lock"><h2>Studio offline</h2><p>The editor could not load. Check your connection and reload the page.</p></div>'; }; document.body.append(s); return; }
+if (has) { const s = document.createElement("script"); s.src = "studio-app.js?v=c97869ed97"; s.onerror = () => { document.getElementById("app").innerHTML = '<div class="panel lock"><h2>Studio offline</h2><p>The editor could not load. Check your connection and reload the page.</p></div>'; }; document.body.append(s); return; }
 const app = document.getElementById("app");
 /* =====================================================================================================
    THE STUDIO SQUARE: six letters are the grid of a poster that never stands still. The lines between them move,
@@ -2210,6 +2222,10 @@ function sqArt(cv, o = {}) {
   cv.addEventListener("pointermove", ev => { if (still) return; const r = cv.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width, py = (ev.clientY - r.top) / r.height; if (F.k > .5 && F.c >= 0 && Math.abs(px - F.x) < .05 && Math.abs(py - F.y) < .05) return; F.x = px; F.y = py; F.r = py > .5 ? 1 : 0; F.c = F.l = px < .34 ? 0 : px < .67 ? 1 : 2; }); cv.addEventListener("pointerleave", () => { F.c = -1; });
   size(); draw(at(still ? SQK[0].ms + 1900 : 0)); art(); return { draw: ms => draw(at(ms)), total };
 }
+/* ---------- what is in Studio, in words: below the first screen, for whoever wants to know more and for search engines, which cannot open the editor
+   (founder, 29 Dec 2026). Only things everybody gets with a free account; the same list for readers without code is in website/page_words.py. */
+const LD_ALL = [["Make", [["Posts and stories", "Matchday, line-up, goal and full-time designs to start from, or an empty page. A matchday pack turns one match into a set of posts."], ["Club logos", "Build a badge from more than 100 shapes and 140 symbols, or draw your own. Download it as a picture, a print file (PDF) that stays sharp at any size, or a design file (SVG)."], ["Football kits", "Design a shirt with your colours, badge, sponsors, names and numbers."], ["Line-ups", "Show your starting eleven on the pitch."], ["Videos", "Put clips, photos, titles and music together, or start from a ready video."], ["Thumbnails", "For YouTube and Twitch, in the right size."], ["Presentations", "Slides for sponsors, parents and players. Present them from your browser or download a PDF."], ["Tactical board", "Draw plays and drills, let them move, and show them to your team."]]],
+  ["Edit", [["Photos", "Use your own. Take the background away, crop them, and change the brightness, contrast and colours."], ["Text", "More than 60 letter styles, with size, spacing, colours, shadows and curved text."], ["Layers", "Move every part on its own, in front of the rest or behind it. Group parts, lock them, and undo what you did."]]]];
 /* ---------- the page for visitors: one screen, no scrolling. Studio is free, it only needs an account ----------
    Two pictures straight out of Studio (icons/studio/lp-*.webp), the editor with a matchday poster open and a goal story, and the moving STUDIO square (98-square.js). */
 function lockView() {
@@ -2222,17 +2238,20 @@ function lockView() {
       <p class="ld-p">Pick a design, put your own photo, words and colours on it with a click, then post it.</p>
       <div class="ld-b"><a class="ld-go" href="account#signup" data-lk="signup">Create a free account</a><a class="ld-in" href="account#signin" data-lk="signin">Sign in</a></div>
       <ul class="ld-f"><li><b>Match week</b>Matchday, line-up, goal and full time</li><li><b>Badge and shirt</b>Your own badge and kit, made here</li><li><b>Videos</b>Moving posts with titles and music</li><li><b>For coaches</b><span>A tactical board with drills ready to use</span></li></ul>
-      <p class="ld-s"><span><a href="terms">Terms</a><a href="terms#privacy">Privacy</a></span></p></section>
+      <p class="ld-s"><span><a href="#everything" data-all>Everything in Studio</a><a href="terms">Terms</a><a href="terms#privacy">Privacy</a></span></p></section>
     <section class="ld-v" aria-label="Made in Studio"><div class="ld-x"><div class="ld-e">${pic("editor", "The Studio editor with a matchday poster open and the player selected")}</div><div class="ld-g">${pic("goal", "Goal story made in Studio")}</div><div class="ld-c"><canvas class="sqa" role="img" aria-label="Studio"></canvas></div></div>
-      <small>Photos: Bryan Berlin (CC BY-SA 4.0), Programator2 (CC BY 2.0) and Joe Mabel (CC BY-SA 3.0), via Wikimedia Commons</small></section></div>`;
+      <small>Photos: Bryan Berlin (CC BY-SA 4.0), Programator2 (CC BY 2.0) and Joe Mabel (CC BY-SA 3.0), via Wikimedia Commons</small></section></div>
+    <section class="la" id="everything" aria-labelledby="la-h"><div class="la-h"><h2 id="la-h">Everything in Studio</h2><p>Free with an account. It works in your browser, on a computer or a phone.</p><a class="ld-go" href="account#signup" data-lk="signup2">Create a free account</a></div>
+      <div class="la-l">${LD_ALL.map(([h, l]) => `<h3>${h}</h3><dl>${l.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`).join("")}</div></section>`;
+  const hh = () => document.body.style.setProperty("--hh", Math.round(app.getBoundingClientRect().top + scrollY) + "px"); hh(); addEventListener("resize", hh); // the first screen fills the window, the list starts below it
   sqArt(app.querySelector(".sqa"));
-  app.addEventListener("click", e => { const a = e.target.closest("[data-lk]"); if (a) window.opTrack && opTrack("cta", { game: "studio", val: "lp-" + a.dataset.lk }); });
+  app.addEventListener("click", e => { if (e.target.closest("[data-all]")) { e.preventDefault(); app.querySelector(".la").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); return; } const a = e.target.closest("[data-lk]"); if (a) window.opTrack && opTrack("cta", { game: "studio", val: "lp-" + a.dataset.lk }); });
   window.opTrack && opTrack("pro_view", { game: "studio", val: "landing" });
 }
 
 lockView();
 })();
 </script>
-<noscript><h1>Overplay Studio</h1><p>Make matchday posts, line-ups, YouTube thumbnails, club logos and football videos for free, or draw your plays on the tactical board. For small clubs, coaches and fans.</p><h2>What you can make</h2><ul><li>Instagram posts and stories</li><li>A matchday pack: one match, every post</li><li>Line-ups and results</li><li>Club logos and football kits</li><li>YouTube and Twitch thumbnails</li><li>Films and reels</li><li>Plays, drills and presentations on the tactical board</li></ul></noscript>
+<noscript><h1>Overplay Studio</h1><p>Free football design editor: matchday posts, line-ups, club logos with a print file (PDF) and SVG, kits, videos, presentations and a tactical board. For small clubs, coaches and fans.</p><h2>Make</h2><ul><li>Posts and stories: Matchday, line-up, goal and full-time designs to start from, or an empty page. A matchday pack turns one match into a set of posts.</li><li>Club logos: Build a badge from more than 100 shapes and 140 symbols, or draw your own. Download it as a picture, a print file (PDF) that stays sharp at any size, or a design file (SVG).</li><li>Football kits: Design a shirt with your colours, badge, sponsors, names and numbers.</li><li>Line-ups: Show your starting eleven on the pitch.</li><li>Videos: Put clips, photos, titles and music together, or start from a ready video.</li><li>Thumbnails: For YouTube and Twitch, in the right size.</li><li>Presentations: Slides for sponsors, parents and players. Present them from your browser or download a PDF.</li><li>Tactical board: Draw plays and drills, let them move, and show them to your team.</li></ul><h2>Edit</h2><ul><li>Photos: Use your own. Take the background away, crop them, and change the brightness, contrast and colours.</li><li>Text: More than 60 letter styles, with size, spacing, colours, shadows and curved text.</li><li>Layers: Move every part on its own, in front of the rest or behind it. Group parts, lock them, and undo what you did.</li></ul></noscript>
 </body>
 </html>
