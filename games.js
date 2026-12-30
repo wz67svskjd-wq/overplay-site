@@ -162,7 +162,7 @@ window.OP = (() => {
   // Easy and Medium ask only about players we have a photo of (nearly all of them)
   const withFace = (list, lv) => { const f = lv === "hard" ? [] : list.filter(hasFace); return f.length > list.length * .5 ? f : list; };
   // the games that compare players: Easy only the superstars, Medium top to good players, Hard good to medium ones (never unknown ones)
-  const STAR = { easy: [1, 50], medium: [1, 150], hard: [100, 300] };
+  const STAR = { easy: [1, 50], medium: [1, 200], hard: [201, 420] };
   const stars = (players, lv) => { const [a, b] = STAR[lv] || STAR.medium, l = players.filter(p => p.s >= a && p.s <= b), f = l.filter(hasFace); return l.length < 20 ? pool(players, lv === "hard" ? "medium" : lv) : f.length > l.length * .5 ? f : l; };
   const starHints = () => { LEVELS.easy[1] = "Easy: only the superstars"; LEVELS.medium[1] = "Medium: top players and good ones"; LEVELS.hard[1] = "Hard: good and average players"; };
   const pool = (players, lv) => lv === "easy" ? players.filter(p => (p.f || 3) === 1) : lv === "medium" ? players.filter(p => (p.f || 3) <= 2) : players.slice();
