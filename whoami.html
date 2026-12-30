@@ -78,7 +78,7 @@
   .mystery{padding:8px 10px;gap:10px}.mystery .q:not(.pic),.mystery .mt{display:none}.mystery .q.pic{--s:64px}.mystery .left span{font-size:11px}.mystery .left b{font-size:26px}
   .mystery .find input{padding:11px 12px;font-size:16px}
   .row>div{min-height:40px;font-size:12px;padding:3px;border-radius:9px}.row{gap:4px}.board{gap:5px}.row>div:first-child{padding:1px 8px;flex-direction:row;gap:8px;align-items:center;background:none;border:0}.row>div:first-child b{font-size:12px}
-  .row>div:first-child small{font-size:11px}.row>div small{font-size:9px;hyphens:auto;-webkit-hyphens:auto}.row>div:not(:first-child){padding:3px 1px}.row>div small[style]{font-size:10px!important;letter-spacing:-.01em;line-height:1.1}.row>div{overflow:hidden;overflow-wrap:anywhere}
+  .row>div:first-child small{font-size:11px}.row>div small{font-size:9px}.row>div:not(:first-child){padding:3px 1px}.row>div small[style]{font-size:10px!important;letter-spacing:-.01em;line-height:1.1}.row>div{overflow:hidden;overflow-wrap:anywhere}
 }
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,6 +171,9 @@ function start() {
   if (guesses.some(g => g.id === answer.id) || guesses.length >= MAX) finish(true);
 }
 const dkey = () => lv === "hard" ? "who.daily" : "who.daily." + lv;
+// long country names break in a sensible place on a phone (Came-roon, never Cameroo-n)
+const CUT = "Came|roon Nether|lands Switzer|land Argen|tina Colom|bia Portu|gal Scot|land Slova|kia Slove|nia Para|guay Vene|zuela Austra|lia Indo|nesia Monte|negro Uzbeki|stan Kazakh|stan Luxem|bourg Mozam|bique Guate|mala Suri|name Hon|duras Herze|govina Mace|donia Repub|lic Domi|nican Zim|babwe Mada|gascar Mauri|tania Philip|pines Tan|zania Azer|baijan Alge|ria Ger|many Bel|gium Den|mark Fin|land Ire|land Eng|land Croa|tia Alba|nia Roma|nia Bul|garia Hun|gary Arme|nia Geor|gia Mol|dova Jamai|ca Pana|ma Ecua|dor Boli|via Moroc|co Tuni|sia Sene|gal Nige|ria Zam|bia Ango|la Gam|bia Guinea-|Bissau Cura|çao Czech|ia Türki|ye Nor|thern".split(" ");
+const natName = n => { let t = esc(n); CUT.forEach(c => { const w = c.replace("|", ""); if (w.length > 6 && t.includes(w)) t = t.replace(w, c.replace("|", "&shy;")); }); return t; };
 const arrow = (a, b) => a == null || b == null || a === b ? "" : b > a ? " ↑" : " ↓";
 function marks(p) {
   const A = answer;
@@ -186,7 +189,7 @@ function marks(p) {
 function row(p) {
   const m = marks(p), A = answer;
   return `<div class="row"><div><b>${esc(p.full)}</b><small>${esc(p.team)}</small></div>
-    <div class="${m.nat}">${flag(p.flag)}<small>${esc(p.nat)}</small></div>
+    <div class="${m.nat}">${flag(p.flag)}<small>${natName(p.nat)}</small></div>
     <div class="${m.lg}"><small style="font-size:12px;font-weight:800">${esc(p.league).replace("Bundesliga", "Bundes&shy;liga")}</small></div>
     <div class="${m.club}">${crest(p.teamId)}</div>
     <div class="${m.pos}">${OP.roleShort(p)}</div>
@@ -280,7 +283,7 @@ function lmarks(p) {
 function lrow(p) {
   const m = lmarks(p), A = answer;
   return `<div class="row"><div><b>${esc(p.full)}</b><small>${esc(p.team)}</small></div>
-    <div class="${m.nat}">${flag(p.flag)}<small>${esc(p.nat)}</small></div><div class="${m.pos}">${OP.SHORT[p.pos] || "–"}</div>
+    <div class="${m.nat}">${flag(p.flag)}<small>${natName(p.nat)}</small></div><div class="${m.pos}">${OP.SHORT[p.pos] || "–"}</div>
     <div class="${m.born}">${m.b ?? "–"}${arrow(m.b, A.born)}</div><div class="${m.club}">${crest(p.teamId)}<small>${esc(p.team)}</small></div>
     <div class="${m.sh}">${m.shN}</div><div class="${m.n}">${m.cnt}${arrow(m.cnt, A.teams.length)}</div><div class="${m.last}">${m.la}${arrow(m.la, A.last)}</div></div>`;
 }
