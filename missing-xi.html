@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=b069c789cb">
 <link rel="stylesheet" href="mobile.css?v=120b0168a7">
-<link rel="stylesheet" href="games.css?v=c1beab138c">
+<link rel="stylesheet" href="games.css?v=430197e174">
 <style>
 .mx{display:grid;grid-template-columns:auto minmax(0,340px);justify-content:start;gap:18px;align-items:start}
 .pitch{position:relative;height:var(--fit,620px);max-height:640px;aspect-ratio:68/80;border-radius:18px;overflow:hidden;background:repeating-linear-gradient(0deg,#1b1040 0 10%,#1f1349 10% 20%);border:2px solid #3a2766}
@@ -39,6 +39,7 @@
 .spot .dot{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--w);color:var(--pd);font-family:Anton,Impact,sans-serif;font-size:19px;line-height:1}
 .spot.hid .dot{background:#0c0620;border:2px dashed var(--lav);color:var(--lav);font-size:22px}
 .spot.got .dot{background:#2fbf71;color:#04200f;animation:pop .35s both}
+.spot .pface{--fs:100%}.spot.got .opf-fc{box-shadow:0 0 0 3px #2fbf71}.spot.miss .opf-fc{box-shadow:0 0 0 3px #ff5c6c}
 .spot.miss .dot{background:#ff5c6c;color:#fff}
 .spot b{font-size:12px;line-height:1.1;color:var(--w);background:#07051acc;padding:3px 7px;border-radius:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .spot.hid b{color:#9d90c6;font-weight:700}
@@ -67,7 +68,8 @@
 }
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="games.js?v=4b554b20e5">
+<link rel="preload" as="script" href="games.js?v=a5ae7fe7cf">
+<link rel="preload" as="script" href="faces.js?v=bd3a7624ef">
 <link rel="preload" as="script" href="mp-config.js?v=bb0444dfe8">
 <link rel="preload" as="script" href="acct.js?v=e9fe30b8bd">
 <link rel="preload" as="script" href="back.js?v=de2dec4cbe">
@@ -121,7 +123,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=4b554b20e5"></script>
+<script src="games.js?v=a5ae7fe7cf"></script>
+<script src="faces.js?v=bd3a7624ef"></script>
 <script src="mp-config.js?v=bb0444dfe8"></script>
 <script src="acct.js?v=e9fe30b8bd"></script>
 <script src="back.js?v=de2dec4cbe"></script>
@@ -178,7 +181,7 @@ function render() {
     const pos = x[2], hid = hidden.has(x[0]), got = found.has(x[0]), show = !hid || got || over;
     const bp = byId[x[0]], no = bp && bp.teamId === tid ? bp.no : null;  // shirt number only when he's still at this club
     const cls = hid ? (got ? "got" : over ? "miss" : "hid") : "";
-    h += `<div class="spot ${cls}" style="left:${left}%;top:${top}%;width:${w}%"><div class="dot">${show ? (no != null ? no : OP.SHORT[pos][0]) : "?"}</div><b>${show ? esc(surname(x[1])) : OP.SHORT[pos]}</b></div>`;
+    h += `<div class="spot ${cls}" style="left:${left}%;top:${top}%;width:${w}%"><div class="dot">${show && hidden.has(x[0]) && OP.hasFace({ id: x[0] }) ? OP.face({ id: x[0], full: x[1] }, false) : show ? (no != null ? no : OP.SHORT[pos][0]) : "?"}</div><b>${show ? esc(surname(x[1])) : OP.SHORT[pos]}</b></div>`;
   });
   $("pitch").innerHTML = h;
   const d = new Date(m.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });

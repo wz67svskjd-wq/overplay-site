@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=b069c789cb">
 <link rel="stylesheet" href="mobile.css?v=120b0168a7">
-<link rel="stylesheet" href="games.css?v=c1beab138c">
+<link rel="stylesheet" href="games.css?v=430197e174">
 <style>
 .modes{display:flex;gap:8px}
 .modes button{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid #3a2766;background:transparent;color:#b9aed6;font:700 13px Inter,sans-serif;cursor:pointer}
@@ -64,6 +64,8 @@
 .hright{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;justify-content:flex-end}
 .mystery{padding:12px 16px;margin:0 0 10px;gap:14px}
 .mystery .q{width:48px;height:48px;font-size:28px}
+.mystery .q.pic{--s:84px;width:var(--s);height:var(--s);overflow:hidden;border:2px solid var(--lav);background:#1c1240}
+.mystery .q.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;filter:blur(calc(var(--s) * var(--b,.17)));transform:scale(calc(1 + var(--b,.17) * 1.2));transition:filter .6s,transform .6s}
 .mystery b{font-size:24px}
 .mystery .find{flex:1;min-width:0}
 .mystery .left{margin-left:0}.mystery .left b{font-size:32px}
@@ -73,14 +75,15 @@
   .hright{justify-content:flex-start}
   .hright{gap:6px 8px}.hright .diff{display:contents}.hright .pills{order:1}.hright .modes{order:2}.hright .hint{order:3;flex-basis:100%}
   .modes{gap:4px}.modes button{min-height:36px;padding:0 10px;font-size:12px}
-  .mystery{padding:8px 10px;gap:10px}.mystery .q,.mystery .mt{display:none}.mystery .left span{font-size:11px}.mystery .left b{font-size:26px}
+  .mystery{padding:8px 10px;gap:10px}.mystery .q:not(.pic),.mystery .mt{display:none}.mystery .q.pic{--s:64px}.mystery .left span{font-size:11px}.mystery .left b{font-size:26px}
   .mystery .find input{padding:11px 12px;font-size:16px}
   .row>div{min-height:40px;font-size:12px;padding:3px;border-radius:9px}.row{gap:4px}.board{gap:5px}.row>div:first-child{padding:1px 8px;flex-direction:row;gap:8px;align-items:center;background:none;border:0}.row>div:first-child b{font-size:12px}
-  .row>div:first-child small{font-size:11px}.row>div small{font-size:9px}.row>div small[style]{font-size:10px!important;letter-spacing:-.01em;line-height:1.1}.row>div{overflow:hidden;overflow-wrap:anywhere}
+  .row>div:first-child small{font-size:11px}.row>div small{font-size:9px;hyphens:auto;-webkit-hyphens:auto}.row>div:not(:first-child){padding:3px 1px}.row>div small[style]{font-size:10px!important;letter-spacing:-.01em;line-height:1.1}.row>div{overflow:hidden;overflow-wrap:anywhere}
 }
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="games.js?v=4b554b20e5">
+<link rel="preload" as="script" href="games.js?v=a5ae7fe7cf">
+<link rel="preload" as="script" href="faces.js?v=bd3a7624ef">
 <link rel="preload" as="script" href="mp-config.js?v=bb0444dfe8">
 <link rel="preload" as="script" href="acct.js?v=e9fe30b8bd">
 <link rel="preload" as="script" href="back.js?v=de2dec4cbe">
@@ -113,11 +116,11 @@
       <div><a class="back" href="games">← All games</a><h1 class="gtitle">Who Am <em>I?</em></h1><p class="gsub">A mystery player from the top five leagues. Six guesses. Green is a match. Yellow is close: same continent, same line (e.g. a centre-back when he is a right-back), age or shirt number within 2, rating within 0.3. Red is wrong. Arrows point towards the answer. Rating is the Overplay Rating this season. Daily is the same player for everyone today; Unlimited deals a new one each time. Legends: a star of any era since the 1950s, with clues from nationality, position, birth year and clubs.</p></div>
       <div class="hright"><div id="diff"></div><div class="gmodes" id="modes" role="group" aria-label="Mode"><button data-m="daily" aria-pressed="true">Daily</button><button data-m="free" aria-pressed="false">Unlimited</button><button data-m="legends" aria-pressed="false">Legends</button></div></div>
     </div>
-    <div class="panel mystery"><div class="q">?</div><div class="mt"><b>Who is it?</b><br><span id="hint">Type any player to start</span></div><div class="find"><input id="in" placeholder="Search a player" aria-label="Search a player"></div><div class="left"><b class="stat" id="lft" style="display:block;font-family:Anton,Impact,sans-serif">6</b><span>guesses left</span></div></div>
+    <div class="panel mystery"><div class="q" id="mp">?</div><div class="mt"><b>Who is it?</b><br><span id="hint">Type any player to start</span></div><div class="find"><input id="in" placeholder="Search a player" aria-label="Search a player"></div><div class="left"><b class="stat" id="lft" style="display:block;font-family:Anton,Impact,sans-serif">6</b><span>guesses left</span></div></div>
     <div class="board" id="board" data-fit><div class="hdr"><span>Player</span><span>Nation</span><span>League</span><span>Club</span><span>Pos</span><span>Age</span><span>Shirt</span><span>Rating</span></div></div>
     <div id="end"></div>
     <div class="key"><span><i style="background:#2fbf71"></i>Match</span><span><i style="background:#e8b931"></i>Close</span><span><i style="background:#c2414f"></i>Wrong</span><span class="kx" id="kx">Close: same continent, same line (CB/RB), age or shirt ±2, rating ±0.3</span></div>
-    <p class="src" style="color:#7d6db3;font-size:12px;margin-top:10px">Historical player data: Wikidata (CC0).</p>
+    <p class="src" style="color:#7d6db3;font-size:12px;margin-top:10px">Historical player data: Wikidata (CC0). Photos: Wikimedia Commons, cropped, <a href="credits" style="color:inherit">photo credits</a>.</p>
   </div>
 </main>
 <footer class="band">
@@ -128,7 +131,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=4b554b20e5"></script>
+<script src="games.js?v=a5ae7fe7cf"></script>
+<script src="faces.js?v=bd3a7624ef"></script>
 <script src="mp-config.js?v=bb0444dfe8"></script>
 <script src="acct.js?v=e9fe30b8bd"></script>
 <script src="back.js?v=de2dec4cbe"></script>
@@ -144,7 +148,7 @@ const SOPT = { history: "current" };  // Legends mode searches every era
 let histTried = false, all = [], pool = [], lv = OP.level("whoami"), answer, guesses = [], mode = "daily", over = false, began = false;
 const $ = id => document.getElementById(id);
 const HDR = `<div class="hdr"><span>Player</span><span>Nation</span><span>League</span><span>Club</span><span>Pos</span><span>Age</span><span>Shirt</span><span>Rating</span></div>`;
-load().then(ps => {
+Promise.all([load(), OP.facesReady()]).then(([ps]) => {
   all = ps.filter(p => TOP.includes(p.lg));
   makePool();
   OP.search($("in"), () => all, guess, SOPT);  // every current squad player can be guessed
@@ -154,7 +158,7 @@ load().then(ps => {
 function makePool() {
   if (mode === "legends") return legendPool();
   const ok = all.filter(p => p.min >= 900 && p.r && p.no != null);
-  pool = (lv === "easy" ? OP.pool(ok, "easy") : OP.pool(ok.filter(p => p.g + p.a >= 4 || p.r >= 7.2), lv)).sort((a, b) => a.id - b.id);
+  pool = OP.withFace(lv === "easy" ? OP.pool(ok, "easy") : OP.pool(ok.filter(p => p.g + p.a >= 4 || p.r >= 7.2), lv), lv).sort((a, b) => a.id - b.id);
 }
 OP.diff("diff", "whoami", l => { lv = l; if (!all.length) return; if (mode === "legends") legendPool().then(startLegend); else { makePool(); start(); } });
 $("modes").onclick = e => { const b = e.target.closest("button"); if (!b || b.dataset.m === mode) return; const was = mode; mode = b.dataset.m; if ((was === "legends") !== (mode === "legends")) return legendsSwitch(b); scrollTo({ top: 0, behavior: "smooth" }); $("modes").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); start(); };
@@ -190,11 +194,20 @@ function row(p) {
     <div class="${m.no}">${p.no ?? "–"}${arrow(p.no, A.no)}</div>
     <div class="${m.r}">${p.r != null ? p.r.toFixed(1) : "–"}${p.r != null ? arrow(+p.r.toFixed(1), +A.r.toFixed(1)) : ""}</div></div>`;
 }
+// Easy and Medium: his photo, sharper with every guess (Hard and Legends play without it)
+function photo() {
+  const on = mode !== "legends" && lv !== "hard" && OP.hasFace(answer), b = over ? 0 : [.17, .13, .1, .075, .055, .04][Math.min(5, guesses.length)], q = $("mp");
+  q.classList.toggle("pic", on);
+  if (!on) { q.textContent = "?"; q.dataset.p = ""; return; }
+  if (q.dataset.p !== String(answer.id) || !q.firstElementChild) { q.dataset.p = answer.id; q.innerHTML = `<img src="pf/${Number(answer.id)}.jpg" alt="Blurred photo of the mystery player">`; }
+  q.style.setProperty("--b", b);
+}
 function render() {
+  if (mode !== "legends") photo();
   const ph = `<div class="row ph" aria-hidden="true">${"<div></div>".repeat(8)}</div>`;
   $("board").innerHTML = HDR + guesses.map(row).join("") + (over ? "" : ph.repeat(MAX - guesses.length));
   $("lft").textContent = MAX - guesses.length;
-  $("hint").textContent = guesses.length ? `${guesses.length} guess${guesses.length > 1 ? "es" : ""} so far` : "Type any player to start";
+  $("hint").textContent = guesses.length ? `${guesses.length} guess${guesses.length > 1 ? "es" : ""} so far` : lv === "hard" ? "Type any player to start" : "His photo gets sharper with every guess";
 }
 function guess(p) {
   if (mode === "legends") return guessLegend(p);
@@ -208,7 +221,7 @@ function guess(p) {
   else { toast(`Not ${p.full}. Green and yellow squares are clues. ${MAX - guesses.length} guess${MAX - guesses.length === 1 ? "" : "es"} left`, 2600); OP.missFlash(guesses.length ? $("board").querySelectorAll(".row:not(.ph)")[guesses.length - 1] : null); $("board").lastElementChild.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
 }
 function finish(restored) {
-  over = true; $("in").disabled = true; $("board").querySelectorAll(".ph").forEach(x => x.remove());
+  over = true; photo(); $("in").disabled = true; $("board").querySelectorAll(".ph").forEach(x => x.remove());
   const won = guesses.some(g => g.id === answer.id);
   if (!restored) window.ACCT && ACCT.report("whoami", { best: won ? 7 - guesses.length : 0, winBot: won });
   if (!restored) { began = false; window.opTrack && opTrack("game_end", { game: "whoami", val: won ? "won" : "lost" }); }
@@ -216,7 +229,7 @@ function finish(restored) {
   const grid = guesses.map(p => { const m = marks(p); return [m.nat, m.lg, m.club, m.pos, m.age, m.no, m.r].map(sq).join(""); }).join("\n");
   const txt = `Overplay · Who Am I? ${mode === "daily" ? OP.dayLabel() : "Unlimited"} (${OP.LEVELS[lv][0]})\n${won ? guesses.length : "X"}/${MAX}\n${grid}\noverplay.info/whoami`;
   $("end").innerHTML = `<div class="gend pop"><span class="k">${won ? `Got it in ${guesses.length}` : "Out of guesses"} · ${OP.LEVELS[lv][0]}</span>
-    <h2>${esc(answer.full)}</h2><div class="m"><span>${crest(answer.teamId)}${esc(answer.team)}</span><span>${flag(answer.flag)}${esc(answer.nat)}</span><span>#${answer.no} · ${answer.r.toFixed(1)}</span></div>
+    ${OP.hasFace(answer) ? OP.face(answer) : ""}<h2>${esc(answer.full)}</h2><div class="m"><span>${crest(answer.teamId)}${esc(answer.team)}</span><span>${flag(answer.flag)}${esc(answer.nat)}</span><span>#${answer.no} · ${answer.r.toFixed(1)}</span></div>
     <div class="gacts">${mode === "free" ? `<button class="gbtn" id="nx">Next player</button><button class="gbtn ghost" id="cp">Share</button>` : `<button class="gbtn" id="cp">Share result</button><button class="gbtn ghost" id="fr">Play unlimited</button>`}</div></div>`;
   if (!restored) OP.reveal($("end").firstElementChild);
   if ($("nx")) $("nx").onclick = () => { window.opTrack && opTrack("game_again", { game: "whoami", val: mode }); start(); };

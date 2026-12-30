@@ -27,12 +27,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=b069c789cb">
 <link rel="stylesheet" href="mobile.css?v=120b0168a7">
-<link rel="stylesheet" href="games.css?v=c1beab138c">
+<link rel="stylesheet" href="games.css?v=430197e174">
 <style>
 .bx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;margin-top:8px;align-items:start}
 @media(max-width:900px){.bx{grid-template-columns:1fr}}
 .deal{background:var(--lav);color:var(--pd);border-radius:20px;padding:26px;position:relative;overflow:hidden;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
 .deal::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;aspect-ratio:1;border-radius:50%;border:3px solid #2f185722}
+.sgd{font-style:normal}
 .deal .k{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5b3fa0}
 .deal img.big{width:96px;height:96px;object-fit:contain;margin-top:6px}
 .deal h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(36px,4.6vw,56px);line-height:.92;margin:4px 0}
@@ -55,7 +56,8 @@
 .spot{position:absolute;transform:translate(-50%,-50%);width:20%;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;z-index:1}
 .spot .dot{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#0c0620;border:2px dashed #4a3590;color:#7d6db3;font:800 11px Inter,sans-serif}
 .spot.on .dot{border:0;background:var(--w);animation:pop .35s both}
-.spot.on .dot img{width:34px;height:34px;object-fit:contain}
+.spot.on .dot>img{width:34px;height:34px;object-fit:contain}
+.spot .pface{--fs:100%}.spot .pface .opf-fc{box-shadow:0 0 0 2px #fff}.spot .pface .crest{right:-9px;bottom:-5px;width:18px;height:18px;padding:2px}
 .spot.yth .dot{background:#3a2766;color:#cfc4ec;border:0}
 .spot b{font-size:12px;line-height:1.1;color:var(--w);background:#07051acc;padding:2px 6px;border-radius:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .spot small{font-size:11px;font-weight:800;color:var(--lav)}
@@ -98,7 +100,7 @@
 .msg.me{background:#2fbf71;color:#04200f}.msg.bot{background:var(--pd);color:var(--w)}
 .pitches{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pitches p{margin:0 0 6px;text-align:center;font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9d90c6}
-.pitches .spot .dot{width:36px;height:36px}.pitches .spot.on .dot img{width:26px;height:26px}.pitches .spot b{font-size:11px}
+.pitches .spot .dot{width:36px;height:36px}.pitches .spot.on .dot>img{width:26px;height:26px}.pitches .spot b{font-size:11px}
 @media(max-width:900px){.pitches{grid-template-columns:1fr 1fr}}
 .evi{vertical-align:-5px;margin-right:8px;flex:none}
 .feed li span:last-child{display:flex;align-items:center}
@@ -142,7 +144,7 @@
 #wstat .vsb{font-style:normal}@media(max-width:430px){#wstat .vsb{display:none}}
 /* fit one screen: the auction scrolls to the top and the card is compact */
 .deal{min-height:0;padding:16px 20px;gap:4px}
-.deal img.big{width:clamp(48px,8vh,80px);height:clamp(48px,8vh,80px);margin-top:0}
+.deal .pface{--fs:clamp(64px,12vh,108px)}.deal .opf-fc{box-shadow:0 0 0 3px #fff}
 .deal h2{font-size:clamp(30px,3.6vw,46px);margin:2px 0}
 .deal .nums{margin:6px 0 2px}.deal .nums div{padding:6px 12px;min-width:76px}.deal .nums b{font-size:24px}
 .bid{margin-top:2px}.bid b{font-size:clamp(44px,7vh,64px)}
@@ -159,21 +161,23 @@
 @media(max-width:900px){.mlay{grid-template-columns:1fr}.mlay .feed{max-height:180px}}
 @media(max-width:900px){
   .bx{gap:10px}
+  .sgd{display:none}.side small{white-space:nowrap}
   .deal{padding:12px 14px;border-radius:16px}.deal::after{display:none}
-  .deal img.big{width:44px;height:44px}.deal h2{font-size:28px}.deal .m{font-size:13px}.deal .k{font-size:10px}
+  .deal .pface{--fs:64px}.deal h2{font-size:28px}.deal .m{font-size:13px}.deal .k{font-size:10px}
   .deal .nums{gap:6px;margin:4px 0 0}.deal .nums div{padding:4px 10px;min-width:64px}.deal .nums b{font-size:20px}
   .bid b{font-size:40px}.chips{min-height:0}.chips i{font-size:11px;padding:4px 8px}
   .deal .acts{gap:6px}.deal .acts button{min-width:64px;min-height:46px;font-size:18px}
   .duo .side{padding:8px 12px;gap:8px}.duo .side b{font-size:22px}.duo .side small{font-size:11px}
-  .pitches .pitch{max-height:none;width:100%}.pitches .spot .dot{width:28px;height:28px}.pitches .spot.on .dot img{width:20px;height:20px}.pitches .spot b{font-size:9px;padding:1px 4px}.pitches .spot small{font-size:9px}.bx .pitches .spot small{display:none}
-  .mp.pitches{grid-template-columns:1fr}.mp.pitches .pitch{max-width:360px}.mp.pitches .spot .dot{width:32px;height:32px}.mp.pitches .spot.on .dot img{width:24px;height:24px}.mp.pitches .spot b{font-size:11px}.mp.pitches .spot small{font-size:10px}
+  .pitches .pitch{max-height:none;width:100%}.pitches .spot .dot{width:28px;height:28px}.pitches .spot.on .dot>img{width:20px;height:20px}.pitches .spot b{font-size:9px;padding:1px 4px}.pitches .spot small{font-size:9px}.bx .pitches .spot small{display:none}
+  .mp.pitches{grid-template-columns:1fr}.mp.pitches .pitch{max-width:360px}.mp.pitches .spot .dot{width:32px;height:32px}.mp.pitches .spot.on .dot>img{width:24px;height:24px}.mp.pitches .spot b{font-size:11px}.mp.pitches .spot small{font-size:10px}
   .sb .t{font-size:18px}.sb .score{font-size:40px;min-width:110px;padding:4px 12px}
   .pick2 button{padding:18px}.pick2 .b{font-size:48px}
 }
 
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="games.js?v=4b554b20e5">
+<link rel="preload" as="script" href="games.js?v=a5ae7fe7cf">
+<link rel="preload" as="script" href="faces.js?v=bd3a7624ef">
 <link rel="preload" as="script" href="mp-config.js?v=bb0444dfe8">
 <link rel="preload" as="script" href="acct.js?v=e9fe30b8bd">
 <link rel="preload" as="script" href="back.js?v=de2dec4cbe">
@@ -215,7 +219,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=4b554b20e5"></script>
+<script src="games.js?v=a5ae7fe7cf"></script>
+<script src="faces.js?v=bd3a7624ef"></script>
 <script src="mp-config.js?v=bb0444dfe8"></script>
 <script src="acct.js?v=e9fe30b8bd"></script>
 <script src="back.js?v=de2dec4cbe"></script>
@@ -232,10 +237,10 @@ let MODE = MODES.five, SHAPE = MODE.shape, BUDGET = MODE.budget, CARDS = MODE.ca
 let base = [], LV = OP.level("budget"), pool = [], qv = {}, price = {}, deck = [], k = 0, team, money, wins = store.get("bxi.wins", 0);
 const $ = id => document.getElementById(id), app = $("app");
 $("wins").textContent = wins;
-load().then(ps => {
+const loaded = load().then(ps => {
   base = ps.filter(p => ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1"].includes(p.lg) && p.min >= 600 && p.r);
   setPool(LV);
-  menu();
+  if (!/room=[A-Z0-9]{4}/i.test(location.hash)) menu();  // with an invite link the waiting screen stays
 });
 // card pool for a difficulty; sorted the same way on every device so multiplayer rooms deal identical cards
 function setPool(l) {
@@ -275,25 +280,40 @@ async function myName() { if (MYNAME) return MYNAME; try { const st = window.ACC
 myName();
 const cleanName = n => String(n || "").replace(/[^@\w .-]/g, "").slice(0, 24) || "Guest";
 async function joinRoom(code, host, modeKey) {
-  let sb; try { sb = await client(); } catch (e) { toast("Multiplayer is offline right now"); return menu(); }
+  let sb; try { sb = await client(); } catch (e) { toast("Multiplayer is offline right now"); return loaded.then(menu); }
+  await loaded;  // never join before the players are here: a slow phone would start with an empty pool
   const ch = sb.channel("bxi-" + code, { config: { broadcast: { self: false }, presence: { key: UID } } });
   window.MP = { sb, ch, code, host, ready: false };
   ch.on("broadcast", { event: "start" }, ({ payload }) => {
       const p = payload || {}, ok = Number.isInteger(p.seed) && p.seed >= 0 && p.seed < 1e9 && Object.prototype.hasOwnProperty.call(MODES, p.mode) && (!p.lv || ["easy", "medium", "hard"].includes(p.lv));
+      if (!host && !MP.ready && ok && p.sum != null && p.sum !== poolSum(p.lv || "hard")) { leaveMP(); waitScreen("One moment", "One of you has older player data. Both refresh this page and try again."); return; }
       if (!host && !MP.ready && ok) { MP.ready = true; beginMP({ seed: p.seed, mode: p.mode, lv: p.lv || "hard" }); }
     })
     .on("broadcast", { event: "act" }, ({ payload }) => {
       // only accept a pass (0) or one of the legal bid steps from the rival; anything else is ignored
       const a = Number(payload && payload.a), legal = a === 0 || [1, 2, 5].some(x => x * MODE.base === a);
-      if (turn === "bot" && Number.isFinite(a) && legal) act("bot", a);
+      if (Number.isFinite(a) && legal && inbox.length < 20) { inbox.push({ a, k: Number.isInteger(payload.k) ? payload.k : null }); readInbox(); }
     })
     .on("presence", { event: "sync" }, () => {
       const ps = ch.presenceState(), n = Object.keys(ps).length;
       const other = Object.entries(ps).find(([k]) => k !== UID); if (other && other[1][0]) MP.oppName = cleanName(other[1][0].name);
-      if (host && n >= 2 && !MP.ready) { MP.ready = true; const payload = { seed: Math.floor(Math.random() * 1e9), mode: modeKey, lv: LV }; ch.send({ type: "broadcast", event: "start", payload }); beginMP(payload); }
+      if (host && n >= 2 && !MP.ready) { MP.ready = true; const payload = { seed: Math.floor(Math.random() * 1e9), mode: modeKey, lv: LV, sum: poolSum(LV) }; ch.send({ type: "broadcast", event: "start", payload }); beginMP(payload); }
     })
     .on("presence", { event: "leave" }, () => { if (window.MP && MP.ready && !$("sc")) { toast(OPP() + " left the game"); leaveMP(); menu(); } })
     .subscribe(async st => { if (st === "SUBSCRIBED") await ch.track({ at: Date.now(), name: await myName() }); });
+}
+// both devices must have the same players, or they would deal different cards
+function poolSum(l) { const was = LV; setPool(l); const h = pool.reduce((h, p) => (h * 31 + p.id + Math.round(p.r * 10)) % 1000000007, 7); setPool(was); return h; }
+// a bid can arrive while this device still shows "sold": it waits here until its own card is on the table
+let live = false, inbox = [];
+function readInbox() {
+  while (live && turn === "bot" && inbox.length) {
+    const m = inbox[0];
+    if (m.k != null && m.k > k) return;
+    inbox.shift();
+    if (m.k != null && m.k < k) continue;
+    if (m.a === 0 || (hasSlot(bot, card) && bid + m.a <= maxBid(bot))) act("bot", m.a);
+  }
 }
 function beginMP(p) { setMode(p.mode); setPool(p.lv || "hard"); R = OP.seeded(p.seed); start(); }
 addEventListener("op:leave", leaveMP); addEventListener("pagehide", leaveMP);
@@ -323,7 +343,7 @@ const surname = p => { let n = String(p.name || "").replace(/^(?:\p{Lu}\.\s*)+/u
 // pitch label: the shortest name fans use ("J. de Lange" -> De Lange, "Camilo Hernández" -> Hernández, "Vinícius Júnior" -> Vinícius)
 const pitchName = p => { if (p.youth) return "Academy"; const n = String(p.name || p.full || ""); if (/^(?:\p{Lu}\.\s*)+/u.test(n)) return surname(p); const w = n.trim().split(/\s+/); if (w.length < 2) return n; return /^(J[uú]nior|Neto|Filho|Jr\.?)$/i.test(w[w.length - 1]) ? w[0] : w[w.length - 1]; };
 function pitchHtml(t) {
-  return `<div class="pitch">${t.map(s => `<div class="spot ${s.p ? (s.p.youth ? "on yth" : "on") : ""}" style="left:${s.x}%;top:${s.y}%"><div class="dot">${s.p ? (s.p.youth ? "U19" : crest(s.p.teamId)) : s.lb}</div>${s.p ? `<b title="${esc(s.p.full)}">${esc(pitchName(s.p))}</b><small>${roleLabel(s)} · ${s.p.youth ? "5.8" : s.p.r.toFixed(1)}</small>` : ""}</div>`).join("")}</div>`;
+  return `<div class="pitch">${t.map(s => `<div class="spot ${s.p ? (s.p.youth ? "on yth" : "on") : ""}" style="left:${s.x}%;top:${s.y}%"><div class="dot">${s.p ? (s.p.youth ? "U19" : OP.hasFace(s.p) ? OP.face(s.p) : crest(s.p.teamId)) : s.lb}</div>${s.p ? `<b title="${esc(s.p.full)}">${esc(pitchName(s.p))}</b><small>${roleLabel(s)} · ${s.p.youth ? "5.8" : s.p.r.toFixed(1)}</small>` : ""}</div>`).join("")}</div>`;
 }
 const slotsLeft = t => t.filter(s => !s.p).length;
 const reserve = side => Math.max(0, slotsLeft(side.team) - 1) * MODE.base;
@@ -347,7 +367,7 @@ function dealCard() {
 function start() {
   me = { money: BUDGET, team: SHAPE.map(([pos, x, y, lb]) => ({ pos, x, y, lb, p: null })) };
   bot = { money: BUDGET, team: SHAPE.map(([pos, x, y, lb]) => ({ pos, x, y, lb, p: null })) };
-  k = 0; seen = []; opener = !window.MP || MP.host ? "me" : "bot";
+  k = 0; seen = []; live = false; inbox = []; opener = !window.MP || MP.host ? "me" : "bot";
   window.opTrack && opTrack("game_start", { game: "budget", val: (window.MP ? "online" : "vs-bot") + "-" + (MODE === MODES.xi ? "xi" : "five") + "-" + LV });
   nextCard();
   OP.focusGame("app");
@@ -361,8 +381,9 @@ function nextCard() {
   if (!can(me) && !can(bot)) return nextCard();
   turn = can(opener === "me" ? me : bot) ? opener : (opener === "me" ? "bot" : "me");
   opener = opener === "me" ? "bot" : "me";
-  render();
+  live = true; render();
   if (turn === "bot" && !window.MP) setTimeout(botMove, 900);
+  if (window.MP) readInbox();
 }
 function botValue() {
   const q = qv[card.id], left = slotsLeft(bot.team);
@@ -383,7 +404,7 @@ function act(side, amount) {
       const other = side === "me" ? "bot" : "me";
       const o = other === "me" ? me : bot;
       if (hasSlot(o, card) && maxBid(o) >= MODE.base && !log.some(l => l[0] === other)) { turn = other; render(); if (turn === "bot" && !window.MP) setTimeout(botMove, 900); return; }
-      return setTimeout(nextCard, 700, render(`Nobody wanted ${card.full}`));
+      live = false; return setTimeout(nextCard, 700, render(`Nobody wanted ${card.full}`));
     }
   }
   bid = bid + amount; leader = side; log.push([side, bid]);
@@ -401,6 +422,7 @@ function botMove() {
   } else act("bot", 0);
 }
 function win(side) {
+  live = false;
   const s = side === "me" ? me : bot;
   // put the player where he really plays this season (role and side from his lineups), then any free slot of his line
   const free = s.team.filter(x => x.pos === card.pos && !x.p), sideLb = { L: ["LB", "LW"], R: ["RB", "RW"] }[card.side] || [];
@@ -413,10 +435,10 @@ function render(msg, who) {
   const p = card, myTurn = turn === "me" && !msg;
   const mb = maxBid(me), steps = [1, 2, 5].map(x => x * MODE.base);
   app.innerHTML = `<div class="duo">
-      <div class="panel side ${turn === "me" && !msg ? "act" : ""}"><span>You</span><b>${eur(me.money)}</b><small>${SHAPE.length - slotsLeft(me.team)}/${SHAPE.length} signed</small></div>
-      <div class="panel side ${turn === "bot" && !msg ? "act" : ""}"><span>${OPP()}</span><b>${eur(bot.money)}</b><small>${SHAPE.length - slotsLeft(bot.team)}/${SHAPE.length} signed</small></div></div>
+      <div class="panel side ${turn === "me" && !msg ? "act" : ""}"><span>You</span><b>${eur(me.money)}</b><small>${SHAPE.length - slotsLeft(me.team)}/${SHAPE.length}<i class="sgd"> signed</i></small></div>
+      <div class="panel side ${turn === "bot" && !msg ? "act" : ""}"><span>${OPP()}</span><b>${eur(bot.money)}</b><small>${SHAPE.length - slotsLeft(bot.team)}/${SHAPE.length}<i class="sgd"> signed</i></small></div></div>
   <div class="bx"><div class="deal pop">
-    <span class="k">Player ${k} · ${OP.roleName(p)}</span>${crest(p.teamId).replace('class="crest"', 'class="big"')}<h2>${esc(p.full)}</h2>
+    <span class="k">Player ${k} · ${OP.roleName(p)}</span>${OP.face(p)}<h2>${esc(p.full)}</h2>
     <div class="m">${flag(p.flag)}${esc(p.team)}</div>
     <div class="nums"><div><b>${p.r.toFixed(1)}</b><span>Rating</span></div><div><b>${p.pos === "G" ? p.apps : p.g}</b><span>${p.pos === "G" ? "Apps" : "Goals"}</span></div><div><b>${p.a}</b><span>Assists</span></div></div>
     <div class="bid"><span>${leader ? (leader === "me" ? "Your bid" : OPP() + "'s bid") : "No bids yet"}</span><b>${eur(bid)}</b></div>
@@ -426,7 +448,7 @@ function render(msg, who) {
       : `<div class="msg">${window.MP ? "Waiting for your rival…" : "Bot is thinking…"}</div>`}
   </div>
   <div class="pitches"><div><p>Your team</p>${pitchHtml(me.team)}</div><div><p>${OPP()}</p>${pitchHtml(bot.team)}</div></div></div>`;
-  if (myTurn) app.querySelector(".acts").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; if (window.MP) MP.ch.send({ type: "broadcast", event: "act", payload: { a: +b.dataset.a } }); act("me", +b.dataset.a); };
+  if (myTurn) app.querySelector(".acts").onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; if (window.MP) MP.ch.send({ type: "broadcast", event: "act", payload: { a: +b.dataset.a, k } }); act("me", +b.dataset.a); };
 }
 function finishDraft() {
   [me, bot].forEach(s => s.team.forEach(x => { if (!x.p) x.p = { youth: true, full: "Academy kid", r: 5.8, g: 0, a: 0, pos: x.pos, teamId: 0 }; }));

@@ -76,6 +76,13 @@ body.g{background:var(--night);color:var(--w)}
 .gmodes button[aria-pressed=true]{background:var(--w);color:var(--pd)}
 .gmodes button:focus-visible{outline:2px solid var(--w);outline-offset:2px}
 .hright{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;justify-content:flex-end}
+/* a player's photo with his badge: OP.face() in games.js */
+.pface{--fs:84px;position:relative;display:inline-block;width:var(--fs);height:var(--fs);flex:none;line-height:0}
+.pface .opf-fc{--s:var(--fs);box-shadow:0 0 0 2px #c3b2ff}
+.pface .crest{position:absolute;right:-7px;bottom:-5px;width:calc(var(--fs)*.4);height:calc(var(--fs)*.4);padding:calc(var(--fs)*.05);object-fit:contain;background:#fff;border-radius:50%;box-sizing:border-box}
+.pface.nof .crest{position:static;width:100%;height:100%;padding:0;background:none;border-radius:0}
+.gend .pface{--fs:76px;margin-bottom:4px}.gend .pface .opf-fc{box-shadow:0 0 0 3px #fff}
+.pcred{color:#7d6db3;font-size:12px;margin:12px 0 0}.pcred a{color:inherit}
 .gend{background:var(--lav);color:var(--pd);border-radius:18px;padding:18px 20px;text-align:center;display:grid;gap:6px;justify-items:center}
 .gend .k{font:800 12px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5b3fa0}
 .gend h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,4vw,48px);line-height:.92;margin:0}

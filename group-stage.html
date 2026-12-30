@@ -27,7 +27,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css?v=b069c789cb">
 <link rel="stylesheet" href="mobile.css?v=120b0168a7">
-<link rel="stylesheet" href="games.css?v=c1beab138c">
+<link rel="stylesheet" href="games.css?v=430197e174">
 <style>
 .cx{display:grid;grid-template-columns:minmax(0,760px) 230px;gap:18px;align-items:start}
 .cg{display:grid;gap:8px;--h:clamp(52px,calc((var(--fit,600px) - 80px) / 4 - 8px),96px)}
@@ -42,6 +42,7 @@
 .grp{height:var(--h);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:6px 10px;animation:pop .35s both}
 .grp b{display:flex;align-items:center;gap:8px;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(17px,2vw,24px);text-transform:uppercase;line-height:1}
 .grp span{font-weight:700;font-size:clamp(11px,1.3vw,14px)}
+.grp{flex-direction:row;gap:14px}.grp>div{display:grid;gap:4px;justify-items:center}.gf{display:flex;flex:none}.gf .pface{--fs:clamp(26px,3.4vw,44px)}.gf .pface+.pface{margin-left:-9px}.gf .opf-fc{box-shadow:0 0 0 2px #fff}
 .grp .crest{width:24px;height:24px}.grp .flag{width:24px;height:17px}
 .c0{background:#e6deff;color:#1d0f38}.c1{background:#b39cff;color:#1d0f38}.c2{background:#7a52de;color:#fff}.c3{background:#472a8c;color:#fff}
 .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:2px}
@@ -65,7 +66,8 @@
 }
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="games.js?v=4b554b20e5">
+<link rel="preload" as="script" href="games.js?v=a5ae7fe7cf">
+<link rel="preload" as="script" href="faces.js?v=bd3a7624ef">
 <link rel="preload" as="script" href="mp-config.js?v=bb0444dfe8">
 <link rel="preload" as="script" href="acct.js?v=e9fe30b8bd">
 <link rel="preload" as="script" href="back.js?v=de2dec4cbe">
@@ -117,7 +119,8 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=4b554b20e5"></script>
+<script src="games.js?v=a5ae7fe7cf"></script>
+<script src="faces.js?v=bd3a7624ef"></script>
 <script src="mp-config.js?v=bb0444dfe8"></script>
 <script src="acct.js?v=e9fe30b8bd"></script>
 <script src="back.js?v=de2dec4cbe"></script>
@@ -241,7 +244,7 @@ function apply(ids, quiet) {
 }
 // first names small, the surname big; particles stay with the surname (Robin / Le Normand, Virgil / van Dijk)
 function name(p) { const w = p.full.split(" "); let k = w.length - 1; while (k > 1 && /^(le|la|de|da|di|du|del|della|van|von|der|den|ten|ter|dos|das|el|al|ben|mac|st\.?)$/i.test(w[k - 1])) k--; return w.length > 1 ? `<small>${esc(w.slice(0, k).join(" "))}</small>${esc(w.slice(k).join(" "))}` : esc(p.full); }
-function grpHtml(i) { const g = groups[i]; return `<div class="grp c${g.kind}"><b>${g.html}</b><span>${g.ps.map(p => esc(p.full)).join(", ")}</span></div>`; }
+function grpHtml(i) { const g = groups[i]; return `<div class="grp c${g.kind}">${g.ps.every(OP.hasFace) ? `<i class="gf">${g.ps.map(p => OP.face(p, false)).join("")}</i>` : ""}<div><b>${g.html}</b><span>${g.ps.map(p => esc(p.full)).join(", ")}</span></div></div>`; }
 function render() {
   $("solved").innerHTML = found.map(grpHtml).join("");
   const left = tiles.filter(p => !found.includes(groupOf(p.id)));

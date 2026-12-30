@@ -151,8 +151,16 @@ window.OP = (() => {
   // did this player play for this club in our leagues (this season or earlier)? false until history has loaded
   const playedFor = (id, team) => !!(HIST && HIST.byId[id] && HIST.byId[id].teams.includes(team));
   // ---- difficulty: easy = famous (f 1), medium = plus regular starters (f <= 2), hard = everyone
-  const LEVELS = { easy: ["Easy", "Easy: famous players from the big clubs"], medium: ["Medium", "Medium: plus regular starters"], hard: ["Hard", "Hard: every player, deep cuts included"] };
-  const level = game => { const v = store.get("lvl." + game, "medium"); return LEVELS[v] ? v : "medium"; };
+  const LEVELS = { easy: ["Easy", "Easy: players everybody knows"], medium: ["Medium", "Medium: plus the well-known regulars"], hard: ["Hard", "Hard: every player, deep cuts included"] };
+  // somebody new starts on Easy; who has played before keeps the level he knows (Medium was the standard until 30 Dec 2026)
+  const LV0 = (() => { let d = store.get("lvl0", null); if (!d) { d = "easy"; try { for (let i = 0; i < localStorage.length; i++) if (/^op\..+\.medium$/.test(localStorage.key(i))) d = "medium"; } catch (e) {} store.set("lvl0", d); } return LEVELS[d] ? d : "easy"; })();
+  const level = game => { const v = store.get("lvl." + game, LV0); return LEVELS[v] ? v : LV0; };
+  // a player's photo with his club badge (free-licence photo, faces.js); no photo: the badge alone
+  const hasFace = p => !!(p && window.OPFace && OPFace.has(p.id));
+  const face = (p, badge = true) => hasFace(p) ? `<span class="pface">${OPFace.html(p.id, p.full)}${badge ? crest(p.teamId) : ""}</span>` : `<span class="pface nof">${crest(p.teamId)}</span>`;
+  const facesReady = () => window.OPFace ? Promise.race([OPFace.ready, new Promise(r => setTimeout(r, 4000))]) : Promise.resolve();
+  // Easy and Medium ask only about players we have a photo of (nearly all of them)
+  const withFace = (list, lv) => { const f = lv === "hard" ? [] : list.filter(hasFace); return f.length > list.length * .5 ? f : list; };
   const pool = (players, lv) => lv === "easy" ? players.filter(p => (p.f || 3) === 1) : lv === "medium" ? players.filter(p => (p.f || 3) <= 2) : players.slice();
   // picker: three pills plus a hint line; onChange(level) fires when the level changes
   // several pickers for one game (menu + result screen) stay in sync; onChange(level) fires on a change
@@ -331,5 +339,5 @@ window.OP = (() => {
     }
     return out;
   };
-  return { mx, unzip, canon, history, legends, managers, histClubs: () => HIST ? HIST.clubs : {}, histAll: () => HIST ? HIST.byId : {}, mgrLine, whyNot, missFlash, playedFor, histInfo: id => HIST && HIST.byId[id] || null, reveal, sheet, share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, roleShort, roleName, load, loadAll, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
+  return { face, hasFace, facesReady, withFace, mx, unzip, canon, history, legends, managers, histClubs: () => HIST ? HIST.clubs : {}, histAll: () => HIST ? HIST.byId : {}, mgrLine, whyNot, missFlash, playedFor, histInfo: id => HIST && HIST.byId[id] || null, reveal, sheet, share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, roleShort, roleName, load, loadAll, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
 })();
