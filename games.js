@@ -161,6 +161,10 @@ window.OP = (() => {
   const facesReady = () => window.OPFace ? Promise.race([OPFace.ready, new Promise(r => setTimeout(r, 4000))]) : Promise.resolve();
   // Easy and Medium ask only about players we have a photo of (nearly all of them)
   const withFace = (list, lv) => { const f = lv === "hard" ? [] : list.filter(hasFace); return f.length > list.length * .5 ? f : list; };
+  // the games that compare players: Easy only the superstars, Medium top to good players, Hard good to medium ones (never unknown ones)
+  const STAR = { easy: [1, 50], medium: [1, 150], hard: [100, 300] };
+  const stars = (players, lv) => { const [a, b] = STAR[lv] || STAR.medium, l = players.filter(p => p.s >= a && p.s <= b), f = l.filter(hasFace); return l.length < 20 ? pool(players, lv === "hard" ? "medium" : lv) : f.length > l.length * .5 ? f : l; };
+  const starHints = () => { LEVELS.easy[1] = "Easy: only the superstars"; LEVELS.medium[1] = "Medium: top players and good ones"; LEVELS.hard[1] = "Hard: good and average players"; };
   const pool = (players, lv) => lv === "easy" ? players.filter(p => (p.f || 3) === 1) : lv === "medium" ? players.filter(p => (p.f || 3) <= 2) : players.slice();
   // picker: three pills plus a hint line; onChange(level) fires when the level changes
   // several pickers for one game (menu + result screen) stay in sync; onChange(level) fires on a change
@@ -339,5 +343,5 @@ window.OP = (() => {
     }
     return out;
   };
-  return { face, hasFace, facesReady, withFace, mx, unzip, canon, history, legends, managers, histClubs: () => HIST ? HIST.clubs : {}, histAll: () => HIST ? HIST.byId : {}, mgrLine, whyNot, missFlash, playedFor, histInfo: id => HIST && HIST.byId[id] || null, reveal, sheet, share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, roleShort, roleName, load, loadAll, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
+  return { stars, starHints, face, hasFace, facesReady, withFace, mx, unzip, canon, history, legends, managers, histClubs: () => HIST ? HIST.clubs : {}, histAll: () => HIST ? HIST.byId : {}, mgrLine, whyNot, missFlash, playedFor, histInfo: id => HIST && HIST.byId[id] || null, reveal, sheet, share, record, daySeed, dayLabel, esc, crest, flag, norm, POS, SHORT, roleShort, roleName, load, loadAll, rnd, pick, shuffle, store, seeded, today, toast, search, LEVELS, level, pool, diff, best, setBest, focusGame, fit };
 })();

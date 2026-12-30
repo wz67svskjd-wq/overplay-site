@@ -74,7 +74,7 @@
 @media(max-height:760px) and (min-width:761px){.side .pface{--fs:72px}.side h2{font-size:clamp(28px,3.6vw,44px)}}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="games.js?v=a5ae7fe7cf">
+<link rel="preload" as="script" href="games.js?v=fe0ef1fe04">
 <link rel="preload" as="script" href="faces.js?v=bd3a7624ef">
 <link rel="preload" as="script" href="mp-config.js?v=bb0444dfe8">
 <link rel="preload" as="script" href="acct.js?v=e9fe30b8bd">
@@ -121,7 +121,7 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=a5ae7fe7cf"></script>
+<script src="games.js?v=fe0ef1fe04"></script>
 <script src="faces.js?v=bd3a7624ef"></script>
 <script src="mp-config.js?v=bb0444dfe8"></script>
 <script src="acct.js?v=e9fe30b8bd"></script>
@@ -138,11 +138,12 @@ const bestFor = l => Math.max(OP.best("hl", l), l === "hard" ? store.get("hl.bes
 best = bestFor(lv);
 const $ = id => document.getElementById(id);
 $("bs").textContent = best;
-function setLevel(l) { lv = l; best = bestFor(lv); $("bs").textContent = best; if (base.length) { pool = OP.withFace(OP.pool(base, lv), lv); reset(); } }
+function setLevel(l) { lv = l; best = bestFor(lv); $("bs").textContent = best; if (base.length) { pool = OP.stars(base, lv); reset(); } }
+OP.starHints();
 OP.diff("diff", "hl", setLevel);
 $("cats").innerHTML = Object.entries(CATS).map(([k, v]) => `<button data-k="${k}" aria-pressed="${k === cat}">${v[0]}</button>`).join("");
 $("cats").onclick = e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.k; store.set("hl.cat", cat); $("cats").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); reset(); };
-Promise.all([load(), OP.facesReady()]).then(([ps]) => { base = ps.filter(p => ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1"].includes(p.lg) && p.min >= 900 && p.r); pool = OP.withFace(OP.pool(base, lv), lv); reset(); });
+Promise.all([load(), OP.facesReady()]).then(([ps]) => { base = ps.filter(p => ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1"].includes(p.lg) && p.min >= 450 && p.r); pool = OP.stars(base, lv); reset(); });
 const surname = p => { let n = String(p.name || "").replace(/^(?:\p{Lu}\.\s*)+/u, "").trim(); if (!n || n === p.name && n.split(" ").length > 2) n = String(p.full || p.name || "").split(" ").slice(-1)[0]; return n.charAt(0).toUpperCase() + n.slice(1); };  // "J. de Lange" -> "De Lange", "Vinícius Júnior" stays whole
 const val = (p, k) => k === "r" ? Math.round(p.r * 10) / 10 : p[k];  // compared as shown: one decimal
 const fmt = (v, k) => k === "r" ? v.toFixed(1) : k === "min" ? v.toLocaleString("en") : v;

@@ -69,14 +69,14 @@
   .br{gap:10px}
   .now{height:auto;min-height:0;display:grid;grid-template-columns:56px 1fr;text-align:left;justify-items:start;align-items:center;gap:2px 12px;padding:12px 14px;border-radius:16px}
   .now .k,.now .diff,.now .endb,.now h2.pop,.now h2.pop+.hint{grid-column:1/-1}.now .k{font-size:10px}.now .pface{--fs:56px;grid-row:span 3;margin:0}
-  .now h2{font-size:26px;margin:0}.now h2.pop{font-size:44px}.now .endb{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:8px}.now .endb .gbtn{width:100%;padding:0 10px}.now .m{font-size:13px}.now .hint{margin:0;font-size:12px}
+  .now h2{font-size:26px;line-height:1.05;margin:4px 0 0}.now h2.pop{font-size:44px}.now .endb{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:8px}.now .endb .gbtn{width:100%;padding:0 10px}.now .m{font-size:13px}.now .hint{margin:0;font-size:12px}
   .now::after{display:none}.now .k{font-size:12px;letter-spacing:0;text-transform:none;margin-bottom:3px}.now{margin-top:8px}
   .slot{min-height:52px;grid-template-columns:40px minmax(0,1fr) auto;font-size:13px}.slot .n{font-size:26px}.slot .v{font-size:20px}
   .cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cats button{flex:none;min-height:36px;padding:0 12px}
 }
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="script" href="games.js?v=a5ae7fe7cf">
+<link rel="preload" as="script" href="games.js?v=fe0ef1fe04">
 <link rel="preload" as="script" href="faces.js?v=bd3a7624ef">
 <link rel="preload" as="script" href="mp-config.js?v=bb0444dfe8">
 <link rel="preload" as="script" href="acct.js?v=e9fe30b8bd">
@@ -106,7 +106,7 @@
 </nav>
 <main>
   <div class="wrap">
-    <div class="ghead"><div><a class="back" href="games">← All games</a><h1 class="gtitle">Blind <em>Rankings</em></h1><p class="gsub">Five players appear one at a time. Tap a spot from 1 to 5 for each one before you see the next; you can't move them later. Pick what to rank by: goals, assists, Overplay Rating, minutes or age. Green is the right spot, yellow is one off.</p></div></div>
+    <div class="ghead"><div><a class="back" href="games">← All games</a><h1 class="gtitle">Blind <em>Rankings</em></h1><p class="gsub">Five players appear one at a time. Tap a spot from 1 to 5 for each one before you see the next; you can't move them later. Pick what to rank by: goals, assists, Overplay Rating, minutes or age. On Easy and Medium we tell you the lowest and highest number of the five. Green is the right spot, yellow is one off.</p></div></div>
     <div class="gbar"><div id="diff"></div><div class="gpill"><div><b id="bs">0</b><span>Best</span></div></div></div>
     <div class="cats" id="cats" role="group" aria-label="Rank by"></div>
     <div class="br" data-fit><div class="now" id="now"></div><div><div class="slots" id="slots"></div><div id="res"></div></div></div>
@@ -121,7 +121,7 @@
     <p class="legal">Player stats use licensed data from a third-party sports data provider. League and club names, logos and badges belong to their owners and are shown for identification only. Overplay is independent and not affiliated with any club, league or federation. Overplay ratings, values and graphics are free to share with credit: &ldquo;Source: Overplay (overplay.info)&rdquo;. <a href="terms#reuse" style="color:inherit">How to use our content</a>.</p>
   </div>
 </footer>
-<script src="games.js?v=a5ae7fe7cf"></script>
+<script src="games.js?v=fe0ef1fe04"></script>
 <script src="faces.js?v=bd3a7624ef"></script>
 <script src="mp-config.js?v=bb0444dfe8"></script>
 <script src="acct.js?v=e9fe30b8bd"></script>
@@ -133,26 +133,39 @@
 const { esc, crest, flag, pick, shuffle, store, load, toast } = OP;
 // all this season, league games only; ratings compared as shown (one decimal) so two players shown at 7.2 count as level
 const CATS = { g: ["League goals", p => p.g, "most league goals this season"], a: ["League assists", p => p.a, "most league assists this season"], r: ["Overplay Rating", p => Math.round(p.r * 10) / 10, "highest Overplay Rating this season"], min: ["League minutes", p => p.min, "most league minutes this season"], age: ["Age", p => p.age, "oldest"] };
+// the smallest step between two of the five players
+const GAP = { g: { easy: 2, medium: 1, hard: 1 }, a: { easy: 1, medium: 1, hard: 1 }, r: { easy: .2, medium: .1, hard: .1 }, min: { easy: 120, medium: 60, hard: 20 }, age: { easy: 2, medium: 1, hard: 1 } };
+let last = [];
 let base = [], pool = [], lv = OP.level("blind"), cat = "g", five = [], placed = [], i = 0, best;
 const bestFor = l => Math.max(OP.best("blind", l), l === "hard" ? store.get("blind.best", 0) : 0);
 best = bestFor(lv);
 const $ = id => document.getElementById(id);
 $("bs").textContent = best + "/5";
-function setLevel(l) { lv = l; best = bestFor(lv); $("bs").textContent = best + "/5"; if (base.length) { pool = OP.withFace(OP.pool(base, lv), lv); start(); } }
+function setLevel(l) { lv = l; best = bestFor(lv); $("bs").textContent = best + "/5"; if (base.length) { pool = OP.stars(base, lv); start(); } }
+OP.starHints();
 OP.diff("diff", "blind", setLevel);
 $("cats").innerHTML = Object.entries(CATS).map(([k, v]) => `<button data-k="${k}" aria-pressed="${k === cat}">${v[0]}</button>`).join("");
 $("cats").onclick = e => { const b = e.target.closest("button"); if (!b) return; cat = b.dataset.k; $("cats").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); start(); };
-// Hard: every regular with output; Easy/Medium narrow to famous / known players
-Promise.all([load(), OP.facesReady()]).then(([ps]) => { base = ps.filter(p => ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1"].includes(p.lg) && p.min >= 900 && p.r && ((p.f || 3) <= 2 || p.g + p.a >= 5 || p.r >= 7.2)); pool = OP.withFace(OP.pool(base, lv), lv); start(); });
+Promise.all([load(), OP.facesReady()]).then(([ps]) => { base = ps.filter(p => ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1"].includes(p.lg) && p.min >= 450); pool = OP.stars(base, lv); start(); });
 const val = p => CATS[cat][1](p), fmt = v => cat === "r" ? v.toFixed(1) : cat === "min" ? v.toLocaleString("en") : v;
 function start() {
-  const pl = cat === "g" || cat === "a" ? pool.filter(p => p.pos !== "G") : pool;
-  for (let t = 0; t < 50; t++) { five = shuffle(pl).slice(0, 5); if (new Set(five.map(val)).size === 5) break; }
+  // goals: no keepers or defenders, assists: no keepers or centre-backs; nobody from the last two rounds
+  const ok = pool.filter(p => cat === "g" ? p.pos === "M" || p.pos === "F" : cat === "a" ? p.pos !== "G" && p.role !== "CB" : cat === "r" ? p.r : true), fresh = ok.filter(p => !last.includes(p.id)), pl = fresh.length >= 15 ? fresh : ok;
+  // the five must be clearly apart, most of all on Easy, so you can reason it out instead of guessing
+  const want = GAP[cat][lv]; let top = -1;
+  for (let t = 0; t < 600 && top < want; t++) { const f = shuffle(pl).slice(0, 5), v = f.map(val).sort((a, b) => a - b), g = Math.min(...v.slice(1).map((x, k) => Math.round((x - v[k]) * 10) / 10)); if (g > top) { top = g; five = f; } }
+  last = [...five.map(p => p.id), ...last].slice(0, 10);
   placed = Array(5).fill(null); i = 0; $("res").innerHTML = ""; draw();
+}
+// Easy and Medium say between which numbers the five are
+function span() {
+  if (lv === "hard") return "";
+  const v = five.map(val), lo = fmt(Math.min(...v)), hi = fmt(Math.max(...v));
+  return ` <b>These five ${cat === "age" || cat === "r" ? "are" : "have"} between ${lo} and ${hi}${{ g: " goals", a: " assists", min: " minutes", age: " years old", r: "" }[cat]}.</b>`;
 }
 function draw() {
   const p = five[i];
-  $("now").innerHTML = p ? `<span class="k">Player ${i + 1} of 5 · rank by ${CATS[cat][0].toLowerCase()}</span>${OP.face(p)}<h2>${esc(p.full)}</h2><div class="m">${flag(p.flag)}${esc(p.team)} · ${OP.roleShort(p)}</div><p class="hint">Where does he go? 1 = ${CATS[cat][2]}</p>`
+  $("now").innerHTML = p ? `<span class="k">Player ${i + 1} of 5 · rank by ${CATS[cat][0].toLowerCase()}</span>${OP.face(p)}<h2>${esc(p.full)}</h2><div class="m">${flag(p.flag)}${esc(p.team)} · ${OP.roleShort(p)}</div><p class="hint">Where does he go? 1 = ${CATS[cat][2]}.${span()}</p>`
     : `<span class="k">All placed</span><h2>The real order</h2><p class="hint">Green: right spot. Yellow: one off.</p>`;
   $("slots").innerHTML = placed.map((q, k) => q ? `<div class="slot full ${q.mark || ""}"><span class="n">${k + 1}</span><span class="who">${OP.face(q)}<span><b>${esc(q.full)}</b><small>${esc(q.team)}${q.real ? ` · ${q.real}` : ""}</small></span></span><span class="v">${q.mark ? fmt(val(q)) : ""}</span></div>`
     : `<button class="slot" data-k="${k}" ${p ? "" : "disabled"}><span class="n">${k + 1}</span><span>Put him here</span><span></span></button>`).join("");
