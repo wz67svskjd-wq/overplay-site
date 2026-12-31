@@ -728,7 +728,7 @@
   <url><loc>https://overplay.info/league/serie-a</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/league/serie-b</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://overplay.info/league/serie-c-girone-a</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://overplay.info/league/serie-c-girone-b</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://overplay.info/league/serie-c-girone-b</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/league/serie-c-girone-c</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/league/bundesliga</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/league/2-bundesliga</loc><lastmod>2026-12-31</lastmod></url>
@@ -736,7 +736,7 @@
   <url><loc>https://overplay.info/league/ligue-1</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/league/ligue-2</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://overplay.info/league/eredivisie</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://overplay.info/league/eerste-divisie</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://overplay.info/league/eerste-divisie</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/league/liga-portugal</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/league/liga-portugal-2</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/league/jupiler-pro-league</loc><lastmod>2026-12-31</lastmod></url>
@@ -795,7 +795,7 @@
   <url><loc>https://overplay.info/league/montenegrin-first-league</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/league/nifl-premiership</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/league/campionato-sammarinese</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://overplay.info/league/cymru-premier</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://overplay.info/league/cymru-premier</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/league/brasileirao-serie-a</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/league/brasileirao-serie-b</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://overplay.info/league/liga-profesional</loc><lastmod>2026-12-30</lastmod></url>
@@ -804,7 +804,7 @@
   <url><loc>https://overplay.info/league/usl-championship</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/league/liga-mx</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://overplay.info/league/liga-de-expansion-mx</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://overplay.info/league/primera-a</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://overplay.info/league/primera-a</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/league/primera-division-uruguay</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/league/indian-super-league</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://overplay.info/league/saudi-pro-league</loc><lastmod>2026-12-31</lastmod></url>
@@ -817,7 +817,7 @@
   <url><loc>https://overplay.info/league/coppa-italia</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/league/coupe-de-france</loc><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://overplay.info/league/knvb-beker</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://overplay.info/league/taca-de-portugal</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://overplay.info/league/taca-de-portugal</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/league/taca-da-liga</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/league/belgian-cup</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/league/turkish-cup</loc><lastmod>2026-12-30</lastmod></url>
@@ -901,7 +901,7 @@
   <url><loc>https://overplay.info/team/manchester-united</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/barcelona</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/real-madrid</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://overplay.info/team/atletico-madrid</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://overplay.info/team/atletico-madrid</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/real-betis</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/sevilla</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/athletic-club</loc><lastmod>2026-12-28</lastmod></url>
@@ -914,7 +914,7 @@
   <url><loc>https://overplay.info/team/deportivo-la-coruna</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/osasuna</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://overplay.info/team/valencia</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://overplay.info/team/getafe</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://overplay.info/team/getafe</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/celta-vigo</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/levante</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/elche</loc><lastmod>2026-12-28</lastmod></url>
@@ -973,7 +973,7 @@
   <url><loc>https://overplay.info/team/estac-troyes</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/strasbourg</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/auxerre</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://overplay.info/team/angers</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://overplay.info/team/angers</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/le-havre</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://overplay.info/team/psv-eindhoven</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/ajax</loc><lastmod>2026-12-31</lastmod></url>
@@ -989,7 +989,7 @@
   <url><loc>https://overplay.info/team/cambuur</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://overplay.info/team/utrecht</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/pec-zwolle</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://overplay.info/team/sparta-rotterdam</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://overplay.info/team/sparta-rotterdam</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/telstar</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/ado-den-haag</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/willem-ii</loc><lastmod>2026-12-25</lastmod></url>
@@ -1100,7 +1100,7 @@
   <url><loc>https://overplay.info/team/vancouver-whitecaps</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/nashville-sc</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/fc-dallas</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://overplay.info/team/inter-miami</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://overplay.info/team/inter-miami</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/st-louis-city</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/new-england-revolution</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/san-jose-earthquakes</loc><lastmod>2026-12-25</lastmod></url>
@@ -1113,7 +1113,7 @@
   <url><loc>https://overplay.info/team/portland-timbers</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/seattle-sounders</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/orlando-city-sc</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://overplay.info/team/fc-cincinnati</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://overplay.info/team/fc-cincinnati</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/real-salt-lake</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/new-york-red-bulls</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/minnesota-united-fc</loc><lastmod>2026-12-30</lastmod></url>
@@ -1121,10 +1121,10 @@
   <url><loc>https://overplay.info/team/los-angeles-galaxy</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/colorado-rapids</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://overplay.info/team/toronto-fc</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://overplay.info/team/atlanta-united-fc</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://overplay.info/team/atlanta-united-fc</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/san-diego</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/dc-united</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://overplay.info/team/austin</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://overplay.info/team/austin</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/cf-montreal</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://overplay.info/team/sporting-kansas-city</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/guadalajara-chivas</loc><lastmod>2026-12-25</lastmod></url>
@@ -1521,7 +1521,7 @@
   <url><loc>https://overplay.info/team/america-de-cali</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/deportivo-cali</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/bucaramanga</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://overplay.info/team/santa-fe</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://overplay.info/team/santa-fe</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/independiente-medellin</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/millonarios</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/once-caldas</loc><lastmod>2026-12-25</lastmod></url>
@@ -1638,7 +1638,7 @@
   <url><loc>https://overplay.info/team/pescara</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/guidonia-montecelio-1937</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/latina</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://overplay.info/team/torres</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://overplay.info/team/torres</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/atalanta-ii</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/reggiana</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/pineto</loc><lastmod>2026-12-25</lastmod></url>
@@ -1699,7 +1699,7 @@
   <url><loc>https://overplay.info/team/waalwijk</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/vvv-venlo</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/roda</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://overplay.info/team/fc-volendam</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://overplay.info/team/fc-volendam</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/fc-oss</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/emmen</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/jong-ajax</loc><lastmod>2026-12-25</lastmod></url>
@@ -1728,7 +1728,7 @@
   <url><loc>https://overplay.info/team/torreense</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://overplay.info/team/chaves</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://overplay.info/team/amarante</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://overplay.info/team/felgueiras-1932</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://overplay.info/team/felgueiras-1932</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/fc-porto-b</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://overplay.info/team/feirense</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/beerschot-va</loc><lastmod>2026-12-25</lastmod></url>
@@ -2224,14 +2224,14 @@
   <url><loc>https://overplay.info/team/pennarossa</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/san-marino-academy</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/faetano</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://overplay.info/team/the-new-saints</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://overplay.info/team/the-new-saints</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/penybont</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://overplay.info/team/gap-connah-s-quay-fc</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://overplay.info/team/gap-connah-s-quay-fc</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/colwyn-bay</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://overplay.info/team/barry-town</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://overplay.info/team/barry-town</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/caernarfon-town</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://overplay.info/team/cardiff-met</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://overplay.info/team/airbus-uk</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://overplay.info/team/cardiff-met</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://overplay.info/team/airbus-uk</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/cambrian-clydach</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://overplay.info/team/briton-ferry</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://overplay.info/team/flint-town-united</loc><lastmod>2026-12-27</lastmod></url>
@@ -2239,7 +2239,7 @@
   <url><loc>https://overplay.info/team/llandudno</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://overplay.info/team/ammanford-afc</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://overplay.info/team/trefelin</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://overplay.info/team/holywell</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://overplay.info/team/holywell</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://overplay.info/team/novorizontino</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://overplay.info/team/juventude</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://overplay.info/team/vila-nova</loc><lastmod>2026-12-30</lastmod></url>
